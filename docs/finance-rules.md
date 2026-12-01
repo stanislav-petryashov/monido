@@ -1,7 +1,6 @@
-# Financial analysis rules for Claude
+# Finance rules
 
-This file holds the rules and thresholds for analyzing the family dashboard's financial indicators.
-Use it as context for financial audit requests.
+How Monido calculates each figure and judges it: the formulas, the zones and their thresholds, and what each figure leaves out.
 
 ---
 
@@ -9,7 +8,7 @@ Use it as context for financial audit requests.
 
 **Database:** SQLite; the schema is in [schema.md](schema.md)  
 **Currency:** the snapshot is in the display currency chosen on the dashboard (any project currency); accounts, flows and properties may be in any currency, and each amount is converted at the rate of its own date (a balance at its month end, a flow at its month start; goals at today's rate). Rates come from Frankfurter, with the family's manual rates (Settings → General) on top  
-**Inflation:** the `parameters` table → `inflation_rate` (% a year), in its own currency: the `currencies` row with `inflation = 1`, the currency the family spends in. There is no default: without both the rate and the currency, real growth is `—` and is left out of the score; say so instead of assuming a value  
+**Inflation:** the `parameters` table → `inflation_rate` (% a year), in its own currency: the `currencies` row with `inflation = 1`, the currency the family spends in. There is no default: without both the rate and the currency, real growth is `—` and is left out of the score  
 **Default analysis period:** the last closed month and the 3- and 12-month windows before it  
 **Family members:** the names in `members` (e.g. Robin, Noa); an account or property without a member counts under "No member". A member named `Shared` (created by migration 0002 for joint accounts) is the joint owner: the advisor does not count its income as anyone's salary
 
@@ -17,7 +16,7 @@ Use it as context for financial audit requests.
 
 > The dashboard sees only closed months: a month enters the calculations as a whole, after "Close month" in the wizard. If more than one month is not closed, the conclusions refer to the past, and this is worth saying.
 
-> Every part of the application is always in the calculation. One family setting can leave the flows out: while "Track income and expenses" (Settings → General) is off, months close with balances only, and the flow figures and the health metrics that need them have no data. Do not draw conclusions about income and expenses then; say that tracking is off.
+> Every part of the application is always in the calculation. One family setting can leave the flows out: while "Track income and expenses" (Settings → General) is off, months close with balances only, and the flow figures and the health metrics that need them have no data.
 
 ## Available data
 
@@ -278,65 +277,11 @@ Each kind and level fires once (added this year: once a year); a month that pass
 | 10 < x ≤ 25 | 🟢 Good | Steady growth of passive income |
 | > 25 | 🟢 Excellent | Good progress; from 50% the home stretch |
 
----
-
-## Analysis algorithm for Claude
-
-When asked for a financial audit, follow this order:
-
-### Step 1: Collecting data
-Ask for the metric values from the application (the ✨ button on a card gathers them itself) and clarify which month the data is for:
-- `emergency_months`, `savings_rate`, `debt_to_asset`, `avg_debt_rate`
-- `real_growth_yoy`, `fi_rate`, `consumer_debt_months`, `debt_payment_ratio`, `income_diversification`
-- `composite`: the overall score
-
-### Step 2: Prioritizing problems
-Rank the problems by priority:
-1. 🔴 Critical (any indicator in the red zone) → require immediate action
-2. 🟠 Needs work (the amber zone) → plan for the next 1–3 months
-3. 🟢 Growth areas (Good, short of Excellent) → improve within a year
-
-### Step 3: Forming recommendations
-Give no more than **3–5 concrete actions**, each with:
-- A clear wording ("Put X toward repaying loan Y")
-- A time horizon (this month / quarter / year)
-- The expected effect on the indicators
-
-### Step 4: Tracking progress
-Compare with the previous analysis (if there is one). Note improvements and regressions.
-
----
-
-## Request template for Claude
-
-```
-Run a financial audit based on docs/finance-rules.md.
-
-Current indicators:
-- Emergency fund: X mo
-- Savings rate: X%
-- Debt/Assets: X%
-- Average debt rate: X%
-- Real growth YoY: X%
-- FI rate: X%
-- Consumer debt: X mo
-- Loan payments to income: X%
-- Income diversification: X%
-- Overall score: X/100
-
-Additional context: [optional: major events, plans, changes]
-
-What should be prioritized this month?
-```
-
----
-
 ## Important caveats
 
 1. **Currencies:** the data is stored in each account's own currency (any of the project's currencies). The snapshot gives every amount in the display currency, each at the rate of its own date, so a change in net worth includes exchange-rate moves; comparing raw amounts in different currencies without conversion distorts the picture.
 2. **Inflation:** real growth is measured in the inflation currency (see Project context). Official inflation figures may be lower than the family's actual consumer inflation.
-3. **Context:** a family with two incomes. Analyze it as a single system, not only member by member.
-4. **Horizon:** the indicators for a single month may be unrepresentative. Preferably use the average over 3–6 months.
+3. **Horizon:** the indicators for a single month may be unrepresentative. Preferably use the average over 3–6 months.
 
 ## Question-led planning and analysis
 
