@@ -18,6 +18,8 @@ export interface AppConfig {
   demoPassword: string | null
   /** Demo mode only: where "Install it yourself" leads (DEMO_INSTALL_URL), an http(s) address */
   demoInstallUrl: string | null
+  /** Demo mode only: visitors' copies at once (DEMO_CAPACITY) */
+  demoCapacity: number
   /** null: main.ts reads or creates DATA_DIR/session.key */
   sessionSecret: string | null
   dataDir: string
@@ -54,6 +56,8 @@ export class ConfigError extends Error {}
 /** The demo's shared password, shown on its sign-in screen: shorter than a family password may be */
 const MIN_DEMO_PASSWORD = 8
 const DEFAULT_DEMO_PASSWORD = 'demo-family'
+const DEFAULT_DEMO_CAPACITY = 15
+const MAX_DEMO_CAPACITY = 1000
 const MIN_SESSION_SECRET = 32
 
 function nonEmpty(value: string | undefined): string | null {
@@ -116,6 +120,9 @@ export function loadConfig(env: Record<string, string | undefined>, { defaultDat
   if (demoPassword !== null && demoPassword.length < MIN_DEMO_PASSWORD) throw new ConfigError(`DEMO_PASSWORD must be at least ${MIN_DEMO_PASSWORD} characters`)
   const demoInstallUrl = mode === 'demo' ? nonEmpty(env.DEMO_INSTALL_URL) : null
   if (demoInstallUrl !== null && !isHttpUrl(demoInstallUrl)) throw new ConfigError('DEMO_INSTALL_URL must be an http:// or https:// address')
+  const capacityRaw = mode === 'demo' ? nonEmpty(env.DEMO_CAPACITY) : null
+  const demoCapacity = capacityRaw === null ? DEFAULT_DEMO_CAPACITY : /^\d+$/.test(capacityRaw) ? Number(capacityRaw) : NaN
+  if (!(demoCapacity >= 1 && demoCapacity <= MAX_DEMO_CAPACITY)) throw new ConfigError(`DEMO_CAPACITY must be a whole number from 1 to ${MAX_DEMO_CAPACITY}`)
   const sessionSecret = nonEmpty(env.SESSION_SECRET)
   if (sessionSecret && sessionSecret.length < MIN_SESSION_SECRET) {
     throw new ConfigError(`SESSION_SECRET must be at least ${MIN_SESSION_SECRET} characters (or unset it to generate DATA_DIR/session.key)`)
@@ -129,6 +136,7 @@ export function loadConfig(env: Record<string, string | undefined>, { defaultDat
     authMode: mode,
     demoPassword,
     demoInstallUrl,
+    demoCapacity,
     sessionSecret,
     dataDir: path.resolve(cwd, nonEmpty(env.DATA_DIR) ?? defaultDataDir),
     schemaFile: path.resolve(cwd, nonEmpty(env.SCHEMA_FILE) ?? 'schema.sql'),

@@ -153,9 +153,17 @@ describe('demo mode', () => {
     }
   })
 
+  it('takes DEMO_CAPACITY from 1 to 1000, 15 when unset', () => {
+    expect(loadConfig({ AUTH_MODE: 'demo' }).demoCapacity).toBe(15)
+    expect(loadConfig({ AUTH_MODE: 'demo', DEMO_CAPACITY: ' 200 ' }).demoCapacity).toBe(200)
+    for (const DEMO_CAPACITY of ['0', '1001', '-5', '1e3', '12.5', 'many']) {
+      expect(() => loadConfig({ AUTH_MODE: 'demo', DEMO_CAPACITY }), DEMO_CAPACITY).toThrow(/DEMO_CAPACITY/)
+    }
+  })
+
   it('ignores the demo variables outside demo mode', () => {
-    const env = { DEMO_PASSWORD: 'short', DEMO_INSTALL_URL: 'javascript:alert(1)' }
-    expect(loadConfig(env)).toMatchObject({ demoPassword: null, demoInstallUrl: null })
+    const env = { DEMO_PASSWORD: 'short', DEMO_INSTALL_URL: 'javascript:alert(1)', DEMO_CAPACITY: 'many' }
+    expect(loadConfig(env)).toMatchObject({ demoPassword: null, demoInstallUrl: null, demoCapacity: 15 })
   })
 })
 
