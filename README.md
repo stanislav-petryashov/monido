@@ -79,7 +79,7 @@ How Monido compares with Kubera, the closest hosted net worth tracker, and with 
 | Investment performance | Partial: yearly return per account, no live prices | ✓ IRR | ✗ | ✓ live prices, benchmarks |
 | Loans and early repayment | ✓ schedules, early payments compared | Partial: debts, Fast Forward scenarios | Partial: balances | Partial: liabilities |
 | Real estate | ✓ valuations, equity | ✓ valued by address | Partial: an off-budget account | Partial: a manual asset |
-| Financial-health indicators | ✓ with thresholds and formulas | ? | ✗ | Partial: portfolio risk rules, emergency fund |
+| Financial-health indicators | ✓ with thresholds and formulas | ✗ trends (Recap), projections (Fast Forward) | ✗ | Partial: portfolio risk rules, emergency fund |
 | AI assistant | Optional: your own Claude, family vote in Telegram | ✓ Claude, ChatGPT, Grok | ✗ community MCP servers only | ✓ MCP, experimental |
 | Import and export | ✓ CSV export, history import, statements through Claude | ✓ file import, spreadsheet export | ✓ QIF, OFX, QFX, CAMT.053, CSV; export | ✓ activities |
 | Mobile | Installable web app (PWA) | Installable web app (PWA) | Installable web app (PWA); iOS app in beta | Installable web app (PWA) |
