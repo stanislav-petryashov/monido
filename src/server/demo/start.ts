@@ -44,7 +44,7 @@ export async function startDemoServer(base: AppConfig, { tickMs = 60_000 }: Demo
     return Object.fromEntries(LANGUAGES.map(family => [family, buildTemplate({ dir, schemaFile: config.schemaFile, today, family })])) as Record<Language, string>
   }
   let templates = build()
-  const pool = createSandboxPool({ dir, templatePath: language => templates[language], config })
+  const pool = createSandboxPool({ dir, templatePath: language => templates[language], config, capacity: config.demoCapacity })
   const app = createDemoApp({ config, pool, secret })
   mountStatic(app, config.clientDir)
 

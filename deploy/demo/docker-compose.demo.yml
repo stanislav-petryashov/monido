@@ -2,8 +2,8 @@ services:
   demo:
     image: ghcr.io/stanislav-petryashov/monido:${DEMO_TAG:?set DEMO_TAG to a published version, for example 1.4.0}
     restart: unless-stopped
-    cpus: 0.5
-    mem_limit: 512m
+    cpus: ${DEMO_CPUS:-0.5}
+    mem_limit: ${DEMO_MEM_LIMIT:-512m}
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -19,6 +19,7 @@ services:
       CLIENT_IP_HEADER: X-Forwarded-For
       DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-family}
       DEMO_INSTALL_URL: ${DEMO_INSTALL_URL:-https://github.com/stanislav-petryashov/monido}
+      DEMO_CAPACITY: ${DEMO_CAPACITY:-15}
     volumes:
       - demo-data:/data
 volumes:

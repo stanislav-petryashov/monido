@@ -203,7 +203,7 @@ The demo is not indexed: every answer carries `X-Robots-Tag: noindex, nofollow`,
 ### One-time host setup
 
 1. Install Docker, Docker Compose 2.24+ and Caddy on the host. Caddy runs as a host service, outside Compose. On the host make a folder (for example `family-finance-demo`) and copy `deploy/demo/docker-compose.demo.yml` and `deploy/demo/demo-update.sh` from the repository into it (`chmod +x demo-update.sh`).
-2. Create `.env` next to them. Compose reads it for the variables of the file: `DEMO_PASSWORD` (default `demo-family`, shown on the sign-in screen), `DEMO_INSTALL_URL` (where "Install it yourself" leads; default the repository) and `APP_URL` (the demo's public address, for example `https://demo.example.com`; required: compose refuses to start without it).
+2. Create `.env` next to them. Compose reads it for the variables of the file: `DEMO_PASSWORD` (default `demo-family`, shown on the sign-in screen), `DEMO_INSTALL_URL` (where "Install it yourself" leads; default the repository), `DEMO_CAPACITY` (visitors' copies at once, default 15), `DEMO_MEM_LIMIT` and `DEMO_CPUS` (the container's limits, default `512m` and `0.5`; raise them with the capacity) and `APP_URL` (the demo's public address, for example `https://demo.example.com`; required: compose refuses to start without it).
 3. Start it: `DEMO_TAG=1.4.0 docker compose -f docker-compose.demo.yml up -d` (the released version, without the `v`; see [Image tags](#image-tags)).
 4. Check: `curl http://127.0.0.1:8080/api/health` → `{"ok":true}`.
 

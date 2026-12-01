@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DEMO_CAPACITY` sets how many visitors the public demo serves at once (15 by default); the demo compose file also takes `DEMO_MEM_LIMIT` and `DEMO_CPUS`.
+
 ## [1.15.0] - 2026-11-21
 
 ### Changed
