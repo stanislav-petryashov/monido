@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-01
+
 ### Added
 
 - `DEMO_CAPACITY` sets how many visitors the public demo serves at once (15 by default); the demo compose file also takes `DEMO_MEM_LIMIT` and `DEMO_CPUS`.
+
+### Fixed
+
+- Privacy mode hides the asset composition bar on Overview, so its markup no longer carries balances.
+- The emergency fund and the loan payments to income keep two decimals when small, so a value just above zero no longer shows as 0.
 
 ## [1.15.0] - 2026-11-21
 
@@ -387,7 +394,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/stanislav-petryashov/monido/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/stanislav-petryashov/monido/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/stanislav-petryashov/monido/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/stanislav-petryashov/monido/compare/v1.12.0...v1.13.0
