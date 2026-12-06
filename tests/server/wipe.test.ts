@@ -31,6 +31,7 @@ function familyDb(): TestDb {
   db.sqlite.exec(`
     INSERT INTO availability_assessments VALUES ('2031-09', 'Old bank', '', 'USD', 100, 1, 20, 0, 0);
     UPDATE app_settings SET value = 'EUR' WHERE key = 'currency';
+    DELETE FROM app_settings WHERE key = 'test_users';
     UPDATE currencies SET inflation = (code = 'EUR');
     UPDATE app_settings SET value = 'ru-RU' WHERE key = 'language';
     UPDATE reminder_settings SET enabled = 1, chat_id = '42', chat_title = 'Family chat';
@@ -115,6 +116,24 @@ describe('wipeFamilyData', () => {
     await wipeFamilyData(db, ACTOR, NOW)
     expect(rows(db, 'users')).toEqual(users)
     expect(db.sqlite.prepare('SELECT name FROM members ORDER BY name').all()).toEqual([{ name: 'Annika' }, { name: 'Ryan' }])
+  })
+
+  it('removes the fictional users of loaded test data with their members, but not one the family made its own', async () => {
+    const db = createTestDb()
+    writeFamily(db.sqlite, buildFamily({ today: '2031-10-19' }))
+    const [first, second] = rows(db, 'users')
+    await wipeFamilyData(db, ACTOR, NOW)
+    expect(rows(db, 'users')).toEqual([])
+    expect(rows(db, 'members')).toEqual([])
+    expect(rows(db, 'app_settings').map(r => r.key)).not.toContain('test_users')
+
+    writeFamily(db.sqlite, buildFamily({ today: '2031-10-19' }))
+    db.sqlite.prepare("UPDATE users SET telegram_id = '7' WHERE member = ?").run(first!.member)
+    db.sqlite.prepare("UPDATE members SET name = 'Mine' WHERE name = ?").run(second!.member)
+    db.sqlite.prepare("UPDATE users SET member = 'Mine' WHERE member = ?").run(second!.member)
+    await wipeFamilyData(db, ACTOR, NOW)
+    expect(db.sqlite.prepare('SELECT name FROM members ORDER BY name').all().map(r => r.name)).toEqual(['Mine', first!.member].sort())
+    expect(rows(db, 'users')).toHaveLength(2)
   })
 
   it('keeps the family currency row', async () => {
