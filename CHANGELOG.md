@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- "Delete all family data" after "Load test data" also removes the two fictional users, so their names no longer stay in the setup wizard as members that cannot be deleted. Test data loaded before this version is not marked: remove those users in "Settings → Family and access" first.
+
 ## [1.16.0] - 2026-12-01
 
 ### Added

@@ -31,7 +31,8 @@ const TABLES: Record<keyof DemoFamily, string> = {
 export const LOAD_KEEP = ['schema_migrations', 'app_settings', 'reminder_settings', 'advisor_settings'] as const
 
 /**
- * Inserts the rows of `family` into the open transaction of `sqlite`; the tables are expected empty.
+ * Inserts the rows of `family` into the open transaction of `sqlite`; the tables are expected empty. Its users are noted
+ * in app_settings (`test_users`), so a later wipe removes the fictional people and leaves the family's own.
  */
 export function insertFamily(sqlite: DatabaseSync, family: DemoFamily): void {
   for (const [field, table] of Object.entries(TABLES) as [keyof DemoFamily, string][]) {
@@ -41,6 +42,7 @@ export function insertFamily(sqlite: DatabaseSync, family: DemoFamily): void {
       sqlite.prepare(`INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`).run(...values)
     }
   }
+  sqlite.exec("INSERT OR REPLACE INTO app_settings (key, value) SELECT 'test_users', json_group_array(json_object('id', id, 'member', member)) FROM users")
 }
 
 /**
