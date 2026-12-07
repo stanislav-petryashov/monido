@@ -39,6 +39,16 @@ describe('Month-close wizard: loan payments', () => {
     expect(add.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('with no accounts yet, adding them is the one primary button', async () => {
+    stubState({ ...ready, rows: [], totals: [], loanPayments: [] })
+    renderScreen()
+    const add = await screen.findByRole('button', { name: 'Add accounts' })
+    expect(add).toHaveClass('btn--primary')
+    expect(screen.queryByRole('button', { name: '+ Account' })).toBeNull()
+    fireEvent.click(add)
+    expect(screen.queryByRole('button', { name: 'Add accounts' })).toBeNull()
+  })
+
   it('has no block and no hint without loans', async () => {
     stubState({ ...ready, loanPayments: [] })
     renderScreen()

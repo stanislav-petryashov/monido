@@ -550,7 +550,11 @@ export function MonthCloseView() {
           )}
 
           {rows.length === 0 ? (
-            <div className="empty">{t('data.close.addFirst', { month: fmtMonth(month) })}</div>
+            <div className="empty">
+              <p className="mb-2">{t('data.close.addFirst', { month: fmtMonth(month) })}</p>
+              {/* nothing to close yet, so adding the accounts is the screen's one main action */}
+              {canEdit && !adding && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
+            </div>
           ) : (
             owners.map(member => (
               <CloseOwnerGroup key={member} member={member} members={order} month={month} flows={m.flows}>
@@ -567,7 +571,7 @@ export function MonthCloseView() {
               onDirtyChange={onAccountDirty} beforeCancel={accountDirty ? confirmDiscard : undefined}
               busy={alloc.transitioning || m.closing || m.reopening}
             />
-          ) : (
+          ) : rows.length === 0 ? null : (
             <div className="admin-toolbar admin-toolbar--tight">
               <button className="btn btn--ghost" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
             </div>
