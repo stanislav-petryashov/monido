@@ -1037,7 +1037,7 @@
     },
     "real_estate": {
       "title": "Real estate",
-      "add": "+ Property",
+      "add": "Add property",
       "added": "Property added",
       "saved": "Property saved",
       "deleted": "Property deleted",
@@ -1058,8 +1058,8 @@
         "target_date": "By month"
       },
       "isFire": "This is the financial-independence goal",
-      "add": "+ Goal",
-      "empty": "Add your first goal: “+ Goal”.",
+      "add": "Add goal",
+      "empty": "Add your first goal.",
       "todoShort": "Goals are short by {{gap}} a month"
     },
     "health": {

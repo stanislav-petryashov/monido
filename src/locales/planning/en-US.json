@@ -134,7 +134,7 @@
     "findingNoMonths_one": "{{count}} goal · {{need}} a month makes its deadline. Whether you make it is unknown until the first month with income and expenses is closed.",
     "findingNoMonths_other": "{{count}} goals · {{need}} a month makes their deadlines. Whether you make them is unknown until the first month with income and expenses is closed.",
     "findingNone": "No goals yet.",
-    "add": "Goal",
+    "add": "Add goal",
     "back": "Goals",
     "list": {
       "label": "Goals",

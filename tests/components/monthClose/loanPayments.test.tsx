@@ -31,11 +31,11 @@ describe('Month-close wizard: loan payments', () => {
     expect(within(section).queryByRole('columnheader', { name: 'Loan payments' })).toBeNull()
   })
 
-  it('“+ Account” stays right under the accounts table, before the loan block', async () => {
+  it('“Add account” stays right under the accounts table, before the loan block', async () => {
     stubState(ready)
     renderScreen()
     const heading = await screen.findByRole('heading', { name: 'Loan payments' })
-    const add = screen.getByRole('button', { name: '+ Account' })
+    const add = screen.getByRole('button', { name: 'Add account' })
     expect(add.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
@@ -44,7 +44,7 @@ describe('Month-close wizard: loan payments', () => {
     renderScreen()
     const add = await screen.findByRole('button', { name: 'Add accounts' })
     expect(add).toHaveClass('btn--primary')
-    expect(screen.queryByRole('button', { name: '+ Account' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add account' })).toBeNull()
     fireEvent.click(add)
     expect(screen.queryByRole('button', { name: 'Add accounts' })).toBeNull()
   })

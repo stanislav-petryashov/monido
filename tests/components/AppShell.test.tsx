@@ -100,7 +100,7 @@ describe('AppShell', () => {
     renderWithSnapshot(<AppShell />, makeSnapshot(), { notify: true })
     expect(await screen.findByRole('heading', { level: 1, name: 'Accounts' })).toBeInTheDocument()
     expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts · $19,268 on June 2031 · 10.4% of assets')
-    const add = await screen.findByRole('button', { name: '+ Account' })
+    const add = await screen.findByRole('button', { name: 'Add account' })
     expect(add.closest('.title-row')).not.toBeNull()
     expect(document.querySelectorAll('.page-action-slot')).toHaveLength(1)
     fireEvent.click(add)

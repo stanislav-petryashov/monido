@@ -129,7 +129,7 @@
     "finding": "你每月储蓄{{saving}}（{{months}}的平均值）；目标需要{{need}}才能按期完成。{{count}}个目标中有{{onTime}}个按期。",
     "findingOff_other": "{{count}}个目标 · 每月{{need}}可按期完成。能否完成未知：未跟踪收入和支出。",
     "findingNone": "还没有目标。",
-    "add": "目标",
+    "add": "添加目标",
     "back": "目标",
     "list": {
       "label": "目标",

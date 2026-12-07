@@ -132,7 +132,7 @@
     "findingOff_one": "{{count}} Ziel · mit {{need}} pro Monat hält es seine Frist. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "findingOff_other": "{{count}} Ziele · mit {{need}} pro Monat halten sie ihre Fristen. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "findingNone": "Noch keine Ziele.",
-    "add": "Ziel",
+    "add": "Ziel hinzufügen",
     "back": "Ziele",
     "list": {
       "label": "Ziele",

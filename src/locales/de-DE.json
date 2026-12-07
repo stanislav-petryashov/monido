@@ -1033,7 +1033,7 @@
     },
     "real_estate": {
       "title": "Immobilien",
-      "add": "+ Immobilie",
+      "add": "Immobilie hinzufügen",
       "added": "Immobilie hinzugefügt",
       "saved": "Immobilie gespeichert",
       "deleted": "Immobilie gelöscht",
@@ -1054,8 +1054,8 @@
         "target_date": "Bis Monat"
       },
       "isFire": "Dies ist das Ziel der finanziellen Unabhängigkeit",
-      "add": "+ Ziel",
-      "empty": "Legen Sie Ihr erstes Ziel an: „+ Ziel“.",
+      "add": "Ziel hinzufügen",
+      "empty": "Legen Sie Ihr erstes Ziel an.",
       "todoShort": "Den Zielen fehlen {{gap}} pro Monat"
     },
     "health": {

@@ -135,7 +135,7 @@
     "findingOff_many": "{{count}} objectifs · {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
     "findingOff_other": "{{count}} objectifs · {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
     "findingNone": "Aucun objectif pour l’instant.",
-    "add": "Objectif",
+    "add": "Ajouter un objectif",
     "back": "Objectifs",
     "list": {
       "label": "Objectifs",

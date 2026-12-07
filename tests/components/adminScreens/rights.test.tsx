@@ -21,7 +21,7 @@ describe('Rights in the screens', () => {
     setAuth({ me: me(false, false) })
     renderPage(<DataPage screen={AccountsView} />)
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '+ Account' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add account' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
     expect(screen.queryByRole('button', { name: /^Correct/ })).toBeNull()

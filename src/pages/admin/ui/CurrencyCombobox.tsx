@@ -24,7 +24,7 @@ interface CurrencyComboboxProps {
  * typed three-letter code the list does not have; three letters that are a name ("yen", "won") are not a code to add —
  * Enter marks the first match instead, a second Enter picks it. Escape and a click outside close the list. A text that
  * finds nothing and is not a code says so in the hint and, once the field is left, in the error. One add at a time: while
- * one is being written, Enter, "+ Add" and the list do nothing.
+ * one is being written, Enter, "Add" and the list do nothing.
  */
 export function CurrencyCombobox({ label, inputLabel, exclude, onPick }: CurrencyComboboxProps) {
   const { t, i18n } = useTranslation()

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '../../components/ui/Link'
 import { setParam } from './address'
 
-/** No goals yet: what a goal is and what the page will show, «+ Goal» for someone who may edit, and «Ask the Advisor» where it is */
+/** No goals yet: what a goal is and what the page will show, «Add goal» for someone who may edit, and «Ask the Advisor» where it is */
 export function EmptyGoals({ canEdit, ask }: { canEdit: boolean; ask: boolean }) {
   const { t } = useTranslation()
   return (

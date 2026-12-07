@@ -133,10 +133,10 @@ describe('Loans screen', () => {
     expect(screen.getByText(/Loan balances, interest and payoff amounts/).closest('.admin-panel')).not.toHaveTextContent(/24,000/)
   })
 
-  it('the header\'s “+ Loan” is a secondary button: the violet fill is for commit actions', async () => {
+  it('the header\'s “Add loan” is a secondary button: the violet fill is for commit actions', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    const add = await within(header()).findByRole('button', { name: '+ Loan' })
+    const add = await within(header()).findByRole('button', { name: 'Add loan' })
     expect(add).toHaveClass('btn--ghost')
     expect(add).not.toHaveClass('btn--primary')
   })
@@ -186,10 +186,10 @@ describe('Loans screen', () => {
     expect(within(screen.getByRole('list', { name: 'Loan details' })).getByText('Closed 06/02/2025')).toBeInTheDocument()
   })
 
-  it('offers “+ Loan” in the header, «Early payment» as the one primary and the loan actions behind «···»', async () => {
+  it('offers “Add loan” in the header, «Early payment» as the one primary and the loan actions behind «···»', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    expect(await within(header()).findByRole('button', { name: '+ Loan' })).toBeInTheDocument()
+    expect(await within(header()).findByRole('button', { name: 'Add loan' })).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: 'Early payment' })).toHaveClass('btn--primary')
     expect(document.querySelectorAll('.btn--primary')).toHaveLength(1)
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
@@ -200,7 +200,7 @@ describe('Loans screen', () => {
   it('labels every field of the new-loan form', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     expect(within(dialog).getByLabelText('Name')).toBeInTheDocument()
     expect(within(dialog).getByLabelText('Rate (%)')).toBeInTheDocument()
@@ -213,7 +213,7 @@ describe('Loans screen', () => {
   it('does not send an unreadable loan amount, and reads a grouped one', async () => {
     const fetchMock = stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     const posts = () => sent(fetchMock, 'POST')
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Boat loan' } })
@@ -233,7 +233,7 @@ describe('Loans screen', () => {
     const fetchMock = stubLoans()
     renderPage(<DataPage screen={LoansView} />)
     const writes = () => sent(fetchMock, ['POST', 'PUT'])
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: '   ' } })
     fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '10000' } })
@@ -255,7 +255,7 @@ describe('Loans screen', () => {
     const fetchMock = stubLoans()
     renderPage(<DataPage screen={LoansView} />)
     const writes = () => sent(fetchMock, ['POST', 'PUT'])
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Mortgage' } })
     fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '100000' } })
@@ -314,7 +314,7 @@ describe('Loans screen', () => {
       members: [{ rowid: 1, name: 'Robin' }, { rowid: 2, name: 'Noa' }],
     })
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     await waitFor(() => expect(within(screen.getByRole('radiogroup', { name: 'Currency' })).getByRole('radio', { name: 'EUR' })).toBeChecked())
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Boat loan' } })
@@ -337,7 +337,7 @@ describe('Loans screen', () => {
       members: [{ rowid: 1, name: 'Noa' }],
     })
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     await waitFor(() => expect(within(screen.getByRole('radiogroup', { name: 'Currency' })).getByRole('radio', { name: 'USD' })).toBeChecked())
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Boat loan' } })
@@ -506,7 +506,7 @@ describe('Loans screen', () => {
   it('fills the monthly payment rounded to cents, so the form can be saved', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '10001' } })
     fireEvent.change(within(dialog).getByLabelText(/^Rate/), { target: { value: '0' } })
@@ -518,7 +518,7 @@ describe('Loans screen', () => {
   it.each([['6.125', '2,430.44'], ['3,875', '1,880.95'], ['3.875', '1,880.95']])('reads a rate of %j with three decimals as a rate, not as thousands', async (rate, payment) => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '400000' } })
     fireEvent.change(within(dialog).getByLabelText(/^Rate/), { target: { value: rate } })
@@ -541,7 +541,7 @@ describe('Loans screen', () => {
     const open = async () => {
       stubLoans()
       renderPage(<DataPage screen={LoansView} />)
-      fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+      fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
       return screen.getByRole('dialog', { name: 'New loan' })
     }
     const type = (dialog: HTMLElement, name: RegExp, value: string) => fireEvent.change(within(dialog).getByRole('textbox', { name }), { target: { value } })
@@ -592,7 +592,7 @@ describe('Loans screen', () => {
     it('takes the term in years or in months and stores months', async () => {
       const fetchMock = stubLoans()
       renderPage(<DataPage screen={LoansView} />)
-      fireEvent.click(await within(header()).findByRole('button', { name: '+ Loan' }))
+      fireEvent.click(await within(header()).findByRole('button', { name: 'Add loan' }))
       const dialog = screen.getByRole('dialog', { name: 'New loan' })
       const unit = within(dialog).getByRole('radiogroup', { name: 'Years or months' })
       expect(within(unit).getByRole('radio', { name: 'Years' })).toBeChecked()
@@ -874,7 +874,7 @@ describe('Empty screens say what to do next', () => {
   it('loans', async () => {
     stubApi()
     renderPage(<DataPage screen={LoansView} />)
-    expect(await screen.findByText('Add your first loan: “+ Loan”.')).toBeInTheDocument()
+    expect(await screen.findByText('Add your first loan.')).toBeInTheDocument()
     expect(screen.queryByText(/from the list on the left/)).toBeNull()
   })
 })
@@ -1319,7 +1319,7 @@ describe('the collateral field of the loan form', () => {
   it('is offered in the new-loan form too', async () => {
     stubApi({ loans: [mortgage], loan_early_payments: [], real_estate: estate })
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await screen.findByRole('button', { name: '+ Loan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add loan' }))
     expect(await within(screen.getByRole('dialog')).findByRole('radio', { name: 'House' })).toBeInTheDocument()
   })
 

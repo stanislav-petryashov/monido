@@ -1055,7 +1055,7 @@
     },
     "real_estate": {
       "title": "Imóveis",
-      "add": "+ Imóvel",
+      "add": "Adicionar imóvel",
       "added": "Imóvel adicionado",
       "saved": "Imóvel salvo",
       "deleted": "Imóvel excluído",
@@ -1077,8 +1077,8 @@
         "target_date": "Até o mês"
       },
       "isFire": "Esta é a meta de independência financeira",
-      "add": "+ Meta",
-      "empty": "Adicione sua primeira meta: “+ Meta”.",
+      "add": "Adicionar meta",
+      "empty": "Adicione sua primeira meta.",
       "todoShort": "Faltam {{gap}} por mês para as metas"
     },
     "health": {

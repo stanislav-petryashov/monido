@@ -135,7 +135,7 @@
     "findingOff_many": "{{count}} objetivos · {{need}} al mes cumplen sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
     "findingOff_other": "{{count}} objetivos · {{need}} al mes cumple sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
     "findingNone": "Aún no hay objetivos.",
-    "add": "Objetivo",
+    "add": "Añadir objetivo",
     "back": "Objetivos",
     "list": {
       "label": "Objetivos",
