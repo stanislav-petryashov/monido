@@ -115,7 +115,63 @@ describe('Overview', () => {
     expect(screen.queryByRole('link', { name: 'Import your history' })).toBeNull()
   })
 
+  describe('the first accounts offer on an empty history', () => {
+    const editor = (edit: boolean) => setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit, vote: true, manage: false } }, setup: 'done' })
+    const title = () => screen.queryByRole('heading', { name: 'Add your accounts to see your net worth' })
+    const sentence = () => screen.queryByText('Enter account balances in Close month')
+
+    it('offers Close month to a person who can edit', () => {
+      editor(true)
+      renderPage(<Overview />, emptySnapshot())
+      expect(title()).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Add accounts' })).toHaveAttribute('href', '/close')
+      expect(screen.getByRole('button', { name: "Don't show again" })).toBeInTheDocument()
+      expect(sentence()).toBeNull()
+    })
+
+    it('hiding the offer keeps it hidden', () => {
+      editor(true)
+      const first = renderPage(<Overview />, emptySnapshot())
+      fireEvent.click(screen.getByRole('button', { name: "Don't show again" }))
+      expect(title()).toBeNull()
+      expect(sentence()).toBeInTheDocument()
+      first.unmount()
+      renderPage(<Overview />, emptySnapshot())
+      expect(title()).toBeNull()
+    })
+
+    it('blocked storage: hides until reload, no error', () => {
+      editor(true)
+      const blocked = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
+      renderPage(<Overview />, emptySnapshot())
+      fireEvent.click(screen.getByRole('button', { name: "Don't show again" }))
+      expect(title()).toBeNull()
+      blocked.mockRestore()
+    })
+
+    it('no edit right: the sentence only', () => {
+      editor(false)
+      renderPage(<Overview />, emptySnapshot())
+      expect(title()).toBeNull()
+      expect(sentence()).toBeInTheDocument()
+    })
+
+    it('with history: no offer', () => {
+      editor(true)
+      renderPage(<Overview />, demo())
+      expect(title()).toBeNull()
+    })
+
+    it('a skipped setup comes first: its notice, not the offer', () => {
+      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: true } }, setup: 'skipped' })
+      renderPage(<Overview />, emptySnapshot())
+      expect(title()).toBeNull()
+      expect(screen.getByRole('link', { name: 'Open the setup' })).toBeInTheDocument()
+    })
+  })
+
   it('explains what to do on an empty database', () => {
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, vote: true, manage: false } } })
     const { container } = renderPage(<Overview />, emptySnapshot())
     expect(screen.getByText('Enter account balances in Close month')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).toBeNull()
