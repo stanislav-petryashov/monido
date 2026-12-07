@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { fmtCurrency, fmtDayNumeric, fmtMonthYear, fmtNum, fmtPct } from '../../../../lib/formatters'
+import { fmtCurrency, fmtDayNumeric, fmtMonthYear, fmtPct } from '../../../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../../../lib/privacy'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { EndsTimeline } from './EndsTimeline'
@@ -86,7 +86,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           <OwnerAvatar member={l.member} members={members} />
           <span className="record-row__name">{l.name}</span>
           <span className="record-row__bal num">{l.balance === null ? '' : money(l.balance, l.currency)}</span>
-          <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: `${fmtNum(l.rate, 2)}%` })}</span>
+          <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: fmtPct(l.rate, { digits: 2 }) })}</span>
           <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: cents(l.payment, l.currency) }) : ''}</span>
           <span className="ln-row__end">{[
             l.closed !== null && (l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')),
