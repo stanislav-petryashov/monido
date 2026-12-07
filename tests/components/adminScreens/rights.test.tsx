@@ -3,7 +3,7 @@ import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
 import { JournalView } from '../../../src/pages/admin/JournalView'
 import { ParametersView } from '../../../src/pages/admin/ParametersView'
-import { stubApi } from '../../helpers/http'
+import { jsonResponse, stubApi } from '../../helpers/http'
 import { renderAdmin as renderPage } from '../../helpers/render'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 
@@ -27,6 +27,15 @@ describe('Rights in the screens', () => {
     expect(screen.queryByRole('button', { name: /^Correct/ })).toBeNull()
     expect((await screen.findAllByText('Brisaluna Bank')).length).toBeGreaterThan(0)
     expect(screen.queryByRole('button', { name: 'Account actions' })).toBeNull()
+  })
+
+  it('a viewer is not offered Close month before the first close', async () => {
+    stubApi({ assets, members: [{ rowid: 1, name: 'Robin' }] }, { answer: { '/api/month-close': () => jsonResponse({ lastClosed: null }) } })
+    setAuth({ me: me(false, false) })
+    renderPage(<DataPage screen={AccountsView} />)
+    expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
+    expect((await screen.findAllByText('Brisaluna Bank')).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('link', { name: 'Add accounts' })).toBeNull()
   })
 
   it('a viewer has no Revert in the journal', async () => {

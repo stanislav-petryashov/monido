@@ -70,7 +70,6 @@
       "showFewer": "Die letzten {{count}} Monate anzeigen",
       "pick": "Wählen Sie ein Konto aus der Liste",
       "addFirst": "Legen Sie Ihr erstes Konto an: „+ Konto“.",
-      "firstInWizard": "Das erste Konto wird im Assistenten „Monat abschließen“ angelegt",
       "memberRequired": "Wählen Sie einen Inhaber",
       "needFields": "Geben Sie Name, Inhaber und Währung ein",
       "needBalance": "Geben Sie den Saldo ein: Ein leeres Feld wird nicht als null gespeichert",
