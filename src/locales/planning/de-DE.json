@@ -60,7 +60,6 @@
     "sameAs": "gleich wie {{month}}",
     "wasIn": "{{month}} waren es {{amount}}",
     "confirmMonth": "{{month}} bestätigen",
-    "loading": "Bestätigungen werden geladen…",
     "loadError": "Bestätigungen konnten nicht geladen werden.",
     "missingBalances": "Erwartete Kontosalden fehlen. Das verfügbare Geld bleibt unbekannt, bis die Salden abgeglichen sind.",
     "history": "Gespeicherte Bestätigungen prüfen",

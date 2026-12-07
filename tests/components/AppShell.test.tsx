@@ -7,6 +7,7 @@ import { setAuth, resetAuth } from '../../src/lib/authState'
 import { jsonResponse } from '../helpers/http'
 import { renderWithSnapshot, testClient } from '../helpers/render'
 import { makeSnapshot } from '../helpers/snapshot'
+import { headerAction } from '../helpers/adminScreens'
 
 // route titles belong to the route table (and to the modules); the tests read them from there
 const title = (path: string) => t(path === '/settings/general' ? 'ux.settingsGeneral' : routesFor({ demo: false }).find(r => r.path === path)!.title)
@@ -100,7 +101,7 @@ describe('AppShell', () => {
     renderWithSnapshot(<AppShell />, makeSnapshot(), { notify: true })
     expect(await screen.findByRole('heading', { level: 1, name: 'Accounts' })).toBeInTheDocument()
     expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts · $19,268 on June 2031 · 10.4% of assets')
-    const add = await screen.findByRole('button', { name: 'Add account' })
+    const add = await headerAction('Add account')
     expect(add.closest('.title-row')).not.toBeNull()
     expect(document.querySelectorAll('.page-action-slot')).toHaveLength(1)
     fireEvent.click(add)

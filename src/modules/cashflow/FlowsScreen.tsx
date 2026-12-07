@@ -10,6 +10,7 @@ import { useConfirm, useToast } from '../../lib/notifyState'
 import { useCan } from '../../lib/rights'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
 import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
@@ -83,6 +84,7 @@ export function FlowsScreen() {
       <ViewOnlyNote right="edit" />
 
       {/* the recurring job first: each month's accounts split by category; the catalog under it */}
+      {!data && spending.isPending && <Loading className="empty" />}
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
       {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
