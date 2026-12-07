@@ -37,9 +37,9 @@ describe('BalanceCard', () => {
     expect(pointsOf(container.querySelector('.wchart__past')!)).toHaveLength(36)
   })
 
-  it('draws last year dashed only in the 12-month window with the checkbox on, inside the scale', () => {
+  it('draws last year dashed only in the 12-month window with the switch on, inside the scale', () => {
     const { container } = renderWithClient(<Card />)
-    const box = screen.getByRole('checkbox', { name: 'last year dashed' })
+    const box = screen.getByRole('switch', { name: 'last year dashed' })
     expect(box).toBeChecked()
     const ghost = container.querySelector('.wchart__ghost')!
     expect(pointsOf(ghost)).toHaveLength(12)
@@ -53,12 +53,12 @@ describe('BalanceCard', () => {
     expect(container.querySelector('.wchart__ghost')).not.toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'All time' }))
     expect(container.querySelector('.wchart__ghost')).toBeNull()
-    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.queryByRole('switch')).toBeNull()
   })
 
   it('offers no last year without a year before the window', () => {
     const { container } = renderWithClient(<Card balances={rising.slice(-12)} />)
-    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.queryByRole('switch')).toBeNull()
     expect(container.querySelector('.wchart__ghost')).toBeNull()
   })
 

@@ -11,6 +11,7 @@ import { useCan } from '../../lib/rights'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
 import { Loading } from '../../components/ui/Loading'
+import { Switch } from '../../components/ui/Switch'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
 import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
@@ -188,8 +189,8 @@ function CategoryDialog({ target, onSave, onCancel }: {
             </Field>
             <div>
               <label className="switch-field">
-                <input type="checkbox" className="admin-cb" checked={form.oneOff} onChange={e => patch({ oneOff: e.target.checked })} />
-                {t(`${F}.categories.oneOffLabel`)}
+                <Switch checked={form.oneOff} label={t(`${F}.categories.oneOffLabel`)} onChange={oneOff => patch({ oneOff })} />
+                <span>{t(`${F}.categories.oneOffLabel`)}</span>
               </label>
               <p className="field__hint">{t(`${F}.categories.oneOffHint`)}</p>
             </div>

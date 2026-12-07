@@ -41,7 +41,6 @@
 .acc-card__hd .card-hd { margin-bottom: 0; }
 .acc-card__meta { color: var(--text-3); font-size: var(--fs-sm); }
 .acc-card__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
-.acc-check { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text-2); font-size: var(--fs-sm); }
 
 /* the month heatmap: a year column, then 12 month columns; the tint is the change, its step the size */
 .acc-heat { display: grid; grid-template-columns: 44px repeat(12, minmax(0, 1fr)); align-items: center; gap: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }

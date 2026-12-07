@@ -54,7 +54,6 @@
   display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
   border: 0; border-radius: var(--r-control); background: var(--paper); color: var(--text-1); cursor: pointer;
 }
-.admin-cb { width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary); }
 .field { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
 /* Label: above the field, the row counter by the block title, the note in the panel header */
 /* a field's label is a step darker than a note: it names what to type */
@@ -444,7 +443,7 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .close-progress__intro, .close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
 @media (pointer: coarse) {
-  .th-sort, label:has(> .admin-cb) { min-height: 44px; }
+  .th-sort { min-height: 44px; }
   :is(.form-actions--fields, .tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
   .close-segs:has(> button) { height: 44px; overflow-x: auto; align-items: stretch; }
   button.close-seg { flex: 1 0 44px; min-width: 44px; height: 44px; background: transparent; }
