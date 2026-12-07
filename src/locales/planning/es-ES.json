@@ -62,7 +62,6 @@
     "sameAs": "lo mismo que {{month}}",
     "wasIn": "{{month}} era {{amount}}",
     "confirmMonth": "Confirmar {{month}}",
-    "loading": "Cargando confirmaciones…",
     "loadError": "No se han podido cargar las confirmaciones.",
     "missingBalances": "Faltan saldos de cuentas esperados. Los fondos disponibles seguirán siendo desconocidos hasta que se cuadren los saldos.",
     "history": "Revisar las confirmaciones guardadas",

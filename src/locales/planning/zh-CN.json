@@ -58,7 +58,6 @@
     "sameAs": "与{{month}}相同",
     "wasIn": "{{month}}为{{amount}}",
     "confirmMonth": "确认{{month}}",
-    "loading": "正在加载确认信息…",
     "loadError": "无法加载确认信息。",
     "missingBalances": "缺少预期的账户余额。在余额核对之前，可用资金仍未知。",
     "history": "查看已保存的确认",

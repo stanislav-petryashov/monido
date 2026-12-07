@@ -37,6 +37,8 @@ import { PageAction } from './ui/PageAction'
 import type { MenuItem } from './ui/RowMenu'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
+import { LoadingScreen } from './ui/LoadingScreen'
 
 const LOANS = tableQuery<LoanRow>('loans')
 const PAYMENTS = tableQuery<StoredPayment>('loan_early_payments')
@@ -427,7 +429,7 @@ export function LoansView() {
       ) : (
         <div className="empty record-empty">{loans.length > 0 ? t('data.loans.pick') : t('data.loans.addFirst')}</div>
       )}
-    </div> : null}
+    </div> : loanRows.query.isError ? null : canEdit ? <LoadingScreen action={t('data.loans.add')} /> : <Loading className="empty" />}
     </>
   )
 }

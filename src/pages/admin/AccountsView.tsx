@@ -22,6 +22,8 @@ import { useConfirm, useToast } from '../../lib/notifyState'
 import { CLIENT_MODULES } from '../../modules/client'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
+import { LoadingScreen } from './ui/LoadingScreen'
 import { monthCloseQuery, tableQuery, useSnapshotWrite } from './adminQuery'
 import { useAdminRows } from './useAdminRows'
 import { useRecordSelection } from './useRecordSelection'
@@ -345,6 +347,7 @@ export function AccountsView() {
   return (
     <>
     <AdminReadNotice queries={[assets.query, wizard, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
+    {!(assets.query.data !== undefined && referencesSettled) && !assets.query.isError && (canEdit ? <LoadingScreen action={t('data.accounts.add')} /> : <Loading className="empty" />)}
     <div ref={containerRef} className={`admin-split acc-split${paneOpened && sel ? ' admin-split--detail' : ''}`}>
     {assets.query.data !== undefined && referencesSettled && <>
       <ViewOnlyNote right="edit" />

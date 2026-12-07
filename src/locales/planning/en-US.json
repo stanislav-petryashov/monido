@@ -60,7 +60,6 @@
     "sameAs": "the same {{month}}",
     "wasIn": "{{month}} it was {{amount}}",
     "confirmMonth": "Confirm {{month}}",
-    "loading": "Loading confirmations…",
     "loadError": "Could not load confirmations.",
     "missingBalances": "Expected account balances are missing. Available funds remain unknown until the balances are reconciled.",
     "history": "Review stored confirmations",
