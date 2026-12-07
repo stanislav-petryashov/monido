@@ -75,7 +75,7 @@ export function Overview() {
 
       {snapshot.history.length ? (
         <CapitalSummary snapshot={snapshot} owner={owner} setOwner={setOwner} preset={preset} setPreset={setPreset} />
-      ) : canEdit && !offerHidden && setup !== 'skipped' ? (
+      ) : canEdit && !offerHidden && !(setup === 'skipped' && canRunSetup) ? (
         <OverviewNotice title={t('pages.overview.firstAccounts')} text={t('pages.overview.firstAccountsText')} to="/close" cta={t('pages.overview.firstAccountsCta')}
           hide={{ label: t('pages.overview.hideOffer'), onHide: () => { writeItem('local', FIRST_ACCOUNTS_OFFER_KEY, 'hidden'); setOfferHidden(true) } }} />
       ) : <Card><p className="empty empty--tile">{t('pages.netWorth.empty')}</p></Card>}

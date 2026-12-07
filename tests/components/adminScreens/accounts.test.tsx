@@ -409,7 +409,9 @@ describe('Accounts screen and the closed months', () => {
   it('no accounts and no closed month: the empty state says where accounts come from', async () => {
     stubApi({ assets: [] }, { answer: { '/api/month-close': () => jsonResponse({ lastClosed: null }) } })
     renderPage(<DataPage screen={AccountsView} />)
-    expect(await screen.findByText('An account appears with its first balance. Add your accounts in “Close month”.')).toBeInTheDocument()
+    // in the list, which a phone shows too (the detail pane is hidden there), and only once
+    expect(await screen.findAllByText('An account appears with its first balance. Add your accounts in “Close month”.')).toHaveLength(1)
+    expect(screen.queryByText('Add your first account: “+ Account”.')).toBeNull()
   })
 
   it('close state still loading: no action yet', async () => {
@@ -417,7 +419,8 @@ describe('Accounts screen and the closed months', () => {
     const fetchMock = stubApi({ assets: [] }, { answer: { '/api/month-close': () => pending.promise } })
     renderPage(<DataPage screen={AccountsView} />)
     await waitFor(() => expect(sent(fetchMock).some(r => r.url === '/api/month-close')).toBe(true))
-    await screen.findByText('Add your first account: “+ Account”.')
+    await screen.findByText('No accounts yet')
+    expect(screen.queryByText('Add your first account: “+ Account”.')).toBeNull()
     expect(within(header()).queryByRole('link', { name: 'Add accounts' })).toBeNull()
     expect(within(header()).queryByRole('button', { name: '+ Account' })).toBeNull()
   })

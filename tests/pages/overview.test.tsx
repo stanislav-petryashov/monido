@@ -162,6 +162,12 @@ describe('Overview', () => {
       expect(title()).toBeNull()
     })
 
+    it('a skipped setup the person cannot run does not take the offer away', () => {
+      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: false } }, setup: 'skipped' })
+      renderPage(<Overview />, emptySnapshot())
+      expect(title()).toBeInTheDocument()
+    })
+
     it('a skipped setup comes first: its notice, not the offer', () => {
       setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: true } }, setup: 'skipped' })
       renderPage(<Overview />, emptySnapshot())

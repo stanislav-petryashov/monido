@@ -344,7 +344,7 @@ export function AccountsView() {
 
   return (
     <>
-    <AdminReadNotice queries={[assets.query, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
+    <AdminReadNotice queries={[assets.query, wizard, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
     <div ref={containerRef} className={`admin-split acc-split${paneOpened && sel ? ' admin-split--detail' : ''}`}>
     {assets.query.data !== undefined && referencesSettled && <>
       <ViewOnlyNote right="edit" />
@@ -376,7 +376,7 @@ export function AccountsView() {
         who={who}
         selected={sel ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
-        empty={t(needle ? 'data.accounts.noResults' : 'data.accounts.empty')}
+        empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
       />
 
       {sel && paneVisible ? (
@@ -456,7 +456,7 @@ export function AccountsView() {
             } />
         </div>
       ) : (
-        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : t(!firstClosePending ? 'data.accounts.addFirst' : 'data.accounts.firstHint')}</div>
+        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : wizard.isPending || firstClosePending ? null : t('data.accounts.addFirst')}</div>
       )}
     </>}
     </div>
