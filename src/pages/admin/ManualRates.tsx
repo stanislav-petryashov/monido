@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { IconPencil, IconTrash } from '@tabler/icons-react'
 import { apiSend } from '../../lib/api'
 import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
@@ -10,6 +9,7 @@ import { useAdminRows } from './useAdminRows'
 import { useSingleFlight } from './useSingleFlight'
 import { useToast } from '../../lib/notifyState'
 import { DateInput } from './ui/DateInput'
+import { RowMenu } from './ui/RowMenu'
 import { Field } from './ui/Field'
 import { NumberInput } from './ui/NumberInput'
 import { Select } from './ui/Select'
@@ -141,16 +141,11 @@ export function ManualRates({ currencies, readOnly, embedded = false }: { curren
                   </td>
                   <td className="td-actions">
                     {!readOnly && editId !== r.rowid && (
-                      <>
-                        <button className="row-menu__trigger" aria-label={t('data.common.editNamed', { name: label(r) })}
-                          onClick={() => { setEditId(r.rowid); setEditVal(amountText(r.per_usd)) }}>
-                          <IconPencil size={18} stroke={2} aria-hidden="true" />
-                        </button>
-                        <button className="row-menu__trigger" aria-label={t('data.common.deleteNamed', { name: label(r) })} disabled={busy}
-                          onClick={() => run(() => send(() => apiSend(`${URL}/${r.rowid}`, 'DELETE'), t('data.params.rateDeleted'), t('data.common.deleteFailed')))}>
-                          <IconTrash size={18} stroke={2} aria-hidden="true" />
-                        </button>
-                      </>
+                      <RowMenu label={label(r)} items={[
+                        { label: t('data.common.edit'), onSelect: () => { setEditId(r.rowid); setEditVal(amountText(r.per_usd)) } },
+                        { label: t('data.common.delete'), danger: true, disabled: busy,
+                          onSelect: () => run(() => send(() => apiSend(`${URL}/${r.rowid}`, 'DELETE'), t('data.params.rateDeleted'), t('data.common.deleteFailed'))) },
+                      ]} />
                     )}
                   </td>
                 </tr>
