@@ -627,6 +627,7 @@
       "allClosed": "All months are closed",
       "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
       "hintFlows": "Enter the balance at the end of the month and the month’s flows for each account. Zero is a value; an empty field means “not filled in”. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “Break down” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
+      "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
       "stray_one": "This month already has {{count}} entry that was not made through the wizard: it is shown in the fields and will be replaced by what is entered here when the month is closed.",
       "stray_other": "This month already has {{count}} entries that were not made through the wizard: they are shown in the fields and will be replaced by what is entered here when the month is closed.",
