@@ -110,7 +110,7 @@ export function ManualRates({ currencies, readOnly, embedded = false }: { curren
         <div className={embedded ? 'general-actions' : 'form-actions'}>
           {embedded && <button type="button" className="btn btn--ghost" disabled={busy}
             onClick={() => { setForm({ currency: '', date: '', rate: '' }); setAdding(false) }}>{t('common.cancel')}</button>}
-          <button type="button" className={embedded ? 'btn btn--primary' : 'btn btn--ghost'}
+          <button type="button" className="btn btn--primary"
             disabled={!form.currency || !form.date || hasUnreadDate(form) || formRate.value === null || busy}
             onClick={add}>{t(embedded ? 'data.params.addRate' : 'data.common.addTag')}</button>
         </div>
@@ -166,7 +166,7 @@ export function ManualRates({ currencies, readOnly, embedded = false }: { curren
     <Disclosure variant="inline" className="general-disclosure" title={t('data.params.manualRatesTitle')}>
       <p className="general-help">{t('data.params.manualRatesHelp')}</p>
       {sorted.length > 0 ? table : <p className="note note--help">{t('data.params.ratesNone')}</p>}
-      {!readOnly && !adding && <button type="button" className="btn btn--ghost" onClick={() => setAdding(true)}>{t('data.params.addRate')}</button>}
+      {!readOnly && !adding && <button type="button" className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.params.addRate')}</button>}
       {addForm}
     </Disclosure>
   )

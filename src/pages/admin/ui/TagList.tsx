@@ -62,7 +62,7 @@ export function TagList(props: TagListProps) {
             <input className="admin-input tag-list__input" aria-label={own.inputLabel ?? t('data.common.addTo', { label })} placeholder={own.inputLabel ? undefined : own.placeholder}
               {...field} value={own.value} onChange={e => own.onChange(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') own.onAdd() }} />
             </label>
-            <button type="button" className="btn btn--ghost" disabled={own.invalid} onClick={own.onAdd}>{t('data.common.addTag')}</button>
+            <button type="button" className="btn btn--primary" disabled={own.invalid} onClick={own.onAdd}>{t('data.common.addTag')}</button>
           </> : adder}
         </div>
       )}

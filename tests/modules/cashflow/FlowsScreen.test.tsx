@@ -408,9 +408,9 @@ describe('Breakdown screen', () => {
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toContainElement(dialog)
     expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890.00: 6,000.00 allocated · 890.00 unallocated')
     expect(within(dialog).getByLabelText('Amount: Income line 1')).toHaveValue('6,000')
-    // the editor has the one Save, the screen's one primary while it is open
+    // the editor has the one Save; the only other filled buttons are the ones that add
     expect(within(dialog).getAllByRole('button', { name: 'Save' })).toHaveLength(1)
-    expect(document.querySelectorAll('.btn--primary')).toHaveLength(1)
+    expect([...document.querySelectorAll('.btn--primary')].every(b => b.textContent === 'Save' || b.textContent?.startsWith('Add'))).toBe(true)
     fireEvent.change(within(dialog).getByLabelText('Amount: Income line 1'), { target: { value: '6200' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toEqual([{

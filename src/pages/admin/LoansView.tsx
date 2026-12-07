@@ -338,7 +338,7 @@ export function LoansView() {
       <ViewOnlyNote right="edit" />
       {canEdit && (
         <PageAction>
-          <button className="btn btn--ghost" disabled={!referencesReady} onClick={() => void discard(() => { cancelEditors(); setNewBaseline({}); setNewLoan({}); setAddingLoan(true) })}>{t('data.loans.add')}</button>
+          <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelEditors(); setNewBaseline({}); setNewLoan({}); setAddingLoan(true) })}>{t('data.loans.add')}</button>
         </PageAction>
       )}
 

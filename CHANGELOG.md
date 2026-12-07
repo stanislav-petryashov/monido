@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Every button that adds a record ("Add account", "Add loan", "Add category", "Add" by tags and currencies and the rest) has the violet fill; before, only "Add account" on "Accounts" did.
+
 ## [1.19.0] - 2026-12-07
 
 ### Changed

@@ -133,12 +133,11 @@ describe('Loans screen', () => {
     expect(screen.getByText(/Loan balances, interest and payoff amounts/).closest('.admin-panel')).not.toHaveTextContent(/24,000/)
   })
 
-  it('the header\'s “Add loan” is a secondary button: the violet fill is for commit actions', async () => {
+  it('the header\'s “Add loan” is filled like every add button', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
     const add = await within(header()).findByRole('button', { name: 'Add loan' })
-    expect(add).toHaveClass('btn--ghost')
-    expect(add).not.toHaveClass('btn--primary')
+    expect(add).toHaveClass('btn--primary')
   })
 
   it('leaves task navigation to the shell instead of duplicating a header link', async () => {
@@ -186,12 +185,11 @@ describe('Loans screen', () => {
     expect(within(screen.getByRole('list', { name: 'Loan details' })).getByText('Closed 06/02/2025')).toBeInTheDocument()
   })
 
-  it('offers “Add loan” in the header, «Early payment» as the one primary and the loan actions behind «···»', async () => {
+  it('offers “Add loan” in the header, «Early payment» filled and the loan actions behind «···»', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
     expect(await within(header()).findByRole('button', { name: 'Add loan' })).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: 'Early payment' })).toHaveClass('btn--primary')
-    expect(document.querySelectorAll('.btn--primary')).toHaveLength(1)
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Loan actions' }))
     expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit loan', 'Delete loan…'])

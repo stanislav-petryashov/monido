@@ -145,7 +145,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
           </div>
         ))}
         <div className="form-actions form-actions--start">
-          <button type="button" className="btn btn--ghost" onClick={() => setLines(ls => [...ls, emptyLine()])}>{t(`${P}.months.addLine`)}</button>
+          <button type="button" className="btn btn--primary" onClick={() => setLines(ls => [...ls, emptyLine()])}>{t(`${P}.months.addLine`)}</button>
         </div>
       </div>
     </FormDialog>
