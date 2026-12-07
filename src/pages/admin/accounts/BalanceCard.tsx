@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SegmentedPills } from '../../../components/ui/SegmentedPills'
+import { Switch } from '../../../components/ui/Switch'
 import { monthEnd, monthOf, shiftMonth } from '../../../domain/dates'
 import { monthWindow } from '../../../domain/overviewBlocks'
 import { fmtCompactCurrency, fmtMonth } from '../../../lib/formatters'
@@ -58,9 +59,9 @@ export function BalanceCard({ name, currency, balances, lastMonth, window, onWin
         <h2 className="card-hd" id={titleId}>{t('pages.accounts.balance.title')}</h2>
         <div className="acc-card__tools">
           {canGhost && (
-            <label className="acc-check">
-              <input type="checkbox" className="admin-cb" checked={lastYear} onChange={e => setLastYear(e.target.checked)} />
-              {t('pages.accounts.balance.lastYear')}
+            <label className="switch-field">
+              <Switch checked={lastYear} label={t('pages.accounts.balance.lastYear')} onChange={setLastYear} />
+              <span>{t('pages.accounts.balance.lastYear')}</span>
             </label>
           )}
           <SegmentedPills items={WINDOWS} active={window} onSelect={onWindow} ariaLabel={t('pages.accounts.balance.period')}

@@ -63,7 +63,7 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'owners', render: () => <OwnerPillsSample /> },
     { label: 'with a disabled pill', render: () => <PillsSample withDisabled /> },
   ] },
-  { name: 'Switch', use: 'An on/off setting that applies at once; not a choice that needs Save.', kind: 'component', from: ui('Switch.tsx'), owner: 'src/styles/tokens.css', variants: [
+  { name: 'Switch', use: 'Every yes/no: a setting that applies at once and a yes/no field of a form saved by its button alike; a checkbox is drawn only as the setup choice card (.setup-choice).', kind: 'component', from: ui('Switch.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'default', render: () => <SwitchSample /> },
     { label: 'disabled', render: () => <SwitchSample disabled /> },
   ] },
