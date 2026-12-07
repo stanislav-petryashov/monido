@@ -12,10 +12,12 @@ interface CloseProgressProps {
   month: string
   flows: boolean
   loans: boolean
+  /** no month is closed yet: today's balances are fine as the starting ones */
+  first: boolean
   onJump?: (key: AccountKey) => void
 }
 
-export function CloseProgress({ rows, filledOf, month, flows, loans, onJump }: CloseProgressProps) {
+export function CloseProgress({ rows, filledOf, month, flows, loans, first, onJump }: CloseProgressProps) {
   const { t } = useTranslation()
   const missing = rows.length > 12 ? rows.filter(r => !filledOf(r)) : []
   return (
@@ -24,6 +26,7 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, onJump }: C
       <p className="close-intro__description">
         {t(flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
       </p>
+      {first && <p className="note">{t('data.close.hintStart', { date: fmtDayYear(monthEnd(month)) })}</p>}
       <div className="close-intro__tools">
         <Disclosure variant="inline" className="close-entry-help" title={t(flows ? 'data.close.entryHelp' : 'data.close.entryHelpBalance')}>
           <p>{t(flows ? 'data.close.hintFlows' : 'data.close.hintBalance')}</p>

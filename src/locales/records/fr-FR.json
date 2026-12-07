@@ -71,7 +71,6 @@
       "showFewer": "Afficher les {{count}} derniers mois",
       "pick": "Sélectionnez un compte dans la liste",
       "addFirst": "Ajoutez votre premier compte : « + Compte ».",
-      "firstInWizard": "Le premier compte s’ajoute dans l’assistant « Clôturer le mois »",
       "memberRequired": "Sélectionnez un titulaire",
       "needFields": "Saisissez un nom, un titulaire et une devise",
       "needBalance": "Saisissez le solde : un champ vide n’est pas enregistré comme zéro",

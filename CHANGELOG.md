@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A new family is led to its first accounts: the setup wizard asks whether to track income and expenses, the empty Overview and the Accounts page offer "Close month" (the Overview offer can be hidden), and the first close says that today's balances are fine to start with. "+ Account" no longer takes the form and then refuses while no month is closed.
+
 ### Fixed
 
 - "Delete all family data" after "Load test data" also removes the two fictional users, so their names no longer stay in the setup wizard as members that cannot be deleted. Test data loaded before this version is not marked: remove those users in "Settings → Family and access" first.

@@ -789,6 +789,10 @@
       "setupSkipped": "Finish setting up the app",
       "setupSkippedText": "Set up your language, currency, members and first accounts.",
       "setupCta": "Open the setup",
+      "firstAccounts": "Add your accounts to see your net worth",
+      "firstAccountsText": "Enter each account's balance in “Close month”. Today's figures are fine to start with.",
+      "firstAccountsCta": "Add accounts",
+      "hideOffer": "Don't show again",
       "importHint": "Kept month-end balances in a spreadsheet? <import>Import your history</import> instead of closing every past month by hand.",
       "family": {
         "title": "Family goals and stability",

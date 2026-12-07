@@ -70,7 +70,8 @@
       "showFewer": "Show the last {{count}} months",
       "pick": "Select an account from the list",
       "addFirst": "Add your first account: “+ Account”.",
-      "firstInWizard": "The first account is added in the “Close month” wizard",
+      "addInClose": "Add accounts",
+      "firstHint": "An account appears with its first balance. Add your accounts in “Close month”.",
       "memberRequired": "Select an owner",
       "needFields": "Enter a name, owner and currency",
       "needBalance": "Enter the balance: an empty field is not saved as zero",
@@ -353,6 +354,7 @@
         "note": "Data is kept unless you choose the sample family."
       },
       "welcomeTitle": "Set up your finances",
+      "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
       "complete": "Finish setup"
     },
     "danger": {
@@ -626,6 +628,7 @@
       "allClosed": "All months are closed",
       "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
       "hintFlows": "Enter the balance at the end of the month and the month’s flows for each account. Zero is a value; an empty field means “not filled in”. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “Break down” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
+      "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
       "stray_one": "This month already has {{count}} entry that was not made through the wizard: it is shown in the fields and will be replaced by what is entered here when the month is closed.",
       "stray_other": "This month already has {{count}} entries that were not made through the wizard: they are shown in the fields and will be replaced by what is entered here when the month is closed.",

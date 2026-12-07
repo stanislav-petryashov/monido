@@ -399,14 +399,30 @@ describe('Accounts screen and the closed months', () => {
     expect(calls[0]).toMatchObject({ url: '/api/admin/assets', method: 'POST', body: { date: '2031-05-31', name: 'Savings', value: 0 } })
   })
 
-  it('sends the very first account to the wizard instead of writing into a month that is not closed', async () => {
-    const calls = stub(null)
+  it('no closed month: a link to Close month in place of the form', async () => {
+    stub(null)
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await headerAction('+ Account'))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'First' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Create' }))
-    expect(await screen.findByText(/The first account is added in the “Close month” wizard/)).toBeInTheDocument()
-    expect(calls).toEqual([])
+    expect(await within(header()).findByRole('link', { name: 'Add accounts' })).toHaveAttribute('href', '/close')
+    expect(within(header()).queryByRole('button', { name: '+ Account' })).toBeNull()
+  })
+
+  it('no accounts and no closed month: the empty state says where accounts come from', async () => {
+    stubApi({ assets: [] }, { answer: { '/api/month-close': () => jsonResponse({ lastClosed: null }) } })
+    renderPage(<DataPage screen={AccountsView} />)
+    // in the list, which a phone shows too (the detail pane is hidden there), and only once
+    expect(await screen.findAllByText('An account appears with its first balance. Add your accounts in “Close month”.')).toHaveLength(1)
+    expect(screen.queryByText('Add your first account: “+ Account”.')).toBeNull()
+  })
+
+  it('close state still loading: no action yet', async () => {
+    const pending = deferred<Response>()
+    const fetchMock = stubApi({ assets: [] }, { answer: { '/api/month-close': () => pending.promise } })
+    renderPage(<DataPage screen={AccountsView} />)
+    await waitFor(() => expect(sent(fetchMock).some(r => r.url === '/api/month-close')).toBe(true))
+    await screen.findByText('No accounts yet')
+    expect(screen.queryByText('Add your first account: “+ Account”.')).toBeNull()
+    expect(within(header()).queryByRole('link', { name: 'Add accounts' })).toBeNull()
+    expect(within(header()).queryByRole('button', { name: '+ Account' })).toBeNull()
   })
 
   it('marks a month the dashboard does not count yet', async () => {

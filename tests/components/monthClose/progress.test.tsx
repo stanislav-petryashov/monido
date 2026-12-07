@@ -4,9 +4,21 @@ import { closeColumns, rowFilled } from '../../../src/pages/admin/closeRows'
 import type { DraftRow } from '../../../src/domain/monthClose'
 import { account } from '../../helpers/monthClose'
 
-function renderHeader(rows: DraftRow[], flows = true, onJump?: (key: string) => void) {
-  render(<CloseProgress rows={rows} filledOf={r => rowFilled(r, closeColumns(flows))} month="2032-02" flows={flows} loans={false} onJump={onJump} />)
+function renderHeader(rows: DraftRow[], flows = true, onJump?: (key: string) => void, first = false) {
+  render(<CloseProgress rows={rows} filledOf={r => rowFilled(r, closeColumns(flows))} month="2032-02" flows={flows} loans={false} first={first} onJump={onJump} />)
 }
+
+const START = "Starting balances: enter what is on each account today. They are saved as of February 29, 2032; the next close asks for the exact month-end figures."
+
+it.each([true, false])("first close: says today's figures are fine (flows %s)", flows => {
+  renderHeader([account('Cash')], flows, undefined, true)
+  expect(screen.getByText(START)).toBeVisible()
+})
+
+it('later closes: no starting hint', () => {
+  renderHeader([account('Cash')])
+  expect(screen.queryByText(START)).toBeNull()
+})
 
 it('names the closing period and its actual last day without repeating the action bar count', () => {
   renderHeader([account('Cash')])

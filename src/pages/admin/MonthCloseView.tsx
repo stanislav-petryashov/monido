@@ -541,7 +541,7 @@ export function MonthCloseView() {
 
       {month && (
         <>
-          <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0}
+          <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
             onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">

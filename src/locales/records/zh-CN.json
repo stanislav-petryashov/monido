@@ -69,7 +69,6 @@
       "showFewer": "显示最近{{count}}个月",
       "pick": "从列表中选择一个账户",
       "addFirst": "添加你的第一个账户：“+ 账户”。",
-      "firstInWizard": "第一个账户在“月度结算”向导中添加",
       "memberRequired": "请选择持有人",
       "needFields": "请输入名称、持有人和货币",
       "needBalance": "请输入余额：空字段不会保存为零",

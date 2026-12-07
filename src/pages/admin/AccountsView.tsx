@@ -32,6 +32,7 @@ import { AccountFields } from './AccountForm'
 import { EMPTY_ACCOUNT, requiredAccountFields, withListDefaults } from './accountValues'
 import { FormDialog } from './ui/FormDialog'
 import { PageAction } from './ui/PageAction'
+import { Link } from '../../components/ui/Link'
 import { AccountHead } from './accounts/AccountHead'
 import { AccountKpis } from './accounts/AccountKpis'
 import { accountReturn } from '../../domain/accountReturn'
@@ -105,6 +106,8 @@ export function AccountsView() {
   const wizard = useQuery(monthCloseQuery)
   /** The last closed month; null — none (or the wizard is unavailable) */
   const closedThrough = wizard.data?.lastClosed?.month ?? null
+  /** The close state was read and no month is closed: accounts come from the first close */
+  const firstClosePending = wizard.data !== undefined && !closedThrough
   const accounts = useMemo(() => listAccounts(assets.rows.map(r => ({
     date: String(r['date']), class: String(r['class']), name: String(r['name']),
     currency: String(r['currency'] ?? ''), member: r['member'] == null ? null : String(r['member']),
@@ -200,8 +203,9 @@ export function AccountsView() {
     }
     // A zero balance goes to the last closed month: from the next month the wizard asks for the account.
     // While no month is closed there is nowhere to write: the row would land in a month the dashboard does not see.
+    // reachable only when the close state could not be read: with no closed month the header offers the wizard, not this form
     if (!closedThrough) {
-      toast.error(t('data.accounts.firstInWizard'))
+      toast.error(t('data.common.saveFailed'))
       return false
     }
     const date = monthEnd(closedThrough)
@@ -340,13 +344,16 @@ export function AccountsView() {
 
   return (
     <>
-    <AdminReadNotice queries={[assets.query, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
+    <AdminReadNotice queries={[assets.query, wizard, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
     <div ref={containerRef} className={`admin-split acc-split${paneOpened && sel ? ' admin-split--detail' : ''}`}>
     {assets.query.data !== undefined && referencesSettled && <>
       <ViewOnlyNote right="edit" />
       {canEdit && (
         <PageAction>
-          <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelMonth(); cancelAccount(); setNewAcc(EMPTY_ACCOUNT); setNewBaseline(EMPTY_ACCOUNT); setValidationAttempt(0); setAddingAcc(true) })}>{t('data.accounts.add')}</button>
+          {/* before the first close an account has no month to live in: the wizard adds it with its first balance */}
+          {wizard.isPending ? null : !firstClosePending
+            ? <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelMonth(); cancelAccount(); setNewAcc(EMPTY_ACCOUNT); setNewBaseline(EMPTY_ACCOUNT); setValidationAttempt(0); setAddingAcc(true) })}>{t('data.accounts.add')}</button>
+            : <Link to="/close" className="btn btn--primary">{t('data.accounts.addInClose')}</Link>}
         </PageAction>
       )}
 
@@ -369,7 +376,7 @@ export function AccountsView() {
         who={who}
         selected={sel ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
-        empty={t(needle ? 'data.accounts.noResults' : 'data.accounts.empty')}
+        empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
       />
 
       {sel && paneVisible ? (
@@ -449,7 +456,7 @@ export function AccountsView() {
             } />
         </div>
       ) : (
-        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : t('data.accounts.addFirst')}</div>
+        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : wizard.isPending || firstClosePending ? null : t('data.accounts.addFirst')}</div>
       )}
     </>}
     </div>

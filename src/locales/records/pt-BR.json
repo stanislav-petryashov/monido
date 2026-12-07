@@ -71,7 +71,6 @@
       "showFewer": "Mostrar os últimos {{count}} meses",
       "pick": "Selecione uma conta na lista",
       "addFirst": "Adicione sua primeira conta: “+ Conta”.",
-      "firstInWizard": "A primeira conta é adicionada no assistente “Fechar o mês”",
       "memberRequired": "Selecione um titular",
       "needFields": "Informe um nome, um titular e uma moeda",
       "needBalance": "Informe o saldo: um campo vazio não é salvo como zero",
