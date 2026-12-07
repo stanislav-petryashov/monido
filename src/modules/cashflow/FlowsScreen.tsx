@@ -85,7 +85,7 @@ export function FlowsScreen() {
       {/* the recurring job first: each month's accounts split by category; the catalog under it */}
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
-      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--ghost" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
+      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
         {categories.length === 0 ? <p className="note">{t(`${P}.categories.empty`)}</p> : (
           <div id={catalogId} className={`category-catalog${catalogExpanded ? ' category-catalog--expanded' : ''}`} role="group" aria-label={t(`${P}.categories.title`)}>
             {DIRECTIONS.filter(direction => categories.some(c => directionOf(c.flow) === direction)).map(direction => {
@@ -112,7 +112,7 @@ export function FlowsScreen() {
         <div className="category-catalog__tools" hidden={!catalogExpanded && categories.length > 0}>
         {canEdit && data && missing.length > 0 && (
           <div className="form-actions form-actions--start">
-            <button type="button" className="btn btn--ghost" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
+            <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
           </div>
         )}
         </div>

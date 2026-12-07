@@ -214,14 +214,14 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
         </div>
       )}
       {quiet.length > 0 && <p className="note">{t(`${P}.noMovement`, { month: fmtInMonth(month), names: quiet.map(a => a.bank).join(', ') })}</p>}
-      {canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--quiet" onClick={() => setSourceDialog({ edit: null, month })}>{t(`${P}.addSource`)}</button></div>}
+      {canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null, month })}>{t(`${P}.addSource`)}</button></div>}
     </>
   }
 
   return (
     <SettingsSection title={t(`${P}.title`)} stacked>
       <p className="note month-ledger__help">{t(`${P}.text`)}</p>
-      {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--quiet" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
+      {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
       {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); setSelectedMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
       {!hasLines && data.accounts.length > 0 && <p className="note">{t(`${P}.empty`)}</p>}
       {canEdit && ready && !usable && <p className="note">{t('modules.cashflow.spending.months.needCategories')}</p>}

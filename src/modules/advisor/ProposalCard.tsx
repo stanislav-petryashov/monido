@@ -309,7 +309,7 @@ function Actions({ proposal }: { proposal: ProposalView }) {
     ] : []),
     // a comment goes on a counted agree only: while the bot's comment window is open, the comment is written there
     ...(voter && agreed && you.settled ? [
-      <button key="comment" type="button" className="btn btn--ghost" onClick={() => setDialog('comment')}>{t(`${P}.addComment`)}</button>,
+      <button key="comment" type="button" className="btn btn--primary" onClick={() => setDialog('comment')}>{t(`${P}.addComment`)}</button>,
     ] : []),
     ...(author ? [
       <button key="withdraw" type="button" className="btn btn--ghost" aria-disabled={withdraw.isPending || undefined} onClick={() => { if (!withdraw.isPending) void askWithdraw() }}>{t(`${B}.button.withdraw`)}</button>,

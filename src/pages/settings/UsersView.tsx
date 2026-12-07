@@ -36,7 +36,7 @@ export function UsersView() {
         return <FamilyMember key={member.rowid} member={member} user={user} preferences={telegram.data?.users.find(u => u.userId === user?.id)} bot={data.bot} provider={data.provider} mode={data.mode} current={!!user && user.id === data.meId} onInvited={() => void query.refetch()} />
       })}</DisclosureGroup>
       {members.query.isPending && <Loading className="reminder-state" />}
-      {canEdit && <div className="family-actions"><button className="btn btn--ghost" type="button" disabled={members.query.data === undefined} onClick={() => { setName(''); setAdding(true) }}>{t('family.add')}</button></div>}
+      {canEdit && <div className="family-actions"><button className="btn btn--primary" type="button" disabled={members.query.data === undefined} onClick={() => { setName(''); setAdding(true) }}>{t('family.add')}</button></div>}
     </SettingsSection>
     <SettingsSection title={t('users.section.signIn')}><SignInSettings users={data} hideBot /></SettingsSection>
     {adding && <FormDialog title={t('family.add')} submitLabel={t('family.add')} submitDisabled={!name.trim()} onCancel={() => setAdding(false)} onSubmit={async () => {

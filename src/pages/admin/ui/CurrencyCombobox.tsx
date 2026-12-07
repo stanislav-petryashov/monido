@@ -100,7 +100,7 @@ export function CurrencyCombobox({ label, inputLabel, exclude, onPick }: Currenc
             ))}
           </ul>
         </div>
-        <button type="button" className="btn btn--ghost" disabled={!canAdd || adding} onClick={() => pick(code)}>{t('data.common.addTag')}</button>
+        <button type="button" className="btn btn--primary" disabled={!canAdd || adding} onClick={() => pick(code)}>{t('data.common.addTag')}</button>
       </div>
       <span id={hintId} className="field__hint" aria-live="polite" hidden={!!inputLabel && !nothing}>{nothing ? t('data.params.currencyNone') : inputLabel ? null : t('data.params.currencySearch')}</span>
       {error}

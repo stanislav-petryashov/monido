@@ -7,7 +7,7 @@ const T = 'src/styles/tokens.css'
 const C = 'src/styles/controls.css'
 
 export const CSS_ENTRIES: DesignEntry[] = [
-  { name: '.btn', use: 'Every button; one .btn--primary per screen, .btn--ghost or .btn--quiet for the rest, .btn--danger-solid only to confirm a deletion.', kind: 'css', owner: T, variants: [
+  { name: '.btn', use: 'Every button; one .btn--primary commit per screen plus every "Add …" button, .btn--ghost or .btn--quiet for the rest, .btn--danger-solid only to confirm a deletion.', kind: 'css', owner: T, variants: [
     { label: 'default', render: () => <button type="button" className="btn">Save draft</button> },
     { label: '--primary', render: () => <button type="button" className="btn btn--primary">Close March</button> },
     { label: '--ghost', render: () => <button type="button" className="btn btn--ghost">Cancel</button> },

@@ -573,7 +573,7 @@ export function MonthCloseView() {
             />
           ) : rows.length === 0 ? null : (
             <div className="admin-toolbar admin-toolbar--tight">
-              <button className="btn btn--ghost" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
+              <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
             </div>
           )}
 

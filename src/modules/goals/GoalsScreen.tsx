@@ -292,7 +292,7 @@ export function GoalsScreen() {
       <AdminReadNotice queries={[query, ...queries]} />
       <ViewOnlyNote right="edit" />
       {canEdit && <PageAction>
-        <button className="btn btn--ghost" onClick={() => { setFieldIssue(null); setAddingRow(true); setNewRowData({}); setNewFlag(false) }} disabled={allColumns.length === 0 || queries.some(q => q.data === undefined)}>{addLabel}</button>
+        <button className="btn btn--primary" onClick={() => { setFieldIssue(null); setAddingRow(true); setNewRowData({}); setNewFlag(false) }} disabled={allColumns.length === 0 || queries.some(q => q.data === undefined)}>{addLabel}</button>
       </PageAction>}
       {!addingRow && editingRowid === null && help}
       {canEdit && addingRow && renderEditor('new')}

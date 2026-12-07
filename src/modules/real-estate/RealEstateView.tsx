@@ -328,7 +328,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
       <ViewOnlyNote right="edit" />
       {canEdit && (
         <PageAction>
-          <button className="btn btn--ghost" disabled={!referencesReady} onClick={() => void discard(() => {
+          <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => {
             cancelEditors()
             const data = { valuation_year: String(currentYear) }
             setNewPropertyBaseline(data)
