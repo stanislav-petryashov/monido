@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- "Close month" with no accounts yet shows one main button, "Add accounts", under its hint instead of a small "+ Account" stuck to the month label below it; the list of open months keeps its distance from the button above.
+
 ## [1.17.0] - 2026-12-07
 
 ### Changed

@@ -246,7 +246,7 @@ describe('Month-close action bar', () => {
   it('draws no bar with no rows and no totals', async () => {
     stubState({ ...base, rows: [], totals: [] })
     renderScreen()
-    await screen.findByRole('button', { name: '+ Account' })
+    await screen.findByRole('button', { name: 'Add accounts' })
     expect(screen.queryByRole('region', { name: 'Month totals' })).toBeNull()
   })
 
