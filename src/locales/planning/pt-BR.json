@@ -135,7 +135,7 @@
     "findingOff_many": "{{count}} metas · {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
     "findingOff_other": "{{count}} metas · {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
     "findingNone": "Ainda não há metas.",
-    "add": "Meta",
+    "add": "Adicionar meta",
     "back": "Metas",
     "list": {
       "label": "Metas",

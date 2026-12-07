@@ -24,7 +24,7 @@ describe('Real estate screen', () => {
   it('follows the list–detail pattern: header action, list, properties, row menu', async () => {
     stubProperty()
     renderPage(<DataPage screen={RealEstateScreen} />)
-    expect(await headerAction('+ Property')).toBeInTheDocument()
+    expect(await headerAction('Add property')).toBeInTheDocument()
     fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
     expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year', 'Share of assets'])
     // the purchase date is written as every other date, not as the stored ISO text
@@ -58,7 +58,7 @@ describe('Real estate screen', () => {
   it('names every field of the new-property form', async () => {
     stubProperty()
     renderPage(<DataPage screen={RealEstateScreen} />)
-    fireEvent.click(await headerAction('+ Property'))
+    fireEvent.click(await headerAction('Add property'))
     const dialog = screen.getByRole('dialog', { name: 'New property' })
     for (const name of ['Name', 'Purchase price', 'Valuation year', 'Value', 'Note']) {
       expect(within(dialog).getByRole('textbox', { name })).toBeInTheDocument()
@@ -75,7 +75,7 @@ describe('Real estate screen', () => {
   it('the new-property form uses the form system: grouped amounts, a date picker, the family currencies', async () => {
     const fetchMock = stubApi({ real_estate: [valuation(1, 2031)], currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
-    fireEvent.click(await headerAction('+ Property'))
+    fireEvent.click(await headerAction('Add property'))
     const dialog = screen.getByRole('dialog', { name: 'New property' })
     const purchase = within(dialog).getByRole('radiogroup', { name: 'Purchase currency' })
     await waitFor(() => expect(within(purchase).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['EUR', 'USD']))
@@ -199,7 +199,7 @@ describe('Real estate screen', () => {
   it('a new property takes an optional owner, and a new valuation keeps it', async () => {
     const fetchMock = stubApi({ real_estate: [valuation(1, 2031, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
-    fireEvent.click(await headerAction('+ Property'))
+    fireEvent.click(await headerAction('Add property'))
     const owner = screen.getByRole('radiogroup', { name: 'Owner' })
     expect(within(owner).getByRole('radio', { name: 'No owner' })).toBeChecked()
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Lake cabin' } })
@@ -230,14 +230,14 @@ describe('Real estate screen', () => {
     stubApi()
     renderPage(<DataPage screen={RealEstateScreen} />)
     expect(await screen.findByText('No properties yet')).toBeInTheDocument()
-    expect(screen.getByText('Add your first property: “+ Property”.')).toBeInTheDocument()
+    expect(screen.getByText('Add your first property.')).toBeInTheDocument()
   })
 })
 
 describe('The header action is there while a screen is still loading', () => {
   it.each([
-    ['real_estate', RealEstateScreen, '+ Property'],
-    ['goals', GoalsScreen, '+ Goal'],
+    ['real_estate', RealEstateScreen, 'Add property'],
+    ['goals', GoalsScreen, 'Add goal'],
   ] as const)('%s', (_table, screenView, name) => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
     renderPage(<DataPage screen={screenView} />)
@@ -251,7 +251,7 @@ describe('Empty screens say what to do next', () => {
   it('goals', async () => {
     stubApi()
     renderPage(<DataPage screen={GoalsScreen} />)
-    expect(await screen.findByText('Add your first goal: “+ Goal”.')).toBeInTheDocument()
+    expect(await screen.findByText('Add your first goal.')).toBeInTheDocument()
   })
 })
 
@@ -279,7 +279,7 @@ describe('Goals screen', () => {
   it('adds from the header and hides the internal key and icon columns', async () => {
     stubApi({ goals })
     renderPage(<DataPage screen={GoalsScreen} />)
-    expect(await headerAction('+ Goal')).toBeInTheDocument()
+    expect(await headerAction('Add goal')).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: /Name/ })).toBeInTheDocument()
     expect(screen.queryByRole('columnheader', { name: /ID|Icon/ })).toBeNull()
     expect(screen.queryByText('✈️')).toBeNull()
@@ -296,7 +296,7 @@ describe('Goals screen', () => {
     const fetchMock = stubApi({ goals })
     renderPage(<DataPage screen={GoalsScreen} />)
     if (mode === 'new') {
-      fireEvent.click(await headerAction('+ Goal'))
+      fireEvent.click(await headerAction('Add goal'))
       fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Trip' } })
       completeGoal()
     } else await editRow('Travel')
@@ -309,7 +309,7 @@ describe('Goals screen', () => {
   it('a new goal gets a key from its name, free among the existing ones, and no form asks for it', async () => {
     const fetchMock = stubApi({ goals })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     expect(screen.queryByRole('textbox', { name: /ID|Icon/ })).toBeNull()
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Travel' } })
     fireEvent.change(screen.getByRole('textbox', { name: 'Need to save' }), { target: { value: '100' } })
@@ -320,7 +320,7 @@ describe('Goals screen', () => {
   })
 
   const addGoal = async (name: string, fire: boolean) => {
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: name } })
     completeGoal()
     if (fire) fireEvent.click(screen.getByRole('switch', { name: 'This is the financial-independence goal' }))
@@ -351,7 +351,7 @@ describe('Goals screen', () => {
     try {
       const fetchMock = stubApi({ goals })
       renderPage(<DataPage screen={GoalsScreen} />)
-      fireEvent.click(await headerAction('+ Goal'))
+      fireEvent.click(await headerAction('Add goal'))
       fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
       const month = screen.getByRole('textbox', { name: 'By month' })
       for (const ch of '062031') fireEvent.change(month, { target: { value: (month as HTMLInputElement).value + ch } })
@@ -371,7 +371,7 @@ describe('Goals screen', () => {
     try {
       stubApi({ goals })
       renderPage(<DataPage screen={GoalsScreen} />)
-      fireEvent.click(await headerAction('+ Goal'))
+      fireEvent.click(await headerAction('Add goal'))
       fireEvent.click(screen.getByRole('button', { name: 'In 10 years' }))
       expect(screen.getByRole('textbox', { name: 'By month' })).toHaveValue('10/2036')
     } finally {
@@ -424,7 +424,7 @@ describe('Goals screen', () => {
     expect(leave()).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(leave()).toBe(false)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     expect(leave()).toBe(false)
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
     expect(leave()).toBe(true)
@@ -442,10 +442,10 @@ describe('Goals screen', () => {
   it('Enter in a row field saves the row, Escape cancels it (add and edit)', async () => {
     const fetchMock = stubApi({ goals })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Name' }), { key: 'Escape' })
     expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull()
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
     completeGoal()
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Name' }), { key: 'Enter' })
@@ -461,7 +461,7 @@ describe('Goals screen', () => {
   it('a half-typed target date is not saved: Enter on it says how to finish it, Enter elsewhere and Save refuse', async () => {
     const fetchMock = stubApi({ goals })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
     const month = screen.getByRole('textbox', { name: 'By month' })
     // a row of fields: its cells start at the top, the month with its hint and chips beside the others
@@ -494,7 +494,7 @@ describe('Goals screen', () => {
     const fetchMock = stubApi({ goals })
     const client = testClient()
     renderPage(<DataPage screen={GoalsScreen} />, { client })
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
     completeGoal()
     const save = screen.getByRole('button', { name: 'Save' })
@@ -525,7 +525,7 @@ describe('Goals screen', () => {
   it('offers no switch once a FIRE goal exists', async () => {
     stubApi({ goals: [...goals, { ...goals[0], rowid: 2, id: 'fire', name: 'Independence' }] })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     expect(screen.queryByRole('switch')).toBeNull()
   })
 
@@ -636,7 +636,7 @@ describe('Goals screen', () => {
   it('the goal currency is picked from the family currencies, not typed; a new goal starts with the family currency', async () => {
     const fetchMock = stubApi({ goals, currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }] })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     expect(screen.queryByRole('textbox', { name: 'Currency' })).toBeNull()
     const currency = screen.getByRole('combobox', { name: 'Currency' })
     expect(within(currency).getAllByRole('option').map(o => o.textContent)).toEqual(['EUR', 'USD'])
@@ -659,16 +659,16 @@ describe('Goals screen', () => {
     expect(currency).toHaveValue('USD')
   })
 
-  it('“+ Goal” waits for the currency list: a goal added before it would get no currency of the family’s', async () => {
+  it('“Add goal” waits for the currency list: a goal added before it would get no currency of the family’s', async () => {
     const currencies = deferred()
     const base = stubApi({ goals, currencies: [{ rowid: 1, code: 'EUR' }] }, {
       answer: { '/api/admin/currencies': (_init, fallback) => currencies.promise.then(fallback) },
     })
     renderPage(<DataPage screen={GoalsScreen} />)
     await screen.findByText('Travel')
-    expect(within(header()).getByRole('button', { name: '+ Goal' })).toBeDisabled()
+    expect(within(header()).getByRole('button', { name: 'Add goal' })).toBeDisabled()
     currencies.resolve()
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Car' } })
     completeGoal()
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
@@ -679,7 +679,7 @@ describe('Goals screen', () => {
   it('a failed add opens the form again with what was typed', async () => {
     stubApi({ goals, currencies: [{ rowid: 1, code: 'EUR' }] }, { answer: { 'POST *': () => jsonResponse({ error: 'boom' }, 500) } })
     renderPage(<DataPage screen={GoalsScreen} />)
-    fireEvent.click(await headerAction('+ Goal'))
+    fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Car' } })
     completeGoal()
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))

@@ -84,9 +84,9 @@ beforeEach(() => {
 })
 afterEach(() => { vi.useRealTimers(); resetAuth(); window.history.replaceState({}, '', '/') })
 
-/** "+ Other source" under the month's table → the other source's window, its month set to `month` */
+/** "Add other source" under the month's table → the other source's window, its month set to `month` */
 async function openOther(month = '07.2031') {
-  fireEvent.click(await screen.findByRole('button', { name: '+ Other source' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add other source' }))
   const dialog = await screen.findByRole('dialog', { name: 'Add other source' })
   fireEvent.change(within(dialog).getByRole('textbox', { name: 'Month' }), { target: { value: month } })
   return dialog
@@ -638,7 +638,7 @@ describe('Breakdown screen', () => {
     stub({ categories: [], accounts: [], sources: [], manual: null })
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('Add a category first: a breakdown is entered by category')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '+ Other source' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
   })
 
   it('without a closed month or a draft the breakdown says to close one first, with a link', async () => {
@@ -648,7 +648,7 @@ describe('Breakdown screen', () => {
     expect(link).toHaveAttribute('href', '/close')
   })
 
-  it('without any month yet "+ Other source" is still offered, its window asking for the month', async () => {
+  it('without any month yet "Add other source" is still offered, its window asking for the month', async () => {
     stub({ ...base, accounts: [], sources: [] }, undefined, undefined, {})
     renderAdmin(<FlowsScreen />); expandDisclosures()
     const dialog = await openOther('07.2031')
@@ -729,7 +729,7 @@ describe('Breakdown screen', () => {
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin · USD')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
-    expect(screen.queryByRole('button', { name: '+ Other source' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
     expect(screen.queryByRole('button', { name: /^Break down:/ })).toBeNull()
     expect(screen.queryByRole('form')).toBeNull()
     expect(screen.queryByRole('textbox')).toBeNull()

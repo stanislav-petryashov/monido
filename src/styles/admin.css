@@ -174,10 +174,10 @@
 .tag { display: inline-flex; align-items: center; gap: var(--sp-05); height: 32px; padding: 0 var(--sp-05) 0 var(--sp-15); border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--paper); color: var(--text-1); font-size: var(--fs-sm); }
 .tag__remove { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--r-control); color: var(--text-3); }
 .tag__remove:hover { background: var(--hover); color: var(--error-text); }
-/* the add field and "+ Add" sit on their own line under the tags, both 40px */
+/* the add field and "Add" sit on their own line under the tags, both 40px */
 .tag-list__field { display: block; min-width: 0; }
 .tag-list__input { width: 11rem; max-width: 100%; height: 40px; }
-/* The currency search in place of the field: the field and "+ Add" in a row, the hint and the error under them (no gap of
+/* The currency search in place of the field: the field and "Add" in a row, the hint and the error under them (no gap of
    its own: they take the shared small gap of a hint outside a .field), the list of matches under the field (the surface of
    the menus) */
 .currency-combo { display: flex; flex-direction: column; }

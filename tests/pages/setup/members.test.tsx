@@ -12,7 +12,7 @@ afterEach(() => { sessionStorage.clear() })
 
 async function add(name: string) {
   fireEvent.change(await screen.findByRole('textbox', { name: /Owner name/ }), { target: { value: name } })
-  fireEvent.click(screen.getByRole('button', { name: '+ Add' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
 describe('MembersStep', () => {

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The buttons that add a record are named in words, like the rest: "Add account", "Add loan", "Add property", "Add goal", "Add other source" and "Add" by tags and currencies, instead of "+ Account" and the like, in all seven languages. The empty lists say "Add your first account." without quoting the button.
+
 ## [1.18.0] - 2026-12-07
 
 ### Fixed

@@ -592,7 +592,7 @@ export function MonthCloseView() {
             </div>
           )}
 
-          {/* loans are not accounts: their card follows the accounts, their "+ Account" and suggestions; the same ruled table */}
+          {/* loans are not accounts: their card follows the accounts, their "Add account" and suggestions; the same ruled table */}
           {m.flows && loans.length > 0 && (
             <section className="card card--p close-loans" aria-labelledby={loansId}>
               <h2 id={loansId} className="close-loans__title">{t('monthClose.loans.title')}</h2>

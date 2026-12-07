@@ -1,4 +1,4 @@
-// The Goals page's state in the address (`?goal=emergency`, `?new=1`): the title row's "+ Goal" (drawn by the shell, outside
+// The Goals page's state in the address (`?goal=emergency`, `?new=1`): the title row's "Add goal" (drawn by the shell, outside
 // the page) opens the dialog through it, and a reload or a shared link keeps the chosen goal.
 import { setQueryParams, useQuerySearch } from '../../lib/queryAddress'
 

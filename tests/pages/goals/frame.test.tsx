@@ -156,10 +156,10 @@ describe('tracking off, no goals, viewers, privacy', () => {
     expect(screen.queryByRole('link', { name: 'Settings → General' })).toBeNull()
   })
 
-  it('no goals: what a goal is, and «+ Goal»', () => {
+  it('no goals: what a goal is, and «Add goal»', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot({ goals: [] }))
     expect(screen.getByRole('heading', { name: 'Set your first goal' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Goal' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add goal' })).toBeInTheDocument()
   })
 
   it('viewers see no primary, no menu and no way to move the deadline', () => {

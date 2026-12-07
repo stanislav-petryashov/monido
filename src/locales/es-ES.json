@@ -1055,7 +1055,7 @@
     },
     "real_estate": {
       "title": "Inmuebles",
-      "add": "+ Inmueble",
+      "add": "Añadir inmueble",
       "added": "Inmueble añadido",
       "saved": "Inmueble guardado",
       "deleted": "Inmueble eliminado",
@@ -1077,8 +1077,8 @@
         "target_date": "Para el mes"
       },
       "isFire": "Este es el objetivo de independencia financiera",
-      "add": "+ Objetivo",
-      "empty": "Añade tu primer objetivo: «+ Objetivo».",
+      "add": "Añadir objetivo",
+      "empty": "Añade tu primer objetivo.",
       "todoShort": "A los objetivos les faltan {{gap}} al mes"
     },
     "health": {

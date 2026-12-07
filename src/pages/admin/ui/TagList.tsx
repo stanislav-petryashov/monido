@@ -14,7 +14,7 @@ interface TagListBase {
   readOnly?: boolean
 }
 
-/** The built-in field and "+ Add" button */
+/** The built-in field and "Add" button */
 interface TagListField extends TagListBase {
   inputLabel?: string
   value: string

@@ -319,7 +319,7 @@ html { scroll-padding-top: var(--sp-2); }
 .demo-panel__actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .demo-error { margin: 0; color: var(--error-text); font-size: var(--fs-sm); }
 
-/* The row under the title where a Data screen puts its actions ("+ Account"): one wrapping row, also on a phone; gone while empty */
+/* The row under the title where a Data screen puts its actions ("Add account"): one wrapping row, also on a phone; gone while empty */
 .page-action-slot { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-3); }
 .page-action-slot:empty { display: none; }
 
