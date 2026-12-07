@@ -353,6 +353,7 @@
         "note": "Data is kept unless you choose the sample family."
       },
       "welcomeTitle": "Set up your finances",
+      "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
       "complete": "Finish setup"
     },
     "danger": {
