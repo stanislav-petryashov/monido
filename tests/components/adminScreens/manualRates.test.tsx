@@ -43,7 +43,8 @@ it('reveals an empty form and requires currency, a readable date and a positive 
 
 it('keeps existing rate editing and saves only the new rate value', async () => {
   const fetchMock = setup()
-  fireEvent.click(await screen.findByRole('button', { name: /^Edit: ARS/ }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Actions: ARS/ }))
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
   fireEvent.change(screen.getByRole('textbox', { name: /^Rate.*ARS/ }), { target: { value: '1300.5' } })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
   await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([
