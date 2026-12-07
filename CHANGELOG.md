@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-07
+
 ### Changed
 
 - The buttons that add a record are named in words, like the rest: "Add account", "Add loan", "Add property", "Add goal", "Add other source" and "Add" by tags and currencies, instead of "+ Account" and the like, in all seven languages. The empty lists say "Add your first account." without quoting the button.
@@ -414,7 +416,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.18.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.19.0...HEAD
+[1.19.0]: https://github.com/stanislav-petryashov/monido/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/stanislav-petryashov/monido/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/stanislav-petryashov/monido/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/stanislav-petryashov/monido/compare/v1.15.0...v1.16.0
