@@ -31,7 +31,8 @@ function OverviewNotice({ title, text, to, cta, hide }: { title: string; text: s
         <h2 className="notice__title">{title}</h2>
         {text}
       </div>
-      <Link to={to} className="btn btn--primary">{cta}</Link>
+      {/* with `hide` the notice is an offer: the page's primary action stays the one in the title row */}
+      <Link to={to} className={hide ? 'btn btn--ghost' : 'btn btn--primary'}>{cta}</Link>
       {hide && <button type="button" className="btn btn--quiet" onClick={hide.onHide}>{hide.label}</button>}
     </Notice>
   )

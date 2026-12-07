@@ -57,11 +57,13 @@ export function CurrenciesStep({ wizard }: StepProps) {
             <legend>{t('data.setup.currencies.accounts')}</legend>
             <CurrenciesBlock currencies={rows.rows} lockedCode={stored} inputLabel={t('data.setup.currencies.add')} />
           </fieldset>
-          <label className="switch-field">
-            <Switch checked={settings.data.trackFlows} label={t('data.general.trackFlows')} disabled={writes > 0} onChange={next => save.mutate({ trackFlows: next })} />
-            <span>{t('data.general.trackFlows')}</span>
-          </label>
-          <p className="note note--help">{t('data.setup.flowsHint')}</p>
+          <div>
+            <label className="switch-field">
+              <Switch checked={settings.data.trackFlows} label={t('data.general.trackFlows')} disabled={writes > 0} onChange={next => save.mutate({ trackFlows: next })} />
+              <span>{t('data.general.trackFlows')}</span>
+            </label>
+            <p className="note note--help">{t('data.setup.flowsHint')}</p>
+          </div>
           <Disclosure variant="inline" className="setup-rates" title={t('data.setup.currencies.ratesTitle')}>
             <Notice as="p" tone="info">{t('data.setup.currencies.ratesHint')}</Notice>
           </Disclosure>
