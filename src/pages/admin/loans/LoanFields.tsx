@@ -2,8 +2,8 @@ import { NAME_MAX } from '../../../domain/names'
 import type { Dispatch, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_TERM_MONTHS } from '../../../domain/loans'
-import { fmtMoney, fmtNum } from '../../../lib/formatters'
-import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
+import { fmtNum } from '../../../lib/formatters'
+import { useMoney } from '../../../lib/privacy'
 import { parseDecimal } from '../amount'
 import { AmountInput } from '../ui/AmountInput'
 import { DateInput } from '../ui/DateInput'
@@ -44,7 +44,7 @@ interface LoanFieldInputProps {
  */
 export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
   const { t } = useTranslation()
-  const { hidden } = usePrivacy()
+  const money = useMoney()
   const set = (value: string) => setData(d => ({ ...d, [f]: value }))
   /** A change of the principal, the rate or the term: the payment follows it while it is the formula one */
   const setLoan = (field: string) => (value: string) => setData(d => followPayment(d, { ...d, [field]: value }))
@@ -94,7 +94,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
     const formula = formulaPayment(data)
     const hint = formula === undefined ? undefined : paymentFollows(data) ? t('data.loans.paymentCalculated') : (
       <button type="button" className="link-button" onClick={() => set(formula)}>
-        {t('data.loans.useFormula', { value: hidden ? PRIVACY_MASK : fmtMoney(Number(formula)) })}
+        {t('data.loans.useFormula', { value: money(Number(formula)) })}
       </button>
     )
     return (

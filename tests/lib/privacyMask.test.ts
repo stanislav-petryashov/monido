@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 // An amount is hidden by `useMoney` (src/lib/privacy.ts), not by a screen that draws the mask itself. The files below did
-// so before the rule; the list only shrinks: move a file to `useMoney` and take it out, never add one.
+// so before the rule; the list only shrinks: move a file to `useMoney` and take it out, never add one. What is left draws
+// what the helper has no form for: a chart tick, a bare number in a hint, a share, the journal's raw values.
 const ALLOWED = [
   'src/components/charts/AreaChart.tsx',
   'src/components/finance/QuestionPanel.tsx',
@@ -14,23 +15,18 @@ const ALLOWED = [
   'src/modules/advisor/ProposalCard.tsx',
   'src/modules/cashflow/BreakdownBlock.tsx',
   'src/modules/cashflow/spendingWrites.ts',
-  'src/modules/loans/LoansSubtitleBody.tsx',
-  'src/modules/real-estate/RealEstateSubtitle.tsx',
   'src/modules/real-estate/view/EquityWaterfall.tsx',
   'src/modules/real-estate/view/ValuationsTable.tsx',
   'src/modules/real-estate/view/ValueStepChart.tsx',
   'src/pages/admin/CatchUpGrid.tsx',
   'src/pages/admin/LoansView.tsx',
   'src/pages/admin/MonthCloseView.tsx',
-  'src/pages/admin/accounts/AccountsSubtitle.tsx',
   'src/pages/admin/accounts/BalanceCard.tsx',
   'src/pages/admin/accounts/FlowsChart.tsx',
   'src/pages/admin/accounts/MonthTable.tsx',
   'src/pages/admin/journal.ts',
-  'src/pages/admin/loans/LoanFields.tsx',
   'src/pages/admin/loans/view/BalanceChart.tsx',
   'src/pages/admin/loans/view/EarlyPaymentEditor.tsx',
-  'src/pages/admin/loans/view/LoanList.tsx',
   'src/pages/assets/HoldingsList.tsx',
   'src/pages/goals/AccumulationChart.tsx',
   'src/pages/goals/SharesCard.tsx',
