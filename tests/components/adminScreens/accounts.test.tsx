@@ -199,7 +199,7 @@ describe('Accounts screen', () => {
     fireEvent.click(button)
     expect(monthRows()).toHaveLength(36)
     // the same button stays, keeps focus and folds the list back
-    const fewer = screen.getByRole('button', { name: 'Show the last 12 months' })
+    const fewer = screen.getByRole('button', { name: 'Show fewer' })
     expect(fewer).toBe(button)
     expect(document.activeElement).toBe(fewer)
     fireEvent.click(fewer)

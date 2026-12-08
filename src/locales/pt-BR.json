@@ -44,7 +44,8 @@
       "discard": "Descartar alterações"
     },
     "overQuarter": "no trimestre",
-    "overAll": "desde {{month}}"
+    "overAll": "desde {{month}}",
+    "showFewer": "Mostrar menos"
   },
   "auth": {
     "serverDown": "O servidor está indisponível. Atualize a página mais tarde.",

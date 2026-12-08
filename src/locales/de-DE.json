@@ -44,7 +44,8 @@
       "discard": "Änderungen verwerfen"
     },
     "overQuarter": "im Quartal",
-    "overAll": "seit {{month}}"
+    "overAll": "seit {{month}}",
+    "showFewer": "Weniger anzeigen"
   },
   "auth": {
     "serverDown": "Der Server ist nicht verfügbar. Laden Sie die Seite später neu.",

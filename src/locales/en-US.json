@@ -44,7 +44,8 @@
       "discard": "Discard changes"
     },
     "overQuarter": "over the quarter",
-    "overAll": "since {{month}}"
+    "overAll": "since {{month}}",
+    "showFewer": "Show fewer"
   },
   "auth": {
     "serverDown": "The server is unavailable. Please refresh the page later.",

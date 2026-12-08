@@ -64,7 +64,6 @@
       "notClosed": "nicht abgeschlossen: Das Dashboard zählt ihn nicht",
       "noMonths": "Dieses Konto hat noch keine Monate. Sie erscheinen, wenn im Assistenten ein Monat abgeschlossen wird",
       "showAll": "Alle {{count}} Monate anzeigen",
-      "showFewer": "Die letzten {{count}} Monate anzeigen",
       "pick": "Wählen Sie ein Konto aus der Liste",
       "addFirst": "Legen Sie Ihr erstes Konto an.",
       "memberRequired": "Wählen Sie einen Inhaber",
@@ -901,9 +900,8 @@
           "incomeOnly": "nur Einnahmen"
         },
         "categories": {
-          "showAll": "Alle Kategorien anzeigen ({{count}})",
+          "showAll": "Alle {{count}} Kategorien anzeigen",
           "protected": "System · aus Krediten",
-          "collapse": "Kategorien einklappen",
           "direction": "Richtung",
           "incomeKind": "Art der Einnahmen",
           "oneOff": "einmalig",

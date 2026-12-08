@@ -10,7 +10,7 @@
 /* The preview is explicit; expanding reveals every row in normal document flow. */
 .category-catalog:not(.category-catalog--expanded) .category-catalog__item:not(.category-catalog__item--preview) { display: none; }
 .category-catalog__count { color: var(--text-2); font-size: var(--fs-sm); font-weight: 400; margin-inline-start: var(--sp-05); }
-.category-catalog__toggle { align-self: flex-start; padding: var(--sp-05) 0; min-height: 44px; border: 0; background: none; color: var(--primary-text); cursor: pointer; font: inherit; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: .2em; }
+.category-catalog__toggle { align-self: flex-start; }
 .category-catalog__tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
 .category-catalog__tools[hidden] { display: none; }
 .category-catalog__help { max-width: none; line-height: 1.6; }

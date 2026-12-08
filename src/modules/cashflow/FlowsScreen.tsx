@@ -1,6 +1,7 @@
 // The "Categories" screen under Income and expenses: every account's month split by category (BreakdownBlock) first, the
 // categories (income and expense) under it. Everything goes through /api/spending (the only write path of
 // these tables); the data is the one query ['admin', 'spending'].
+import { ShowAll } from '../../components/ui/ShowAll'
 import { NAME_MAX } from '../../domain/names'
 import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -110,7 +111,7 @@ export function FlowsScreen() {
             )})}
           </div>
         )}
-        {categories.length > 0 && <button type="button" className="category-catalog__toggle" aria-expanded={catalogExpanded} aria-controls={catalogId} onClick={() => setCatalogExpanded(value => !value)}>{t(catalogExpanded ? `${F}.categories.collapse` : `${F}.categories.showAll`, { count: categories.length })}</button>}
+        {categories.length > 0 && <ShowAll className="category-catalog__toggle" expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
         <div className="category-catalog__tools" hidden={!catalogExpanded && categories.length > 0}>
         {canEdit && data && missing.length > 0 && (
           <div className="form-actions form-actions--start">

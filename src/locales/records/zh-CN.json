@@ -63,7 +63,6 @@
       "notClosed": "未结算：仪表盘不计入",
       "noMonths": "此账户还没有月份数据。在向导中结算月份后会显示",
       "showAll": "显示全部{{count}}个月",
-      "showFewer": "显示最近{{count}}个月",
       "pick": "从列表中选择一个账户",
       "addFirst": "添加你的第一个账户。",
       "memberRequired": "请选择持有人",
@@ -880,9 +879,8 @@
           "incomeOnly": "仅收入"
         },
         "categories": {
-          "showAll": "显示所有分类（{{count}}）",
+          "showAll": "显示全部{{count}}个分类",
           "protected": "系统 · 来自贷款",
-          "collapse": "收起分类",
           "direction": "方向",
           "incomeKind": "收入类型",
           "oneOff": "一次性",

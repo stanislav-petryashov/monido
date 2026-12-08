@@ -1,3 +1,4 @@
+import { ShowAll } from '../../../components/ui/ShowAll'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../../domain/dates'
@@ -46,6 +47,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const titleId = useId()
+  const tableId = useId()
   const [all, setAll] = useState(false)
   const shown = all ? history : history.slice(0, CAP)
   // the exact figures, cents when there are some; the currency is in the headers
@@ -68,7 +70,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
       {balanceOnly && <Notice as="p" tone="subtle">{t('pages.accounts.table.noFlows')}</Notice>}
       {history.length > 0 ? (
         <div className="admin-table-scroll">
-          <table className="admin-table acc-months">
+          <table id={tableId} className="admin-table acc-months">
             <thead>
               <tr>
                 <th>{t('data.field.month')}</th>
@@ -112,9 +114,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
         <div className="empty">{t('data.accounts.noMonths')}</div>
       )}
       {history.length > CAP && (
-        <button type="button" className="btn btn--ghost acc-months__more" onClick={() => setAll(!all)}>
-          {all ? t('data.accounts.showFewer', { count: CAP }) : t('data.accounts.showAll', { count: history.length })}
-        </button>
+        <ShowAll className="acc-months__more" expanded={all} onToggle={() => setAll(!all)} controls={tableId} label={t('data.accounts.showAll', { count: history.length })} />
       )}
     </section>
   )
