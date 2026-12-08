@@ -1,3 +1,4 @@
+import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { PageError } from '../../components/PageError'
 import { Loading } from '../../components/ui/Loading'
 // The proposal settings, for who may manage settings: the days the family has to decide and the reminder before the
@@ -47,6 +48,8 @@ function DaysForm({ settings }: { settings: AdvisorSettings }) {
     setRemind(stored.remind)
     setRemindDays(stored.remindDays)
   }
+  // leaving the page with days typed and not saved asks first
+  useUnsavedChanges(decide !== stored.decide || remind !== stored.remind || (remind && remindDays !== stored.remindDays))
 
   const [tried, setTried] = useState(false)
   const root = useRef<HTMLDivElement>(null)

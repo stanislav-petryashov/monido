@@ -20,6 +20,11 @@ import { TagList } from '../../src/pages/admin/ui/TagList'
 import { CurrencyCombobox } from '../../src/pages/admin/ui/CurrencyCombobox'
 import { UNREAD_DATE } from '../../src/pages/admin/dateMask'
 import { TermInput } from '../../src/pages/admin/ui/TermInput'
+import { NotifyProvider } from '../../src/components/NotifyProvider'
+import type { ReactElement } from 'react'
+
+/** A FormDialog may ask before it closes: it needs the confirmation host */
+const renderWithNotify = (ui: ReactElement) => render(<NotifyProvider>{ui}</NotifyProvider>)
 
 describe('RowMenu', () => {
   const setup = () => {
@@ -1053,10 +1058,28 @@ describe('PageAction', () => {
 })
 
 describe('FormDialog', () => {
+  it('asks by itself before closing once a field was changed, and closes at once when nothing was', async () => {
+    const onCancel = vi.fn()
+    renderWithNotify(<FormDialog title="New goal" submitLabel="Add" onSubmit={() => false} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
+    const name = screen.getByRole('textbox', { name: 'Name' })
+    fireEvent.keyDown(name, { key: 'a' })
+    fireEvent.change(name, { target: { value: 'Car' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    const question = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
+    expect(onCancel).not.toHaveBeenCalled()
+    fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull())
+    expect(name).toHaveValue('Car')
+    // back to the value it opened with: nothing to lose, no question
+    fireEvent.change(name, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1))
+  })
+
   it.each(['button', 'escape', 'backdrop', 'native close'])('consults beforeCancel for %s and retains input after refusal', async route => {
     const beforeCancel = vi.fn(async () => false)
     const onCancel = vi.fn()
-    render(<FormDialog title="Editor" submitLabel="Save" onSubmit={() => false} onCancel={onCancel} beforeCancel={beforeCancel}><input aria-label="Draft" defaultValue="unsent" /></FormDialog>)
+    renderWithNotify(<FormDialog title="Editor" submitLabel="Save" onSubmit={() => false} onCancel={onCancel} beforeCancel={beforeCancel}><input aria-label="Draft" defaultValue="unsent" /></FormDialog>)
     const dialog = screen.getByRole('dialog', { name: 'Editor' }) as HTMLDialogElement
     if (route === 'button') fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     else if (route === 'escape') fireEvent(dialog, new Event('cancel', { cancelable: true }))
@@ -1083,7 +1106,7 @@ describe('FormDialog', () => {
   it('Enter right after "5.3.14" saves 5 March 2014', async () => {
     await withLanguage('ru-RU', async () => {
       const onSubmit = vi.fn(() => true)
-      render(<DatedForm onSubmit={onSubmit} />)
+      renderWithNotify(<DatedForm onSubmit={onSubmit} />)
       const input = screen.getByRole('textbox', { name: 'Date' })
       typeText(input, '5.3.14', { append: true })
       pressEnter(input)
@@ -1094,7 +1117,7 @@ describe('FormDialog', () => {
   it('Enter on "15.03" saves nothing and says how to finish the date', async () => {
     await withLanguage('ru-RU', () => {
       const onSubmit = vi.fn(() => true)
-      render(<DatedForm onSubmit={onSubmit} />)
+      renderWithNotify(<DatedForm onSubmit={onSubmit} />)
       const input = screen.getByRole('textbox', { name: 'Date' })
       typeText(input, '15.03', { append: true })
       pressEnter(input)
@@ -1107,7 +1130,7 @@ describe('FormDialog', () => {
     let release!: (saved: boolean) => void
     const onSubmit = vi.fn(() => new Promise<boolean>(r => { release = r }))
     const onCancel = vi.fn()
-    render(<FormDialog title="New goal" submitLabel="Save" onSubmit={onSubmit} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
+    renderWithNotify(<FormDialog title="New goal" submitLabel="Save" onSubmit={onSubmit} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
     const dialog = screen.getByRole('dialog', { name: 'New goal' }) as HTMLDialogElement
     fireEvent.submit(dialog.querySelector('form')!)
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled())
