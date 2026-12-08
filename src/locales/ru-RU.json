@@ -44,7 +44,8 @@
       "discard": "Отменить изменения"
     },
     "overQuarter": "за квартал",
-    "overAll": "с {{month}}"
+    "overAll": "с {{month}}",
+    "showFewer": "Свернуть"
   },
   "auth": {
     "serverDown": "Сервер недоступен. Обновите страницу позже.",

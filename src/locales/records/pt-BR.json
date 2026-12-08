@@ -65,7 +65,6 @@
       "notClosed": "não fechado: o painel não o considera",
       "noMonths": "Esta conta ainda não tem meses. Eles aparecem quando um mês é fechado no assistente",
       "showAll": "Mostrar todos os {{count}} meses",
-      "showFewer": "Mostrar os últimos {{count}} meses",
       "pick": "Selecione uma conta na lista",
       "addFirst": "Adicione sua primeira conta.",
       "memberRequired": "Selecione um titular",
@@ -922,9 +921,8 @@
           "incomeOnly": "só receitas"
         },
         "categories": {
-          "showAll": "Mostrar todas as categorias ({{count}})",
+          "showAll": "Mostrar todas as {{count}} categorias",
           "protected": "Sistema · de empréstimos",
-          "collapse": "Recolher categorias",
           "direction": "Direção",
           "incomeKind": "Tipo de receita",
           "oneOff": "pontual",

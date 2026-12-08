@@ -65,7 +65,6 @@
       "notClosed": "sin cerrar: el panel no lo cuenta",
       "noMonths": "Esta cuenta aún no tiene meses. Aparecen cuando se cierra un mes en el asistente",
       "showAll": "Mostrar los {{count}} meses",
-      "showFewer": "Mostrar los últimos {{count}} meses",
       "pick": "Selecciona una cuenta de la lista",
       "addFirst": "Añade tu primera cuenta.",
       "memberRequired": "Selecciona un titular",
@@ -922,9 +921,8 @@
           "incomeOnly": "solo ingresos"
         },
         "categories": {
-          "showAll": "Mostrar todas las categorías ({{count}})",
+          "showAll": "Mostrar las {{count}} categorías",
           "protected": "Sistema · de préstamos",
-          "collapse": "Contraer categorías",
           "direction": "Dirección",
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",

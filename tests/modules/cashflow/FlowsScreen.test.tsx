@@ -180,7 +180,7 @@ describe('Breakdown screen', () => {
     fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Kind' })).getByRole('radio', { name: 'Optional' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories', method: 'POST', body: { name: 'Pets', kind: 'optional' } }]))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Collapse categories' })).toHaveAttribute('aria-expanded', 'true'))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true'))
   })
 
   it('adds an income category: the kind follows the direction (active or passive), the one-off flag is offered', async () => {
@@ -265,7 +265,7 @@ describe('Breakdown screen', () => {
   it('“Add standard categories” adds only the missing ones from the default list', async () => {
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: 'groceries', kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Travel', kind: 'optional', flow: 'expense', oneOff: false }, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(16))
     const sent = calls.map(c => (c.body as { name: string; kind?: string; flow?: string; oneOff?: boolean }))
@@ -286,7 +286,7 @@ describe('Breakdown screen', () => {
   it('a double click on “Add standard categories” adds them once', async () => {
     const calls = stub({ ...base, categories: [loanPayments, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     const add = await screen.findByRole('button', { name: 'Add standard categories' })
     fireEvent.click(add)
     fireEvent.click(add)
@@ -301,7 +301,7 @@ describe('Breakdown screen', () => {
     const housing = ru('modules.cashflow.spending.defaults.housing').toLocaleUpperCase()
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: housing, kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Groceries', kind: 'mandatory', flow: 'expense', oneOff: false }] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(17))
     expect(calls.map(c => (c.body as { name: string }).name)).not.toContain('Housing')
@@ -670,7 +670,7 @@ describe('Breakdown screen', () => {
       return { ...current, categories: [...current.categories, { id: current.categories.length + 1, name, kind, flow: 'expense' as const, oneOff: false }] }
     })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await screen.findByRole('list', { name: 'Categories: Expenses' })
     await waitFor(() => expect(calls.map(c => (c.body as { name: string }).name)).toEqual(['Housing', 'Utilities', 'Groceries', 'Transport']))
@@ -803,14 +803,14 @@ it('places the months first, the category catalog under them, and groups directi
 it('expands the counted catalog without writing data and can collapse it again', async () => {
   const calls = stub()
   renderAdmin(<FlowsScreen />)
-  const toggle = await screen.findByRole('button', { name: 'Show all categories (6)' })
+  const toggle = await screen.findByRole('button', { name: 'Show all 6 categories' })
   const controlled = document.getElementById(toggle.getAttribute('aria-controls')!)!
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(controlled).not.toHaveClass('category-catalog--expanded')
   expect(screen.queryByRole('button', { name: 'Add standard categories' })).toBeNull()
   fireEvent.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  expect(toggle).toHaveTextContent('Collapse categories')
+  expect(toggle).toHaveTextContent('Show fewer')
   expect(controlled).toHaveClass('category-catalog--expanded')
   expect(within(controlled).getByRole('button', { name: 'Actions: Cinema' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Add standard categories' })).toBeInTheDocument()
@@ -829,7 +829,7 @@ it('previews editable categories while retaining the protected category in the f
   expect(rows[0]).not.toHaveClass('category-catalog__item--preview')
   expect(rows[1]).toHaveClass('category-catalog__item--preview', 'category-catalog__item--first')
   expect(within(rows[1]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: /^Show all categories/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Show all \d+ categories/ }))
   expect(within(rows[0]!).queryByRole('button')).toBeNull()
 })
 

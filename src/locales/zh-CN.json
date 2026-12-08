@@ -44,7 +44,8 @@
       "discard": "放弃更改"
     },
     "overQuarter": "本季度",
-    "overAll": "自{{month}}以来"
+    "overAll": "自{{month}}以来",
+    "showFewer": "收起"
   },
   "auth": {
     "serverDown": "服务器不可用。请稍后刷新页面。",

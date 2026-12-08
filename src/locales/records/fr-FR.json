@@ -65,7 +65,6 @@
       "notClosed": "non clôturé : le tableau de bord ne le compte pas",
       "noMonths": "Ce compte n’a encore aucun mois. Ils apparaissent quand un mois est clôturé dans l’assistant",
       "showAll": "Afficher les {{count}} mois",
-      "showFewer": "Afficher les {{count}} derniers mois",
       "pick": "Sélectionnez un compte dans la liste",
       "addFirst": "Ajoutez votre premier compte.",
       "memberRequired": "Sélectionnez un titulaire",
@@ -922,9 +921,8 @@
           "incomeOnly": "revenus uniquement"
         },
         "categories": {
-          "showAll": "Afficher toutes les catégories ({{count}})",
+          "showAll": "Afficher les {{count}} catégories",
           "protected": "Système · issue des crédits",
-          "collapse": "Replier les catégories",
           "direction": "Sens",
           "incomeKind": "Type de revenus",
           "oneOff": "exceptionnel",

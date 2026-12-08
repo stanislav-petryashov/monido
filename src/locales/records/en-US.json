@@ -64,7 +64,6 @@
       "notClosed": "not closed: the dashboard does not count it",
       "noMonths": "This account has no months yet. They appear when a month is closed in the wizard",
       "showAll": "Show all {{count}} months",
-      "showFewer": "Show the last {{count}} months",
       "pick": "Select an account from the list",
       "addFirst": "Add your first account.",
       "addInClose": "Add accounts",
@@ -905,9 +904,8 @@
           "incomeOnly": "income only"
         },
         "categories": {
-          "showAll": "Show all categories ({{count}})",
+          "showAll": "Show all {{count}} categories",
           "protected": "System · from loans",
-          "collapse": "Collapse categories",
           "direction": "Direction",
           "incomeKind": "Income kind",
           "oneOff": "one-off",
