@@ -42,7 +42,7 @@ describe('Advisor page: Create goal', () => {
     expect(dialog).toHaveTextContent('Choose “Create” to save the goal')
     expect(within(dialog).getByRole('textbox', { name: 'Name' })).toHaveValue('New kitchen')
     expect(within(dialog).getByRole('textbox', { name: /^Amount/ })).toHaveValue('12,000')
-    expect(within(dialog).getByRole('combobox', { name: 'Currency' })).toHaveValue('EUR')
+    expect(within(dialog).getByRole('radio', { name: 'EUR' })).toBeChecked()
     expect(within(dialog).getByRole('textbox', { name: 'Target month' })).toHaveValue('06/2032')
     // nothing is written before the press
     expect(calls).toEqual([])

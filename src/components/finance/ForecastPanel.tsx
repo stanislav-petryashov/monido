@@ -1,4 +1,4 @@
-import { Select } from '../../pages/admin/ui/Select'
+import { OptionPicker } from '../../pages/admin/ui/OptionPicker'
 import { useAvailability } from '../../lib/useAvailability'
 import { Link } from '../ui/Link'
 import { useState } from 'react'
@@ -57,9 +57,10 @@ function ForecastDraft({ snapshot }: { snapshot: FinanceSnapshot }) {
     <Disclosure variant="inline" initiallyOpen title={t('financialQuestions.forecast.settings')}>
       <div className="financial-controls">
         {FIELDS.slice(0, 5).map(renderField)}
-        <Field variant="comfortable" label={t('financialQuestions.forecast.horizon')}><Select value={horizon} onChange={e => setHorizon(Number(e.target.value) as 3 | 6 | 12)}>
-          {[3, 6, 12].map(n => <option value={n} key={n}>{t('financialQuestions.months', { count: n })}</option>)}
-        </Select></Field>
+        <Field variant="comfortable" label={t('financialQuestions.forecast.horizon')} group>
+          <OptionPicker options={([3, 6, 12] as const).map(n => ({ value: String(n), label: t('financialQuestions.months', { count: n }) }))}
+            value={String(horizon)} onChange={v => setHorizon(Number(v) as 3 | 6 | 12)} />
+        </Field>
       </div>
       <Disclosure variant="inline" title={t('financialQuestions.forecast.stressControls')}><div className="financial-controls">{FIELDS.slice(5).map(renderField)}</div></Disclosure>
       <button type="button" className="btn btn--ghost" onClick={() => { setFields(defaults()); setHorizon(6); setImported(null) }}>{t('financialQuestions.forecast.reset')}</button>

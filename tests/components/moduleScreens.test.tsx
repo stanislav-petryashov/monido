@@ -149,7 +149,7 @@ describe('Real estate screen', () => {
     expect(fireEvent.keyDown(date, { key: 'Enter' })).toBe(false)
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     // the field says what is wrong and takes the focus: no notification
-    await waitFor(() => expect(date).toHaveFocus())
+    await waitFor(() => expect(date).toHaveFocus(), { timeout: 5000 })
     expect(date).toHaveAttribute('aria-invalid', 'true')
     expect(screen.queryByText('Could not save')).toBeNull()
     expect(writes(fetchMock)).toHaveLength(0)

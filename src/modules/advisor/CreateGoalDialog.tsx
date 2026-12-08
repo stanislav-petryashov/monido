@@ -20,7 +20,8 @@ import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { MonthInput } from '../../pages/admin/ui/MonthInput'
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
-import { Select } from '../../pages/admin/ui/Select'
+import { OptionPicker } from '../../pages/admin/ui/OptionPicker'
+import { isOptionGroup } from '../../pages/admin/ui/optionGroup'
 import { goalKey } from '../goals/goalKey'
 import { proposalsQuery } from './proposalsQuery'
 import { useLinkGoal } from './useProposals'
@@ -110,10 +111,8 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
           {/* the currency is the select below, as in the Goals form: no suffix on the amount besides it */}
           <AmountInput label={t(`${G}.target`)} value={form.amount} onChange={amount => set({ amount })} errorLine invalid={submitted && amountBad} submitted={submitted} invalidMessage={t(`${G}.needAmount`)} />
         </Field>
-        <Field label={t('common.currency')}>
-          <Select value={form.currency} onChange={e => set({ currency: e.target.value })}>
-            {options.map(c => <option key={c} value={c}>{c}</option>)}
-          </Select>
+        <Field label={t('common.currency')} group={isOptionGroup(options.length)}>
+          <OptionPicker options={options.map(c => ({ value: c, label: c }))} value={form.currency} onChange={currency => set({ currency })} />
         </Field>
         <Field label={t(`${G}.month`)}>
           <MonthInput label={t(`${G}.month`)} value={form.date} onChange={date => set({ date })} invalidMessage={submitted && !form.date ? t(`${G}.needMonth`) : undefined} />

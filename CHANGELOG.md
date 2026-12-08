@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A choice of two to four options is a row of buttons instead of a dropdown: the kind of a category, the forecast horizon and the currency of a goal made from a proposal.
 - A form that refuses a field says why under that field and moves the cursor there, instead of a "Could not save" notification: accounts, loans and early payments, property, categories and other sources, goals, manual rates, the council settings and a proposal comment.
 - A manual exchange rate is edited and deleted from the "···" menu of its row, like every other row, instead of a pencil and a trash can.
 - A yes/no is a switch everywhere: "One-off" in the category window and "last year dashed" on an account's balance chart were checkboxes.
