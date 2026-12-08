@@ -18,8 +18,8 @@ import { fieldsOf, GOAL_ROWS, rowOf, type PreviewContext } from './goalRows'
 
 interface GoalEditorProps {
   goal: GoalRow
-  /** The need before the change (the plan's requiredMonthlyBase) */
-  was: number
+  /** The need before the change (the plan's requiredMonthlyBase); null for a goal the plan leaves out (its currency has no rate) */
+  was: number | null
   /** «Update saved»: the focus on «Already saved»; a month from «move the deadline to …» */
   focusSaved?: boolean
   month?: string | null

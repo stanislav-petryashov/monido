@@ -14,7 +14,6 @@ const ALLOWED = [
   'src/modules/advisor/ProposalCard.tsx',
   'src/modules/cashflow/BreakdownBlock.tsx',
   'src/modules/cashflow/spendingWrites.ts',
-  'src/modules/goals/GoalsScreen.tsx',
   'src/modules/loans/LoansSubtitleBody.tsx',
   'src/modules/real-estate/RealEstateSubtitle.tsx',
   'src/modules/real-estate/view/EquityWaterfall.tsx',

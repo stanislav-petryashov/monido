@@ -107,7 +107,9 @@ const MOVED: Record<string, string> = {
   '/data/real-estate': '/real-estate',
   '/data/loans': '/loans',
   '/data/flows': '/cashflow/categories',
-  '/data/goals': '/goals/edit',
+  // the Records screen of goals is gone: the Goals page adds, edits and deletes
+  '/data/goals': '/goals',
+  '/goals/edit': '/goals',
   '/settings/parameters': '/settings/general',
   '/settings/users': '/settings/family',
 }

@@ -33,7 +33,7 @@ function DistortingWarnings() {
 export function AppShell() {
   const { t } = useTranslation()
   const path = useRoute()
-  const actionInTitle = path === '/accounts' || path === '/real-estate' || path === '/loans' || path === '/goals/edit'
+  const actionInTitle = path === '/accounts' || path === '/real-estate' || path === '/loans'
   const demo = useAuth().mode === 'demo'
   const routes = useMemo(() => routesFor({ demo }), [demo])
   const route = matchRoute(path, routes)
@@ -97,7 +97,7 @@ export function AppShell() {
       <Sidebar path={path} routes={routes} open={drawerOpen} onClose={closeDrawer} />
       {/* inert: while the panel is open, the page behind it is unreachable by keyboard and screen reader */}
       <div className="shell__main" inert={drawerOpen}>
-        <main className={(path === '/settings/general' || path === '/settings/family' || path === '/settings/reminders' || path === '/settings/history' || path === '/settings/data') ? 'shell__content shell__content--general' : path === '/' ? 'shell__content shell__content--overview' : path === '/assets' ? 'shell__content shell__content--assets' : path === '/accounts' ? 'shell__content shell__content--accounts' : path === '/real-estate' ? 'shell__content shell__content--real-estate' : path === '/available-money' ? 'shell__content shell__content--available-money' : path === '/loans' ? 'shell__content shell__content--loans' : (path === '/advisor' || path === '/advisor/ask') ? 'shell__content shell__content--advisor' : path === '/health' ? 'shell__content shell__content--health' : path === '/goals/edit' ? 'shell__content shell__content--goal-records' : path === '/goals' ? 'shell__content shell__content--goals' : path === '/cashflow/categories' ? 'shell__content shell__content--categories' : path === '/cashflow' ? 'shell__content shell__content--cashflow' : 'shell__content'}>
+        <main className={(path === '/settings/general' || path === '/settings/family' || path === '/settings/reminders' || path === '/settings/history' || path === '/settings/data') ? 'shell__content shell__content--general' : path === '/' ? 'shell__content shell__content--overview' : path === '/assets' ? 'shell__content shell__content--assets' : path === '/accounts' ? 'shell__content shell__content--accounts' : path === '/real-estate' ? 'shell__content shell__content--real-estate' : path === '/available-money' ? 'shell__content shell__content--available-money' : path === '/loans' ? 'shell__content shell__content--loans' : (path === '/advisor' || path === '/advisor/ask') ? 'shell__content shell__content--advisor' : path === '/health' ? 'shell__content shell__content--health' : path === '/goals' ? 'shell__content shell__content--goals' : path === '/cashflow/categories' ? 'shell__content shell__content--categories' : path === '/cashflow' ? 'shell__content shell__content--cashflow' : 'shell__content'}>
           {/* outside the route branch, the Suspense and the boundary: the hamburger and the title are there while a page loads or fails */}
           <TitleRow
             title={title}

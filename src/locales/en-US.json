@@ -1052,15 +1052,6 @@
     },
     "goals": {
       "title": "Goals",
-      "list": "Goal list",
-      "field": {
-        "target": "Need to save",
-        "current": "Already saved",
-        "target_date": "Deadline"
-      },
-      "isFire": "This is the financial-independence goal",
-      "add": "Add goal",
-      "empty": "Add your first goal.",
       "todoShort": "Goals are short by {{gap}} a month"
     },
     "health": {
@@ -1321,7 +1312,6 @@
     "noMatchingChanges": "No changes match these filters.",
     "areaNavigation": "Sections",
     "summary": "Summary",
-    "editGoals": "Edit goals",
     "calculationDetails": "About these figures"
   },
   "familyTelegram": {

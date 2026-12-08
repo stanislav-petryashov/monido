@@ -194,17 +194,6 @@
         "history_remove": "History removed"
       }
     },
-    "table": {
-      "sortBy": "Sort by",
-      "originalOrder": "Original order",
-      "ascending": "Ascending",
-      "descending": "Descending",
-      "rowSaved": "Row saved",
-      "rowAdded": "Row added",
-      "rowDeleted": "Row deleted",
-      "rows_one": "{{count}} row",
-      "rows_other": "{{count}} rows"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation for calculations: {{rate}} % a year, in {{currency}}",
@@ -758,13 +747,7 @@
       "yearLink": "{{year}}: the year on Income and expenses"
     },
     "goals": {
-      "currentNote": "Already saved is the capital set aside for this goal, entered manually. It is not updated from net worth; keep it up to date for progress and forecasts. Account earmarks and goal progress do not update each other.",
-      "newTitle": "New goal",
-      "editTitle": "Edit goal",
-      "editing": "Editing",
-      "progress": "Savings progress",
-      "reached": "Goal funded",
-      "remaining": "Still to save: {{amount}}"
+      "newTitle": "New goal"
     },
     "general": {
       "trackFlows": "Track income and expenses when closing the month",

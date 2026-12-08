@@ -89,7 +89,8 @@ describe('old bookmarks', () => {
     ['/data/real-estate', '/real-estate'],
     ['/data/loans', '/loans'],
     ['/data/flows', '/cashflow/categories'],
-    ['/data/goals', '/goals/edit'],
+    ['/data/goals', '/goals'],
+    ['/goals/edit', '/goals'],
     ['/settings/parameters', '/settings/general'],
     ['/settings/users', '/settings/family'],
     ['/settings/backup', '/settings/data'],
@@ -149,7 +150,7 @@ describe('old bookmarks', () => {
 
   it('a moved address keeps its query and hash', () => {
     expect(redirectFor('/data/flows?month=2026-09', routes)).toBe('/cashflow/categories?month=2026-09')
-    expect(redirectFor('/data/goals?edit=abc', routes)).toBe('/goals/edit?edit=abc')
+    expect(redirectFor('/data/goals?edit=abc', routes)).toBe('/goals?edit=abc')
     expect(redirectFor('/data/flows/?month=2026-09#x', routes)).toBe('/cashflow/categories?month=2026-09#x')
     expect(redirectFor('/data/accounts#Bank%7CRobin', routes)).toBe('/accounts#Bank%7CRobin')
   })

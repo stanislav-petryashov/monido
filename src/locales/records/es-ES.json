@@ -194,18 +194,6 @@
         "history_remove": "Historial eliminado"
       }
     },
-    "table": {
-      "sortBy": "Ordenar por",
-      "originalOrder": "Orden original",
-      "ascending": "Ascendente",
-      "descending": "Descendente",
-      "rowSaved": "Fila guardada",
-      "rowAdded": "Fila añadida",
-      "rowDeleted": "Fila eliminada",
-      "rows_one": "{{count}} fila",
-      "rows_many": "{{count}} filas",
-      "rows_other": "{{count}} filas"
-    },
     "params": {
       "inflation": "Inflación",
       "inflationShown": "Inflación para los cálculos: {{rate}} % anual, en {{currency}}",
@@ -775,13 +763,7 @@
       }
     },
     "goals": {
-      "currentNote": "Lo ya ahorrado es el capital apartado para este objetivo, introducido a mano. No se actualiza desde el patrimonio neto; mantenlo al día para el progreso y las previsiones. Lo apartado en las cuentas y el progreso de los objetivos no se actualizan entre sí.",
-      "newTitle": "Nuevo objetivo",
-      "editTitle": "Editar objetivo",
-      "editing": "Editando",
-      "progress": "Progreso del ahorro",
-      "reached": "Objetivo cubierto",
-      "remaining": "Falta por ahorrar: {{amount}}"
+      "newTitle": "Nuevo objetivo"
     },
     "general": {
       "trackFlows": "Registrar ingresos y gastos al cerrar el mes",

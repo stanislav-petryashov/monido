@@ -192,17 +192,6 @@
         "history_remove": "Verlauf entfernt"
       }
     },
-    "table": {
-      "sortBy": "Sortieren nach",
-      "originalOrder": "Ursprüngliche Reihenfolge",
-      "ascending": "Aufsteigend",
-      "descending": "Absteigend",
-      "rowSaved": "Zeile gespeichert",
-      "rowAdded": "Zeile hinzugefügt",
-      "rowDeleted": "Zeile gelöscht",
-      "rows_one": "{{count}} Zeile",
-      "rows_other": "{{count}} Zeilen"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation für Berechnungen: {{rate}} % pro Jahr, in {{currency}}",
@@ -754,13 +743,7 @@
       }
     },
     "goals": {
-      "currentNote": "Bereits gespart ist das für dieses Ziel zurückgelegte Kapital, von Hand eingetragen. Es wird nicht aus dem Nettovermögen aktualisiert; halten Sie es für Fortschritt und Prognosen aktuell. Zweckbindungen auf Konten und der Fortschritt der Ziele aktualisieren sich nicht gegenseitig.",
-      "newTitle": "Neues Ziel",
-      "editTitle": "Ziel bearbeiten",
-      "editing": "Bearbeitung",
-      "progress": "Sparfortschritt",
-      "reached": "Ziel erreicht",
-      "remaining": "Noch zu sparen: {{amount}}"
+      "newTitle": "Neues Ziel"
     },
     "general": {
       "trackFlows": "Einnahmen und Ausgaben beim Monatsabschluss erfassen",

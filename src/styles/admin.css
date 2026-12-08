@@ -30,9 +30,6 @@
 .admin-table tr.is-current { background: var(--primary-8); font-weight: 600; }
 .admin-table tr.is-past td { color: var(--text-3); }
 .admin-table--fit { min-width: 0; }
-.th-sort { display: inline-flex; align-items: center; gap: var(--sp-05); color: inherit; font: inherit; }
-.th-sort:hover { color: var(--text-1); }
-.admin-table__foot { padding: var(--sp-1) var(--sp-2); border-top: 1px solid var(--rule); color: var(--text-3); font-size: var(--fs-sm); }
 
 /* a unit sits inside the field, after the number: the input leaves room for it */
 .input-unit { position: relative; display: block; min-width: 0; }
@@ -443,7 +440,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .close-progress__intro, .close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
 @media (pointer: coarse) {
-  .th-sort { min-height: 44px; }
   :is(.form-actions--fields, .tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
   .close-segs:has(> button) { height: 44px; overflow-x: auto; align-items: stretch; }
   button.close-seg { flex: 1 0 44px; min-width: 44px; height: 44px; background: transparent; }
@@ -483,8 +479,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 }
 
 
-.goal-sort { display: flex; align-items: end; gap: var(--sp-1); margin: var(--sp-2) 0; }
-.goal-sort > label { display: grid; flex: 1; min-width: 0; gap: var(--sp-05); }
 
 .close-view { container: close-form / inline-size; }
 @container close-form (max-width: 1199px) {
@@ -509,69 +503,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 
 .tag--fixed { padding-inline: var(--sp-15); }
 
-.goal-records-page > .note { margin:0 0 var(--sp-3); }
-.goal-records { min-width:0; table-layout:fixed; }
-.goal-records th:first-child { width:34%; }
-.goal-records td,.goal-records th { white-space:normal; overflow-wrap:anywhere; }
-.goal-records td[data-field=name] { font-size:var(--fs-md); font-weight:500; line-height:1.5; }
-.goal-records .td-actions { width:56px; }
-.goal-edit-sheet { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,2fr); align-items:start; gap:var(--sp-4); padding:var(--sp-3); background:var(--paper); border-radius:var(--r-card); margin-bottom:var(--sp-3); }
-.goal-edit-intro h2 { font-size:var(--fs-lg); font-weight:600; line-height:1.4; margin:0 0 var(--sp-15); }
-.goal-edit-intro .note { margin:0; }
-.goal-edit-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-2); width:100%; max-width:640px; }
-.goal-edit-field { min-width: 0; }
-.goal-edit-field[data-field=name],.goal-edit-actions { grid-column:1/-1; }
-.goal-edit-field[data-field=currency] { max-width:144px; }
-.goal-edit-field :is(.admin-input,.input-unit,.select,.admin-select) { width:100%; max-width:none; min-width:0; }
-.goal-edit-field .note { margin:0; }
-.goal-edit-actions { gap:var(--sp-2); padding-top:var(--sp-1); }
-.goal-edit-actions .form-actions { margin:0; justify-content:flex-end; }
-.goal-edit-field .form-actions--row { flex-wrap:wrap; }
-@media(max-width:1000px) {
- .goal-edit-sheet { grid-template-columns:minmax(0,1fr); gap:var(--sp-3); }
- .goal-edit-form { max-width:none; }
- .goal-sort { display:flex; align-items:end; gap:var(--sp-1); margin:0 0 var(--sp-2); }
- .goal-sort > label { flex:1; max-width:320px; }
- .goal-records,.goal-records tbody { display:block; width:100%; }
-
- .goal-records tbody > tr:not(:has(.empty)) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) 44px; padding:var(--sp-2); gap:var(--sp-2); align-items:start; }
- .goal-records tbody > tr > td { display:block; width:auto; min-width:0; max-width:none; height:auto; padding:0; border:0; text-align:left; white-space:normal; }
- .goal-records td[data-field=name] { grid-row:1; grid-column:1/4; align-self:center; }
- .goal-records .td-actions { grid-row:1; grid-column:4; justify-self:end; }
- .goal-records td[data-field=target] { grid-column:1; }
- .goal-records td[data-field=current] { grid-column:2; }
- .goal-records td[data-field=target_date] { grid-column:3; }
- .goal-records td[data-field=currency] { grid-column:4; }
- .goal-records td[data-label]::before { content:attr(data-label); display:block; font-size:var(--fs-meta); color:var(--text-2); margin-bottom:var(--sp-05); }
- .goal-records td[data-field=name]::before { display:none; }
-}
-@media(max-width:640px) {
- .goal-edit-sheet { padding:var(--sp-2); gap:var(--sp-3); }
- .goal-edit-form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-2) var(--sp-15); }
- .goal-edit-field[data-field=target_date] { grid-column:1/-1; }
- .goal-edit-field[data-field=currency] { grid-column:1/-1; }
- .goal-edit-field .admin-input { padding-inline:var(--sp-1); }
- .goal-records tbody > tr:not(:has(.empty)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-2); }
- .goal-records td[data-field=name] { grid-column:1/-1; padding-right:var(--sp-6); }
- .goal-records .td-actions { grid-column:2; }
- .goal-records td[data-field=target],.goal-records td[data-field=target_date] { grid-column:1; }
- .goal-records td[data-field=current],.goal-records td[data-field=currency] { grid-column:2; }
-}
-
-.goal-edit-intro h2 { color:var(--text-1); }
-.goal-edit-status { display:block; font-size:var(--fs-meta); font-weight:400; color:var(--primary-text); margin-top:var(--sp-05); }
-.goal-records tr.goal-edit-current { background:var(--primary-8); }
-.goal-edit-field[data-field=target_date] button { font-size:var(--fs-meta); padding-inline:var(--sp-15); }
-
-.goal-list-progress { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--sp-15); margin-top:var(--sp-1); max-width:360px; }
-.goal-list-progress__value { font-size:var(--fs-meta); font-weight:400; color:var(--text-2); font-variant-numeric:tabular-nums; }
-@media(max-width:1000px) { .goal-list-progress { max-width:none; } }
-
-.goal-list-remaining { display:block; font-size:var(--fs-meta); font-weight:400; color:var(--text-2); margin-top:var(--sp-05); line-height:1.5; }
-.goal-records td[data-field=name] { padding-block:var(--sp-15); }
-@media(max-width:1000px) { .goal-records td[data-field=name] { padding-block:0; } }
-
-@media(max-width:1000px) { .goal-records tr.goal-edit-current:first-child { border-radius:var(--r-card) var(--r-card) 0 0; } }
 
 /* Close month's catch-up grid: the account column stays in view while the months scroll sideways */
 .catch-up__grid .catch-up__account { position: sticky; left: 0; z-index: 1; background: var(--paper); }

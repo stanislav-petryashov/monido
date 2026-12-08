@@ -1098,15 +1098,6 @@
     },
     "goals": {
       "title": "Цели",
-      "list": "Список целей",
-      "field": {
-        "target": "Нужно накопить",
-        "current": "Уже накоплено",
-        "target_date": "Срок"
-      },
-      "isFire": "Это цель финансовой независимости",
-      "add": "Добавить цель",
-      "empty": "Добавьте первую цель.",
       "todoShort": "Целям не хватает {{gap}} в месяц"
     },
     "health": {
@@ -1371,7 +1362,6 @@
     "noMatchingChanges": "Нет изменений с такими фильтрами.",
     "areaNavigation": "Разделы",
     "summary": "Сводка",
-    "editGoals": "Изменить цели",
     "calculationDetails": "О показателях"
   },
   "familyTelegram": {
