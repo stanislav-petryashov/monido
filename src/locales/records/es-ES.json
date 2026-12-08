@@ -1190,7 +1190,7 @@
     "membersHint": "Titulares de cuentas y sus ajustes personales. El acceso a la web es opcional.",
     "pending": "Invitación creada",
     "disableAccess": "Eliminar el acceso personal",
-    "deleteTitle": "¿Eliminar a {{name}}?",
+    "deleteTitle": "¿Eliminar al miembro «{{name}}»?",
     "deleteHint": "Solo se puede eliminar a un miembro sin cuentas ni otros datos financieros.",
     "deleteMember": "Eliminar miembro",
     "preferences": {
@@ -1231,7 +1231,8 @@
       "unlinkConfirm": "Desconectar",
       "unlinked": "Cuenta desvinculada"
     },
-    "newTitle": "Nuevo miembro"
+    "newTitle": "Nuevo miembro",
+    "chatDisconnected": "Chat desconectado"
   },
   "users": {
     "signIn": {

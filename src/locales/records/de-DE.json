@@ -1163,7 +1163,7 @@
     "membersHint": "Kontoinhaber und ihre persönlichen Einstellungen. Der Zugang zur Website ist optional.",
     "pending": "Einladung erstellt",
     "disableAccess": "Persönlichen Zugang löschen",
-    "deleteTitle": "{{name}} löschen?",
+    "deleteTitle": "Mitglied „{{name}}“ löschen?",
     "deleteHint": "Nur ein Mitglied ohne Konten oder andere Finanzdaten kann gelöscht werden.",
     "deleteMember": "Mitglied löschen",
     "preferences": {
@@ -1204,7 +1204,8 @@
       "unlinkConfirm": "Trennen",
       "unlinked": "Verknüpfung gelöst"
     },
-    "newTitle": "Neues Mitglied"
+    "newTitle": "Neues Mitglied",
+    "chatDisconnected": "Chat getrennt"
   },
   "users": {
     "signIn": {

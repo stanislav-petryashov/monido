@@ -1262,7 +1262,8 @@
       "unlinkConfirm": "Отключить",
       "unlinked": "Аккаунт отвязан"
     },
-    "newTitle": "Новый участник"
+    "newTitle": "Новый участник",
+    "chatDisconnected": "Чат отключён"
   },
   "users": {
     "signIn": {

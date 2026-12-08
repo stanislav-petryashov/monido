@@ -174,7 +174,7 @@
       "menu": "Goal actions",
       "edit": "Edit goal",
       "delete": "Delete goal",
-      "deleteTitle": "Delete the goal “{{name}}”?",
+      "deleteTitle": "Delete goal “{{name}}”?",
       "deleted": "Goal deleted"
     },
     "kpi": {

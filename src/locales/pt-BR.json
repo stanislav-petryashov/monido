@@ -1004,7 +1004,7 @@
           "needLine": "Informe pelo menos um valor",
           "saved": "Outra origem salva",
           "deleted": "Outra origem excluída",
-          "deleteTitle": "Excluir a outra origem: {{name}}?",
+          "deleteTitle": "Excluir a origem “{{name}}”?",
           "deleteText": "Todas as linhas desta origem no mês serão removidas."
         },
         "manual": {
@@ -1251,7 +1251,8 @@
         "disconnectText": "Os lembretes param, as propostas não são entregues e ninguém pode ser convidado para o Telegram até um bot ser conectado de novo.",
         "envNote": "O token é definido por <code>TELEGRAM_BOT_TOKEN</code> no <code>.env</code> do servidor. Remova essa linha e reinicie o servidor para gerenciá-lo aqui.",
         "saved": "Bot conectado: {{username}}",
-        "replacedNote": "Depois de substituir o bot, cada membro abre o novo bot no Telegram e toca em Iniciar; caso contrário, ele não consegue lhes escrever."
+        "replacedNote": "Depois de substituir o bot, cada membro abre o novo bot no Telegram e toca em Iniciar; caso contrário, ele não consegue lhes escrever.",
+        "disconnected": "Bot desconectado"
       },
       "switch": {
         "title": "Mudar para o login pelo Telegram",

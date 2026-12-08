@@ -1136,7 +1136,7 @@
     "membersHint": "账户持有人及其个人设置。网站访问为可选。",
     "pending": "已创建邀请",
     "disableAccess": "删除个人访问",
-    "deleteTitle": "删除{{name}}？",
+    "deleteTitle": "删除成员“{{name}}”？",
     "deleteHint": "只有没有账户或其他财务数据的成员才能删除。",
     "deleteMember": "删除成员",
     "preferences": {
@@ -1177,7 +1177,8 @@
       "unlinkConfirm": "断开连接",
       "unlinked": "账号已取消关联"
     },
-    "newTitle": "新成员"
+    "newTitle": "新成员",
+    "chatDisconnected": "聊天已断开"
   },
   "auth": {
     "oidcInvite": {
