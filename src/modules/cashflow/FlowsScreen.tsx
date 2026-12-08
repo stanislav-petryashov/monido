@@ -17,7 +17,6 @@ import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { OptionPicker } from '../../pages/admin/ui/OptionPicker'
 import { RowMenu } from '../../pages/admin/ui/RowMenu'
-import { Select } from '../../pages/admin/ui/Select'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { BreakdownBlock } from './BreakdownBlock'
 import { SPENDING_BASE, spendingQuery, useCategoryTitle, useSpendingLists, useSpendingWrite, useStandardCategories } from './spendingWrites'
@@ -181,11 +180,9 @@ function CategoryDialog({ target, onSave, onCancel }: {
         </Field>
         {income ? (
           <>
-            <Field label={t(`${F}.categories.incomeKind`)} hint={t(`${F}.categories.incomeKindHint`)}>
-              <Select value={form.flow} disabled={!adding} onChange={e => patch({ flow: e.target.value as CategoryForm['flow'] })}>
-                <option value="active">{t(`${F}.kind.active`)}</option>
-                <option value="passive">{t(`${F}.kind.passive`)}</option>
-              </Select>
+            <Field label={t(`${F}.categories.incomeKind`)} hint={t(`${F}.categories.incomeKindHint`)} group>
+              <OptionPicker<CategoryForm['flow']> options={[{ value: 'active', label: t(`${F}.kind.active`) }, { value: 'passive', label: t(`${F}.kind.passive`) }]}
+                value={form.flow} disabled={!adding} onChange={flow => patch({ flow })} />
             </Field>
             <div>
               <label className="switch-field">
@@ -196,11 +193,9 @@ function CategoryDialog({ target, onSave, onCancel }: {
             </div>
           </>
         ) : (
-          <Field label={t(`${P}.categories.kind`)} hint={t(`${P}.categories.kindHint`)}>
-            <Select value={form.kind} onChange={e => patch({ kind: e.target.value as CategoryForm['kind'] })}>
-              <option value="mandatory">{t(`${P}.kind.mandatory`)}</option>
-              <option value="optional">{t(`${P}.kind.optional`)}</option>
-            </Select>
+          <Field label={t(`${P}.categories.kind`)} hint={t(`${P}.categories.kindHint`)} group>
+            <OptionPicker<CategoryForm['kind']> options={[{ value: 'mandatory', label: t(`${P}.kind.mandatory`) }, { value: 'optional', label: t(`${P}.kind.optional`) }]}
+              value={form.kind} onChange={kind => patch({ kind })} />
           </Field>
         )}
       </div>

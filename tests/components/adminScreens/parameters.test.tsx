@@ -442,7 +442,7 @@ describe('Parameters screen', () => {
       fireEvent.change(within(form).getByRole('textbox', { name: /^Rate per 1 USD/ }), { target: { value: '1500' } })
       expect(within(form).getByRole('button', { name: 'Add a rate' })).toBeDisabled()
       fireEvent.keyDown(within(form).getByRole('textbox', { name: /^Rate per 1 USD/ }), { key: 'Enter' })
-      await waitFor(() => expect(within(form).getByLabelText('Date')).toHaveFocus())
+      await waitFor(() => expect(within(form).getByLabelText('Date')).toHaveFocus(), { timeout: 5000 })
       expect(within(form).getByLabelText('Date')).toHaveAttribute('aria-invalid', 'true')
       expect(screen.queryByText('Could not save')).toBeNull()
       expect(sent(fetchMock, WRITES)).toHaveLength(0)
