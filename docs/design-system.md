@@ -274,7 +274,7 @@ Settings → General is the approved reference. Apply these rules when reviewing
 - Keep consequential explanations visible: which people a setting affects, whether account amounts change, and what cannot be calculated without a value. Keep format previews when they reveal a non-obvious effect of a choice.
 - Put secondary calculation methodology in the existing disclosure. Do not hide information needed to make the immediate decision. Shorten wording without removing financial meaning.
 - Use colored notices only for meaningful states and their consequences. Ordinary help stays plain. Do not repeat a notice's message in surrounding text or rely on color alone.
-- Empty collections get one concise explanation and an available next action, without an empty table header. Preserve explicit Save/Cancel where users edit financial drafts.
+- Empty collections get one concise explanation and an available next action, without an empty table header. The line is always `.empty` (or its `--tile` / `--block` variant), never a `.note`: a note explains data that is there. Preserve explicit Save/Cancel where users edit financial drafts.
 - Review the whole screen at rest, while editing, after success and after failure. Check that shortened RU/EN text remains clear on phones and that removing copy also removes its unused spacing.
 
 Review question: **If this text disappears, does the user lose information needed to choose, act or recover?** If not, remove it. Minimalism must not remove validation, financial consequences, accessible names or error recovery.

@@ -224,7 +224,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
       <p className="note month-ledger__help">{t(`${P}.text`)}</p>
       {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
       {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); setSelectedMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
-      {!hasLines && data.accounts.length > 0 && <p className="note">{t(`${P}.empty`)}</p>}
+      {!hasLines && data.accounts.length > 0 && <p className="empty">{t(`${P}.empty`)}</p>}
       {canEdit && ready && !usable && <p className="note">{t('modules.cashflow.spending.months.needCategories')}</p>}
 
       {canEdit && sourceDialog && (

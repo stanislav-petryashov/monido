@@ -80,7 +80,7 @@ export function ProposalsSection() {
               <div className="proposal-list">
                 {query.data.proposals.filter(isWaiting).map(p => <ProposalCard key={p.id} proposal={p} />)}
               </div>
-            ) : <p className="reminder-state">{t(`${P}.none`)}</p>}
+            ) : <p className="empty">{t(`${P}.none`)}</p>}
     </SettingsSection>
   )
   if (!data) return proposals
@@ -95,7 +95,7 @@ export function ProposalsSection() {
     <>
       {proposals}
       <SettingsSection stacked title={t(`${H}.title`)} description={t(`${H}.text`)}>
-        {decided.length === 0 ? <p className="reminder-state">{t(`${H}.none`)}</p> : (
+        {decided.length === 0 ? <p className="empty">{t(`${H}.none`)}</p> : (
           <ul className="proposal-history">
             {decided.map(p => (
               <HistoryItem key={p.id} proposal={p} canCreateGoal={data.canCreateGoal} open={isOpen(p.id)} onToggle={() => toggle(p.id)}

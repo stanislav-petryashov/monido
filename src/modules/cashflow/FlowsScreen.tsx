@@ -88,7 +88,7 @@ export function FlowsScreen() {
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
       {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
-        {categories.length === 0 ? <p className="note">{t(`${P}.categories.empty`)}</p> : (
+        {categories.length === 0 ? <p className="empty">{t(`${P}.categories.empty`)}</p> : (
           <div id={catalogId} className={`category-catalog${catalogExpanded ? ' category-catalog--expanded' : ''}`} role="group" aria-label={t(`${P}.categories.title`)}>
             {DIRECTIONS.filter(direction => categories.some(c => directionOf(c.flow) === direction)).map(direction => {
               const group = categories.filter(c => directionOf(c.flow) === direction)
