@@ -38,6 +38,9 @@ describe('FamilySettings', () => {
     expect(screen.queryByRole('combobox', { name: 'Language' })).toBeNull()
     expect(screen.getByText('English')).toBeInTheDocument()
     expect(screen.getByText('USD')).toBeInTheDocument()
+    // the date format too: text, not a disabled list
+    expect(screen.queryByRole('combobox')).toBeNull()
+    expect(screen.getByText(/^Date format: \d/)).toBeInTheDocument()
   })
 
   it('shows date order as a choice instead of a separate example', () => {

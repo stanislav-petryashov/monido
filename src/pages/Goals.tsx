@@ -15,6 +15,7 @@ import { useGoalMetrics, useSnapshot } from '../lib/useFinanceData'
 import { useClientModules } from '../modules/client'
 import { AccumulationChart } from './goals/AccumulationChart'
 import { setParam, useParam } from './goals/address'
+import { ViewOnlyNote } from '../components/ui/ViewOnlyNote'
 import { setQueryParams } from '../lib/queryAddress'
 import { GoalActions } from './goals/GoalActions'
 import { GoalEditor } from './goals/GoalEditor'
@@ -110,6 +111,7 @@ export function Goals() {
   return (
     <div className="gl-page">
       {dialog}
+      <ViewOnlyNote right="edit" />
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (

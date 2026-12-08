@@ -17,6 +17,7 @@ export function FamilySettings({ currencies, children }: { currencies: string[];
   const { t, i18n } = useTranslation()
   const save = useSaveFamilySetting()
   const canManage = useCan('manage')
+  const canEdit = useCan('edit')
   const language = useFamilyLanguage()
   const currency = useFamilyCurrency()
   const settings = useFamilySettings()
@@ -25,13 +26,14 @@ export function FamilySettings({ currencies, children }: { currencies: string[];
 
   return <>
     <SettingsSection title={t('data.params.language')} description={t('data.general.languageHint')}>
-      <ViewOnlyNote right="manage" />
+      {/* the page's own note already tells a member without the edit right */}
+      {canEdit && <ViewOnlyNote right="manage" />}
       <div className="general-meta">
         {!canManage || !language ? <span>{language ? languageName(language) : ''}</span> : <OptionPicker aria-label={t('data.params.language')} options={LANGUAGES.map(l => ({ value: l, label: languageName(l) }))} value={language}
           disabled={save.isPending} onChange={l => save.mutate({ language: l })} />}
         {canManage && save.variables?.language !== undefined && status}
       </div>
-      <DateFormatField value={settings.data?.dateFormat ?? 'dmy'} disabled={!canManage || !settings.data || save.isPending} onChange={dateFormat => save.mutate({ dateFormat })} />
+      <DateFormatField value={settings.data?.dateFormat ?? 'dmy'} readOnly={!canManage} disabled={!settings.data || save.isPending} onChange={dateFormat => save.mutate({ dateFormat })} />
       {canManage && save.variables?.dateFormat !== undefined && status}
     </SettingsSection>
     <SettingsSection title={t('data.params.currencies')}>
