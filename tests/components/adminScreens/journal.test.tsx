@@ -1,7 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
-import { GoalsScreen } from '../../../src/modules/goals/GoalsScreen'
 import { journalUndoEffect } from '../../../src/pages/admin/journal'
 import { JournalView } from '../../../src/pages/admin/JournalView'
 import { LoansView } from '../../../src/pages/admin/LoansView'
@@ -167,15 +166,6 @@ describe('The Data section in Russian', () => {
       expect(screen.getByRole('button', { name: ru('data.accounts.menu') })).toBeInTheDocument()
       expect(await screen.findAllByRole('button', { name: ru('data.accounts.correctMonth', { month: fmtMonthYear('2031-05') }) })).toHaveLength(2)
     })
-  })
-
-  it('generic table: the row counter takes the Russian plural forms', async () => {
-    await withLanguage('ru-RU', async () => {
-      stubApi({ goals: [{ rowid: 1, id: 'a', name: 'A', target: 1 }, { rowid: 2, id: 'b', name: 'B', target: 1 }] })
-      renderPage(<DataPage screen={GoalsScreen} />)
-      expect(await screen.findByText(ru('data.table.rows', { count: 2 }))).toBeInTheDocument()
-    })
-    expect(new Set([1, 2, 5].map(count => ru('data.table.rows', { count }))).size).toBe(3)
   })
 
   it('loans: a closed loan is captioned in Russian, its dates follow the language', async () => {

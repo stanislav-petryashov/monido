@@ -201,7 +201,7 @@ try {
         await shot('/goals','changed-goal')
         const changed=await api('/api/snapshot?currency=RUB');save(`${id}-changed.json`,changed)
         await check('Increasing target to 900,000 delays forecast to eighteen months after UI save',()=>{assert.equal(changed.goals.plan.allocations[0].projectedDate,month(18));assert.equal(changed.goals.plan.allocations[0].status,'at_risk')})
-        await shot('/goals/edit','editor')
+        await shot('/goals','editor')
       }
       if (id === 'UC-07') {
         const tool=async(name,body)=>(await api('/api/advisor/tools/'+name,'POST',body)).result

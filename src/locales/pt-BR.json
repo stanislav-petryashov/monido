@@ -1071,15 +1071,6 @@
     },
     "goals": {
       "title": "Metas",
-      "list": "Lista de metas",
-      "field": {
-        "target": "Valor a juntar",
-        "current": "Já poupado",
-        "target_date": "Prazo"
-      },
-      "isFire": "Esta é a meta de independência financeira",
-      "add": "Adicionar meta",
-      "empty": "Adicione sua primeira meta.",
       "todoShort": "Faltam {{gap}} por mês para as metas"
     },
     "health": {
@@ -1342,7 +1333,6 @@
     "noMatchingChanges": "Nenhuma alteração corresponde a estes filtros.",
     "areaNavigation": "Seções",
     "summary": "Resumo",
-    "editGoals": "Editar metas",
     "calculationDetails": "Sobre estes números"
   },
   "familyTelegram": {

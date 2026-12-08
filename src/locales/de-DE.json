@@ -1048,15 +1048,6 @@
     },
     "goals": {
       "title": "Ziele",
-      "list": "Liste der Ziele",
-      "field": {
-        "target": "Zu sparen",
-        "current": "Bereits gespart",
-        "target_date": "Frist"
-      },
-      "isFire": "Dies ist das Ziel der finanziellen Unabhängigkeit",
-      "add": "Ziel hinzufügen",
-      "empty": "Legen Sie Ihr erstes Ziel an.",
       "todoShort": "Den Zielen fehlen {{gap}} pro Monat"
     },
     "health": {
@@ -1317,7 +1308,6 @@
     "noMatchingChanges": "Keine Änderungen passen zu diesen Filtern.",
     "areaNavigation": "Bereiche",
     "summary": "Übersicht",
-    "editGoals": "Ziele bearbeiten",
     "calculationDetails": "Über diese Zahlen"
   },
   "familyTelegram": {

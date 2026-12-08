@@ -194,18 +194,6 @@
         "history_remove": "Histórico removido"
       }
     },
-    "table": {
-      "sortBy": "Ordenar por",
-      "originalOrder": "Ordem original",
-      "ascending": "Crescente",
-      "descending": "Decrescente",
-      "rowSaved": "Linha salva",
-      "rowAdded": "Linha adicionada",
-      "rowDeleted": "Linha excluída",
-      "rows_one": "{{count}} linha",
-      "rows_many": "{{count}} linhas",
-      "rows_other": "{{count}} linhas"
-    },
     "params": {
       "inflation": "Inflação",
       "inflationShown": "Inflação para os cálculos: {{rate}} % ao ano, em {{currency}}",
@@ -775,13 +763,7 @@
       }
     },
     "goals": {
-      "currentNote": "“Já poupado” é o valor separado para esta meta, informado à mão. Ele não é atualizado a partir do patrimônio líquido; mantenha-o em dia para o progresso e as previsões. Os valores separados nas contas e o progresso das metas não se atualizam entre si.",
-      "newTitle": "Nova meta",
-      "editTitle": "Editar meta",
-      "editing": "Editando",
-      "progress": "Progresso do valor poupado",
-      "reached": "Meta alcançada",
-      "remaining": "Ainda falta juntar: {{amount}}"
+      "newTitle": "Nova meta"
     },
     "general": {
       "trackFlows": "Acompanhar receitas e despesas ao fechar o mês",

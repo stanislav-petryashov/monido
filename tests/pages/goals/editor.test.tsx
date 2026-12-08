@@ -32,6 +32,17 @@ const form = () => document.querySelector<HTMLFormElement>('form.gl-form')!
 const preview = () => document.querySelector<HTMLElement>('.gl-preview')!
 
 describe('the editor in place', () => {
+  it('a goal the plan leaves out (its currency has no rate) can still be edited here: this page is the only place', async () => {
+    const goals = DEMO_GOALS.map((g, i) => (i === 0 ? { ...g, currency: 'EUR' } : g))
+    stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }], members: [] },
+      { answer: { '/api/snapshot': () => jsonResponse(goalsSnapshot({ goals })) } })
+    window.history.replaceState(null, '', `/goals?goal=${goals[0]!.id}`)
+    renderWithSnapshot(<Goals />, goalsSnapshot({ goals }), { notify: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))
+    expect(await screen.findByRole('textbox', { name: /^Already saved/ })).toBeInTheDocument()
+    expect(preview()).toHaveTextContent('EUR has no rate')
+  })
+
   it('«Update saved» opens it on «Already saved»; Save writes the change with the row it opened', async () => {
     const { api } = render()
     fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))

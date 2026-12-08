@@ -116,12 +116,12 @@ export function Goals() {
                 <IconArrowLeft size={16} aria-hidden="true" />{t('goalsPage.back')}
               </button>
             )}
-            {canEdit && edit && line.alloc ? (
-              <GoalEditor key={line.id} goal={line.item} was={line.alloc.requiredMonthlyBase} focusSaved={edit.focusSaved} month={edit.month} context={context}
+            {canEdit && edit ? (
+              <GoalEditor key={line.id} goal={line.item} was={line.alloc?.requiredMonthlyBase ?? null} focusSaved={edit.focusSaved} month={edit.month} context={context}
                 onClose={() => setEditing(null)} bindDiscard={d => { editorDiscard.current = d }} />
             ) : (
               <GoalHead annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} saving={saving} meet={meet} months={basis} fmt={fmt}
-                actions={canEdit && line.alloc ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
+                actions={canEdit ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
                 onMoveDeadline={canEdit && line.alloc ? m2 => setEditing({ id: line.id, month: m2 }) : null} />
             )}
             <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(planToday(snapshot))} currency={snapshot.baseCurrency}

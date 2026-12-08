@@ -1,5 +1,5 @@
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
-import { IconFlag, IconTarget } from '@tabler/icons-react'
+import { IconTarget } from '@tabler/icons-react'
 import type { ClientModule } from '../client'
 import { GoalsRingsCard } from './GoalsRingsCard'
 import { GoalsPrimary, GoalsSubtitle } from './GoalsTitle'
@@ -24,10 +24,6 @@ export const goalsClient: ClientModule = {
       section: 'dashboard', path: '/goals', group: 'planning', bottomBar: 60, title: 'modules.goals.title', icon: IconTarget, order: 40,
       subtitle: GoalsSubtitle, primary: GoalsPrimary,
       page: lazyWithChunks(() => import('../../pages/Goals').then(m => ({ default: m.Goals })), 'planning', 'records'),
-    },
-    {
-      section: 'data', path: '/goals/edit', area: '/goals', menu: false, navigationTitle: 'ux.editGoals', title: 'modules.goals.list', icon: IconFlag, order: 50,
-      page: lazyWithChunks(() => import('./GoalsScreen').then(m => ({ default: m.GoalsScreen })), 'planning', 'records'),
     },
   ],
 }

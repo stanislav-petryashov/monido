@@ -81,9 +81,9 @@ describe('router', () => {
 })
 
 describe('routes', () => {
-  it('8 dashboard, 6 records and 7 settings pages (subsections, consent and setup are not in the menu) with unique paths', () => {
+  it('8 dashboard, 5 records and 7 settings pages (subsections, consent and setup are not in the menu) with unique paths', () => {
     expect(allRoutes.filter(r => r.section === 'dashboard')).toHaveLength(8)
-    expect(allRoutes.filter(r => r.section === 'data')).toHaveLength(6)
+    expect(allRoutes.filter(r => r.section === 'data')).toHaveLength(5)
     expect(allRoutes.filter(r => r.section === 'settings')).toHaveLength(7)
     expect(new Set(allRoutes.map(r => r.path)).size).toBe(allRoutes.length)
   })
@@ -96,7 +96,7 @@ describe('routes', () => {
 
   it('settings subsections, connector consent and setup are routes the menu does not list', () => {
     expect(matchRoute('/advisor/connect', allRoutes)).toMatchObject({ menu: false })
-    expect(allRoutes.filter(r => r.menu === false).map(r => r.path)).toEqual(['/available-money', '/advisor/ask', '/accounts', '/cashflow/categories', '/real-estate', '/goals/edit', '/settings/family', '/settings/reminders', '/settings/history', '/settings/data', '/setup', '/advisor/connect'])
+    expect(allRoutes.filter(r => r.menu === false).map(r => r.path)).toEqual(['/available-money', '/advisor/ask', '/accounts', '/cashflow/categories', '/real-estate', '/settings/family', '/settings/reminders', '/settings/history', '/settings/data', '/setup', '/advisor/connect'])
     expect(redirectFor('/advisor/connect', allRoutes)).toBeNull()
   })
 

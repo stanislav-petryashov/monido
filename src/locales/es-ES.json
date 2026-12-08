@@ -1071,15 +1071,6 @@
     },
     "goals": {
       "title": "Objetivos",
-      "list": "Lista de objetivos",
-      "field": {
-        "target": "A ahorrar",
-        "current": "Ya ahorrado",
-        "target_date": "Plazo"
-      },
-      "isFire": "Este es el objetivo de independencia financiera",
-      "add": "Añadir objetivo",
-      "empty": "Añade tu primer objetivo.",
       "todoShort": "A los objetivos les faltan {{gap}} al mes"
     },
     "health": {
@@ -1342,7 +1333,6 @@
     "noMatchingChanges": "Ningún cambio coincide con estos filtros.",
     "areaNavigation": "Secciones",
     "summary": "Resumen",
-    "editGoals": "Editar objetivos",
     "calculationDetails": "Sobre estas cifras"
   },
   "familyTelegram": {

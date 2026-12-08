@@ -1,7 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
-import { GoalsScreen } from '../../../src/modules/goals/GoalsScreen'
 import type { Mock } from 'vitest'
 import { type Answer, deferred, jsonResponse, sent, stubApi, WRITES, NO_SPENDING } from '../../helpers/http'
 import { appClient, renderAdmin as renderPage, settled, testClient } from '../../helpers/render'
@@ -13,7 +12,7 @@ afterEach(() => { window.history.replaceState(null, '', '/') })
 describe('DataPage', () => {
   it('shows a persistent load failure with retry', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'boom' }, 500)))
-    renderPage(<DataPage screen={GoalsScreen} />)
+    renderPage(<DataPage screen={AccountsView} />)
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('Failed to load')
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
@@ -21,11 +20,11 @@ describe('DataPage', () => {
   })
 
   it('marks the dashboard snapshot stale when leaving the data section', async () => {
-    stubApi({ goals: [{ rowid: 1, id: 'fire', name: 'FIRE', target: 640000 }] })
+    stubApi({ assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'A', value: 100, currency: 'EUR', member: 'Robin' }], monthly_cashflow: [] })
     const client = testClient()
     client.setQueryData(['snapshot'], { cached: true })
-    const { unmount } = renderPage(<DataPage screen={GoalsScreen} />, { client })
-    await screen.findByText('FIRE')
+    const { unmount } = renderPage(<DataPage screen={AccountsView} />, { client })
+    await screen.findAllByText('A')
     expect(client.getQueryState(['snapshot'])?.isInvalidated).toBe(false)
     unmount()
     expect(client.getQueryState(['snapshot'])?.isInvalidated).toBe(true)
@@ -847,16 +846,6 @@ it('accounts failed first read offers retry instead of an empty list', async () 
   renderPage(<DataPage screen={AccountsView} />)
   expect(await screen.findByRole('button', { name: 'Retry' })).toBeInTheDocument()
   expect(screen.queryByText(/add your first account/i)).not.toBeInTheDocument()
-  fail = false
-  fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
-  await waitFor(() => expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument())
-})
-
-it('generic table failed first read offers retry without an empty state', async () => {
-  let fail = true
-  stubApi({}, { answer: { 'GET /api/admin/goals': (_init, next) => fail ? jsonResponse({}, 503) : next() } })
-  renderPage(<DataPage screen={GoalsScreen} />)
-  expect(await screen.findByRole('button', { name: 'Retry' })).toBeInTheDocument()
   fail = false
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument())

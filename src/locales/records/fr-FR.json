@@ -194,18 +194,6 @@
         "history_remove": "Historique supprimé"
       }
     },
-    "table": {
-      "sortBy": "Trier par",
-      "originalOrder": "Ordre d’origine",
-      "ascending": "Croissant",
-      "descending": "Décroissant",
-      "rowSaved": "Ligne enregistrée",
-      "rowAdded": "Ligne ajoutée",
-      "rowDeleted": "Ligne supprimée",
-      "rows_one": "{{count}} ligne",
-      "rows_many": "{{count}} lignes",
-      "rows_other": "{{count}} lignes"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation pour les calculs : {{rate}} % par an, en {{currency}}",
@@ -775,13 +763,7 @@
       }
     },
     "goals": {
-      "currentNote": "« Déjà épargné » est le capital mis de côté pour cet objectif, saisi à la main. Il n’est pas mis à jour à partir du patrimoine net ; tenez-le à jour pour la progression et les prévisions. Les affectations des comptes et la progression des objectifs ne se mettent pas à jour mutuellement.",
-      "newTitle": "Nouvel objectif",
-      "editTitle": "Modifier l’objectif",
-      "editing": "Modification",
-      "progress": "Progression de l’épargne",
-      "reached": "Objectif financé",
-      "remaining": "Reste à épargner : {{amount}}"
+      "newTitle": "Nouvel objectif"
     },
     "general": {
       "trackFlows": "Suivre les revenus et dépenses à la clôture du mois",
