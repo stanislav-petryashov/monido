@@ -1,7 +1,7 @@
 // The Goals page's words for the plan's figures: a goal's status line, its spans and months.
 import type { Translate } from '../../i18n/core'
 import { monthOf, monthsBetween } from '../../domain/dates'
-import { fmtMonthNumeric, fmtNum, fmtSpan } from '../../lib/formatters'
+import { fmtNum, fmtSpan } from '../../lib/formatters'
 import type { GoalLine } from './view'
 
 /** An assessment's tone: on time (success), late or short (warning), unknown (muted) */
@@ -21,12 +21,12 @@ export function statusLine(t: Translate, l: GoalLine): { text: string; tone: Ton
   if (a.status === null) return { text: t('goalsPage.status.unknown'), tone: 'gl-mut' }
   // why it is never reached, when the plan knows: each reason points at a different fix
   if (a.status === 'unreachable' || a.projectedDate === null) return { text: t(a.unreachableReason ? `goalsPage.status.unreachableWhy.${a.unreachableReason}` : 'goalsPage.status.unreachable'), tone: 'gl-late' }
-  const month = fmtMonthNumeric(a.projectedDate)
+  const month = a.projectedDate
   if (l.isFire) return a.status === 'on_track'
     ? { text: t('goalsPage.status.fireOnTrack', { month }), tone: 'gl-ok' }
     : { text: t('goalsPage.status.fire', { month, span: lateBy(l, a.projectedDate) }), tone: 'gl-late' }
   return a.status === 'on_track'
-    ? { text: t('goalsPage.status.onTrack', { month: fmtMonthNumeric(deadlineOf(l)) }), tone: 'gl-ok' }
+    ? { text: t('goalsPage.status.onTrack', { month: deadlineOf(l) }), tone: 'gl-ok' }
     : { text: t('goalsPage.status.late', { month, span: lateBy(l, a.projectedDate) }), tone: 'gl-late' }
 }
 

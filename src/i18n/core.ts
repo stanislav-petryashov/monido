@@ -1,6 +1,6 @@
 import i18next, { type i18n } from 'i18next'
 import type { ProblemParam } from '../domain/types'
-import { dayOfMonth, inMonth, monthTitle } from './dates'
+import { dayOfMonth, inMonth, monthPhrase, monthTitle } from './dates'
 import { FALLBACK_LANGUAGE, loadMessages, type Language } from './languages'
 
 export type Translate = (key: string, params?: Record<string, unknown>) => string
@@ -44,7 +44,7 @@ function problemList(t: Translate, problems: readonly ProblemParam[]): string {
 
 /**
  * An i18next instance for `lang` with English as the fallback; shared by the browser and the server.
- * Interpolation formatters: `{{v, decimal}}`, `{{v, amount}}` (a sum, up to two decimals), `{{ym, month}}`, `{{ym, inMonth}}`, `{{date, day}}`, `{{list, problems}}`.
+ * Interpolation formatters: `{{v, decimal}}`, `{{v, amount}}` (a sum, up to two decimals), `{{ym, month}}`, `{{ym, inMonth}}`, `{{ym, byMonth}}` / `fromMonth` / `untilMonth` / `inMonthYear` (the month with its year after a preposition), `{{date, day}}`, `{{list, problems}}`.
  */
 export async function createI18n(lang: Language): Promise<i18n> {
   // copies: i18next keeps the objects it is given and merges added messages into them (the client's locale chunks), and the
@@ -69,7 +69,9 @@ export async function createI18n(lang: Language): Promise<i18n> {
   formatter?.add('decimal', (value: number, lng) => formatNumber(value, lng ?? lang, 1))
   // a string is a mask (privacy) and goes as it is
   formatter?.add('amount', (value: number | string, lng) => (typeof value === 'string' ? value : formatNumber(value, lng ?? lang, 2)))
-  formatter?.add('month', (value: string, lng) => monthTitle(fixedT(lng), value))
+  // text that is no month ('—' for none) goes as it is
+  formatter?.add('month', (value: string, lng) => (/^\d{4}-\d{2}/.test(value) ? monthTitle(fixedT(lng), value) : value))
+  for (const phrase of ['byMonth', 'fromMonth', 'untilMonth', 'inMonthYear'] as const) formatter?.add(phrase, (value: string, lng) => monthPhrase(fixedT(lng), phrase, value))
   formatter?.add('inMonth', (value: string, lng) => inMonth(fixedT(lng), value))
   formatter?.add('day', (value: string, lng) => dayOfMonth(fixedT(lng), value))
   formatter?.add('problems', (value: readonly ProblemParam[], lng) => problemList(fixedT(lng), value))

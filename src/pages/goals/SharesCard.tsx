@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { shiftMonth } from '../../domain/dates'
-import { fmtCurrencyCents, fmtDate, fmtMonth, fmtMonthNumeric, fmtNum } from '../../lib/formatters'
+import { fmtCurrencyCents, fmtDate, fmtMonth, fmtMonthYear, fmtNum } from '../../lib/formatters'
 import { returnPct } from './text'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import type { GoalAllocation } from '../../domain/types'
@@ -124,9 +124,9 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, cur
                   </td>
                   <td className="num gl-c-ph" data-label={t('goalsPage.shares.need')}>{cents(a.requiredMonthlyBase)}</td>
                   <td className="num" data-label={t('goalsPage.shares.now')}>{cents(l.steps?.now ?? 0)}</td>
-                  <td className="gl-c-ph gl-shares__then" data-label={t('goalsPage.shares.later')}>{later ? t('goalsPage.shares.laterValue', { month: fmtMonthNumeric(later.month), amount: hidden ? PRIVACY_MASK : fmt(steady(later)) }) : '—'}</td>
+                  <td className="gl-c-ph gl-shares__then" data-label={t('goalsPage.shares.later')}>{later ? t('goalsPage.shares.laterValue', { month: later.month, amount: hidden ? PRIVACY_MASK : fmt(steady(later)) }) : '—'}</td>
                   <td className={`num ${reachedTone(a)}`} data-label={t('goalsPage.shares.reached')}>{reached
-                    ? (l.isFire ? t('goalsPage.shares.fireReached', { month: fmtMonthNumeric(reached), rate }) : fmtMonthNumeric(reached))
+                    ? (l.isFire ? t('goalsPage.shares.fireReached', { month: fmtMonthYear(reached), rate }) : fmtMonthYear(reached))
                     : a.status === 'done' ? t('goalsPage.status.done') : '—'}</td>
                 </tr>
               )

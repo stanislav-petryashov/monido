@@ -67,7 +67,7 @@ describe('Goals v2', () => {
     const { container } = renderPage(<Goals />, goalsSnapshot({ goals: [late, ...DEMO_GOALS] }))
     const need = [...container.querySelectorAll('.kpis--facts .kpi')].find(k => k.textContent?.startsWith('Needed a month'))!
     expect(need).toHaveTextContent('Needed a month$4,000deadline passed: all that is left')
-    expect(container.querySelector('.gl-verdict')).toHaveTextContent('The deadline 06/2026 has passed; on the plan the goal is reached 01/2027.')
+    expect(container.querySelector('.gl-verdict')).toHaveTextContent('The deadline (June 2026) has passed; on the plan the goal is reached in January 2027.')
     expect(pageText(container)).not.toContain('$0 a month')
   })
 
@@ -138,7 +138,7 @@ describe('Goals v2', () => {
 
   it('writes months as numbers and marks no goal with a chip', () => {
     const { container } = renderPage(<Goals />, fireSnapshot())
-    expect(pageText(container)).toContain('reached 05/2028, 5 mo late')
+    expect(pageText(container)).toContain('reached in May 2028, 5 mo late')
     expect(container.querySelector('.chip, [data-color]')).toBeNull()
   })
 

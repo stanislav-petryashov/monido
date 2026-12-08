@@ -40,6 +40,25 @@ describe('createI18n (en-US)', () => {
     expect(t('when', { ym: '2031-05', date: '2031-11-01' })).toBe('May 2031 · in May · November 1')
   })
 
+  it('puts a month after a preposition in the case the language needs; text that is no month goes as it is', async () => {
+    const phrases = '{{ym, byMonth}} · {{ym, fromMonth}} · {{ym, untilMonth}} · {{ym, inMonthYear}}'
+    const en = await createI18n('en-US')
+    en.addResource('en-US', 'translation', 'phrases', phrases)
+    expect(en.t('phrases', { ym: '2026-09' })).toBe('by September 2026 · from September 2026 · until September 2026 · in September 2026')
+    expect(en.t('phrases', { ym: '—' })).toBe('— · — · — · —')
+    const ru = await createI18n('ru-RU')
+    ru.addResource('ru-RU', 'translation', 'phrases', phrases)
+    const [by, from, until, inMonth] = ru.t('phrases', { ym: '2026-09' }).split(' · ')
+    expect([by, from, until, inMonth]).toEqual([
+      `${ru.t('dates.byMonth', { monthTo: ru.t('dates.monthTo.9'), year: '2026' })}`,
+      `${ru.t('dates.fromMonth', { monthOf: ru.t('dates.monthOf.9'), year: '2026' })}`,
+      `${ru.t('dates.untilMonth', { monthOf: ru.t('dates.monthOf.9'), year: '2026' })}`,
+      `${ru.t('dates.inMonth.9')} 2026`,
+    ])
+    // dative, genitive and prepositional differ from the nominative
+    expect(new Set([ru.t('dates.month.9'), ru.t('dates.monthTo.9'), ru.t('dates.monthOf.9')]).size).toBe(3)
+  })
+
   it('falls back to the key for an unknown key, never null', async () => {
     const t = await translator('en-US')
     expect(t('no.such.key')).toBe('no.such.key')

@@ -5,7 +5,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import type { FireSummary } from '../../domain/types'
 import { Link } from '../../components/ui/Link'
 import { useSnapshot } from '../../lib/useFinanceData'
-import { fmtMonthNumeric, fmtPct, fmtSpan } from '../../lib/formatters'
+import { fmtMonthYear, fmtPct, fmtSpan } from '../../lib/formatters'
 import { deadlineOf, lateBy, returnPct, type Tone } from './text'
 import type { GoalLine } from './view'
 
@@ -54,9 +54,9 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
     const later = steps.later
     const meta = later
       ? (later.next !== null && Math.abs(later.next - later.perMonthBase) > 0.005
-        ? t('goalsPage.kpi.getsLaterNext', { month: fmtMonthNumeric(later.month), amount: fmt(later.perMonthBase), next: fmt(later.next) })
-        : t('goalsPage.kpi.getsLater', { month: fmtMonthNumeric(later.month), amount: fmt(later.perMonthBase) }))
-      : steps.now > 0 && reached ? t('goalsPage.kpi.getsUntil', { month: fmtMonthNumeric(reached) }) : a.status === 'done' ? undefined : t('goalsPage.kpi.getsNone')
+        ? t('goalsPage.kpi.getsLaterNext', { month: later.month, amount: fmt(later.perMonthBase), next: fmt(later.next) })
+        : t('goalsPage.kpi.getsLater', { month: later.month, amount: fmt(later.perMonthBase) }))
+      : steps.now > 0 && reached ? t('goalsPage.kpi.getsUntil', { month: reached }) : a.status === 'done' ? undefined : t('goalsPage.kpi.getsNone')
     return { key: 'gets', label: t('goalsPage.kpi.gets'), value: fmt(steps.now), meta }
   }
   const when = (label: string): Kpi => {
@@ -64,8 +64,8 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
     if (a.status === 'done') return { key: 'when', label, value: '—', meta: t('goalsPage.status.done') }
     if (!reached) return { key: 'when', label, value: '—', meta: t('goalsPage.kpi.never'), tone: 'gl-late' }
     return a.status === 'on_track'
-      ? { key: 'when', label, value: fmtMonthNumeric(reached), meta: t('goalsPage.kpi.onTime'), tone: 'gl-ok' }
-      : { key: 'when', label, value: fmtMonthNumeric(reached), meta: t('goalsPage.kpi.lateBy', { span: lateBy(line, reached) }), tone: 'gl-late' }
+      ? { key: 'when', label, value: fmtMonthYear(reached), meta: t('goalsPage.kpi.onTime'), tone: 'gl-ok' }
+      : { key: 'when', label, value: fmtMonthYear(reached), meta: t('goalsPage.kpi.lateBy', { span: lateBy(line, reached) }), tone: 'gl-late' }
   }
   const kpis: Kpi[] = line.isFire ? [
     { key: 'saved', label: t('goalsPage.kpi.saved'), value: money(current), meta: t('goalsPage.kpi.savedFireMeta', { target: money(target), pct: fmtPct(pct) }) },
@@ -75,8 +75,8 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
       key: 'growth', label: t('goalsPage.kpi.growth'),
       value: fire?.requiredCagr == null ? '—' : fmtPct(fire.requiredCagr * 100, { sign: true }),
       meta: fire?.actualCagr == null
-        ? t('goalsPage.kpi.growthNoHistory', { month: fmtMonthNumeric(deadline) })
-        : t('goalsPage.kpi.growthMeta', { month: fmtMonthNumeric(deadline), actual: fmtPct(fire.actualCagr * 100, { sign: true }) }),
+        ? t('goalsPage.kpi.growthNoHistory', { month: deadline })
+        : t('goalsPage.kpi.growthMeta', { month: deadline, actual: fmtPct(fire.actualCagr * 100, { sign: true }) }),
     },
   ] : [
     { key: 'saved', label: t('goalsPage.kpi.saved'), value: money(current), meta: t('goalsPage.kpi.savedMeta', { target: money(target) }) },
@@ -98,24 +98,24 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
       if (held === null || !target) return null
       const params = { rate, atDeadline: fmt(held), pct: fmtPct((held / target) * 100) }
       return steps && steps.now <= 0 && steps.later
-        ? t('goalsPage.verdict.fireWaits', { ...params, month: fmtMonthNumeric(steps.later.month) })
+        ? t('goalsPage.verdict.fireWaits', { ...params, month: steps.later.month })
         : t('goalsPage.verdict.fireNow', params)
     }
     if (a.status === 'on_track') return line.order === 1 && steps
-      ? t('goalsPage.verdict.onTrackFirst', { amount: fmt(steps.now), month: fmtMonthNumeric(reached ?? deadline) })
-      : t('goalsPage.verdict.onTrack', { month: fmtMonthNumeric(reached ?? deadline) })
+      ? t('goalsPage.verdict.onTrackFirst', { amount: fmt(steps.now), month: reached ?? deadline })
+      : t('goalsPage.verdict.onTrack', { month: reached ?? deadline })
     if (a.monthsToDeadline <= 0) return reached
-      ? t('goalsPage.verdict.overdue', { deadline: fmtMonthNumeric(deadline), reached: fmtMonthNumeric(reached) })
-      : t('goalsPage.verdict.overdueNever', { deadline: fmtMonthNumeric(deadline) })
+      ? t('goalsPage.verdict.overdue', { deadline: deadline, reached: reached })
+      : t('goalsPage.verdict.overdueNever', { deadline: deadline })
     if (meet === null || line.atDeadline === null || target === null || saving === null) return null
     const params = {
-      deadline: fmtMonthNumeric(deadline), atDeadline: fmt(line.atDeadline), gap: fmt(target - line.atDeadline),
+      deadline: deadline, atDeadline: fmt(line.atDeadline), gap: fmt(target - line.atDeadline),
       // the saving that makes it, rounded up to the unit shown: a rounded-down one would just miss
       meet: fmt(Math.ceil(meet)), more: fmt(Math.ceil(meet) - Math.round(saving)),
     }
     if (!reached) return t('goalsPage.verdict.lateNoMove', params)
     return (
-      <Trans i18nKey="goalsPage.verdict.late" values={{ ...params, reached: fmtMonthNumeric(reached) }}
+      <Trans i18nKey="goalsPage.verdict.late" values={{ ...params, reached: reached }}
         components={{ move: onMoveDeadline ? <button type="button" className="link-button" onClick={() => onMoveDeadline(reached)} /> : <span /> }} />
     )
   }
@@ -126,7 +126,7 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
         <div className="gl-head__text">
           <h2 className="gl-head__name">{line.name}</h2>
           <ul className="gl-tags" aria-label={t('goalsPage.head.tags')}>
-            <li className="gl-tag">{t('goalsPage.head.by', { month: fmtMonthNumeric(deadline) })}</li>
+            <li className="gl-tag">{t('goalsPage.head.by', { month: deadline })}</li>
             <li className="gl-tag">{a && a.monthsToDeadline > 0 ? t('goalsPage.head.in', { span: fmtSpan(a.monthsToDeadline) }) : t('goalsPage.head.overdue')}</li>
             <li className="gl-tag">{line.item.currency}</li>
             {line.isFire && <li className="gl-tag">{t('goalsPage.head.fire')}</li>}
