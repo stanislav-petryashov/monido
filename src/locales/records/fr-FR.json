@@ -215,7 +215,6 @@
       "backupDownload": "Télécharger la sauvegarde",
       "backupRestore": "Comment restaurer",
       "rates": "Taux manuels",
-      "ratesNote": "Pour une devise que le téléchargement automatique ne couvre pas, ou pour utiliser le taux du marché au lieu du taux officiel. Un taux s’applique à partir de sa date jusqu’au suivant pour cette devise.",
       "rateCurrency": "Devise",
       "ratePerUsd": "Taux pour 1 USD",
       "rateNamed": "Taux pour 1 USD : {{name}}",

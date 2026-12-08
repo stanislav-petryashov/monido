@@ -1,5 +1,5 @@
 import { IconArrowLeft } from '@tabler/icons-react'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageError } from '../components/PageError'
 import { WarningsBanner } from '../components/WarningsBanner'
@@ -15,6 +15,7 @@ import { useGoalMetrics, useSnapshot } from '../lib/useFinanceData'
 import { useClientModules } from '../modules/client'
 import { AccumulationChart } from './goals/AccumulationChart'
 import { setParam, useParam } from './goals/address'
+import { setQueryParams } from '../lib/queryAddress'
 import { GoalActions } from './goals/GoalActions'
 import { GoalEditor } from './goals/GoalEditor'
 import type { PreviewContext } from './goals/goalRows'
@@ -51,7 +52,14 @@ export function Goals() {
   // the advisor's page, where the family can weigh a goal with options: absent in the demo (a module, not a name check)
   const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor/ask'))
   /** The chosen goal's editor: «Update saved» focuses the saved amount, «move the deadline» brings a month; null — closed */
-  const [editing, setEditing] = useState<{ id: string; focusSaved?: boolean; month?: string } | null>(null)
+  // addresses of the removed Records table: `?create=1` opened its new row, `?edit=<id>` its editor
+  const oldCreate = useParam('create')
+  const oldEdit = useParam('edit')
+  const [editing, setEditing] = useState<{ id: string; focusSaved?: boolean; month?: string } | null>(() => (oldEdit ? { id: oldEdit } : null))
+  useEffect(() => {
+    if (oldCreate !== null) setQueryParams({ create: null, new: '1' })
+    if (oldEdit !== null) setQueryParams({ edit: null, goal: oldEdit })
+  }, [oldCreate, oldEdit])
   const editorDiscard = useRef<((action: () => void) => Promise<void>) | null>(null)
   const month = snapshot ? thisMonth(snapshot) : ''
   // "what if we saved X a month": the whole plan re-run here, never saved; '' — the family's own saving

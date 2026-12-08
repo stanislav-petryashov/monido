@@ -7,7 +7,7 @@ function setup(readOnly = false) {
   const fetchMock = stubApi({ fx_manual_rates: [{ rowid: 1, currency: 'ARS', date: '2026-01-01', per_usd: 1500 }] }, {
     answer: Object.fromEntries(WRITES.map(method => [`${method} *`, () => jsonResponse({ ok: true })])),
   })
-  const { container } = renderAdmin(<ManualRates embedded currencies={['USD', 'ARS', 'EUR']} readOnly={readOnly} />)
+  const { container } = renderAdmin(<ManualRates currencies={['USD', 'ARS', 'EUR']} readOnly={readOnly} />)
   const details = container.querySelector('details')!
   expect(details.open).toBe(false)
   fireEvent.click(details.querySelector('summary')!)

@@ -52,7 +52,7 @@ function GeneralParameters() {
       {currencyRows.query.data !== undefined && settings.data !== undefined && <FamilySettings currencies={currencies.map(c => c.code)}>
         <p className="general-subtitle">{t('data.general.accountCurrencies')}</p>
         <CurrenciesBlock currencies={currencies} lockedLabel={t('data.general.forTotals')} inputLabel={t('data.general.addCurrency')} readOnly={!canEdit} lockedCode={familyCurrency || undefined} />
-        {rates.query.data !== undefined && <ManualRates embedded currencies={currencies.map(c => c.code)} readOnly={!canEdit} />}
+        {rates.query.data !== undefined && <ManualRates currencies={currencies.map(c => c.code)} readOnly={!canEdit} />}
       </FamilySettings>}
       {settings.data && <TrackFlowsSetting on={settings.data.trackFlows} />}
       {parameters.query.data !== undefined && currencyRows.query.data !== undefined && <InflationSettings parameters={params} currencies={currencies} readOnly={!canEdit} />}
