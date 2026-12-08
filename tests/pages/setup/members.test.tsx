@@ -16,6 +16,16 @@ async function add(name: string) {
 }
 
 describe('MembersStep', () => {
+  it('while the owners are on their way the step shows the loading shape under its title', async () => {
+    const members = deferred<Response>()
+    stubSetupApi({ members: [], answer: { '/api/admin/members': () => members.promise } })
+    renderWizard({ step: 'members' })
+    await screen.findByRole('heading', { name: 'Who owns the accounts?' })
+    expect(step().getByRole('status')).toHaveTextContent('Loading…')
+    members.resolve(jsonResponse({ columns: ['name'], rows: [] }))
+    await waitFor(() => expect(step().queryByRole('status')).toBeNull())
+  })
+
   it('has no remove control and disables Next with the reason until a member exists', async () => {
     stubSetupApi({ members: [] })
     renderWizard({ step: 'members' })

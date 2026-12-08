@@ -27,6 +27,13 @@ afterEach(() => window.history.replaceState(null, '', '/'))
 describe('Advisor tabs', () => {
   afterEach(() => resetAuth())
 
+  it('while the proposals are on their way the page is the loading shape, not an empty screen', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})))
+    renderAdmin(<AdvisorPage />)
+    expect(screen.getAllByRole('status').some(s => s.textContent?.includes('Loading…'))).toBe(true)
+    expect(screen.queryByRole('heading')).toBeNull()
+  })
+
   it('keeps the proposals, their history and the settings for who may manage them on the first tab', async () => {
     stubProposals(pageOf([viewOf()]))
     const { unmount } = renderAdmin(<AdvisorPage />)

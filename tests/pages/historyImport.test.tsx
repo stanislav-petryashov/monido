@@ -20,6 +20,12 @@ function stub(state: MonthCloseState, answers: Record<string, unknown> = {}) {
 }
 
 describe('Settings → Data → Import history', () => {
+  it('while the state is on its way the block is the loading shape', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})))
+    renderAdmin(<HistoryImport />)
+    expect(screen.getAllByRole('status').some(s => s.textContent?.includes('Loading…'))).toBe(true)
+  })
+
   it('reads a pasted sheet, matches a column to the recorded account, checks it and imports what was checked', async () => {
     const ok = { months: ['2031-03', '2031-04'], balances: 3, closures: 1, newAccounts: 1, problems: [] }
     const calls = stub(base, { 'POST /api/month-close/history/preview': ok, 'POST /api/month-close/history': { months: ok.months, balances: 3 } })
