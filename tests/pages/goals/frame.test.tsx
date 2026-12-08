@@ -169,6 +169,7 @@ describe('tracking off, no goals, viewers, privacy', () => {
     expect(screen.queryByRole('button', { name: 'Goal actions' })).toBeNull()
     expect(head().querySelector('.gl-verdict button')).toBeNull()
     expect(head().querySelector('.gl-verdict')).toHaveTextContent('move the deadline to May 2028')
+    expect(screen.getAllByRole('note').filter(n => n.textContent === 'View only: editing is unavailable')).toHaveLength(1)
   })
 
   it('an editor gets «Update saved» and the menu', () => {
