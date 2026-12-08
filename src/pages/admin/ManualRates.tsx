@@ -1,3 +1,4 @@
+import { focusInvalid } from './ui/focusInvalid'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { apiSend } from '../../lib/api'
@@ -7,7 +8,6 @@ import { amountText, parseDecimal } from './amount'
 import { hasUnreadDate } from './dateMask'
 import { useAdminRows } from './useAdminRows'
 import { useSingleFlight } from './useSingleFlight'
-import { useToast } from '../../lib/notifyState'
 import { DateInput } from './ui/DateInput'
 import { RowMenu } from './ui/RowMenu'
 import { Field } from './ui/Field'
@@ -30,7 +30,6 @@ const STRONGER_THAN_USD = ['GBP', 'EUR', 'CHF', 'KWD', 'BHD', 'OMR', 'JOD', 'KYD
 export function ManualRates({ currencies, readOnly, embedded = false }: { currencies: string[]; readOnly: boolean; embedded?: boolean }) {
   const { t } = useTranslation()
   const send = useSnapshotWrite([RATES])
-  const toast = useToast()
   /** One rate is written at a time: a second Enter or click before the answer would post the same (currency, date) twice,
    *  a second click on a trash can would delete a row that is already gone */
   const [run, busy] = useSingleFlight()
@@ -67,7 +66,7 @@ export function ManualRates({ currencies, readOnly, embedded = false }: { curren
   }
 
   async function add() {
-    if (hasUnreadDate(form)) { toast.error(t('data.common.saveFailed'), t('data.common.dateUnread')); return }
+    if (hasUnreadDate(form)) { focusInvalid(); return }
     if (!form.currency || !form.date || formRate.value === null) return
     const body = { currency: form.currency, date: form.date, per_usd: formRate.value }
     const added = await run(() => send(() => apiSend(URL, 'POST', body), t('data.params.rateAdded'), t('data.common.saveFailed')))

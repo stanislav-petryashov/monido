@@ -85,7 +85,8 @@ describe('Proposal settings', () => {
     await waitFor(() => expect(within(settings).getByRole('textbox', { name: 'Days to decide' })).toHaveValue('14'))
     fireEvent.change(within(settings).getByRole('textbox', { name: 'Days to decide' }), { target: { value: '' } })
     fireEvent.click(within(settings).getByRole('button', { name: 'Save' }))
-    expect(await screen.findByText('Could not save the proposal settings')).toBeInTheDocument()
+    expect(await within(settings).findByRole('alert')).toHaveTextContent('Not a number')
+    expect(screen.queryByText('Could not save the proposal settings')).toBeNull()
     expect(calls).toEqual([])
   })
 

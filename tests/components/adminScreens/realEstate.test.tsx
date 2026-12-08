@@ -196,7 +196,9 @@ describe('atomic property changes', () => {
     await propertyMenu('Edit property')
     typeText(screen.getByRole('textbox', { name: 'Purchase price (USD)' }), price)
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(await screen.findByText('Could not save')).toBeInTheDocument()
+    // said under the field, not in a notification
+    expect(await screen.findByRole('alert')).toHaveTextContent(price ? 'Not a number' : 'Enter a purchase price')
+    expect(screen.queryByText('Could not save')).toBeNull()
     expect(sent(fetchMock, ['POST', 'PUT'])).toHaveLength(0)
     expect(screen.getByRole('textbox', { name: 'Purchase price (USD)' })).toBeInTheDocument()
   })

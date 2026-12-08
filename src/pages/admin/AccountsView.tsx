@@ -1,4 +1,5 @@
 import { AdminReadNotice } from './ui/AdminReadNotice'
+import { focusInvalid } from './ui/focusInvalid'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
@@ -162,6 +163,7 @@ export function AccountsView() {
   )
   const [addingAcc, setAddingAcc] = useState(false)
   const [validationAttempt, setValidationAttempt] = useState(0)
+  const [balanceMissing, setBalanceMissing] = useState(false)
   const [newAcc, setNewAcc]       = useState(EMPTY_ACCOUNT)
   /** New records use the family currency when listed; explicit choices win. */
   const newAccount = withListDefaults(newAcc, members, currencies, familyCurrency)
@@ -193,16 +195,16 @@ export function AccountsView() {
   const cancelMonth = () => { setAddingMonth(false); setEditingYM(null); setMonthAccount(null) }
   const cancelAccount = () => { setEditingAcc(null); setEditTarget(null) }
 
+  // a required balance left empty at a save: said under the field until a number is typed
+  const needBalance = balanceMissing && mForm.balance.trim() === ''
   const submitMonth = (e: FormEvent) => { e.preventDefault(); void runMonth(saveMonth) }
   const submitEditAccount = (e: FormEvent) => { e.preventDefault(); setValidationAttempt(n => n + 1); if (!requiredAccountFields(editAccForm).length) void runAccount(saveEditAccount) }
 
   async function createAccount(): Promise<boolean> {
     if (!referencesReady) return false
     const { member, currency } = newAccount
-    if (!newAcc.name.trim() || !member || !currency) {
-      toast.error(t('data.common.saveFailed'), t('data.accounts.needFields'))
-      return false
-    }
+    // the dialog has said which field is missing
+    if (!newAcc.name.trim() || !member || !currency) return false
     // A zero balance goes to the last closed month: from the next month the wizard asks for the account.
     // While no month is closed there is nowhere to write: the row would land in a month the dashboard does not see.
     // reachable only when the close state could not be read: with no closed month the header offers the wizard, not this form
@@ -232,6 +234,7 @@ export function AccountsView() {
     setMonthBaseline(data)
     monthExpected.current = expectedOf(rec, tracksTransfers(sel.class))
     setMForm(data)
+    setBalanceMissing(false)
     setEditingYM(rec.ym); setAddingMonth(true)
   }
 
@@ -242,7 +245,8 @@ export function AccountsView() {
     if (monthFields.some(f => f.key !== 'ym' && parseAmount(mForm[f.key]).invalid)) return
     // a cleared balance is not a zero: the month keeps its balance until a number is typed
     if (mForm.balanceRequired && parseAmount(mForm.balance).value === null) {
-      toast.error(t('data.common.saveFailed'), t('data.accounts.needBalance'))
+      setBalanceMissing(true)
+      focusInvalid(monthFormRef.current)
       return
     }
     const request: AccountMonthRequest = {
@@ -442,7 +446,8 @@ export function AccountsView() {
                     <Field key={key} label={label}>
                       {key === 'ym'
                         ? <input type="month" value={mForm.ym} disabled className="admin-input" onChange={() => undefined} />
-                        : <AmountInput label={label} signed={key === 'balance' || key === 'deposited'} autoFocus={key === 'balance'} value={mForm[key]} onChange={text => setMForm(f => ({ ...f, [key]: text }))} />}
+                        : <AmountInput label={label} signed={key === 'balance' || key === 'deposited'} autoFocus={key === 'balance'} value={mForm[key]} onChange={text => setMForm(f => ({ ...f, [key]: text }))}
+                            errorLine invalid={key === 'balance' && needBalance} submitted={key === 'balance' && needBalance} invalidMessage={key === 'balance' && needBalance ? t('data.accounts.needBalance') : undefined} />}
                     </Field>
                   ))}
                 </fieldset>

@@ -25,6 +25,8 @@ interface LoanFieldInputProps {
   /** The new loan's currency until one is chosen: the family currency when listed, else the first */
   defaultCurrency?: string
   submitted?: boolean
+  /** The plain text field (the name) is refused: the words are under it, in Field */
+  invalid?: boolean
   /** The caption, for the fields that name themselves (AmountInput, NumberInput, DateInput, TermInput) */
   label: string
   /** The suffix inside the field: the loan's currency for an amount, % for the rate */
@@ -39,7 +41,7 @@ interface LoanFieldInputProps {
  * payment ("Calculated from the amount, rate and term" under it); a payment typed from the bank stays when the loan changes, and a "Use the
  * formula" link under it brings the formula back. A rate that looks like a fraction or a typo is said under the rate.
  */
-export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, label, unit, ...aria }: LoanFieldInputProps) {
+export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const set = (value: string) => setData(d => ({ ...d, [f]: value }))
@@ -98,7 +100,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
-  return <input className="admin-input" {...aria} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
+  return <input className="admin-input" {...aria} aria-invalid={invalid || undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
 }
 
 interface CollateralFieldProps {

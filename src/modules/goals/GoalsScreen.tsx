@@ -1,3 +1,4 @@
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { Field } from '../../pages/admin/ui/Field'
 import { ProgressTrack } from '../../components/ui/ProgressTrack'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
@@ -12,7 +13,6 @@ import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useAdminRows } from '../../pages/admin/useAdminRows'
 import { tableQuery, useAdminWrite } from '../../pages/admin/adminQuery'
 import { ApiError, apiSend } from '../../lib/api'
-import { useToast } from '../../lib/notifyState'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { amountText, amountsInvalid } from '../../pages/admin/amount'
 import { hasUnreadDate, UNREAD_DATE } from '../../pages/admin/dateMask'
@@ -104,7 +104,6 @@ export function GoalsScreen() {
   const columns = useMemo(() => allColumns.filter(col => !hidden.includes(col)), [allColumns])
   const write = useAdminWrite([tableQuery(table).queryKey])
   const queryClient = useQueryClient()
-  const toast = useToast()
   const [deepLinkHandled, setDeepLinkHandled] = useState(false)
   const [editingRowid, setEditingRowid] = useState<number | null>(null)
   const [editData, setEditData]         = useState<Row>({} as Row)
@@ -150,9 +149,9 @@ export function GoalsScreen() {
   const cancelNew = () => { setAddingRow(false); setFieldIssue(issue => issue?.scope === 'new' ? null : issue) }
   const cancelEdit = () => { setEditingRowid(null); setFieldIssue(issue => issue?.scope === editingRowid ? null : issue) }
 
-  /** False, with the notification, when a numeric column or a date of the form cannot be read: such a row is not written */
+  /** False, with the focus on the field that says why, when a numeric column or a date of the form cannot be read: such a row is not written */
   function readable(data: Record<string, unknown>, scope: 'new' | number): boolean {
-    if (amountsInvalid(data, numeric)) toast.error(t('data.common.saveFailed'), t('data.common.notNumber'))
+    if (amountsInvalid(data, numeric)) focusInvalid(editorRow(scope))
     else if (hasUnreadDate(data)) {
       const col = Object.keys(data).find(k => data[k] === UNREAD_DATE)
       if (col) {

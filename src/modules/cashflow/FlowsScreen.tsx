@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
 import { ApiError, apiSend } from '../../lib/api'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { useCan } from '../../lib/rights'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
@@ -35,7 +35,6 @@ interface CategoryForm { name: string; direction: CategoryDirection; kind: 'mand
 
 export function FlowsScreen() {
   const { t } = useTranslation()
-  const toast = useToast()
   const confirm = useConfirm()
   const send = useSpendingWrite()
   const canEdit = useCan('edit')
@@ -55,7 +54,8 @@ export function FlowsScreen() {
   async function saveCategory(target: 'add' | SpendingCategory, form: CategoryForm, onDuplicate: () => void): Promise<boolean> {
     const handled = (e: unknown) => { if (e instanceof ApiError && e.code === 'category_exists') { onDuplicate(); return true }; return false }
     const name = form.name.trim()
-    if (!name) { toast.error(t('data.common.saveFailed'), t(`${P}.categories.needName`)); return false }
+    // the window has said the name is missing
+    if (!name) return false
     const income = form.direction === 'income'
     if (target === 'add') {
       const body = income ? { name, flow: form.flow, ...(form.oneOff ? { oneOff: true } : {}) } : { name, kind: form.kind }

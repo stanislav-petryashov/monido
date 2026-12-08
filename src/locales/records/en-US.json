@@ -29,7 +29,6 @@
       "monthPassed": "That month has already passed",
       "monthNotFinished": "The month has not finished yet",
       "dateIncomplete": "Finish the date: {{pattern}}",
-      "dateUnread": "A date is not finished: complete it as shown under the field",
       "termUnit": "Years or months",
       "termYears": "Years",
       "termMonths": "Months"
@@ -71,7 +70,6 @@
       "addInClose": "Add accounts",
       "firstHint": "An account appears with its first balance. Add your accounts in “Close month”.",
       "memberRequired": "Select an owner",
-      "needFields": "Enter a name, owner and currency",
       "needBalance": "Enter the balance: an empty field is not saved as zero",
       "added": "Account added",
       "saved": "Account saved",

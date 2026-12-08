@@ -22,6 +22,6 @@ export function DateTextInput({ inputRef, label, labelledBy, text, onChange, aut
   return (
     <input ref={inputRef} className="admin-input" inputMode="numeric" aria-label={label} aria-labelledby={labelledBy}
       value={text} onChange={onChange} autoFocus={autoFocus} aria-invalid={invalid} aria-describedby={describedBy} disabled={disabled}
-      onBlur={leave} onKeyDown={holdEnter(unread, leave)} />
+      onBlur={leave} onKeyDown={holdEnter(unread, leave)} data-unread={unread || undefined} />
   )
 }
