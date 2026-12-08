@@ -81,7 +81,7 @@ describe('the editor in place', () => {
   it('«move the deadline to 05/2028»: the cushion needs $1,722 and makes it; independence starts in 06/2027, still 05/2046', async () => {
     render()
     fireEvent.click(screen.getByRole('button', { name: 'move the deadline to 05/2028' }))
-    expect(await screen.findByRole('textbox', { name: 'By month' })).toHaveValue('05/2028')
+    expect(await screen.findByRole('textbox', { name: 'Deadline' })).toHaveValue('05/2028')
     expect(preview()).toHaveTextContent('Needs $1,722 a month (was $2,385). Gets $1,207 now and $1,980 from 06/2027. On time for 05/2028.')
     expect(preview()).toHaveTextContent('Financial independence by 55: starts getting money in 06/2027 instead of 05/2028, reached 05/2046.')
   })
@@ -114,13 +114,13 @@ describe('the new-goal dialog', () => {
     const dialog = await screen.findByRole('dialog')
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'New car' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount to save/ }), { target: { value: '25000' } })
-    fireEvent.change(within(dialog).getByRole('textbox', { name: 'By month' }), { target: { value: '12/2029' } })
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Deadline' }), { target: { value: '12/2029' } })
     const what = within(dialog).getByText('What happens').closest('.gl-preview')!
     expect(what).toHaveTextContent('#3 in the queue. Needs $676 a month.')
     expect(what).toHaveTextContent('On time for 12/2029.')
     expect(what).toHaveTextContent('Financial independence by 55: 12/2046 instead of 05/2046.')
     expect(within(dialog).getByRole('link', { name: 'ask the Advisor' })).toHaveAttribute('href', '/advisor/ask')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(sent(api, WRITES)).toEqual([{
       method: 'POST', url: '/api/admin/goals',
       body: { id: 'new-car', name: 'New car', target: 25000, current: 0, target_date: '2029-12-31', currency: 'USD', emoji: null },

@@ -11,7 +11,7 @@ beforeEach(() => sessionStorage.clear())
 afterEach(() => { sessionStorage.clear() })
 
 async function add(name: string) {
-  fireEvent.change(await screen.findByRole('textbox', { name: /Owner name/ }), { target: { value: name } })
+  fireEvent.change(await screen.findByRole('textbox', { name: /^Name/ }), { target: { value: name } })
   fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
@@ -55,7 +55,7 @@ describe('MembersStep', () => {
     await screen.findByText('Robin')
     await add('Robin')
     await waitFor(() => expect(calls(fetchMock, 'POST')).toHaveLength(1))
-    await waitFor(() => expect(screen.getByRole('textbox', { name: /Owner name/ })).toHaveValue(''))
+    await waitFor(() => expect(screen.getByRole('textbox', { name: /^Name/ })).toHaveValue(''))
     expect(step().getAllByText('Robin')).toHaveLength(1)
     expect(screen.queryByRole('alert')).toBeNull()
     expect(screen.queryByText(/Could not save/)).toBeNull()
@@ -95,7 +95,7 @@ describe('MembersStep', () => {
     const fetchMock = stubSetupApi({ members: ['Robin'] })
     renderWizard({ step: 'members' })
     await screen.findByText('Robin')
-    const field = screen.getByRole('textbox', { name: /Owner name/ })
+    const field = screen.getByRole('textbox', { name: /^Name/ })
     fireEvent.change(field, { target: { value: 'Noa' } })
     // fireEvent returns false when the default (the form's implicit submit) was prevented
     expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(false)
@@ -108,7 +108,7 @@ describe('MembersStep', () => {
     renderWizard({ step: 'members' })
     await screen.findByText('Robin')
     await waitFor(() => expect(next()).toBeEnabled())
-    const field = screen.getByRole('textbox', { name: /Owner name/ })
+    const field = screen.getByRole('textbox', { name: /^Name/ })
     // the default is left to the browser, whose implicit submission jsdom does not perform: the test submits as it would
     expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(true)
     field.closest('form')!.requestSubmit()
@@ -143,12 +143,12 @@ it('cached members read failure keeps the draft and offers retry', async () => {
   const { act } = await import('@testing-library/react')
   const client = testClient()
   renderWizard({ step: 'members', client })
-  const input = await screen.findByRole('textbox', { name: /Owner name/ })
+  const input = await screen.findByRole('textbox', { name: /^Name/ })
   fireEvent.change(input, { target: { value: 'Draft' } })
   fail = true
   await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'members'] }) })
   expect(await screen.findByRole('button', { name: 'Retry' })).toBeInTheDocument()
-  expect(screen.getByRole('textbox', { name: /Owner name/ })).toBe(input)
+  expect(screen.getByRole('textbox', { name: /^Name/ })).toBe(input)
   expect(input).toHaveValue('Draft')
 })
 

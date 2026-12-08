@@ -939,7 +939,7 @@
           "deleted": "分类已删除",
           "deleteTitle": "删除分类“{{name}}”？",
           "deleteText": "已录入收入或支出明细行的分类无法删除：请先移除这些明细行。",
-          "newTitle": "添加分类",
+          "newTitle": "新分类",
           "editTitle": "编辑分类",
           "create": "添加"
         },
@@ -947,8 +947,8 @@
           "needCategories": "请先添加分类：拆分按分类录入",
           "month": "月份",
           "source": "来源",
-          "newTitle": "添加其他来源",
-          "editTitle": "编辑其他来源",
+          "newTitle": "新来源",
+          "editTitle": "编辑来源",
           "newText": "不属于账户的银行卡或现金，仅限一个月。同一分类和货币的明细行不能重复。",
           "sourceHint": "银行卡或现金，按你希望在列表中看到的名称",
           "replaceNote": "此来源在该月已有明细行；它们已加载到下方。保存会用这里的内容替换它们。",
@@ -1028,7 +1028,7 @@
       "field": {
         "target": "需要储蓄",
         "current": "已储蓄",
-        "target_date": "截止月份"
+        "target_date": "期限"
       },
       "isFire": "这是财务自由目标",
       "add": "添加目标",
@@ -1136,7 +1136,7 @@
       "saveFailed": "无法保存计划",
       "loadFailed": "无法加载提醒设置",
       "noName": "无名称",
-      "unlink": "取消关联",
+      "unlink": "断开连接",
       "startDay": "起始日",
       "hour": "时间",
       "timezone": "时区",
@@ -1181,7 +1181,7 @@
         "title": "家庭密码",
         "set": "已设置",
         "notSet": "未设置",
-        "change": "更改密码…",
+        "change": "更改密码",
         "current": "当前密码",
         "new": "新密码",
         "repeat": "重复新密码",
@@ -1196,7 +1196,7 @@
         "check": "检查并保存",
         "ready": "Telegram 机器人：{{username}}",
         "readyNoName": "Telegram 机器人：已连接",
-        "replace": "替换令牌…",
+        "replace": "替换令牌",
         "disconnect": "断开机器人",
         "disconnectTitle": "断开 Telegram 机器人？",
         "disconnectText": "在重新连接机器人之前，提醒将停止，提案不会送达，也无法邀请任何人使用 Telegram。",
@@ -1262,9 +1262,9 @@
     "copied": "链接已复制",
     "copyFailed": "无法复制链接",
     "close": "关闭",
-    "deleteTitle": "删除{{member}}的用户账号？",
+    "deleteTitle": "删除{{member}}的个人访问？",
     "deleteText": "该成员仍留在家庭中；只移除登录和权限。",
-    "deleted": "用户账号已删除",
+    "deleted": "个人访问已删除",
     "rightLabel": "{{right}}：{{member}}"
   },
   "financialQuestions": {

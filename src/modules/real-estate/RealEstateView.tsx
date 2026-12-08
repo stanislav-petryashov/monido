@@ -405,7 +405,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             adding={canEdit && addingValuation ? (
               <ValuationEditor data={newValuation} setData={setNewValuation} currencies={currencies} saving={saving} submitDisabled={!referencesReady}
                 compare={latest ? { ...latest, price: purchase.price, priceCurrency: purchase.currency } : null} placeholder={latest?.value}
-                saveLabel={t('modules.real_estate.saveValuation')} onSave={() => void runSave(addValuation)} onCancel={() => void discard(cancelEditors)} />
+                saveLabel={t('data.common.addTag')} onSave={() => void runSave(addValuation)} onCancel={() => void discard(cancelEditors)} />
             ) : null}
             editing={canEdit && editingRowid !== null ? {
               rowid: editingRowid,

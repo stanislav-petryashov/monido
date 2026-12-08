@@ -35,7 +35,7 @@
     },
     "field": {
       "name": "Name",
-      "member": "Member",
+      "member": "Owner",
       "owner": "Owner",
       "type": "Type",
       "month": "Month",
@@ -57,7 +57,7 @@
       "empty": "No accounts yet",
       "newTitle": "New account",
       "nameHint": "For example Quillmark Bank, Brisaluna",
-      "create": "Create",
+      "create": "Add",
       "editTitle": "Edit account",
       "history": "Monthly history",
       "editMonth": "Edit {{month}}",
@@ -297,7 +297,7 @@
       "start": "Start",
       "next": "Next",
       "back": "Back",
-      "loadFailed": "Could not load this step’s data.",
+      "loadFailed": "Could not load this step’s data",
       "stateFailed": "Could not read the setup state. Try loading it again.",
       "languageFailed": "Could not switch the language. Check the connection and try again.",
       "retry": "Try again",
@@ -329,7 +329,7 @@
         "title": "Who owns the accounts?",
         "text": "Add account owners. They don’t have to sign in or keep the records.",
         "needOne": "Add at least one account owner",
-        "name": "Owner name"
+        "name": "Name"
       },
       "done": "Setup finished",
       "skipped": "Setup skipped. Find it again in Settings → Data.",
@@ -516,7 +516,7 @@
         "collateral": "collateral: <link/>",
         "collateralText": "collateral: {{name}}",
         "menu": "Loan actions",
-        "delete": "Delete loan…"
+        "delete": "Delete loan"
       },
       "kpi": {
         "figures": "Loan figures",
@@ -592,8 +592,7 @@
         "missing_other": "{{month}}: {{count}} accounts without a balance",
         "leftOut": "{{month}} already has entries the table does not take (income, expenses or transfers): close it in the wizard.",
         "close": "Close {{months}}",
-        "then": "then {{month}} in the wizard",
-        "back": "Back to the wizard"
+        "then": "then {{month}} in the wizard"
       },
       "diff": "{{value}} vs last month",
       "checkMagnitude_one": "{{times}}× more than {{month}}. Check the zeros.",
@@ -809,8 +808,8 @@
       "imported": "Months imported: {{count}}",
       "summary": "Ready: months {{first}} – {{last}} ({{count}}), balances: {{balances}}, new accounts: {{accounts}}, accounts that end: {{closures}}.",
       "importedSpan": "Imported history: {{first}} – {{last}}.",
-      "remove": "Remove imported history",
-      "removeTitle": "Remove the imported history?",
+      "remove": "Delete imported history",
+      "removeTitle": "Delete the imported history?",
       "removeText": "The months {{first}} – {{last}} and their balances are deleted. The months closed in the wizard stay.",
       "removed": "Imported history removed",
       "removeFailed": "Could not remove the imported history",
@@ -1008,7 +1007,7 @@
       "menuEdit": "Edit property",
       "menuLoan": "Loan: {{name}}",
       "menuLink": "Link a mortgage: in the loan’s form on Loans",
-      "menuDelete": "Delete property…",
+      "menuDelete": "Delete property",
       "enter": "Enter the {{year}} valuation",
       "kpi": {
         "figures": "The property in figures",
@@ -1080,7 +1079,6 @@
         "change": "vs the {{year}} valuation: {{change}} {{pct}}",
         "since": "since purchase {{change}}"
       },
-      "saveValuation": "Save valuation",
       "changesAll_one": "Changes the property’s {{count}} valuation",
       "changesAll_other": "Changes all {{count}} valuations of the property at once",
       "firstValuation": "First valuation: from it the property enters the assets. It is in the purchase currency.",
@@ -1170,7 +1168,7 @@
   "family": {
     "membersHint": "Account owners and their personal settings. Website access is optional.",
     "pending": "Invitation created",
-    "disableAccess": "Disable personal access",
+    "disableAccess": "Delete personal access",
     "deleteTitle": "Delete {{name}}?",
     "deleteHint": "Only a member without accounts or other financial data can be deleted.",
     "deleteMember": "Delete member",
@@ -1206,12 +1204,13 @@
       "hint": "Invite the member to link their account at {{provider}}: they sign in there once, and from then on with it.",
       "invite": "Invite to link {{provider}}",
       "inviteHint": "Send {{member}} this link. It works once, until {{date}}.",
-      "unlink": "Unlink {{provider}}",
-      "unlinkTitle": "Unlink {{member}}’s account at {{provider}}?",
+      "unlink": "Disconnect {{provider}}",
+      "unlinkTitle": "Disconnect {{member}} from {{provider}}?",
       "unlinkText": "{{member}} can no longer sign in through {{provider}}, and their Claude connections end, until invited again.",
-      "unlinkConfirm": "Unlink",
+      "unlinkConfirm": "Disconnect",
       "unlinked": "Account unlinked"
-    }
+    },
+    "newTitle": "New member"
   },
   "users": {
     "signIn": {

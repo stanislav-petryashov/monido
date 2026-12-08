@@ -981,7 +981,7 @@
           "deleted": "Categoria excluída",
           "deleteTitle": "Excluir a categoria “{{name}}”?",
           "deleteText": "Uma categoria com linhas de receitas ou despesas informadas não pode ser excluída: remova essas linhas primeiro.",
-          "newTitle": "Adicionar categoria",
+          "newTitle": "Nova categoria",
           "editTitle": "Editar categoria",
           "create": "Adicionar"
         },
@@ -989,8 +989,8 @@
           "needCategories": "Adicione uma categoria primeiro: o detalhamento é informado por categoria",
           "month": "Mês",
           "source": "Origem",
-          "newTitle": "Adicionar outra origem",
-          "editTitle": "Editar outra origem",
+          "newTitle": "Nova origem",
+          "editTitle": "Editar origem",
           "newText": "Um cartão ou dinheiro em espécie que não é uma conta, para um mês. Linhas da mesma categoria e moeda não podem se repetir.",
           "sourceHint": "Um cartão ou dinheiro em espécie, como você quer ver na lista",
           "replaceNote": "Esta origem já tem linhas no mês; elas foram carregadas abaixo. Salvar as substitui pelo que está aqui.",
@@ -1074,7 +1074,7 @@
       "field": {
         "target": "Valor a juntar",
         "current": "Já poupado",
-        "target_date": "Até o mês"
+        "target_date": "Prazo"
       },
       "isFire": "Esta é a meta de independência financeira",
       "add": "Adicionar meta",
@@ -1182,7 +1182,7 @@
       "saveFailed": "Não foi possível salvar a agenda",
       "loadFailed": "Não foi possível carregar as configurações de lembretes",
       "noName": "sem nome",
-      "unlink": "Desvincular",
+      "unlink": "Desconectar",
       "startDay": "A partir do dia",
       "hour": "Às",
       "timezone": "Fuso horário",
@@ -1229,7 +1229,7 @@
         "title": "Senha da família",
         "set": "Definida",
         "notSet": "Não definida",
-        "change": "Trocar a senha…",
+        "change": "Trocar a senha",
         "current": "Senha atual",
         "new": "Nova senha",
         "repeat": "Repita a nova senha",
@@ -1244,7 +1244,7 @@
         "check": "Verificar e salvar",
         "ready": "Bot do Telegram: {{username}}",
         "readyNoName": "Bot do Telegram: conectado",
-        "replace": "Substituir o token…",
+        "replace": "Substituir o token",
         "disconnect": "Desconectar o bot",
         "disconnectTitle": "Desconectar o bot do Telegram?",
         "disconnectText": "Os lembretes param, as propostas não são entregues e ninguém pode ser convidado para o Telegram até um bot ser conectado de novo.",
@@ -1310,9 +1310,9 @@
     "copied": "Link copiado",
     "copyFailed": "Não foi possível copiar o link",
     "close": "Fechar",
-    "deleteTitle": "Excluir a conta de usuário de {{member}}?",
+    "deleteTitle": "Excluir o acesso pessoal de {{member}}?",
     "deleteText": "O membro continua na família; só o login e os direitos são removidos.",
-    "deleted": "Conta de usuário excluída",
+    "deleted": "Acesso pessoal excluído",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {

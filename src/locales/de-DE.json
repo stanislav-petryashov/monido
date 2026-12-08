@@ -960,7 +960,7 @@
           "deleted": "Kategorie gelöscht",
           "deleteTitle": "Die Kategorie „{{name}}“ löschen?",
           "deleteText": "Eine Kategorie mit eingetragenen Einnahmen- oder Ausgabenzeilen lässt sich nicht löschen: Entfernen Sie diese Zeilen zuerst.",
-          "newTitle": "Kategorie hinzufügen",
+          "newTitle": "Neue Kategorie",
           "editTitle": "Kategorie bearbeiten",
           "create": "Hinzufügen"
         },
@@ -968,8 +968,8 @@
           "needCategories": "Fügen Sie zuerst eine Kategorie hinzu: Eine Aufschlüsselung wird nach Kategorie eingegeben",
           "month": "Monat",
           "source": "Quelle",
-          "newTitle": "Andere Quelle hinzufügen",
-          "editTitle": "Andere Quelle bearbeiten",
+          "newTitle": "Neue Quelle",
+          "editTitle": "Quelle bearbeiten",
           "newText": "Eine Karte oder Bargeld, das kein Konto ist, für einen Monat. Zeilen mit gleicher Kategorie und Währung sind nicht zweimal erlaubt.",
           "sourceHint": "Eine Karte oder Bargeld, so wie Sie es in der Liste sehen möchten",
           "replaceNote": "Diese Quelle hat bereits Zeilen für den Monat; sie sind unten geladen. Beim Speichern werden sie durch die Angaben hier ersetzt.",
@@ -1051,7 +1051,7 @@
       "field": {
         "target": "Zu sparen",
         "current": "Bereits gespart",
-        "target_date": "Bis Monat"
+        "target_date": "Frist"
       },
       "isFire": "Dies ist das Ziel der finanziellen Unabhängigkeit",
       "add": "Ziel hinzufügen",
@@ -1159,7 +1159,7 @@
       "saveFailed": "Zeitplan konnte nicht gespeichert werden",
       "loadFailed": "Erinnerungseinstellungen konnten nicht geladen werden",
       "noName": "kein Name",
-      "unlink": "Verknüpfung lösen",
+      "unlink": "Trennen",
       "startDay": "Ab Tag",
       "hour": "Um",
       "timezone": "Zeitzone",
@@ -1205,7 +1205,7 @@
         "title": "Familienpasswort",
         "set": "Festgelegt",
         "notSet": "Nicht festgelegt",
-        "change": "Passwort ändern…",
+        "change": "Passwort ändern",
         "current": "Aktuelles Passwort",
         "new": "Neues Passwort",
         "repeat": "Neues Passwort wiederholen",
@@ -1220,7 +1220,7 @@
         "check": "Prüfen und speichern",
         "ready": "Telegram-Bot: {{username}}",
         "readyNoName": "Telegram-Bot: verbunden",
-        "replace": "Token ersetzen…",
+        "replace": "Token ersetzen",
         "disconnect": "Bot trennen",
         "disconnectTitle": "Den Telegram-Bot trennen?",
         "disconnectText": "Erinnerungen enden, Vorschläge werden nicht zugestellt, und niemand kann zu Telegram eingeladen werden, bis wieder ein Bot verbunden ist.",
@@ -1286,9 +1286,9 @@
     "copied": "Link kopiert",
     "copyFailed": "Der Link konnte nicht kopiert werden",
     "close": "Schließen",
-    "deleteTitle": "Das Benutzerkonto von {{member}} löschen?",
+    "deleteTitle": "Den persönlichen Zugang von {{member}} löschen?",
     "deleteText": "Das Mitglied bleibt in der Familie; nur die Anmeldung und die Rechte werden entfernt.",
-    "deleted": "Benutzerkonto gelöscht",
+    "deleted": "Persönlicher Zugang gelöscht",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {

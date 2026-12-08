@@ -29,7 +29,7 @@ describe('Settings → Data → Import history', () => {
     // the recorded account keeps its owner and currency; the new one starts without an owner, as a bank account
     const names = screen.getAllByRole('textbox', { name: 'Name' }) as HTMLInputElement[]
     expect(names.map(n => n.value)).toEqual(['Quillmark Bank', 'New Broker'])
-    expect((screen.getAllByRole('combobox', { name: 'Member' }) as HTMLSelectElement[]).map(s => s.value)).toEqual(['Robin', ''])
+    expect((screen.getAllByRole('combobox', { name: 'Owner' }) as HTMLSelectElement[]).map(s => s.value)).toEqual(['Robin', ''])
     expect(screen.getByRole('button', { name: 'Import' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Check' }))
     expect(await screen.findByText('Ready: months March 2031 – April 2031 (2), balances: 3, new accounts: 1, accounts that end: 1.')).toBeInTheDocument()
@@ -67,10 +67,10 @@ describe('Settings → Data → Import history', () => {
     const calls = stub({ ...base, history: { ...base.history, imported: { first: '2030-01', last: '2031-04' } } })
     renderAdmin(<HistoryImport />)
     expect(await screen.findByText('Imported history: January 2030 – April 2031.')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Remove imported history' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete imported history' }))
     const dialog = await screen.findByRole('dialog')
     expect(dialog).toHaveTextContent('The months January 2030 – April 2031 and their balances are deleted.')
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remove imported history' }).at(-1)!)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Delete imported history' }).at(-1)!)
     await waitFor(() => expect(calls.some(c => c.method === 'DELETE' && c.url === '/api/month-close/history')).toBe(true))
   })
 
@@ -92,6 +92,6 @@ describe('Settings → Data → Import history', () => {
     await waitFor(() => expect(csv.split('\n')[0]).toBe('Month,Bank (Robin),Bank (Noa)'))
     // a sheet with those headers is matched to the two accounts by their owners
     fireEvent.change(screen.getByLabelText('Paste the sheet or choose a file'), { target: { value: 'Month,Bank (Robin),Bank (Noa)\n2031-04,1,2' } })
-    expect((screen.getAllByRole('combobox', { name: 'Member' }) as HTMLSelectElement[]).map(x => x.value)).toEqual(['Robin', 'Noa'])
+    expect((screen.getAllByRole('combobox', { name: 'Owner' }) as HTMLSelectElement[]).map(x => x.value)).toEqual(['Robin', 'Noa'])
   })
 })

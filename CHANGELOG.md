@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- One vocabulary in all seven languages: a window that creates a record is titled "New …" and its button says "Add"; a link to an outside service is "Disconnect" (was "Unlink"), a personal access is "Delete" (was "Disable"), and it is no longer called an account; the person a record belongs to is the "Owner"; a goal's month is its "Deadline"; buttons and menu items carry no "…".
 - An empty list or card says so in one look everywhere: the lines of proposals, categories, a month's breakdown, income, expenses and net worth without data used a plain note.
 - A choice of two to four options is a row of buttons instead of a dropdown: the kind of a category, the forecast horizon and the currency of a goal made from a proposal.
 - A form that refuses a field says why under that field and moves the cursor there, instead of a "Could not save" notification: accounts, loans and early payments, property, categories and other sources, goals, manual rates, the council settings and a proposal comment.

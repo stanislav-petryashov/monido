@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { IconCheck } from '@tabler/icons-react'
+import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
 import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
@@ -219,7 +219,7 @@ export function MonthCloseView() {
     if (catchUp.failed) {
       return <div className="admin-panel">
         <PageError onRetry={() => void catchUp.refetch()} retrying={catchUp.fetching} />
-        <button type="button" className="btn btn--quiet" onClick={() => setCatchingUp(false)}>{t('data.close.catchUp.back')}</button>
+        <button type="button" className="btn btn--ghost" onClick={() => setCatchingUp(false)}><IconArrowLeft size={16} stroke={2} aria-hidden="true" />{t('routes.close')}</button>
       </div>
     }
     if (catchUp.state === undefined || catchUp.fetching) return <LoadingScreen action={t('routes.close')} />

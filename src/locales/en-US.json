@@ -964,7 +964,7 @@
           "deleted": "Category deleted",
           "deleteTitle": "Delete the category “{{name}}”?",
           "deleteText": "A category with income or expense lines entered cannot be deleted: remove those lines first.",
-          "newTitle": "Add category",
+          "newTitle": "New category",
           "editTitle": "Edit category",
           "create": "Add"
         },
@@ -972,8 +972,8 @@
           "needCategories": "Add a category first: a breakdown is entered by category",
           "month": "Month",
           "source": "Source",
-          "newTitle": "Add other source",
-          "editTitle": "Edit other source",
+          "newTitle": "New source",
+          "editTitle": "Edit source",
           "newText": "A card or cash that is not an account, for one month. Lines of the same category and currency are not allowed twice.",
           "sourceHint": "A card or cash, as you want to see it in the list",
           "replaceNote": "This source already has lines for the month; they are loaded below. Saving replaces them with what is here.",
@@ -1055,7 +1055,7 @@
       "field": {
         "target": "Need to save",
         "current": "Already saved",
-        "target_date": "By month"
+        "target_date": "Deadline"
       },
       "isFire": "This is the financial-independence goal",
       "add": "Add goal",
@@ -1163,7 +1163,7 @@
       "saveFailed": "Could not save the schedule",
       "loadFailed": "Could not load the reminder settings",
       "noName": "no name",
-      "unlink": "Unlink",
+      "unlink": "Disconnect",
       "startDay": "From day",
       "hour": "At",
       "timezone": "Time zone",
@@ -1210,7 +1210,7 @@
         "title": "Family password",
         "set": "Set",
         "notSet": "Not set",
-        "change": "Change password…",
+        "change": "Change password",
         "current": "Current password",
         "new": "New password",
         "repeat": "Repeat the new password",
@@ -1225,7 +1225,7 @@
         "check": "Check and save",
         "ready": "Telegram bot: {{username}}",
         "readyNoName": "Telegram bot: connected",
-        "replace": "Replace token…",
+        "replace": "Replace token",
         "disconnect": "Disconnect the bot",
         "disconnectTitle": "Disconnect the Telegram bot?",
         "disconnectText": "Reminders stop, proposals are not delivered and nobody can be invited to Telegram until a bot is connected again.",
@@ -1290,9 +1290,9 @@
     "copied": "Link copied",
     "copyFailed": "Could not copy the link",
     "close": "Close",
-    "deleteTitle": "Delete the account of {{member}}?",
+    "deleteTitle": "Delete the personal access of {{member}}?",
     "deleteText": "The member stays in the family; only the sign-in and the rights are removed.",
-    "deleted": "Account deleted",
+    "deleted": "Personal access deleted",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {

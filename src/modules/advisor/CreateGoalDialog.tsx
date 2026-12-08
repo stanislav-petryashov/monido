@@ -101,7 +101,7 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
   }
 
   return (
-    <FormDialog title={t(`${G}.title`)} description={t(`${G}.text`)} submitLabel={t(`${G}.create`)} submitDisabled={currencyRows.query.data === undefined} onSubmit={submit} onCancel={onDone}>
+    <FormDialog title={t('data.goals.newTitle')} description={t(`${G}.text`)} submitLabel={t('data.common.addTag')} submitDisabled={currencyRows.query.data === undefined} onSubmit={submit} onCancel={onDone}>
       <div className="form-stack">
         <AdminReadNotice queries={[currencyRows.query]} />
         <Field label={t(`${G}.name`)} error={submitted && !form.name.trim() ? t(`${G}.needName`) : undefined}>

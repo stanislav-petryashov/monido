@@ -144,12 +144,12 @@ describe('Real estate: the head and the KPIs', () => {
     render()
     await ready()
     fireEvent.click(screen.getByRole('button', { name: 'Property actions' }))
-    expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit property', `Loan: ${MORTGAGE}`, 'Delete property…'])
+    expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit property', `Loan: ${MORTGAGE}`, 'Delete property'])
     fireEvent.keyDown(screen.getAllByRole('menuitem')[0], { key: 'Escape' })
     fireEvent.click(rowOf(FLAT))
     await screen.findByRole('heading', { name: FLAT })
     fireEvent.click(screen.getByRole('button', { name: 'Property actions' }))
-    expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit property', 'Link a mortgage: in the loan’s form on Loans', 'Delete property…'])
+    expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit property', 'Link a mortgage: in the loan’s form on Loans', 'Delete property'])
   })
 
   it('a viewer sees the figures but no primary, menu or row menus', async () => {

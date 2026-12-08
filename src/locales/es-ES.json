@@ -981,7 +981,7 @@
           "deleted": "Categoría eliminada",
           "deleteTitle": "¿Eliminar la categoría «{{name}}»?",
           "deleteText": "No se puede eliminar una categoría con líneas de ingresos o gastos introducidas: quita antes esas líneas.",
-          "newTitle": "Añadir categoría",
+          "newTitle": "Nueva categoría",
           "editTitle": "Editar categoría",
           "create": "Añadir"
         },
@@ -989,8 +989,8 @@
           "needCategories": "Añade antes una categoría: el desglose se introduce por categorías",
           "month": "Mes",
           "source": "Origen",
-          "newTitle": "Añadir otro origen",
-          "editTitle": "Editar otro origen",
+          "newTitle": "Nuevo origen",
+          "editTitle": "Editar origen",
           "newText": "Una tarjeta o efectivo que no es una cuenta, para un mes. No se permiten dos líneas de la misma categoría y moneda.",
           "sourceHint": "Una tarjeta o efectivo, tal como quieras verlo en la lista",
           "replaceNote": "Este origen ya tiene líneas en el mes; se cargan abajo. Al guardar se sustituyen por lo que hay aquí.",
@@ -1074,7 +1074,7 @@
       "field": {
         "target": "A ahorrar",
         "current": "Ya ahorrado",
-        "target_date": "Para el mes"
+        "target_date": "Plazo"
       },
       "isFire": "Este es el objetivo de independencia financiera",
       "add": "Añadir objetivo",
@@ -1182,7 +1182,7 @@
       "saveFailed": "No se ha podido guardar el calendario",
       "loadFailed": "No se han podido cargar los ajustes de recordatorios",
       "noName": "sin nombre",
-      "unlink": "Desvincular",
+      "unlink": "Desconectar",
       "startDay": "Desde el día",
       "hour": "A las",
       "timezone": "Zona horaria",
@@ -1229,7 +1229,7 @@
         "title": "Contraseña familiar",
         "set": "Fijada",
         "notSet": "Sin fijar",
-        "change": "Cambiar contraseña…",
+        "change": "Cambiar contraseña",
         "current": "Contraseña actual",
         "new": "Nueva contraseña",
         "repeat": "Repite la nueva contraseña",
@@ -1244,7 +1244,7 @@
         "check": "Comprobar y guardar",
         "ready": "Bot de Telegram: {{username}}",
         "readyNoName": "Bot de Telegram: conectado",
-        "replace": "Sustituir token…",
+        "replace": "Sustituir token",
         "disconnect": "Desconectar el bot",
         "disconnectTitle": "¿Desconectar el bot de Telegram?",
         "disconnectText": "Los recordatorios se detienen, las propuestas no se entregan y no se puede invitar a nadie a Telegram hasta que se vuelva a conectar un bot.",
@@ -1310,9 +1310,9 @@
     "copied": "Enlace copiado",
     "copyFailed": "No se ha podido copiar el enlace",
     "close": "Cerrar",
-    "deleteTitle": "¿Eliminar la cuenta de acceso de {{member}}?",
+    "deleteTitle": "¿Eliminar el acceso personal de {{member}}?",
     "deleteText": "El miembro sigue en la familia; solo se quitan el inicio de sesión y los derechos.",
-    "deleted": "Cuenta de acceso eliminada",
+    "deleted": "Acceso personal eliminado",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {

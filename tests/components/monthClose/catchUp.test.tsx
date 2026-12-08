@@ -105,7 +105,7 @@ describe('the catch-up grid', () => {
     renderScreen()
     await open()
     fireEvent.change(screen.getByLabelText('Quillmark Bank, Robin, June 2031'), { target: { value: '6000' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Back to the wizard' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close month' }))
     await open()
     expect(screen.getByLabelText('Quillmark Bank, Robin, June 2031')).toHaveValue('6,000')
   })
@@ -123,7 +123,7 @@ describe('the catch-up grid', () => {
     renderScreen()
     await open()
     fireEvent.change(screen.getByLabelText('Quillmark Bank, Robin, June 2031'), { target: { value: '6000' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Back to the wizard' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close month' }))
     current = { ...grid, months: ['2031-06', '2031-07'], newest: '2031-08', rows: grid.rows.map(r => ({ ...r, cells: [null, null] })), revision: 'grid-2' }
     await open()
     expect(await screen.findByLabelText('Quillmark Bank, Robin, July 2031')).toHaveValue('')
@@ -140,7 +140,9 @@ describe('the catch-up grid', () => {
     })
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Catch up 2 months' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Back to the wizard' }))
+    // the way back carries the wizard's name: wait for the failed table, the wizard has a button of that name too
+    await screen.findByText('Failed to load')
+    fireEvent.click(screen.getByRole('button', { name: 'Close month' }))
     expect(await screen.findByRole('list', { name: 'Month queue' })).toBeInTheDocument()
   })
 

@@ -39,7 +39,7 @@ export function UsersView() {
       {canEdit && <div className="family-actions"><button className="btn btn--primary" type="button" disabled={members.query.data === undefined} onClick={() => { setName(''); setAdding(true) }}>{t('family.add')}</button></div>}
     </SettingsSection>
     <SettingsSection title={t('users.section.signIn')}><SignInSettings users={data} hideBot /></SettingsSection>
-    {adding && <FormDialog title={t('family.add')} submitLabel={t('family.add')} submitDisabled={!name.trim()} onCancel={() => setAdding(false)} onSubmit={async () => {
+    {adding && <FormDialog title={t('family.newTitle')} submitLabel={t('data.common.addTag')} submitDisabled={!name.trim()} onCancel={() => setAdding(false)} onSubmit={async () => {
       const saved = await write(() => apiSend('/api/admin/members', 'POST', { name: name.trim() }), t('data.params.memberAdded'), t('data.common.saveFailed'))
       if (saved) setAdding(false)
       return saved
