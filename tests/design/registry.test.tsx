@@ -12,7 +12,7 @@ import { settled } from '../helpers/render'
 import { storePrivacy } from '../../src/lib/privacy'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 /** The names a module exports: functions, constants, classes, `export default function X`, `export { x }`; not types. `export * from` hides its names: it comes back as `* from <module>`, which no entry covers, so a folder file lists its exports by name */
 function exportsOf(source: string): string[] {

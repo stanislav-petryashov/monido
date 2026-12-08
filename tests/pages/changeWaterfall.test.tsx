@@ -6,7 +6,7 @@ import { renderWithSnapshot as renderPage, stubPrivacyOn, stubSnapshotFetch } fr
 import { mockupMonth } from '../helpers/assets'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 beforeEach(() => { stubSnapshotFetch() })
 

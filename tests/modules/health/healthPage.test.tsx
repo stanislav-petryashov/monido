@@ -16,7 +16,7 @@ import { pageText, renderWithSnapshot } from '../../helpers/render'
 import { makeSnapshot } from '../../helpers/snapshot'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../../helpers/echartsStub'))
 
 beforeEach(() => { vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {}))) })
 afterEach(() => {

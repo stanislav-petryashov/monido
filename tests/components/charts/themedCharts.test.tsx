@@ -5,7 +5,7 @@ import { AreaChart } from '../../../src/components/charts/AreaChart'
 import { ThemedChart } from '../../../src/components/charts/ThemedChart'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', async () => {
+vi.mock('echarts-for-react/lib/core', async () => {
   const { createElement } = await import('react')
   return { default: (props: { theme?: string }) => createElement('div', { 'data-testid': 'chart', 'data-theme': props.theme }) }
 })

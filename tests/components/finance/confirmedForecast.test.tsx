@@ -5,7 +5,7 @@ import { renderWithSnapshot, snapshotClient, stubSnapshotFetch } from '../../hel
 import { t } from '../../../src/i18n/client'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../../helpers/echartsStub'))
 beforeEach(stubSnapshotFetch)
 
 function setup(change: 'month' | 'currency' | 'balance' | 'coverage' | null = null) {

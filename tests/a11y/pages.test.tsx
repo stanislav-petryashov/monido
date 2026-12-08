@@ -22,7 +22,7 @@ import { base, stubState } from '../helpers/monthClose'
 import { axeViolations } from '../helpers/axe'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const { snapshot } = await demoFamilyData()
 
