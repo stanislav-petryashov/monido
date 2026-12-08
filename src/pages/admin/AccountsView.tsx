@@ -1,4 +1,5 @@
 import { AdminReadNotice } from './ui/AdminReadNotice'
+import { focusInvalid } from './ui/focusInvalid'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
@@ -22,6 +23,8 @@ import { useConfirm, useToast } from '../../lib/notifyState'
 import { CLIENT_MODULES } from '../../modules/client'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
+import { LoadingScreen } from './ui/LoadingScreen'
 import { monthCloseQuery, tableQuery, useSnapshotWrite } from './adminQuery'
 import { useAdminRows } from './useAdminRows'
 import { useRecordSelection } from './useRecordSelection'
@@ -32,6 +35,7 @@ import { AccountFields } from './AccountForm'
 import { EMPTY_ACCOUNT, requiredAccountFields, withListDefaults } from './accountValues'
 import { FormDialog } from './ui/FormDialog'
 import { PageAction } from './ui/PageAction'
+import { Link } from '../../components/ui/Link'
 import { AccountHead } from './accounts/AccountHead'
 import { AccountKpis } from './accounts/AccountKpis'
 import { accountReturn } from '../../domain/accountReturn'
@@ -105,6 +109,8 @@ export function AccountsView() {
   const wizard = useQuery(monthCloseQuery)
   /** The last closed month; null — none (or the wizard is unavailable) */
   const closedThrough = wizard.data?.lastClosed?.month ?? null
+  /** The close state was read and no month is closed: accounts come from the first close */
+  const firstClosePending = wizard.data !== undefined && !closedThrough
   const accounts = useMemo(() => listAccounts(assets.rows.map(r => ({
     date: String(r['date']), class: String(r['class']), name: String(r['name']),
     currency: String(r['currency'] ?? ''), member: r['member'] == null ? null : String(r['member']),
@@ -157,6 +163,7 @@ export function AccountsView() {
   )
   const [addingAcc, setAddingAcc] = useState(false)
   const [validationAttempt, setValidationAttempt] = useState(0)
+  const [balanceMissing, setBalanceMissing] = useState(false)
   const [newAcc, setNewAcc]       = useState(EMPTY_ACCOUNT)
   /** New records use the family currency when listed; explicit choices win. */
   const newAccount = withListDefaults(newAcc, members, currencies, familyCurrency)
@@ -188,20 +195,21 @@ export function AccountsView() {
   const cancelMonth = () => { setAddingMonth(false); setEditingYM(null); setMonthAccount(null) }
   const cancelAccount = () => { setEditingAcc(null); setEditTarget(null) }
 
+  // a required balance left empty at a save: said under the field until a number is typed
+  const needBalance = balanceMissing && mForm.balance.trim() === ''
   const submitMonth = (e: FormEvent) => { e.preventDefault(); void runMonth(saveMonth) }
   const submitEditAccount = (e: FormEvent) => { e.preventDefault(); setValidationAttempt(n => n + 1); if (!requiredAccountFields(editAccForm).length) void runAccount(saveEditAccount) }
 
   async function createAccount(): Promise<boolean> {
     if (!referencesReady) return false
     const { member, currency } = newAccount
-    if (!newAcc.name.trim() || !member || !currency) {
-      toast.error(t('data.common.saveFailed'), t('data.accounts.needFields'))
-      return false
-    }
+    // the dialog has said which field is missing
+    if (!newAcc.name.trim() || !member || !currency) return false
     // A zero balance goes to the last closed month: from the next month the wizard asks for the account.
     // While no month is closed there is nowhere to write: the row would land in a month the dashboard does not see.
+    // reachable only when the close state could not be read: with no closed month the header offers the wizard, not this form
     if (!closedThrough) {
-      toast.error(t('data.accounts.firstInWizard'))
+      toast.error(t('data.common.saveFailed'))
       return false
     }
     const date = monthEnd(closedThrough)
@@ -226,6 +234,7 @@ export function AccountsView() {
     setMonthBaseline(data)
     monthExpected.current = expectedOf(rec, tracksTransfers(sel.class))
     setMForm(data)
+    setBalanceMissing(false)
     setEditingYM(rec.ym); setAddingMonth(true)
   }
 
@@ -236,7 +245,8 @@ export function AccountsView() {
     if (monthFields.some(f => f.key !== 'ym' && parseAmount(mForm[f.key]).invalid)) return
     // a cleared balance is not a zero: the month keeps its balance until a number is typed
     if (mForm.balanceRequired && parseAmount(mForm.balance).value === null) {
-      toast.error(t('data.common.saveFailed'), t('data.accounts.needBalance'))
+      setBalanceMissing(true)
+      focusInvalid(monthFormRef.current)
       return
     }
     const request: AccountMonthRequest = {
@@ -340,13 +350,17 @@ export function AccountsView() {
 
   return (
     <>
-    <AdminReadNotice queries={[assets.query, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
+    <AdminReadNotice queries={[assets.query, wizard, ...listQueries, ...(sel !== null ? [flows.query] : [])]} />
+    {!(assets.query.data !== undefined && referencesSettled) && !assets.query.isError && (canEdit ? <LoadingScreen action={t('data.accounts.add')} /> : <Loading className="empty" />)}
     <div ref={containerRef} className={`admin-split acc-split${paneOpened && sel ? ' admin-split--detail' : ''}`}>
     {assets.query.data !== undefined && referencesSettled && <>
       <ViewOnlyNote right="edit" />
       {canEdit && (
         <PageAction>
-          <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelMonth(); cancelAccount(); setNewAcc(EMPTY_ACCOUNT); setNewBaseline(EMPTY_ACCOUNT); setValidationAttempt(0); setAddingAcc(true) })}>{t('data.accounts.add')}</button>
+          {/* before the first close an account has no month to live in: the wizard adds it with its first balance */}
+          {wizard.isPending ? null : !firstClosePending
+            ? <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelMonth(); cancelAccount(); setNewAcc(EMPTY_ACCOUNT); setNewBaseline(EMPTY_ACCOUNT); setValidationAttempt(0); setAddingAcc(true) })}>{t('data.accounts.add')}</button>
+            : <Link to="/close" className="btn btn--primary">{t('data.accounts.addInClose')}</Link>}
         </PageAction>
       )}
 
@@ -369,7 +383,7 @@ export function AccountsView() {
         who={who}
         selected={sel ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
-        empty={t(needle ? 'data.accounts.noResults' : 'data.accounts.empty')}
+        empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
       />
 
       {sel && paneVisible ? (
@@ -432,7 +446,8 @@ export function AccountsView() {
                     <Field key={key} label={label}>
                       {key === 'ym'
                         ? <input type="month" value={mForm.ym} disabled className="admin-input" onChange={() => undefined} />
-                        : <AmountInput label={label} signed={key === 'balance' || key === 'deposited'} autoFocus={key === 'balance'} value={mForm[key]} onChange={text => setMForm(f => ({ ...f, [key]: text }))} />}
+                        : <AmountInput label={label} signed={key === 'balance' || key === 'deposited'} autoFocus={key === 'balance'} value={mForm[key]} onChange={text => setMForm(f => ({ ...f, [key]: text }))}
+                            errorLine invalid={key === 'balance' && needBalance} submitted={key === 'balance' && needBalance} invalidMessage={key === 'balance' && needBalance ? t('data.accounts.needBalance') : undefined} />}
                     </Field>
                   ))}
                 </fieldset>
@@ -449,7 +464,7 @@ export function AccountsView() {
             } />
         </div>
       ) : (
-        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : t('data.accounts.addFirst')}</div>
+        <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : wizard.isPending || firstClosePending ? null : t('data.accounts.addFirst')}</div>
       )}
     </>}
     </div>

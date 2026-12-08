@@ -108,7 +108,7 @@ describe('Close month: Break down', () => {
     await waitFor(() => expect(reads).toBe(2))
     await waitFor(() => expect(screen.getByLabelText('Balance: Quillmark Bank')).toBeEnabled())
     if (child === 'allocation') fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
-    else fireEvent.click(screen.getByRole('button', { name: '+ Account' }))
+    else fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     const input = child === 'allocation'
       ? within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
       : screen.getByLabelText('Name')
@@ -186,7 +186,7 @@ describe('Close month: Break down', () => {
     renderScreen()
     const balance = await screen.findByLabelText('Balance: Quillmark Bank')
     const loan = screen.getByLabelText('Amount: Car loan')
-    const edits = ['Income and expenses: Quillmark Bank', '+ Account', 'Add account: Extra · Robin', 'Actions: Quillmark Bank']
+    const edits = ['Income and expenses: Quillmark Bank', 'Add account', 'Add account: Extra · Robin', 'Actions: Quillmark Bank']
     expect(balance).toBeEnabled()
     expect(loan).toBeEnabled()
     if (action === 'close') fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
@@ -306,7 +306,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(await breakDown('Quillmark Bank'))
     const input = within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
     fireEvent.change(input, { target: { value: '45' } })
-    fireEvent.click(screen.getByRole('button', { name: '+ Account' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Still unsaved' } })
     current = { ...ready, month: '2031-07', queue: ['2031-07'], rows: [], draftRevision: 'revision-2' }
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'month-close'] }) })
@@ -349,7 +349,7 @@ describe('Close month: Break down', () => {
       return jsonResponse(String(input) === '/api/spending' ? withLines([]) : ready)
     }))
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account' }))
     const input = screen.getByLabelText('Name')
     fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
     await waitFor(() => expect(input).toBeDisabled())
@@ -370,7 +370,7 @@ describe('Close month: Break down', () => {
     }))
     const client = testClient()
     renderAdmin(<DataPage screen={MonthCloseView} />, { client })
-    fireEvent.click(await screen.findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account' }))
     current = { ...ready, month, queue: month ? [month] : [], rows: [], draftRevision: 'revision-2' }
     act(() => {
       fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Original month' } })
@@ -390,10 +390,10 @@ describe('Close month: Break down', () => {
   it('protects a typed account before Add and retains it across locale changes', async () => {
     stub(ready, withLines([]))
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account' }))
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '+ Account' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     const input = screen.getByLabelText('Name')
     fireEvent.change(input, { target: { value: 'Unadded' } })
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))

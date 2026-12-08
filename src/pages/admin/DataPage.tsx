@@ -18,7 +18,7 @@ interface DataPageProps {
  */
 export function DataPage({ screen: Screen, children, actionSlot }: DataPageProps) {
   const queryClient = useQueryClient()
-  // the screen's main action ("+ Account") is drawn here through a portal
+  // the screen's main action ("Add account") is drawn here through a portal
   const [slot, setSlot] = useState<HTMLElement | null>(null)
 
   // Edits here change the dashboard snapshot: on leaving the page we mark it stale,

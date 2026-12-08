@@ -14,6 +14,7 @@ import { useFamilyCurrency, useFamilySettings, useSaveFamilySetting } from '../.
 import { Switch } from '../../components/ui/Switch'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
 
 /** "Track income and expenses": one family parameter (manage right). Off, months close with balances only and the dashboard leaves the flows out. */
 function TrackFlowsSetting({ on }: { on: boolean }) {
@@ -47,10 +48,11 @@ function GeneralParameters() {
     <div className="general-settings">
       <AdminReadNotice queries={[settings, parameters.query, currencyRows.query, rates.query]} />
       <ViewOnlyNote right="edit" />
+      {(settings.isPending || parameters.query.isPending || currencyRows.query.isPending) && <Loading className="empty" />}
       {currencyRows.query.data !== undefined && settings.data !== undefined && <FamilySettings currencies={currencies.map(c => c.code)}>
         <p className="general-subtitle">{t('data.general.accountCurrencies')}</p>
         <CurrenciesBlock currencies={currencies} lockedLabel={t('data.general.forTotals')} inputLabel={t('data.general.addCurrency')} readOnly={!canEdit} lockedCode={familyCurrency || undefined} />
-        {rates.query.data !== undefined && <ManualRates embedded currencies={currencies.map(c => c.code)} readOnly={!canEdit} />}
+        {rates.query.data !== undefined && <ManualRates currencies={currencies.map(c => c.code)} readOnly={!canEdit} />}
       </FamilySettings>}
       {settings.data && <TrackFlowsSetting on={settings.data.trackFlows} />}
       {parameters.query.data !== undefined && currencyRows.query.data !== undefined && <InflationSettings parameters={params} currencies={currencies} readOnly={!canEdit} />}

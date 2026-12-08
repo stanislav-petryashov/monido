@@ -7,6 +7,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-08
+
+### Fixed
+
+- While their data is on its way, the "Who owns the accounts?" step of the setup wizard, the Advisor page and the history import block of Settings → Data show the loading shape. They were empty, which read as a stuck app on a slow connection.
+
+## [1.21.0] - 2026-12-08
+
+### Changed
+
+- Settings → General shows the date format as text to a member who cannot change it, like the language and the currency beside it (it was a greyed-out list). The Goals page says "View only" to a member who cannot edit.
+- A currency whose sign another currency shares is told apart where the language can: "CA$100" and "CN¥100" beside "$100" and "¥100". In Spanish, French, Portuguese and Chinese the US dollar is written the way the language does ("US$", "$US").
+- An old link to the removed goals table opens the same thing on the Goals page: `?edit=<id>` the goal's editor, `?create=1` the new-goal window.
+- The Goals page names months in words: "by September 2026", "from June 2027" in sentences and "Sep 2026" in figures and on the chart, in all seven languages (was "09/2026"). The deadline field keeps digits.
+
+## [1.20.0] - 2026-12-08
+
+### Changed
+
+- Goals have one screen: the Goals page adds, edits and deletes them, also a goal whose currency has no exchange rate (it had no "Edit" there). The second table of goals at `/goals/edit` is removed; its address and `/data/goals` open the Goals page.
+- Confirmation titles follow one shape, "Delete member “Anna”?", in all seven languages; disconnecting a chat or the bot now says so in a notification.
+- A shortened list is opened by the same button everywhere, "Show all N …" and "Show fewer": the months of an account and the categories of Income and expenses.
+- A name (an account, a loan, a property, a goal, a category, a source, a family member) is at most 60 characters in every form, and the server refuses a longer new or changed one; a longer name saved earlier stays.
+- Every window with a form asks "Discard unsaved changes?" before it closes with a changed field, not only some; so do the reminder and council settings when you leave the page with a draft.
+- One vocabulary in all seven languages: a window that creates a record is titled "New …" and its button says "Add"; a link to an outside service is "Disconnect" (was "Unlink"), a personal access is "Delete" (was "Disable"), and it is no longer called an account; the person a record belongs to is the "Owner"; a goal's month is its "Deadline"; buttons and menu items carry no "…".
+- An empty list or card says so in one look everywhere: the lines of proposals, categories, a month's breakdown, income, expenses and net worth without data used a plain note.
+- A choice of two to four options is a row of buttons instead of a dropdown: the kind of a category, the forecast horizon and the currency of a goal made from a proposal.
+- A form that refuses a field says why under that field and moves the cursor there, instead of a "Could not save" notification: accounts, loans and early payments, property, categories and other sources, goals, manual rates, the council settings and a proposal comment.
+- A manual exchange rate is edited and deleted from the "···" menu of its row, like every other row, instead of a pencil and a trash can.
+- A yes/no is a switch everywhere: "One-off" in the category window and "last year dashed" on an account's balance chart were checkboxes.
+- Every button that adds a record ("Add account", "Add loan", "Add category", "Add" by tags and currencies and the rest) has the violet fill; before, only "Add account" on "Accounts" did.
+
+### Fixed
+
+- An amount under one unit of its currency no longer reads as zero in whole-unit figures: a 0.37 left on a loan shows "$0.37", not "$0".
+- "Accounts", "Loans", "Categories" and "Settings → General" show a loading placeholder while their data loads (on "Accounts" and "Loans" with the add button already in the header, disabled) instead of an empty page; "Available money" shows the same placeholder instead of the words "Loading confirmations…".
+
+## [1.19.0] - 2026-12-07
+
+### Changed
+
+- The buttons that add a record are named in words, like the rest: "Add account", "Add loan", "Add property", "Add goal", "Add other source" and "Add" by tags and currencies, instead of "+ Account" and the like, in all seven languages. The empty lists say "Add your first account." without quoting the button.
+
+## [1.18.0] - 2026-12-07
+
+### Fixed
+
+- "Close month" with no accounts yet shows one main button, "Add accounts", under its hint instead of a small "+ Account" stuck to the month label below it; the list of open months keeps its distance from the button above.
+
+## [1.17.0] - 2026-12-07
+
+### Changed
+
+- A new family is led to its first accounts: the setup wizard asks whether to track income and expenses, the empty Overview and the Accounts page offer "Close month" (the Overview offer can be hidden), and the first close says that today's balances are fine to start with. "+ Account" no longer takes the form and then refuses while no month is closed.
+
 ### Fixed
 
 - "Delete all family data" after "Load test data" also removes the two fictional users, so their names no longer stay in the setup wizard as members that cannot be deleted. Test data loaded before this version is not marked: remove those users in "Settings → Family and access" first.
@@ -398,7 +453,13 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.21.1...HEAD
+[1.21.1]: https://github.com/stanislav-petryashov/monido/compare/v1.21.0...v1.21.1
+[1.21.0]: https://github.com/stanislav-petryashov/monido/compare/v1.20.0...v1.21.0
+[1.20.0]: https://github.com/stanislav-petryashov/monido/compare/v1.19.0...v1.20.0
+[1.19.0]: https://github.com/stanislav-petryashov/monido/compare/v1.18.0...v1.19.0
+[1.18.0]: https://github.com/stanislav-petryashov/monido/compare/v1.17.0...v1.18.0
+[1.17.0]: https://github.com/stanislav-petryashov/monido/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/stanislav-petryashov/monido/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/stanislav-petryashov/monido/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/stanislav-petryashov/monido/compare/v1.13.0...v1.14.0

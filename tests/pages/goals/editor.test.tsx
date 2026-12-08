@@ -32,6 +32,29 @@ const form = () => document.querySelector<HTMLFormElement>('form.gl-form')!
 const preview = () => document.querySelector<HTMLElement>('.gl-preview')!
 
 describe('the editor in place', () => {
+  it('the addresses of the removed Records table still work: `?edit=<id>` opens the editor of that goal, `?create=1` the new-goal window', async () => {
+    window.history.replaceState(null, '', `/goals?edit=${DEMO_GOALS[1]!.id}`)
+    const first = render()
+    expect(await screen.findByRole('textbox', { name: /^Already saved/ })).toBeInTheDocument()
+    await waitFor(() => expect(window.location.search).toBe(`?goal=${DEMO_GOALS[1]!.id}`))
+    first.unmount()
+    window.history.replaceState(null, '', '/goals?create=1')
+    render()
+    expect(await screen.findByRole('dialog', { name: 'New goal' })).toBeInTheDocument()
+    expect(window.location.search).toBe('?new=1')
+  })
+
+  it('a goal the plan leaves out (its currency has no rate) can still be edited here: this page is the only place', async () => {
+    const goals = DEMO_GOALS.map((g, i) => (i === 0 ? { ...g, currency: 'EUR' } : g))
+    stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }], members: [] },
+      { answer: { '/api/snapshot': () => jsonResponse(goalsSnapshot({ goals })) } })
+    window.history.replaceState(null, '', `/goals?goal=${goals[0]!.id}`)
+    renderWithSnapshot(<Goals />, goalsSnapshot({ goals }), { notify: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))
+    expect(await screen.findByRole('textbox', { name: /^Already saved/ })).toBeInTheDocument()
+    expect(preview()).toHaveTextContent('EUR has no rate')
+  })
+
   it('«Update saved» opens it on «Already saved»; Save writes the change with the row it opened', async () => {
     const { api } = render()
     fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))
@@ -78,12 +101,12 @@ describe('the editor in place', () => {
     expect(sent(api, WRITES)[0].body).toEqual({ current: 33000, expectedIdentity: expect.objectContaining({ target: 63000, currency: 'EUR' }) })
   })
 
-  it('«move the deadline to 05/2028»: the cushion needs $1,722 and makes it; independence starts in 06/2027, still 05/2046', async () => {
+  it('«move the deadline to May 2028»: the cushion needs $1,722 and makes it; independence starts in June 2027, still May 2046', async () => {
     render()
-    fireEvent.click(screen.getByRole('button', { name: 'move the deadline to 05/2028' }))
-    expect(await screen.findByRole('textbox', { name: 'By month' })).toHaveValue('05/2028')
-    expect(preview()).toHaveTextContent('Needs $1,722 a month (was $2,385). Gets $1,207 now and $1,980 from 06/2027. On time for 05/2028.')
-    expect(preview()).toHaveTextContent('Financial independence by 55: starts getting money in 06/2027 instead of 05/2028, reached 05/2046.')
+    fireEvent.click(screen.getByRole('button', { name: 'move the deadline to May 2028' }))
+    expect(await screen.findByRole('textbox', { name: 'Deadline' })).toHaveValue('05/2028')
+    expect(preview()).toHaveTextContent('Needs $1,722 a month (was $2,385). Gets $1,207 now and $1,980 from June 2027. On time for May 2028.')
+    expect(preview()).toHaveTextContent('Financial independence by 55: starts getting money in June 2027 instead of May 2028, reached in May 2046.')
   })
 
   it('a draft in a currency without a rate: no preview figures, and Save still writes', async () => {
@@ -108,19 +131,19 @@ describe('the editor in place', () => {
 })
 
 describe('the new-goal dialog', () => {
-  it('25 000 $ by 12/2029: third in the queue, $676 a month, on time; independence 12/2046 instead of 05/2046; Create posts it', async () => {
+  it('25 000 $ by December 2029: third in the queue, $676 a month, on time; independence December 2046 instead of May 2046; Create posts it', async () => {
     window.history.replaceState(null, '', '/goals?new=1')
     const { api } = render()
     const dialog = await screen.findByRole('dialog')
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'New car' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount to save/ }), { target: { value: '25000' } })
-    fireEvent.change(within(dialog).getByRole('textbox', { name: 'By month' }), { target: { value: '12/2029' } })
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Deadline' }), { target: { value: '12/2029' } })
     const what = within(dialog).getByText('What happens').closest('.gl-preview')!
     expect(what).toHaveTextContent('#3 in the queue. Needs $676 a month.')
-    expect(what).toHaveTextContent('On time for 12/2029.')
-    expect(what).toHaveTextContent('Financial independence by 55: 12/2046 instead of 05/2046.')
+    expect(what).toHaveTextContent('On time for December 2029.')
+    expect(what).toHaveTextContent('Financial independence by 55: December 2046 instead of May 2046.')
     expect(within(dialog).getByRole('link', { name: 'ask the Advisor' })).toHaveAttribute('href', '/advisor/ask')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(sent(api, WRITES)).toEqual([{
       method: 'POST', url: '/api/admin/goals',
       body: { id: 'new-car', name: 'New car', target: 25000, current: 0, target_date: '2029-12-31', currency: 'USD', emoji: null },

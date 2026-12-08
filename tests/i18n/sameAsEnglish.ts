@@ -16,6 +16,7 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'data.params.rateInverse',
   ],
   'de-DE': [
+    'data.setup.members.name',
     'app.title',
     'data.history.exampleBank',
     'common.version',

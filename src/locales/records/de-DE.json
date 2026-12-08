@@ -7,11 +7,9 @@
       "saveFailed": "Speichern fehlgeschlagen",
       "deleteFailed": "Löschen fehlgeschlagen",
       "actionsOf": "Aktionen: {{name}}",
-      "editNamed": "Bearbeiten: {{name}}",
       "removeNamed": "Entfernen: {{name}}",
       "addTo": "{{label}}: hinzufügen",
-      "addTag": "+ Hinzufügen",
-      "deleteNamed": "Löschen: {{name}}",
+      "addTag": "Hinzufügen",
       "notNumber": "Keine Zahl: Geben Sie sie zum Beispiel als 1234,5 ein",
       "toggleSign": "Vorzeichen ändern",
       "openCalendar": "Kalender öffnen",
@@ -30,7 +28,6 @@
       "monthPassed": "Dieser Monat ist bereits vorbei",
       "monthNotFinished": "Der Monat ist noch nicht zu Ende",
       "dateIncomplete": "Vervollständigen Sie das Datum: {{pattern}}",
-      "dateUnread": "Ein Datum ist unvollständig: Ergänzen Sie es wie unter dem Feld gezeigt",
       "termUnit": "Jahre oder Monate",
       "termYears": "Jahre",
       "termMonths": "Monate",
@@ -38,7 +35,7 @@
     },
     "field": {
       "name": "Name",
-      "member": "Mitglied",
+      "member": "Inhaber",
       "owner": "Inhaber",
       "type": "Art",
       "month": "Monat",
@@ -55,24 +52,21 @@
       "filtered": "Gefiltert",
       "noResults": "Keine passenden Konten",
       "outsideResults": "Das gewählte Konto liegt außerhalb der Ergebnisse",
-      "add": "+ Konto",
+      "add": "Konto hinzufügen",
       "list": "Konten",
       "empty": "Noch keine Konten",
       "newTitle": "Neues Konto",
       "nameHint": "Zum Beispiel Quillmark Bank, Brisaluna",
-      "create": "Erstellen",
+      "create": "Hinzufügen",
       "editTitle": "Konto bearbeiten",
       "history": "Monatsverlauf",
       "editMonth": "{{month}} bearbeiten",
       "notClosed": "nicht abgeschlossen: Das Dashboard zählt ihn nicht",
       "noMonths": "Dieses Konto hat noch keine Monate. Sie erscheinen, wenn im Assistenten ein Monat abgeschlossen wird",
       "showAll": "Alle {{count}} Monate anzeigen",
-      "showFewer": "Die letzten {{count}} Monate anzeigen",
       "pick": "Wählen Sie ein Konto aus der Liste",
-      "addFirst": "Legen Sie Ihr erstes Konto an: „+ Konto“.",
-      "firstInWizard": "Das erste Konto wird im Assistenten „Monat abschließen“ angelegt",
+      "addFirst": "Legen Sie Ihr erstes Konto an.",
       "memberRequired": "Wählen Sie einen Inhaber",
-      "needFields": "Geben Sie Name, Inhaber und Währung ein",
       "needBalance": "Geben Sie den Saldo ein: Ein leeres Feld wird nicht als null gespeichert",
       "added": "Konto hinzugefügt",
       "saved": "Konto gespeichert",
@@ -198,17 +192,6 @@
         "history_remove": "Verlauf entfernt"
       }
     },
-    "table": {
-      "sortBy": "Sortieren nach",
-      "originalOrder": "Ursprüngliche Reihenfolge",
-      "ascending": "Aufsteigend",
-      "descending": "Absteigend",
-      "rowSaved": "Zeile gespeichert",
-      "rowAdded": "Zeile hinzugefügt",
-      "rowDeleted": "Zeile gelöscht",
-      "rows_one": "{{count}} Zeile",
-      "rows_other": "{{count}} Zeilen"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation für Berechnungen: {{rate}} % pro Jahr, in {{currency}}",
@@ -230,7 +213,6 @@
       "backupDownload": "Sicherung herunterladen",
       "backupRestore": "So funktioniert die Wiederherstellung",
       "rates": "Manuelle Kurse",
-      "ratesNote": "Für eine Währung, die der automatische Download nicht abdeckt, oder um den Marktkurs statt des offiziellen zu nutzen. Ein Kurs gilt ab seinem Datum bis zum nächsten Kurs dieser Währung.",
       "rateCurrency": "Währung",
       "ratePerUsd": "Kurs je 1 USD",
       "rateNamed": "Kurs je 1 USD: {{name}}",
@@ -300,7 +282,7 @@
       "start": "Starten",
       "next": "Weiter",
       "back": "Zurück",
-      "loadFailed": "Die Daten dieses Schritts konnten nicht geladen werden.",
+      "loadFailed": "Die Daten dieses Schritts konnten nicht geladen werden",
       "stateFailed": "Der Stand der Einrichtung konnte nicht gelesen werden. Versuchen Sie es erneut.",
       "languageFailed": "Die Sprache konnte nicht gewechselt werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
       "retry": "Erneut versuchen",
@@ -332,7 +314,7 @@
         "title": "Wem gehören die Konten?",
         "text": "Fügen Sie Kontoinhaber hinzu. Sie müssen sich weder anmelden noch die Einträge pflegen.",
         "needOne": "Fügen Sie mindestens einen Kontoinhaber hinzu",
-        "name": "Name des Inhabers"
+        "name": "Name"
       },
       "done": "Einrichtung abgeschlossen",
       "skipped": "Einrichtung übersprungen. Sie finden sie unter Einstellungen → Daten.",
@@ -391,12 +373,12 @@
       "details": "Was gelöscht wird und was erhalten bleibt"
     },
     "loans": {
-      "add": "+ Kredit",
+      "add": "Kredit hinzufügen",
       "empty": "Noch keine Kredite",
       "newTitle": "Neuer Kredit",
       "editTitle": "Kredit bearbeiten",
       "pick": "Wählen Sie einen Kredit aus der Liste",
-      "addFirst": "Legen Sie Ihren ersten Kredit an: „+ Kredit“.",
+      "addFirst": "Legen Sie Ihren ersten Kredit an.",
       "added": "Kredit hinzugefügt",
       "saved": "Kredit gespeichert",
       "deleted": "Kredit gelöscht",
@@ -518,7 +500,7 @@
         "collateral": "Sicherheit: <link/>",
         "collateralText": "Sicherheit: {{name}}",
         "menu": "Aktionen für den Kredit",
-        "delete": "Kredit löschen…"
+        "delete": "Kredit löschen"
       },
       "kpi": {
         "figures": "Zahlen zum Kredit",
@@ -756,18 +738,11 @@
         "hint": "{{month}}: {{amount}}",
         "leftOut": "{{month}} enthält bereits Einträge, die die Tabelle nicht übernimmt (Einnahmen, Ausgaben oder Überweisungen): Schließen Sie diesen Monat im Assistenten ab.",
         "close": "{{months}} abschließen",
-        "then": "dann {{month}} im Assistenten",
-        "back": "Zurück zum Assistenten"
+        "then": "dann {{month}} im Assistenten"
       }
     },
     "goals": {
-      "currentNote": "Bereits gespart ist das für dieses Ziel zurückgelegte Kapital, von Hand eingetragen. Es wird nicht aus dem Nettovermögen aktualisiert; halten Sie es für Fortschritt und Prognosen aktuell. Zweckbindungen auf Konten und der Fortschritt der Ziele aktualisieren sich nicht gegenseitig.",
-      "newTitle": "Neues Ziel",
-      "editTitle": "Ziel bearbeiten",
-      "editing": "Bearbeitung",
-      "progress": "Sparfortschritt",
-      "reached": "Ziel erreicht",
-      "remaining": "Noch zu sparen: {{amount}}"
+      "newTitle": "Neues Ziel"
     },
     "general": {
       "trackFlows": "Einnahmen und Ausgaben beim Monatsabschluss erfassen",
@@ -810,8 +785,8 @@
       "imported": "Importierte Monate: {{count}}",
       "summary": "Bereit: Monate {{first}} – {{last}} ({{count}}), Salden: {{balances}}, neue Konten: {{accounts}}, endende Konten: {{closures}}.",
       "importedSpan": "Importierter Verlauf: {{first}} – {{last}}.",
-      "remove": "Importierten Verlauf entfernen",
-      "removeTitle": "Importierten Verlauf entfernen?",
+      "remove": "Importierten Verlauf löschen",
+      "removeTitle": "Importierten Verlauf löschen?",
       "removeText": "Die Monate {{first}} – {{last}} und ihre Salden werden gelöscht. Die im Monatsabschluss abgeschlossenen Monate bleiben.",
       "removed": "Importierter Verlauf entfernt",
       "removeFailed": "Der importierte Verlauf konnte nicht entfernt werden",
@@ -907,9 +882,8 @@
           "incomeOnly": "nur Einnahmen"
         },
         "categories": {
-          "showAll": "Alle Kategorien anzeigen ({{count}})",
+          "showAll": "Alle {{count}} Kategorien anzeigen",
           "protected": "System · aus Krediten",
-          "collapse": "Kategorien einklappen",
           "direction": "Richtung",
           "incomeKind": "Art der Einnahmen",
           "oneOff": "einmalig",
@@ -959,7 +933,7 @@
           "headDone": "alles ist aufgeteilt",
           "loansAuto": "werden automatisch aufgeteilt",
           "noMovement": "Keine Bewegung {{month}}: {{names}}.",
-          "addSource": "+ Andere Quelle",
+          "addSource": "Andere Quelle hinzufügen",
           "editorNote": "Kontosummen ändern sich hier nicht: Sie stammen aus Monat abschließen. Enter speichert, Esc bricht ab."
         }
       },
@@ -990,7 +964,7 @@
       "noValuations": "Keine Bewertungen",
       "noOwner": "Kein Inhaber",
       "pick": "Wählen Sie eine Immobilie aus der Liste",
-      "addFirst": "Legen Sie Ihre erste Immobilie an: „+ Immobilie“.",
+      "addFirst": "Legen Sie Ihre erste Immobilie an.",
       "deleteText": "Alle ihre Bewertungen werden gelöscht.",
       "deleteTitle": "Immobilie „{{name}}“ löschen?",
       "list": "Immobilien",
@@ -1009,7 +983,7 @@
       "menuEdit": "Immobilie bearbeiten",
       "menuLoan": "Kredit: {{name}}",
       "menuLink": "Hypothek verknüpfen: im Formular des Kredits unter Kredite",
-      "menuDelete": "Immobilie löschen…",
+      "menuDelete": "Immobilie löschen",
       "enter": "Bewertung {{year}} eingeben",
       "kpi": {
         "figures": "Die Immobilie in Zahlen",
@@ -1081,7 +1055,6 @@
         "change": "gegenüber der Bewertung {{year}}: {{change}} {{pct}}",
         "since": "seit dem Kauf {{change}}"
       },
-      "saveValuation": "Bewertung speichern",
       "changesAll_one": "Ändert die {{count}} Bewertung der Immobilie",
       "changesAll_other": "Ändert alle {{count}} Bewertungen der Immobilie auf einmal",
       "firstValuation": "Erste Bewertung: Ab ihr zählt die Immobilie zu den Vermögenswerten. Sie ist in der Kaufwährung.",
@@ -1171,8 +1144,8 @@
   "family": {
     "membersHint": "Kontoinhaber und ihre persönlichen Einstellungen. Der Zugang zur Website ist optional.",
     "pending": "Einladung erstellt",
-    "disableAccess": "Persönlichen Zugang deaktivieren",
-    "deleteTitle": "{{name}} löschen?",
+    "disableAccess": "Persönlichen Zugang löschen",
+    "deleteTitle": "Mitglied „{{name}}“ löschen?",
     "deleteHint": "Nur ein Mitglied ohne Konten oder andere Finanzdaten kann gelöscht werden.",
     "deleteMember": "Mitglied löschen",
     "preferences": {
@@ -1207,12 +1180,14 @@
       "hint": "Bitten Sie das Mitglied, sein Konto bei {{provider}} zu verknüpfen: Es meldet sich dort einmal an und danach immer damit.",
       "invite": "Zum Verknüpfen mit {{provider}} einladen",
       "inviteHint": "Senden Sie diesen Link an {{member}}. Er funktioniert einmal, bis {{date}}.",
-      "unlink": "Verknüpfung mit {{provider}} lösen",
-      "unlinkTitle": "Verknüpfung des Kontos von {{member}} bei {{provider}} lösen?",
+      "unlink": "{{provider}} trennen",
+      "unlinkTitle": "{{member}} von {{provider}} trennen?",
       "unlinkText": "{{member}} kann sich nicht mehr über {{provider}} anmelden, und die Verbindungen zu Claude enden, bis eine neue Einladung erfolgt.",
-      "unlinkConfirm": "Verknüpfung lösen",
+      "unlinkConfirm": "Trennen",
       "unlinked": "Verknüpfung gelöst"
-    }
+    },
+    "newTitle": "Neues Mitglied",
+    "chatDisconnected": "Chat getrennt"
   },
   "users": {
     "signIn": {

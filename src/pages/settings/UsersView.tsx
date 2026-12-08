@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -36,13 +37,13 @@ export function UsersView() {
         return <FamilyMember key={member.rowid} member={member} user={user} preferences={telegram.data?.users.find(u => u.userId === user?.id)} bot={data.bot} provider={data.provider} mode={data.mode} current={!!user && user.id === data.meId} onInvited={() => void query.refetch()} />
       })}</DisclosureGroup>
       {members.query.isPending && <Loading className="reminder-state" />}
-      {canEdit && <div className="family-actions"><button className="btn btn--ghost" type="button" disabled={members.query.data === undefined} onClick={() => { setName(''); setAdding(true) }}>{t('family.add')}</button></div>}
+      {canEdit && <div className="family-actions"><button className="btn btn--primary" type="button" disabled={members.query.data === undefined} onClick={() => { setName(''); setAdding(true) }}>{t('family.add')}</button></div>}
     </SettingsSection>
     <SettingsSection title={t('users.section.signIn')}><SignInSettings users={data} hideBot /></SettingsSection>
-    {adding && <FormDialog title={t('family.add')} submitLabel={t('family.add')} submitDisabled={!name.trim()} onCancel={() => setAdding(false)} onSubmit={async () => {
+    {adding && <FormDialog title={t('family.newTitle')} submitLabel={t('data.common.addTag')} submitDisabled={!name.trim()} onCancel={() => setAdding(false)} onSubmit={async () => {
       const saved = await write(() => apiSend('/api/admin/members', 'POST', { name: name.trim() }), t('data.params.memberAdded'), t('data.common.saveFailed'))
       if (saved) setAdding(false)
       return saved
-    }}><Field label={t('family.name')}><input className="admin-input" maxLength={100} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
+    }}><Field label={t('family.name')}><input className="admin-input" maxLength={NAME_MAX} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
   </div>
 }

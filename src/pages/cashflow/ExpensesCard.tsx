@@ -75,7 +75,7 @@ export function ExpensesCard({ expenses, flows, months, since, accounts, splitTo
           : money(expenses.total)}</span>}
       </div>
       {expenses.months.length === 0 ? (
-        <p className="note">{t('cashflowPage.expenses.empty', { period: periodName })}{split && <>{' '}{split}</>}</p>
+        <p className="empty">{t('cashflowPage.expenses.empty', { period: periodName })}{split && <>{' '}{split}</>}</p>
       ) : <>
         {expenses.months.length < months.length && since && (
           <p className="note">

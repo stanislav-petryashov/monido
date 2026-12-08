@@ -5,7 +5,7 @@ import { i18n, t } from '../i18n/client'
 import { isInverse, zoneThresholds } from '../domain/health'
 import { METRICS, type Fact, type MetricKey } from '../domain/metricCatalog'
 import type { FinanceSnapshot, HealthKey, Zone } from '../domain/types'
-import { fmtCurrency, fmtMonthNumeric, fmtMonths, fmtNum } from './formatters'
+import { fmtCurrency, fmtMonthYear, fmtMonths, fmtNum } from './formatters'
 
 export const metricTitle = (key: MetricKey): string => t(`metrics.${key}.title`)
 export const metricMeaning = (key: MetricKey): string => t(`metrics.${key}.meaning`)
@@ -44,7 +44,7 @@ export const factLabel = (fact: Fact): string => t(fact.label, fact.labelParams)
 /** A fact's value as text: money through `money` (in its own currency when the fact names one), numbers with one decimal and their unit. */
 export function factText(fact: Fact, money: (usd: number) => string): string {
   if (fact.value === null) return t('metrics.factValue.noData')
-  if (fact.kind === 'month' && typeof fact.value === 'string') return fmtMonthNumeric(fact.value)
+  if (fact.kind === 'month' && typeof fact.value === 'string') return fmtMonthYear(fact.value)
   if (typeof fact.value === 'string') return t(fact.value)
   switch (fact.kind) {
     case 'money': {

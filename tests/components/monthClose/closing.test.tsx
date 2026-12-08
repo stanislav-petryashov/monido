@@ -60,7 +60,7 @@ describe('Month-close wizard', () => {
   it('adds an account in the form and refuses a duplicate', async () => {
     stubState({ ...base, members: ['Robin'], currencies: ['RUB'] }, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account' }))
     fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'Quillmark Bank' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     expect(screen.getByText('This account is already in the month')).toBeInTheDocument()
@@ -246,7 +246,7 @@ describe('Month-close action bar', () => {
   it('draws no bar with no rows and no totals', async () => {
     stubState({ ...base, rows: [], totals: [] })
     renderScreen()
-    await screen.findByRole('button', { name: '+ Account' })
+    await screen.findByRole('button', { name: 'Add accounts' })
     expect(screen.queryByRole('region', { name: 'Month totals' })).toBeNull()
   })
 

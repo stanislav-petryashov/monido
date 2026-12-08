@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { Trans, useTranslation } from 'react-i18next'
 import type { PlanPreview } from '../../domain/goals'
 import { Link } from '../../components/ui/Link'
@@ -17,11 +18,11 @@ export type GoalFields = Record<'name' | 'target' | 'current' | 'target_date' | 
 const MONTH_CHIPS = [1, 5, 10]
 
 /** Both goal editors share the input types, month shortcuts and validation presentation. */
-export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'invalid' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
+export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'invalid' | 'invalidMessage' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
   if (field === 'target_date') return <MonthInput {...props} chips={MONTH_CHIPS} />
   if (field !== 'name') return <AmountInput {...props} />
   const { label, value, onChange, invalid, autoFocus, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy } = props
-  return <input autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
+  return <input autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" maxLength={NAME_MAX} aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
 }
 
 interface GoalFieldInputsProps {
@@ -50,7 +51,7 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
             <GoalInput field="name" label={t('goalsPage.form.name')} value={data.name} autoFocus={!focusSaved} invalid={submitted && !data.name.trim()} onChange={name => setData({ name })} />
           </Field>
         </div>
-        <Field label={t('goalsPage.form.target')} unit={unit}>
+        <Field label={t('goalsPage.form.target')} unit={unit} error={submitted && !data.target.trim() ? t('goalsPage.form.needAmount') : undefined}>
           <GoalInput field="target" label={t('goalsPage.form.target')} value={data.target} onChange={v => setData({ target: v })} submitted={submitted} invalid={submitted && !data.target.trim()} />
         </Field>
         <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(new Date().toISOString().slice(0, 10)) })}>
@@ -63,7 +64,7 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
         </Field>
         <div className="gl-form__wide">
           <Field label={t('goalsPage.form.month')} hint={wasMonth ? t('goalsPage.form.monthWas', { month: fmtMonthNumeric(wasMonth) }) : undefined}>
-            <GoalInput field="target_date" label={t('goalsPage.form.month')} value={data.target_date} onChange={v => setData({ target_date: v })} invalid={submitted && !data.target_date} />
+            <GoalInput field="target_date" label={t('goalsPage.form.month')} value={data.target_date} onChange={v => setData({ target_date: v })} invalidMessage={submitted && !data.target_date ? t('goalsPage.form.needMonth') : undefined} />
           </Field>
         </div>
       </div>
@@ -102,12 +103,12 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
       lines.push({
         key: 'gets',
         text: p.steps.now > 0
-          ? (later ? t('goalsPage.preview.getsLater', { now: fmt(p.steps.now), later: fmt(later.perMonthBase), month: fmtMonthNumeric(later.month) }) : t('goalsPage.preview.gets', { now: fmt(p.steps.now) }))
-          : later ? t('goalsPage.preview.getsFrom', { month: fmtMonthNumeric(later.month), later: fmt(later.perMonthBase) }) : t('goalsPage.preview.getsNone'),
+          ? (later ? t('goalsPage.preview.getsLater', { now: fmt(p.steps.now), later: fmt(later.perMonthBase), month: later.month }) : t('goalsPage.preview.gets', { now: fmt(p.steps.now) }))
+          : later ? t('goalsPage.preview.getsFrom', { month: later.month, later: fmt(later.perMonthBase) }) : t('goalsPage.preview.getsNone'),
       })
       lines.push(p.status === 'on_track' || p.status === 'done'
-        ? { key: 'status', text: t('goalsPage.preview.onTrack', { month: fmtMonthNumeric(p.projectedDate ?? '') }), tone: 'gl-ok' }
-        : p.projectedDate ? { key: 'status', text: t('goalsPage.preview.late', { month: fmtMonthNumeric(p.projectedDate) }), tone: 'gl-late' }
+        ? { key: 'status', text: t('goalsPage.preview.onTrack', { month: p.projectedDate ?? '' }), tone: 'gl-ok' }
+        : p.projectedDate ? { key: 'status', text: t('goalsPage.preview.late', { month: p.projectedDate }), tone: 'gl-late' }
           : { key: 'status', text: t('goalsPage.preview.never'), tone: 'gl-late' })
     }
   }
@@ -120,9 +121,9 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
         <ul className="gl-preview__o">
           {moves.map(m => (
             <li key={m.goalId}>{m.startBefore !== m.startAfter && m.startAfter
-              ? t('goalsPage.preview.moveStart', { name: m.name, start: fmtMonthNumeric(m.startAfter), was: m.startBefore ? fmtMonthNumeric(m.startBefore) : '—', month: m.after ? fmtMonthNumeric(m.after) : '—' })
-              : m.after ? t('goalsPage.preview.moveMonth', { name: m.name, after: fmtMonthNumeric(m.after), before: m.before ? fmtMonthNumeric(m.before) : '—' })
-                : t('goalsPage.preview.moveNever', { name: m.name, before: m.before ? fmtMonthNumeric(m.before) : '—' })}</li>
+              ? t('goalsPage.preview.moveStart', { name: m.name, start: m.startAfter, was: m.startBefore ? m.startBefore : '—', month: m.after ? m.after : '—' })
+              : m.after ? t('goalsPage.preview.moveMonth', { name: m.name, after: m.after, before: m.before ? m.before : '—' })
+                : t('goalsPage.preview.moveNever', { name: m.name, before: m.before ? m.before : '—' })}</li>
           ))}
         </ul>
       ))}

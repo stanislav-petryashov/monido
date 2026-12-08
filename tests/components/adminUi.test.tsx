@@ -20,6 +20,11 @@ import { TagList } from '../../src/pages/admin/ui/TagList'
 import { CurrencyCombobox } from '../../src/pages/admin/ui/CurrencyCombobox'
 import { UNREAD_DATE } from '../../src/pages/admin/dateMask'
 import { TermInput } from '../../src/pages/admin/ui/TermInput'
+import { NotifyProvider } from '../../src/components/NotifyProvider'
+import type { ReactElement } from 'react'
+
+/** A FormDialog may ask before it closes: it needs the confirmation host */
+const renderWithNotify = (ui: ReactElement) => render(<NotifyProvider>{ui}</NotifyProvider>)
 
 describe('RowMenu', () => {
   const setup = () => {
@@ -195,7 +200,7 @@ describe('TagList', () => {
     const input = screen.getByRole('textbox', { name: 'Currencies: add' })
     fireEvent.change(input, { target: { value: 'USD' } })
     fireEvent.keyDown(input, { key: 'Enter' })
-    fireEvent.click(screen.getByRole('button', { name: '+ Add' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     expect(onAdd).toHaveBeenCalledTimes(2)
   })
 })
@@ -311,7 +316,7 @@ describe('CurrencyCombobox', () => {
   it('three letters of a name are not a code: "yen" finds JPY, Enter marks it, a second Enter picks it', () => {
     const { input, onPick } = setup()
     fireEvent.change(input, { target: { value: 'yen' } })
-    expect(screen.getByRole('button', { name: '+ Add' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled()
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(onPick).not.toHaveBeenCalled()
     expect(document.getElementById(input.getAttribute('aria-activedescendant')!)).toHaveTextContent('JPY')
@@ -323,17 +328,17 @@ describe('CurrencyCombobox', () => {
   it('a family currency typed as a code cannot be added again', () => {
     const { input, onPick } = setup(['XAG'])
     fireEvent.change(input, { target: { value: 'xag' } })
-    expect(screen.getByRole('button', { name: '+ Add' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled()
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(onPick).not.toHaveBeenCalled()
   })
 
-  it('one add at a time: a second Enter or "+ Add" while the first is written does nothing', async () => {
+  it('one add at a time: a second Enter or "Add" while the first is written does nothing', async () => {
     let release!: (ok: boolean) => void
     const onPick = vi.fn(() => new Promise<boolean>(r => { release = r }))
     render(<CurrencyCombobox label="Currencies" exclude={[]} onPick={onPick} />)
     const input = screen.getByRole('combobox')
-    const add = screen.getByRole('button', { name: '+ Add' })
+    const add = screen.getByRole('button', { name: 'Add' })
     fireEvent.change(input, { target: { value: 'xag' } })
     fireEvent.keyDown(input, { key: 'Enter' })
     fireEvent.keyDown(input, { key: 'Enter' })
@@ -346,9 +351,9 @@ describe('CurrencyCombobox', () => {
     expect(onPick).toHaveBeenCalledTimes(2)
   })
 
-  it('"+ Add" adds a typed code and is off for a name', () => {
+  it('"Add" adds a typed code and is off for a name', () => {
     const { input, onPick } = setup()
-    const add = screen.getByRole('button', { name: '+ Add' })
+    const add = screen.getByRole('button', { name: 'Add' })
     expect(add).toBeDisabled()
     fireEvent.change(input, { target: { value: 'dollar' } })
     expect(add).toBeDisabled()
@@ -363,7 +368,7 @@ describe('TagList adder', () => {
     render(<TagList label="Currencies" tags={[{ key: 1, text: 'EUR' }]} onRemove={() => {}} adder={<input aria-label="custom adder" />} />)
     expect(screen.getByRole('textbox', { name: 'custom adder' })).toBeInTheDocument()
     expect(screen.queryByRole('textbox', { name: 'Currencies: add' })).toBeNull()
-    expect(screen.queryByRole('button', { name: '+ Add' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add' })).toBeNull()
   })
 })
 
@@ -1043,20 +1048,38 @@ describe('PageAction', () => {
   it('renders into the header slot, and nothing without one', () => {
     const slot = document.createElement('div')
     document.body.append(slot)
-    const { container, rerender } = render(<PageActionSlot.Provider value={null}><PageAction><button>+ Account</button></PageAction></PageActionSlot.Provider>)
+    const { container, rerender } = render(<PageActionSlot.Provider value={null}><PageAction><button>Add account</button></PageAction></PageActionSlot.Provider>)
     expect(container).toBeEmptyDOMElement()
     expect(slot).toBeEmptyDOMElement()
-    rerender(<PageActionSlot.Provider value={slot}><PageAction><button>+ Account</button></PageAction></PageActionSlot.Provider>)
-    expect(slot.querySelector('button')).toHaveTextContent('+ Account')
+    rerender(<PageActionSlot.Provider value={slot}><PageAction><button>Add account</button></PageAction></PageActionSlot.Provider>)
+    expect(slot.querySelector('button')).toHaveTextContent('Add account')
     slot.remove()
   })
 })
 
 describe('FormDialog', () => {
+  it('asks by itself before closing once a field was changed, and closes at once when nothing was', async () => {
+    const onCancel = vi.fn()
+    renderWithNotify(<FormDialog title="New goal" submitLabel="Add" onSubmit={() => false} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
+    const name = screen.getByRole('textbox', { name: 'Name' })
+    fireEvent.keyDown(name, { key: 'a' })
+    fireEvent.change(name, { target: { value: 'Car' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    const question = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
+    expect(onCancel).not.toHaveBeenCalled()
+    fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull())
+    expect(name).toHaveValue('Car')
+    // back to the value it opened with: nothing to lose, no question
+    fireEvent.change(name, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1))
+  })
+
   it.each(['button', 'escape', 'backdrop', 'native close'])('consults beforeCancel for %s and retains input after refusal', async route => {
     const beforeCancel = vi.fn(async () => false)
     const onCancel = vi.fn()
-    render(<FormDialog title="Editor" submitLabel="Save" onSubmit={() => false} onCancel={onCancel} beforeCancel={beforeCancel}><input aria-label="Draft" defaultValue="unsent" /></FormDialog>)
+    renderWithNotify(<FormDialog title="Editor" submitLabel="Save" onSubmit={() => false} onCancel={onCancel} beforeCancel={beforeCancel}><input aria-label="Draft" defaultValue="unsent" /></FormDialog>)
     const dialog = screen.getByRole('dialog', { name: 'Editor' }) as HTMLDialogElement
     if (route === 'button') fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     else if (route === 'escape') fireEvent(dialog, new Event('cancel', { cancelable: true }))
@@ -1083,7 +1106,7 @@ describe('FormDialog', () => {
   it('Enter right after "5.3.14" saves 5 March 2014', async () => {
     await withLanguage('ru-RU', async () => {
       const onSubmit = vi.fn(() => true)
-      render(<DatedForm onSubmit={onSubmit} />)
+      renderWithNotify(<DatedForm onSubmit={onSubmit} />)
       const input = screen.getByRole('textbox', { name: 'Date' })
       typeText(input, '5.3.14', { append: true })
       pressEnter(input)
@@ -1094,7 +1117,7 @@ describe('FormDialog', () => {
   it('Enter on "15.03" saves nothing and says how to finish the date', async () => {
     await withLanguage('ru-RU', () => {
       const onSubmit = vi.fn(() => true)
-      render(<DatedForm onSubmit={onSubmit} />)
+      renderWithNotify(<DatedForm onSubmit={onSubmit} />)
       const input = screen.getByRole('textbox', { name: 'Date' })
       typeText(input, '15.03', { append: true })
       pressEnter(input)
@@ -1107,7 +1130,7 @@ describe('FormDialog', () => {
     let release!: (saved: boolean) => void
     const onSubmit = vi.fn(() => new Promise<boolean>(r => { release = r }))
     const onCancel = vi.fn()
-    render(<FormDialog title="New goal" submitLabel="Save" onSubmit={onSubmit} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
+    renderWithNotify(<FormDialog title="New goal" submitLabel="Save" onSubmit={onSubmit} onCancel={onCancel}><input className="admin-input" aria-label="Name" /></FormDialog>)
     const dialog = screen.getByRole('dialog', { name: 'New goal' }) as HTMLDialogElement
     fireEvent.submit(dialog.querySelector('form')!)
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled())

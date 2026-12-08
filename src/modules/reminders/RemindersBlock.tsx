@@ -1,4 +1,5 @@
 import { PageError } from '../../components/PageError'
+import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { Loading } from '../../components/ui/Loading'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -147,6 +148,7 @@ function RemindersForm({ view }: { view: RemindersView }) {
   const { settings } = view
   const now = zoneNow(form.timezone, clockNow)
   const changed = !same(form, formOf(view)) && !(suggested && same({ ...form, timezone: 'UTC' }, formOf(view)))
+  useUnsavedChanges(changed)
   const last = settings.lastSentAt ? sentAt(settings.lastSentAt, settings.timezone) : null
   return (
     <>

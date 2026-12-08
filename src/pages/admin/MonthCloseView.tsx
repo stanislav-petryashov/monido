@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { IconCheck } from '@tabler/icons-react'
+import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
 import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
@@ -219,7 +219,7 @@ export function MonthCloseView() {
     if (catchUp.failed) {
       return <div className="admin-panel">
         <PageError onRetry={() => void catchUp.refetch()} retrying={catchUp.fetching} />
-        <button type="button" className="btn btn--quiet" onClick={() => setCatchingUp(false)}>{t('data.close.catchUp.back')}</button>
+        <button type="button" className="btn btn--ghost" onClick={() => setCatchingUp(false)}><IconArrowLeft size={16} stroke={2} aria-hidden="true" />{t('routes.close')}</button>
       </div>
     }
     if (catchUp.state === undefined || catchUp.fetching) return <LoadingScreen action={t('routes.close')} />
@@ -541,7 +541,7 @@ export function MonthCloseView() {
 
       {month && (
         <>
-          <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0}
+          <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
             onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">
@@ -550,7 +550,11 @@ export function MonthCloseView() {
           )}
 
           {rows.length === 0 ? (
-            <div className="empty">{t('data.close.addFirst', { month: fmtMonth(month) })}</div>
+            <div className="empty">
+              <p className="mb-2">{t('data.close.addFirst', { month: fmtMonth(month) })}</p>
+              {/* nothing to close yet, so adding the accounts is the screen's one main action */}
+              {canEdit && !adding && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
+            </div>
           ) : (
             owners.map(member => (
               <CloseOwnerGroup key={member} member={member} members={order} month={month} flows={m.flows}>
@@ -567,9 +571,9 @@ export function MonthCloseView() {
               onDirtyChange={onAccountDirty} beforeCancel={accountDirty ? confirmDiscard : undefined}
               busy={alloc.transitioning || m.closing || m.reopening}
             />
-          ) : (
+          ) : rows.length === 0 ? null : (
             <div className="admin-toolbar admin-toolbar--tight">
-              <button className="btn btn--ghost" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
+              <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
             </div>
           )}
 
@@ -588,7 +592,7 @@ export function MonthCloseView() {
             </div>
           )}
 
-          {/* loans are not accounts: their card follows the accounts, their "+ Account" and suggestions; the same ruled table */}
+          {/* loans are not accounts: their card follows the accounts, their "Add account" and suggestions; the same ruled table */}
           {m.flows && loans.length > 0 && (
             <section className="card card--p close-loans" aria-labelledby={loansId}>
               <h2 id={loansId} className="close-loans__title">{t('monthClose.loans.title')}</h2>

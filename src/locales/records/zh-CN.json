@@ -7,11 +7,9 @@
       "saveFailed": "无法保存",
       "deleteFailed": "无法删除",
       "actionsOf": "操作：{{name}}",
-      "editNamed": "编辑：{{name}}",
       "removeNamed": "移除：{{name}}",
       "addTo": "{{label}}：添加",
-      "addTag": "+ 添加",
-      "deleteNamed": "删除：{{name}}",
+      "addTag": "添加",
       "notNumber": "不是数字：请按如下格式输入，例如 1234.5",
       "toggleSign": "切换正负号",
       "openCalendar": "打开日历",
@@ -29,7 +27,6 @@
       "monthPassed": "该月份已经过去",
       "monthNotFinished": "该月份尚未结束",
       "dateIncomplete": "请填完日期：{{pattern}}",
-      "dateUnread": "日期尚未填完：请按字段下方的格式补全",
       "termUnit": "年或月",
       "termYears": "年",
       "termMonths": "月",
@@ -37,7 +34,7 @@
     },
     "field": {
       "name": "名称",
-      "member": "成员",
+      "member": "持有人",
       "owner": "持有人",
       "type": "类型",
       "month": "月份",
@@ -54,24 +51,21 @@
       "filtered": "已筛选",
       "noResults": "没有匹配的账户",
       "outsideResults": "所选账户不在结果中",
-      "add": "+ 账户",
+      "add": "添加账户",
       "list": "账户",
       "empty": "还没有账户",
       "newTitle": "新账户",
       "nameHint": "例如 Quillmark Bank、Brisaluna",
-      "create": "创建",
+      "create": "添加",
       "editTitle": "编辑账户",
       "history": "月度历史",
       "editMonth": "编辑{{month}}",
       "notClosed": "未结算：仪表盘不计入",
       "noMonths": "此账户还没有月份数据。在向导中结算月份后会显示",
       "showAll": "显示全部{{count}}个月",
-      "showFewer": "显示最近{{count}}个月",
       "pick": "从列表中选择一个账户",
-      "addFirst": "添加你的第一个账户：“+ 账户”。",
-      "firstInWizard": "第一个账户在“月度结算”向导中添加",
+      "addFirst": "添加你的第一个账户。",
       "memberRequired": "请选择持有人",
-      "needFields": "请输入名称、持有人和货币",
       "needBalance": "请输入余额：空字段不会保存为零",
       "added": "账户已添加",
       "saved": "账户已保存",
@@ -196,16 +190,6 @@
         "history_remove": "历史已删除"
       }
     },
-    "table": {
-      "sortBy": "排序方式",
-      "originalOrder": "原始顺序",
-      "ascending": "升序",
-      "descending": "降序",
-      "rowSaved": "行已保存",
-      "rowAdded": "行已添加",
-      "rowDeleted": "行已删除",
-      "rows_other": "{{count}}行"
-    },
     "params": {
       "inflation": "通货膨胀",
       "inflationShown": "用于计算的通货膨胀率：每年{{rate}}%，以{{currency}}计",
@@ -227,7 +211,6 @@
       "backupDownload": "下载备份",
       "backupRestore": "如何恢复",
       "rates": "手动汇率",
-      "ratesNote": "用于自动下载未覆盖的货币，或使用市场汇率代替官方汇率。汇率从其日期起生效，直到该货币的下一个汇率。",
       "rateCurrency": "货币",
       "ratePerUsd": "每 1 USD 的汇率",
       "rateNamed": "每 1 USD 的汇率：{{name}}",
@@ -297,7 +280,7 @@
       "start": "开始",
       "next": "下一步",
       "back": "返回",
-      "loadFailed": "无法加载此步骤的数据。",
+      "loadFailed": "无法加载此步骤的数据",
       "stateFailed": "无法读取设置状态。请重新加载。",
       "languageFailed": "无法切换语言。请检查网络后重试。",
       "retry": "重试",
@@ -329,7 +312,7 @@
         "title": "账户归谁所有？",
         "text": "添加账户持有人。他们不必登录，也不必维护记录。",
         "needOne": "请至少添加一位账户持有人",
-        "name": "持有人姓名"
+        "name": "姓名"
       },
       "done": "设置完成",
       "skipped": "已跳过设置。可在“设置 → 数据”中重新找到。",
@@ -388,12 +371,12 @@
       "details": "删除哪些内容，保留哪些内容"
     },
     "loans": {
-      "add": "+ 贷款",
+      "add": "添加贷款",
       "empty": "还没有贷款",
       "newTitle": "新贷款",
       "editTitle": "编辑贷款",
       "pick": "从列表中选择一笔贷款",
-      "addFirst": "添加你的第一笔贷款：“+ 贷款”。",
+      "addFirst": "添加你的第一笔贷款。",
       "added": "贷款已添加",
       "saved": "贷款已保存",
       "deleted": "贷款已删除",
@@ -511,7 +494,7 @@
         "collateral": "抵押物：<link/>",
         "collateralText": "抵押物：{{name}}",
         "menu": "贷款操作",
-        "delete": "删除贷款…"
+        "delete": "删除贷款"
       },
       "kpi": {
         "figures": "贷款数据",
@@ -735,18 +718,11 @@
         "then": "然后在向导中结算{{month}}",
         "changed": "自表格打开以来，漏掉的月份已发生变化：已重新读取表格，你输入的内容仍保留在这里。",
         "offerButton_other": "补录{{count}}个月",
-        "leftOut": "{{month}}已有表格不接收的记录（收入、支出或转账）：请在向导中结算该月。",
-        "back": "返回向导"
+        "leftOut": "{{month}}已有表格不接收的记录（收入、支出或转账）：请在向导中结算该月。"
       }
     },
     "goals": {
-      "currentNote": "“已储蓄”是为此目标预留的资金，需手动录入。它不会根据净资产更新；请保持更新，以便计算进度和预测。账户预留和目标进度互不更新。",
-      "newTitle": "新目标",
-      "editTitle": "编辑目标",
-      "editing": "编辑中",
-      "progress": "储蓄进度",
-      "reached": "目标资金已到位",
-      "remaining": "还需储蓄：{{amount}}"
+      "newTitle": "新目标"
     },
     "general": {
       "trackFlows": "结算月份时跟踪收入和支出",
@@ -886,9 +862,8 @@
           "incomeOnly": "仅收入"
         },
         "categories": {
-          "showAll": "显示所有分类（{{count}}）",
+          "showAll": "显示全部{{count}}个分类",
           "protected": "系统 · 来自贷款",
-          "collapse": "收起分类",
           "direction": "方向",
           "incomeKind": "收入类型",
           "oneOff": "一次性",
@@ -938,7 +913,7 @@
           "headDone": "全部已拆分",
           "loansAuto": "自动拆分",
           "noMovement": "{{month}}无变动：{{names}}。",
-          "addSource": "+ 其他来源",
+          "addSource": "添加其他来源",
           "editorNote": "账户合计不在这里修改：它们来自月度结算。Enter 保存，Esc 取消。"
         }
       },
@@ -969,7 +944,7 @@
       "noValuations": "没有估值",
       "noOwner": "无持有人",
       "pick": "从列表中选择一处房产",
-      "addFirst": "添加你的第一处房产：“+ 房产”。",
+      "addFirst": "添加你的第一处房产。",
       "deleteText": "其所有估值都将被删除。",
       "deleteTitle": "删除房产“{{name}}”？",
       "list": "房产",
@@ -988,7 +963,7 @@
       "menuEdit": "编辑房产",
       "menuLoan": "贷款：{{name}}",
       "menuLink": "关联房贷：在“贷款”中的贷款表单里",
-      "menuDelete": "删除房产…",
+      "menuDelete": "删除房产",
       "enter": "录入{{year}}年估值",
       "kpi": {
         "figures": "房产数据",
@@ -1058,7 +1033,6 @@
         "change": "与{{year}}年估值相比：{{change}} {{pct}}",
         "since": "自购买以来{{change}}"
       },
-      "saveValuation": "保存估值",
       "changesAll_other": "同时修改该房产的全部{{count}}次估值",
       "firstValuation": "首次估值：从此该房产计入资产。以购买货币计。",
       "equityLine_mortgage": "房产净值{{equity}} · 房贷{{ltv}}"
@@ -1144,8 +1118,8 @@
   "family": {
     "membersHint": "账户持有人及其个人设置。网站访问为可选。",
     "pending": "已创建邀请",
-    "disableAccess": "停用个人访问",
-    "deleteTitle": "删除{{name}}？",
+    "disableAccess": "删除个人访问",
+    "deleteTitle": "删除成员“{{name}}”？",
     "deleteHint": "只有没有账户或其他财务数据的成员才能删除。",
     "deleteMember": "删除成员",
     "preferences": {
@@ -1180,12 +1154,14 @@
       "hint": "邀请该成员关联其{{provider}}账号：只需在那里登录一次，此后即可用它登录。",
       "invite": "邀请关联{{provider}}",
       "inviteHint": "把此链接发给{{member}}。仅可使用一次，有效期至{{date}}。",
-      "unlink": "取消关联{{provider}}",
-      "unlinkTitle": "解除 {{member}} 与 {{provider}} 账户的关联？",
+      "unlink": "断开{{provider}}",
+      "unlinkTitle": "断开 {{member}} 与 {{provider}} 的连接？",
       "unlinkText": "{{member}} 无法再通过 {{provider}} 登录，且其与 Claude 的连接将终止，直至再次收到邀请。",
-      "unlinkConfirm": "取消关联",
+      "unlinkConfirm": "断开连接",
       "unlinked": "账号已取消关联"
-    }
+    },
+    "newTitle": "新成员",
+    "chatDisconnected": "聊天已断开"
   },
   "auth": {
     "oidcInvite": {

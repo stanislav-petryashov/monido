@@ -1,10 +1,9 @@
-import { fmtCurrencyCents } from '../../../../lib/formatters'
-import { PRIVACY_MASK, usePrivacy } from '../../../../lib/privacy'
+import { useMoney } from '../../../../lib/privacy'
 
 /** An amount to the cent in its currency ('2 569,75 $'), masked in privacy mode: the payments and the schedule */
 export function useCents(): (value: number, currency: string) => string {
-  const { hidden } = usePrivacy()
-  return (value, currency) => (hidden ? PRIVACY_MASK : fmtCurrencyCents(value, currency))
+  const money = useMoney()
+  return (value, currency) => money(value, currency, { cents: true })
 }
 
 /** A day 'YYYY-MM-DD' as a year with its fraction: the x of the loans' charts */

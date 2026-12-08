@@ -7,7 +7,7 @@ function setup(readOnly = false) {
   const fetchMock = stubApi({ fx_manual_rates: [{ rowid: 1, currency: 'ARS', date: '2026-01-01', per_usd: 1500 }] }, {
     answer: Object.fromEntries(WRITES.map(method => [`${method} *`, () => jsonResponse({ ok: true })])),
   })
-  const { container } = renderAdmin(<ManualRates embedded currencies={['USD', 'ARS', 'EUR']} readOnly={readOnly} />)
+  const { container } = renderAdmin(<ManualRates currencies={['USD', 'ARS', 'EUR']} readOnly={readOnly} />)
   const details = container.querySelector('details')!
   expect(details.open).toBe(false)
   fireEvent.click(details.querySelector('summary')!)
@@ -43,7 +43,8 @@ it('reveals an empty form and requires currency, a readable date and a positive 
 
 it('keeps existing rate editing and saves only the new rate value', async () => {
   const fetchMock = setup()
-  fireEvent.click(await screen.findByRole('button', { name: /^Edit: ARS/ }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Actions: ARS/ }))
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
   fireEvent.change(screen.getByRole('textbox', { name: /^Rate.*ARS/ }), { target: { value: '1300.5' } })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
   await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([

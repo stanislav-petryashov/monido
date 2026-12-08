@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import type { LoanRow } from '../../../../domain/loans'
-import { fmtDayNumeric, fmtNum } from '../../../../lib/formatters'
+import { fmtDayNumeric, fmtPct } from '../../../../lib/formatters'
 import { recordHref } from '../../../../lib/recordLink'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { RowMenu, type MenuItem } from '../../ui/RowMenu'
@@ -40,7 +40,7 @@ export function LoanHead({ loan, members, collateral, early, menu, children }: L
             <li className="acc-tag"><OwnerAvatar member={loan.member} members={members} />{loan.member}</li>
             <li className="acc-tag">{type ? t(type) : String(loan.type ?? '—')}</li>
             <li className="acc-tag">{loan.currency}</li>
-            <li className="acc-tag">{t('data.loans.head.rate', { rate: `${fmtNum(Number(loan.rate), 2)}%` })}</li>
+            <li className="acc-tag">{t('data.loans.head.rate', { rate: fmtPct(Number(loan.rate), { digits: 2 }) })}</li>
             {loan.issue_date && <li className="acc-tag">{t('data.loans.head.issued', { date: fmtDayNumeric(String(loan.issue_date)) })}</li>}
             {day >= 1 && day <= 31 && <li className="acc-tag">{t('data.loans.head.payDay', { day })}</li>}
             {loan.secured_by && (

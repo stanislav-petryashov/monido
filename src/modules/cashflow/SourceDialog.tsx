@@ -1,5 +1,7 @@
 // A free source's month: the lines of a card or cash that is not an account, by category, amount and currency (the
 // Breakdown screen's "Other sources"). Saving replaces the source's whole month.
+import { NAME_MAX } from '../../domain/names'
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { useId, useState } from 'react'
 import { IconTrash } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +9,6 @@ import type { SpendingRecords } from '../../domain/api'
 import { monthOf } from '../../domain/dates'
 import { prevFinishedMonth } from '../../domain/monthClose'
 import type { SpendingCategory } from '../../domain/types'
-import { useToast } from '../../lib/notifyState'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { amountText, parseAmount } from '../../pages/admin/amount'
 import { UNREAD_DATE } from '../../pages/admin/dateMask'
@@ -21,7 +22,6 @@ import { useCategoryTitle } from './spendingWrites'
 
 const P = 'modules.cashflow.spending'
 
-const NAME_LIMIT = 60
 /** A line of the month window; `id` is its own (a removed line must not hand its field's state to the next one) */
 interface Line { id: number; category: string; amount: string; currency: string }
 export type Source = SpendingRecords['sources'][number]
@@ -48,7 +48,6 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
   onCancel: () => void
 }) {
   const { t } = useTranslation()
-  const toast = useToast()
   const title = useCategoryTitle()
   const sourcesId = useId()
   const emptyLine = () => makeLine(String((categories.find(c => c.kind !== 'loan_payment') ?? categories[0])?.id ?? ''), '', currency)
@@ -92,19 +91,20 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
     setSource(nextSource)
   }
 
+  const [submitted, setSubmitted] = useState(false)
+  // a line without an amount is a line not filled in
+  const filled = lines.filter(l => l.amount.trim() !== '')
+  // the server takes months up to the last finished one
+  const notFinished = !!month && month !== UNREAD_DATE && monthOf(month) > prevFinishedMonth(new Date())
+
   function submit(): Promise<boolean> | boolean {
     if (!ready) return false
-    const fail = (text: string) => { toast.error(t('data.common.saveFailed'), text); return false }
-    if (month === UNREAD_DATE) return fail(t('data.common.dateUnread'))
-    if (!month) return fail(t(`${P}.months.needMonth`))
-    // the server takes months up to the last finished one
-    if (monthOf(month) > prevFinishedMonth(new Date())) return fail(t('data.common.monthNotFinished'))
-    if (!source.trim()) return fail(t(`${P}.months.needSource`))
-    // a line without an amount is a line not filled in
-    const filled = lines.filter(l => l.amount.trim() !== '')
-    if (filled.some(l => parseAmount(l.amount).invalid)) return fail(t('data.common.notNumber'))
-    if (filled.length === 0) return fail(t(`${P}.months.needLine`))
-    if (filled.some(l => !(l.currency || currency))) return fail(t('data.close.currencyRequired'))
+    setSubmitted(true)
+    // each refusal is said under its field
+    if (month === UNREAD_DATE || !month || notFinished || !source.trim() || filled.some(l => parseAmount(l.amount).invalid) || filled.length === 0 || filled.some(l => !(l.currency || currency))) {
+      focusInvalid()
+      return false
+    }
     const items = filled.map(l => ({ categoryId: Number(l.category), amount: parseAmount(l.amount).value ?? 0, currency: l.currency || currency }))
     return onSave(monthOf(month), source.trim(), items, baseEntry?.items ?? [])
   }
@@ -113,10 +113,10 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
     <FormDialog title={t(edit ? `${P}.months.editTitle` : `${P}.months.newTitle`)} description={t(`${P}.months.newText`)} submitLabel={t('data.common.save')} submitDisabled={!ready} onSubmit={submit} onCancel={onCancel} beforeCancel={dirty ? confirmDiscard : undefined}>
       <div className="form-stack">
         <Field label={t(`${P}.months.month`)}>
-          <MonthInput label={t(`${P}.months.month`)} value={month} onChange={iso => pick(iso, source)} finished disabled={!!edit} />
+          <MonthInput label={t(`${P}.months.month`)} value={month} onChange={iso => pick(iso, source)} finished disabled={!!edit} invalid={submitted && notFinished} invalidMessage={submitted && !month ? t(`${P}.months.needMonth`) : undefined} />
         </Field>
-        <Field label={t(`${P}.months.source`)} hint={t(`${P}.months.sourceHint`)}>
-          <input className="admin-input" list={sourcesId} maxLength={NAME_LIMIT} value={source} disabled={!!edit} onChange={e => pick(month, e.target.value)} />
+        <Field label={t(`${P}.months.source`)} hint={t(`${P}.months.sourceHint`)} error={submitted && !source.trim() ? t(`${P}.months.needSource`) : undefined}>
+          <input className="admin-input" aria-invalid={(submitted && !source.trim()) || undefined} list={sourcesId} maxLength={NAME_MAX} value={source} disabled={!!edit} onChange={e => pick(month, e.target.value)} />
         </Field>
         <datalist id={sourcesId}>{[...new Set(entries.map(e => e.source))].map(s => <option key={s} value={s} />)}</datalist>
         {existing && <p className="note">{t(`${P}.months.replaceNote`)}</p>}
@@ -128,9 +128,10 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
               </Select>
             </Field>
             <Field label={t(`${P}.manual.amount`)}>
-              <AmountInput label={t(`${P}.manual.amount`)} value={line.amount} onChange={amount => patch(line.id, { amount })} />
+              <AmountInput label={t(`${P}.manual.amount`)} value={line.amount} onChange={amount => patch(line.id, { amount })} submitted={submitted} errorLine
+                invalid={submitted && i === 0 && filled.length === 0} invalidMessage={filled.length === 0 ? t(`${P}.months.needLine`) : undefined} />
             </Field>
-            <Field label={t('common.currency')}>
+            <Field label={t('common.currency')} error={submitted && !(line.currency || currency) ? t('data.close.currencyRequired') : undefined}>
               <Select value={line.currency || currency} onChange={e => patch(line.id, { currency: e.target.value })}>
                 {/* a currency that left the project stays selectable on the line that holds it */}
                 {withCurrent(line.currency, currencies).map(c => <option key={c} value={c}>{c}</option>)}
@@ -145,7 +146,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
           </div>
         ))}
         <div className="form-actions form-actions--start">
-          <button type="button" className="btn btn--ghost" onClick={() => setLines(ls => [...ls, emptyLine()])}>{t(`${P}.months.addLine`)}</button>
+          <button type="button" className="btn btn--primary" onClick={() => setLines(ls => [...ls, emptyLine()])}>{t(`${P}.months.addLine`)}</button>
         </div>
       </div>
     </FormDialog>

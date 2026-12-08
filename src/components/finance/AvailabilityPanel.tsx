@@ -1,3 +1,4 @@
+import { Loading } from '../ui/Loading'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue, FinanceSnapshot } from '../../domain/types'
@@ -32,7 +33,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { discard } = useDiscardGuard(dirty && open !== null, () => save.isPending)
   const month = snapshot.asOf.capitalDate?.slice(0, 7)
   if (!month) return <Card><p>{t('availability.missingBalances')}</p></Card>
-  if (query.isPending) return <Card><p>{t('availability.loading')}</p></Card>
+  if (query.isPending) return <Card><Loading className="empty" /></Card>
   if (query.isError) return <Card><p role="alert">{t('availability.loadError')}</p></Card>
 
   const parts = availabilityParts(aggregate)

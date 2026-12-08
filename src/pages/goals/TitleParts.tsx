@@ -1,6 +1,5 @@
-// The Goals title row (RouteDef.subtitle and .primary): the plan's finding and «+ Goal». Loaded with the planning chunk
+// The Goals title row (RouteDef.subtitle and .primary): the plan's finding and «Add goal». Loaded with the planning chunk
 // (GoalsTitle.tsx), not with the first screen.
-import { IconPlus } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Freshness } from '../../components/layout/Freshness'
 import { useDashboard } from '../../lib/dashboardState'
@@ -27,14 +26,14 @@ export function GoalsFinding() {
   })}</>
 }
 
-/** The title row's «+ Goal», white (the page's one primary is the chosen goal's «Update saved»): opens the new-goal dialog through `?new=1`. None for a viewer */
+/** The title row's «Add goal»: opens the new-goal dialog through `?new=1`. None for a viewer */
 export function AddGoal() {
   const { t } = useTranslation()
   const canEdit = useCan('edit')
   if (!canEdit) return null
   return (
-    <button type="button" className="btn btn--ghost" onClick={() => setParam('new', '1')}>
-      <IconPlus size={16} stroke={2} aria-hidden="true" />{t('goalsPage.add')}
+    <button type="button" className="btn btn--primary" onClick={() => setParam('new', '1')}>
+      {t('goalsPage.add')}
     </button>
   )
 }

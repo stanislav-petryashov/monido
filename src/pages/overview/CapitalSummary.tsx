@@ -42,7 +42,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const model = useMemo(() => buildCapitalHistory(history, capitalPresetRange(history, preset), 'amount', [...partial]), [history, partial, preset])
   const c = snapshot.capital
   const composition = overviewComposition(snapshot, owner)
-  if (!c || !composition) return <Card><p className="note">{t('pages.netWorth.empty')}</p></Card>
+  if (!c || !composition) return <Card><p className="empty">{t('pages.netWorth.empty')}</p></Card>
   const month = monthOf(c.date)
   const latest = history.at(-1)
   const net = latest && monthOf(latest.date) === month && !partial.has(month) ? latest.netWorth : null

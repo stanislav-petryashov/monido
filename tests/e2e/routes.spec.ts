@@ -3,7 +3,7 @@ import { expect, expectPageShown, test } from './fixtures'
 // every page of the menu and the pages reached from them (src/routes.ts and the modules' client.tsx); /setup is left
 // out: it is the setup wizard, which a seeded family has finished
 const ROUTES = [
-  '/', '/assets', '/available-money', '/cashflow', '/cashflow/categories', '/goals', '/goals/edit', '/health',
+  '/', '/assets', '/available-money', '/cashflow', '/cashflow/categories', '/goals', '/health',
   '/advisor', '/advisor/ask', '/advisor/connect', '/close', '/accounts', '/real-estate', '/loans',
   '/settings/general', '/settings/family', '/settings/reminders', '/settings/history', '/settings/data',
 ]

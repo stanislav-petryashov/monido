@@ -1,8 +1,9 @@
+import { NAME_MAX } from '../../../domain/names'
 import type { Dispatch, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_TERM_MONTHS } from '../../../domain/loans'
-import { fmtMoney, fmtNum } from '../../../lib/formatters'
-import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
+import { fmtNum } from '../../../lib/formatters'
+import { useMoney } from '../../../lib/privacy'
 import { parseDecimal } from '../amount'
 import { AmountInput } from '../ui/AmountInput'
 import { DateInput } from '../ui/DateInput'
@@ -25,6 +26,8 @@ interface LoanFieldInputProps {
   /** The new loan's currency until one is chosen: the family currency when listed, else the first */
   defaultCurrency?: string
   submitted?: boolean
+  /** The plain text field (the name) is refused: the words are under it, in Field */
+  invalid?: boolean
   /** The caption, for the fields that name themselves (AmountInput, NumberInput, DateInput, TermInput) */
   label: string
   /** The suffix inside the field: the loan's currency for an amount, % for the rate */
@@ -39,9 +42,9 @@ interface LoanFieldInputProps {
  * payment ("Calculated from the amount, rate and term" under it); a payment typed from the bank stays when the loan changes, and a "Use the
  * formula" link under it brings the formula back. A rate that looks like a fraction or a typo is said under the rate.
  */
-export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, label, unit, ...aria }: LoanFieldInputProps) {
+export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
   const { t } = useTranslation()
-  const { hidden } = usePrivacy()
+  const money = useMoney()
   const set = (value: string) => setData(d => ({ ...d, [f]: value }))
   /** A change of the principal, the rate or the term: the payment follows it while it is the formula one */
   const setLoan = (field: string) => (value: string) => setData(d => followPayment(d, { ...d, [field]: value }))
@@ -91,14 +94,14 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
     const formula = formulaPayment(data)
     const hint = formula === undefined ? undefined : paymentFollows(data) ? t('data.loans.paymentCalculated') : (
       <button type="button" className="link-button" onClick={() => set(formula)}>
-        {t('data.loans.useFormula', { value: hidden ? PRIVACY_MASK : fmtMoney(Number(formula)) })}
+        {t('data.loans.useFormula', { value: money(Number(formula)) })}
       </button>
     )
     return (
       <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
-  return <input className="admin-input" {...aria} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
+  return <input className="admin-input" {...aria} aria-invalid={invalid || undefined} maxLength={f === 'name' ? NAME_MAX : undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
 }
 
 interface CollateralFieldProps {

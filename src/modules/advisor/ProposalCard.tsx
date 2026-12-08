@@ -3,6 +3,7 @@
 // do with it, and the earlier versions behind a toggle (an accepted proposal's goal is its history row's: CreateGoalDialog.tsx).
 // Every number is the server's, stored at sending, in the version's own base currency; the texts the Telegram card shares
 // are its keys (`modules.advisor.bot.*`).
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { createElement, useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconCheck, IconHourglass, IconX } from '@tabler/icons-react'
@@ -16,7 +17,7 @@ import type { ProposalVersionView, ProposalView, ProposalVoteView } from '../../
 import { COMMENT_MAX, type NumberChange, type ProposalStatus, type ScenarioChange, type VoteValue } from '../../domain/proposals'
 import { useAuth } from '../../lib/authState'
 import { fmtDayNumeric, fmtInMonth, fmtMoney, fmtMonth, fmtMonths, fmtNum, fmtPct } from '../../lib/formatters'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { DEBT_NORM_PCT } from '../../domain/health'
 import { Field } from '../../pages/admin/ui/Field'
@@ -239,10 +240,11 @@ type VoteMode = VoteValue | 'comment'
 /** Agree or Against with an optional comment, or a comment on one's own agree: the vote button, as in the bot. */
 function VoteDialog({ proposal, mode, onDone }: { proposal: ProposalView; mode: VoteMode; onDone: () => void }) {
   const { t } = useTranslation()
-  const toast = useToast()
   const vote = useVote()
   const addComment = useAddComment()
   const [text, setText] = useState('')
+  const [tried, setTried] = useState(false)
+  const missing = tried && mode === 'comment' && !text.trim()
   // the version the person read when the dialog opened: a newer one (revised meanwhile) is refused, never voted on unread
   const [versionId] = useState(proposal.current.id)
   const title = proposal.current.title
@@ -252,7 +254,7 @@ function VoteDialog({ proposal, mode, onDone }: { proposal: ProposalView; mode: 
     const comment = text.trim()
     let request: Promise<unknown>
     if (mode === 'comment') {
-      if (!comment) { toast.error(t(`${P}.commentFailed`), t(`${P}.needComment`)); return false }
+      if (!comment) { setTried(true); focusInvalid(); return false }
       request = addComment.mutateAsync({ id: proposal.id, comment, versionId })
     } else {
       request = vote.mutateAsync({ id: proposal.id, vote: mode, versionId, ...(comment ? { comment } : {}) })
@@ -268,8 +270,8 @@ function VoteDialog({ proposal, mode, onDone }: { proposal: ProposalView; mode: 
   return (
     <FormDialog title={texts.title} description={texts.text} submitLabel={texts.submit} onSubmit={submit} onCancel={onDone}>
       <div className="form-stack">
-        <Field label={texts.field}>
-          <textarea className="admin-input proposal-comment" rows={4} maxLength={COMMENT_MAX} value={text} onChange={e => setText(e.target.value)} />
+        <Field label={texts.field} error={missing ? t(`${P}.needComment`) : undefined}>
+          <textarea className="admin-input proposal-comment" rows={4} maxLength={COMMENT_MAX} aria-invalid={missing || undefined} value={text} onChange={e => setText(e.target.value)} />
         </Field>
       </div>
     </FormDialog>
@@ -309,7 +311,7 @@ function Actions({ proposal }: { proposal: ProposalView }) {
     ] : []),
     // a comment goes on a counted agree only: while the bot's comment window is open, the comment is written there
     ...(voter && agreed && you.settled ? [
-      <button key="comment" type="button" className="btn btn--ghost" onClick={() => setDialog('comment')}>{t(`${P}.addComment`)}</button>,
+      <button key="comment" type="button" className="btn btn--primary" onClick={() => setDialog('comment')}>{t(`${P}.addComment`)}</button>,
     ] : []),
     ...(author ? [
       <button key="withdraw" type="button" className="btn btn--ghost" aria-disabled={withdraw.isPending || undefined} onClick={() => { if (!withdraw.isPending) void askWithdraw() }}>{t(`${B}.button.withdraw`)}</button>,

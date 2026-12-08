@@ -8,11 +8,9 @@
       "deleteFailed": "Could not delete",
       "actions": "Actions",
       "actionsOf": "Actions: {{name}}",
-      "editNamed": "Edit: {{name}}",
       "removeNamed": "Remove: {{name}}",
       "addTo": "{{label}}: add",
-      "addTag": "+ Add",
-      "deleteNamed": "Delete: {{name}}",
+      "addTag": "Add",
       "notNumber": "Not a number: enter it as, for example, 1234.5",
       "toggleSign": "Change the sign",
       "openCalendar": "Open the calendar",
@@ -31,14 +29,13 @@
       "monthPassed": "That month has already passed",
       "monthNotFinished": "The month has not finished yet",
       "dateIncomplete": "Finish the date: {{pattern}}",
-      "dateUnread": "A date is not finished: complete it as shown under the field",
       "termUnit": "Years or months",
       "termYears": "Years",
       "termMonths": "Months"
     },
     "field": {
       "name": "Name",
-      "member": "Member",
+      "member": "Owner",
       "owner": "Owner",
       "type": "Type",
       "month": "Month",
@@ -55,24 +52,23 @@
       "filtered": "Filtered",
       "noResults": "No matching accounts",
       "outsideResults": "Selected account is outside the results",
-      "add": "+ Account",
+      "add": "Add account",
       "list": "Accounts",
       "empty": "No accounts yet",
       "newTitle": "New account",
       "nameHint": "For example Quillmark Bank, Brisaluna",
-      "create": "Create",
+      "create": "Add",
       "editTitle": "Edit account",
       "history": "Monthly history",
       "editMonth": "Edit {{month}}",
       "notClosed": "not closed: the dashboard does not count it",
       "noMonths": "This account has no months yet. They appear when a month is closed in the wizard",
       "showAll": "Show all {{count}} months",
-      "showFewer": "Show the last {{count}} months",
       "pick": "Select an account from the list",
-      "addFirst": "Add your first account: “+ Account”.",
-      "firstInWizard": "The first account is added in the “Close month” wizard",
+      "addFirst": "Add your first account.",
+      "addInClose": "Add accounts",
+      "firstHint": "An account appears with its first balance. Add your accounts in “Close month”.",
       "memberRequired": "Select an owner",
-      "needFields": "Enter a name, owner and currency",
       "needBalance": "Enter the balance: an empty field is not saved as zero",
       "added": "Account added",
       "saved": "Account saved",
@@ -198,17 +194,6 @@
         "history_remove": "History removed"
       }
     },
-    "table": {
-      "sortBy": "Sort by",
-      "originalOrder": "Original order",
-      "ascending": "Ascending",
-      "descending": "Descending",
-      "rowSaved": "Row saved",
-      "rowAdded": "Row added",
-      "rowDeleted": "Row deleted",
-      "rows_one": "{{count}} row",
-      "rows_other": "{{count}} rows"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation for calculations: {{rate}} % a year, in {{currency}}",
@@ -230,7 +215,6 @@
       "backupDownload": "Download backup",
       "backupRestore": "How to restore",
       "rates": "Manual rates",
-      "ratesNote": "For a currency the automatic download does not cover, or to use the market rate instead of the official one. A rate applies from its date until the next one of that currency.",
       "rateCurrency": "Currency",
       "ratePerUsd": "Rate per 1 USD",
       "rateNamed": "Rate per 1 USD: {{name}}",
@@ -300,7 +284,7 @@
       "start": "Start",
       "next": "Next",
       "back": "Back",
-      "loadFailed": "Could not load this step’s data.",
+      "loadFailed": "Could not load this step’s data",
       "stateFailed": "Could not read the setup state. Try loading it again.",
       "languageFailed": "Could not switch the language. Check the connection and try again.",
       "retry": "Try again",
@@ -332,7 +316,7 @@
         "title": "Who owns the accounts?",
         "text": "Add account owners. They don’t have to sign in or keep the records.",
         "needOne": "Add at least one account owner",
-        "name": "Owner name"
+        "name": "Name"
       },
       "done": "Setup finished",
       "skipped": "Setup skipped. Find it again in Settings → Data.",
@@ -353,6 +337,7 @@
         "note": "Data is kept unless you choose the sample family."
       },
       "welcomeTitle": "Set up your finances",
+      "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
       "complete": "Finish setup"
     },
     "danger": {
@@ -391,12 +376,12 @@
       "details": "What is deleted and what is kept"
     },
     "loans": {
-      "add": "+ Loan",
+      "add": "Add loan",
       "empty": "No loans yet",
       "newTitle": "New loan",
       "editTitle": "Edit loan",
       "pick": "Select a loan from the list",
-      "addFirst": "Add your first loan: “+ Loan”.",
+      "addFirst": "Add your first loan.",
       "added": "Loan added",
       "saved": "Loan saved",
       "deleted": "Loan deleted",
@@ -518,7 +503,7 @@
         "collateral": "collateral: <link/>",
         "collateralText": "collateral: {{name}}",
         "menu": "Loan actions",
-        "delete": "Delete loan…"
+        "delete": "Delete loan"
       },
       "kpi": {
         "figures": "Loan figures",
@@ -594,8 +579,7 @@
         "missing_other": "{{month}}: {{count}} accounts without a balance",
         "leftOut": "{{month}} already has entries the table does not take (income, expenses or transfers): close it in the wizard.",
         "close": "Close {{months}}",
-        "then": "then {{month}} in the wizard",
-        "back": "Back to the wizard"
+        "then": "then {{month}} in the wizard"
       },
       "diff": "{{value}} vs last month",
       "checkMagnitude_one": "{{times}}× more than {{month}}. Check the zeros.",
@@ -626,6 +610,7 @@
       "allClosed": "All months are closed",
       "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
       "hintFlows": "Enter the balance at the end of the month and the month’s flows for each account. Zero is a value; an empty field means “not filled in”. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “Break down” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
+      "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
       "stray_one": "This month already has {{count}} entry that was not made through the wizard: it is shown in the fields and will be replaced by what is entered here when the month is closed.",
       "stray_other": "This month already has {{count}} entries that were not made through the wizard: they are shown in the fields and will be replaced by what is entered here when the month is closed.",
@@ -761,13 +746,7 @@
       "yearLink": "{{year}}: the year on Income and expenses"
     },
     "goals": {
-      "currentNote": "Already saved is the capital set aside for this goal, entered manually. It is not updated from net worth; keep it up to date for progress and forecasts. Account earmarks and goal progress do not update each other.",
-      "newTitle": "New goal",
-      "editTitle": "Edit goal",
-      "editing": "Editing",
-      "progress": "Savings progress",
-      "reached": "Goal funded",
-      "remaining": "Still to save: {{amount}}"
+      "newTitle": "New goal"
     },
     "general": {
       "trackFlows": "Track income and expenses when closing the month",
@@ -810,8 +789,8 @@
       "imported": "Months imported: {{count}}",
       "summary": "Ready: months {{first}} – {{last}} ({{count}}), balances: {{balances}}, new accounts: {{accounts}}, accounts that end: {{closures}}.",
       "importedSpan": "Imported history: {{first}} – {{last}}.",
-      "remove": "Remove imported history",
-      "removeTitle": "Remove the imported history?",
+      "remove": "Delete imported history",
+      "removeTitle": "Delete the imported history?",
       "removeText": "The months {{first}} – {{last}} and their balances are deleted. The months closed in the wizard stay.",
       "removed": "Imported history removed",
       "removeFailed": "Could not remove the imported history",
@@ -907,9 +886,8 @@
           "incomeOnly": "income only"
         },
         "categories": {
-          "showAll": "Show all categories ({{count}})",
+          "showAll": "Show all {{count}} categories",
           "protected": "System · from loans",
-          "collapse": "Collapse categories",
           "direction": "Direction",
           "incomeKind": "Income kind",
           "oneOff": "one-off",
@@ -959,7 +937,7 @@
           "headDone": "everything is split",
           "loansAuto": "split by themselves",
           "noMovement": "No movement {{month}}: {{names}}.",
-          "addSource": "+ Other source",
+          "addSource": "Add other source",
           "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels."
         }
       },
@@ -990,7 +968,7 @@
       "noValuations": "No valuations",
       "noOwner": "No owner",
       "pick": "Select a property from the list",
-      "addFirst": "Add your first property: “+ Property”.",
+      "addFirst": "Add your first property.",
       "deleteText": "All its valuations will be deleted.",
       "deleteTitle": "Delete property “{{name}}”?",
       "list": "Properties",
@@ -1009,7 +987,7 @@
       "menuEdit": "Edit property",
       "menuLoan": "Loan: {{name}}",
       "menuLink": "Link a mortgage: in the loan’s form on Loans",
-      "menuDelete": "Delete property…",
+      "menuDelete": "Delete property",
       "enter": "Enter the {{year}} valuation",
       "kpi": {
         "figures": "The property in figures",
@@ -1081,7 +1059,6 @@
         "change": "vs the {{year}} valuation: {{change}} {{pct}}",
         "since": "since purchase {{change}}"
       },
-      "saveValuation": "Save valuation",
       "changesAll_one": "Changes the property’s {{count}} valuation",
       "changesAll_other": "Changes all {{count}} valuations of the property at once",
       "firstValuation": "First valuation: from it the property enters the assets. It is in the purchase currency.",
@@ -1171,8 +1148,8 @@
   "family": {
     "membersHint": "Account owners and their personal settings. Website access is optional.",
     "pending": "Invitation created",
-    "disableAccess": "Disable personal access",
-    "deleteTitle": "Delete {{name}}?",
+    "disableAccess": "Delete personal access",
+    "deleteTitle": "Delete member “{{name}}”?",
     "deleteHint": "Only a member without accounts or other financial data can be deleted.",
     "deleteMember": "Delete member",
     "preferences": {
@@ -1207,12 +1184,14 @@
       "hint": "Invite the member to link their account at {{provider}}: they sign in there once, and from then on with it.",
       "invite": "Invite to link {{provider}}",
       "inviteHint": "Send {{member}} this link. It works once, until {{date}}.",
-      "unlink": "Unlink {{provider}}",
-      "unlinkTitle": "Unlink {{member}}’s account at {{provider}}?",
+      "unlink": "Disconnect {{provider}}",
+      "unlinkTitle": "Disconnect {{member}} from {{provider}}?",
       "unlinkText": "{{member}} can no longer sign in through {{provider}}, and their Claude connections end, until invited again.",
-      "unlinkConfirm": "Unlink",
+      "unlinkConfirm": "Disconnect",
       "unlinked": "Account unlinked"
-    }
+    },
+    "newTitle": "New member",
+    "chatDisconnected": "Chat disconnected"
   },
   "users": {
     "signIn": {

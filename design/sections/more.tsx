@@ -137,6 +137,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'DateFormatField', use: 'The family date format choice in Settings, with a live example.', kind: 'component', from: admin('DateFormatField.tsx'), owner: C, variants: [
     { label: 'dmy', render: () => <DateFormatField value="dmy" onChange={noop} /> },
+    { label: 'read only', render: () => <DateFormatField value="dmy" readOnly onChange={noop} /> },
   ] },
   { name: 'CurrencyCombobox', use: 'Adding a currency by code or name, with suggestions; not a select of the project currencies.', kind: 'component', from: admin('CurrencyCombobox.tsx'), owner: A, variants: [
     { label: 'default', render: () => <CurrencyCombobox label="Add a currency" exclude={['USD']} onPick={noop} /> },

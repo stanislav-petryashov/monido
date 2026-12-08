@@ -89,3 +89,26 @@ it('waits for an added currency before allowing completion', async () => {
   pending.resolve(jsonResponse({ rowid: 2, code: 'EUR' }))
   await readyButton('Finish setup')
 })
+
+const tracking = () => screen.findByRole('switch', { name: 'Track income and expenses when closing the month' })
+
+it('shows the tracking switch on, with its hint', async () => {
+  stubSetupApi()
+  renderWizard({ step: 'currencies' })
+  expect(await tracking()).toBeChecked()
+  expect(screen.getByText('Off, a month is closed with account balances only. You can change this later in Settings → General.')).toBeInTheDocument()
+})
+
+it('saves the tracking choice at once', async () => {
+  const mock = stubSetupApi()
+  renderWizard({ step: 'currencies' })
+  fireEvent.click(await tracking())
+  await waitFor(() => expect(calls(mock, 'PUT')).toEqual([['PUT', '/api/settings', { trackFlows: false }]]))
+  await waitFor(async () => expect(await tracking()).not.toBeChecked())
+})
+
+it('a repeat run shows a stored "off"', async () => {
+  stubSetupApi({ answer: { '/api/settings': () => jsonResponse({ language: 'en-US', currency: 'USD', trackFlows: false }) } })
+  renderWizard({ again: true, step: 'currencies' })
+  expect(await tracking()).not.toBeChecked()
+})

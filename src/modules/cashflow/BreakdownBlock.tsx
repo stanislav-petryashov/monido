@@ -1,6 +1,7 @@
 // "Breakdown by month" on the Categories screen: every account's income and expenses of a month with what of each total
 // the categories split, the AllocationEditor opened in place under its row, the loan payments (split by themselves), the
 // accounts without movement in one line, and the free sources ("Other sources") that are not accounts.
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { Fragment, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { Trans, useTranslation } from 'react-i18next'
@@ -14,7 +15,7 @@ import { allocationSummary } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
 import { fmtInMonth, fmtMoney, fmtMonth, fmtPct } from '../../lib/formatters'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
@@ -214,16 +215,16 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
         </div>
       )}
       {quiet.length > 0 && <p className="note">{t(`${P}.noMovement`, { month: fmtInMonth(month), names: quiet.map(a => a.bank).join(', ') })}</p>}
-      {canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--quiet" onClick={() => setSourceDialog({ edit: null, month })}>{t(`${P}.addSource`)}</button></div>}
+      {canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null, month })}>{t(`${P}.addSource`)}</button></div>}
     </>
   }
 
   return (
     <SettingsSection title={t(`${P}.title`)} stacked>
       <p className="note month-ledger__help">{t(`${P}.text`)}</p>
-      {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--quiet" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
+      {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
       {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); setSelectedMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
-      {!hasLines && data.accounts.length > 0 && <p className="note">{t(`${P}.empty`)}</p>}
+      {!hasLines && data.accounts.length > 0 && <p className="empty">{t(`${P}.empty`)}</p>}
       {canEdit && ready && !usable && <p className="note">{t('modules.cashflow.spending.months.needCategories')}</p>}
 
       {canEdit && sourceDialog && (
@@ -247,7 +248,6 @@ function InlineEditor({ account, categories, onSave, onCancel }: {
   onCancel: () => void
 }) {
   const { t } = useTranslation()
-  const toast = useToast()
   // the lines the edit starts from, fixed when the editor opens: a refetch with another device's lines does not move them
   const [base] = useState(account.items)
   const [allocated] = useState(account.allocated)
@@ -258,7 +258,7 @@ function InlineEditor({ account, categories, onSave, onCancel }: {
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (busy) return
-    if (edit.invalid) { toast.error(t('data.common.saveFailed'), t('data.common.notNumber')); return }
+    if (edit.invalid) { focusInvalid(e.currentTarget); return }
     setBusy(true)
     const done = await onSave(edit.items, base)
     setBusy(false)

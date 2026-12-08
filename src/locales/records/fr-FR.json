@@ -7,11 +7,9 @@
       "saveFailed": "Impossible d’enregistrer",
       "deleteFailed": "Impossible de supprimer",
       "actionsOf": "Actions : {{name}}",
-      "editNamed": "Modifier : {{name}}",
       "removeNamed": "Retirer : {{name}}",
       "addTo": "{{label}} : ajouter",
-      "addTag": "+ Ajouter",
-      "deleteNamed": "Supprimer : {{name}}",
+      "addTag": "Ajouter",
       "notNumber": "Ce n’est pas un nombre : saisissez par exemple 1234,5",
       "toggleSign": "Changer le signe",
       "openCalendar": "Ouvrir le calendrier",
@@ -31,7 +29,6 @@
       "monthPassed": "Ce mois est déjà passé",
       "monthNotFinished": "Le mois n’est pas encore terminé",
       "dateIncomplete": "Complétez la date : {{pattern}}",
-      "dateUnread": "Une date est incomplète : complétez-la comme indiqué sous le champ",
       "termUnit": "Années ou mois",
       "termYears": "Années",
       "termMonths": "Mois",
@@ -39,7 +36,7 @@
     },
     "field": {
       "name": "Nom",
-      "member": "Membre",
+      "member": "Titulaire",
       "owner": "Titulaire",
       "type": "Type",
       "month": "Mois",
@@ -56,24 +53,21 @@
       "filtered": "Filtré",
       "noResults": "Aucun compte correspondant",
       "outsideResults": "Le compte sélectionné est hors des résultats",
-      "add": "+ Compte",
+      "add": "Ajouter un compte",
       "list": "Comptes",
       "empty": "Aucun compte pour l’instant",
       "newTitle": "Nouveau compte",
       "nameHint": "Par exemple Quillmark Bank, Brisaluna",
-      "create": "Créer",
+      "create": "Ajouter",
       "editTitle": "Modifier le compte",
       "history": "Historique mensuel",
       "editMonth": "Modifier {{month}}",
       "notClosed": "non clôturé : le tableau de bord ne le compte pas",
       "noMonths": "Ce compte n’a encore aucun mois. Ils apparaissent quand un mois est clôturé dans l’assistant",
       "showAll": "Afficher les {{count}} mois",
-      "showFewer": "Afficher les {{count}} derniers mois",
       "pick": "Sélectionnez un compte dans la liste",
-      "addFirst": "Ajoutez votre premier compte : « + Compte ».",
-      "firstInWizard": "Le premier compte s’ajoute dans l’assistant « Clôturer le mois »",
+      "addFirst": "Ajoutez votre premier compte.",
       "memberRequired": "Sélectionnez un titulaire",
-      "needFields": "Saisissez un nom, un titulaire et une devise",
       "needBalance": "Saisissez le solde : un champ vide n’est pas enregistré comme zéro",
       "added": "Compte ajouté",
       "saved": "Compte enregistré",
@@ -200,18 +194,6 @@
         "history_remove": "Historique supprimé"
       }
     },
-    "table": {
-      "sortBy": "Trier par",
-      "originalOrder": "Ordre d’origine",
-      "ascending": "Croissant",
-      "descending": "Décroissant",
-      "rowSaved": "Ligne enregistrée",
-      "rowAdded": "Ligne ajoutée",
-      "rowDeleted": "Ligne supprimée",
-      "rows_one": "{{count}} ligne",
-      "rows_many": "{{count}} lignes",
-      "rows_other": "{{count}} lignes"
-    },
     "params": {
       "inflation": "Inflation",
       "inflationShown": "Inflation pour les calculs : {{rate}} % par an, en {{currency}}",
@@ -233,7 +215,6 @@
       "backupDownload": "Télécharger la sauvegarde",
       "backupRestore": "Comment restaurer",
       "rates": "Taux manuels",
-      "ratesNote": "Pour une devise que le téléchargement automatique ne couvre pas, ou pour utiliser le taux du marché au lieu du taux officiel. Un taux s’applique à partir de sa date jusqu’au suivant pour cette devise.",
       "rateCurrency": "Devise",
       "ratePerUsd": "Taux pour 1 USD",
       "rateNamed": "Taux pour 1 USD : {{name}}",
@@ -303,7 +284,7 @@
       "start": "Commencer",
       "next": "Suivant",
       "back": "Retour",
-      "loadFailed": "Impossible de charger les données de cette étape.",
+      "loadFailed": "Impossible de charger les données de cette étape",
       "stateFailed": "Impossible de lire l’état de la configuration. Essayez de le recharger.",
       "languageFailed": "Impossible de changer de langue. Vérifiez la connexion et réessayez.",
       "retry": "Réessayer",
@@ -335,7 +316,7 @@
         "title": "À qui appartiennent les comptes ?",
         "text": "Ajoutez les titulaires des comptes. Ils n’ont pas besoin de se connecter ni de tenir les écritures.",
         "needOne": "Ajoutez au moins un titulaire de compte",
-        "name": "Nom du titulaire"
+        "name": "Nom"
       },
       "done": "Configuration terminée",
       "skipped": "Configuration ignorée. Vous la retrouverez dans Paramètres → Données.",
@@ -394,12 +375,12 @@
       "details": "Ce qui est supprimé et ce qui est conservé"
     },
     "loans": {
-      "add": "+ Crédit",
+      "add": "Ajouter un crédit",
       "empty": "Aucun crédit pour l’instant",
       "newTitle": "Nouveau crédit",
       "editTitle": "Modifier le crédit",
       "pick": "Sélectionnez un crédit dans la liste",
-      "addFirst": "Ajoutez votre premier crédit : « + Crédit ».",
+      "addFirst": "Ajoutez votre premier crédit.",
       "added": "Crédit ajouté",
       "saved": "Crédit enregistré",
       "deleted": "Crédit supprimé",
@@ -525,7 +506,7 @@
         "collateral": "garantie : <link/>",
         "collateralText": "garantie : {{name}}",
         "menu": "Actions sur le crédit",
-        "delete": "Supprimer le crédit…"
+        "delete": "Supprimer le crédit"
       },
       "kpi": {
         "figures": "Chiffres du crédit",
@@ -777,18 +758,11 @@
         "lead": "Soldes de fin de mois issus de l’application bancaire. Les revenus et dépenses de ces mois ne sont pas enregistrés ; vous pouvez les ajouter plus tard en rouvrant un mois.",
         "account": "Compte",
         "leftOut": "{{month}} contient déjà des entrées que le tableau ne prend pas en charge (revenus, dépenses ou virements) : clôturez-le dans l’assistant.",
-        "then": "puis {{month}} dans l'assistant",
-        "back": "Retour à l’assistant"
+        "then": "puis {{month}} dans l'assistant"
       }
     },
     "goals": {
-      "currentNote": "« Déjà épargné » est le capital mis de côté pour cet objectif, saisi à la main. Il n’est pas mis à jour à partir du patrimoine net ; tenez-le à jour pour la progression et les prévisions. Les affectations des comptes et la progression des objectifs ne se mettent pas à jour mutuellement.",
-      "newTitle": "Nouvel objectif",
-      "editTitle": "Modifier l’objectif",
-      "editing": "Modification",
-      "progress": "Progression de l’épargne",
-      "reached": "Objectif financé",
-      "remaining": "Reste à épargner : {{amount}}"
+      "newTitle": "Nouvel objectif"
     },
     "general": {
       "trackFlows": "Suivre les revenus et dépenses à la clôture du mois",
@@ -928,9 +902,8 @@
           "incomeOnly": "revenus uniquement"
         },
         "categories": {
-          "showAll": "Afficher toutes les catégories ({{count}})",
+          "showAll": "Afficher les {{count}} catégories",
           "protected": "Système · issue des crédits",
-          "collapse": "Replier les catégories",
           "direction": "Sens",
           "incomeKind": "Type de revenus",
           "oneOff": "exceptionnel",
@@ -980,7 +953,7 @@
           "headDone": "tout est réparti",
           "loansAuto": "répartis automatiquement",
           "noMovement": "Aucun mouvement {{month}} : {{names}}.",
-          "addSource": "+ Autre source",
+          "addSource": "Ajouter une autre source",
           "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de Clôturer le mois. Entrée enregistre, Échap annule."
         }
       },
@@ -1011,7 +984,7 @@
       "noValuations": "Aucune estimation",
       "noOwner": "Sans titulaire",
       "pick": "Sélectionnez un bien dans la liste",
-      "addFirst": "Ajoutez votre premier bien : « + Bien ».",
+      "addFirst": "Ajoutez votre premier bien.",
       "deleteText": "Toutes ses estimations seront supprimées.",
       "deleteTitle": "Supprimer le bien « {{name}} » ?",
       "list": "Biens",
@@ -1030,7 +1003,7 @@
       "menuEdit": "Modifier le bien",
       "menuLoan": "Crédit : {{name}}",
       "menuLink": "Lier un crédit immobilier : dans le formulaire du crédit, sous Crédits",
-      "menuDelete": "Supprimer le bien…",
+      "menuDelete": "Supprimer le bien",
       "enter": "Saisir l’estimation {{year}}",
       "kpi": {
         "figures": "Le bien en chiffres",
@@ -1104,7 +1077,6 @@
         "change": "par rapport à l’estimation {{year}} : {{change}} {{pct}}",
         "since": "depuis l’achat {{change}}"
       },
-      "saveValuation": "Enregistrer l’estimation",
       "changesAll_one": "Modifie l’unique estimation du bien",
       "changesAll_many": "Modifie les {{count}} estimations du bien d’un coup",
       "changesAll_other": "Modifie les {{count}} estimations du bien d’un coup",
@@ -1198,8 +1170,8 @@
   "family": {
     "membersHint": "Les titulaires des comptes et leurs paramètres personnels. L’accès au site est facultatif.",
     "pending": "Invitation créée",
-    "disableAccess": "Désactiver l’accès personnel",
-    "deleteTitle": "Supprimer {{name}} ?",
+    "disableAccess": "Supprimer l’accès personnel",
+    "deleteTitle": "Supprimer le membre « {{name}} » ?",
     "deleteHint": "Seul un membre sans comptes ni autres données financières peut être supprimé.",
     "deleteMember": "Supprimer le membre",
     "preferences": {
@@ -1234,12 +1206,14 @@
       "hint": "Invitez le membre à associer son compte {{provider}} : il s’y connecte une fois, puis se connecte toujours avec ce compte.",
       "invite": "Inviter à associer {{provider}}",
       "inviteHint": "Envoyez ce lien à {{member}}. Il fonctionne une seule fois, jusqu’au {{date}}.",
-      "unlink": "Dissocier {{provider}}",
-      "unlinkTitle": "Dissocier le compte {{provider}} de {{member}} ?",
+      "unlink": "Déconnecter {{provider}}",
+      "unlinkTitle": "Déconnecter {{member}} de {{provider}} ?",
       "unlinkText": "{{member}} ne peut plus se connecter via {{provider}}, et ses connexions à Claude prennent fin, jusqu’à ce qu’il soit à nouveau invité.",
-      "unlinkConfirm": "Dissocier",
+      "unlinkConfirm": "Déconnecter",
       "unlinked": "Compte dissocié"
-    }
+    },
+    "newTitle": "Nouveau membre",
+    "chatDisconnected": "Conversation déconnectée"
   },
   "auth": {
     "oidcInvite": {

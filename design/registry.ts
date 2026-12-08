@@ -52,6 +52,7 @@ export const NOT_SHOWN: Record<string, string> = {
   MAX_SEGMENTS: 'a constant: when OptionPicker turns into a Select',
   isOptionGroup: 'a helper of OptionPicker',
   revealUnreadDate: 'a helper of DateInput',
+  focusInvalid: 'a helper: focus on the refused field of a form',
   datePatternHint: 'a helper of DateInput',
   dateProblem: 'a helper of DateInput',
   holdEnter: 'a helper of DateInput',

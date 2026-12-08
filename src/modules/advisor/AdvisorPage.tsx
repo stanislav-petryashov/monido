@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Loading } from '../../components/ui/Loading'
 import { navigate } from '../../lib/router'
 import '../../styles/admin.css'
 import './advisor.css'
@@ -15,8 +16,9 @@ export function AdvisorPage() {
   const proposals = useProposals()
   const unavailable = proposals.data?.available === false
   useEffect(() => { if (unavailable) navigate('/advisor/ask', { replace: true }) }, [unavailable])
-  // until the answer: no headings of a page that may turn out not to apply
-  if (unavailable || proposals.isPending) return null
+  // until the answer: no headings of a page that may turn out not to apply, only the loading shape
+  if (proposals.isPending) return <Loading />
+  if (unavailable) return null
   return (
     <div className="advisor-page">
       <ProposalsSection />

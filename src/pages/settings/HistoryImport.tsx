@@ -1,3 +1,4 @@
+import { Loading } from '../../components/ui/Loading'
 import { useId, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -39,7 +40,9 @@ export function HistoryImport() {
   const [accounts, setAccounts] = useState<HistoryAccount[]>([])
   const [preview, setPreview] = useState<Preview | null>(null)
   const [busy, setBusy] = useState(false)
-  if (demo || !canEdit || !state.data) return null
+  if (demo || !canEdit) return null
+  if (state.isPending) return <Loading className="reminder-state" />
+  if (!state.data) return null
   const { history, members, currencies } = state.data
   // a name two recorded accounts share is told apart by its owner, in the template's header and when a sheet is read
   const shared = new Set(history.accounts.map(a => a.name).filter((name, i, all) => all.indexOf(name) !== i))

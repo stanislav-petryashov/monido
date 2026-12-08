@@ -8,7 +8,6 @@ import { MonthCloseView } from '../../src/pages/admin/MonthCloseView'
 import { ParametersView } from '../../src/pages/admin/ParametersView'
 import { UsersView } from '../../src/pages/settings/UsersView'
 import { NotificationsPage } from '../../src/modules/reminders/NotificationsPage'
-import { GoalsScreen } from '../../src/modules/goals/GoalsScreen'
 import { NotifyProvider } from '../../src/components/NotifyProvider'
 import { Catalog } from '../../design/Catalog'
 import { useConfirm } from '../../src/lib/notifyState'
@@ -142,11 +141,6 @@ describe('Records and Settings screens', () => {
       members: [{ rowid: 1, name: 'Robin' }],
     })
     expect(await screenOnly(<DataPage screen={ParametersView} />, () => screen.findByRole('combobox', { name: 'Language' }))).toEqual([])
-  })
-
-  it('Goals records', async () => {
-    stubApi({ goals: [{ rowid: 1, id: 'fire', name: 'FIRE', target: 640000 }] })
-    expect(await screenOnly(<DataPage screen={GoalsScreen} />, () => screen.findByText('FIRE'))).toEqual([])
   })
 
   it('Settings, Family and access', async () => {

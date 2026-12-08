@@ -11,6 +11,9 @@ import { roundTo } from '../domain/fx'
 /** Intl.NumberFormat objects are costly to build and these formatters run per cell: one per language, kind and currency. A code Intl rejects is remembered too (null). */
 const numberFormats = new Map<string, Intl.NumberFormat | null>()
 
+/** Narrow signs that more than one currency writes: the dollars, the yen and the yuan, the Nordic crowns, the pounds */
+const SHARED_SIGNS = ['$', '¥', 'kr', '£']
+
 function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', currency: string, digits = 2): Intl.NumberFormat | null {
   const language = currentLanguage()
   const key = `${language}|${kind}|${currency}|${digits}`
@@ -18,11 +21,15 @@ function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', cur
     // 'negative': a value that rounds to zero is "0", never "−0"
     const compact = { notation: 'compact', maximumFractionDigits: digits, signDisplay: 'negative' } as const
     try {
-      numberFormats.set(key, new Intl.NumberFormat(language,
-        kind === 'whole' ? { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: GROUPING }
-          : kind === 'cents' ? { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: GROUPING }
-          : kind === 'compact' ? { ...compact, style: 'currency', currency, currencyDisplay: 'narrowSymbol' }
-            : compact))
+      const build = (currencyDisplay: 'narrowSymbol' | 'symbol') => new Intl.NumberFormat(language,
+        kind === 'whole' ? { style: 'currency', currency, currencyDisplay, minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: GROUPING }
+          : kind === 'cents' ? { style: 'currency', currency, currencyDisplay, minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: GROUPING }
+          : kind === 'compact' ? { ...compact, style: 'currency', currency, currencyDisplay }
+            : compact)
+      const narrow = build('narrowSymbol')
+      // a sign several currencies share says which one where the language can ('CA$', 'CN¥' beside '$' and '¥')
+      const sign = kind === 'plain-compact' ? undefined : narrow.formatToParts(0).find(part => part.type === 'currency')?.value
+      numberFormats.set(key, sign !== undefined && SHARED_SIGNS.includes(sign) ? build('symbol') : narrow)
     } catch {
       numberFormats.set(key, null)
     }
@@ -32,11 +39,13 @@ function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', cur
 
 /**
  * A whole amount with the currency's sign in the UI language: '$1,235', '−£40', '2 718 $' in Russian.
+ * An amount that is not zero never reads as zero: one that rounds to 0 keeps its cents ('$0.37' left on a loan).
  * A code Intl rejects is written after the number.
  */
 export function fmtCurrency(value: number, currency: string): string {
   if (!Number.isFinite(value)) return '—'
   const rounded = Math.round(value)
+  if (rounded === 0 && roundTo(value, 2) !== 0) return fmtCurrencyCents(value, currency)
   const abs = Math.abs(rounded)
   const format = numberFormat('whole', currency)
   // a code Intl rejects is written after the number

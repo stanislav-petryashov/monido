@@ -119,7 +119,7 @@ export function Assets() {
           {capital && total !== null && (
             <button type="button" className="btn btn--quiet" onClick={() => { const heading = document.getElementById('assets-holdings'); heading?.scrollIntoView?.(); heading?.focus() }}>{t('pages.assets.fullList')}</button>
           )}
-          {!capital && <div className="note">{t('pages.netWorth.empty')}</div>}
+          {!capital && <p className="empty">{t('pages.netWorth.empty')}</p>}
         </div>
         {capital && total !== null && (
           <div>

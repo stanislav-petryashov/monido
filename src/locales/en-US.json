@@ -44,7 +44,8 @@
       "discard": "Discard changes"
     },
     "overQuarter": "over the quarter",
-    "overAll": "since {{month}}"
+    "overAll": "since {{month}}",
+    "showFewer": "Show fewer"
   },
   "auth": {
     "serverDown": "The server is unavailable. Please refresh the page later.",
@@ -273,7 +274,25 @@
       "11": "Nov",
       "12": "Dec"
     },
-    "dayOfYear": "{{month}} {{day}}, {{year}}"
+    "dayOfYear": "{{month}} {{day}}, {{year}}",
+    "monthTo": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "byMonth": "by {{monthTo}} {{year}}",
+    "fromMonth": "from {{monthOf}} {{year}}",
+    "untilMonth": "until {{monthOf}} {{year}}",
+    "inMonthYear": "{{inMonth}} {{year}}"
   },
   "units": {
     "months_one": "{{value}} mo",
@@ -789,6 +808,10 @@
       "setupSkipped": "Finish setting up the app",
       "setupSkippedText": "Set up your language, currency, members and first accounts.",
       "setupCta": "Open the setup",
+      "firstAccounts": "Add your accounts to see your net worth",
+      "firstAccountsText": "Enter each account's balance in “Close month”. Today's figures are fine to start with.",
+      "firstAccountsCta": "Add accounts",
+      "hideOffer": "Don't show again",
       "importHint": "Kept month-end balances in a spreadsheet? <import>Import your history</import> instead of closing every past month by hand.",
       "family": {
         "title": "Family goals and stability",
@@ -958,9 +981,9 @@
           "added": "Category added",
           "saved": "Category saved",
           "deleted": "Category deleted",
-          "deleteTitle": "Delete the category “{{name}}”?",
+          "deleteTitle": "Delete category “{{name}}”?",
           "deleteText": "A category with income or expense lines entered cannot be deleted: remove those lines first.",
-          "newTitle": "Add category",
+          "newTitle": "New category",
           "editTitle": "Edit category",
           "create": "Add"
         },
@@ -968,8 +991,8 @@
           "needCategories": "Add a category first: a breakdown is entered by category",
           "month": "Month",
           "source": "Source",
-          "newTitle": "Add other source",
-          "editTitle": "Edit other source",
+          "newTitle": "New source",
+          "editTitle": "Edit source",
           "newText": "A card or cash that is not an account, for one month. Lines of the same category and currency are not allowed twice.",
           "sourceHint": "A card or cash, as you want to see it in the list",
           "replaceNote": "This source already has lines for the month; they are loaded below. Saving replaces them with what is here.",
@@ -982,7 +1005,7 @@
           "needLine": "Enter at least one amount",
           "saved": "Other source saved",
           "deleted": "Other source deleted",
-          "deleteTitle": "Delete the other source: {{name}}?",
+          "deleteTitle": "Delete source “{{name}}”?",
           "deleteText": "All lines of this source for the month will be removed."
         },
         "manual": {
@@ -1033,7 +1056,7 @@
     },
     "real_estate": {
       "title": "Real estate",
-      "add": "+ Property",
+      "add": "Add property",
       "added": "Property added",
       "saved": "Property saved",
       "deleted": "Property deleted",
@@ -1047,15 +1070,6 @@
     },
     "goals": {
       "title": "Goals",
-      "list": "Goal list",
-      "field": {
-        "target": "Need to save",
-        "current": "Already saved",
-        "target_date": "By month"
-      },
-      "isFire": "This is the financial-independence goal",
-      "add": "+ Goal",
-      "empty": "Add your first goal: “+ Goal”.",
       "todoShort": "Goals are short by {{gap}} a month"
     },
     "health": {
@@ -1159,7 +1173,7 @@
       "saveFailed": "Could not save the schedule",
       "loadFailed": "Could not load the reminder settings",
       "noName": "no name",
-      "unlink": "Unlink",
+      "unlink": "Disconnect",
       "startDay": "From day",
       "hour": "At",
       "timezone": "Time zone",
@@ -1206,7 +1220,7 @@
         "title": "Family password",
         "set": "Set",
         "notSet": "Not set",
-        "change": "Change password…",
+        "change": "Change password",
         "current": "Current password",
         "new": "New password",
         "repeat": "Repeat the new password",
@@ -1221,13 +1235,14 @@
         "check": "Check and save",
         "ready": "Telegram bot: {{username}}",
         "readyNoName": "Telegram bot: connected",
-        "replace": "Replace token…",
+        "replace": "Replace token",
         "disconnect": "Disconnect the bot",
         "disconnectTitle": "Disconnect the Telegram bot?",
         "disconnectText": "Reminders stop, proposals are not delivered and nobody can be invited to Telegram until a bot is connected again.",
         "envNote": "The token is set by <code>TELEGRAM_BOT_TOKEN</code> in the server's <code>.env</code>. Remove that line and restart the server to manage it here.",
         "saved": "Bot connected: {{username}}",
-        "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them."
+        "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them.",
+        "disconnected": "Bot disconnected"
       },
       "switch": {
         "title": "Switch to Telegram sign-in",
@@ -1286,9 +1301,9 @@
     "copied": "Link copied",
     "copyFailed": "Could not copy the link",
     "close": "Close",
-    "deleteTitle": "Delete the account of {{member}}?",
+    "deleteTitle": "Delete the personal access of {{member}}?",
     "deleteText": "The member stays in the family; only the sign-in and the rights are removed.",
-    "deleted": "Account deleted",
+    "deleted": "Personal access deleted",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {
@@ -1315,7 +1330,6 @@
     "noMatchingChanges": "No changes match these filters.",
     "areaNavigation": "Sections",
     "summary": "Summary",
-    "editGoals": "Edit goals",
     "calculationDetails": "About these figures"
   },
   "familyTelegram": {

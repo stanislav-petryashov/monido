@@ -7,11 +7,9 @@
       "saveFailed": "No se ha podido guardar",
       "deleteFailed": "No se ha podido eliminar",
       "actionsOf": "Acciones: {{name}}",
-      "editNamed": "Editar: {{name}}",
       "removeNamed": "Quitar: {{name}}",
       "addTo": "{{label}}: añadir",
-      "addTag": "+ Añadir",
-      "deleteNamed": "Eliminar: {{name}}",
+      "addTag": "Añadir",
       "notNumber": "No es un número: escríbelo, por ejemplo, como 1234,5",
       "toggleSign": "Cambiar el signo",
       "openCalendar": "Abrir el calendario",
@@ -31,7 +29,6 @@
       "monthPassed": "Ese mes ya ha pasado",
       "monthNotFinished": "El mes aún no ha terminado",
       "dateIncomplete": "Completa la fecha: {{pattern}}",
-      "dateUnread": "Hay una fecha sin terminar: complétala como se indica bajo el campo",
       "termUnit": "Años o meses",
       "termYears": "Años",
       "termMonths": "Meses",
@@ -39,7 +36,7 @@
     },
     "field": {
       "name": "Nombre",
-      "member": "Miembro",
+      "member": "Titular",
       "owner": "Titular",
       "type": "Tipo",
       "month": "Mes",
@@ -56,24 +53,21 @@
       "filtered": "Filtrado",
       "noResults": "No hay cuentas que coincidan",
       "outsideResults": "La cuenta seleccionada está fuera de los resultados",
-      "add": "+ Cuenta",
+      "add": "Añadir cuenta",
       "list": "Cuentas",
       "empty": "Aún no hay cuentas",
       "newTitle": "Nueva cuenta",
       "nameHint": "Por ejemplo, Quillmark Bank, Brisaluna",
-      "create": "Crear",
+      "create": "Añadir",
       "editTitle": "Editar cuenta",
       "history": "Historial mensual",
       "editMonth": "Editar {{month}}",
       "notClosed": "sin cerrar: el panel no lo cuenta",
       "noMonths": "Esta cuenta aún no tiene meses. Aparecen cuando se cierra un mes en el asistente",
       "showAll": "Mostrar los {{count}} meses",
-      "showFewer": "Mostrar los últimos {{count}} meses",
       "pick": "Selecciona una cuenta de la lista",
-      "addFirst": "Añade tu primera cuenta: «+ Cuenta».",
-      "firstInWizard": "La primera cuenta se añade en el asistente «Cerrar el mes»",
+      "addFirst": "Añade tu primera cuenta.",
       "memberRequired": "Selecciona un titular",
-      "needFields": "Introduce un nombre, un titular y una moneda",
       "needBalance": "Introduce el saldo: un campo vacío no se guarda como cero",
       "added": "Cuenta añadida",
       "saved": "Cuenta guardada",
@@ -200,18 +194,6 @@
         "history_remove": "Historial eliminado"
       }
     },
-    "table": {
-      "sortBy": "Ordenar por",
-      "originalOrder": "Orden original",
-      "ascending": "Ascendente",
-      "descending": "Descendente",
-      "rowSaved": "Fila guardada",
-      "rowAdded": "Fila añadida",
-      "rowDeleted": "Fila eliminada",
-      "rows_one": "{{count}} fila",
-      "rows_many": "{{count}} filas",
-      "rows_other": "{{count}} filas"
-    },
     "params": {
       "inflation": "Inflación",
       "inflationShown": "Inflación para los cálculos: {{rate}} % anual, en {{currency}}",
@@ -233,7 +215,6 @@
       "backupDownload": "Descargar copia de seguridad",
       "backupRestore": "Cómo restaurar",
       "rates": "Tipos manuales",
-      "ratesNote": "Para una moneda que la descarga automática no cubre, o para usar el tipo de mercado en lugar del oficial. Un tipo se aplica desde su fecha hasta el siguiente de esa moneda.",
       "rateCurrency": "Moneda",
       "ratePerUsd": "Tipo por 1 USD",
       "rateNamed": "Tipo por 1 USD: {{name}}",
@@ -303,7 +284,7 @@
       "start": "Empezar",
       "next": "Siguiente",
       "back": "Atrás",
-      "loadFailed": "No se han podido cargar los datos de este paso.",
+      "loadFailed": "No se han podido cargar los datos de este paso",
       "stateFailed": "No se ha podido leer el estado de la configuración. Prueba a cargarlo de nuevo.",
       "languageFailed": "No se ha podido cambiar el idioma. Comprueba la conexión e inténtalo de nuevo.",
       "retry": "Reintentar",
@@ -335,7 +316,7 @@
         "title": "¿Quién es titular de las cuentas?",
         "text": "Añade los titulares de las cuentas. No tienen que iniciar sesión ni llevar los registros.",
         "needOne": "Añade al menos un titular de cuenta",
-        "name": "Nombre del titular"
+        "name": "Nombre"
       },
       "done": "Configuración terminada",
       "skipped": "Configuración omitida. La encontrarás de nuevo en Ajustes → Datos.",
@@ -394,12 +375,12 @@
       "details": "Qué se elimina y qué se conserva"
     },
     "loans": {
-      "add": "+ Préstamo",
+      "add": "Añadir préstamo",
       "empty": "Aún no hay préstamos",
       "newTitle": "Nuevo préstamo",
       "editTitle": "Editar préstamo",
       "pick": "Selecciona un préstamo de la lista",
-      "addFirst": "Añade tu primer préstamo: «+ Préstamo».",
+      "addFirst": "Añade tu primer préstamo.",
       "added": "Préstamo añadido",
       "saved": "Préstamo guardado",
       "deleted": "Préstamo eliminado",
@@ -525,7 +506,7 @@
         "collateral": "garantía: <link/>",
         "collateralText": "garantía: {{name}}",
         "menu": "Acciones del préstamo",
-        "delete": "Eliminar préstamo…"
+        "delete": "Eliminar préstamo"
       },
       "kpi": {
         "figures": "Cifras del préstamo",
@@ -777,18 +758,11 @@
         "loansFirst": "¿Pagos anticipados o un nuevo préstamo durante la pausa? Introdúcelos primero en «Préstamos».",
         "leftOut": "{{month}} ya contiene entradas que la tabla no admite (ingresos, gastos o transferencias): ciérralo en el asistente.",
         "close": "Cerrar {{months}}",
-        "then": "luego {{month}} en el asistente",
-        "back": "Volver al asistente"
+        "then": "luego {{month}} en el asistente"
       }
     },
     "goals": {
-      "currentNote": "Lo ya ahorrado es el capital apartado para este objetivo, introducido a mano. No se actualiza desde el patrimonio neto; mantenlo al día para el progreso y las previsiones. Lo apartado en las cuentas y el progreso de los objetivos no se actualizan entre sí.",
-      "newTitle": "Nuevo objetivo",
-      "editTitle": "Editar objetivo",
-      "editing": "Editando",
-      "progress": "Progreso del ahorro",
-      "reached": "Objetivo cubierto",
-      "remaining": "Falta por ahorrar: {{amount}}"
+      "newTitle": "Nuevo objetivo"
     },
     "general": {
       "trackFlows": "Registrar ingresos y gastos al cerrar el mes",
@@ -928,9 +902,8 @@
           "incomeOnly": "solo ingresos"
         },
         "categories": {
-          "showAll": "Mostrar todas las categorías ({{count}})",
+          "showAll": "Mostrar las {{count}} categorías",
           "protected": "Sistema · de préstamos",
-          "collapse": "Contraer categorías",
           "direction": "Dirección",
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",
@@ -980,7 +953,7 @@
           "headDone": "todo está repartido",
           "loansAuto": "se reparten solos",
           "noMovement": "Sin movimientos {{month}}: {{names}}.",
-          "addSource": "+ Otro origen",
+          "addSource": "Añadir otro origen",
           "editorNote": "Los totales de las cuentas no cambian aquí: vienen de Cerrar el mes. Intro guarda, Esc cancela."
         }
       },
@@ -1011,7 +984,7 @@
       "noValuations": "Sin tasaciones",
       "noOwner": "Sin titular",
       "pick": "Selecciona un inmueble de la lista",
-      "addFirst": "Añade tu primer inmueble: «+ Inmueble».",
+      "addFirst": "Añade tu primer inmueble.",
       "deleteText": "Se eliminarán todas sus tasaciones.",
       "deleteTitle": "¿Eliminar el inmueble «{{name}}»?",
       "list": "Inmuebles",
@@ -1030,7 +1003,7 @@
       "menuEdit": "Editar inmueble",
       "menuLoan": "Préstamo: {{name}}",
       "menuLink": "Vincular una hipoteca: en el formulario del préstamo, en Préstamos",
-      "menuDelete": "Eliminar inmueble…",
+      "menuDelete": "Eliminar inmueble",
       "enter": "Introducir la tasación de {{year}}",
       "kpi": {
         "figures": "El inmueble en cifras",
@@ -1104,7 +1077,6 @@
         "change": "frente a la tasación de {{year}}: {{change}} {{pct}}",
         "since": "desde la compra {{change}}"
       },
-      "saveValuation": "Guardar tasación",
       "changesAll_one": "Cambia la tasación del inmueble",
       "changesAll_many": "Cambia a la vez las {{count}} tasaciones del inmueble",
       "changesAll_other": "Cambia a la vez las {{count}} tasaciones del inmueble",
@@ -1198,8 +1170,8 @@
   "family": {
     "membersHint": "Titulares de cuentas y sus ajustes personales. El acceso a la web es opcional.",
     "pending": "Invitación creada",
-    "disableAccess": "Desactivar el acceso personal",
-    "deleteTitle": "¿Eliminar a {{name}}?",
+    "disableAccess": "Eliminar el acceso personal",
+    "deleteTitle": "¿Eliminar al miembro «{{name}}»?",
     "deleteHint": "Solo se puede eliminar a un miembro sin cuentas ni otros datos financieros.",
     "deleteMember": "Eliminar miembro",
     "preferences": {
@@ -1234,12 +1206,14 @@
       "hint": "Invita al miembro a vincular su cuenta en {{provider}}: debe iniciar sesión allí una vez y, a partir de entonces, utilizarla para acceder.",
       "invite": "Invitar a vincular {{provider}}",
       "inviteHint": "Envía este enlace a {{member}}. Funciona una vez y caduca el {{date}}.",
-      "unlink": "Desvincular {{provider}}",
-      "unlinkTitle": "¿Desvincular la cuenta de {{member}} en {{provider}}?",
+      "unlink": "Desconectar {{provider}}",
+      "unlinkTitle": "¿Desconectar a {{member}} de {{provider}}?",
       "unlinkText": "{{member}} ya no puede iniciar sesión a través de {{provider}}, y sus conexiones con Claude finalizan hasta que vuelva a recibir una invitación.",
-      "unlinkConfirm": "Desvincular",
+      "unlinkConfirm": "Desconectar",
       "unlinked": "Cuenta desvinculada"
-    }
+    },
+    "newTitle": "Nuevo miembro",
+    "chatDisconnected": "Chat desconectado"
   },
   "users": {
     "signIn": {

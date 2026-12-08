@@ -5,7 +5,7 @@ import { ESLint } from 'eslint'
 // programs would otherwise retain a previous snippet's types.
 beforeEach(() => { vi.stubEnv('TSESTREE_SINGLE_RUN', 'false') })
 // the typed rules load the program of the whole tree: on a cold CI runner one probe outlasted the 5 s default
-vi.setConfig({ testTimeout: 30_000 })
+vi.setConfig({ testTimeout: 90_000 })
 
 const NODE_CODE = 'export const port = process.env.PORT\n'
 

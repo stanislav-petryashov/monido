@@ -1,5 +1,5 @@
 import { fmtCompact, fmtCompactCurrency } from '../../lib/formatters'
-import type { ToastApi } from '../../lib/notifyState'
+import { focusInvalid } from './ui/focusInvalid'
 import { hasUnreadDate } from './dateMask'
 
 /**
@@ -34,11 +34,10 @@ export function amountsInvalid(data: Record<string, unknown>, keys: readonly str
   return keys.some(k => typeof data[k] === 'string' && parseAmount(data[k]).invalid)
 }
 
-/** False, with the notification, when an amount (`amountsBad`) or a date of the form cannot be read: such a form is not saved */
-export function readable(data: Record<string, unknown>, amountsBad: boolean, toast: ToastApi, t: (key: string) => string): boolean {
-  if (amountsBad) toast.error(t('data.common.saveFailed'), t('data.common.notNumber'))
-  else if (hasUnreadDate(data)) toast.error(t('data.common.saveFailed'), t('data.common.dateUnread'))
-  else return true
+/** False when an amount (`amountsBad`) or a date of the form cannot be read: such a form is not saved, and the focus goes to the field, which says why */
+export function readable(data: Record<string, unknown>, amountsBad: boolean): boolean {
+  if (!amountsBad && !hasUnreadDate(data)) return true
+  focusInvalid()
   return false
 }
 

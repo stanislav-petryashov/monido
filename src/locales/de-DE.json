@@ -44,7 +44,8 @@
       "discard": "Änderungen verwerfen"
     },
     "overQuarter": "im Quartal",
-    "overAll": "seit {{month}}"
+    "overAll": "seit {{month}}",
+    "showFewer": "Weniger anzeigen"
   },
   "auth": {
     "serverDown": "Der Server ist nicht verfügbar. Laden Sie die Seite später neu.",
@@ -958,9 +959,9 @@
           "added": "Kategorie hinzugefügt",
           "saved": "Kategorie gespeichert",
           "deleted": "Kategorie gelöscht",
-          "deleteTitle": "Die Kategorie „{{name}}“ löschen?",
+          "deleteTitle": "Kategorie „{{name}}“ löschen?",
           "deleteText": "Eine Kategorie mit eingetragenen Einnahmen- oder Ausgabenzeilen lässt sich nicht löschen: Entfernen Sie diese Zeilen zuerst.",
-          "newTitle": "Kategorie hinzufügen",
+          "newTitle": "Neue Kategorie",
           "editTitle": "Kategorie bearbeiten",
           "create": "Hinzufügen"
         },
@@ -968,8 +969,8 @@
           "needCategories": "Fügen Sie zuerst eine Kategorie hinzu: Eine Aufschlüsselung wird nach Kategorie eingegeben",
           "month": "Monat",
           "source": "Quelle",
-          "newTitle": "Andere Quelle hinzufügen",
-          "editTitle": "Andere Quelle bearbeiten",
+          "newTitle": "Neue Quelle",
+          "editTitle": "Quelle bearbeiten",
           "newText": "Eine Karte oder Bargeld, das kein Konto ist, für einen Monat. Zeilen mit gleicher Kategorie und Währung sind nicht zweimal erlaubt.",
           "sourceHint": "Eine Karte oder Bargeld, so wie Sie es in der Liste sehen möchten",
           "replaceNote": "Diese Quelle hat bereits Zeilen für den Monat; sie sind unten geladen. Beim Speichern werden sie durch die Angaben hier ersetzt.",
@@ -982,7 +983,7 @@
           "needLine": "Geben Sie mindestens einen Betrag ein",
           "saved": "Andere Quelle gespeichert",
           "deleted": "Andere Quelle gelöscht",
-          "deleteTitle": "Die andere Quelle löschen: {{name}}?",
+          "deleteTitle": "Quelle „{{name}}“ löschen?",
           "deleteText": "Alle Zeilen dieser Quelle für den Monat werden entfernt."
         },
         "manual": {
@@ -1033,7 +1034,7 @@
     },
     "real_estate": {
       "title": "Immobilien",
-      "add": "+ Immobilie",
+      "add": "Immobilie hinzufügen",
       "added": "Immobilie hinzugefügt",
       "saved": "Immobilie gespeichert",
       "deleted": "Immobilie gelöscht",
@@ -1047,15 +1048,6 @@
     },
     "goals": {
       "title": "Ziele",
-      "list": "Liste der Ziele",
-      "field": {
-        "target": "Zu sparen",
-        "current": "Bereits gespart",
-        "target_date": "Bis Monat"
-      },
-      "isFire": "Dies ist das Ziel der finanziellen Unabhängigkeit",
-      "add": "+ Ziel",
-      "empty": "Legen Sie Ihr erstes Ziel an: „+ Ziel“.",
       "todoShort": "Den Zielen fehlen {{gap}} pro Monat"
     },
     "health": {
@@ -1159,7 +1151,7 @@
       "saveFailed": "Zeitplan konnte nicht gespeichert werden",
       "loadFailed": "Erinnerungseinstellungen konnten nicht geladen werden",
       "noName": "kein Name",
-      "unlink": "Verknüpfung lösen",
+      "unlink": "Trennen",
       "startDay": "Ab Tag",
       "hour": "Um",
       "timezone": "Zeitzone",
@@ -1205,7 +1197,7 @@
         "title": "Familienpasswort",
         "set": "Festgelegt",
         "notSet": "Nicht festgelegt",
-        "change": "Passwort ändern…",
+        "change": "Passwort ändern",
         "current": "Aktuelles Passwort",
         "new": "Neues Passwort",
         "repeat": "Neues Passwort wiederholen",
@@ -1220,13 +1212,14 @@
         "check": "Prüfen und speichern",
         "ready": "Telegram-Bot: {{username}}",
         "readyNoName": "Telegram-Bot: verbunden",
-        "replace": "Token ersetzen…",
+        "replace": "Token ersetzen",
         "disconnect": "Bot trennen",
         "disconnectTitle": "Den Telegram-Bot trennen?",
         "disconnectText": "Erinnerungen enden, Vorschläge werden nicht zugestellt, und niemand kann zu Telegram eingeladen werden, bis wieder ein Bot verbunden ist.",
         "envNote": "Das Token ist über <code>TELEGRAM_BOT_TOKEN</code> in der <code>.env</code> des Servers gesetzt. Entfernen Sie diese Zeile und starten Sie den Server neu, um es hier zu verwalten.",
         "saved": "Bot verbunden: {{username}}",
-        "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben."
+        "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben.",
+        "disconnected": "Bot getrennt"
       },
       "switch": {
         "title": "Zur Telegram-Anmeldung wechseln",
@@ -1286,9 +1279,9 @@
     "copied": "Link kopiert",
     "copyFailed": "Der Link konnte nicht kopiert werden",
     "close": "Schließen",
-    "deleteTitle": "Das Benutzerkonto von {{member}} löschen?",
+    "deleteTitle": "Den persönlichen Zugang von {{member}} löschen?",
     "deleteText": "Das Mitglied bleibt in der Familie; nur die Anmeldung und die Rechte werden entfernt.",
-    "deleted": "Benutzerkonto gelöscht",
+    "deleted": "Persönlicher Zugang gelöscht",
     "rightLabel": "{{right}}: {{member}}"
   },
   "financialQuestions": {
@@ -1315,7 +1308,6 @@
     "noMatchingChanges": "Keine Änderungen passen zu diesen Filtern.",
     "areaNavigation": "Bereiche",
     "summary": "Übersicht",
-    "editGoals": "Ziele bearbeiten",
     "calculationDetails": "Über diese Zahlen"
   },
   "familyTelegram": {

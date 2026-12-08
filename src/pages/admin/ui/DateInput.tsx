@@ -16,6 +16,8 @@ interface DateInputProps {
   hint?: ReactNode
   autoFocus?: boolean
   requiredMessage?: string
+  /** A refusal of a date that reads (it contradicts another record): shown at once, until the date changes */
+  invalidMessage?: string
   submitted?: boolean
   /** What Field clones in: the caption and the description of the control */
   'aria-labelledby'?: string
@@ -28,10 +30,10 @@ interface DateInputProps {
  * or — once the field is left, or Enter is pressed on it — what is wrong. Enter on such a date saves nothing. Where the
  * browser can open its date picker, a calendar button does.
  */
-export function DateInput({ label, value, onChange, hint, autoFocus, requiredMessage, submitted = false, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: DateInputProps) {
+export function DateInput({ label, value, onChange, hint, autoFocus, requiredMessage, invalidMessage, submitted = false, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: DateInputProps) {
   const { t } = useTranslation()
   const { locale, ref, text, read, unread, problem, onChange: onInput, complete, set } = useDateText(value, onChange, 'dmy', iso => iso)
-  const { field, error } = useFieldError(problem !== null || (submitted && !!requiredMessage && (!value || unread)), problem ? dateProblem(problem, 'dmy', locale) : unread ? dateProblem('incomplete', 'dmy', locale) : requiredMessage ?? '', undefined, submitted)
+  const { field, error } = useFieldError(problem !== null || !!invalidMessage || (submitted && !!requiredMessage && (!value || unread)), problem ? dateProblem(problem, 'dmy', locale) : unread ? dateProblem('incomplete', 'dmy', locale) : invalidMessage || (requiredMessage ?? ''), undefined, submitted || !!invalidMessage)
   const leave = () => { field.onBlur(); complete() }
   const picker = useRef<HTMLInputElement>(null)
   const [pickerFailed, setPickerFailed] = useState(false)

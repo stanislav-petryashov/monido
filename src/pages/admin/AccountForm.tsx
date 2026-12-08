@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFamilyCurrency } from '../../lib/familySettings'
@@ -47,7 +48,7 @@ export function AccountFields({ values, onChange, members, currencies, nameHint,
   return (
     <div ref={root} style={{ display: 'contents' }}>
       <Field label={t('data.field.name')} hint={<>{error || nameHint}</>}>
-        <input aria-invalid={field['aria-invalid']} onBlur={field.onBlur} className="admin-input" list={namesId} value={values.name} autoFocus={autoFocusName} onChange={e => onChange({ name: e.target.value })} />
+        <input aria-invalid={field['aria-invalid']} onBlur={field.onBlur} className="admin-input" maxLength={NAME_MAX} list={namesId} value={values.name} autoFocus={autoFocusName} onChange={e => onChange({ name: e.target.value })} />
       </Field>
       <ListField invalid={invalidFields.includes('member')} message={t('data.accounts.memberRequired')} submitted={validationAttempt > 0} label={t('data.field.member')} items={members} value={values.member} onChange={member => onChange({ member })} />
       <ListField invalid={invalidFields.includes('currency')} message={t('data.close.currencyRequired')} submitted={validationAttempt > 0} label={t('common.currency')} items={currencies} value={values.currency} onChange={currency => onChange({ currency })} />

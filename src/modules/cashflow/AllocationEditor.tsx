@@ -107,10 +107,10 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
   if (offered.length === 0) {
     return (
       <div id={id} className="allocation" role="group" aria-label={t(`${P}.label`, { account })}>
-        <p className="note">{t(`${P}.noCategories`)}</p>
+        <p className="empty">{t(`${P}.noCategories`)}</p>
         <div className="form-actions form-actions--start">
           {missing.length > 0 && (
-            <button type="button" className="btn btn--ghost" disabled={adding} onClick={() => void addStandard()}>{t('modules.cashflow.spending.categories.addStandard')}</button>
+            <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t('modules.cashflow.spending.categories.addStandard')}</button>
           )}
         </div>
         <p className="note"><Trans i18nKey={`${P}.custom`} components={{ records: <Link to={RECORDS_PATH} className="link-accent" /> }} /></p>
@@ -167,12 +167,12 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             {(free.length > 0 || missingUsual.length > 0) && (
               <div className="form-actions form-actions--start">
                 {missingUsual.length > 0 && (
-                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, ...missingUsual.map(u => lineOf(u.categoryId, amountText(u.amount)))])}>
+                  <button type="button" className="btn btn--primary" onClick={() => update([...lines, ...missingUsual.map(u => lineOf(u.categoryId, amountText(u.amount)))])}>
                     {t(`${P}.addUsual`, { lines: usualText })}
                   </button>
                 )}
                 {free.length > 0 && (
-                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, lineOf(free[0].id, '')])}>
+                  <button type="button" className="btn btn--primary" onClick={() => update([...lines, lineOf(free[0].id, '')])}>
                     {t(direction === 'income' ? `${P}.addIncome` : `${P}.addExpense`)}
                   </button>
                 )}

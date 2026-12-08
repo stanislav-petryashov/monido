@@ -6,7 +6,7 @@ import { useChartFrame } from '../../components/charts/useChartFrame'
 import { monthsBetween, shiftMonth } from '../../domain/dates'
 import { fireReturnRange, fireValues } from '../../domain/goals'
 import type { FireSummary } from '../../domain/types'
-import { fmtCompact, fmtDate, fmtDayNumeric, fmtMonthNumeric } from '../../lib/formatters'
+import { fmtCompact, fmtDate, fmtDayNumeric, fmtMonthYear } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { deadlineOf, returnPct } from './text'
 import type { GoalLine } from './view'
@@ -94,7 +94,7 @@ export function AccumulationChart({ line, fire, month, today, currency, known, f
   const late = known && a.status !== 'on_track' && a.status !== 'done' && held !== null && months > 0
   const rate = returnPct(annualReturn)
   // a reached goal is reached in every strategy
-  const monthOrNever = (n: number | null) => (fire?.reached ? t('goalsPage.status.done') : n === null ? t('goalsPage.chart.never') : fmtMonthNumeric(shiftMonth(month, n)))
+  const monthOrNever = (n: number | null) => (fire?.reached ? t('goalsPage.status.done') : n === null ? t('goalsPage.chart.never') : fmtMonthYear(shiftMonth(month, n)))
 
   return (
     <section className="card gl-card" aria-labelledby={titleId}>
@@ -116,7 +116,7 @@ export function AccumulationChart({ line, fire, month, today, currency, known, f
         {months > 0 && (
           <>
             <line className="gl-chart__deadline" x1={xd} x2={xd} y1={TOP} y2={B} />
-            <text className="gl-chart__a" x={xd} y={TOP - 8} textAnchor="middle">{t('goalsPage.chart.deadline', { month: fmtMonthNumeric(deadline) })}</text>
+            <text className="gl-chart__a" x={xd} y={TOP - 8} textAnchor="middle">{t('goalsPage.chart.deadline', { month: fmtMonthYear(deadline) })}</text>
             {(!series) && <path className="gl-chart__pace" d={`M${X(0)} ${Y(current)} L${xd} ${Y(target)}`} />}
           </>
         )}
@@ -137,7 +137,7 @@ export function AccumulationChart({ line, fire, month, today, currency, known, f
         {reachN !== null && a.status !== 'done' && (
           <>
             <circle className="gl-chart__dot" cx={X(reachN)} cy={Y(target)} r={4.5} />
-            <text className="gl-chart__vl" x={Math.min(X(reachN), W - R - 24)} y={Y(target) - 10} textAnchor="middle">{fmtMonthNumeric(shiftMonth(month, reachN))}</text>
+            <text className="gl-chart__vl" x={Math.min(X(reachN), W - R - 24)} y={Y(target) - 10} textAnchor="middle">{fmtMonthYear(shiftMonth(month, reachN))}</text>
           </>
         )}
         <line className="gl-chart__today" x1={X(0)} x2={X(0)} y1={TOP} y2={B} />
@@ -154,7 +154,7 @@ export function AccumulationChart({ line, fire, month, today, currency, known, f
             {plan && <span><i className="gl-key__plan" />{t('goalsPage.chart.keyPlan')}</span>}
             {months > 0 && <span><i className="gl-key__pace" />{line.isFire
               ? t('goalsPage.chart.keyOnTime')
-              : t('goalsPage.chart.keyPace', { month: fmtMonthNumeric(deadline), amount: money(a.requiredMonthlyBase) })}</span>}
+              : t('goalsPage.chart.keyPace', { month: deadline, amount: money(a.requiredMonthlyBase) })}</span>}
           </>
         )}
         <span><i className="gl-key__target" />{t('goalsPage.chart.keyTarget', { amount: money(target) })}</span>

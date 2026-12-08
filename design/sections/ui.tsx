@@ -15,6 +15,7 @@ import { SectionLabel } from '../../src/components/ui/SectionLabel'
 import { SegmentedBar } from '../../src/components/ui/SegmentedBar'
 import { PageSkeleton, Skeleton } from '../../src/components/ui/Skeleton'
 import type { DesignEntry } from '../registry'
+import { ShowAll } from '../../src/components/ui/ShowAll'
 import { ConfirmSample, DialogSample, PasswordSample, OwnerPillsSample, PillsSample, RadioMenuSample, SwitchSample, ToastSample } from '../samples'
 
 const MEMBERS = ['Alex', 'Sam']
@@ -25,7 +26,7 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'default', render: () => <Card><p>A block of content.</p></Card> },
     { label: 'plain', render: () => <Card plain><p>Without its padding.</p></Card> },
   ] },
-  { name: 'Chip', use: 'A status only (on track, overdue); not a tag, a filter or a count.', kind: 'component', from: ui('Chip.tsx'), owner: 'src/styles/tokens.css', variants:
+  { name: 'Chip', use: 'A status only (the state of a proposal, of sign-in, a journal operation); not a tag, a filter or a count. The assessment of a goal or a health metric is coloured text, not a chip.', kind: 'component', from: ui('Chip.tsx'), owner: 'src/styles/tokens.css', variants:
     (['secondary', 'success', 'warning', 'error', 'info', 'primary'] as const).map(color => ({ label: color, render: () => <Chip color={color}>{color}</Chip> })) },
   { name: 'Avatar', use: 'An icon on a tinted square tile; for a person use OwnerAvatar.', kind: 'component', from: ui('Avatar.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'sm', render: () => <Avatar icon={IconHome} color="info" size="sm" /> },
@@ -63,7 +64,11 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'owners', render: () => <OwnerPillsSample /> },
     { label: 'with a disabled pill', render: () => <PillsSample withDisabled /> },
   ] },
-  { name: 'Switch', use: 'An on/off setting that applies at once; not a choice that needs Save.', kind: 'component', from: ui('Switch.tsx'), owner: 'src/styles/tokens.css', variants: [
+  { name: 'ShowAll', use: 'Under a truncated list: "Show all N <things>" / "Show fewer"; a section that folds is a Disclosure.', kind: 'component', from: ui('ShowAll.tsx'), owner: 'src/styles/tokens.css', variants: [
+    { label: 'collapsed', render: () => <ShowAll expanded={false} onToggle={() => {}} controls="sample-list" label="Show all 24 months" /> },
+    { label: 'expanded', render: () => <ShowAll expanded onToggle={() => {}} controls="sample-list" label="Show all 24 months" /> },
+  ] },
+  { name: 'Switch', use: 'Every yes/no: a setting that applies at once and a yes/no field of a form saved by its button alike; a checkbox is drawn only as the setup choice card (.setup-choice).', kind: 'component', from: ui('Switch.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'default', render: () => <SwitchSample /> },
     { label: 'disabled', render: () => <SwitchSample disabled /> },
   ] },

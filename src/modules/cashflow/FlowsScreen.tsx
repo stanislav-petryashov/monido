@@ -1,21 +1,24 @@
 // The "Categories" screen under Income and expenses: every account's month split by category (BreakdownBlock) first, the
 // categories (income and expense) under it. Everything goes through /api/spending (the only write path of
 // these tables); the data is the one query ['admin', 'spending'].
+import { ShowAll } from '../../components/ui/ShowAll'
+import { NAME_MAX } from '../../domain/names'
 import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
 import { ApiError, apiSend } from '../../lib/api'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { useCan } from '../../lib/rights'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
+import { Switch } from '../../components/ui/Switch'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
 import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { OptionPicker } from '../../pages/admin/ui/OptionPicker'
 import { RowMenu } from '../../pages/admin/ui/RowMenu'
-import { Select } from '../../pages/admin/ui/Select'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { BreakdownBlock } from './BreakdownBlock'
 import { SPENDING_BASE, spendingQuery, useCategoryTitle, useSpendingLists, useSpendingWrite, useStandardCategories } from './spendingWrites'
@@ -25,7 +28,6 @@ import '../../styles/categories.css'
 const P = 'modules.cashflow.spending'
 const F = 'modules.cashflow.flows'
 
-const NAME_LIMIT = 60
 const DIRECTIONS: CategoryDirection[] = ['expense', 'income']
 
 /** What the category dialog hands back; the server reads `kind` for an expense, `flow` and `oneOff` for an income */
@@ -33,7 +35,6 @@ interface CategoryForm { name: string; direction: CategoryDirection; kind: 'mand
 
 export function FlowsScreen() {
   const { t } = useTranslation()
-  const toast = useToast()
   const confirm = useConfirm()
   const send = useSpendingWrite()
   const canEdit = useCan('edit')
@@ -53,7 +54,8 @@ export function FlowsScreen() {
   async function saveCategory(target: 'add' | SpendingCategory, form: CategoryForm, onDuplicate: () => void): Promise<boolean> {
     const handled = (e: unknown) => { if (e instanceof ApiError && e.code === 'category_exists') { onDuplicate(); return true }; return false }
     const name = form.name.trim()
-    if (!name) { toast.error(t('data.common.saveFailed'), t(`${P}.categories.needName`)); return false }
+    // the window has said the name is missing
+    if (!name) return false
     const income = form.direction === 'income'
     if (target === 'add') {
       const body = income ? { name, flow: form.flow, ...(form.oneOff ? { oneOff: true } : {}) } : { name, kind: form.kind }
@@ -83,10 +85,11 @@ export function FlowsScreen() {
       <ViewOnlyNote right="edit" />
 
       {/* the recurring job first: each month's accounts split by category; the catalog under it */}
+      {!data && spending.isPending && <Loading className="empty" />}
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
-      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--ghost" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
-        {categories.length === 0 ? <p className="note">{t(`${P}.categories.empty`)}</p> : (
+      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
+        {categories.length === 0 ? <p className="empty">{t(`${P}.categories.empty`)}</p> : (
           <div id={catalogId} className={`category-catalog${catalogExpanded ? ' category-catalog--expanded' : ''}`} role="group" aria-label={t(`${P}.categories.title`)}>
             {DIRECTIONS.filter(direction => categories.some(c => directionOf(c.flow) === direction)).map(direction => {
               const group = categories.filter(c => directionOf(c.flow) === direction)
@@ -108,11 +111,11 @@ export function FlowsScreen() {
             )})}
           </div>
         )}
-        {categories.length > 0 && <button type="button" className="category-catalog__toggle" aria-expanded={catalogExpanded} aria-controls={catalogId} onClick={() => setCatalogExpanded(value => !value)}>{t(catalogExpanded ? `${F}.categories.collapse` : `${F}.categories.showAll`, { count: categories.length })}</button>}
+        {categories.length > 0 && <ShowAll className="category-catalog__toggle" expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
         <div className="category-catalog__tools" hidden={!catalogExpanded && categories.length > 0}>
         {canEdit && data && missing.length > 0 && (
           <div className="form-actions form-actions--start">
-            <button type="button" className="btn btn--ghost" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
+            <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
           </div>
         )}
         </div>
@@ -170,7 +173,7 @@ function CategoryDialog({ target, onSave, onCancel }: {
       description={adding ? undefined : t(`${F}.categories.fixedHint`)} onSubmit={submit} onCancel={onCancel} beforeCancel={dirty ? confirmDiscard : undefined}>
       <div className="form-stack">
         <Field label={t('data.field.name')} error={nameError}>
-          <input ref={nameRef} aria-invalid={!!nameError || undefined} className="admin-input" maxLength={NAME_LIMIT} value={form.name} onChange={e => { setDuplicate(false); patch({ name: e.target.value }) }} />
+          <input ref={nameRef} aria-invalid={!!nameError || undefined} className="admin-input" maxLength={NAME_MAX} value={form.name} onChange={e => { setDuplicate(false); patch({ name: e.target.value }) }} />
         </Field>
         <Field label={t(`${F}.categories.direction`)} group>
           <OptionPicker<CategoryDirection> options={[{ value: 'expense', label: t(`${F}.direction.expense`) }, { value: 'income', label: t(`${F}.direction.income`) }]}
@@ -178,26 +181,22 @@ function CategoryDialog({ target, onSave, onCancel }: {
         </Field>
         {income ? (
           <>
-            <Field label={t(`${F}.categories.incomeKind`)} hint={t(`${F}.categories.incomeKindHint`)}>
-              <Select value={form.flow} disabled={!adding} onChange={e => patch({ flow: e.target.value as CategoryForm['flow'] })}>
-                <option value="active">{t(`${F}.kind.active`)}</option>
-                <option value="passive">{t(`${F}.kind.passive`)}</option>
-              </Select>
+            <Field label={t(`${F}.categories.incomeKind`)} hint={t(`${F}.categories.incomeKindHint`)} group>
+              <OptionPicker<CategoryForm['flow']> options={[{ value: 'active', label: t(`${F}.kind.active`) }, { value: 'passive', label: t(`${F}.kind.passive`) }]}
+                value={form.flow} disabled={!adding} onChange={flow => patch({ flow })} />
             </Field>
             <div>
               <label className="switch-field">
-                <input type="checkbox" className="admin-cb" checked={form.oneOff} onChange={e => patch({ oneOff: e.target.checked })} />
-                {t(`${F}.categories.oneOffLabel`)}
+                <Switch checked={form.oneOff} label={t(`${F}.categories.oneOffLabel`)} onChange={oneOff => patch({ oneOff })} />
+                <span>{t(`${F}.categories.oneOffLabel`)}</span>
               </label>
               <p className="field__hint">{t(`${F}.categories.oneOffHint`)}</p>
             </div>
           </>
         ) : (
-          <Field label={t(`${P}.categories.kind`)} hint={t(`${P}.categories.kindHint`)}>
-            <Select value={form.kind} onChange={e => patch({ kind: e.target.value as CategoryForm['kind'] })}>
-              <option value="mandatory">{t(`${P}.kind.mandatory`)}</option>
-              <option value="optional">{t(`${P}.kind.optional`)}</option>
-            </Select>
+          <Field label={t(`${P}.categories.kind`)} hint={t(`${P}.categories.kindHint`)} group>
+            <OptionPicker<CategoryForm['kind']> options={[{ value: 'mandatory', label: t(`${P}.kind.mandatory`) }, { value: 'optional', label: t(`${P}.kind.optional`) }]}
+              value={form.kind} onChange={kind => patch({ kind })} />
           </Field>
         )}
       </div>

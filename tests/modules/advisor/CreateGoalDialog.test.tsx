@@ -14,8 +14,8 @@ afterEach(() => { vi.useRealTimers() })
 
 /** The Create goal form: it opens once the goals it picks a free key among have loaded, Cancel working from the start */
 const goalForm = async () => {
-  const dialog = await screen.findByRole('dialog', { name: 'Create a goal' })
-  await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Create' })).toBeEnabled())
+  const dialog = await screen.findByRole('dialog', { name: 'New goal' })
+  await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Add' })).toBeEnabled())
   return dialog
 }
 
@@ -42,12 +42,12 @@ describe('Advisor page: Create goal', () => {
     expect(dialog).toHaveTextContent('Choose “Create” to save the goal')
     expect(within(dialog).getByRole('textbox', { name: 'Name' })).toHaveValue('New kitchen')
     expect(within(dialog).getByRole('textbox', { name: /^Amount/ })).toHaveValue('12,000')
-    expect(within(dialog).getByRole('combobox', { name: 'Currency' })).toHaveValue('EUR')
+    expect(within(dialog).getByRole('radio', { name: 'EUR' })).toBeChecked()
     expect(within(dialog).getByRole('textbox', { name: 'Target month' })).toHaveValue('06/2032')
     // nothing is written before the press
     expect(calls).toEqual([])
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount/ }), { target: { value: '13000' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toEqual([
       // the key is free among the goals: the name's slug is taken
       { url: '/api/admin/goals', method: 'POST', body: { id: 'new-kitchen-2', name: 'New kitchen', target: 13000, current: 0, target_date: '2032-06-30', currency: 'EUR', emoji: null } },
@@ -70,7 +70,7 @@ describe('Advisor page: Create goal', () => {
     vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => (String(input) === '/api/advisor/proposals' && !init?.method
       ? json(pageOf([{ ...acceptedGoal(), goal: { id: 'kitchen', deleted: false } }]))
       : council(input, init)))
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByText('The proposal is already linked to a goal')).toBeInTheDocument()
     expect(calls).toEqual([])
   })
@@ -85,7 +85,7 @@ describe('Advisor page: Create goal', () => {
     })
     renderAdmin(<ProposalsSection />)
     fireEvent.click(within(await openKitchen()).getByRole('button', { name: 'Create goal' }))
-    fireEvent.click(within(await goalForm()).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(await goalForm()).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls.map(c => `${c.method} ${c.url}`)).toEqual(['POST /api/admin/goals', 'PUT /api/advisor/proposals/5/goal', 'DELETE /api/admin/goals/2']))
   })
 
@@ -102,7 +102,7 @@ describe('Advisor page: Create goal', () => {
     const kitchen = await openKitchen()
     expect(within(kitchen).getByText('The goal is not created yet')).toBeInTheDocument()
     fireEvent.click(within(kitchen).getByRole('button', { name: 'Create goal' }))
-    fireEvent.click(within(await goalForm()).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(await goalForm()).getByRole('button', { name: 'Add' }))
     expect(await screen.findByText('The goal is created, but could not be linked to the proposal')).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     linkFails = false
@@ -154,7 +154,7 @@ describe('Advisor page: Create goal', () => {
     const dialog = await goalForm()
     expect(within(dialog).getByRole('textbox', { name: 'Name' })).toHaveValue('A new kitchen')
     expect(within(dialog).getByRole('textbox', { name: 'Target month' })).toHaveValue('03/2032')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByText('Could not create the goal')).toBeInTheDocument()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(calls.map(c => c.url)).toEqual(['/api/admin/goals'])
@@ -166,7 +166,7 @@ describe('Advisor page: Create goal', () => {
     fireEvent.click(within(await openKitchen()).getByRole('button', { name: 'Create goal' }))
     const dialog = await goalForm()
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: '  ' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByText('Give the goal a name')).toBeInTheDocument()
     expect(calls).toEqual([])
   })
@@ -204,7 +204,7 @@ it('failed goal read prevents creation until retry succeeds', async () => {
   const kitchen = await openKitchen()
   fireEvent.click(within(kitchen).getByRole('button', { name: 'Create goal' }))
   expect(await within(kitchen).findByRole('button', { name: 'Retry' })).toBeInTheDocument()
-  expect(screen.queryByRole('dialog', { name: 'Create a goal' })).toBeNull()
+  expect(screen.queryByRole('dialog', { name: 'New goal' })).toBeNull()
   expect(calls).toEqual([])
   fail = false
   fireEvent.click(within(kitchen).getByRole('button', { name: 'Retry' }))

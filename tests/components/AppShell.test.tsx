@@ -7,6 +7,7 @@ import { setAuth, resetAuth } from '../../src/lib/authState'
 import { jsonResponse } from '../helpers/http'
 import { renderWithSnapshot, testClient } from '../helpers/render'
 import { makeSnapshot } from '../helpers/snapshot'
+import { headerAction } from '../helpers/adminScreens'
 
 // route titles belong to the route table (and to the modules); the tests read them from there
 const title = (path: string) => t(path === '/settings/general' ? 'ux.settingsGeneral' : routesFor({ demo: false }).find(r => r.path === path)!.title)
@@ -100,7 +101,7 @@ describe('AppShell', () => {
     renderWithSnapshot(<AppShell />, makeSnapshot(), { notify: true })
     expect(await screen.findByRole('heading', { level: 1, name: 'Accounts' })).toBeInTheDocument()
     expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts · $19,268 on June 2031 · 10.4% of assets')
-    const add = await screen.findByRole('button', { name: '+ Account' })
+    const add = await headerAction('Add account')
     expect(add.closest('.title-row')).not.toBeNull()
     expect(document.querySelectorAll('.page-action-slot')).toHaveLength(1)
     fireEvent.click(add)
@@ -231,36 +232,5 @@ describe('AppShell', () => {
     expect(container.querySelector('.shell__main')).toHaveAttribute('inert')
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(container.querySelector('.shell__main')).not.toHaveAttribute('inert')
-  })
-
-  it('a save that fails after leaving the data page is still shown, and can be dismissed', async () => {
-    let failDelete: () => void = () => {}
-    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
-      const url = String(input)
-      if (url === '/api/settings') return Promise.resolve(jsonResponse({ language: 'en-US', currency: 'USD' }))
-      if (init?.method === 'DELETE') return new Promise<Response>(resolve => { failDelete = () => resolve(jsonResponse({ error: 'boom' }, 500)) })
-      if (url === '/api/admin/goals') return Promise.resolve(jsonResponse({ rows: [{ rowid: 1, id: 'fire', name: 'FIRE' }], columns: ['id', 'name'] }))
-      if (url.startsWith('/api/admin/')) return Promise.resolve(jsonResponse({ rows: [], columns: [] }))
-      return Promise.resolve(jsonResponse({ error: 'unavailable' }, 503))
-    }))
-    window.history.replaceState(null, '', '/goals/edit')
-    renderApp()
-    await screen.findByText('FIRE')
-    // the row menu and its wording belong to the data screens: found by structure (the danger item is the delete)
-    fireEvent.click(document.querySelector('.row-menu__trigger')!)
-    fireEvent.click(document.querySelector('.row-menu__item--danger')!)
-    fireEvent.click(screen.getByRole('link', { name: title('/') }))
-    await screen.findByRole('heading', { level: 1, name: title('/') })
-    failDelete()
-    // the Overview has its own load error in this test (also role="alert"): look for the toast card
-    const alert = await waitFor(() => {
-      const card = document.querySelector<HTMLElement>('.toast[role="alert"]')
-      expect(card).not.toBeNull()
-      return card!
-    })
-    expect(alert).toHaveTextContent('boom')
-    expect(document.querySelector('.toast:not([role="alert"])')).toBeNull()
-    fireEvent.click(within(alert).getByRole('button', { name: 'Dismiss notification' }))
-    expect(screen.queryByText(/boom/)).toBeNull()
   })
 })

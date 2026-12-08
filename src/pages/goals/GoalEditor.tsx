@@ -1,3 +1,4 @@
+import { focusInvalid } from '../admin/ui/focusInvalid'
 import { useQuery } from '@tanstack/react-query'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -5,7 +6,7 @@ import { monthEnd, monthOf } from '../../domain/dates'
 import { isFireGoal, planPreview } from '../../domain/goals'
 import type { GoalRow } from '../../domain/types'
 import { apiSend } from '../../lib/api'
-import { ToastContext, useToast } from '../../lib/notifyState'
+import { ToastContext } from '../../lib/notifyState'
 import { changed, useDiscardGuard } from '../../lib/useUnsavedChanges'
 import { goalKey } from '../../modules/goals/goalKey'
 import { useSnapshotWrite } from '../admin/adminQuery'
@@ -17,8 +18,8 @@ import { fieldsOf, GOAL_ROWS, rowOf, type PreviewContext } from './goalRows'
 
 interface GoalEditorProps {
   goal: GoalRow
-  /** The need before the change (the plan's requiredMonthlyBase) */
-  was: number
+  /** The need before the change (the plan's requiredMonthlyBase); null for a goal the plan leaves out (its currency has no rate) */
+  was: number | null
   /** «Update saved»: the focus on «Already saved»; a month from «move the deadline to …» */
   focusSaved?: boolean
   month?: string | null
@@ -42,7 +43,6 @@ function Editor({ goal: shown, was, focusSaved = false, month = null, context, o
   // the goal as the form opened on it: a snapshot read again while it is open must not move the identity the save
   // names (a change made elsewhere is then refused, not written over with the fields typed from the older goal)
   const [goal] = useState(shown)
-  const toast = useToast()
   const stored = useQuery(GOAL_ROWS).data?.rows
   const opened = stored?.find(r => r.id === goal.id) ?? null
   const { currencies } = useReferenceLists()
@@ -64,7 +64,8 @@ function Editor({ goal: shown, was, focusSaved = false, month = null, context, o
   async function save() {
     setSubmitted(true)
     if (!opened || !draft) {
-      if (error) toast.error(t('data.common.saveFailed'), t(error))
+      // the form says which field is missing
+      if (error) focusInvalid()
       return
     }
     // the switch decides the key: independence is `fire`, another goal the name's slug

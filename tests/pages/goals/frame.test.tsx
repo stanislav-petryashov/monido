@@ -50,7 +50,7 @@ describe('the finding and the list', () => {
     expect(within(list).getByText('$11,798 short')).toHaveClass('gl-late')
     expect([...list.querySelectorAll('.gl-row__name')].map(n => n.textContent)).toEqual(['Trip to Japan', 'Emergency fund (6 months)', 'Financial independence by 55'])
     expect([...list.querySelectorAll('.gl-row__st')].map(n => n.textContent)).toEqual([
-      'on time for 05/2027', 'reached 05/2028, 5 mo late', 'forecast 05/2046, 5 years 5 mo late',
+      'on time for May 2027', 'reached in May 2028, 5 mo late', 'forecast May 2046, 5 years 5 mo late',
     ])
   })
 
@@ -62,10 +62,10 @@ describe('the finding and the list', () => {
     fireEvent.change(field, { target: { value: '20000' } })
     expect(list()).toHaveTextContent('If we saved a month$20,000a what-if; you save the average of July–September 2026')
     // with 20,000 a month the emergency fund makes its deadline too
-    expect([...list().querySelectorAll('.gl-row__st')].map(n => n.textContent)[1]).toBe('on time for 12/2027')
+    expect([...list().querySelectorAll('.gl-row__st')].map(n => n.textContent)[1]).toBe('on time for December 2027')
     fireEvent.click(within(list()).getByRole('button', { name: 'Back to $2,141, what you save' }))
     expect(list()).toHaveTextContent('You save a month$2,141')
-    expect([...list().querySelectorAll('.gl-row__st')].map(n => n.textContent)[1]).toBe('reached 05/2028, 5 mo late')
+    expect([...list().querySelectorAll('.gl-row__st')].map(n => n.textContent)[1]).toBe('reached in May 2028, 5 mo late')
     expect(fetchMock.mock.calls.slice(before).filter(([, init]) => init?.method && init.method !== 'GET')).toEqual([])
   })
 
@@ -82,10 +82,10 @@ describe('the chosen goal', () => {
     expect(kpis()).toEqual([
       'Saved$32,000of $63,000 · entered by hand',
       'Needed a month$2,385$31,000 left over 1 year 1 mo',
-      'Gets now$1,207from 06/2027: $2,141',
-      'Reached05/20285 mo after the deadline',
+      'Gets now$1,207from June 2027: $2,141',
+      'ReachedMay 20285 mo after the deadline',
     ])
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('On the plan it holds $54,230 by 12/2027, $8,770 short. To make it, save $2,816 a month, $675 more, or move the deadline to 05/2028.')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('On the plan it holds $54,230 by December 2027, $8,770 short. To make it, save $2,816 a month, $675 more, or move the deadline to May 2028.')
     expect(head()).toHaveTextContent('Savings are the average of the closed months: July–September 2026.')
   })
 
@@ -99,7 +99,7 @@ describe('the chosen goal', () => {
   it('a goal on time first in the queue says it gets all it needs', () => {
     window.history.replaceState(null, '', '/goals?goal=vacation')
     renderWithSnapshot(<Goals />, goalsSnapshot())
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('It gets all it needs: $933 a month until 05/2027. It is first in the queue: its deadline is the nearest.')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('It gets all it needs: $933 a month until May 2027. It is first in the queue: its deadline is the nearest.')
   })
 
   it('independence: the forecast at 8% with the plan\'s month, and the growth it needs', () => {
@@ -107,11 +107,11 @@ describe('the chosen goal', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(kpis()).toEqual([
       'Saved$205,000of $2,000,000 · 10.3%',
-      'Gets now$0from 05/2028: $1,934, then $2,141',
-      'Forecast at 8%05/20465 years 5 mo after the deadline',
-      'Growth needed+17.6%a year to make 12/2040 · +12.8% over the whole history',
+      'Gets now$0from May 2028: $1,934, then $2,141',
+      'Forecast at 8%May 20465 years 5 mo after the deadline',
+      'Growth needed+17.6%a year to make December 2040 · +12.8% over the whole history',
     ])
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('Until 05/2028 the goals with nearer deadlines take the savings. Then the savings and 8% a year give $1,190,083 by the deadline, 59.5% of the goal.')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('Until May 2028 the goals with nearer deadlines take the savings. Then the savings and 8% a year give $1,190,083 by the deadline, 59.5% of the goal.')
     expect(head().textContent).not.toMatch(/2045|2098/)
   })
 
@@ -119,7 +119,7 @@ describe('the chosen goal', () => {
     vi.setSystemTime(new Date('2026-12-02T09:00:00Z'))
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(head().querySelector('.gl-verdict')).toHaveTextContent('save $2,816 a month, $675 more')
-    expect(kpis()[2]).toBe('Gets now$1,207from 06/2027: $2,141')
+    expect(kpis()[2]).toBe('Gets now$1,207from June 2027: $2,141')
   })
 
   it('a row selects its goal', () => {
@@ -156,10 +156,10 @@ describe('tracking off, no goals, viewers, privacy', () => {
     expect(screen.queryByRole('link', { name: 'Settings → General' })).toBeNull()
   })
 
-  it('no goals: what a goal is, and «+ Goal»', () => {
+  it('no goals: what a goal is, and «Add goal»', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot({ goals: [] }))
     expect(screen.getByRole('heading', { name: 'Set your first goal' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Goal' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add goal' })).toBeInTheDocument()
   })
 
   it('viewers see no primary, no menu and no way to move the deadline', () => {
@@ -168,7 +168,8 @@ describe('tracking off, no goals, viewers, privacy', () => {
     expect(screen.queryByRole('button', { name: 'Update saved' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Goal actions' })).toBeNull()
     expect(head().querySelector('.gl-verdict button')).toBeNull()
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('move the deadline to 05/2028')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('move the deadline to May 2028')
+    expect(screen.getAllByRole('note').filter(n => n.textContent === 'View only: editing is unavailable')).toHaveLength(1)
   })
 
   it('an editor gets «Update saved» and the menu', () => {
@@ -183,7 +184,7 @@ describe('tracking off, no goals, viewers, privacy', () => {
     const { container } = renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(pageText(container)).not.toMatch(/\$\d/)
     expect(pageText(container)).toContain('•••')
-    expect(pageText(container)).toContain('05/2028')
+    expect(pageText(container)).toContain('May 2028')
     expect(pageText(container)).toContain('50.8%')
   })
 })

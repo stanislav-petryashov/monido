@@ -1,9 +1,10 @@
+import { focusInvalid } from '../admin/ui/focusInvalid'
 import { useQuery } from '@tanstack/react-query'
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isFireGoal, planPreview } from '../../domain/goals'
 import { apiSend } from '../../lib/api'
-import { ToastContext, useToast } from '../../lib/notifyState'
+import { ToastContext } from '../../lib/notifyState'
 import { changed, useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { goalKey } from '../../modules/goals/goalKey'
 import { useSnapshotWrite } from '../admin/adminQuery'
@@ -36,7 +37,6 @@ export function NewGoalDialog(props: NewGoalDialogProps) {
 
 function NewGoal({ currency, context, ask, onCreated, onClose }: NewGoalDialogProps) {
   const { t } = useTranslation()
-  const toast = useToast()
   const rows = useQuery(GOAL_ROWS).data?.rows
   const { currencies } = useReferenceLists()
   const write = useSnapshotWrite([GOAL_ROWS.queryKey])
@@ -52,7 +52,8 @@ function NewGoal({ currency, context, ask, onCreated, onClose }: NewGoalDialogPr
   async function create(): Promise<boolean> {
     setSubmitted(true)
     if (!rows || !draft) {
-      if (error) toast.error(t('data.common.saveFailed'), t(error))
+      // the form says which field is missing
+      if (error) focusInvalid()
       return false
     }
     const id = goalKey({ name: data.name }, rows.map(r => ({ rowid: r.rowid, id: r.id })), data.fire === 'on' && !fireGoal)

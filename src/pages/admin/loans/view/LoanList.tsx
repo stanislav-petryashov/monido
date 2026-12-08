@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { fmtCurrency, fmtDayNumeric, fmtMonthYear, fmtNum, fmtPct } from '../../../../lib/formatters'
-import { PRIVACY_MASK, usePrivacy } from '../../../../lib/privacy'
+import { fmtDayNumeric, fmtMonthYear, fmtPct } from '../../../../lib/formatters'
+import { useMoney } from '../../../../lib/privacy'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { EndsTimeline } from './EndsTimeline'
 import { loanTone, useCents } from './money'
@@ -62,9 +62,9 @@ interface LoanListProps {
  */
 export function LoanList({ label, loans, members, totals, selected, onSelect, empty }: LoanListProps) {
   const { t } = useTranslation()
-  const { hidden } = usePrivacy()
+  const show = useMoney()
   const cents = useCents()
-  const money = (v: number | null, currency: string | null) => (hidden ? PRIVACY_MASK : v === null || currency === null ? '—' : fmtCurrency(v, currency))
+  const money = (v: number | null, currency: string | null) => (v === null || currency === null ? '—' : show(v, currency))
   const open = loans.filter(l => l.balance !== null)
   // the loans still paying: a loan its schedule repaid (not closed yet) is listed, but has no segment and no bar
   const paying = (totals?.payments ?? []).filter(p => p.payment !== null && p.payment > 0)
@@ -86,7 +86,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           <OwnerAvatar member={l.member} members={members} />
           <span className="record-row__name">{l.name}</span>
           <span className="record-row__bal num">{l.balance === null ? '' : money(l.balance, l.currency)}</span>
-          <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: `${fmtNum(l.rate, 2)}%` })}</span>
+          <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: fmtPct(l.rate, { digits: 2 }) })}</span>
           <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: cents(l.payment, l.currency) }) : ''}</span>
           <span className="ln-row__end">{[
             l.closed !== null && (l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')),

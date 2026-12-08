@@ -4,7 +4,7 @@ import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, MAX_TERM_MONTHS, owedOn, payoffDate, repaidShare, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
+import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, owedOn, payoffDate, repaidShare, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
 import { useReferenceLists } from './shared'
 import { useRecordSelection } from './useRecordSelection'
 import { apiSend } from '../../lib/api'
@@ -12,7 +12,7 @@ import type { LoanUpdateRequest } from '../../domain/api'
 import { isDay, isoDate, monthOf } from '../../domain/dates'
 import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useFamilyCurrency } from '../../lib/familySettings'
@@ -27,6 +27,7 @@ import { EarlyPaymentsTable } from './loans/EarlyPaymentsTable'
 import { ScheduleTable } from './loans/ScheduleTable'
 import { BalanceChart } from './loans/view/BalanceChart'
 import { EarlyPaymentEditor } from './loans/view/EarlyPaymentEditor'
+import { focusInvalid } from './ui/focusInvalid'
 import { LoanForm } from './loans/view/LoanForm'
 import { LoanHead } from './loans/view/LoanHead'
 import { LoanKpis } from './loans/view/LoanKpis'
@@ -37,6 +38,8 @@ import { PageAction } from './ui/PageAction'
 import type { MenuItem } from './ui/RowMenu'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Loading } from '../../components/ui/Loading'
+import { LoadingScreen } from './ui/LoadingScreen'
 
 const LOANS = tableQuery<LoanRow>('loans')
 const PAYMENTS = tableQuery<StoredPayment>('loan_early_payments')
@@ -53,7 +56,6 @@ export function LoansView() {
   const canEdit = useCan('edit')
   const pane = useRecordPane()
   const phone = useMedia(PHONE)
-  const toast = useToast()
   const confirm = useConfirm()
   const { hidden } = usePrivacy()
   const masked = useMoney()
@@ -104,23 +106,19 @@ export function LoansView() {
   const { discard, confirmDiscard } = useDiscardGuard(formRisk, savePending, epPending, newPending)
   function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null) }
 
-  /** False, with the notification, when the form has no name: the loan is chosen and its early payments are tied by it */
-  function named(data: Fields): boolean {
-    if ((data['name'] ?? '').trim()) return true
-    toast.error(t('data.common.saveFailed'), t('data.loans.needName'))
-    return false
-  }
-
-  /** False, with the notification, when the term is over MAX_TERM_MONTHS (35 years): the server refuses it too */
-  function termFits(data: Fields): boolean {
-    if (!termTooLong(data)) return true
-    toast.error(t('data.common.saveFailed'), t('data.loans.termTooLong', { months: fmtNum(MAX_TERM_MONTHS), years: fmtNum(MAX_TERM_MONTHS / 12) }))
+  /**
+   * False when the form has no name (the loan is chosen and its early payments are tied by it) or its term is over
+   * MAX_TERM_MONTHS (the server refuses it too): the field says so, and the focus goes to it
+   */
+  function complete(data: Fields): boolean {
+    if ((data['name'] ?? '').trim() && !termTooLong(data)) return true
+    focusInvalid()
     return false
   }
 
   async function addLoan(): Promise<boolean> {
     if (!referencesReady) return false
-    if (!named(newLoan) || !readable(newLoan, loanAmountInvalid(newLoan), toast, t) || !termFits(newLoan)) return false
+    if (!complete(newLoan) || !readable(newLoan, loanAmountInvalid(newLoan))) return false
     const name = newLoan['name'] ?? null
     // the form shows the default currency, the first member and the consumer type as chosen: send what it shows
     const shown: Fields = { ...newLoan, currency: newLoan['currency'] || defaultCurrency, member: newLoan['member'] || members[0] || '', type: newLoan['type'] || 'consumer' }
@@ -139,7 +137,7 @@ export function LoansView() {
     if (!loan) return
     // an unchanged term is neither checked nor sent: a loan stored with a longer one before the limit stays editable
     const data = withoutUnchangedTerm(editLoanData, loan.term_months)
-    if (!named(data) || !readable(data, loanAmountInvalid(data), toast, t) || !termFits(data)) return
+    if (!complete(data) || !readable(data, loanAmountInvalid(data))) return
     const newName = data['name'] ?? selectedName
     // only the fields the form changed: an untouched one is not rewritten over a change made on another device
     const edited = Object.fromEntries(Object.entries(data).filter(([k, v]) => v !== (loanBaseline[k] ?? '')))
@@ -178,8 +176,17 @@ export function LoansView() {
     if (done) { selection.clear(); pane.back() }
   }
 
+  /** Why the early payment was refused, under the field it is about; gone once that field's value changes */
+  const [epIssue, setEpIssue] = useState<{ field: 'payment_date' | 'amount'; value: string; text: string } | null>(null)
+  const epError = (field: 'payment_date' | 'amount') => (epIssue?.field === field && epIssue.value === (epData[field] ?? '') ? epIssue.text : undefined)
+  function refuseEp(field: 'payment_date' | 'amount', text: string): false {
+    setEpIssue({ field, value: epData[field] ?? '', text })
+    focusInvalid()
+    return false
+  }
+
   /**
-   * False, with the notification, when the form's payment would leave an early payment that reduces nothing
+   * False, with the words under the field, when the form's payment would leave an early payment that reduces nothing
    * (earlyPaymentConflict): itself, after the loan is repaid by the others, or another one, after the loan is repaid by
    * it. `stored`: the payment being edited, whose fields the form leaves out. The server refuses it too (the loans
    * module's row check).
@@ -190,21 +197,17 @@ export function LoansView() {
     const payment = { rowid: 0, id: 0, notes: null, ...stored, loan_name: selectedLoan.name, ...epPayload(epData), strategy: epData['strategy'] ?? 'reduce_term' } as LoanEarlyPayment
     const conflict = earlyPaymentConflict(selectedLoan, others, payment)
     if (conflict === null) return true
-    toast.error(t('data.common.saveFailed'), conflict.late === date
-      ? t('data.loans.ep.afterPayoff', { date: fmtDayNumeric(conflict.payoff) })
-      : t('data.loans.ep.repaysBefore', { date: fmtDayNumeric(conflict.payoff), payment: fmtDayNumeric(conflict.late) }))
-    return false
+    return conflict.late === date
+      ? refuseEp('payment_date', t('data.loans.ep.afterPayoff', { date: fmtDayNumeric(conflict.payoff) }))
+      : refuseEp('amount', t('data.loans.ep.repaysBefore', { date: fmtDayNumeric(conflict.payoff), payment: fmtDayNumeric(conflict.late) }))
   }
 
   async function addEarlyPayment(): Promise<boolean> {
     if (!selectedName) return false
-    if (!readable(epData, epAmountInvalid(epData), toast, t) || !beforePayoff(selectedEPs)) return false
+    if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs)) return false
     const amount = epAmount(epData['amount']) ?? 0
     const maxAllowed = limitOn(epData['payment_date'] ?? '')
-    if (maxAllowed !== null && amount > Math.ceil(maxAllowed)) {
-      toast.error(t('data.common.saveFailed'), t('data.loans.overBalance', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(maxAllowed, 0) }))
-      return false
-    }
+    if (maxAllowed !== null && amount > Math.ceil(maxAllowed)) return refuseEp('amount', t('data.loans.overBalance', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(maxAllowed, 0) }))
     const loanName = selectedName
     const saved = await write(
       () => apiSend('/api/admin/loan_early_payments', 'POST', { ...epPayload(epData), loan_name: loanName }),
@@ -217,12 +220,9 @@ export function LoansView() {
   }
 
   async function updateEarlyPayment(id: number): Promise<boolean> {
-    if (!readable(epData, epAmountInvalid(epData), toast, t) || !beforePayoff(selectedEPs.filter(ep => (ep.rowid ?? ep.id) !== id), selectedEPs.find(ep => (ep.rowid ?? ep.id) === id))) return false
+    if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs.filter(ep => (ep.rowid ?? ep.id) !== id), selectedEPs.find(ep => (ep.rowid ?? ep.id) === id))) return false
     const amount = epAmount(epData['amount']) ?? 0
-    if (selectedLoan && amount > Number(selectedLoan.principal)) {
-      toast.error(t('data.common.saveFailed'), t('data.loans.overPrincipal', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(Number(selectedLoan.principal), 0) }))
-      return false
-    }
+    if (selectedLoan && amount > Number(selectedLoan.principal)) return refuseEp('amount', t('data.loans.overPrincipal', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(Number(selectedLoan.principal), 0) }))
     const prev = paymentRows.rows
     let optimistic: StoredPayment[] | null = null
     // the row takes the read numbers, not the typed text: "6400,5" would show as NaN until the refetch
@@ -338,7 +338,7 @@ export function LoansView() {
       <ViewOnlyNote right="edit" />
       {canEdit && (
         <PageAction>
-          <button className="btn btn--ghost" disabled={!referencesReady} onClick={() => void discard(() => { cancelEditors(); setNewBaseline({}); setNewLoan({}); setAddingLoan(true) })}>{t('data.loans.add')}</button>
+          <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => { cancelEditors(); setNewBaseline({}); setNewLoan({}); setAddingLoan(true) })}>{t('data.loans.add')}</button>
         </PageAction>
       )}
 
@@ -411,12 +411,12 @@ export function LoansView() {
             total={effect?.total ?? 0}
             actions={canEdit ? { edit: ep => void discard(() => openEarlyPaymentEdit(ep)), remove: id => void deleteEarlyPayment(id) } : null}
             adding={canEdit && epForm?.id === null ? (
-              <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs} data={epData} setData={setEpData} max={limitOn(epData['payment_date'] ?? '')} today={today}
+              <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs} data={epData} setData={setEpData} dateError={epError('payment_date')} amountError={epError('amount')} max={limitOn(epData['payment_date'] ?? '')} today={today}
                 saving={savingEP} onSave={() => void runEP(addEarlyPayment)} onCancel={() => void discard(cancelEditors)} />
             ) : null}
             editing={canEdit && epForm && epForm.id !== null ? {
               rowid: epForm.id,
-              editor: <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs.filter(ep => ep.rowid !== epForm.id)} data={epData} setData={setEpData} max={null} today={today}
+              editor: <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs.filter(ep => ep.rowid !== epForm.id)} data={epData} setData={setEpData} dateError={epError('payment_date')} amountError={epError('amount')} max={null} today={today}
                 saving={savingEP} onSave={() => void runEP(() => updateEarlyPayment(epForm.id!))} onCancel={() => void discard(cancelEditors)} />,
             } : null}
           />
@@ -427,7 +427,7 @@ export function LoansView() {
       ) : (
         <div className="empty record-empty">{loans.length > 0 ? t('data.loans.pick') : t('data.loans.addFirst')}</div>
       )}
-    </div> : null}
+    </div> : loanRows.query.isError ? null : canEdit ? <LoadingScreen action={t('data.loans.add')} /> : <Loading className="empty" />}
     </>
   )
 }

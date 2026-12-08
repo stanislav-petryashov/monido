@@ -46,7 +46,6 @@ describe('shared UI ownership', () => {
     'src/components/finance/availability/FlowBar.tsx',
     'src/modules/advisor/ProposalCard.tsx',
     'src/modules/cashflow/BreakdownBlock.tsx',
-    'src/modules/goals/GoalsScreen.tsx',
     'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',
     'src/pages/admin/MonthCloseView.tsx',
@@ -81,11 +80,6 @@ describe('shared UI ownership', () => {
   })
 
   it('keeps migrated fields and progress bars on the shared components', () => {
-    const table = readFileSync(`${ROOT}/src/modules/goals/GoalsScreen.tsx`, 'utf8')
-    expect(table).toContain('<Field ')
-    expect(table).toContain('<GoalInput ')
-    expect(table).toContain('rowOf(goalFields(data), id)')
-    expect(table).not.toContain('goal-edit-label')
     const allocation = readFileSync(`${ROOT}/src/components/finance/AllocationMeter.tsx`, 'utf8')
     expect(allocation).toContain('<ProgressTrack ')
     expect(allocation).not.toContain('role="progressbar"')

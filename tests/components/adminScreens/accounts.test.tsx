@@ -1,7 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
-import { GoalsScreen } from '../../../src/modules/goals/GoalsScreen'
 import type { Mock } from 'vitest'
 import { type Answer, deferred, jsonResponse, sent, stubApi, WRITES, NO_SPENDING } from '../../helpers/http'
 import { appClient, renderAdmin as renderPage, settled, testClient } from '../../helpers/render'
@@ -13,7 +12,7 @@ afterEach(() => { window.history.replaceState(null, '', '/') })
 describe('DataPage', () => {
   it('shows a persistent load failure with retry', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'boom' }, 500)))
-    renderPage(<DataPage screen={GoalsScreen} />)
+    renderPage(<DataPage screen={AccountsView} />)
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('Failed to load')
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
@@ -21,11 +20,11 @@ describe('DataPage', () => {
   })
 
   it('marks the dashboard snapshot stale when leaving the data section', async () => {
-    stubApi({ goals: [{ rowid: 1, id: 'fire', name: 'FIRE', target: 640000 }] })
+    stubApi({ assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'A', value: 100, currency: 'EUR', member: 'Robin' }], monthly_cashflow: [] })
     const client = testClient()
     client.setQueryData(['snapshot'], { cached: true })
-    const { unmount } = renderPage(<DataPage screen={GoalsScreen} />, { client })
-    await screen.findByText('FIRE')
+    const { unmount } = renderPage(<DataPage screen={AccountsView} />, { client })
+    await screen.findAllByText('A')
     expect(client.getQueryState(['snapshot'])?.isInvalidated).toBe(false)
     unmount()
     expect(client.getQueryState(['snapshot'])?.isInvalidated).toBe(true)
@@ -88,7 +87,7 @@ describe('Accounts screen', () => {
     await accountMenu('Account settings')
     expect(await screen.findByRole('radio', { name: 'EUR' })).toBeChecked()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    fireEvent.click(screen.getByRole('button', { name: '+ Account' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     expect(await screen.findByRole('radio', { name: 'USD' })).toBeChecked()
   })
 
@@ -101,16 +100,16 @@ describe('Accounts screen', () => {
     expect(screen.getByDisplayValue('2031-05')).toBeDisabled()
   })
 
-  it('puts “+ Account” in the page header, next to the title', async () => {
+  it('puts “Add account” in the page header, next to the title', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
-    expect(await within(header()).findByRole('button', { name: '+ Account' })).toBeInTheDocument()
+    expect(await headerAction('Add account')).toBeInTheDocument()
   })
 
-  it('the header\'s “+ Account” is the primary page action', async () => {
+  it('the header\'s “Add account” is the primary page action', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
-    const add = await within(header()).findByRole('button', { name: '+ Account' })
+    const add = await headerAction('Add account')
     expect(add).toHaveClass('btn--primary')
     expect(add).not.toHaveClass('btn--ghost')
   })
@@ -199,7 +198,7 @@ describe('Accounts screen', () => {
     fireEvent.click(button)
     expect(monthRows()).toHaveLength(36)
     // the same button stays, keeps focus and folds the list back
-    const fewer = screen.getByRole('button', { name: 'Show the last 12 months' })
+    const fewer = screen.getByRole('button', { name: 'Show fewer' })
     expect(fewer).toBe(button)
     expect(document.activeElement).toBe(fewer)
     fireEvent.click(fewer)
@@ -295,10 +294,10 @@ describe('Accounts screen', () => {
   it('the new-account form names its fields and closes on a text “Cancel”', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await headerAction('Add account'))
     const dialog = screen.getByRole('dialog', { name: 'New account' })
     expect(within(dialog).getByRole('combobox', { name: 'Name' })).toHaveFocus()
-    expect(within(dialog).getByRole('radiogroup', { name: 'Member' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('radiogroup', { name: 'Owner' })).toBeInTheDocument()
     expect(within(within(dialog).getByRole('radiogroup', { name: 'Type' })).getAllByRole('radio')).toHaveLength(4)
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -307,7 +306,7 @@ describe('Accounts screen', () => {
   it('native close asks before discarding a new account and writes nothing after discard', async () => {
     const fetchMock = stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await headerAction('Add account'))
     const dialog = screen.getByRole('dialog', { name: 'New account' }) as HTMLDialogElement
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Name' }), { target: { value: 'Pine Bank' } })
     act(() => dialog.close())
@@ -319,8 +318,8 @@ describe('Accounts screen', () => {
   it('an account without a name says what is missing and keeps the dialog', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Account' }))
-    fireEvent.click(within(screen.getByRole('dialog', { name: 'New account' })).getByRole('button', { name: 'Create' }))
+    fireEvent.click(await headerAction('Add account'))
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'New account' })).getByRole('button', { name: 'Add' }))
     const name = within(screen.getByRole('dialog', { name: 'New account' })).getByRole('combobox', { name: 'Name' })
     expect(name).toHaveAccessibleDescription('Enter an account name')
     expect(name).toHaveAttribute('aria-invalid', 'true')
@@ -331,11 +330,11 @@ describe('Accounts screen', () => {
   it('requires an owner when the members catalog is empty', async () => {
     const api = stubApi({ assets: [], monthly_cashflow: [], members: [], currencies: [{ rowid: 1, code: 'USD' }] })
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await headerAction('Add account'))
     const dialog = screen.getByRole('dialog', { name: 'New account' })
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Name' }), { target: { value: 'Cash' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
-    const owner = within(dialog).getByRole('radiogroup', { name: 'Member' })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    const owner = within(dialog).getByRole('radiogroup', { name: 'Owner' })
     expect(owner).toHaveAttribute('aria-invalid', 'true')
     expect(owner).toHaveAccessibleDescription('Select an owner')
     expect(owner).toHaveFocus()
@@ -348,10 +347,10 @@ describe('Accounts screen', () => {
       'POST *': () => jsonResponse({ error: 'boom' }, 500),
     })
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await within(header()).findByRole('button', { name: '+ Account' }))
+    fireEvent.click(await headerAction('Add account'))
     const dialog = screen.getByRole('dialog', { name: 'New account' })
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Name' }), { target: { value: 'Pine Bank' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('boom')
     expect(screen.getByRole('dialog', { name: 'New account' })).toBeInTheDocument()
     expect(within(dialog).getByRole('combobox', { name: 'Name' })).toHaveValue('Pine Bank')
@@ -361,9 +360,9 @@ describe('Accounts screen', () => {
     stubApi()
     renderPage(<DataPage screen={AccountsView} />)
     expect(await screen.findByText('No accounts yet')).toBeInTheDocument()
-    expect(screen.getByText('Add your first account: “+ Account”.')).toBeInTheDocument()
+    expect(screen.getByText('Add your first account.')).toBeInTheDocument()
     expect(screen.queryByText(/from the list on the left/)).toBeNull()
-    fireEvent.click(within(header()).getByRole('button', { name: '+ Account' }))
+    fireEvent.click(within(header()).getByRole('button', { name: 'Add account' }))
     expect(screen.getByRole('combobox', { name: 'Name' })).toBeInTheDocument()
   })
 })
@@ -392,21 +391,37 @@ describe('Accounts screen and the closed months', () => {
   it('gives a new account a zero balance in the last closed month, so the wizard asks for it next', async () => {
     const calls = stub('2031-05')
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await headerAction('+ Account'))
+    fireEvent.click(await headerAction('Add account'))
     fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'Savings' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Create' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toHaveLength(1))
     expect(calls[0]).toMatchObject({ url: '/api/admin/assets', method: 'POST', body: { date: '2031-05-31', name: 'Savings', value: 0 } })
   })
 
-  it('sends the very first account to the wizard instead of writing into a month that is not closed', async () => {
-    const calls = stub(null)
+  it('no closed month: a link to Close month in place of the form', async () => {
+    stub(null)
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await headerAction('+ Account'))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'First' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Create' }))
-    expect(await screen.findByText(/The first account is added in the “Close month” wizard/)).toBeInTheDocument()
-    expect(calls).toEqual([])
+    expect(await within(header()).findByRole('link', { name: 'Add accounts' })).toHaveAttribute('href', '/close')
+    expect(within(header()).queryByRole('button', { name: 'Add account' })).toBeNull()
+  })
+
+  it('no accounts and no closed month: the empty state says where accounts come from', async () => {
+    stubApi({ assets: [] }, { answer: { '/api/month-close': () => jsonResponse({ lastClosed: null }) } })
+    renderPage(<DataPage screen={AccountsView} />)
+    // in the list, which a phone shows too (the detail pane is hidden there), and only once
+    expect(await screen.findAllByText('An account appears with its first balance. Add your accounts in “Close month”.')).toHaveLength(1)
+    expect(screen.queryByText('Add your first account.')).toBeNull()
+  })
+
+  it('close state still loading: no action yet', async () => {
+    const pending = deferred<Response>()
+    const fetchMock = stubApi({ assets: [] }, { answer: { '/api/month-close': () => pending.promise } })
+    renderPage(<DataPage screen={AccountsView} />)
+    await waitFor(() => expect(sent(fetchMock).some(r => r.url === '/api/month-close')).toBe(true))
+    await screen.findByText('No accounts yet')
+    expect(screen.queryByText('Add your first account.')).toBeNull()
+    expect(within(header()).queryByRole('link', { name: 'Add accounts' })).toBeNull()
+    expect(within(header()).queryByRole('button', { name: 'Add account' })).toBeNull()
   })
 
   it('marks a month the dashboard does not count yet', async () => {
@@ -460,7 +475,7 @@ describe('Accounts screen and the closed months', () => {
   it('suggests the account names already known in the new account name field', async () => {
     stub('2031-05')
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await headerAction('+ Account'))
+    fireEvent.click(await headerAction('Add account'))
     const list = screen.getByRole('combobox', { name: 'Name' }).getAttribute('list')
     expect(list).toBeTruthy()
     const options = [...document.querySelectorAll(`datalist#${CSS.escape(list as string)} option`)].map(o => o.getAttribute('value'))
@@ -543,10 +558,10 @@ describe('Data screens and the query cache', () => {
       return jsonResponse({ rows: [], columns: [] })
     }))
     renderPage(<DataPage screen={AccountsView} />, { client: appClient() })
-    fireEvent.click(await headerAction('+ Account'))
+    fireEvent.click(await headerAction('Add account'))
     await screen.findByRole('radio', { name: 'Robin' })
     fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'Savings' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Create' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     const added = await screen.findByRole('button', { name: /^Savings/ })
     expect(added).toHaveAttribute('aria-current', 'true')
   })
@@ -714,7 +729,7 @@ describe('Accounts screen: the grouped list and the head', () => {
     stubApi(tables, { answer: lastClosed('2031-05') })
     renderPage(<DataPage screen={AccountsView} />)
     const chips = await screen.findByRole('group', { name: 'Whose accounts' })
-    expect(within(header()).getByRole('button', { name: '+ Account' })).toBeInTheDocument()
+    expect(within(header()).getByRole('button', { name: 'Add account' })).toBeInTheDocument()
     expect(chips.closest('.acc-list')).not.toBeNull()
     expect(within(chips).getAllByRole('button').map(b => b.textContent)).toEqual(['All · 4', 'AAnnika · 2', 'RRyan · 2'])
     expect(within(chips).getByRole('button', { name: 'All · 4' })).toHaveAttribute('aria-pressed', 'true')
@@ -831,16 +846,6 @@ it('accounts failed first read offers retry instead of an empty list', async () 
   renderPage(<DataPage screen={AccountsView} />)
   expect(await screen.findByRole('button', { name: 'Retry' })).toBeInTheDocument()
   expect(screen.queryByText(/add your first account/i)).not.toBeInTheDocument()
-  fail = false
-  fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
-  await waitFor(() => expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument())
-})
-
-it('generic table failed first read offers retry without an empty state', async () => {
-  let fail = true
-  stubApi({}, { answer: { 'GET /api/admin/goals': (_init, next) => fail ? jsonResponse({}, 503) : next() } })
-  renderPage(<DataPage screen={GoalsScreen} />)
-  expect(await screen.findByRole('button', { name: 'Retry' })).toBeInTheDocument()
   fail = false
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument())

@@ -21,7 +21,7 @@ type Fetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
 export type ApiMock = Mock<Fetch> & { answer: (more: Answers) => ApiMock }
 
 /**
- * A fetch stub for the Data screens: /api/settings keeps the family settings (en-US, USD) and takes a PUT;
+ * A fetch stub for the Data screens: /api/settings keeps the family settings (en-US, USD) and takes a PUT; /api/month-close says May 2031 is closed;
  * /api/admin/:table gives the rows from fixtures, the columns being the keys of the first row without rowid; anything else is empty.
  * `answer` overrides it by `METHOD url`, by url, or by `METHOD *` — looked up in that order. `.answer(more)` on the
  * returned mock lays another map over it: the newest map that has a key for the request answers it, its `next` is the
@@ -40,6 +40,8 @@ export function stubApi(tables: TableRows = {}, { answer = {} }: { answer?: Answ
     }
     // the Breakdown query (the Accounts screen's categories read it too): none unless a test answers it
     if (String(input) === '/api/spending') return jsonResponse(NO_SPENDING)
+    // an established family unless a test answers it: the Accounts screen offers its form only after the first close
+    if (String(input) === '/api/month-close' && (init?.method ?? 'GET') === 'GET') return jsonResponse({ lastClosed: { month: '2031-05', reopenable: false } })
     const table = String(input).split('/').pop() ?? ''
     const rows = tables[table] ?? []
     const columns = rows.length ? Object.keys(rows[0]).filter(k => k !== 'rowid') : []

@@ -84,10 +84,10 @@ beforeEach(() => {
 })
 afterEach(() => { vi.useRealTimers(); resetAuth(); window.history.replaceState({}, '', '/') })
 
-/** "+ Other source" under the month's table → the other source's window, its month set to `month` */
+/** "Add other source" under the month's table → the other source's window, its month set to `month` */
 async function openOther(month = '07.2031') {
-  fireEvent.click(await screen.findByRole('button', { name: '+ Other source' }))
-  const dialog = await screen.findByRole('dialog', { name: 'Add other source' })
+  fireEvent.click(await screen.findByRole('button', { name: 'Add other source' }))
+  const dialog = await screen.findByRole('dialog', { name: 'New source' })
   fireEvent.change(within(dialog).getByRole('textbox', { name: 'Month' }), { target: { value: month } })
   return dialog
 }
@@ -145,7 +145,7 @@ describe('Breakdown screen', () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Add category' })
+    const dialog = await screen.findByRole('dialog', { name: 'New category' })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     const name = within(dialog).getByRole('textbox', { name: 'Name' })
     expect(name).toHaveAttribute('aria-invalid', 'true')
@@ -158,7 +158,7 @@ describe('Breakdown screen', () => {
     const calls = stub(base, () => jsonResponse({ error: { code: 'category_exists' } }, 409))
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Add category' })
+    const dialog = await screen.findByRole('dialog', { name: 'New category' })
     const name = within(dialog).getByRole('textbox', { name: 'Name' })
     fireEvent.change(name, { target: { value: 'Groceries' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
@@ -173,27 +173,27 @@ describe('Breakdown screen', () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Add category' })
+    const dialog = await screen.findByRole('dialog', { name: 'New category' })
     expect(within(dialog).getByRole('radio', { name: 'Expenses' })).toBeChecked()
-    expect(within(dialog).queryByRole('checkbox')).toBeNull()
+    expect(within(dialog).queryByRole('switch')).toBeNull()
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: ' Pets ' } })
-    fireEvent.change(within(dialog).getByRole('combobox', { name: 'Kind' }), { target: { value: 'optional' } })
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Kind' })).getByRole('radio', { name: 'Optional' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories', method: 'POST', body: { name: 'Pets', kind: 'optional' } }]))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Collapse categories' })).toHaveAttribute('aria-expanded', 'true'))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true'))
   })
 
   it('adds an income category: the kind follows the direction (active or passive), the one-off flag is offered', async () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Add category' })
+    const dialog = await screen.findByRole('dialog', { name: 'New category' })
     fireEvent.click(within(dialog).getByRole('radio', { name: 'Income' }))
-    expect(within(dialog).queryByRole('combobox', { name: 'Kind' })).toBeNull()
+    expect(within(dialog).queryByRole('radiogroup', { name: 'Kind' })).toBeNull()
     expect(within(dialog).getByText(/A bonus, a tax refund, a prize/)).toBeInTheDocument()
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'Prize' } })
-    fireEvent.change(within(dialog).getByRole('combobox', { name: 'Income kind' }), { target: { value: 'passive' } })
-    fireEvent.click(within(dialog).getByRole('checkbox', { name: 'One-off income' }))
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Income kind' })).getByRole('radio', { name: 'Passive' }))
+    fireEvent.click(within(dialog).getByRole('switch', { name: 'One-off income' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories', method: 'POST', body: { name: 'Prize', flow: 'passive', oneOff: true } }]))
   })
@@ -207,9 +207,9 @@ describe('Breakdown screen', () => {
     expect(within(dialog).getByRole('radio', { name: 'Income' })).toBeChecked()
     expect(within(dialog).getByRole('radio', { name: 'Income' })).toBeDisabled()
     expect(within(dialog).getByRole('radio', { name: 'Expenses' })).toBeDisabled()
-    expect(within(dialog).getByRole('combobox', { name: 'Income kind' })).toBeDisabled()
+    within(within(dialog).getByRole('radiogroup', { name: 'Income kind' })).getAllByRole('radio').forEach(radio => expect(radio).toBeDisabled())
     expect(within(dialog).getByText(/cannot change/)).toBeInTheDocument()
-    fireEvent.click(within(dialog).getByRole('checkbox', { name: 'One-off income' }))
+    fireEvent.click(within(dialog).getByRole('switch', { name: 'One-off income' }))
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'Pay' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories/10', method: 'PATCH', body: { name: 'Pay', oneOff: true } }]))
@@ -222,7 +222,7 @@ describe('Breakdown screen', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
     const dialog = await screen.findByRole('dialog', { name: 'Edit category' })
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: ' Theatre ' } })
-    fireEvent.change(within(dialog).getByRole('combobox', { name: 'Kind' }), { target: { value: 'mandatory' } })
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Kind' })).getByRole('radio', { name: 'Mandatory' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories/3', method: 'PATCH', body: { name: 'Theatre', kind: 'mandatory' } }]))
   })
@@ -265,7 +265,7 @@ describe('Breakdown screen', () => {
   it('“Add standard categories” adds only the missing ones from the default list', async () => {
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: 'groceries', kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Travel', kind: 'optional', flow: 'expense', oneOff: false }, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(16))
     const sent = calls.map(c => (c.body as { name: string; kind?: string; flow?: string; oneOff?: boolean }))
@@ -286,7 +286,7 @@ describe('Breakdown screen', () => {
   it('a double click on “Add standard categories” adds them once', async () => {
     const calls = stub({ ...base, categories: [loanPayments, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     const add = await screen.findByRole('button', { name: 'Add standard categories' })
     fireEvent.click(add)
     fireEvent.click(add)
@@ -301,7 +301,7 @@ describe('Breakdown screen', () => {
     const housing = ru('modules.cashflow.spending.defaults.housing').toLocaleUpperCase()
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: housing, kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Groceries', kind: 'mandatory', flow: 'expense', oneOff: false }] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(17))
     expect(calls.map(c => (c.body as { name: string }).name)).not.toContain('Housing')
@@ -320,7 +320,9 @@ describe('Breakdown screen', () => {
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Source' }), { target: { value: 'Cash' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount/ }), { target: { value: '5' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(screen.getAllByText('The month has not finished yet')).toHaveLength(2))
+    // said under the field, with the focus on it, and not in a notification
+    await waitFor(() => expect(month).toHaveFocus(), { timeout: 5000 })
+    expect(screen.getAllByText('The month has not finished yet')).toHaveLength(1)
     expect(calls).toEqual([])
   })
 
@@ -329,7 +331,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: Cash, September 2031' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Edit other source' })
+    const dialog = await screen.findByRole('dialog', { name: 'Edit source' })
     // the entry being edited is its month and source: they are fixed, a change would write another entry and keep this one
     expect(within(dialog).getByRole('textbox', { name: 'Month' })).toBeDisabled()
     expect(within(dialog).getByRole('combobox', { name: 'Source' })).toBeDisabled()
@@ -408,9 +410,9 @@ describe('Breakdown screen', () => {
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toContainElement(dialog)
     expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890.00: 6,000.00 allocated · 890.00 unallocated')
     expect(within(dialog).getByLabelText('Amount: Income line 1')).toHaveValue('6,000')
-    // the editor has the one Save, the screen's one primary while it is open
+    // the editor has the one Save; the only other filled buttons are the ones that add
     expect(within(dialog).getAllByRole('button', { name: 'Save' })).toHaveLength(1)
-    expect(document.querySelectorAll('.btn--primary')).toHaveLength(1)
+    expect([...document.querySelectorAll('.btn--primary')].every(b => b.textContent === 'Save' || b.textContent?.startsWith('Add'))).toBe(true)
     fireEvent.change(within(dialog).getByLabelText('Amount: Income line 1'), { target: { value: '6200' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toEqual([{
@@ -605,7 +607,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: Cash, September 2031' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Edit other source' })
+    const dialog = await screen.findByRole('dialog', { name: 'Edit source' })
     expect(within(dialog).getByRole('textbox', { name: 'Month' })).toHaveValue('09/2031')
     expect(within(dialog).getByRole('combobox', { name: 'Source' })).toHaveValue('Cash')
     const line = within(dialog).getByRole('group', { name: 'Line 1' })
@@ -638,7 +640,7 @@ describe('Breakdown screen', () => {
     stub({ categories: [], accounts: [], sources: [], manual: null })
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('Add a category first: a breakdown is entered by category')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '+ Other source' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
   })
 
   it('without a closed month or a draft the breakdown says to close one first, with a link', async () => {
@@ -648,7 +650,7 @@ describe('Breakdown screen', () => {
     expect(link).toHaveAttribute('href', '/close')
   })
 
-  it('without any month yet "+ Other source" is still offered, its window asking for the month', async () => {
+  it('without any month yet "Add other source" is still offered, its window asking for the month', async () => {
     stub({ ...base, accounts: [], sources: [] }, undefined, undefined, {})
     renderAdmin(<FlowsScreen />); expandDisclosures()
     const dialog = await openOther('07.2031')
@@ -668,7 +670,7 @@ describe('Breakdown screen', () => {
       return { ...current, categories: [...current.categories, { id: current.categories.length + 1, name, kind, flow: 'expense' as const, oneOff: false }] }
     })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await screen.findByRole('list', { name: 'Categories: Expenses' })
     await waitFor(() => expect(calls.map(c => (c.body as { name: string }).name)).toEqual(['Housing', 'Utilities', 'Groceries', 'Transport']))
@@ -729,7 +731,7 @@ describe('Breakdown screen', () => {
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin · USD')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
-    expect(screen.queryByRole('button', { name: '+ Other source' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
     expect(screen.queryByRole('button', { name: /^Break down:/ })).toBeNull()
     expect(screen.queryByRole('form')).toBeNull()
     expect(screen.queryByRole('textbox')).toBeNull()
@@ -801,14 +803,14 @@ it('places the months first, the category catalog under them, and groups directi
 it('expands the counted catalog without writing data and can collapse it again', async () => {
   const calls = stub()
   renderAdmin(<FlowsScreen />)
-  const toggle = await screen.findByRole('button', { name: 'Show all categories (6)' })
+  const toggle = await screen.findByRole('button', { name: 'Show all 6 categories' })
   const controlled = document.getElementById(toggle.getAttribute('aria-controls')!)!
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(controlled).not.toHaveClass('category-catalog--expanded')
   expect(screen.queryByRole('button', { name: 'Add standard categories' })).toBeNull()
   fireEvent.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  expect(toggle).toHaveTextContent('Collapse categories')
+  expect(toggle).toHaveTextContent('Show fewer')
   expect(controlled).toHaveClass('category-catalog--expanded')
   expect(within(controlled).getByRole('button', { name: 'Actions: Cinema' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Add standard categories' })).toBeInTheDocument()
@@ -827,7 +829,7 @@ it('previews editable categories while retaining the protected category in the f
   expect(rows[0]).not.toHaveClass('category-catalog__item--preview')
   expect(rows[1]).toHaveClass('category-catalog__item--preview', 'category-catalog__item--first')
   expect(within(rows[1]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: /^Show all categories/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Show all \d+ categories/ }))
   expect(within(rows[0]!).queryByRole('button')).toBeNull()
 })
 
@@ -979,7 +981,7 @@ it('asks before discarding typed input in the category and other-source windows'
     await waitFor(() => expect(dialog).not.toBeInTheDocument())
   }
   fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-  const category = await screen.findByRole('dialog', { name: 'Add category' })
+  const category = await screen.findByRole('dialog', { name: 'New category' })
   fireEvent.change(within(category).getByRole('textbox', { name: 'Name' }), { target: { value: 'Pets' } })
   await cancelAsks(category)
 
@@ -994,7 +996,7 @@ it('does not apply a delayed duplicate response to a corrected category name', a
   const api = stubApi({}, { answer: { 'POST /api/spending/categories': () => gate.promise } })
   renderAdmin(<FlowsScreen />)
   fireEvent.click(await screen.findByRole('button', { name: 'Add category' }))
-  const dialog = await screen.findByRole('dialog', { name: 'Add category' })
+  const dialog = await screen.findByRole('dialog', { name: 'New category' })
   const name = within(dialog).getByRole('textbox', { name: 'Name' })
   fireEvent.change(name, { target: { value: 'Groceries' } })
   fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
@@ -1030,7 +1032,7 @@ it.each(['/api/admin/currencies', '/api/settings'])('keeps an existing source dr
   const retry = await screen.findByRole('button', { name: 'Retry' })
   fireEvent.click(await screen.findByRole('button', { name: 'Actions: Cash, September 2031' }))
   fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
-  const dialog = await screen.findByRole('dialog', { name: 'Edit other source' })
+  const dialog = await screen.findByRole('dialog', { name: 'Edit source' })
   const first = within(dialog).getByRole('group', { name: 'Line 1' })
   const oldCurrency = within(first).getByRole('combobox', { name: 'Currency' })
   expect(oldCurrency).toHaveValue('GBP')
