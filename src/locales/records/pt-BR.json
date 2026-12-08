@@ -36,7 +36,7 @@
     },
     "field": {
       "name": "Nome",
-      "member": "Membro",
+      "member": "Titular",
       "owner": "Titular",
       "type": "Tipo",
       "month": "Mês",
@@ -58,7 +58,7 @@
       "empty": "Ainda não há contas",
       "newTitle": "Nova conta",
       "nameHint": "Por exemplo, Banco Quillmark, Brisaluna",
-      "create": "Criar",
+      "create": "Adicionar",
       "editTitle": "Editar conta",
       "history": "Histórico mensal",
       "editMonth": "Editar {{month}}",
@@ -298,7 +298,7 @@
       "start": "Começar",
       "next": "Avançar",
       "back": "Voltar",
-      "loadFailed": "Não foi possível carregar os dados deste passo.",
+      "loadFailed": "Não foi possível carregar os dados deste passo",
       "stateFailed": "Não foi possível ler o estado da configuração. Tente carregar de novo.",
       "languageFailed": "Não foi possível trocar o idioma. Verifique a conexão e tente de novo.",
       "retry": "Tentar de novo",
@@ -330,7 +330,7 @@
         "title": "Quem são os titulares das contas?",
         "text": "Adicione os titulares das contas. Eles não precisam entrar no app nem manter os registros.",
         "needOne": "Adicione pelo menos um titular de conta",
-        "name": "Nome do titular"
+        "name": "Nome"
       },
       "done": "Configuração concluída",
       "skipped": "Configuração pulada. Você a encontra de novo em Configurações → Dados.",
@@ -520,7 +520,7 @@
         "collateral": "garantia: <link/>",
         "collateralText": "garantia: {{name}}",
         "menu": "Ações do empréstimo",
-        "delete": "Excluir empréstimo…"
+        "delete": "Excluir empréstimo"
       },
       "kpi": {
         "figures": "Números do empréstimo",
@@ -772,8 +772,7 @@
         "hint": "{{month}}: {{amount}}",
         "leftOut": "{{month}} já contém itens que a tabela não aceita (receitas, despesas ou transferências): feche-o no assistente.",
         "close": "Fechar {{months}}",
-        "then": "em seguida, {{month}} no assistente",
-        "back": "Voltar ao assistente"
+        "then": "em seguida, {{month}} no assistente"
       }
     },
     "goals": {
@@ -826,8 +825,8 @@
       "imported": "Meses importados: {{count}}",
       "summary": "Pronto: meses {{first}} – {{last}} ({{count}}), saldos: {{balances}}, contas novas: {{accounts}}, contas que terminam: {{closures}}.",
       "importedSpan": "Histórico importado: {{first}} – {{last}}.",
-      "remove": "Remover o histórico importado",
-      "removeTitle": "Remover o histórico importado?",
+      "remove": "Excluir o histórico importado",
+      "removeTitle": "Excluir o histórico importado?",
       "removeText": "Os meses {{first}} – {{last}} e seus saldos são apagados. Os meses fechados no assistente ficam.",
       "removed": "Histórico importado removido",
       "removeFailed": "Não foi possível remover o histórico importado",
@@ -1025,7 +1024,7 @@
       "menuEdit": "Editar imóvel",
       "menuLoan": "Empréstimo: {{name}}",
       "menuLink": "Vincular um financiamento imobiliário: no formulário do empréstimo, em Empréstimos",
-      "menuDelete": "Excluir imóvel…",
+      "menuDelete": "Excluir imóvel",
       "enter": "Informar a avaliação de {{year}}",
       "kpi": {
         "figures": "O imóvel em números",
@@ -1099,7 +1098,6 @@
         "change": "em relação à avaliação de {{year}}: {{change}} {{pct}}",
         "since": "desde a compra {{change}}"
       },
-      "saveValuation": "Salvar avaliação",
       "changesAll_one": "Altera a única avaliação do imóvel",
       "changesAll_many": "Altera todas as {{count}} avaliações do imóvel de uma vez",
       "changesAll_other": "Altera todas as {{count}} avaliações do imóvel de uma vez",
@@ -1193,7 +1191,7 @@
   "family": {
     "membersHint": "Titulares das contas e suas configurações pessoais. O acesso ao site é opcional.",
     "pending": "Convite criado",
-    "disableAccess": "Desativar o acesso pessoal",
+    "disableAccess": "Excluir o acesso pessoal",
     "deleteTitle": "Excluir {{name}}?",
     "deleteHint": "Só é possível excluir um membro sem contas nem outros dados financeiros.",
     "deleteMember": "Excluir membro",
@@ -1229,12 +1227,13 @@
       "hint": "Convide o membro a vincular sua conta em {{provider}}: ele faz login lá uma vez e, a partir daí, usa essa conta.",
       "invite": "Convidar a vincular {{provider}}",
       "inviteHint": "Envie este link para {{member}}. Ele funciona uma vez, até {{date}}.",
-      "unlink": "Desvincular {{provider}}",
-      "unlinkTitle": "Desvincular a conta de {{member}} em {{provider}}?",
+      "unlink": "Desconectar {{provider}}",
+      "unlinkTitle": "Desconectar {{member}} de {{provider}}?",
       "unlinkText": "{{member}} não pode mais fazer login por meio de {{provider}}, e suas conexões com o Claude são encerradas, até que seja convidado novamente.",
-      "unlinkConfirm": "Desvincular",
+      "unlinkConfirm": "Desconectar",
       "unlinked": "Conta desvinculada"
-    }
+    },
+    "newTitle": "Novo membro"
   },
   "users": {
     "signIn": {

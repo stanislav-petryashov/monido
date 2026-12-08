@@ -88,11 +88,11 @@ describe('Real estate screen', () => {
     fireEvent.change(within(dialog).getByLabelText('Purchase date'), { target: { value: '2030-04-01' } })
     // unreadable: a separator with no digits after it (a typed "1.000" is now "1.00", a readable one)
     typeText(within(dialog).getByRole('textbox', { name: 'Value (USD)' }), '1,')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Not a number')
     expect(writes(fetchMock)).toHaveLength(0)
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Value (USD)' }), { target: { value: '84 300' } })
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
     expect(writes(fetchMock)[0].body).toMatchObject({
       name: 'Lake cabin', purchase_date: '2030-04-01', purchase_price: '61000.5', purchase_currency: 'USD', value: '84300', currency: 'USD',
@@ -208,14 +208,14 @@ describe('Real estate screen', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Lake cabin' } })
     typeText(screen.getByRole('textbox', { name: 'Purchase date' }), '01012020')
     typeText(screen.getByRole('textbox', { name: /^Purchase price/ }), '100')
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
     expect(writes(fetchMock)[0]).toMatchObject({ method: 'POST', url: '/api/admin/real_estate', body: { name: 'Lake cabin', member: null } })
 
     fireEvent.click(screen.getByRole('button', { name: /^City apartment/ }))
     await enterValuation()
     fireEvent.change(screen.getByRole('textbox', { name: 'Year' }), { target: { value: '2032' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Save valuation' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(2))
     expect(writes(fetchMock)[1].body).toMatchObject({ name: 'City apartment', member: 'Robin', valuation_year: '2032' })
   })
@@ -289,7 +289,7 @@ describe('Goals screen', () => {
   })
 
   const completeGoal = () => {
-    for (const [label, value] of [['Need to save', '100'], ['Already saved', '0'], ['By month', '06/2031']] as const) {
+    for (const [label, value] of [['Need to save', '100'], ['Already saved', '0'], ['Deadline', '06/2031']] as const) {
       const input = screen.getByRole('textbox', { name: label }) as HTMLInputElement
       if (!input.value) fireEvent.change(input, { target: { value } })
     }
@@ -356,7 +356,7 @@ describe('Goals screen', () => {
       renderPage(<DataPage screen={GoalsScreen} />)
       fireEvent.click(await headerAction('Add goal'))
       fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
-      const month = screen.getByRole('textbox', { name: 'By month' })
+      const month = screen.getByRole('textbox', { name: 'Deadline' })
       for (const ch of '062031') fireEvent.change(month, { target: { value: (month as HTMLInputElement).value + ch } })
       expect(month).toHaveValue('06/2031')
       completeGoal()
@@ -376,7 +376,7 @@ describe('Goals screen', () => {
       renderPage(<DataPage screen={GoalsScreen} />)
       fireEvent.click(await headerAction('Add goal'))
       fireEvent.click(screen.getByRole('button', { name: 'In 10 years' }))
-      expect(screen.getByRole('textbox', { name: 'By month' })).toHaveValue('10/2036')
+      expect(screen.getByRole('textbox', { name: 'Deadline' })).toHaveValue('10/2036')
     } finally {
       vi.useRealTimers()
     }
@@ -466,7 +466,7 @@ describe('Goals screen', () => {
     renderPage(<DataPage screen={GoalsScreen} />)
     fireEvent.click(await headerAction('Add goal'))
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
-    const month = screen.getByRole('textbox', { name: 'By month' })
+    const month = screen.getByRole('textbox', { name: 'Deadline' })
     // a row of fields: its cells start at the top, the month with its hint and chips beside the others
     expect(month.closest('section')).toHaveClass('goal-edit-sheet')
     fireEvent.change(month, { target: { value: '06' } })
@@ -478,7 +478,7 @@ describe('Goals screen', () => {
     expect(postBody(fetchMock)).toBeUndefined()
     // the edit row too: a stored date is not replaced by a half-typed one
     await editRow('Travel')
-    const edited = screen.getAllByRole('textbox', { name: 'By month' }).at(-1)!
+    const edited = screen.getAllByRole('textbox', { name: 'Deadline' }).at(-1)!
     fireEvent.change(edited, { target: { value: '1' } })
     fireEvent.keyDown(edited, { key: 'Enter' })
     expect(putBody(fetchMock)).toBeUndefined()

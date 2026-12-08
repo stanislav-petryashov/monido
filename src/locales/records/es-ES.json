@@ -36,7 +36,7 @@
     },
     "field": {
       "name": "Nombre",
-      "member": "Miembro",
+      "member": "Titular",
       "owner": "Titular",
       "type": "Tipo",
       "month": "Mes",
@@ -58,7 +58,7 @@
       "empty": "Aún no hay cuentas",
       "newTitle": "Nueva cuenta",
       "nameHint": "Por ejemplo, Quillmark Bank, Brisaluna",
-      "create": "Crear",
+      "create": "Añadir",
       "editTitle": "Editar cuenta",
       "history": "Historial mensual",
       "editMonth": "Editar {{month}}",
@@ -298,7 +298,7 @@
       "start": "Empezar",
       "next": "Siguiente",
       "back": "Atrás",
-      "loadFailed": "No se han podido cargar los datos de este paso.",
+      "loadFailed": "No se han podido cargar los datos de este paso",
       "stateFailed": "No se ha podido leer el estado de la configuración. Prueba a cargarlo de nuevo.",
       "languageFailed": "No se ha podido cambiar el idioma. Comprueba la conexión e inténtalo de nuevo.",
       "retry": "Reintentar",
@@ -330,7 +330,7 @@
         "title": "¿Quién es titular de las cuentas?",
         "text": "Añade los titulares de las cuentas. No tienen que iniciar sesión ni llevar los registros.",
         "needOne": "Añade al menos un titular de cuenta",
-        "name": "Nombre del titular"
+        "name": "Nombre"
       },
       "done": "Configuración terminada",
       "skipped": "Configuración omitida. La encontrarás de nuevo en Ajustes → Datos.",
@@ -520,7 +520,7 @@
         "collateral": "garantía: <link/>",
         "collateralText": "garantía: {{name}}",
         "menu": "Acciones del préstamo",
-        "delete": "Eliminar préstamo…"
+        "delete": "Eliminar préstamo"
       },
       "kpi": {
         "figures": "Cifras del préstamo",
@@ -772,8 +772,7 @@
         "loansFirst": "¿Pagos anticipados o un nuevo préstamo durante la pausa? Introdúcelos primero en «Préstamos».",
         "leftOut": "{{month}} ya contiene entradas que la tabla no admite (ingresos, gastos o transferencias): ciérralo en el asistente.",
         "close": "Cerrar {{months}}",
-        "then": "luego {{month}} en el asistente",
-        "back": "Volver al asistente"
+        "then": "luego {{month}} en el asistente"
       }
     },
     "goals": {
@@ -1025,7 +1024,7 @@
       "menuEdit": "Editar inmueble",
       "menuLoan": "Préstamo: {{name}}",
       "menuLink": "Vincular una hipoteca: en el formulario del préstamo, en Préstamos",
-      "menuDelete": "Eliminar inmueble…",
+      "menuDelete": "Eliminar inmueble",
       "enter": "Introducir la tasación de {{year}}",
       "kpi": {
         "figures": "El inmueble en cifras",
@@ -1099,7 +1098,6 @@
         "change": "frente a la tasación de {{year}}: {{change}} {{pct}}",
         "since": "desde la compra {{change}}"
       },
-      "saveValuation": "Guardar tasación",
       "changesAll_one": "Cambia la tasación del inmueble",
       "changesAll_many": "Cambia a la vez las {{count}} tasaciones del inmueble",
       "changesAll_other": "Cambia a la vez las {{count}} tasaciones del inmueble",
@@ -1193,7 +1191,7 @@
   "family": {
     "membersHint": "Titulares de cuentas y sus ajustes personales. El acceso a la web es opcional.",
     "pending": "Invitación creada",
-    "disableAccess": "Desactivar el acceso personal",
+    "disableAccess": "Eliminar el acceso personal",
     "deleteTitle": "¿Eliminar a {{name}}?",
     "deleteHint": "Solo se puede eliminar a un miembro sin cuentas ni otros datos financieros.",
     "deleteMember": "Eliminar miembro",
@@ -1229,12 +1227,13 @@
       "hint": "Invita al miembro a vincular su cuenta en {{provider}}: debe iniciar sesión allí una vez y, a partir de entonces, utilizarla para acceder.",
       "invite": "Invitar a vincular {{provider}}",
       "inviteHint": "Envía este enlace a {{member}}. Funciona una vez y caduca el {{date}}.",
-      "unlink": "Desvincular {{provider}}",
-      "unlinkTitle": "¿Desvincular la cuenta de {{member}} en {{provider}}?",
+      "unlink": "Desconectar {{provider}}",
+      "unlinkTitle": "¿Desconectar a {{member}} de {{provider}}?",
       "unlinkText": "{{member}} ya no puede iniciar sesión a través de {{provider}}, y sus conexiones con Claude finalizan hasta que vuelva a recibir una invitación.",
-      "unlinkConfirm": "Desvincular",
+      "unlinkConfirm": "Desconectar",
       "unlinked": "Cuenta desvinculada"
-    }
+    },
+    "newTitle": "Nuevo miembro"
   },
   "users": {
     "signIn": {

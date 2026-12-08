@@ -36,7 +36,7 @@
     },
     "field": {
       "name": "Nom",
-      "member": "Membre",
+      "member": "Titulaire",
       "owner": "Titulaire",
       "type": "Type",
       "month": "Mois",
@@ -58,7 +58,7 @@
       "empty": "Aucun compte pour l’instant",
       "newTitle": "Nouveau compte",
       "nameHint": "Par exemple Quillmark Bank, Brisaluna",
-      "create": "Créer",
+      "create": "Ajouter",
       "editTitle": "Modifier le compte",
       "history": "Historique mensuel",
       "editMonth": "Modifier {{month}}",
@@ -298,7 +298,7 @@
       "start": "Commencer",
       "next": "Suivant",
       "back": "Retour",
-      "loadFailed": "Impossible de charger les données de cette étape.",
+      "loadFailed": "Impossible de charger les données de cette étape",
       "stateFailed": "Impossible de lire l’état de la configuration. Essayez de le recharger.",
       "languageFailed": "Impossible de changer de langue. Vérifiez la connexion et réessayez.",
       "retry": "Réessayer",
@@ -330,7 +330,7 @@
         "title": "À qui appartiennent les comptes ?",
         "text": "Ajoutez les titulaires des comptes. Ils n’ont pas besoin de se connecter ni de tenir les écritures.",
         "needOne": "Ajoutez au moins un titulaire de compte",
-        "name": "Nom du titulaire"
+        "name": "Nom"
       },
       "done": "Configuration terminée",
       "skipped": "Configuration ignorée. Vous la retrouverez dans Paramètres → Données.",
@@ -520,7 +520,7 @@
         "collateral": "garantie : <link/>",
         "collateralText": "garantie : {{name}}",
         "menu": "Actions sur le crédit",
-        "delete": "Supprimer le crédit…"
+        "delete": "Supprimer le crédit"
       },
       "kpi": {
         "figures": "Chiffres du crédit",
@@ -772,8 +772,7 @@
         "lead": "Soldes de fin de mois issus de l’application bancaire. Les revenus et dépenses de ces mois ne sont pas enregistrés ; vous pouvez les ajouter plus tard en rouvrant un mois.",
         "account": "Compte",
         "leftOut": "{{month}} contient déjà des entrées que le tableau ne prend pas en charge (revenus, dépenses ou virements) : clôturez-le dans l’assistant.",
-        "then": "puis {{month}} dans l'assistant",
-        "back": "Retour à l’assistant"
+        "then": "puis {{month}} dans l'assistant"
       }
     },
     "goals": {
@@ -1025,7 +1024,7 @@
       "menuEdit": "Modifier le bien",
       "menuLoan": "Crédit : {{name}}",
       "menuLink": "Lier un crédit immobilier : dans le formulaire du crédit, sous Crédits",
-      "menuDelete": "Supprimer le bien…",
+      "menuDelete": "Supprimer le bien",
       "enter": "Saisir l’estimation {{year}}",
       "kpi": {
         "figures": "Le bien en chiffres",
@@ -1099,7 +1098,6 @@
         "change": "par rapport à l’estimation {{year}} : {{change}} {{pct}}",
         "since": "depuis l’achat {{change}}"
       },
-      "saveValuation": "Enregistrer l’estimation",
       "changesAll_one": "Modifie l’unique estimation du bien",
       "changesAll_many": "Modifie les {{count}} estimations du bien d’un coup",
       "changesAll_other": "Modifie les {{count}} estimations du bien d’un coup",
@@ -1193,7 +1191,7 @@
   "family": {
     "membersHint": "Les titulaires des comptes et leurs paramètres personnels. L’accès au site est facultatif.",
     "pending": "Invitation créée",
-    "disableAccess": "Désactiver l’accès personnel",
+    "disableAccess": "Supprimer l’accès personnel",
     "deleteTitle": "Supprimer {{name}} ?",
     "deleteHint": "Seul un membre sans comptes ni autres données financières peut être supprimé.",
     "deleteMember": "Supprimer le membre",
@@ -1229,12 +1227,13 @@
       "hint": "Invitez le membre à associer son compte {{provider}} : il s’y connecte une fois, puis se connecte toujours avec ce compte.",
       "invite": "Inviter à associer {{provider}}",
       "inviteHint": "Envoyez ce lien à {{member}}. Il fonctionne une seule fois, jusqu’au {{date}}.",
-      "unlink": "Dissocier {{provider}}",
-      "unlinkTitle": "Dissocier le compte {{provider}} de {{member}} ?",
+      "unlink": "Déconnecter {{provider}}",
+      "unlinkTitle": "Déconnecter {{member}} de {{provider}} ?",
       "unlinkText": "{{member}} ne peut plus se connecter via {{provider}}, et ses connexions à Claude prennent fin, jusqu’à ce qu’il soit à nouveau invité.",
-      "unlinkConfirm": "Dissocier",
+      "unlinkConfirm": "Déconnecter",
       "unlinked": "Compte dissocié"
-    }
+    },
+    "newTitle": "Nouveau membre"
   },
   "auth": {
     "oidcInvite": {

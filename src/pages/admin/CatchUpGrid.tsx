@@ -1,3 +1,4 @@
+import { IconArrowLeft } from '@tabler/icons-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CatchUpState } from '../../domain/api'
@@ -96,7 +97,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
         </ul>
       )}
       <div className="form-actions">
-        <button type="button" className="btn btn--quiet" onClick={onBack}>{t('data.close.catchUp.back')}</button>
+        <button type="button" className="btn btn--ghost" onClick={onBack}><IconArrowLeft size={16} stroke={2} aria-hidden="true" />{t('routes.close')}</button>
         <span className="note">{t('data.close.catchUp.then', { month: fmtMonth(state.newest) })}</span>
         <button type="button" className="btn btn--primary" disabled={problems.length > 0 || unreadable || closing}
           onClick={() => onClose(rows.map(r => ({ name: r.name, member: r.member, cells: r.cells })))}>

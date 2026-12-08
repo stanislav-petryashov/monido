@@ -57,7 +57,7 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
   )
   const [name, year, notes] = TEXT_FIELDS
   return (
-    <FormDialog title={t('modules.real_estate.newTitle')} submitLabel={t('data.common.save')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
+    <FormDialog title={t('modules.real_estate.newTitle')} submitLabel={t('data.common.addTag')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
       <div ref={root} className="form-stack">
       <Field label={t('data.field.name')} error={nameMissing ? t('modules.real_estate.nameRequired') : undefined}><input ref={nameRef} className="admin-input" value={data[name] ?? ''} onChange={e => set(name)(e.target.value)} aria-invalid={nameMissing || undefined} /></Field>
       <OwnerField value={data['member'] ?? ''} members={members} onChange={set('member')} />

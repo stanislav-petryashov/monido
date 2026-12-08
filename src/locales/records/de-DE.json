@@ -35,7 +35,7 @@
     },
     "field": {
       "name": "Name",
-      "member": "Mitglied",
+      "member": "Inhaber",
       "owner": "Inhaber",
       "type": "Art",
       "month": "Monat",
@@ -57,7 +57,7 @@
       "empty": "Noch keine Konten",
       "newTitle": "Neues Konto",
       "nameHint": "Zum Beispiel Quillmark Bank, Brisaluna",
-      "create": "Erstellen",
+      "create": "Hinzufügen",
       "editTitle": "Konto bearbeiten",
       "history": "Monatsverlauf",
       "editMonth": "{{month}} bearbeiten",
@@ -295,7 +295,7 @@
       "start": "Starten",
       "next": "Weiter",
       "back": "Zurück",
-      "loadFailed": "Die Daten dieses Schritts konnten nicht geladen werden.",
+      "loadFailed": "Die Daten dieses Schritts konnten nicht geladen werden",
       "stateFailed": "Der Stand der Einrichtung konnte nicht gelesen werden. Versuchen Sie es erneut.",
       "languageFailed": "Die Sprache konnte nicht gewechselt werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
       "retry": "Erneut versuchen",
@@ -327,7 +327,7 @@
         "title": "Wem gehören die Konten?",
         "text": "Fügen Sie Kontoinhaber hinzu. Sie müssen sich weder anmelden noch die Einträge pflegen.",
         "needOne": "Fügen Sie mindestens einen Kontoinhaber hinzu",
-        "name": "Name des Inhabers"
+        "name": "Name"
       },
       "done": "Einrichtung abgeschlossen",
       "skipped": "Einrichtung übersprungen. Sie finden sie unter Einstellungen → Daten.",
@@ -513,7 +513,7 @@
         "collateral": "Sicherheit: <link/>",
         "collateralText": "Sicherheit: {{name}}",
         "menu": "Aktionen für den Kredit",
-        "delete": "Kredit löschen…"
+        "delete": "Kredit löschen"
       },
       "kpi": {
         "figures": "Zahlen zum Kredit",
@@ -751,8 +751,7 @@
         "hint": "{{month}}: {{amount}}",
         "leftOut": "{{month}} enthält bereits Einträge, die die Tabelle nicht übernimmt (Einnahmen, Ausgaben oder Überweisungen): Schließen Sie diesen Monat im Assistenten ab.",
         "close": "{{months}} abschließen",
-        "then": "dann {{month}} im Assistenten",
-        "back": "Zurück zum Assistenten"
+        "then": "dann {{month}} im Assistenten"
       }
     },
     "goals": {
@@ -805,8 +804,8 @@
       "imported": "Importierte Monate: {{count}}",
       "summary": "Bereit: Monate {{first}} – {{last}} ({{count}}), Salden: {{balances}}, neue Konten: {{accounts}}, endende Konten: {{closures}}.",
       "importedSpan": "Importierter Verlauf: {{first}} – {{last}}.",
-      "remove": "Importierten Verlauf entfernen",
-      "removeTitle": "Importierten Verlauf entfernen?",
+      "remove": "Importierten Verlauf löschen",
+      "removeTitle": "Importierten Verlauf löschen?",
       "removeText": "Die Monate {{first}} – {{last}} und ihre Salden werden gelöscht. Die im Monatsabschluss abgeschlossenen Monate bleiben.",
       "removed": "Importierter Verlauf entfernt",
       "removeFailed": "Der importierte Verlauf konnte nicht entfernt werden",
@@ -1004,7 +1003,7 @@
       "menuEdit": "Immobilie bearbeiten",
       "menuLoan": "Kredit: {{name}}",
       "menuLink": "Hypothek verknüpfen: im Formular des Kredits unter Kredite",
-      "menuDelete": "Immobilie löschen…",
+      "menuDelete": "Immobilie löschen",
       "enter": "Bewertung {{year}} eingeben",
       "kpi": {
         "figures": "Die Immobilie in Zahlen",
@@ -1076,7 +1075,6 @@
         "change": "gegenüber der Bewertung {{year}}: {{change}} {{pct}}",
         "since": "seit dem Kauf {{change}}"
       },
-      "saveValuation": "Bewertung speichern",
       "changesAll_one": "Ändert die {{count}} Bewertung der Immobilie",
       "changesAll_other": "Ändert alle {{count}} Bewertungen der Immobilie auf einmal",
       "firstValuation": "Erste Bewertung: Ab ihr zählt die Immobilie zu den Vermögenswerten. Sie ist in der Kaufwährung.",
@@ -1166,7 +1164,7 @@
   "family": {
     "membersHint": "Kontoinhaber und ihre persönlichen Einstellungen. Der Zugang zur Website ist optional.",
     "pending": "Einladung erstellt",
-    "disableAccess": "Persönlichen Zugang deaktivieren",
+    "disableAccess": "Persönlichen Zugang löschen",
     "deleteTitle": "{{name}} löschen?",
     "deleteHint": "Nur ein Mitglied ohne Konten oder andere Finanzdaten kann gelöscht werden.",
     "deleteMember": "Mitglied löschen",
@@ -1202,12 +1200,13 @@
       "hint": "Bitten Sie das Mitglied, sein Konto bei {{provider}} zu verknüpfen: Es meldet sich dort einmal an und danach immer damit.",
       "invite": "Zum Verknüpfen mit {{provider}} einladen",
       "inviteHint": "Senden Sie diesen Link an {{member}}. Er funktioniert einmal, bis {{date}}.",
-      "unlink": "Verknüpfung mit {{provider}} lösen",
-      "unlinkTitle": "Verknüpfung des Kontos von {{member}} bei {{provider}} lösen?",
+      "unlink": "{{provider}} trennen",
+      "unlinkTitle": "{{member}} von {{provider}} trennen?",
       "unlinkText": "{{member}} kann sich nicht mehr über {{provider}} anmelden, und die Verbindungen zu Claude enden, bis eine neue Einladung erfolgt.",
-      "unlinkConfirm": "Verknüpfung lösen",
+      "unlinkConfirm": "Trennen",
       "unlinked": "Verknüpfung gelöst"
-    }
+    },
+    "newTitle": "Neues Mitglied"
   },
   "users": {
     "signIn": {
