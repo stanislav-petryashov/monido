@@ -153,7 +153,7 @@ describe('Real estate screen', () => {
     if (fireEvent.keyDown(name, { key: 'Enter' })) fireEvent.submit(name.closest('form')!)
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
     expect(writes(fetchMock)[0].body).toMatchObject({ name: 'City apartment', values: { purchase_date: '2025-02-01' } })
-  })
+  }, 15_000) // three opens of the card: over the 5 s default when every file runs at once
 
   it('a note that looks like an amount is prefilled as it was written', async () => {
     stubApi({ real_estate: [{ ...valuation(1, 2031), notes: '1234.125' }] })
