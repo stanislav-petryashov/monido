@@ -41,7 +41,12 @@ describe('fmtCurrency', () => {
   })
   it('formats zero without a minus', () => {
     expect(fmtCurrency(0, 'USD')).toBe('$0')
-    expect(fmtCurrency(-0.4, 'USD')).toBe('$0')
+    expect(fmtCurrency(-0.004, 'USD')).toBe('$0')
+  })
+  it('never shows an amount that is not zero as zero: one that rounds to 0 keeps its cents', () => {
+    expect(fmtCurrency(0.37, 'USD')).toBe('$0.37')
+    expect(fmtCurrency(-0.4, 'USD')).toBe('−$0.40')
+    expect(fmtCurrency(0.5, 'USD')).toBe('$1')
   })
   it('names a currency without a sign by its code', () => {
     expect(fmtCurrency(5, 'XYZ')).toContain('XYZ')

@@ -32,11 +32,13 @@ function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', cur
 
 /**
  * A whole amount with the currency's sign in the UI language: '$1,235', '−£40', '2 718 $' in Russian.
+ * An amount that is not zero never reads as zero: one that rounds to 0 keeps its cents ('$0.37' left on a loan).
  * A code Intl rejects is written after the number.
  */
 export function fmtCurrency(value: number, currency: string): string {
   if (!Number.isFinite(value)) return '—'
   const rounded = Math.round(value)
+  if (rounded === 0 && roundTo(value, 2) !== 0) return fmtCurrencyCents(value, currency)
   const abs = Math.abs(rounded)
   const format = numberFormat('whole', currency)
   // a code Intl rejects is written after the number
