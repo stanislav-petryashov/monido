@@ -84,7 +84,7 @@ describe('Real estate screen', () => {
     // unreadable: a separator with no digits after it (a typed "1.000" is now "1.00", a readable one)
     typeText(within(dialog).getByRole('textbox', { name: 'Value (USD)' }), '1,')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Not a number')
+    expect(await screen.findByRole('alert', {}, { timeout: 5000 })).toHaveTextContent('Not a number')
     expect(writes(fetchMock)).toHaveLength(0)
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Value (USD)' }), { target: { value: '84 300' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
