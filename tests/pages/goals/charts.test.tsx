@@ -25,11 +25,11 @@ describe('how a goal accumulates', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     const svg = accumulation().querySelector('svg')!
     expect(svg).toHaveTextContent('$54,230 by the deadline')
-    expect(svg).toHaveTextContent('05/2028')
-    expect(svg).toHaveTextContent('deadline 12/2027')
+    expect(svg).toHaveTextContent('May 2028')
+    expect(svg).toHaveTextContent('deadline Dec 2027')
     expect(svg.querySelector('.gl-chart__plan')).not.toBeNull()
     expect(svg.querySelector('.gl-chart__held')).not.toBeNull()
-    expect(accumulation().querySelector('.gl-key')).toHaveTextContent('to make 12/2027: $2,385 a month')
+    expect(accumulation().querySelector('.gl-key')).toHaveTextContent('to make December 2027: $2,385 a month')
     // violet only on today
     expect(svg.querySelectorAll('.gl-chart__today, .gl-chart__now')).toHaveLength(2)
   })
@@ -38,10 +38,10 @@ describe('how a goal accumulates', () => {
     window.history.replaceState(null, '', '/goals?goal=fire')
     renderWithSnapshot(<Goals />, goalsSnapshot())
     const key = accumulation().querySelector('.gl-key')!
-    expect(key).toHaveTextContent('forecast at 8%: 05/2046')
+    expect(key).toHaveTextContent('forecast at 8%: May 2046')
     expect(key).not.toHaveTextContent('a month:')
     // the band: earlier at 11% than at 8%, later at 5%
-    expect(key).toHaveTextContent('5–11% return: 07/2042 – 01/2053')
+    expect(key).toHaveTextContent('5–11% return: Jul 2042 – Jan 2053')
     expect(accumulation().querySelector('svg')).toHaveTextContent('$1,190,083 by the deadline')
   })
 
@@ -66,7 +66,7 @@ describe('how a goal accumulates', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(accumulation()).not.toHaveTextContent(/\$\d/)
     expect(accumulation()).toHaveTextContent('••• by the deadline')
-    expect(accumulation()).toHaveTextContent('05/2028')
+    expect(accumulation()).toHaveTextContent('May 2028')
     expect(shares()).not.toHaveTextContent(/\$\d/)
     expect([...shares().querySelectorAll('rect title')].every(t => !/\$\d/.test(t.textContent ?? ''))).toBe(true)
   })
@@ -88,9 +88,9 @@ describe('how the goals share the saving', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     const rows = [...shares().querySelectorAll('tbody tr')].map(r => [...r.querySelectorAll('td')].map(c => c.textContent))
     expect(rows).toEqual([
-      ['Trip to Japan', '$933.33', '$933.33', '—', '05/2027'],
-      ['Emergency fund (6 months)', '$2,384.62', '$1,207.43', 'from 06/2027: $2,141', '05/2028'],
-      ['Financial independence by 55', '$10,621.30', '$0.00', 'from 05/2028: $2,141', '05/2046 at 8%'],
+      ['Trip to Japan', '$933.33', '$933.33', '—', 'May 2027'],
+      ['Emergency fund (6 months)', '$2,384.62', '$1,207.43', 'from June 2027: $2,141', 'May 2028'],
+      ['Financial independence by 55', '$10,621.30', '$0.00', 'from May 2028: $2,141', 'May 2046 at 8%'],
       ['Total', '$13,939.25', '$2,140.76', '', '$11,798.49 short'],
     ])
   })

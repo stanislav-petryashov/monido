@@ -282,7 +282,25 @@
       "11": "Ноя",
       "12": "Дек"
     },
-    "dayOfYear": "{{day}} {{month}} {{year}}"
+    "dayOfYear": "{{day}} {{month}} {{year}}",
+    "monthTo": {
+      "1": "январю",
+      "2": "февралю",
+      "3": "марту",
+      "4": "апрелю",
+      "5": "маю",
+      "6": "июню",
+      "7": "июлю",
+      "8": "августу",
+      "9": "сентябрю",
+      "10": "октябрю",
+      "11": "ноябрю",
+      "12": "декабрю"
+    },
+    "byMonth": "к {{monthTo}} {{year}}",
+    "fromMonth": "с {{monthOf}} {{year}}",
+    "untilMonth": "до {{monthOf}} {{year}}",
+    "inMonthYear": "{{inMonth}} {{year}}"
   },
   "units": {
     "months_one": "{{value}} мес",

@@ -103,12 +103,12 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
       lines.push({
         key: 'gets',
         text: p.steps.now > 0
-          ? (later ? t('goalsPage.preview.getsLater', { now: fmt(p.steps.now), later: fmt(later.perMonthBase), month: fmtMonthNumeric(later.month) }) : t('goalsPage.preview.gets', { now: fmt(p.steps.now) }))
-          : later ? t('goalsPage.preview.getsFrom', { month: fmtMonthNumeric(later.month), later: fmt(later.perMonthBase) }) : t('goalsPage.preview.getsNone'),
+          ? (later ? t('goalsPage.preview.getsLater', { now: fmt(p.steps.now), later: fmt(later.perMonthBase), month: later.month }) : t('goalsPage.preview.gets', { now: fmt(p.steps.now) }))
+          : later ? t('goalsPage.preview.getsFrom', { month: later.month, later: fmt(later.perMonthBase) }) : t('goalsPage.preview.getsNone'),
       })
       lines.push(p.status === 'on_track' || p.status === 'done'
-        ? { key: 'status', text: t('goalsPage.preview.onTrack', { month: fmtMonthNumeric(p.projectedDate ?? '') }), tone: 'gl-ok' }
-        : p.projectedDate ? { key: 'status', text: t('goalsPage.preview.late', { month: fmtMonthNumeric(p.projectedDate) }), tone: 'gl-late' }
+        ? { key: 'status', text: t('goalsPage.preview.onTrack', { month: p.projectedDate ?? '' }), tone: 'gl-ok' }
+        : p.projectedDate ? { key: 'status', text: t('goalsPage.preview.late', { month: p.projectedDate }), tone: 'gl-late' }
           : { key: 'status', text: t('goalsPage.preview.never'), tone: 'gl-late' })
     }
   }
@@ -121,9 +121,9 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
         <ul className="gl-preview__o">
           {moves.map(m => (
             <li key={m.goalId}>{m.startBefore !== m.startAfter && m.startAfter
-              ? t('goalsPage.preview.moveStart', { name: m.name, start: fmtMonthNumeric(m.startAfter), was: m.startBefore ? fmtMonthNumeric(m.startBefore) : '—', month: m.after ? fmtMonthNumeric(m.after) : '—' })
-              : m.after ? t('goalsPage.preview.moveMonth', { name: m.name, after: fmtMonthNumeric(m.after), before: m.before ? fmtMonthNumeric(m.before) : '—' })
-                : t('goalsPage.preview.moveNever', { name: m.name, before: m.before ? fmtMonthNumeric(m.before) : '—' })}</li>
+              ? t('goalsPage.preview.moveStart', { name: m.name, start: m.startAfter, was: m.startBefore ? m.startBefore : '—', month: m.after ? m.after : '—' })
+              : m.after ? t('goalsPage.preview.moveMonth', { name: m.name, after: m.after, before: m.before ? m.before : '—' })
+                : t('goalsPage.preview.moveNever', { name: m.name, before: m.before ? m.before : '—' })}</li>
           ))}
         </ul>
       ))}

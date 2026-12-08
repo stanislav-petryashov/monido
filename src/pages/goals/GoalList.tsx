@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ProgressTrack } from '../../components/ui/ProgressTrack'
 import { useTranslation } from 'react-i18next'
-import { fmtMonthNumeric, fmtPct } from '../../lib/formatters'
+import { fmtPct } from '../../lib/formatters'
 import { deadlineOf, statusLine } from './text'
 import type { GoalLine } from './view'
 
@@ -70,7 +70,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
             <span className="gl-row__amt">{t('goalsPage.list.amount', {
               current: l.item.currentBase === null ? '—' : fmt(l.item.currentBase),
               target: l.item.targetBase === null ? '—' : fmt(l.item.targetBase),
-              month: fmtMonthNumeric(deadlineOf(l)),
+              month: deadlineOf(l),
             })}</span>
             <span className={`gl-row__st ${status.tone}`}>{status.text}</span>
           </button>
