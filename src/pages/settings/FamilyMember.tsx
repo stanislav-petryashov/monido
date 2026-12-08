@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AuthMode, InviteLink, UserView, UsersView } from '../../domain/api'
@@ -121,6 +122,6 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
       const saved = await write(() => apiSend(`/api/members/${member.rowid}/rename`, 'POST', { name: name.trim() }), t('family.renamed'), t('data.common.saveFailed'))
       if (saved) setRenaming(false)
       return saved
-    }}><Field label={t('family.name')}><input className="admin-input" maxLength={100} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
+    }}><Field label={t('family.name')}><input className="admin-input" maxLength={NAME_MAX} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
   </Disclosure>
 }

@@ -263,7 +263,8 @@ describe('createDemoApp', () => {
     await signIn(app, who)
     let res: Response | undefined
     for (let i = 0; i < 100; i++) {
-      res = await send(app, who, '/api/admin/members', 'POST', { name: `${i}`.padEnd(60_000, 'x') })
+      // a name is capped at 60 characters: the weight is a loan's description
+      res = await send(app, who, '/api/admin/loans', 'POST', { name: `Filler ${i}`, description: 'x'.repeat(60_000), issue_date: '2031-01-01', principal: 1000, rate: 5, term_months: 12, monthly_payment: 90, currency: 'EUR', member: 'Robin' })
       if (res.status !== 200) break
     }
     expect(res?.status).toBe(409)

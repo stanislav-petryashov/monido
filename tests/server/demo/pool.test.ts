@@ -73,17 +73,18 @@ describe('createSandboxPool', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {})
     const { pool } = makePool()
     const { app } = sandbox(pool.open('v1', '10.0.0.1', 'en-US'))
-    const post = (name: string) => app.fetch(new Request('http://localhost/api/admin/members', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }),
+    // a name is capped at 60 characters: the weight is a loan's description
+    const post = (n: number) => app.fetch(new Request('http://localhost/api/admin/loans', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: `Filler ${n}`, description: 'x'.repeat(60_000), issue_date: '2031-01-01', principal: 1000, rate: 5, term_months: 12, monthly_payment: 90, currency: 'EUR', member: 'Robin' }),
     }))
     let saved = 0
-    let res = await post('0'.padEnd(60_000, 'x'))
-    while (res.status === 200 && saved < 1000) res = await post(`${++saved}`.padEnd(60_000, 'x'))
+    let res = await post(0)
+    while (res.status === 200 && saved < 1000) res = await post(++saved)
     expect(res.status).toBe(507)
     expect(await res.json()).toEqual({ error: { code: 'storage_full' } })
-    // each name is stored three times (the row, its primary-key index, its change_log entry): 16 MB hold about 90
-    expect(saved).toBeGreaterThan(80)
-    expect(saved).toBeLessThan(100)
+    // each description is stored twice (the row, its change_log entry): 16 MB hold about 133
+    expect(saved).toBeGreaterThan(120)
+    expect(saved).toBeLessThan(145)
     expect((await app.fetch(new Request('http://localhost/api/admin/currencies'))).status).toBe(200)
   })
 

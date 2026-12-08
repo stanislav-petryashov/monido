@@ -1,4 +1,5 @@
 // The advisor's input: the scenario a family member asks about, and the family's numbers it is weighed against.
+import { NAME_MAX } from './names'
 import { AVERAGE_MONTHS, averagedRows } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
@@ -36,7 +37,6 @@ const LOAN_TYPES = ['consumer', 'mortgage'] as const
 /** The largest amount accepted, in the scenario currency: far beyond any family's purchase, and keeps every month count in range */
 export const MAX_AMOUNT = 1e9
 /** A goal name, like a category or source name: 1–60 characters, no control or format characters */
-const MAX_NAME = 60
 const BAD_TEXT = /[\p{Cc}\p{Cf}]/u
 
 /** The member that owns joint accounts (migration 0002): its income is nobody's salary. */
@@ -94,7 +94,7 @@ export function parseScenario(body: unknown, today: Date): Scenario {
     case 'goal': {
       const rawName = need('name')
       const name = typeof rawName === 'string' ? rawName.trim() : ''
-      if (!name || name.length > MAX_NAME || BAD_TEXT.test(name)) invalid('name')
+      if (!name || name.length > NAME_MAX || BAD_TEXT.test(name)) invalid('name')
       const targetDate = need('targetDate')
       return typeof targetDate === 'string' && isDay(targetDate) && targetDate >= todayIso
         ? { kind, name, amount, currency, targetDate }

@@ -1,6 +1,7 @@
 // The "Categories" screen under Income and expenses: every account's month split by category (BreakdownBlock) first, the
 // categories (income and expense) under it. Everything goes through /api/spending (the only write path of
 // these tables); the data is the one query ['admin', 'spending'].
+import { NAME_MAX } from '../../domain/names'
 import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -26,7 +27,6 @@ import '../../styles/categories.css'
 const P = 'modules.cashflow.spending'
 const F = 'modules.cashflow.flows'
 
-const NAME_LIMIT = 60
 const DIRECTIONS: CategoryDirection[] = ['expense', 'income']
 
 /** What the category dialog hands back; the server reads `kind` for an expense, `flow` and `oneOff` for an income */
@@ -172,7 +172,7 @@ function CategoryDialog({ target, onSave, onCancel }: {
       description={adding ? undefined : t(`${F}.categories.fixedHint`)} onSubmit={submit} onCancel={onCancel} beforeCancel={dirty ? confirmDiscard : undefined}>
       <div className="form-stack">
         <Field label={t('data.field.name')} error={nameError}>
-          <input ref={nameRef} aria-invalid={!!nameError || undefined} className="admin-input" maxLength={NAME_LIMIT} value={form.name} onChange={e => { setDuplicate(false); patch({ name: e.target.value }) }} />
+          <input ref={nameRef} aria-invalid={!!nameError || undefined} className="admin-input" maxLength={NAME_MAX} value={form.name} onChange={e => { setDuplicate(false); patch({ name: e.target.value }) }} />
         </Field>
         <Field label={t(`${F}.categories.direction`)} group>
           <OptionPicker<CategoryDirection> options={[{ value: 'expense', label: t(`${F}.direction.expense`) }, { value: 'income', label: t(`${F}.direction.income`) }]}

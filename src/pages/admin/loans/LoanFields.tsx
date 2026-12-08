@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../../domain/names'
 import type { Dispatch, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_TERM_MONTHS } from '../../../domain/loans'
@@ -100,7 +101,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
-  return <input className="admin-input" {...aria} aria-invalid={invalid || undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
+  return <input className="admin-input" {...aria} aria-invalid={invalid || undefined} maxLength={f === 'name' ? NAME_MAX : undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
 }
 
 interface CollateralFieldProps {

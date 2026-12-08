@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
 // An accepted save-up or goal proposal's goal, in its history row: "Create goal" opens the Goals form prefilled from the
 // scenario. Nothing is written until the person presses Create; then the goal row goes in through the generic rows API (as
@@ -29,14 +30,13 @@ import { useLinkGoal } from './useProposals'
 const G = 'modules.advisor.goal'
 const P = 'modules.advisor.proposals'
 /** A goal name's limit, as the rows API takes it */
-const NAME_LIMIT = 60
 
 /** The form's start: the goal's name (or the proposal's title for a save-up), the amount, the currency, the month's last day. */
 function prefill(proposal: ProposalView) {
   const s = proposal.current.scenario
   const name = s.kind === 'goal' ? s.name : proposal.current.title
   const month = s.kind === 'goal' ? monthOf(s.targetDate) : s.kind === 'save_up' ? s.targetMonth : null
-  return { name: Array.from(name).slice(0, NAME_LIMIT).join(''), amount: amountText(s.amount), currency: s.currency, date: month ? monthEnd(month) : '' }
+  return { name: Array.from(name).slice(0, NAME_MAX).join(''), amount: amountText(s.amount), currency: s.currency, date: month ? monthEnd(month) : '' }
 }
 
 /**
@@ -105,7 +105,7 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
       <div className="form-stack">
         <AdminReadNotice queries={[currencyRows.query]} />
         <Field label={t(`${G}.name`)} error={submitted && !form.name.trim() ? t(`${G}.needName`) : undefined}>
-          <input className="admin-input" maxLength={NAME_LIMIT} aria-invalid={(submitted && !form.name.trim()) || undefined} value={form.name} onChange={e => set({ name: e.target.value })} />
+          <input className="admin-input" maxLength={NAME_MAX} aria-invalid={(submitted && !form.name.trim()) || undefined} value={form.name} onChange={e => set({ name: e.target.value })} />
         </Field>
         <Field label={t(`${G}.target`)}>
           {/* the currency is the select below, as in the Goals form: no suffix on the amount besides it */}

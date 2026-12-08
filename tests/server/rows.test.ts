@@ -397,6 +397,18 @@ describe('a row named by its TEXT primary key', () => {
     await expect(updateRow(db, 'loans', rowid, { name: '' }, actor)).rejects.toMatchObject({ status: 400, code: 'required_field', params: { column: 'name' } })
     expect(db.sqlite.prepare('SELECT name, rate FROM loans').all()).toEqual([{ name: 'Car loan', rate: 6 }])
   })
+
+  it('refuses a new or changed name over 60 characters; a longer one stored earlier keeps being saved', async () => {
+    const db = createTestDb()
+    const long = 'x'.repeat(61)
+    await expect(insertRow(db, 'loans', { ...loan, name: long }, actor)).rejects.toMatchObject({ status: 400, code: 'invalid_value', params: { column: 'name' } })
+    const row = await insertRow(db, 'loans', { ...loan, name: 'x'.repeat(60) }, actor)
+    const rowid = Number(row.rowid)
+    await expect(updateRow(db, 'loans', rowid, { name: long }, actor)).rejects.toMatchObject({ status: 400, code: 'invalid_value', params: { column: 'name' } })
+    db.sqlite.prepare('UPDATE loans SET name = ? WHERE rowid = ?').run(long, rowid)
+    await updateRow(db, 'loans', rowid, { name: long, rate: 7 }, actor)
+    expect(db.sqlite.prepare('SELECT rate FROM loans').all()).toEqual([{ rate: 7 }])
+  })
 })
 
 describe('a module table column with a limit', () => {
