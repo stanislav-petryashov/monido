@@ -126,7 +126,7 @@ function BotCard({ view, write, hideHeading = false }: { view: AuthSettingsView;
 
   async function disconnect() {
     if (!(await confirm({ title: t('users.signIn.bot.disconnectTitle'), text: t('users.signIn.bot.disconnectText'), confirmLabel: t('users.signIn.bot.disconnect'), tone: 'danger' }))) return
-    await write(() => apiSend('/api/auth-settings/bot-token', 'DELETE'), null, t('data.common.deleteFailed'))
+    await write(() => apiSend('/api/auth-settings/bot-token', 'DELETE'), t('users.signIn.bot.disconnected'), t('data.common.deleteFailed'))
   }
 
   return (

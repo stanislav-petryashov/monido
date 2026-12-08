@@ -1004,7 +1004,7 @@
           "needLine": "Introduce al menos un importe",
           "saved": "Otro origen guardado",
           "deleted": "Otro origen eliminado",
-          "deleteTitle": "¿Eliminar el otro origen: {{name}}?",
+          "deleteTitle": "¿Eliminar el origen «{{name}}»?",
           "deleteText": "Se quitarán todas las líneas de este origen en el mes."
         },
         "manual": {
@@ -1251,7 +1251,8 @@
         "disconnectText": "Los recordatorios se detienen, las propuestas no se entregan y no se puede invitar a nadie a Telegram hasta que se vuelva a conectar un bot.",
         "envNote": "El token se fija con <code>TELEGRAM_BOT_TOKEN</code> en el <code>.env</code> del servidor. Quita esa línea y reinicia el servidor para gestionarlo aquí.",
         "saved": "Bot conectado: {{username}}",
-        "replacedNote": "Tras sustituir el bot, cada miembro abre el nuevo bot en Telegram y pulsa Iniciar; si no, el bot no puede escribirle."
+        "replacedNote": "Tras sustituir el bot, cada miembro abre el nuevo bot en Telegram y pulsa Iniciar; si no, el bot no puede escribirle.",
+        "disconnected": "Bot desconectado"
       },
       "switch": {
         "title": "Cambiar al inicio de sesión con Telegram",

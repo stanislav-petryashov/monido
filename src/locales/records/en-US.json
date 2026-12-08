@@ -1167,7 +1167,7 @@
     "membersHint": "Account owners and their personal settings. Website access is optional.",
     "pending": "Invitation created",
     "disableAccess": "Delete personal access",
-    "deleteTitle": "Delete {{name}}?",
+    "deleteTitle": "Delete member “{{name}}”?",
     "deleteHint": "Only a member without accounts or other financial data can be deleted.",
     "deleteMember": "Delete member",
     "preferences": {
@@ -1208,7 +1208,8 @@
       "unlinkConfirm": "Disconnect",
       "unlinked": "Account unlinked"
     },
-    "newTitle": "New member"
+    "newTitle": "New member",
+    "chatDisconnected": "Chat disconnected"
   },
   "users": {
     "signIn": {

@@ -959,7 +959,7 @@
           "added": "Kategorie hinzugefügt",
           "saved": "Kategorie gespeichert",
           "deleted": "Kategorie gelöscht",
-          "deleteTitle": "Die Kategorie „{{name}}“ löschen?",
+          "deleteTitle": "Kategorie „{{name}}“ löschen?",
           "deleteText": "Eine Kategorie mit eingetragenen Einnahmen- oder Ausgabenzeilen lässt sich nicht löschen: Entfernen Sie diese Zeilen zuerst.",
           "newTitle": "Neue Kategorie",
           "editTitle": "Kategorie bearbeiten",
@@ -983,7 +983,7 @@
           "needLine": "Geben Sie mindestens einen Betrag ein",
           "saved": "Andere Quelle gespeichert",
           "deleted": "Andere Quelle gelöscht",
-          "deleteTitle": "Die andere Quelle löschen: {{name}}?",
+          "deleteTitle": "Quelle „{{name}}“ löschen?",
           "deleteText": "Alle Zeilen dieser Quelle für den Monat werden entfernt."
         },
         "manual": {
@@ -1227,7 +1227,8 @@
         "disconnectText": "Erinnerungen enden, Vorschläge werden nicht zugestellt, und niemand kann zu Telegram eingeladen werden, bis wieder ein Bot verbunden ist.",
         "envNote": "Das Token ist über <code>TELEGRAM_BOT_TOKEN</code> in der <code>.env</code> des Servers gesetzt. Entfernen Sie diese Zeile und starten Sie den Server neu, um es hier zu verwalten.",
         "saved": "Bot verbunden: {{username}}",
-        "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben."
+        "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben.",
+        "disconnected": "Bot getrennt"
       },
       "switch": {
         "title": "Zur Telegram-Anmeldung wechseln",

@@ -1004,7 +1004,7 @@
           "needLine": "Saisissez au moins un montant",
           "saved": "Autre source enregistrée",
           "deleted": "Autre source supprimée",
-          "deleteTitle": "Supprimer l’autre source : {{name}} ?",
+          "deleteTitle": "Supprimer la source « {{name}} » ?",
           "deleteText": "Toutes les lignes de cette source pour le mois seront supprimées."
         },
         "manual": {
@@ -1251,7 +1251,8 @@
         "disconnectText": "Les rappels s’arrêtent, les propositions ne sont plus transmises et personne ne peut être invité dans Telegram tant qu’un bot n’est pas reconnecté.",
         "envNote": "Le jeton est défini par <code>TELEGRAM_BOT_TOKEN</code> dans le fichier <code>.env</code> du serveur. Supprimez cette ligne et redémarrez le serveur pour le gérer ici.",
         "saved": "Bot connecté : {{username}}",
-        "replacedNote": "Après le remplacement du bot, chaque membre ouvre le nouveau bot dans Telegram et appuie sur Démarrer, sinon il ne peut pas lui écrire."
+        "replacedNote": "Après le remplacement du bot, chaque membre ouvre le nouveau bot dans Telegram et appuie sur Démarrer, sinon il ne peut pas lui écrire.",
+        "disconnected": "Bot déconnecté"
       },
       "switch": {
         "title": "Passer à la connexion via Telegram",

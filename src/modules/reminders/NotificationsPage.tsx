@@ -57,7 +57,7 @@ export function NotificationsPage() {
       })}</div>
       {reminders.data?.recipients.filter(r => r.kind === 'legacy').map(r => <div className="notification-recipient" key={r.id}><div><strong>{r.title || t('modules.reminders.noName')}</strong><span className="note">{t('notifications.legacy')}</span></div>
         <button type="button" className="btn btn--quiet" disabled={pending} onClick={async () => {
-          if (await confirm({ title: t('family.disconnectChat'), text: t('family.disconnectChatHint', { name: r.title }), confirmLabel: t('family.disconnectChat'), tone: 'danger' })) await run(() => write(() => apiSend('/api/reminders/link', 'DELETE'), null, t('data.common.saveFailed')))
+          if (await confirm({ title: t('family.disconnectChat'), text: t('family.disconnectChatHint', { name: r.title }), confirmLabel: t('family.disconnectChat'), tone: 'danger' })) await run(() => write(() => apiSend('/api/reminders/link', 'DELETE'), [t('family.chatDisconnected'), r.title], t('data.common.saveFailed')))
         }}>{t('modules.reminders.unlink')}</button>
       </div>)}
       {users.data && <FamilyChats bot={users.data.bot} actions={<>

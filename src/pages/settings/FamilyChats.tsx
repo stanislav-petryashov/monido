@@ -39,7 +39,7 @@ export function FamilyChats({ bot, actions }: { bot: UsersView['bot']; actions?:
       <p className="note note--help">{t('family.groupConversationHint')}</p>
       <div className="family-actions"><button className="btn btn--quiet" type="button" disabled={pending} onClick={async () => {
         if (await confirm({ title: t('family.disconnectChat'), text: t('family.disconnectChatHint', { name: group.title }), confirmLabel: t('family.disconnectChat'), tone: 'danger' })) {
-          await run(() => write(() => apiSend(`/api/family-telegram/groups/${group.chatId}`, 'DELETE'), null, t('data.common.deleteFailed')))
+          await run(() => write(() => apiSend(`/api/family-telegram/groups/${group.chatId}`, 'DELETE'), [t('family.chatDisconnected'), group.title], t('data.common.deleteFailed')))
         }
       }}>{t('family.disconnectChat')}</button></div>
     </Disclosure></div>)}</DisclosureGroup>

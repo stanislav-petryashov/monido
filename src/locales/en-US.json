@@ -963,7 +963,7 @@
           "added": "Category added",
           "saved": "Category saved",
           "deleted": "Category deleted",
-          "deleteTitle": "Delete the category “{{name}}”?",
+          "deleteTitle": "Delete category “{{name}}”?",
           "deleteText": "A category with income or expense lines entered cannot be deleted: remove those lines first.",
           "newTitle": "New category",
           "editTitle": "Edit category",
@@ -987,7 +987,7 @@
           "needLine": "Enter at least one amount",
           "saved": "Other source saved",
           "deleted": "Other source deleted",
-          "deleteTitle": "Delete the other source: {{name}}?",
+          "deleteTitle": "Delete source “{{name}}”?",
           "deleteText": "All lines of this source for the month will be removed."
         },
         "manual": {
@@ -1232,7 +1232,8 @@
         "disconnectText": "Reminders stop, proposals are not delivered and nobody can be invited to Telegram until a bot is connected again.",
         "envNote": "The token is set by <code>TELEGRAM_BOT_TOKEN</code> in the server's <code>.env</code>. Remove that line and restart the server to manage it here.",
         "saved": "Bot connected: {{username}}",
-        "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them."
+        "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them.",
+        "disconnected": "Bot disconnected"
       },
       "switch": {
         "title": "Switch to Telegram sign-in",

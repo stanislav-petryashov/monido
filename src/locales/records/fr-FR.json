@@ -1190,7 +1190,7 @@
     "membersHint": "Les titulaires des comptes et leurs paramètres personnels. L’accès au site est facultatif.",
     "pending": "Invitation créée",
     "disableAccess": "Supprimer l’accès personnel",
-    "deleteTitle": "Supprimer {{name}} ?",
+    "deleteTitle": "Supprimer le membre « {{name}} » ?",
     "deleteHint": "Seul un membre sans comptes ni autres données financières peut être supprimé.",
     "deleteMember": "Supprimer le membre",
     "preferences": {
@@ -1231,7 +1231,8 @@
       "unlinkConfirm": "Déconnecter",
       "unlinked": "Compte dissocié"
     },
-    "newTitle": "Nouveau membre"
+    "newTitle": "Nouveau membre",
+    "chatDisconnected": "Conversation déconnectée"
   },
   "auth": {
     "oidcInvite": {

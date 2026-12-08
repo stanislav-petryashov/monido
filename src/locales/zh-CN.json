@@ -962,7 +962,7 @@
           "needLine": "请至少输入一个金额",
           "saved": "其他来源已保存",
           "deleted": "其他来源已删除",
-          "deleteTitle": "删除其他来源：{{name}}？",
+          "deleteTitle": "删除来源“{{name}}”？",
           "deleteText": "此来源在该月的所有明细行都将被移除。"
         },
         "manual": {
@@ -1203,7 +1203,8 @@
         "disconnectText": "在重新连接机器人之前，提醒将停止，提案不会送达，也无法邀请任何人使用 Telegram。",
         "envNote": "令牌由服务器 <code>.env</code> 中的 <code>TELEGRAM_BOT_TOKEN</code> 设置。删除该行并重启服务器后才能在这里管理。",
         "saved": "机器人已连接：{{username}}",
-        "replacedNote": "替换机器人后，每位成员都需要在 Telegram 中打开新机器人并点击“开始”，否则它无法给他们发消息。"
+        "replacedNote": "替换机器人后，每位成员都需要在 Telegram 中打开新机器人并点击“开始”，否则它无法给他们发消息。",
+        "disconnected": "机器人已断开"
       },
       "switch": {
         "title": "切换到 Telegram 登录",

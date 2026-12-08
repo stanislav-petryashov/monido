@@ -172,7 +172,7 @@
       "menu": "Aktionen für das Ziel",
       "edit": "Ziel bearbeiten",
       "delete": "Ziel löschen",
-      "deleteTitle": "Das Ziel „{{name}}“ löschen?",
+      "deleteTitle": "Ziel „{{name}}“ löschen?",
       "deleted": "Ziel gelöscht"
     },
     "kpi": {

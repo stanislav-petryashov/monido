@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Confirmation titles follow one shape, "Delete member “Anna”?", in all seven languages; disconnecting a chat or the bot now says so in a notification.
 - A shortened list is opened by the same button everywhere, "Show all N …" and "Show fewer": the months of an account and the categories of Income and expenses.
 - A name (an account, a loan, a property, a goal, a category, a source, a family member) is at most 60 characters in every form, and the server refuses a longer new or changed one; a longer name saved earlier stays.
 - Every window with a form asks "Discard unsaved changes?" before it closes with a changed field, not only some; so do the reminder and council settings when you leave the page with a draft.
