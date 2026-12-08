@@ -211,7 +211,6 @@
       "backupDownload": "下载备份",
       "backupRestore": "如何恢复",
       "rates": "手动汇率",
-      "ratesNote": "用于自动下载未覆盖的货币，或使用市场汇率代替官方汇率。汇率从其日期起生效，直到该货币的下一个汇率。",
       "rateCurrency": "货币",
       "ratePerUsd": "每 1 USD 的汇率",
       "rateNamed": "每 1 USD 的汇率：{{name}}",

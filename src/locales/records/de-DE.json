@@ -213,7 +213,6 @@
       "backupDownload": "Sicherung herunterladen",
       "backupRestore": "So funktioniert die Wiederherstellung",
       "rates": "Manuelle Kurse",
-      "ratesNote": "Für eine Währung, die der automatische Download nicht abdeckt, oder um den Marktkurs statt des offiziellen zu nutzen. Ein Kurs gilt ab seinem Datum bis zum nächsten Kurs dieser Währung.",
       "rateCurrency": "Währung",
       "ratePerUsd": "Kurs je 1 USD",
       "rateNamed": "Kurs je 1 USD: {{name}}",

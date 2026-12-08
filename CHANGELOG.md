@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- An old link to the removed goals table opens the same thing on the Goals page: `?edit=<id>` the goal's editor, `?create=1` the new-goal window.
 - The Goals page names months in words: "by September 2026", "from June 2027" in sentences and "Sep 2026" in figures and on the chart, in all seven languages (was "09/2026"). The deadline field keeps digits.
 
 ## [1.20.0] - 2026-12-08

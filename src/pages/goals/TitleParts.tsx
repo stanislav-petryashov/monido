@@ -26,7 +26,7 @@ export function GoalsFinding() {
   })}</>
 }
 
-/** The title row's «Add goal», white (the page's one primary is the chosen goal's «Update saved»): opens the new-goal dialog through `?new=1`. None for a viewer */
+/** The title row's «Add goal»: opens the new-goal dialog through `?new=1`. None for a viewer */
 export function AddGoal() {
   const { t } = useTranslation()
   const canEdit = useCan('edit')

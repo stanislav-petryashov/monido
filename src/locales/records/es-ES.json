@@ -215,7 +215,6 @@
       "backupDownload": "Descargar copia de seguridad",
       "backupRestore": "Cómo restaurar",
       "rates": "Tipos manuales",
-      "ratesNote": "Para una moneda que la descarga automática no cubre, o para usar el tipo de mercado en lugar del oficial. Un tipo se aplica desde su fecha hasta el siguiente de esa moneda.",
       "rateCurrency": "Moneda",
       "ratePerUsd": "Tipo por 1 USD",
       "rateNamed": "Tipo por 1 USD: {{name}}",

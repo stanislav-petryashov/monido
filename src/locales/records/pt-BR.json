@@ -215,7 +215,6 @@
       "backupDownload": "Baixar backup",
       "backupRestore": "Como restaurar",
       "rates": "Taxas manuais",
-      "ratesNote": "Para uma moeda que o download automático não cobre, ou para usar a taxa de mercado em vez da oficial. Uma taxa vale a partir da data dela até a próxima taxa dessa moeda.",
       "rateCurrency": "Moeda",
       "ratePerUsd": "Taxa por 1 USD",
       "rateNamed": "Taxa por 1 USD: {{name}}",

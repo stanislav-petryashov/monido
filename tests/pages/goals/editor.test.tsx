@@ -32,6 +32,18 @@ const form = () => document.querySelector<HTMLFormElement>('form.gl-form')!
 const preview = () => document.querySelector<HTMLElement>('.gl-preview')!
 
 describe('the editor in place', () => {
+  it('the addresses of the removed Records table still work: `?edit=<id>` opens the editor of that goal, `?create=1` the new-goal window', async () => {
+    window.history.replaceState(null, '', `/goals?edit=${DEMO_GOALS[1]!.id}`)
+    const first = render()
+    expect(await screen.findByRole('textbox', { name: /^Already saved/ })).toBeInTheDocument()
+    await waitFor(() => expect(window.location.search).toBe(`?goal=${DEMO_GOALS[1]!.id}`))
+    first.unmount()
+    window.history.replaceState(null, '', '/goals?create=1')
+    render()
+    expect(await screen.findByRole('dialog', { name: 'New goal' })).toBeInTheDocument()
+    expect(window.location.search).toBe('?new=1')
+  })
+
   it('a goal the plan leaves out (its currency has no rate) can still be edited here: this page is the only place', async () => {
     const goals = DEMO_GOALS.map((g, i) => (i === 0 ? { ...g, currency: 'EUR' } : g))
     stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }], members: [] },

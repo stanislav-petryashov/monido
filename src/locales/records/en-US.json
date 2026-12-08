@@ -215,7 +215,6 @@
       "backupDownload": "Download backup",
       "backupRestore": "How to restore",
       "rates": "Manual rates",
-      "ratesNote": "For a currency the automatic download does not cover, or to use the market rate instead of the official one. A rate applies from its date until the next one of that currency.",
       "rateCurrency": "Currency",
       "ratePerUsd": "Rate per 1 USD",
       "rateNamed": "Rate per 1 USD: {{name}}",
