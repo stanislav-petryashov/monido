@@ -320,7 +320,9 @@ describe('Breakdown screen', () => {
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Source' }), { target: { value: 'Cash' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount/ }), { target: { value: '5' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(screen.getAllByText('The month has not finished yet')).toHaveLength(2))
+    // said under the field, with the focus on it, and not in a notification
+    await waitFor(() => expect(month).toHaveFocus())
+    expect(screen.getAllByText('The month has not finished yet')).toHaveLength(1)
     expect(calls).toEqual([])
   })
 

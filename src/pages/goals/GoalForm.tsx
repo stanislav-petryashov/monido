@@ -17,7 +17,7 @@ export type GoalFields = Record<'name' | 'target' | 'current' | 'target_date' | 
 const MONTH_CHIPS = [1, 5, 10]
 
 /** Both goal editors share the input types, month shortcuts and validation presentation. */
-export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'invalid' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
+export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'invalid' | 'invalidMessage' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
   if (field === 'target_date') return <MonthInput {...props} chips={MONTH_CHIPS} />
   if (field !== 'name') return <AmountInput {...props} />
   const { label, value, onChange, invalid, autoFocus, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy } = props
@@ -50,7 +50,7 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
             <GoalInput field="name" label={t('goalsPage.form.name')} value={data.name} autoFocus={!focusSaved} invalid={submitted && !data.name.trim()} onChange={name => setData({ name })} />
           </Field>
         </div>
-        <Field label={t('goalsPage.form.target')} unit={unit}>
+        <Field label={t('goalsPage.form.target')} unit={unit} error={submitted && !data.target.trim() ? t('goalsPage.form.needAmount') : undefined}>
           <GoalInput field="target" label={t('goalsPage.form.target')} value={data.target} onChange={v => setData({ target: v })} submitted={submitted} invalid={submitted && !data.target.trim()} />
         </Field>
         <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(new Date().toISOString().slice(0, 10)) })}>
@@ -63,7 +63,7 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
         </Field>
         <div className="gl-form__wide">
           <Field label={t('goalsPage.form.month')} hint={wasMonth ? t('goalsPage.form.monthWas', { month: fmtMonthNumeric(wasMonth) }) : undefined}>
-            <GoalInput field="target_date" label={t('goalsPage.form.month')} value={data.target_date} onChange={v => setData({ target_date: v })} invalid={submitted && !data.target_date} />
+            <GoalInput field="target_date" label={t('goalsPage.form.month')} value={data.target_date} onChange={v => setData({ target_date: v })} invalidMessage={submitted && !data.target_date ? t('goalsPage.form.needMonth') : undefined} />
           </Field>
         </div>
       </div>

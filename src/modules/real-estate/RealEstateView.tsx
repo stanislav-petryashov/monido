@@ -1,3 +1,4 @@
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
 import '../../pages/admin/journal-mobile.css'
 import { IconArrowLeft } from '@tabler/icons-react'
@@ -8,7 +9,7 @@ import { monthOf } from '../../domain/dates'
 import { equitySteps, latestValuation, securedByMortgage, propertyEquity, propertyGain, propertyShare, valuationChanges, type Valuation } from '../../domain/realEstate'
 import { apiSend } from '../../lib/api'
 import { PHONE, useMedia } from '../../lib/media'
-import { useConfirm, useToast } from '../../lib/notifyState'
+import { useConfirm } from '../../lib/notifyState'
 import { recordFromHash, recordHref } from '../../lib/recordLink'
 import { navigate } from '../../lib/router'
 import { useCan } from '../../lib/rights'
@@ -78,7 +79,6 @@ const toValuation = (v: ValuationRow): Valuation => ({ year: Number(v.valuation_
 export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const { t } = useTranslation()
   const confirm = useConfirm()
-  const toast = useToast()
   const canEdit = useCan('edit')
   const pane = useRecordPane()
   const phone = useMedia(PHONE)
@@ -164,7 +164,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const shownName = selectedName === null ? listed[0]?.name ?? null : selectedName || null
 
   /** False, with the notification, when an amount or a date of the form cannot be read: such a form is not saved */
-  const readableForm = (data: Fields) => readable(data, amountsInvalid(data, AMOUNTS), toast, t)
+  const readableForm = (data: Fields) => readable(data, amountsInvalid(data, AMOUNTS))
   /** The purchase currency a form shows: the chosen one, else the family's first */
   const purchaseCurrency = (d: Fields) => d['purchase_currency'] || currencies[0] || ''
 
@@ -195,7 +195,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
     const draft = { ...editPropertyData }
     if (purchaseCurrency(draft)) draft['purchase_currency'] = purchaseCurrency(draft)
     const price = parseAmount(draft['purchase_price'] ?? '').value
-    if (price === null) { toast.error(t('data.common.saveFailed'), t('data.common.notNumber')); return }
+    // the form says the price is required
+    if (price === null) { focusInvalid(); return }
     const body: PropertyUpdateRequest = {
       name: capturedName,
       values: { name: newName, purchase_date: draft['purchase_date'] ?? '', purchase_price: price, purchase_currency: draft['purchase_currency'] ?? '', member: draft['member'] || null },

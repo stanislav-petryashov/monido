@@ -148,7 +148,10 @@ describe('Real estate screen', () => {
     // Enter on the date itself is held by the field; Save is refused
     expect(fireEvent.keyDown(date, { key: 'Enter' })).toBe(false)
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(await screen.findByText('A date is not finished: complete it as shown under the field')).toBeInTheDocument()
+    // the field says what is wrong and takes the focus: no notification
+    await waitFor(() => expect(date).toHaveFocus())
+    expect(date).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.queryByText('Could not save')).toBeNull()
     expect(writes(fetchMock)).toHaveLength(0)
     fireEvent.change(date, { target: { value: '2025-02-01' } })
     const name = screen.getByRole('textbox', { name: 'Name' })

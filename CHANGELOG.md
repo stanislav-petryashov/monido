@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A form that refuses a field says why under that field and moves the cursor there, instead of a "Could not save" notification: accounts, loans and early payments, property, categories and other sources, goals, manual rates, the council settings and a proposal comment.
 - A manual exchange rate is edited and deleted from the "···" menu of its row, like every other row, instead of a pencil and a trash can.
 - A yes/no is a switch everywhere: "One-off" in the category window and "last year dashed" on an account's balance chart were checkboxes.
 - Every button that adds a record ("Add account", "Add loan", "Add category", "Add" by tags and currencies and the rest) has the violet fill; before, only "Add account" on "Accounts" did.

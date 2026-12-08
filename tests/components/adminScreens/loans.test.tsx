@@ -281,7 +281,9 @@ describe('Loans screen', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Months' }))
     fireEvent.change(screen.getByRole('textbox', { name: 'Term' }), { target: { value: '421' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(screen.getAllByRole('alert').filter(a => a.textContent?.includes('The term is at most 35 years (420 months)')).length).toBeGreaterThanOrEqual(2))
+    // said once, under the field, with no notification beside it
+    await waitFor(() => expect(screen.getAllByRole('alert').filter(a => a.textContent?.includes('The term is at most 35 years (420 months)'))).toHaveLength(1))
+    expect(screen.queryByText('Could not save')).toBeNull()
     expect(writes()).toHaveLength(0)
     const editTerm = screen.getByRole('textbox', { name: 'Term' })
     expect(editTerm).toHaveAttribute('aria-invalid', 'true')

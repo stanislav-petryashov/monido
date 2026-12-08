@@ -41,7 +41,7 @@ export function NewLoanDialog({ data, setData, currencies, members, defaultCurre
   return (
     <FormDialog title={t('data.loans.newTitle')} submitLabel={t('data.common.save')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
       <div ref={root} className="ln-dialog">
-        <LoanFormFields data={data} setData={setData} currencies={currencies} members={members} defaultCurrency={defaultCurrency} propertyNames={propertyNames} adding submitted={submitted} />
+        <LoanFormFields data={data} setData={setData} currencies={currencies} members={members} defaultCurrency={defaultCurrency} propertyNames={propertyNames} adding submitted={submitted} nameMissing={submitted && !(data.name ?? '').trim()} />
       </div>
     </FormDialog>
   )

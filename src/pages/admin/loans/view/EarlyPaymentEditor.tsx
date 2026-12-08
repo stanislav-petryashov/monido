@@ -22,6 +22,9 @@ interface EarlyPaymentEditorProps {
   setData: Dispatch<SetStateAction<Fields>>
   /** The most the payment may be on its date: the balance by the schedule that day; null — no limit shown */
   max: number | null
+  /** Why the save was refused, under the field it is about */
+  dateError?: string
+  amountError?: string
   /** Today */
   today: Date
   saving: boolean
@@ -35,7 +38,7 @@ interface EarlyPaymentEditorProps {
  * (earlyPaymentPreview: the same schedule saving gives); then the bank's figures, «New payment» only to reduce the
  * payment. Enter in a field saves, Escape cancels.
  */
-export function EarlyPaymentEditor({ loan, others, data, setData, max, today, saving, onSave, onCancel }: EarlyPaymentEditorProps) {
+export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError, amountError, today, saving, onSave, onCancel }: EarlyPaymentEditorProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const masked = useMoney()
@@ -93,10 +96,10 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, today, sa
         }}>
           <fieldset className="ln-editor__fields" disabled={saving}>
             <Field label={t('data.field.date')}>
-              <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} />
+              <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} invalidMessage={dateError} />
             </Field>
             <Field label={t('data.field.amount')}>
-              <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} autoFocus
+              <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} autoFocus errorLine invalid={!!amountError} submitted={!!amountError} invalidMessage={amountError}
                 hint={max !== null ? t('data.loans.ep.max', { max: hidden ? PRIVACY_MASK : fmtNum(max, 0) }) : undefined} />
             </Field>
             <div className="ln-editor__note">

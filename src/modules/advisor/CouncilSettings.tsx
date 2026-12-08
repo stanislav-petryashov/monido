@@ -2,14 +2,14 @@ import { PageError } from '../../components/PageError'
 import { Loading } from '../../components/ui/Loading'
 // The proposal settings, for who may manage settings: the days the family has to decide and the reminder before the
 // deadline (PUT /api/advisor/settings; only where the council works).
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Switch } from '../../components/ui/Switch'
 import type { AdvisorSettings } from '../../domain/api'
-import { useToast } from '../../lib/notifyState'
 import { useCan } from '../../lib/rights'
 import { Field } from '../../pages/admin/ui/Field'
 import { NumberInput } from '../../pages/admin/ui/NumberInput'
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { fmtNum } from '../../lib/formatters'
 import { useProposals, useSaveCouncilSettings } from './useProposals'
@@ -35,7 +35,6 @@ const fieldsOf = (settings: AdvisorSettings) => ({
  */
 function DaysForm({ settings }: { settings: AdvisorSettings }) {
   const { t } = useTranslation()
-  const toast = useToast()
   const save = useSaveCouncilSettings()
   const stored = fieldsOf(settings)
   const [decide, setDecide] = useState(stored.decide)
@@ -49,19 +48,21 @@ function DaysForm({ settings }: { settings: AdvisorSettings }) {
     setRemindDays(stored.remindDays)
   }
 
+  const [tried, setTried] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
   function submit() {
     if (save.isPending) return
     const decideDays = whole(decide)
     const before = remind ? whole(remindDays) : null
-    if (decideDays === null || (remind && before === null)) { toast.error(t('modules.advisor.proposals.settingsFailed'), t('data.common.notNumber')); return }
+    if (decideDays === null || (remind && before === null)) { setTried(true); focusInvalid(root.current); return }
     save.mutate({ decideDays, remindDays: before })
   }
 
   return (
     <>
-      <div className="form-stack">
+      <div ref={root} className="form-stack">
         <Field label={t(`${S}.decideDays`)} hint={t(`${S}.decideHint`)}>
-          <NumberInput label={t(`${S}.decideDays`)} value={decide} onChange={setDecide} decimals={0} />
+          <NumberInput label={t(`${S}.decideDays`)} value={decide} onChange={setDecide} decimals={0} invalid={tried && whole(decide) === null} submitted={tried} />
         </Field>
         <label className="switch-field">
           <Switch checked={remind} label={t(`${S}.remind`)} onChange={setRemind} />
@@ -69,7 +70,7 @@ function DaysForm({ settings }: { settings: AdvisorSettings }) {
         </label>
         {remind && (
           <Field label={t(`${S}.remindDays`)} hint={t(`${S}.remindHint`)}>
-            <NumberInput label={t(`${S}.remindDays`)} value={remindDays} onChange={setRemindDays} decimals={0} />
+            <NumberInput label={t(`${S}.remindDays`)} value={remindDays} onChange={setRemindDays} decimals={0} invalid={tried && whole(remindDays) === null} submitted={tried} />
           </Field>
         )}
       </div>

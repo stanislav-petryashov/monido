@@ -11,6 +11,8 @@ import { useFieldError } from './useFieldError'
 interface MonthInputProps {
   label: string
   invalid?: boolean
+  /** Why a save refused the field (no month chosen): in place of the note under it, until it changes */
+  invalidMessage?: string
   /** A stored ISO date (any day of its month), or '' */
   value: string
   /** The stored day while the month is the one stored, else the last day of the chosen month; '' for an empty field, UNREAD_DATE while the month is incomplete or does not exist */
@@ -38,7 +40,7 @@ function span(months: number): string {
  * the pattern while it is incomplete. Enter on an
  * unfinished month saves nothing and says how to finish it. `chips` set the month that many years ahead in one tap.
  */
-export function MonthInput({ label, invalid: externalInvalid = false, value, onChange, chips = [], finished = false, autoFocus, disabled, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: MonthInputProps) {
+export function MonthInput({ label, invalid: externalInvalid = false, invalidMessage, value, onChange, chips = [], finished = false, autoFocus, disabled, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: MonthInputProps) {
   const { t } = useTranslation()
   // the day stored before the edit: retyping the same month keeps it
   const [stored] = useState(value)
@@ -50,7 +52,9 @@ export function MonthInput({ label, invalid: externalInvalid = false, value, onC
   const ahead = read && read !== 'invalid' ? monthsBetween(today, read) : null
   // the error tone: a passed deadline, or a month that is not over in a field of finished months
   const wrong = ahead !== null && (finished ? ahead >= 0 : ahead < 0)
+  const refused = !error && !!invalidMessage
   const note = error ? null
+    : refused ? invalidMessage
     : ahead === null ? datePatternHint('my', locale)
     : finished ? (wrong ? t('data.common.monthNotFinished') : null)
     : ahead < 0 ? t('data.common.monthPassed')
@@ -60,8 +64,8 @@ export function MonthInput({ label, invalid: externalInvalid = false, value, onC
   return (
     <>
       <DateTextInput inputRef={ref} label={label} labelledBy={labelledBy} text={text} onChange={onInput} autoFocus={autoFocus}
-        invalid={field['aria-invalid'] || externalInvalid || undefined} describedBy={description} leave={leave} unread={unread} disabled={disabled} />
-      {note && (wrong ? <FieldError id={noteId}>{note}</FieldError> : <div id={noteId} className="field__hint">{note}</div>)}
+        invalid={field['aria-invalid'] || externalInvalid || refused || undefined} describedBy={description} leave={leave} unread={unread} disabled={disabled} />
+      {note && (wrong || refused ? <FieldError id={noteId}>{note}</FieldError> : <div id={noteId} className="field__hint">{note}</div>)}
       {error}
       {chips.length > 0 && (
         <div className="month-chips">

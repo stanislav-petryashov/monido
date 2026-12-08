@@ -19,6 +19,7 @@ import { AmountInput } from '../../pages/admin/ui/AmountInput'
 import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { MonthInput } from '../../pages/admin/ui/MonthInput'
+import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { Select } from '../../pages/admin/ui/Select'
 import { goalKey } from '../goals/goalKey'
 import { proposalsQuery } from './proposalsQuery'
@@ -55,15 +56,17 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
   // the scenario's currency stays selectable even if it left the project's list
   const options = currencies.includes(form.currency) ? currencies : [form.currency, ...currencies]
 
+  const [submitted, setSubmitted] = useState(false)
+  const typed = parseAmount(form.amount)
+  const amountBad = typed.invalid || typed.value === null || typed.value <= 0
+
   async function submit(): Promise<boolean> {
     if (currencyRows.query.data === undefined) return false
-    const fail = (text: string) => { toast.error(t(`${G}.failed`), text); return false }
+    setSubmitted(true)
     const name = form.name.trim()
     const amount = parseAmount(form.amount)
-    if (!name) return fail(t(`${G}.needName`))
-    if (amount.invalid || amount.value === null || amount.value <= 0) return fail(t(`${G}.needAmount`))
-    if (form.date === UNREAD_DATE) return fail(t('data.common.dateUnread'))
-    if (!form.date) return fail(t(`${G}.needMonth`))
+    // each of these is said under its field
+    if (!name || amountBad || form.date === UNREAD_DATE || !form.date || amount.value === null) { focusInvalid(); return false }
     // another device may have linked a goal meanwhile: read the proposal afresh before making a second goal
     const fresh = await queryClient.fetchQuery({ ...proposalsQuery, staleTime: 0 }).catch(() => null)
     if (fresh?.proposals.find(p => p.id === proposal.id)?.goal) {
@@ -100,12 +103,12 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
     <FormDialog title={t(`${G}.title`)} description={t(`${G}.text`)} submitLabel={t(`${G}.create`)} submitDisabled={currencyRows.query.data === undefined} onSubmit={submit} onCancel={onDone}>
       <div className="form-stack">
         <AdminReadNotice queries={[currencyRows.query]} />
-        <Field label={t(`${G}.name`)}>
-          <input className="admin-input" maxLength={NAME_LIMIT} value={form.name} onChange={e => set({ name: e.target.value })} />
+        <Field label={t(`${G}.name`)} error={submitted && !form.name.trim() ? t(`${G}.needName`) : undefined}>
+          <input className="admin-input" maxLength={NAME_LIMIT} aria-invalid={(submitted && !form.name.trim()) || undefined} value={form.name} onChange={e => set({ name: e.target.value })} />
         </Field>
         <Field label={t(`${G}.target`)}>
           {/* the currency is the select below, as in the Goals form: no suffix on the amount besides it */}
-          <AmountInput label={t(`${G}.target`)} value={form.amount} onChange={amount => set({ amount })} />
+          <AmountInput label={t(`${G}.target`)} value={form.amount} onChange={amount => set({ amount })} errorLine invalid={submitted && amountBad} submitted={submitted} invalidMessage={t(`${G}.needAmount`)} />
         </Field>
         <Field label={t('common.currency')}>
           <Select value={form.currency} onChange={e => set({ currency: e.target.value })}>
@@ -113,7 +116,7 @@ function CreateGoalDialog({ proposal, goals, onCreated, onDone }: {
           </Select>
         </Field>
         <Field label={t(`${G}.month`)}>
-          <MonthInput label={t(`${G}.month`)} value={form.date} onChange={date => set({ date })} />
+          <MonthInput label={t(`${G}.month`)} value={form.date} onChange={date => set({ date })} invalidMessage={submitted && !form.date ? t(`${G}.needMonth`) : undefined} />
         </Field>
       </div>
     </FormDialog>
