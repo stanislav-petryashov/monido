@@ -9,7 +9,7 @@ import type { FinanceSnapshot } from '../../src/domain/types'
 import { pageText, renderExpandedSnapshot as renderPage, stubSnapshotFetch } from '../helpers/render'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const BROKEN = /NaN|Infinity|undefined/
 

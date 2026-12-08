@@ -7,7 +7,7 @@ import { emptySnapshot, makeSnapshot } from '../helpers/snapshot'
 import { pageText, renderWithSnapshot as renderPage, stubPrivacyOn, stubSnapshotFetch } from '../helpers/render'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const BROKEN = /NaN|Infinity|undefined/
 /** An element coloured as an assessment: a status chip or avatar, or a signed change */

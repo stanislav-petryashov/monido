@@ -3,7 +3,7 @@ import { ThemedChart } from '../../../src/components/charts/ThemedChart'
 
 const { resize } = vi.hoisted(() => ({ resize: vi.fn() }))
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', async () => {
+vi.mock('echarts-for-react/lib/core', async () => {
   const { useEffect, createElement } = await import('react')
   return { default: function MockChart({ onChartReady, option }: { onChartReady?: (chart: unknown) => void; option: { textStyle?: { fontFamily?: string } } }) {
     useEffect(() => { onChartReady?.({ resize, isDisposed: () => false }) }, [onChartReady])

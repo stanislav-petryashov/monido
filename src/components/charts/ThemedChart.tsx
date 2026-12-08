@@ -1,4 +1,4 @@
-import ReactECharts from 'echarts-for-react/esm/core'
+import ReactECharts from 'echarts-for-react/lib/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { EChartsType } from 'echarts/core'
 import { chartAnimationEnabled, readCssPx, readCssVar } from '../../lib/chartColors'

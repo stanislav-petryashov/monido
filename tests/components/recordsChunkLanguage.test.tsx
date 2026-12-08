@@ -17,7 +17,7 @@ import { correctButton, typeText } from '../helpers/adminScreens'
 // The language switch after the chunk is loaded; the first load is in recordsChunk.test.tsx, alone in its file.
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 beforeAll(() => initClientI18n('en-US'))
 beforeEach(() => {

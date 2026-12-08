@@ -9,7 +9,7 @@ import { HIST, LONG_HIST, withHistory } from '../helpers/history'
 import { pageText as text, renderWithSnapshot as renderPage, stubPrivacyOn, stubSnapshotFetch } from '../helpers/render'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const TODAY = new Date('2026-11-07T12:00:00Z')
 /** The demo-shaped history with October 2026 open */

@@ -5,7 +5,7 @@ import { renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../help
 import { t } from '../../../src/i18n/client'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../../helpers/echartsStub'))
 beforeEach(stubSnapshotFetch)
 
 it('asks for a starting cash assumption and calculates a scenario after valid input', () => {

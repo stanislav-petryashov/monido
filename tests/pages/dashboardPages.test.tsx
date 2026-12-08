@@ -11,7 +11,7 @@ import { emptySnapshot, flowsSnapshot, makeSnapshot } from '../helpers/snapshot'
 import { renderExpandedSnapshot as renderPage, stubPrivacyOn, stubSnapshotFetch } from '../helpers/render'
 
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
-vi.mock('echarts-for-react/esm/core', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const PAGES: [string, ReactElement, string[]][] = [
   ['Overview', <Overview />, ['Family goals and stability', 'Current stability']],

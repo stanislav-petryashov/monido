@@ -9,7 +9,7 @@ import { renderWithSnapshot, stubSnapshotFetch } from '../../helpers/render'
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
 interface Captured { option: { series: { id: string; lineStyle: { color: string }; data: { value: number | null; symbolSize: number }[] }[] } }
 let captured: Captured
-vi.mock('echarts-for-react/esm/core', () => ({ default: (props: Captured) => { captured = props; return null } }))
+vi.mock('echarts-for-react/lib/core', () => ({ default: (props: Captured) => { captured = props; return null } }))
 const history: HistoryPoint[] = [
   { date: '2031-01-31', assets: 100, liabilities: 20, netWorth: 80 },
   { date: '2031-03-31', assets: 150, liabilities: 10, netWorth: 140 },
