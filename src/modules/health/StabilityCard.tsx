@@ -27,7 +27,7 @@ export function StabilityCard() {
     return (
       <Card className="stability">
         <h3 className="overview__title">{title}</h3>
-        <p className="note">{t('modules.health.noData')}</p>
+        <p className="empty">{t('modules.health.noData')}</p>
       </Card>
     )
   }

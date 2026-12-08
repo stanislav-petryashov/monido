@@ -46,7 +46,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
         <i className="cf-kind--mandatory" style={{ width: `${(flows.active / flows.income) * 100}%` }} />
         <i className="cf-kind--optional" style={{ width: `${(flows.passive / flows.income) * 100}%` }} />
       </div>}
-      {income.months.length === 0 ? <p className="note">{t('cashflowPage.income.empty')}</p> : <>
+      {income.months.length === 0 ? <p className="empty">{t('cashflowPage.income.empty')}</p> : <>
         {income.months.length < months.length && since && <p className="note">{t('cashflowPage.income.coverage', { start: since, count: income.months.length, of: months.length })}</p>}
         {!known && <p className="note">{t('cashflowPage.expenses.noRate')}</p>}
         <ul className="cf-list cf-list--plain">

@@ -97,7 +97,7 @@ export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, 
     )
   }
 
-  if (flow.total <= 0) return <section className="card card--p cf-card cf-flow" aria-labelledby={titleId}>{head}<p className="note">{t(`${P}.empty`, { period: periodName })}</p></section>
+  if (flow.total <= 0) return <section className="card card--p cf-card cf-flow" aria-labelledby={titleId}>{head}<p className="empty">{t(`${P}.empty`, { period: periodName })}</p></section>
 
   const all = nodesByKey(flow)
   const name = (n: FlowNode): string => {

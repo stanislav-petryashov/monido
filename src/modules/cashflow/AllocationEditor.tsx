@@ -107,7 +107,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
   if (offered.length === 0) {
     return (
       <div id={id} className="allocation" role="group" aria-label={t(`${P}.label`, { account })}>
-        <p className="note">{t(`${P}.noCategories`)}</p>
+        <p className="empty">{t(`${P}.noCategories`)}</p>
         <div className="form-actions form-actions--start">
           {missing.length > 0 && (
             <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t('modules.cashflow.spending.categories.addStandard')}</button>
