@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.2] - 2026-12-08
+
+### Changed
+
+- Library updates: 25 packages (among them the server framework, the chart wrapper and the query, translation and icon libraries), nothing to do when upgrading.
+
 ## [1.21.1] - 2026-12-08
 
 ### Fixed
@@ -453,7 +459,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.21.1...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.21.2...HEAD
+[1.21.2]: https://github.com/stanislav-petryashov/monido/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/stanislav-petryashov/monido/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/stanislav-petryashov/monido/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/stanislav-petryashov/monido/compare/v1.19.0...v1.20.0
