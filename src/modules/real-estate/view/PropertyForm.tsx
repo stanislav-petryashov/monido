@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../../domain/names'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AmountInput } from '../../../pages/admin/ui/AmountInput'
@@ -37,7 +38,7 @@ export function PropertyForm({ data, setData, currency, currencies, members, cou
     <form className="re-form" noValidate onSubmit={e => { e.preventDefault(); setSubmitted(true); onSubmit() }} onKeyDown={onEscape(onCancel)}>
       <h2 className="re-form__title">{t('modules.real_estate.editTitle')}</h2>
       <fieldset className="re-form__grid" disabled={saving}>
-        <Field label={t('data.field.name')}><input className="admin-input" value={data['name'] ?? ''} onChange={e => set('name')(e.target.value)} /></Field>
+        <Field label={t('data.field.name')}><input className="admin-input" maxLength={NAME_MAX} value={data['name'] ?? ''} onChange={e => set('name')(e.target.value)} /></Field>
         <Field label={t('modules.real_estate.field.purchase_date')}><DateInput label={t('modules.real_estate.field.purchase_date')} value={data['purchase_date'] ?? ''} onChange={set('purchase_date')} /></Field>
         <Field label={t('modules.real_estate.field.purchase_price')}>
           <AmountInput label={t('modules.real_estate.field.purchase_price')} unit={currency || undefined} value={data['purchase_price'] ?? ''} onChange={set('purchase_price')}

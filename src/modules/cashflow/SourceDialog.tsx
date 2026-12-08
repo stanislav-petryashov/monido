@@ -1,5 +1,6 @@
 // A free source's month: the lines of a card or cash that is not an account, by category, amount and currency (the
 // Breakdown screen's "Other sources"). Saving replaces the source's whole month.
+import { NAME_MAX } from '../../domain/names'
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { useId, useState } from 'react'
 import { IconTrash } from '@tabler/icons-react'
@@ -21,7 +22,6 @@ import { useCategoryTitle } from './spendingWrites'
 
 const P = 'modules.cashflow.spending'
 
-const NAME_LIMIT = 60
 /** A line of the month window; `id` is its own (a removed line must not hand its field's state to the next one) */
 interface Line { id: number; category: string; amount: string; currency: string }
 export type Source = SpendingRecords['sources'][number]
@@ -116,7 +116,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
           <MonthInput label={t(`${P}.months.month`)} value={month} onChange={iso => pick(iso, source)} finished disabled={!!edit} invalid={submitted && notFinished} invalidMessage={submitted && !month ? t(`${P}.months.needMonth`) : undefined} />
         </Field>
         <Field label={t(`${P}.months.source`)} hint={t(`${P}.months.sourceHint`)} error={submitted && !source.trim() ? t(`${P}.months.needSource`) : undefined}>
-          <input className="admin-input" aria-invalid={(submitted && !source.trim()) || undefined} list={sourcesId} maxLength={NAME_LIMIT} value={source} disabled={!!edit} onChange={e => pick(month, e.target.value)} />
+          <input className="admin-input" aria-invalid={(submitted && !source.trim()) || undefined} list={sourcesId} maxLength={NAME_MAX} value={source} disabled={!!edit} onChange={e => pick(month, e.target.value)} />
         </Field>
         <datalist id={sourcesId}>{[...new Set(entries.map(e => e.source))].map(s => <option key={s} value={s} />)}</datalist>
         {existing && <p className="note">{t(`${P}.months.replaceNote`)}</p>}

@@ -1,5 +1,6 @@
 // Importing the months before the wizard from a spreadsheet: month-end balances of the accounts, each month closed whole.
 // Pure: the server checks the plan against its data and writes it in one batch (src/server/historyImport.ts).
+import { NAME_MAX } from './names'
 import { ACCOUNT_CLASSES, accountKey } from './accounts'
 import { MONTH_RE, monthEnd, shiftMonth } from './dates'
 import { prevFinishedMonth } from './monthClose'
@@ -41,7 +42,7 @@ export interface HistoryPlan {
 
 export const MAX_HISTORY_MONTHS = 600
 export const MAX_HISTORY_ACCOUNTS = 100
-const MAX_NAME = 100
+
 
 /**
  * The plan of an import: only months before the first closed month, ending right before it (with nothing closed, at
@@ -88,7 +89,7 @@ export function planHistoryImport(input: HistoryInput, ctx: HistoryContext): His
   let newAccounts = 0
   input.accounts.forEach((a, i) => {
     const name = a.name.trim()
-    if (!name || name.length > MAX_NAME || !(ACCOUNT_CLASSES as readonly string[]).includes(a.class)) { add('bad_account', { column: i + 1 }); return }
+    if (!name || name.length > NAME_MAX || !(ACCOUNT_CLASSES as readonly string[]).includes(a.class)) { add('bad_account', { column: i + 1 }); return }
     const key = accountKey(name, a.member)
     if (keys.has(key)) add('duplicate_account', { name })
     keys.add(key)

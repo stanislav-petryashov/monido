@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../domain/names'
 import { parseDraft } from '../domain/monthClose'
 import { MIGRATION_CLOSER } from './data'
 import type { Database, PreparedStatement } from './db'
@@ -10,7 +11,7 @@ import { CHANGE_LOG_INSERT, MEMBER_TABLES } from './rows'
 export async function renameMember(db: Database, rowid: number, body: unknown, actor: Actor): Promise<{ rowid: number; name: string }> {
   requireRight(actor, 'edit')
   const data = plainObject(body)
-  if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 100) throw new InputError('invalid_value', 400, { column: 'name' })
+  if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > NAME_MAX) throw new InputError('invalid_value', 400, { column: 'name' })
   const name = data.name.trim()
   if (name === MIGRATION_CLOSER) throw new InputError('reserved_name', 409)
   return commitMutation(db, async () => {

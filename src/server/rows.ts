@@ -1,6 +1,7 @@
 // The only write path for table rows — the Data section.
 // Every write and its change_log entry go into one SQLite batch (one transaction).
 // The statement builders (insertStatement, logStatement, nextRowid) also serve the month-close wizard and the family settings.
+import { NAME_MAX } from '../domain/names'
 import { assertAvailabilityCleared } from './availability'
 import { MIGRATION_CLOSER } from './data'
 import type { Database, PreparedStatement } from './db'
@@ -73,6 +74,12 @@ function assertWithinLimits(table: string, data: Values): void {
     const value = data[column]
     if (value != null && Number(value) > max) throw new InputError('invalid_value', 400, { column })
   }
+}
+
+/** A new or changed `name` longer than NAME_MAX is refused; one stored longer before the limit stays as it is. */
+function assertNameFits(data: Values, before?: Record<string, unknown>): void {
+  const name = data.name
+  if (typeof name === 'string' && name.length > NAME_MAX && name !== before?.name) throw new InputError('invalid_value', 400, { column: 'name' })
 }
 
 /** A single INTEGER PRIMARY KEY is SQLite's rowid alias; otherwise the hidden rowid. */
@@ -231,6 +238,7 @@ export async function buildInsertRow(db: Database, table: string, body: unknown,
   // a member's closes are journaled under their name: "migration" would read as history from before the wizard
   if (table === 'members' && data.name === MIGRATION_CLOSER) throw new InputError('reserved_name', 409)
   assertWithinLimits(table, data)
+  assertNameFits(data)
   await checkModuleRow(table, { data, row: data }, { db, rowid: null })
   if (table === 'assets') await assertAccountMonthFree(db, data)
   const replace = REPLACE_TABLES.has(table)
@@ -272,6 +280,7 @@ export async function buildUpdateRow(db: Database, table: string, rowid: number,
   const before = await selectRow(db, table, rowid)
   if (!before) throw new InputError('row_not_found', 404)
   if (expected && !sameRow(before, expected)) throw new InputError('row_changed', 409)
+  assertNameFits(data, before)
   await checkModuleRow(table, { data, row: { ...before, ...data } }, { db, rowid })
   if (table === 'assets' && differs(ACCOUNT_MONTH_KEY, before, { ...before, ...data })) await assertAccountMonthFree(db, { ...before, ...data }, rowid)
   if (table === 'currencies' && 'code' in data && data.code !== before.code) { await assertNotFamilyCurrency(db, before.code); await assertAvailabilityCleared(db, 'currency', before.code) }

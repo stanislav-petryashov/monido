@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -43,6 +44,6 @@ export function UsersView() {
       const saved = await write(() => apiSend('/api/admin/members', 'POST', { name: name.trim() }), t('data.params.memberAdded'), t('data.common.saveFailed'))
       if (saved) setAdding(false)
       return saved
-    }}><Field label={t('family.name')}><input className="admin-input" maxLength={100} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
+    }}><Field label={t('family.name')}><input className="admin-input" maxLength={NAME_MAX} value={name} onChange={e => setName(e.target.value)} /></Field></FormDialog>}
   </div>
 }

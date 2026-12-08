@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../../domain/names'
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseAmount } from '../../../pages/admin/amount'
@@ -59,7 +60,7 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
   return (
     <FormDialog title={t('modules.real_estate.newTitle')} submitLabel={t('data.common.addTag')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
       <div ref={root} className="form-stack">
-      <Field label={t('data.field.name')} error={nameMissing ? t('modules.real_estate.nameRequired') : undefined}><input ref={nameRef} className="admin-input" value={data[name] ?? ''} onChange={e => set(name)(e.target.value)} aria-invalid={nameMissing || undefined} /></Field>
+      <Field label={t('data.field.name')} error={nameMissing ? t('modules.real_estate.nameRequired') : undefined}><input ref={nameRef} className="admin-input" maxLength={NAME_MAX} value={data[name] ?? ''} onChange={e => set(name)(e.target.value)} aria-invalid={nameMissing || undefined} /></Field>
       <OwnerField value={data['member'] ?? ''} members={members} onChange={set('member')} />
       <div className="re-form__pair">
         <Field label={t('modules.real_estate.field.purchase_date')}><DateInput submitted={submitted} requiredMessage={t('modules.real_estate.dateRequired')} label={t('modules.real_estate.field.purchase_date')} value={data['purchase_date'] ?? ''} onChange={set('purchase_date')} /></Field>

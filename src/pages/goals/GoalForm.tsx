@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../../domain/names'
 import { Trans, useTranslation } from 'react-i18next'
 import type { PlanPreview } from '../../domain/goals'
 import { Link } from '../../components/ui/Link'
@@ -21,7 +22,7 @@ export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof Amount
   if (field === 'target_date') return <MonthInput {...props} chips={MONTH_CHIPS} />
   if (field !== 'name') return <AmountInput {...props} />
   const { label, value, onChange, invalid, autoFocus, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy } = props
-  return <input autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
+  return <input autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" maxLength={NAME_MAX} aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
 }
 
 interface GoalFieldInputsProps {

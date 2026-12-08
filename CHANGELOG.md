@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A name (an account, a loan, a property, a goal, a category, a source, a family member) is at most 60 characters in every form, and the server refuses a longer new or changed one; a longer name saved earlier stays.
 - Every window with a form asks "Discard unsaved changes?" before it closes with a changed field, not only some; so do the reminder and council settings when you leave the page with a draft.
 - One vocabulary in all seven languages: a window that creates a record is titled "New …" and its button says "Add"; a link to an outside service is "Disconnect" (was "Unlink"), a personal access is "Delete" (was "Disable"), and it is no longer called an account; the person a record belongs to is the "Owner"; a goal's month is its "Deadline"; buttons and menu items carry no "…".
 - An empty list or card says so in one look everywhere: the lines of proposals, categories, a month's breakdown, income, expenses and net worth without data used a plain note.
