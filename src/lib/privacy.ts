@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import { fmtCurrency, fmtMoney } from './formatters'
+import { fmtCurrency, fmtCurrencyCents, fmtMoney } from './formatters'
 import { readItem, writeItem } from './storage'
 
 /** What a hidden amount is drawn as. */
@@ -26,8 +26,13 @@ export const PrivacyContext = createContext<PrivacyState>({ hidden: false, toggl
 /** Privacy mode: while `hidden`, the dashboard draws money as PRIVACY_MASK (the shared `fmt` does it). */
 export function usePrivacy(): PrivacyState { return useContext(PrivacyContext) }
 
-/** An amount as a screen draws it: whole units in `currency` (`fmtCurrency`), two decimals without one (`fmtMoney`); PRIVACY_MASK in privacy mode */
-export function useMoney(): (value: number, currency?: string) => string {
+/**
+ * An amount as a screen draws it, PRIVACY_MASK in privacy mode: whole units in `currency` (`fmtCurrency`: totals, list rows,
+ * KPIs), to the cent with `cents` (`fmtCurrencyCents`: one stored figure on its own record or entry screen), two decimals
+ * without a currency (`fmtMoney`).
+ */
+export function useMoney(): (value: number, currency?: string, options?: { cents?: boolean }) => string {
   const { hidden } = usePrivacy()
-  return (value, currency) => hidden ? PRIVACY_MASK : currency === undefined ? fmtMoney(value) : fmtCurrency(value, currency)
+  return (value, currency, options) => hidden ? PRIVACY_MASK
+    : currency === undefined ? fmtMoney(value) : options?.cents ? fmtCurrencyCents(value, currency) : fmtCurrency(value, currency)
 }
