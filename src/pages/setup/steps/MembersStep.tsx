@@ -2,6 +2,7 @@ import { useId, useMemo, type FormEvent } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { Member } from '../../admin/shared'
+import { Loading } from '../../../components/ui/Loading'
 import { MembersBlock } from '../../admin/MembersBlock'
 import { useAdminRows } from '../../admin/useAdminRows'
 import { AdminReadNotice } from '../../admin/ui/AdminReadNotice'
@@ -35,6 +36,7 @@ export function MembersStep({ wizard }: StepProps) {
       {/* onAdded makes a duplicate (409) count as added, without an error toast */}
       <AdminReadNotice queries={[rows.query]} />
       {rows.query.data !== undefined && <MembersBlock members={members} inputLabel={t('data.setup.members.name')} onAdded={noop} />}
+      {rows.query.isPending && <Loading className="reminder-state" />}
       {empty && rows.loaded && !failed && <p id={hintId} className="note setup-members-hint">{t('data.setup.members.needOne')}</p>}
       <SetupBar onBack={wizard.back} primary={t('data.setup.next')} disabled={empty || writes > 0} describedBy={empty && rows.loaded && !failed ? hintId : undefined} />
     </form>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- While their data is on its way, the "Who owns the accounts?" step of the setup wizard, the Advisor page and the history import block of Settings → Data show the loading shape. They were empty, which read as a stuck app on a slow connection.
+
 ## [1.21.0] - 2026-12-08
 
 ### Changed
