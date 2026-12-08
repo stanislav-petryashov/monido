@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { fmtCurrency, fmtDayNumeric, fmtMonthYear, fmtPct } from '../../../../lib/formatters'
-import { PRIVACY_MASK, usePrivacy } from '../../../../lib/privacy'
+import { fmtDayNumeric, fmtMonthYear, fmtPct } from '../../../../lib/formatters'
+import { useMoney } from '../../../../lib/privacy'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { EndsTimeline } from './EndsTimeline'
 import { loanTone, useCents } from './money'
@@ -62,9 +62,9 @@ interface LoanListProps {
  */
 export function LoanList({ label, loans, members, totals, selected, onSelect, empty }: LoanListProps) {
   const { t } = useTranslation()
-  const { hidden } = usePrivacy()
+  const show = useMoney()
   const cents = useCents()
-  const money = (v: number | null, currency: string | null) => (hidden ? PRIVACY_MASK : v === null || currency === null ? '—' : fmtCurrency(v, currency))
+  const money = (v: number | null, currency: string | null) => (v === null || currency === null ? '—' : show(v, currency))
   const open = loans.filter(l => l.balance !== null)
   // the loans still paying: a loan its schedule repaid (not closed yet) is listed, but has no segment and no bar
   const paying = (totals?.payments ?? []).filter(p => p.payment !== null && p.payment > 0)

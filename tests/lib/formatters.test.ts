@@ -48,6 +48,16 @@ describe('fmtCurrency', () => {
     expect(fmtCurrency(-0.4, 'USD')).toBe('−$0.40')
     expect(fmtCurrency(0.5, 'USD')).toBe('$1')
   })
+  it('tells apart currencies that share a sign: the family may hold both', () => {
+    expect(fmtCurrency(100, 'USD')).toBe('$100')
+    expect(fmtCurrency(100, 'CAD')).toBe('CA$100')
+    expect(fmtCurrency(100, 'AUD')).toBe('A$100')
+    expect(fmtCurrency(100, 'JPY')).toBe('¥100')
+    expect(fmtCurrency(100, 'CNY')).toBe('CN¥100')
+    // a sign of one currency stays narrow
+    expect(fmtCurrency(100, 'RUB')).toBe('₽100')
+    expect(fmtCurrency(100, 'EUR')).toBe('€100')
+  })
   it('names a currency without a sign by its code', () => {
     expect(fmtCurrency(5, 'XYZ')).toContain('XYZ')
     expect(fmtCurrency(5, 'not a code')).toBe('5 not a code')
