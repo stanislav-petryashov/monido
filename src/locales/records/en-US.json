@@ -16,7 +16,6 @@
       "openCalendar": "Open the calendar",
       "noSuchDate": "There is no such date: check the day, the month and the year",
       "noSuchMonth": "There is no such month: check the month and the year",
-      "datePattern": "Digits only: {{pattern}}",
       "datePart": {
         "d": "DD",
         "m": "MM",
@@ -393,7 +392,6 @@
       "closedMismatch": "Closed on {{stored}}; the schedule says it was repaid on {{payoff}}.",
       "closedMismatchNoDate": "The schedule says it was repaid on {{payoff}}.",
       "useCloseDate": "Use {{date}}",
-      "dayNotSetAdding": "Payment day: not set",
       "dayNotSet": "Not set",
       "dayOfMonth": "Day {{day}}",
       "overBalance": "The amount {{amount}} exceeds the balance on the payment date ({{max}})",
@@ -493,7 +491,7 @@
       "reopenAction": "Reopen loan",
       "reopenTitle": "Reopen loan “{{name}}”?",
       "collateralNone": "None",
-      "collateralHint": "Optional. The property then shows the family’s equity and the loan’s share of its value.",
+      "collateralHint": "The property then shows the family’s equity and the loan’s share of its value.",
       "closeTotals": "Total paid {{paid}}, of which interest {{interest}}.",
       "head": {
         "tags": "Loan details",

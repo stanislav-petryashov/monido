@@ -31,15 +31,15 @@ export function isGroupField(f: string, currencies: readonly string[], members: 
 }
 
 /**
- * Loan fields as the form shows them, in rows of three — name, owner, currency; the type on its own row; principal,
- * rate, term; payment, issue day, payment day: [column, locale key of the caption]. The caption has
- * no unit — the unit sits in the field (loanUnit). The property list of a loan uses LOAN_FIELDS and its fuller captions.
+ * Loan fields as the form shows them: the name and the type each on a row of their own, then pairs (owner and currency,
+ * principal and rate, term and payment, issue day and payment day): [column, locale key of the caption]. The caption
+ * has no unit: the unit sits in the field (loanUnit). The property list of a loan uses LOAN_FIELDS and its fuller captions.
  */
 export const LOAN_FORM = [
   ['name',            'data.field.name'],
+  ['type',            'data.field.type'],
   ['member',          'data.field.member'],
   ['currency',        'common.currency'],
-  ['type',            'data.field.type'],
   ['principal',       'data.loans.field.principal'],
   ['rate',            'data.loans.input.rate'],
   ['term_months',     'data.loans.input.term_months'],

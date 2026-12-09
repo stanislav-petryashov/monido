@@ -54,7 +54,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
   )
   if (f === 'payment_day') return (
     <Select {...aria} value={data[f] ?? ''} onChange={e => set(e.target.value)}>
-      <option value="">{adding ? t('data.loans.dayNotSetAdding') : t('data.loans.dayNotSet')}</option>
+      <option value="">{t('data.loans.dayNotSet')}</option>
       {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
         <option key={d} value={d}>{t('data.loans.dayOfMonth', { day: d })}</option>
       ))}
@@ -112,11 +112,12 @@ interface CollateralFieldProps {
 }
 
 /**
- * «Collateral — property»: None or one of the properties. A stored name no longer among them (a hand-edited database)
- * shows None and is not offered: the domain reads such a link as none.
+ * The collateral: None or one of the properties; absent while the family has none. A stored name no longer among them
+ * (a hand-edited database) shows None and is not offered: the domain reads such a link as none.
  */
 export function CollateralField({ names, value, onChange }: CollateralFieldProps) {
   const { t } = useTranslation()
+  if (names.length === 0) return null
   const options = [{ value: '', label: t('data.loans.collateralNone') }, ...names.map(n => ({ value: n, label: n }))]
   return (
     <div className="loan-collateral">

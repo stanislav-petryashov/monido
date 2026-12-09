@@ -1248,14 +1248,14 @@ describe('the collateral field of the loan form', () => {
   ]
   const field = () => screen.getByRole('radiogroup', { name: 'Secured by property' })
 
-  it('restores the selected collateral when delayed property data arrives', async () => {
+  it('is absent until there is a property, then restores the selected collateral', async () => {
     const gate = deferred<Response>()
     const fetchMock = stubApi({ loans: [{ ...mortgage, secured_by: 'House' }], loan_early_payments: [] }, {
       answer: { 'GET /api/admin/real_estate': () => gate.promise },
     })
     renderPage(<DataPage screen={LoansView} />)
     await editLoan()
-    expect(within(field()).getByRole('radio', { name: 'None' })).toBeChecked()
+    expect(screen.queryByRole('radiogroup', { name: 'Secured by property' })).toBeNull()
     gate.resolve(jsonResponse({ rows: estate, columns: Object.keys(estate[0]) }))
     await waitFor(() => expect(within(field()).getByRole('radio', { name: 'House' })).toBeChecked())
     expect(sent(fetchMock, ['POST', 'PUT', 'DELETE'])).toHaveLength(0)

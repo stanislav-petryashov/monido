@@ -782,7 +782,8 @@ describe('DateInput', () => {
     await withLanguage('ru-RU', () => {
       render(<Harness />)
       const input = screen.getByRole('textbox', { name: 'Date' })
-      expect(input).toHaveAccessibleDescription(ru('data.common.datePattern', { pattern: ['d', 'm', 'y'].map(p => ru(`data.common.datePart.${p}`)).join('.') }))
+      expect(input).toHaveAttribute('placeholder', ['d', 'm', 'y'].map(p => ru(`data.common.datePart.${p}`)).join('.'))
+      expect(input).toHaveAccessibleDescription('')
       typeText(input, '15032014', { append: true })
       expect(input).toHaveValue('15.03.2014')
       expect(raw()).toBe('2014-03-15')
@@ -915,7 +916,7 @@ describe('DateInput', () => {
   it('in en-US the pattern is month first, and a pasted ISO date reads', () => {
     render(<Harness />)
     const input = screen.getByRole('textbox', { name: 'Date' })
-    expect(input).toHaveAccessibleDescription('Digits only: MM/DD/YYYY')
+    expect(input).toHaveAttribute('placeholder', 'MM/DD/YYYY')
     fireEvent.change(input, { target: { value: '2029-10-15' } })
     expect(input).toHaveValue('10/15/2029')
     expect(raw()).toBe('2029-10-15')
@@ -949,7 +950,7 @@ describe('DateInput', () => {
   it('inside a Field it is named by the caption and keeps the Field\'s hint', () => {
     render(<Field label="Issue date" hint="From the contract"><DateInput label="Issue date" value="" onChange={() => {}} /></Field>)
     const input = screen.getByRole('textbox', { name: 'Issue date' })
-    expect(input).toHaveAccessibleDescription(/Digits only: MM\/DD\/YYYY.*From the contract|From the contract.*Digits only/)
+    expect(input).toHaveAccessibleDescription('From the contract')
   })
 })
 
@@ -1036,7 +1037,7 @@ describe('MonthInput', () => {
   it('a month that does not exist is said once the field is left', () => {
     render(<Harness />)
     const input = screen.getByRole('textbox', { name: 'Target date' })
-    expect(input).toHaveAccessibleDescription('Digits only: MM/YYYY')
+    expect(input).toHaveAttribute('placeholder', 'MM/YYYY')
     typeText(input, '132030', { append: true })
     fireEvent.blur(input)
     expect(screen.getByRole('alert')).toHaveTextContent('There is no such month')

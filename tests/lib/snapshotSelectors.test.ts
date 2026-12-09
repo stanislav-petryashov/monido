@@ -302,7 +302,7 @@ describe('warningText', () => {
 
   it('in Russian is built from the Russian locale', async () => {
     await withLanguage('ru-RU', () => {
-      const list = `${ru('dates.month.8')} 2031 — A`
+      const list = `${ru('dates.month.8')} 2031: A`
       expect(warningText({ code: 'open_month_rows', params: { months: ['2031-08'], '2031-08': ['A'], more: 1 } }))
         .toBe(ru('warnings.open_month_rows_more', { list }))
     })

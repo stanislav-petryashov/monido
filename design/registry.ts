@@ -53,7 +53,7 @@ export const NOT_SHOWN: Record<string, string> = {
   isOptionGroup: 'a helper of OptionPicker',
   revealUnreadDate: 'a helper of DateInput',
   focusInvalid: 'a helper: focus on the refused field of a form',
-  datePatternHint: 'a helper of DateInput',
+  datePlaceholder: 'a helper of DateInput',
   dateProblem: 'a helper of DateInput',
   holdEnter: 'a helper of DateInput',
   useDateText: 'a hook behind DateInput',

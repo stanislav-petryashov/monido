@@ -15,7 +15,6 @@
       "openCalendar": "Abrir el calendario",
       "noSuchDate": "Esa fecha no existe: revisa el día, el mes y el año",
       "noSuchMonth": "Ese mes no existe: revisa el mes y el año",
-      "datePattern": "Solo dígitos: {{pattern}}",
       "datePart": {
         "d": "DD",
         "m": "MM",
@@ -392,7 +391,6 @@
       "closedMismatch": "Cerrado el {{stored}}; según el cuadro se amortizó el {{payoff}}.",
       "closedMismatchNoDate": "Según el cuadro se amortizó el {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
-      "dayNotSetAdding": "Día de pago: sin fijar",
       "dayNotSet": "Sin fijar",
       "dayOfMonth": "Día {{day}}",
       "overBalance": "El importe {{amount}} supera el saldo en la fecha de pago ({{max}})",
@@ -496,7 +494,7 @@
       "reopenAction": "Reabrir préstamo",
       "reopenTitle": "¿Reabrir el préstamo «{{name}}»?",
       "collateralNone": "Ninguno",
-      "collateralHint": "Opcional. El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
+      "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
         "tags": "Detalles del préstamo",

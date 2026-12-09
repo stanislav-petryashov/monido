@@ -83,7 +83,7 @@ describe('the categories screen on the demo family', () => {
     const rows = within(await table()).getAllByRole('row').slice(1).map(r => within(r).getAllByRole('cell')[0]!.textContent)
     expect(rows).toEqual([
       'ABluefinch High-Yield Savings Annika · USD', 'RHarborline Checking Ryan · USD', 'RKestrel Brokerage Ryan · USD', 'ARheinau Bank Annika · EUR',
-      'Loan payments Car loan, Maple Street mortgage', 'Brisaluna card — AnnikaOther source', 'Harborline card — RyanOther source',
+      'Loan payments Car loan, Maple Street mortgage', 'Brisaluna card (Annika)Other source', 'Harborline card (Ryan)Other source',
     ])
     const harborline = within(await table()).getByText('Harborline Checking').closest('tr')!
     expect(harborline).toHaveTextContent('$3,230.00 of $3,530.00$300.00 left')
