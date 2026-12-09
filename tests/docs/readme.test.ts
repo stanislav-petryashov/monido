@@ -10,7 +10,7 @@ const maintaining = read('docs/maintaining.md')
 const pkg = JSON.parse(read('package.json'))
 
 /** The first line of every README: each UI language in its own name, linking to its README. */
-const LANGUAGE_BAR = LANGUAGES.map(l => `[${languageName(l)}](${l === 'en-US' ? 'README.md' : `README.${l}.md`})`).join(' · ')
+const LANGUAGE_BAR = LANGUAGES.map(l => `[${languageName(l)}](${l === 'en-US' ? 'README.md' : `README.${l}.md`})`).join(' | ')
 /** Every image source of a README, in order. */
 /** The link reference definitions of a README, by label folded to lower case as CommonMark matches them; the first one wins. */
 const definitions = (text: string) => {

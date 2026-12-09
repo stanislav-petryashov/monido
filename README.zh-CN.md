@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Monido logo](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[网站](https://monido.dev) · [在线演示](https://demo.monido.dev) · [参与 Monido 的开发](CONTRIBUTING.md) · [版本发布](https://github.com/stanislav-petryashov/monido/releases)
+[网站](https://monido.dev) | [在线演示](https://demo.monido.dev) | [参与 Monido 的开发](CONTRIBUTING.md) | [版本发布](https://github.com/stanislav-petryashov/monido/releases)
 
 [试用在线演示](https://demo.monido.dev)：一个虚构的家庭，一份 15 分钟的私有副本，无需安装；登录页面上会显示密码。
 
@@ -17,10 +17,10 @@
 ## Monido 能回答的问题
 
 - **扣除负债后，我们有多少钱？** 每位家庭成员的账户、投资、房产和贷款，不论哪种货币，汇总成一个数字。[示例](docs/use-cases/family-net-worth.md)
-- **今年我们是真的变富了，还是只是价格和汇率变了？** 净资产随时间的变化，以及按你日常花钱的货币扣除通胀后的实际增长。[示例](docs/use-cases/wealth-change.md) · [公式](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **我们自己存了多少，又有多少是自然增长的？** 每月的储蓄和储蓄率，以及超出储蓄的那部分增长。[示例](docs/use-cases/monthly-savings.md) · [公式](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **没有收入的话，我们能撑多久？** 以几个月的支出来衡量的应急资金。[示例](docs/use-cases/emergency-reserve.md) · [公式](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **我们什么时候能达成目标，这笔开销负担得起吗？** 根据你实际的储蓄算出目标日期；借助可选的 Claude 顾问，用你自己的数字衡量一次购买或一笔贷款，并交给家人投票。[目标](docs/use-cases/savings-goal.md) · [家庭决定](docs/use-cases/family-decision.md)
+- **今年我们是真的变富了，还是只是价格和汇率变了？** 净资产随时间的变化，以及按你日常花钱的货币扣除通胀后的实际增长。[示例](docs/use-cases/wealth-change.md)，[公式](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **我们自己存了多少，又有多少是自然增长的？** 每月的储蓄和储蓄率，以及超出储蓄的那部分增长。[示例](docs/use-cases/monthly-savings.md)，[公式](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **没有收入的话，我们能撑多久？** 以几个月的支出来衡量的应急资金。[示例](docs/use-cases/emergency-reserve.md)，[公式](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **我们什么时候能达成目标，这笔开销负担得起吗？** 根据你实际的储蓄算出目标日期；借助可选的 Claude 顾问，用你自己的数字衡量一次购买或一笔贷款，并交给家人投票。[目标](docs/use-cases/savings-goal.md)，[家庭决定](docs/use-cases/family-decision.md)
 
 ## 快速开始
 

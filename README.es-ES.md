@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Logotipo de Monido](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@ Controla tu patrimonio neto y tus ingresos y gastos, por tu cuenta o en familia.
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Sitio web](https://monido.dev) · [Demo en vivo](https://demo.monido.dev) · [Ayuda a construir Monido](CONTRIBUTING.md) · [Versiones](https://github.com/stanislav-petryashov/monido/releases)
+[Sitio web](https://monido.dev) | [Demo en vivo](https://demo.monido.dev) | [Ayuda a construir Monido](CONTRIBUTING.md) | [Versiones](https://github.com/stanislav-petryashov/monido/releases)
 
 [Prueba la demo en vivo](https://demo.monido.dev): una familia ficticia en una copia privada durante 15 minutos, sin instalar nada; la pantalla de inicio de sesión muestra la contraseña.
 
@@ -17,10 +17,10 @@ Controla tu patrimonio neto y tus ingresos y gastos, por tu cuenta o en familia.
 ## Preguntas que responde Monido
 
 - **¿Cuánto tenemos, descontadas las deudas?** Cuentas, inversiones, inmuebles y préstamos de cada miembro de la familia, en todas las monedas, en una sola cifra. [Ejemplo](docs/use-cases/family-net-worth.md)
-- **¿Nos hemos hecho más ricos este año, o solo se han movido los precios y los tipos de cambio?** El patrimonio neto a lo largo del tiempo y su crecimiento real descontada la inflación en la moneda en la que gastas. [Ejemplo](docs/use-cases/wealth-change.md) · [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **¿Cuánto hemos ahorrado nosotros y cuánto ha crecido por sí solo?** El ahorro y la tasa de ahorro de cada mes, y el crecimiento por encima de ellos. [Ejemplo](docs/use-cases/monthly-savings.md) · [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **¿Cuánto aguantaríamos sin ingresos?** El fondo de emergencia en meses de gastos. [Ejemplo](docs/use-cases/emergency-reserve.md) · [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **¿Cuándo alcanzaremos nuestros objetivos y podemos permitirnos esto?** Fechas de los objetivos según lo que de verdad ahorráis; con el Asesor opcional de Claude, una compra o un préstamo se evalúa frente a vuestras propias cifras y se envía a la familia para que vote. [Objetivos](docs/use-cases/savings-goal.md) · [Una decisión en familia](docs/use-cases/family-decision.md)
+- **¿Nos hemos hecho más ricos este año, o solo se han movido los precios y los tipos de cambio?** El patrimonio neto a lo largo del tiempo y su crecimiento real descontada la inflación en la moneda en la que gastas. [Ejemplo](docs/use-cases/wealth-change.md), [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **¿Cuánto hemos ahorrado nosotros y cuánto ha crecido por sí solo?** El ahorro y la tasa de ahorro de cada mes, y el crecimiento por encima de ellos. [Ejemplo](docs/use-cases/monthly-savings.md), [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **¿Cuánto aguantaríamos sin ingresos?** El fondo de emergencia en meses de gastos. [Ejemplo](docs/use-cases/emergency-reserve.md), [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **¿Cuándo alcanzaremos nuestros objetivos y podemos permitirnos esto?** Fechas de los objetivos según lo que de verdad ahorráis; con el Asesor opcional de Claude, una compra o un préstamo se evalúa frente a vuestras propias cifras y se envía a la familia para que vote. [Objetivos](docs/use-cases/savings-goal.md), [Una decisión en familia](docs/use-cases/family-decision.md)
 
 ## Inicio rápido
 

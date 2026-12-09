@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Logo de Monido](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@ Suivez votre patrimoine net, vos revenus et vos dépenses, seul ou en famille. A
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Site web](https://monido.dev) · [Démo en ligne](https://demo.monido.dev) · [Participer à Monido](CONTRIBUTING.md) · [Versions](https://github.com/stanislav-petryashov/monido/releases)
+[Site web](https://monido.dev) | [Démo en ligne](https://demo.monido.dev) | [Participer à Monido](CONTRIBUTING.md) | [Versions](https://github.com/stanislav-petryashov/monido/releases)
 
 [Essayer la démo en ligne](https://demo.monido.dev) : une famille fictive dans une copie privée pendant 15 minutes, rien à installer ; l’écran de connexion affiche le mot de passe.
 
@@ -17,10 +17,10 @@ Suivez votre patrimoine net, vos revenus et vos dépenses, seul ou en famille. A
 ## Les questions auxquelles Monido répond
 
 - **Combien possédons-nous, dettes déduites ?** Les comptes, les placements, l’immobilier et les crédits de chaque membre de la famille, dans toutes les devises, en un seul chiffre. [Exemple](docs/use-cases/family-net-worth.md)
-- **Nous sommes-nous enrichis cette année, ou ce sont les prix et les taux de change qui ont bougé ?** Le patrimoine net dans le temps, et sa croissance réelle après inflation dans la devise où vous dépensez. [Exemple](docs/use-cases/wealth-change.md) · [formule](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **Combien avons-nous épargné nous-mêmes, et combien a augmenté tout seul ?** L’épargne et le taux d’épargne de chaque mois, et la croissance au-delà de l’épargne. [Exemple](docs/use-cases/monthly-savings.md) · [formule](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **Combien de temps tiendrions-nous sans revenus ?** L’épargne de précaution en mois de dépenses. [Exemple](docs/use-cases/emergency-reserve.md) · [formule](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Quand atteindrons-nous nos objectifs, et pouvons-nous nous permettre cet achat ?** Les dates des objectifs d’après ce que vous épargnez réellement ; avec le Conseiller Claude (facultatif), un achat ou un crédit est évalué à partir de vos propres chiffres puis soumis au vote de la famille. [Objectifs](docs/use-cases/savings-goal.md) · [Une décision familiale](docs/use-cases/family-decision.md)
+- **Nous sommes-nous enrichis cette année, ou ce sont les prix et les taux de change qui ont bougé ?** Le patrimoine net dans le temps, et sa croissance réelle après inflation dans la devise où vous dépensez. [Exemple](docs/use-cases/wealth-change.md), [formule](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **Combien avons-nous épargné nous-mêmes, et combien a augmenté tout seul ?** L’épargne et le taux d’épargne de chaque mois, et la croissance au-delà de l’épargne. [Exemple](docs/use-cases/monthly-savings.md), [formule](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **Combien de temps tiendrions-nous sans revenus ?** L’épargne de précaution en mois de dépenses. [Exemple](docs/use-cases/emergency-reserve.md), [formule](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **Quand atteindrons-nous nos objectifs, et pouvons-nous nous permettre cet achat ?** Les dates des objectifs d’après ce que vous épargnez réellement ; avec le Conseiller Claude (facultatif), un achat ou un crédit est évalué à partir de vos propres chiffres puis soumis au vote de la famille. [Objectifs](docs/use-cases/savings-goal.md), [Une décision familiale](docs/use-cases/family-decision.md)
 
 ## Démarrage rapide
 

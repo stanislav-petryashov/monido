@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Monido-Logo](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@ Behalten Sie Ihr Nettovermögen und Ihre Einnahmen und Ausgaben im Blick, allein
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Website](https://monido.dev) · [Live-Demo](https://demo.monido.dev) · [An Monido mitarbeiten](CONTRIBUTING.md) · [Releases](https://github.com/stanislav-petryashov/monido/releases)
+[Website](https://monido.dev) | [Live-Demo](https://demo.monido.dev) | [An Monido mitarbeiten](CONTRIBUTING.md) | [Releases](https://github.com/stanislav-petryashov/monido/releases)
 
 [Live-Demo ausprobieren](https://demo.monido.dev): eine erfundene Familie in einer privaten Kopie für 15 Minuten, ohne Installation; das Passwort steht auf dem Anmeldebildschirm.
 
@@ -17,10 +17,10 @@ Behalten Sie Ihr Nettovermögen und Ihre Einnahmen und Ausgaben im Blick, allein
 ## Welche Fragen Monido beantwortet
 
 - **Wie viel besitzen wir nach Abzug der Schulden?** Konten, Geldanlagen, Immobilien und Kredite aller Familienmitglieder, in jeder Währung, in einer Zahl. [Beispiel](docs/use-cases/family-net-worth.md)
-- **Sind wir dieses Jahr reicher geworden, oder haben sich nur Preise und Wechselkurse bewegt?** Das Nettovermögen im Zeitverlauf und sein reales Wachstum nach Inflation in der Währung, in der Sie ausgeben. [Beispiel](docs/use-cases/wealth-change.md) · [Formel](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **Wie viel haben wir selbst gespart, und wie viel ist von allein gewachsen?** Ersparnisse und Sparquote pro Monat und das Wachstum darüber hinaus. [Beispiel](docs/use-cases/monthly-savings.md) · [Formel](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **Wie lange kämen wir ohne Einkommen aus?** Der Notgroschen in Monaten an Ausgaben. [Beispiel](docs/use-cases/emergency-reserve.md) · [Formel](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Wann erreichen wir unsere Ziele, und können wir uns das leisten?** Zieltermine aus dem, was Sie tatsächlich sparen; mit dem optionalen Claude-Berater wird ein Kauf oder ein Kredit an Ihren eigenen Zahlen gemessen und der Familie zur Abstimmung vorgelegt. [Ziele](docs/use-cases/savings-goal.md) · [Eine Familienentscheidung](docs/use-cases/family-decision.md)
+- **Sind wir dieses Jahr reicher geworden, oder haben sich nur Preise und Wechselkurse bewegt?** Das Nettovermögen im Zeitverlauf und sein reales Wachstum nach Inflation in der Währung, in der Sie ausgeben. [Beispiel](docs/use-cases/wealth-change.md), [Formel](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **Wie viel haben wir selbst gespart, und wie viel ist von allein gewachsen?** Ersparnisse und Sparquote pro Monat und das Wachstum darüber hinaus. [Beispiel](docs/use-cases/monthly-savings.md), [Formel](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **Wie lange kämen wir ohne Einkommen aus?** Der Notgroschen in Monaten an Ausgaben. [Beispiel](docs/use-cases/emergency-reserve.md), [Formel](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **Wann erreichen wir unsere Ziele, und können wir uns das leisten?** Zieltermine aus dem, was Sie tatsächlich sparen; mit dem optionalen Claude-Berater wird ein Kauf oder ein Kredit an Ihren eigenen Zahlen gemessen und der Familie zur Abstimmung vorgelegt. [Ziele](docs/use-cases/savings-goal.md), [Eine Familienentscheidung](docs/use-cases/family-decision.md)
 
 ## Schnellstart
 

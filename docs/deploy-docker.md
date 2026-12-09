@@ -317,7 +317,7 @@ source = '''
 
 For OTLP export, map the decoded fields as in the table and parse `timestamp` as an instant. Sending the raw JSON line to an OTLP endpoint requires this conversion. Node or the container runtime may write their own diagnostics to stderr. CLI commands have their own output, including JSON-RPC on the stdout of `monido-mcp`.
 
-[OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [Docker JSON file driver](https://docs.docker.com/engine/logging/drivers/json-file/) · [Vector Docker source](https://vector.dev/docs/reference/configuration/sources/docker_logs/)
+[OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/) | [Docker JSON file driver](https://docs.docker.com/engine/logging/drivers/json-file/) | [Vector Docker source](https://vector.dev/docs/reference/configuration/sources/docker_logs/)
 
 ## Troubleshooting
 

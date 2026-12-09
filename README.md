@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Monido logo](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@ Track your net worth and cash flow, on your own or as a family. Self-hosted, ent
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Website](https://monido.dev) · [Live demo](https://demo.monido.dev) · [Help build Monido](CONTRIBUTING.md) · [Releases](https://github.com/stanislav-petryashov/monido/releases)
+[Website](https://monido.dev) | [Live demo](https://demo.monido.dev) | [Help build Monido](CONTRIBUTING.md) | [Releases](https://github.com/stanislav-petryashov/monido/releases)
 
 [Try the live demo](https://demo.monido.dev): a fictional family in a private copy for 15 minutes, nothing to install; the sign-in screen shows the password.
 
@@ -17,10 +17,10 @@ Track your net worth and cash flow, on your own or as a family. Self-hosted, ent
 ## Questions Monido answers
 
 - **How much do we own, after debts?** Accounts, investments, property and loans of every family member, in every currency, in one figure. [Example](docs/use-cases/family-net-worth.md)
-- **Did we get richer this year, or did prices and exchange rates move?** Net worth over time, and its real growth after inflation in the currency you spend in. [Example](docs/use-cases/wealth-change.md) · [formula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **How much did we save ourselves, and how much grew on its own?** Savings and the savings rate per month, and the growth beyond them. [Example](docs/use-cases/monthly-savings.md) · [formula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **How long would we last without income?** The emergency fund in months of spending. [Example](docs/use-cases/emergency-reserve.md) · [formula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers and sent to the family for a vote. [Goals](docs/use-cases/savings-goal.md) · [A family decision](docs/use-cases/family-decision.md)
+- **Did we get richer this year, or did prices and exchange rates move?** Net worth over time, and its real growth after inflation in the currency you spend in. [Example](docs/use-cases/wealth-change.md), [formula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **How much did we save ourselves, and how much grew on its own?** Savings and the savings rate per month, and the growth beyond them. [Example](docs/use-cases/monthly-savings.md), [formula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **How long would we last without income?** The emergency fund in months of spending. [Example](docs/use-cases/emergency-reserve.md), [formula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers and sent to the family for a vote. [Goals](docs/use-cases/savings-goal.md), [A family decision](docs/use-cases/family-decision.md)
 
 ## Quick start
 
