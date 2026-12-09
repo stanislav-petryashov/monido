@@ -14,6 +14,7 @@ import { useCan } from '../../lib/rights'
 import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { Link } from '../../components/ui/Link'
+import { MetaList } from '../../components/ui/MetaList'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
 import { AllocationEditor } from '../../modules/cashflow/AllocationEditor'
 import { useAllocations } from '../../modules/cashflow/useAllocations'
@@ -334,8 +335,14 @@ export function MonthCloseView() {
 
   const blocked = obstacles.length > 0 || notFilled > 0 || m.conflict || m.reloading || alloc.transitioning
   const whyId = `${problemsId}-why`
-  const showObstacles = canEdit && obstacles.length > 0 && rows.length > 0
+  // accounts not started yet are progress, which the bar counts: the block opens with a real problem, then names them too
+  const showObstacles = canEdit && rows.length > 0 && obstacles.some(o => o.id !== 'not-started')
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
+  const reopenButton = reopenable && (
+    <button className="btn btn--quiet close-head__reopen" disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
+      {t('data.close.reopen', { month: fmtMonth(reopenable) })}
+    </button>
+  )
 
   /** An account's row of its member's table, and its breakdown panel when open */
   const accountRow = (r: DraftRow, index: number) => {
@@ -383,12 +390,11 @@ export function MonthCloseView() {
             {r.name}
           </span>
           <span className="close-table__meta">
-            {previous
-              ? fmtDay(monthEnd(previous.month)) + ': ' + lastFigure
-              : [r.currency, kind].filter(Boolean).join(' · ')}
+            <MetaList items={[
+              previous ? fmtDay(monthEnd(previous.month)) + ': ' + lastFigure : r.currency, !previous && kind,
+              r.closing && t('data.close.closingNow'), r.added && t('data.close.newAccount'),
+            ]} />
           </span>
-          {r.closing && <span className="close-table__meta">{t('data.close.closingNow')}</span>}
-          {r.added && <span className="close-table__meta">{t('data.close.newAccount')}</span>}
           {((m.flows && r.class === 'broker') || (canEdit && tracksTransfers(r.class))) && (
             <Disclosure variant="inline" className="close-table__help" title={t('ux.details')}>
               {m.flows && r.class === 'broker' && <span className="close-table__meta">{t('data.close.brokerHint')}</span>}
@@ -499,7 +505,11 @@ export function MonthCloseView() {
       {state.totals.map(total => (
         <div key={total.currency} className="close-bar__total">
           <span className="close-bar__currency">{total.currency}</span>
-          <span className="num">{t(m.flows ? 'data.close.totalsFlows' : 'data.close.totals', { income: hidden ? PRIVACY_MASK : fmtMoney(total.income), expense: hidden ? PRIVACY_MASK : fmtMoney(total.expense), change: hidden ? PRIVACY_MASK : signed(total.balanceChange) })}</span>
+          <MetaList className="num" items={[
+            m.flows && t('data.close.totalIncome', { income: hidden ? PRIVACY_MASK : fmtMoney(total.income) }),
+            m.flows && t('data.close.totalExpense', { expense: hidden ? PRIVACY_MASK : fmtMoney(total.expense) }),
+            t('data.close.totals', { change: hidden ? PRIVACY_MASK : signed(total.balanceChange) }),
+          ]} />
         </div>
       ))}
     </div>
@@ -542,20 +552,20 @@ export function MonthCloseView() {
       {month && (
         <>
           <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
-            onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
+            later={state.queue.slice(1)} action={reopenButton} onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">
               {t('data.close.stray', { count: state.strayRows })}
             </p>
           )}
 
-          {rows.length === 0 ? (
+          {rows.length === 0 ? (!adding && (
             <div className="empty">
               <p className="mb-2">{t('data.close.addFirst', { month: fmtMonth(month) })}</p>
               {/* nothing to close yet, so adding the accounts is the screen's one main action */}
-              {canEdit && !adding && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
+              {canEdit && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
             </div>
-          ) : (
+          )) : (
             owners.map(member => (
               <CloseOwnerGroup key={member} member={member} members={order} month={month} flows={m.flows}>
                 {rows.map((r, index) => r.member === member && accountRow(r, index))}
@@ -581,7 +591,7 @@ export function MonthCloseView() {
             <div className="close-suggest">
               <span>{t('data.close.suggested')}</span>
               {state.suggested.filter(a => !rows.some(r => accountKey(r.name, r.member) === accountKey(a.name, a.member))).map(a => {
-                const title = a.member ? `${a.name} · ${a.member}` : a.name
+                const title = a.member ? `${a.name} (${a.member})` : a.name
                 return (
                   <button key={accountKey(a.name, a.member)} type="button" className="btn btn--ghost" aria-label={t('data.close.addSuggested', { name: title })}
                     onClick={() => m.add({ ...a, balance: null, active: null, passive: null, expense: null, closing: false, added: true })}>
@@ -638,26 +648,8 @@ export function MonthCloseView() {
         </>
       )}
 
-      {/* the open months, and the undo of the last closed one as a button after them (the closed month is not a tab) */}
-      {(state.queue.length > 0 || reopenable) && (
-        <div className="close-head">
-          {state.queue.length > 0 && (
-            <ol className="close-queue" aria-label={t('data.close.queue')}>
-              {state.queue.map((q, i) => (
-                <li key={q} aria-current={i === 0 ? 'step' : undefined}>
-                  <span className="close-queue__month">{fmtMonth(q)}</span>
-                  {` · ${t(i === 0 ? 'data.close.closing' : 'data.close.waiting')}`}
-                </li>
-              ))}
-            </ol>
-          )}
-          {reopenable && (
-            <button className="btn btn--quiet close-head__reopen" disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} aria-label={t('data.close.reopen', { month: fmtMonth(reopenable) })} onClick={() => reopen(reopenable)}>
-              {t('data.close.reopen', { month: fmtMonth(reopenable) })}
-            </button>
-          )}
-        </div>
-      )}
+      {/* with every month closed there is no header: the undo of the last one stands on its own */}
+      {!month && reopenButton && <div className="close-head">{reopenButton}</div>}
 
       {state.incomplete.length > 0 && (
         <Disclosure variant="inline" className="close-old" title={t('data.close.old')}>

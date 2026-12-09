@@ -34,7 +34,7 @@ describe('the catch-up grid', () => {
   it('is not offered when the server has no grid (one open month, or the first already has data)', async () => {
     stubState({ ...base, queue: ['2031-06'], catchUp: false }, undefined, undefined, null)
     renderScreen()
-    await screen.findByRole('list', { name: 'Month queue' })
+    await screen.findByRole('heading', { level: 2, name: /^Closing / })
     expect(screen.queryByRole('button', { name: /Catch up/ })).toBeNull()
   })
 
@@ -87,7 +87,7 @@ describe('the catch-up grid', () => {
     fireEvent.change(screen.getByLabelText('Quillmark Bank, Robin, June 2031'), { target: { value: '6000' } })
     fireEvent.change(screen.getByLabelText('Deposit, Robin, June 2031'), { target: { value: '0' } })
     fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
-    expect(await screen.findByRole('list', { name: 'Month queue' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
     expect(sent).toEqual([{ expectedRevision: 'grid-1', rows: [
       { name: 'Quillmark Bank', member: 'Robin', cells: [6000] }, { name: 'Deposit', member: 'Robin', cells: [0] },
     ] }])
@@ -143,7 +143,7 @@ describe('the catch-up grid', () => {
     // the way back carries the wizard's name: wait for the failed table, the wizard has a button of that name too
     await screen.findByText('Failed to load')
     fireEvent.click(screen.getByRole('button', { name: 'Close month' }))
-    expect(await screen.findByRole('list', { name: 'Month queue' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
   })
 
   it('a close refused because the months changed says so, reads the table again and keeps what was typed', async () => {
@@ -177,7 +177,7 @@ describe('the catch-up grid', () => {
     stubState(offered, undefined, undefined, null)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Catch up 2 months' }))
-    expect(await screen.findByRole('list', { name: 'Month queue' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Retry|Try again/ })).toBeNull()
   })
 
