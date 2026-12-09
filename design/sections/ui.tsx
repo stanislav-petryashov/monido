@@ -7,6 +7,7 @@ import { Disclosure, DisclosureGroup } from '../../src/components/ui/Disclosure'
 import { DisclosureChevron } from '../../src/components/ui/DisclosureChevron'
 import { Link } from '../../src/components/ui/Link'
 import { Loading } from '../../src/components/ui/Loading'
+import { MetaList } from '../../src/components/ui/MetaList'
 import { Notice } from '../../src/components/ui/Notice'
 import { OwnerAvatar } from '../../src/components/ui/OwnerAvatar'
 import { ProgressTrack } from '../../src/components/ui/ProgressTrack'
@@ -28,6 +29,9 @@ export const UI_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'Chip', use: 'A status only (the state of a proposal, of sign-in, a journal operation); not a tag, a filter or a count. The assessment of a goal or a health metric is coloured text, not a chip.', kind: 'component', from: ui('Chip.tsx'), owner: 'src/styles/tokens.css', variants:
     (['secondary', 'success', 'warning', 'error', 'info', 'primary'] as const).map(color => ({ label: color, render: () => <Chip color={color}>{color}</Chip> })) },
+  { name: 'MetaList', use: 'Short facts about one thing (currency, type, status) parted by a gap; never join them with a middle dot.', kind: 'component', from: ui('MetaList.tsx'), owner: 'src/styles/tokens.css', variants: [
+    { label: 'account', render: () => <MetaList items={['USD', 'Bank', 'new account']} /> },
+  ] },
   { name: 'Avatar', use: 'An icon on a tinted square tile; for a person use OwnerAvatar.', kind: 'component', from: ui('Avatar.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'sm', render: () => <Avatar icon={IconHome} color="info" size="sm" /> },
     { label: 'lg, success', render: () => <Avatar icon={IconCheck} color="success" size="lg" /> },

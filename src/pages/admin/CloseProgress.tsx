@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { accountKey, type AccountKey } from '../../domain/accounts'
 import { monthEnd } from '../../domain/dates'
 import type { DraftRow } from '../../domain/monthClose'
-import { fmtDayYear } from '../../lib/formatters'
+import { fmtDayYear, fmtMonth } from '../../lib/formatters'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { rowLabel } from './closeRows'
 
@@ -14,19 +15,27 @@ interface CloseProgressProps {
   loans: boolean
   /** no month is closed yet: today's balances are fine as the starting ones */
   first: boolean
+  /** The open months after this one, said in one line under the lead */
+  later?: string[]
+  /** Beside the title: the undo of the last closed month */
+  action?: ReactNode
   onJump?: (key: AccountKey) => void
 }
 
-export function CloseProgress({ rows, filledOf, month, flows, loans, first, onJump }: CloseProgressProps) {
+/** The month's header: its title (and the undo beside it), one lead line, the months that wait, the help. */
+export function CloseProgress({ rows, filledOf, month, flows, loans, first, later = [], action, onJump }: CloseProgressProps) {
   const { t } = useTranslation()
   const missing = rows.length > 12 ? rows.filter(r => !filledOf(r)) : []
   return (
     <header className="close-intro">
-      <h2 className="close-intro__title">{t('data.close.periodTitle', { month: t(`dates.monthOf.${Number(month.slice(5, 7))}`) })}</h2>
+      <div className="close-intro__head">
+        <h2 className="close-intro__title">{t('data.close.periodTitle', { month: t(`dates.monthOf.${Number(month.slice(5, 7))}`) })}</h2>
+        {action}
+      </div>
       <p className="close-intro__description">
-        {t(flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
+        {t(first ? 'data.close.hintStart' : flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
       </p>
-      {first && <p className="note">{t('data.close.hintStart', { date: fmtDayYear(monthEnd(month)) })}</p>}
+      {later.length > 0 && <p className="close-intro__later">{t('data.close.later', { months: later.map(fmtMonth).join(', ') })}</p>}
       <div className="close-intro__tools">
         <Disclosure variant="inline" className="close-entry-help" title={t(flows ? 'data.close.entryHelp' : 'data.close.entryHelpBalance')}>
           <p>{t(flows ? 'data.close.hintFlows' : 'data.close.hintBalance')}</p>

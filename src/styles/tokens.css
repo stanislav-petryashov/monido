@@ -301,6 +301,9 @@ h2 { text-wrap: balance; }
   margin: var(--sp-3) 0 var(--sp-2);
 }
 
+/* MetaList: facts side by side, a gap between them in place of a middle dot */
+.meta-list { display: inline-flex; flex-wrap: wrap; column-gap: var(--sp-15); }
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1053,7 +1056,6 @@ summary:focus-visible {
   :root .currency-combo__option[aria-selected="true"],
   :root .option-picker__input:checked + .option-picker__text { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   :root .switch[aria-checked='true']::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
-  :root .close-queue li[aria-current="step"],
   :root .admin-table tr.is-current,
   :root .ln-sched tr.is-current,
   :root .admin-table tr.is-new { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -1070,7 +1072,7 @@ summary:focus-visible {
 /* the borderless surfaces and windows get an edge back where the tone step is not enough: more contrast asked (--rule is raised
    there), or forced colours drop the fill (the edge is then drawn in the system colour) */
 @media (prefers-contrast: more), (forced-colors: active) {
-  :root :is(.card, .notice, .admin-panel, .admin-table-wrap, .settings-section, .side-list, .form-card, .close-head li[aria-current="step"], .disclosure-group) { border: 1px solid var(--rule); }
+  :root :is(.card, .notice, .admin-panel, .admin-table-wrap, .settings-section, .side-list, .form-card, .disclosure-group) { border: 1px solid var(--rule); }
   /* what floats loses its shadow under forced colours: the edge is then all that sets it apart from the page */
   :root :is(.form-dialog, .confirm-dialog, .prompt-dialog, .explain__panel, .user-menu__panel, .radio-menu__list, .warnings-list, .demo-panel, .row-menu__list, .currency-combo__list, .toast, .close-bar) { border: 1px solid var(--rule); }
   :root .pills__item:is([aria-pressed="true"], [aria-checked="true"]) { border-color: var(--rule); }

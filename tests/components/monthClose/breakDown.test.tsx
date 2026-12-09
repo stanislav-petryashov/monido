@@ -186,7 +186,7 @@ describe('Close month: Break down', () => {
     renderScreen()
     const balance = await screen.findByLabelText('Balance: Quillmark Bank')
     const loan = screen.getByLabelText('Amount: Car loan')
-    const edits = ['Income and expenses: Quillmark Bank', 'Add account', 'Add account: Extra · Robin', 'Actions: Quillmark Bank']
+    const edits = ['Income and expenses: Quillmark Bank', 'Add account', 'Add account: Extra (Robin)', 'Actions: Quillmark Bank']
     expect(balance).toBeEnabled()
     expect(loan).toBeEnabled()
     if (action === 'close') fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
@@ -291,7 +291,7 @@ describe('Close month: Break down', () => {
     expect(await screen.findByRole('button', { name: 'Close May 2031' })).toBeInTheDocument()
     current = { ...ready, month, queue: month ? [month] : [], rows: [], draftRevision: 'revision-3' }
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'month-close'] }) })
-    if (month) expect(await screen.findByText('July 2031', { selector: '.close-queue__month' })).toBeInTheDocument()
+    if (month) expect(await screen.findByRole('heading', { level: 2, name: 'Closing July' })).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Close May 2031' })).toBeNull())
   })
   it('releases an acknowledged allocation hold without releasing an unsaved new account', async () => {
@@ -316,7 +316,7 @@ describe('Close month: Break down', () => {
     expect(screen.getByRole('button', { name: 'Close June 2031' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Discard changes' }))
-    expect(await screen.findByText('July 2031', { selector: '.close-queue__month' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: 'Closing July' })).toBeInTheDocument()
   })
   it.each([
     { month: null, text: '45', display: '45' },
@@ -695,7 +695,7 @@ it('recovers draft and categories together, retaining both when the category rea
   failSpending = false
   spending = { ...spending, accounts: spending.accounts.map(a => ({ ...a, month: '2031-07', items: [{ categoryId: 2, amount: 80 }] })) }
   await reload()
-  await screen.findByText('July 2031', { selector: '.close-queue__month' })
+  await screen.findByRole('heading', { level: 2, name: 'Closing July' })
   expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('999')
   fireEvent.click(await breakDown('Quillmark Bank'))
   expect(within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')).toHaveValue('80')

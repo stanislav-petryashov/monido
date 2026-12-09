@@ -22,11 +22,11 @@ describe('Month-close wizard', () => {
     expect(screen.getByRole('button', { name: 'Save draft' })).toBeInTheDocument()
   })
 
-  it('a viewer sees the queue and the note, but no inputs, close, reopen or draft save', async () => {
+  it('a viewer sees the month and the note, but no inputs, close, reopen or draft save', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
     renderScreen()
-    expect(await screen.findByRole('list', { name: 'Month queue' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
     expect(screen.getByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
@@ -72,12 +72,11 @@ describe('Month-close wizard', () => {
     expect(cell).not.toHaveTextContent(/12,345/)
   })
 
-  it('shows the queue with the first month current and the rest waiting', async () => {
+  it('titles the month being closed and names the ones after it in one line', async () => {
     stubState(base)
     renderScreen()
-    const steps = within(await screen.findByRole('list', { name: 'Month queue' })).getAllByRole('listitem')
-    expect(steps.map(s => s.textContent)).toEqual(['June 2031 · closing', 'July 2031 · waits in the queue'])
-    expect(steps[0]).toHaveAttribute('aria-current', 'step')
+    expect(await screen.findByRole('heading', { level: 2, name: 'Closing June' })).toBeInTheDocument()
+    expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
   })
 
   it('keeps “Close June 2031” disabled while fields are empty and shows last month only in the caption', async () => {
@@ -304,7 +303,7 @@ describe('Month-close wizard: one ruled table per member', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
     expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).not.toHaveAttribute('placeholder')
     const meta = screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))
-    expect(meta).toHaveClass('close-table__meta')
+    expect(meta.closest('.close-table__meta')).not.toBeNull()
     // the figure is no longer a line of its own
     expect(document.querySelector('.close-table__hint')).toBeNull()
   })
@@ -313,7 +312,7 @@ describe('Month-close wizard: one ruled table per member', () => {
     stubState({ ...base, hints: {} })
     renderScreen()
     expect(await screen.findByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
-    expect(screen.getAllByText('RUB · Bank')).toHaveLength(2)
+    expect([...document.querySelectorAll('.close-table__meta .meta-list')].map(m => [...m.children].map(c => c.textContent))).toEqual([['RUB', 'Bank'], ['RUB', 'Bank']])
   })
 
   it('a started row says “not filled” under each empty field, not a line under the name', async () => {

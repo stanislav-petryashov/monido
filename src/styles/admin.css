@@ -75,6 +75,10 @@
 .loan-collateral { margin-top: var(--sp-2); }
 /* a choice of four (an account's type) takes the row: in one column its words broke mid-word ("Ba/nk") */
 .form-grid > .field:has(> .option-picker > :nth-child(4)) { grid-column: 1 / -1; }
+/* the wizard's new account: name, owner and currency in three columns, the type of four on its own row (AccountFields wraps them in display: contents) */
+.close-form .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.close-form .form-grid .field:has(.option-picker > :nth-child(4)) { grid-column: 1 / -1; }
+@container close-form (max-width: 680px) { .close-form .form-grid { grid-template-columns: minmax(0, 1fr); } }
 /* inflation: the rate and its currency side by side, the rate narrow */
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-1); margin-top: var(--sp-3); }
 /* only the commit actions of a form sit on the right; a row of fields and other groups of buttons stay on the left */
@@ -192,16 +196,8 @@
 
 /* ── The "Close month" wizard ── */
 .close-view { min-inline-size: 0; }
-.close-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); margin: var(--sp-3) 0 var(--sp-2); }
-.close-head__reopen { margin-left: auto; }
-.close-queue { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
-.close-queue li { min-height: 28px; max-width: 100%; flex-wrap: wrap; padding: 0 var(--sp-15); display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: var(--r-control); color: var(--text-3); font-size: var(--fs-sm); }
-.close-queue li[aria-current="step"] { background: var(--primary-8); border-color: var(--primary); color: var(--text-1); font-weight: 500; }
-/* the wizard's own queue is grey on the ground: the month being closed is a --raised pill, the waiting ones plain text (the setup stepper keeps the pills above) */
-/* pre: a flex item drops the space before " · closing" */
-.close-head .close-queue li { border: 0; color: var(--text-2); white-space: pre; }
-.close-head .close-queue li[aria-current="step"] { background: var(--raised); color: var(--text-1); }
-.close-queue__month { font-weight: 600; }
+/* every month closed: the undo of the last one on its own row */
+.close-head { display: flex; justify-content: flex-end; margin: var(--sp-3) 0 var(--sp-2); }
 /* the progress card: the figure, one segment per account (the brand hue for a filled one), the names still missing, what to enter */
 .close-progress { display: flex; align-items: flex-start; gap: var(--sp-15) var(--sp-4); margin-bottom: var(--sp-2); }
 .close-progress__fig { display: grid; flex: none; gap: var(--sp-05); }
@@ -241,7 +237,7 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 /* a filled row: a check before the name, ink like the name (no coloured bar) */
 .close-table__filled { flex: none; color: var(--text-1); }
 .close-table__meta { display: block; color: var(--text-3); font-size: var(--fs-sm); }
-.close-table__deposit { display: grid; gap: var(--sp-1); margin-top: var(--sp-1); }
+.close-table__deposit { display: grid; gap: var(--sp-05); margin-top: var(--sp-15); text-align: start; }
 /* the account cell wraps its long hints (the brokerage one): otherwise the table outgrows the page and the amount fields scroll out of sight */
 .close-table td:first-child { white-space: normal; overflow-wrap: anywhere; max-width: 28rem; }
 @media (min-width: 1200px) { .close-table td:first-child { min-width: 16rem; } }
@@ -383,8 +379,9 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .switch-field { display: flex; align-items: center; gap: var(--sp-15); font-size: var(--fs-sm); color: var(--text-2); }
 
 /* OptionPicker: a short choice as a segmented control — radios unseen, each label a pill; the chosen one is on --paper over --track */
-.option-picker { display: flex; gap: var(--sp-05); padding: var(--sp-05); background: var(--track); border-radius: var(--r-control); min-width: 0; }
-.option-picker__option { position: relative; display: flex; flex: 1 1 0; min-width: 0; cursor: pointer; }
+/* an option never breaks mid-word: one too wide for its share goes whole to the next line */
+.option-picker { display: flex; flex-wrap: wrap; gap: var(--sp-05); padding: var(--sp-05); background: var(--track); border-radius: var(--r-control); min-width: 0; }
+.option-picker__option { position: relative; display: flex; flex: 1 1 0; min-width: max-content; cursor: pointer; }
 .option-picker__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .option-picker__text {
   display: flex; align-items: center; justify-content: center; width: 100%; padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); text-align: center;
@@ -410,7 +407,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
   .record-detail__back { display: inline-flex; margin-bottom: var(--sp-2); }
 }
 @media (max-width: 640px) {
-  .option-picker { flex-wrap: wrap; }
   .option-picker > :nth-child(n) { min-width: 0; overflow-wrap: normal; word-break: normal; }
   .option-picker:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tag-list__add, .currency-combo { min-width: 0; max-width: 100%; }
@@ -513,11 +509,13 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .catch-up__account .note { display: block; margin: 0; }
 .catch-up__offer { margin-bottom: var(--sp-2); }
 
-.close-intro { margin: var(--sp-3) auto; text-align: center; }
-.close-intro__title { margin: 0; font-size: var(--fs-2xl); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
-.close-intro__description { max-width: 58ch; margin: var(--sp-1) auto; color: var(--text-2); text-wrap: balance; }
-.close-intro__tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: var(--sp-1) var(--sp-2); }
-.close-intro__tools .disclosure { max-width: 62ch; text-align: start; }
+/* the month's header reads like every page's title row: the title on the left, the undo on the right, one lead line */
+.close-intro { display: grid; gap: var(--sp-1); margin: var(--sp-1) 0 var(--sp-3); }
+.close-intro__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-2); }
+.close-intro__title { margin: 0; color: var(--text-1); font-size: var(--fs-xl); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.close-intro__description, .close-intro__later { max-width: 72ch; margin: 0; color: var(--text-2); text-wrap: pretty; }
+.close-intro__tools { display: flex; flex-wrap: wrap; align-items: start; gap: var(--sp-1) var(--sp-2); }
+.close-intro__tools .disclosure { max-width: 72ch; }
 
 .close-owner.card {
   --close-columns: minmax(0, 1.35fr) minmax(0, .98fr) minmax(0, 1fr) minmax(0, .95fr);

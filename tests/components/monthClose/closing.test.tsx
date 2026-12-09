@@ -26,9 +26,9 @@ describe('Month-close wizard', () => {
   it('offers to bring back accounts that earlier months had and this one lacks', async () => {
     stubState({ ...base, suggested: [{ name: 'Broker', member: 'Shared', currency: 'RUB', class: 'broker' }] }, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Add account: Broker · Shared' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account: Broker (Shared)' }))
     expect(screen.getByLabelText('Balance: Broker')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Add account: Broker · Shared' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add account: Broker (Shared)' })).toBeNull()
   })
 
   it('warns that rows already stored for this month will be replaced on closing', async () => {
@@ -37,14 +37,14 @@ describe('Month-close wizard', () => {
     expect(await screen.findByText(/This month already has 2 entries that were not made through the wizard/)).toBeInTheDocument()
   })
 
-  it('puts “Reopen” right under the queue and marks the waiting months', async () => {
+  it('puts “Reopen” beside the month’s title, above the accounts, and names the waiting months', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
-    const queue = await screen.findByRole('list', { name: 'Month queue' })
-    expect(within(queue).getAllByRole('listitem')[1]).toHaveTextContent('July 2031 · waits in the queue')
+    const title = await screen.findByRole('heading', { level: 2, name: 'Closing June' })
     const undo = screen.getByRole('button', { name: 'Reopen May 2031' })
-    expect(queue.compareDocumentPosition(undo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.getByRole('table').compareDocumentPosition(queue) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(title.parentElement).toContainElement(undo)
+    expect(undo.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
   })
 
   it('marks an account as closing from its menu and can undo it', async () => {
@@ -262,7 +262,8 @@ describe('Month-close action bar', () => {
     renderScreen()
     const totals = await screen.findByRole('region', { name: 'Month totals' })
     expect(totals).toHaveTextContent('RUB')
-    expect(totals).toHaveTextContent('income 1,200.00 · expenses 50.50 · balance change +300.00')
+    expect(totals).toHaveTextContent(/income 1,200\.00\s*expenses 50\.50\s*balance change \+300\.00/)
+    expect(totals).not.toHaveTextContent('·')
   })
 
   it('masks the month totals in privacy mode', async () => {
@@ -270,7 +271,7 @@ describe('Month-close action bar', () => {
     stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }] })
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     const totals = await screen.findByRole('region', { name: 'Month totals' })
-    expect(totals).toHaveTextContent('income ••• · expenses ••• · balance change •••')
+    expect(totals).toHaveTextContent(/income •••\s*expenses •••\s*balance change •••/)
     expect(totals).not.toHaveTextContent('1,200')
   })
 

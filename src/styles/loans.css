@@ -74,9 +74,6 @@
 .ln-form__set { margin: 0; padding: 0; border: 0; }
 .ln-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
 .ln-form__wide { grid-column: 1 / -1; }
-/* an owner's name moves whole to a second line instead of breaking mid-word */
-.ln-form__grid > :not(.ln-form__wide) .option-picker { flex-wrap: wrap; }
-.ln-form__grid > :not(.ln-form__wide) .option-picker__option { min-width: max-content; }
 .ln-dialog { display: grid; gap: var(--sp-2); }
 
 @media (max-width: 640px) {
