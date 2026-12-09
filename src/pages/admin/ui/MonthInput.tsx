@@ -5,7 +5,7 @@ import { isoDate, monthEnd, monthOf, monthsBetween, shiftMonth } from '../../../
 import { fmtMonths, fmtYears } from '../../../lib/formatters'
 import { showDate } from '../dateMask'
 import { DateTextInput } from './DateTextInput'
-import { datePatternHint, dateProblem, useDateText } from './useDateText'
+import { datePlaceholder, dateProblem, useDateText } from './useDateText'
 import { useFieldError } from './useFieldError'
 
 interface MonthInputProps {
@@ -37,7 +37,7 @@ function span(months: number): string {
 /**
  * A month typed as digits (12.2030, 12/2030), masked like DateInput. Under it: how far the month is from today (UTC),
  * that it is this month, or — in the error tone — that it has passed (with `finished`: only that a month is not over yet);
- * the pattern while it is incomplete. Enter on an
+ * the pattern is the placeholder. Enter on an
  * unfinished month saves nothing and says how to finish it. `chips` set the month that many years ahead in one tap.
  */
 export function MonthInput({ label, invalid: externalInvalid = false, invalidMessage, value, onChange, chips = [], finished = false, autoFocus, disabled, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: MonthInputProps) {
@@ -55,7 +55,7 @@ export function MonthInput({ label, invalid: externalInvalid = false, invalidMes
   const refused = !error && !!invalidMessage
   const note = error ? null
     : refused ? invalidMessage
-    : ahead === null ? datePatternHint('my', locale)
+    : ahead === null ? null
     : finished ? (wrong ? t('data.common.monthNotFinished') : null)
     : ahead < 0 ? t('data.common.monthPassed')
     : ahead === 0 ? t('data.common.thisMonth')
@@ -64,7 +64,7 @@ export function MonthInput({ label, invalid: externalInvalid = false, invalidMes
   return (
     <>
       <DateTextInput inputRef={ref} label={label} labelledBy={labelledBy} text={text} onChange={onInput} autoFocus={autoFocus}
-        invalid={field['aria-invalid'] || externalInvalid || refused || undefined} describedBy={description} leave={leave} unread={unread} disabled={disabled} />
+        invalid={field['aria-invalid'] || externalInvalid || refused || undefined} describedBy={description} leave={leave} unread={unread} disabled={disabled} placeholder={datePlaceholder('my', locale)} />
       {note && (wrong || refused ? <FieldError id={noteId}>{note}</FieldError> : <div id={noteId} className="field__hint">{note}</div>)}
       {error}
       {chips.length > 0 && (

@@ -61,7 +61,7 @@ describe('Real estate screen', () => {
     expect(within(dialog).getByRole('radiogroup', { name: 'Purchase currency' })).toBeInTheDocument()
     // the first valuation is in the purchase currency: no second currency to choose
     expect(within(dialog).queryByRole('radiogroup', { name: 'Valuation currency' })).toBeNull()
-    expect(within(dialog).getByRole('textbox', { name: 'Purchase date' })).toHaveAccessibleDescription('Digits only: MM/DD/YYYY')
+    expect(within(dialog).getByRole('textbox', { name: 'Purchase date' })).toHaveAttribute('placeholder', 'MM/DD/YYYY')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.queryByRole('textbox', { name: 'Valuation year' })).toBeNull()

@@ -62,10 +62,11 @@
 .field__error { display: block; color: var(--error-text); font-size: var(--fs-sm); }
 /* MonthInput: "In 1 year", "In 5 years" under the field, the 32px buttons of a table row anywhere */
 .month-chips { display: flex; flex-wrap: wrap; gap: var(--sp-05); margin-top: var(--sp-05); }
-/* TermInput: the number, the years / months switch under it, then the term in the other unit; the pills keep narrow padding to fit a grid column */
-.term-input { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; }
+/* TermInput: the number with the years / months switch beside it, then the term in the other unit and any error */
+.term-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-1); min-width: 0; }
+.term-input > .option-picker { grid-area: 1 / 2; }
+.term-input > :not(:first-child, .option-picker) { grid-column: 1 / -1; }
 .term-input > .field__hint { margin-top: 0; }
-.term-input .option-picker__text { padding-inline: var(--sp-05); }
 /* A check of a typed value under its field ("0.12%: did you mean 12%?"): an assessment, never an obstacle */
 .field__check { color: var(--warning-text); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--sp-2); min-inline-size: 0; }

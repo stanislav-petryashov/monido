@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The loan form is simpler: the fields go in pairs, so an owner's name no longer breaks mid-word, and the years / months switch sits beside the term. "Secured by property" appears only when the family has a property, and a blank payment day reads "Not set".
+- An empty date or month field shows its pattern inside (`DD.MM.YYYY`) instead of a "Digits only" line under it.
+- Interface texts in every language and the demo families' account names no longer use a spaced em dash; Russian texts read as plain sentences with a colon, a comma or brackets instead.
+
 ## [1.21.2] - 2026-12-08
 
 ### Changed

@@ -19,9 +19,9 @@ function patternOf(parts: Parts, locale: string): string {
   return order.filter(p => parts === 'dmy' || p !== 'd').map(p => t(`data.common.datePart.${p}`)).join(sep)
 }
 
-/** "Digits only: DD.MM.YYYY", the hint under an empty or unfinished field */
-export function datePatternHint(parts: Parts, locale = currentDatePattern()): string {
-  return t('data.common.datePattern', { pattern: patternOf(parts, locale) })
+/** "DD.MM.YYYY", the placeholder of an empty field: the mask adds the separators, so digits alone are enough */
+export function datePlaceholder(parts: Parts, locale = currentDatePattern()): string {
+  return patternOf(parts, locale)
 }
 
 /** What is wrong with the text, said under the field once it is left: a day or month that does not exist, or a text cut short */

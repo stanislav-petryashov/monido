@@ -8,7 +8,7 @@ The code map, the data model, the how-tos "new metric / table / module / transla
 
 ```bash
 npm run dev                      # server :8080 (database ./data-dev) + Vite :5173
-npm run check                    # lint + knip (both modes) + tests + build + size budgets — before every push
+npm run check                    # lint + knip (both modes) + tests + build + size budgets, before every push
 npx vitest run                   # tests only
 npm run db:seed -- --reset-demo  # demo data in ./data-dev
 docker compose up -d             # production, data in the volume `data`

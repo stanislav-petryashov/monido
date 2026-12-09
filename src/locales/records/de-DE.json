@@ -15,7 +15,6 @@
       "openCalendar": "Kalender öffnen",
       "noSuchDate": "Dieses Datum gibt es nicht: Prüfen Sie Tag, Monat und Jahr",
       "noSuchMonth": "Diesen Monat gibt es nicht: Prüfen Sie Monat und Jahr",
-      "datePattern": "Nur Ziffern: {{pattern}}",
       "datePart": {
         "d": "TT",
         "m": "MM",
@@ -390,7 +389,6 @@
       "closedMismatch": "Als getilgt erfasst am {{stored}}; laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "closedMismatchNoDate": "Laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "useCloseDate": "{{date}} übernehmen",
-      "dayNotSetAdding": "Zahlungstag: nicht festgelegt",
       "dayNotSet": "Nicht festgelegt",
       "dayOfMonth": "Tag {{day}}",
       "overBalance": "Der Betrag {{amount}} übersteigt den Saldo am Zahlungstag ({{max}})",
@@ -490,7 +488,7 @@
       "reopenAction": "Kredit wieder öffnen",
       "reopenTitle": "Kredit „{{name}}“ wieder öffnen?",
       "collateralNone": "Keine",
-      "collateralHint": "Optional. Die Immobilie zeigt dann das Eigenkapital der Familie und den Anteil des Kredits an ihrem Wert.",
+      "collateralHint": "Die Immobilie zeigt dann das Eigenkapital der Familie und den Anteil des Kredits an ihrem Wert.",
       "closeTotals": "Insgesamt gezahlt {{paid}}, davon Zinsen {{interest}}.",
       "head": {
         "tags": "Details zum Kredit",

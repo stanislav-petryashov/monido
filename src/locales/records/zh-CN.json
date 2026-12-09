@@ -15,7 +15,6 @@
       "openCalendar": "打开日历",
       "noSuchDate": "没有这个日期：请检查日、月和年",
       "noSuchMonth": "没有这个月份：请检查月和年",
-      "datePattern": "仅限数字：{{pattern}}",
       "datePart": {
         "d": "DD",
         "m": "MM",
@@ -388,7 +387,6 @@
       "closedMismatch": "结清日期为{{stored}}；还款计划显示已于{{payoff}}还清。",
       "closedMismatchNoDate": "还款计划显示已于{{payoff}}还清。",
       "useCloseDate": "使用{{date}}",
-      "dayNotSetAdding": "还款日：未设置",
       "dayNotSet": "未设置",
       "dayOfMonth": "{{day}}日",
       "overBalance": "金额{{amount}}超过还款日的余额（{{max}}）",
@@ -484,7 +482,7 @@
       "reopenAction": "重新开启贷款",
       "reopenTitle": "重新开启贷款“{{name}}”？",
       "collateralNone": "无",
-      "collateralHint": "可选。房产会显示家庭的房产净值以及贷款占其价值的比例。",
+      "collateralHint": "房产会显示家庭的房产净值以及贷款占其价值的比例。",
       "closeTotals": "共还款{{paid}}，其中利息{{interest}}。",
       "head": {
         "tags": "贷款详情",

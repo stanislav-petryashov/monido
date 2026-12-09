@@ -58,7 +58,7 @@ CREATE TABLE real_estate (
   value             REAL NOT NULL,
   currency          TEXT NOT NULL,
   notes             TEXT,
-  member            TEXT,   -- the owner, a name from members; NULL — none set
+  member            TEXT,   -- the owner, a name from members; NULL when none is set
   PRIMARY KEY (name, valuation_year)
 );
 ```
@@ -82,7 +82,7 @@ CREATE TABLE loans (
   status          TEXT DEFAULT 'active',
   closed_date     DATE,
   type            TEXT DEFAULT 'consumer',
-  secured_by      TEXT   -- the property (real_estate.name) the loan is secured by; NULL — none
+  secured_by      TEXT   -- the property (real_estate.name) the loan is secured by; NULL when none
 );
 ```
 
@@ -284,7 +284,7 @@ Migration `0006`. The dashboard reads only the months in `closed_months`; everyt
 CREATE TABLE closed_months (
   month     TEXT PRIMARY KEY,   -- 'YYYY-MM'
   closed_at TEXT NOT NULL,
-  closed_by TEXT NOT NULL       -- `family` or the member's name; 'migration' — history before the wizard; '' (empty) — a history import (no closer has an empty name)
+  closed_by TEXT NOT NULL       -- `family` or the member's name; 'migration' for history before the wizard; '' (empty) for a history import (no closer has an empty name)
 );
 
 CREATE TABLE month_drafts (
@@ -384,7 +384,7 @@ CREATE TABLE users (
   invite_expires_at TEXT,
   created_at        TEXT NOT NULL,
   updated_at        TEXT NOT NULL,
-  telegram_linked_at TEXT          -- 0022; NULL — linked before it
+  telegram_linked_at TEXT          -- 0022; NULL when linked before it
 );
 ```
 

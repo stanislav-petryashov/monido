@@ -351,7 +351,7 @@ describe('a goal proposal on the card', () => {
         numbers: ru('modules.advisor.bot.alternative.from', { from: `${ru('dates.monthOf.4')} 2028`, amount: money(2013) }),
       }),
     }))
-    // one dash between the alternative and its figures, not a second colon
+    // the alternative's figures in brackets, not after a second colon
     const recommends = ru('modules.advisor.bot.card.recommends', { alternative: '' })
     expect(lines.find(l => l.startsWith(recommends))?.split(':')).toHaveLength(2)
     for (const key of ['debtShare', 'left', 'fund']) {
@@ -360,7 +360,7 @@ describe('a goal proposal on the card', () => {
     }
   })
 
-  it('every alternative with its figures reads with one colon: one dash in Russian, its figures in brackets in English (no spaced dash)', async () => {
+  it('every alternative with its figures reads with one colon, its figures in brackets (no spaced dash)', async () => {
     const goalAt = (after: string) => ({ goalId: 'proposed', name: '', before: null, after, shiftMonths: null, statusBefore: null, statusAfter: 'on_track' as const,
       requiredMonthly: 900, takenAhead: { perMonth: 800, untilMonth: '2027-05' }, firstShare: { month: '2027-05', perMonth: 1337.74 } })
     const dated = (scenario: Scenario, after: string) => impactOf({ scenario, credit: null, after: numbers({}), goals: [goalAt(after)] })
@@ -379,8 +379,8 @@ describe('a goal proposal on the card', () => {
         const view = viewOf({ current: versionOf({ evaluation: { ...EVALUATION, alternatives: [a] }, verdict: { risk: 'caution', recommended: a.kind, reason: 'Why' } }) })
         const line = render(card(ANNIKA), view, ctx).text.split('\n').find(l => l.startsWith(head))
         expect(line?.split(':'), `${lang} ${a.kind}: ${line}`).toHaveLength(2)
-        expect(line?.split('—'), `${lang} ${a.kind}: ${line}`).toHaveLength(lang === 'ru-RU' ? 2 : 1)
-        if (lang === 'en-US') expect(line, a.kind).toMatch(/ \([^()]+\)$/)
+        expect(line, `${lang} ${a.kind}`).not.toContain(' — ')
+        expect(line, `${lang} ${a.kind}`).toMatch(/ \([^()]+\)$/)
       }
     }
     // a saving by its month, as a date is: "save up by August 2029"

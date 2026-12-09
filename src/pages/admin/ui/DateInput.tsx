@@ -4,7 +4,7 @@ import { IconCalendar } from '@tabler/icons-react'
 import { fmtDayLong } from '../../../lib/formatters'
 import { showDate } from '../dateMask'
 import { DateTextInput } from './DateTextInput'
-import { datePatternHint, dateProblem, useDateText } from './useDateText'
+import { datePlaceholder, dateProblem, useDateText } from './useDateText'
 import { useFieldError } from './useFieldError'
 
 interface DateInputProps {
@@ -26,7 +26,7 @@ interface DateInputProps {
 
 /**
  * A calendar date typed as digits, masked in the UI language's order (15.03.2014, 03/15/2014); a two-digit year is read
- * at once and written out on leaving. Under it: the date in words with its weekday, the pattern while it is incomplete,
+ * at once and written out on leaving. The pattern is the placeholder; under the field: the date in words with its weekday,
  * or — once the field is left, or Enter is pressed on it — what is wrong. Enter on such a date saves nothing. Where the
  * browser can open its date picker, a calendar button does.
  */
@@ -40,7 +40,7 @@ export function DateInput({ label, value, onChange, hint, autoFocus, requiredMes
   const canPick = !pickerFailed && 'showPicker' in HTMLInputElement.prototype
   const noteId = useId()
   const hintId = useId()
-  const note = error ? null : read && read !== 'invalid' ? fmtDayLong(read) : datePatternHint('dmy', locale)
+  const note = error ? null : read && read !== 'invalid' ? fmtDayLong(read) : null
   const description = [note ? noteId : undefined, hint ? hintId : undefined, field['aria-describedby'], describedBy].filter(Boolean).join(' ') || undefined
 
   const openPicker = () => {
@@ -52,7 +52,7 @@ export function DateInput({ label, value, onChange, hint, autoFocus, requiredMes
   }
   const input = (
     <DateTextInput inputRef={ref} label={label} labelledBy={labelledBy} text={text} onChange={onInput} autoFocus={autoFocus}
-      invalid={field['aria-invalid']} describedBy={description} leave={leave} unread={unread} />
+      invalid={field['aria-invalid']} describedBy={description} leave={leave} unread={unread} placeholder={datePlaceholder('dmy', locale)} />
   )
   return (
     <>

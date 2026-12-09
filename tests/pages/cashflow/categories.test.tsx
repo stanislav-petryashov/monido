@@ -86,7 +86,7 @@ describe('a category opened', () => {
     fireEvent.click(expenses().getByRole('button', { name: /^Loan payments/ }))
     const loans = document.querySelector<HTMLElement>('.cf-detail')!
     expect([...loans.querySelectorAll('.cf-sources li')].map(li => li.textContent)).toEqual([
-      'Harborline card — Ryan · other source$2,570', 'Brisaluna card — Annika · other source$495',
+      'Harborline card (Ryan) · other source$2,570', 'Brisaluna card (Annika) · other source$495',
     ])
     fireEvent.click(expenses().getByRole('button', { name: /^Travel/ }))
     expect(within(detail).getByRole('link', { name: 'Change the split of September' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')

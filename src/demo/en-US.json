@@ -7,7 +7,7 @@
     "broker": "Kestrel Brokerage",
     "foreign": "Rheinau Bank"
   },
-  "cards": { "a": "Harborline card — Ryan", "b": "Brisaluna card — Annika" },
+  "cards": { "a": "Harborline card (Ryan)", "b": "Brisaluna card (Annika)" },
   "categories": {
     "housing": "Housing",
     "utilities": "Utilities",

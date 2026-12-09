@@ -15,7 +15,6 @@
       "openCalendar": "Ouvrir le calendrier",
       "noSuchDate": "Cette date n’existe pas : vérifiez le jour, le mois et l’année",
       "noSuchMonth": "Ce mois n’existe pas : vérifiez le mois et l’année",
-      "datePattern": "Chiffres uniquement : {{pattern}}",
       "datePart": {
         "d": "JJ",
         "m": "MM",
@@ -392,7 +391,6 @@
       "closedMismatch": "Clôturé le {{stored}} ; selon l’échéancier, il a été remboursé le {{payoff}}.",
       "closedMismatchNoDate": "Selon l’échéancier, il a été remboursé le {{payoff}}.",
       "useCloseDate": "Utiliser le {{date}}",
-      "dayNotSetAdding": "Jour de paiement : non défini",
       "dayNotSet": "Non défini",
       "dayOfMonth": "Jour {{day}}",
       "overBalance": "Le montant {{amount}} dépasse le solde à la date de paiement ({{max}})",
@@ -496,7 +494,7 @@
       "reopenAction": "Rouvrir le crédit",
       "reopenTitle": "Rouvrir le crédit « {{name}} » ?",
       "collateralNone": "Aucun",
-      "collateralHint": "Facultatif. Le bien affiche alors la valeur nette de la famille et la part du crédit dans sa valeur.",
+      "collateralHint": "Le bien affiche alors la valeur nette de la famille et la part du crédit dans sa valeur.",
       "closeTotals": "Total payé {{paid}}, dont intérêts {{interest}}.",
       "head": {
         "tags": "Détails du crédit",

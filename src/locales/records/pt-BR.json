@@ -15,7 +15,6 @@
       "openCalendar": "Abrir o calendário",
       "noSuchDate": "Essa data não existe: confira o dia, o mês e o ano",
       "noSuchMonth": "Esse mês não existe: confira o mês e o ano",
-      "datePattern": "Só dígitos: {{pattern}}",
       "datePart": {
         "d": "DD",
         "m": "MM",
@@ -392,7 +391,6 @@
       "closedMismatch": "Quitado em {{stored}}; pelo cronograma, foi quitado em {{payoff}}.",
       "closedMismatchNoDate": "Pelo cronograma, foi quitado em {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
-      "dayNotSetAdding": "Dia do pagamento: não definido",
       "dayNotSet": "Não definido",
       "dayOfMonth": "Dia {{day}}",
       "overBalance": "O valor {{amount}} passa do saldo na data do pagamento ({{max}})",
@@ -496,7 +494,7 @@
       "reopenAction": "Reabrir empréstimo",
       "reopenTitle": "Reabrir o empréstimo “{{name}}”?",
       "collateralNone": "Nenhum",
-      "collateralHint": "Opcional. O imóvel passa a mostrar o valor líquido da família e a parte do empréstimo no valor dele.",
+      "collateralHint": "O imóvel passa a mostrar o valor líquido da família e a parte do empréstimo no valor dele.",
       "closeTotals": "Total pago {{paid}}, dos quais juros {{interest}}.",
       "head": {
         "tags": "Detalhes do empréstimo",
