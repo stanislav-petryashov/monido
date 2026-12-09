@@ -31,7 +31,7 @@ describe('DemoPill', () => {
   it('says on a wide screen that this is a demo, whose changes they are and how long is left', () => {
     demo(754_000)
     renderRow()
-    const pill = screen.getByText('Demo · only you see your changes · 12:34 left')
+    const pill = screen.getByText('Demo: only you see your changes, 12:34 left')
     expect(pill).toHaveClass('demo-pill')
     expect(pill).not.toHaveClass('demo-pill--warning')
     expect(screen.queryByRole('button', { name: /Demo/ })).toBeNull()
@@ -40,7 +40,7 @@ describe('DemoPill', () => {
   it('turns to the warning colour in the last two minutes', () => {
     demo(100_000)
     renderRow()
-    expect(screen.getByText('Demo · only you see your changes · 1:40 left')).toHaveClass('demo-pill--warning')
+    expect(screen.getByText('Demo: only you see your changes, 1:40 left')).toHaveClass('demo-pill--warning')
   })
 
   it('reads naturally in Russian', async () => {
@@ -56,15 +56,15 @@ describe('DemoPill', () => {
       ({ matches: query === '(max-width: 1000px)', media: query, addEventListener() {}, removeEventListener() {} }))
     demo(754_000)
     renderRow()
-    expect(screen.getByRole('button', { name: 'Demo · 12:34' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Demo: 12:34' })).toBeInTheDocument()
   })
 
   it('is short on a phone and opens the explanation with Start over and Install it yourself', async () => {
     narrow(true)
     demo(754_000)
     renderRow()
-    expect(screen.queryByText(/only you see your changes · 12:34 left/)).toBeNull()
-    const button = screen.getByRole('button', { name: 'Demo · 12:34' })
+    expect(screen.queryByText(/only you see your changes, 12:34 left/)).toBeNull()
+    const button = screen.getByRole('button', { name: 'Demo: 12:34' })
     expect(button).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
@@ -75,7 +75,7 @@ describe('DemoPill', () => {
     vi.stubGlobal('fetch', fetchMock)
     fireEvent.click(screen.getByRole('button', { name: 'Start over' }))
     expect(fetchMock).toHaveBeenCalledWith('/api/demo/restart', expect.objectContaining({ method: 'POST' }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Demo · 15:00' })).toHaveAttribute('aria-expanded', 'false'))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Demo: 15:00' })).toHaveAttribute('aria-expanded', 'false'))
     expect(screen.queryByRole('button', { name: 'Start over' })).toBeNull()
   })
 
@@ -83,7 +83,7 @@ describe('DemoPill', () => {
     narrow(true)
     demo(754_000, null)
     renderRow()
-    const button = screen.getByRole('button', { name: 'Demo · 12:34' })
+    const button = screen.getByRole('button', { name: 'Demo: 12:34' })
     fireEvent.click(button)
     expect(screen.getByRole('button', { name: 'Start over' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Install it yourself' })).toBeNull()

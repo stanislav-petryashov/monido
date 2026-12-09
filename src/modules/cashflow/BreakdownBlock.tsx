@@ -29,6 +29,7 @@ import { monthCoverage, type MonthCoverage } from './monthCoverage'
 import { AllocationEditor, type AllocationItem } from './AllocationEditor'
 import { SourceDialog, type Source, type SourceItem } from './SourceDialog'
 import { SPENDING_BASE, useSpendingLists, useSpendingWrite } from './spendingWrites'
+import { MetaList } from '../../components/ui/MetaList'
 
 const P = 'modules.cashflow.flows.breakdown'
 type Account = SpendingRecords['accounts'][number]
@@ -37,7 +38,7 @@ const EXPENSE: CategoryDirection = 'expense'
 /** An account with nothing to split this month: every total zero and no line */
 const still = (a: Account) => !a.orphaned && !a.items.length && !!a.totals && Object.values(a.totals).every(v => v === 0)
 
-const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} · ${a.member}` : a.bank)
+const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} (${a.member})` : a.bank)
 
 export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEdit: boolean }) {
   const { t } = useTranslation()
@@ -124,7 +125,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
       income?.coveragePct != null ? t(`${P}.headIncome`, { pct: fmtPct(income.coveragePct) }) : null,
     ].filter(Boolean)
     const left = [expense?.unallocatedBase, income?.unallocatedBase].filter((v): v is number => v != null && v > 0.005)
-    return <p className="month-ledger__head">{[parts.join(' · '), left.length ? t(`${P}.headLeft`, { amounts: left.map(v => fmt(v)).join(' · ') }) : t(`${P}.headDone`)].filter(Boolean).join(' · ')}</p>
+    return <p className="month-ledger__head">{[parts.join(', '), left.length ? t(`${P}.headLeft`, { amounts: left.map(v => fmt(v)).join(', ') }) : t(`${P}.headDone`)].filter(Boolean).join('; ')}</p>
   }
 
   function renderMonth(item: MonthCoverage) {
@@ -159,7 +160,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                         <span className="breakdown-account">
                           {a.member ? <OwnerAvatar member={a.member} members={[...(snapshot?.members ?? [])]} /> : <span className="lane__avatar" aria-hidden="true" />}
                           <span><strong className="record-identity__name">{a.bank}</strong>{' '}
-                          <span className="record-identity__meta">{[a.member, a.currency].filter(Boolean).join(' · ')}</span>
+                          <span className="record-identity__meta"><MetaList items={[a.member, a.currency]} /></span>
                           {a.orphaned && <span className="close-table__meta">{t(`${P}.orphaned`)}</span>}</span>
                         </span>
                       </td>
@@ -197,7 +198,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                       <span className="close-table__meta">{t(`${P}.otherSource`)}</span>
                     </td>
                     <td className="td-num" data-label={t(`${P}.income`)}>—</td>
-                    <td className="td-num td-wrap" data-label={t(`${P}.expenses`)}>{s.totals.map(x => (hidden ? PRIVACY_MASK : `${fmtMoney(x.amount)} ${x.currency}`)).join(' · ')}</td>
+                    <td className="td-num td-wrap" data-label={t(`${P}.expenses`)}>{s.totals.map(x => (hidden ? PRIVACY_MASK : `${fmtMoney(x.amount)} ${x.currency}`)).join(', ')}</td>
                     {canEdit && (
                       <td className="td-actions">
                         <RowMenu label={`${s.source}, ${fmtMonth(s.month)}`} items={[

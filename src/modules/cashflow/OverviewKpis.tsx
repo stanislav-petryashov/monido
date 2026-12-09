@@ -44,7 +44,7 @@ export function ExpensesCell() {
 export function LeftCell() {
   const { t, fmt, s, flow, change } = useFlowKpi()
   const rate = flow?.month ? t('pages.overview.savingsRate', { rate: fmtPct(s?.cashflow.savingsRatePct) }) : null
-  const delta = [change(m => m.net), rate].filter(Boolean).join(' · ')
+  const delta = [change(m => m.net), rate].filter(Boolean).join(', ')
   return <KpiCell label={t('metrics.cashflow_net.title')} value={figure(flow, m => m.net, fmt)} delta={delta || undefined} />
 }
 

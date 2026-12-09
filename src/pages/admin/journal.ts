@@ -110,13 +110,13 @@ export function journalActor(e: ChangeEntry): string {
 /** The object label shared by journal lines and the object filter. */
 export const journalTableName = (table: string): string => TABLE_TITLE[table] ? t(TABLE_TITLE[table]) : table
 
-/** A whole journal line: where, what kind of edit and what changed — "Accounts · change: value: 9000 → 9200". */
+/** A whole journal line: where, what kind of edit and what changed — "Accounts, change: value: 9000 → 9200". */
 export function journalLine(e: ChangeEntry, mask = false): string {
   const where = journalTableName(e.table_name)
-  if (e.op === 'revert') return `${where} · ${describeChange(e, mask)}`
+  if (e.op === 'revert') return `${where}, ${describeChange(e, mask)}`
   const op = OP_TITLE[e.op] ? t(OP_TITLE[e.op]) : e.op
   const what = describeChange(e, mask)
-  return what ? `${where} · ${op}: ${what}` : `${where} · ${op}`
+  return what ? `${where}, ${op}: ${what}` : `${where}, ${op}`
 }
 
 /** Technical details retain original column names, with the same masking as the readable summary. */
@@ -157,7 +157,7 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
     // the tracking switch is stored as '1' / '0': it reads as yes / no
     const value = (v: unknown) => (row.key === 'date_format' && isDateFormat(v) ? { dmy: 'DD.MM.YYYY', mdy: 'MM.DD.YYYY', ymd: 'YYYY.MM.DD' }[v] : row.key === 'track_flows' ? t(v === '0' ? 'data.journal.human.no' : 'data.journal.human.yes') : show(v))
     const change = label ? `${t(label)}: ${before && after ? `${value(before.value)} → ` : ''}${value(row.value)}` : t('data.journal.human.internalSetting')
-    return compact ? change : `${journalTableName(e.table_name)} · ${t(OP_TITLE[e.op])} · ${change}`
+    return compact ? change : `${journalTableName(e.table_name)}; ${t(OP_TITLE[e.op])}; ${change}`
   }
   const display = (key: string, value: unknown, source = row) => {
     if (mask && MONEY_COLUMNS[e.table_name]?.includes(key) && value != null) return PRIVACY_MASK
@@ -175,10 +175,10 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
   }
   const recordedName = ['monthly_cashflow', 'flow_lines'].includes(e.table_name) ? row.bank : e.table_name === 'category_spending' ? row.source : ['loan_payments', 'loan_early_payments'].includes(e.table_name) ? row.loan_name : row.name
   const category = ['flow_lines', 'category_spending'].includes(e.table_name) && row.category_id != null ? display('category_id', row.category_id) : null
-  const identity = [recordedName, category, row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].filter(v => v != null && v !== '').join(' · ')
+  const identity = [recordedName, category, row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].filter(v => v != null && v !== '').join(', ')
   const keys = Object.keys(row).filter(k => HUMAN_FIELDS[k] && (before && after ? show(before[k]) !== show(after[k]) : row[k] != null && row[k] !== '' && !['name', 'bank', 'source', 'loan_name', 'category_id', 'member', 'valuation_year', 'month', 'date', ...(e.table_name === 'real_estate' ? ['purchase_date', 'purchase_price', 'purchase_currency', 'currency'] : [])].includes(k)))
   const changes = keys.map(k => `${t(k === 'value' && e.table_name === 'real_estate' ? 'data.journal.human.valuation' : HUMAN_FIELDS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
-  return (compact ? [identity || journalTableName(e.table_name), changes] : [journalTableName(e.table_name), identity, t(OP_TITLE[e.op]), changes || t('data.journal.human.detailsBelow')]).filter(Boolean).join(' · ')
+  return (compact ? [identity || journalTableName(e.table_name), changes] : [journalTableName(e.table_name), identity, t(OP_TITLE[e.op]), changes || t('data.journal.human.detailsBelow')]).filter(Boolean).join('; ')
 }
 
 /** The actual row-level effect only: an inserted valuation is removed, never an invented prior valuation. */

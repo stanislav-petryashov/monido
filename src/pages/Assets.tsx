@@ -66,7 +66,7 @@ export function Assets() {
   const { gain, loss, gainer, loser, gainerMember, loserMember, ...findingParams } = changes?.finding?.params ?? {}
   // a name two holdings share takes its owner, as `named` does
   const who = (name: unknown, member: unknown) =>
-    typeof name === 'string' && member && changes!.holdings.filter(h => h.name === name).length > 1 ? `${name} · ${String(member)}` : name
+    typeof name === 'string' && member && changes!.holdings.filter(h => h.name === name).length > 1 ? `${name} (${String(member)})` : name
   const finding = changes?.finding && t(changes.finding.key, {
     ...findingParams, gainerMember, loserMember, gainer: who(gainer, gainerMember), loser: who(loser, loserMember),
     gain: typeof gain === 'number' ? fmt(gain) : gain, loss: typeof loss === 'number' ? fmt(loss) : loss,
@@ -110,7 +110,7 @@ export function Assets() {
             <div className="hl__deltas">
               <span className="delta-pair">
                 <span className="delta">{signed(changes.change, fmt)}</span>
-                <span className="delta-pair__label">{changes.changePct === null ? overLabel : `${overLabel} · ${fmtPct(changes.changePct, { sign: true })}`}</span>
+                <span className="delta-pair__label">{changes.changePct === null ? overLabel : `${overLabel}, ${fmtPct(changes.changePct, { sign: true })}`}</span>
               </span>
             </div>
           )}

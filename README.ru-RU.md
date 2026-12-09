@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Логотип Monido](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Сайт](https://monido.dev) · [Демо](https://demo.monido.dev) · [Помочь с Monido](CONTRIBUTING.md) · [Релизы](https://github.com/stanislav-petryashov/monido/releases)
+[Сайт](https://monido.dev) | [Демо](https://demo.monido.dev) | [Помочь с Monido](CONTRIBUTING.md) | [Релизы](https://github.com/stanislav-petryashov/monido/releases)
 
 [Попробуйте демо](https://demo.monido.dev): вымышленная семья в личной копии на 15 минут, ничего не нужно устанавливать; пароль показан на экране входа.
 
@@ -17,10 +17,10 @@
 ## На какие вопросы отвечает Monido
 
 - **Сколько у нас всего за вычетом долгов?** Счета, инвестиции, недвижимость и кредиты всех членов семьи, во всех валютах, одной цифрой. [Пример](docs/use-cases/family-net-worth.md)
-- **Мы стали богаче за год или просто сдвинулись цены и курсы?** Капитал во времени и его реальный рост с поправкой на инфляцию в той валюте, в которой вы тратите. [Пример](docs/use-cases/wealth-change.md) · [формула](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **Сколько мы отложили сами, а сколько выросло само?** Сбережения и норма сбережений по месяцам, а также рост сверх них. [Пример](docs/use-cases/monthly-savings.md) · [формула](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **Сколько мы продержимся без дохода?** Подушка безопасности в месяцах расходов. [Пример](docs/use-cases/emergency-reserve.md) · [формула](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Когда мы достигнем целей и можем ли мы себе это позволить?** Сроки целей по тому, сколько вы на самом деле откладываете; с необязательным Советником на Claude покупка или кредит оцениваются по вашим собственным цифрам и выносятся на голосование семьи. [Цели](docs/use-cases/savings-goal.md) · [Семейное решение](docs/use-cases/family-decision.md)
+- **Мы стали богаче за год или просто сдвинулись цены и курсы?** Капитал во времени и его реальный рост с поправкой на инфляцию в той валюте, в которой вы тратите. [Пример](docs/use-cases/wealth-change.md), [формула](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **Сколько мы отложили сами, а сколько выросло само?** Сбережения и норма сбережений по месяцам, а также рост сверх них. [Пример](docs/use-cases/monthly-savings.md), [формула](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **Сколько мы продержимся без дохода?** Подушка безопасности в месяцах расходов. [Пример](docs/use-cases/emergency-reserve.md), [формула](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **Когда мы достигнем целей и можем ли мы себе это позволить?** Сроки целей по тому, сколько вы на самом деле откладываете; с необязательным Советником на Claude покупка или кредит оцениваются по вашим собственным цифрам и выносятся на голосование семьи. [Цели](docs/use-cases/savings-goal.md), [Семейное решение](docs/use-cases/family-decision.md)
 
 ## Быстрый старт
 

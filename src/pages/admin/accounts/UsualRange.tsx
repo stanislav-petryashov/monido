@@ -15,7 +15,7 @@ interface UsualRangeProps {
 
 /**
  * The balance's usual range over 12 months: «from A to B, on average C», a track with the min–max band, the average's
- * tick and a dot at the balance now, the ends captioned «minimum · <month>», «now X», «maximum».
+ * tick and a dot at the balance now, the ends captioned «minimum, <month>», «now X», «maximum».
  */
 export function UsualRange({ range, last, currency }: UsualRangeProps) {
   const { t } = useTranslation()

@@ -32,7 +32,7 @@ describe('CashFlow v2', () => {
   it('splits income into active and passive in one bar', () => {
     renderPage(<CashFlow />, flowsSnapshot())
     expect(screen.getByRole('img', { name: 'Active and passive income' })).toBeInTheDocument()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 · 6.1%')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 (6.1%)')
   })
 
   it('keeps sums neutral: no verdict colours on the page', () => {
@@ -74,16 +74,16 @@ describe('Goals v2', () => {
   it('explains the terms in visible text: coast capital, whole-history growth, real return', () => {
     const { container } = renderPage(<Goals />, fireSnapshot())
     expect(pageText(container)).toContain('Still to save up to the amount that will grow to the goal on its own, with no new contributions')
-    expect(screen.getByText('Net worth growth per year · whole history')).toBeInTheDocument()
+    expect(screen.getByText('Net worth growth per year (whole history)')).toBeInTheDocument()
     expect(pageText(container)).toContain('8% return adjusted for inflation of 3.1% (USD)')
     expect(container.querySelector('.stat [title]')).toBeNull()
   })
 
   it('shows growth beyond savings next to capital growth, each with how it is calculated', () => {
     const { container } = renderPage(<Goals />, fireSnapshot())
-    const card = screen.getByText('Growth beyond savings per year · whole history').closest('.stat')!
+    const card = screen.getByText('Growth beyond savings per year (whole history)').closest('.stat')!
     expect(card).toHaveTextContent('+6.2%')
-    expect(card).toHaveTextContent('Net worth growth with your own savings taken out · 12 of 14 months')
+    expect(card).toHaveTextContent('Net worth growth with your own savings taken out (12 of 14 months)')
     const buttons = screen.getAllByRole('button', { name: /How it is calculated/ })
     expect(buttons).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'How it is calculated: Growth beyond savings' }))
@@ -98,7 +98,7 @@ describe('Goals v2', () => {
   it('says how many months growth beyond savings still needs', () => {
     const g = makeGrowthBeyondSavings()
     const { container } = renderPage(<Goals />, fireSnapshot({ growthBeyondSavings: { ...g, annualRate: null, months: g.months.slice(0, 3) } }))
-    const card = screen.getByText('Growth beyond savings per year · whole history').closest('.stat')!
+    const card = screen.getByText('Growth beyond savings per year (whole history)').closest('.stat')!
     expect(card.querySelector('.stat__value')).toHaveTextContent('—')
     expect(card).toHaveTextContent('Needs 6 months with balances, income and expenses; 3 so far')
     expect(pageText(container)).not.toMatch(BROKEN)
@@ -107,7 +107,7 @@ describe('Goals v2', () => {
   it('says the growth beyond savings chain is broken when enough months give no annual rate', () => {
     const g = makeGrowthBeyondSavings()
     const { container } = renderPage(<Goals />, fireSnapshot({ growthBeyondSavings: { ...g, annualRate: null } }))
-    const card = screen.getByText('Growth beyond savings per year · whole history').closest('.stat')!
+    const card = screen.getByText('Growth beyond savings per year (whole history)').closest('.stat')!
     expect(card.querySelector('.stat__value')).toHaveTextContent('—')
     expect(card).toHaveTextContent('Not defined: in one of the months used net worth lost all it had')
     expect(card).not.toHaveTextContent('so far')
@@ -116,7 +116,7 @@ describe('Goals v2', () => {
 
   it('says growth beyond savings needs income and expenses tracked and has no explanation without it', () => {
     renderPage(<Goals />, fireSnapshot({ growthBeyondSavings: null }))
-    const card = screen.getByText('Growth beyond savings per year · whole history').closest('.stat')!
+    const card = screen.getByText('Growth beyond savings per year (whole history)').closest('.stat')!
     expect(card.querySelector('.stat__value')).toHaveTextContent('—')
     expect(card).toHaveTextContent('Appears when income and expenses are tracked')
     expect(screen.getAllByRole('button', { name: /How it is calculated/ })).toHaveLength(1)

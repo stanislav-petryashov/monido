@@ -7,6 +7,7 @@ import { useSignedMoney } from './money'
 import '../../../styles/assets.css'
 import '../../../styles/accounts.css'
 import '../../../styles/real-estate.css'
+import { MetaList } from '../../../components/ui/MetaList'
 
 /** A property as the list shows it */
 export interface ListProperty {
@@ -45,8 +46,8 @@ interface PropertyListProps {
 
 /**
  * The Real estate list: «Properties» with their total in the snapshot's currency, a row per property — the owner's
- * avatar, the name, the latest valuation, «owner · currency · valuation <year>», the latest valuation's change and, for
- * a property with a linked loan, «equity · mortgage %» — then the share of the assets with one track segment per
+ * avatar, the name, the latest valuation, «owner, currency, valuation <year>», the latest valuation's change and, for
+ * a property with a linked loan, «equity, mortgage %» — then the share of the assets with one track segment per
  * property in its Assets tone. Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
  */
 export function PropertyList({ label, properties, members, base, selected, onSelect, empty }: PropertyListProps) {
@@ -68,7 +69,7 @@ export function PropertyList({ label, properties, members, base, selected, onSel
           {p.member ? <OwnerAvatar member={p.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
           <span className="record-row__name">{p.name}</span>
           <span className="record-row__bal num">{p.value === undefined ? '' : money(p.value, p.currency)}</span>
-          <span className="record-row__meta">{[p.member, p.currency, p.year !== null && t('modules.real_estate.valuationOf', { year: p.year })].filter(Boolean).join(' · ')}</span>
+          <span className="record-row__meta"><MetaList items={[p.member, p.currency, p.year !== null && t('modules.real_estate.valuationOf', { year: p.year })]} /></span>
           {p.change !== null && p.year !== null && <span className="record-row__chg num">{t('modules.real_estate.changeFor', { change: signedMoney(p.change, p.currency), year: p.year })}</span>}
           {p.equity && base && (
             <span className="re-row__eq">{t('modules.real_estate.equityLine', {

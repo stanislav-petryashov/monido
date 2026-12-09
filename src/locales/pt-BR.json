@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "Demonstração · só você vê suas alterações · restam {{time}}",
-      "short": "Demonstração · {{time}}",
+      "full": "Demonstração: só você vê suas alterações, restam {{time}}",
+      "short": "Demonstração: {{time}}",
       "details": "Esta é uma demonstração: só você vê suas alterações, e elas serão excluídas em {{time}}."
     },
     "startOver": "Começar de novo",
@@ -814,7 +814,7 @@
       "toMonth": "{{amount}} em relação a {{month}}",
       "savingsRate": "taxa de poupança {{rate}}",
       "cushionOf": "de {{target}} da meta",
-      "netTwelve": "Sobra após as despesas · 12 meses",
+      "netTwelve": "Sobra após as despesas (12 meses)",
       "netWorthIncomplete": "Faltam alguns saldos ou taxas de câmbio deste mês, então o patrimônio líquido dele não é mostrado.",
       "changeLane": "por mês",
       "windowLabel_one": "{{count}} mês até {{month}}",
@@ -828,9 +828,9 @@
       "historyHint_one": "{{count}} mês, desde {{start}}",
       "historyHint_many": "{{count}} meses, desde {{start}}",
       "historyHint_other": "{{count}} meses, desde {{start}}",
-      "growthOver_one": "Crescimento por ano · em {{months}} mês",
-      "growthOver_many": "Crescimento por ano · em {{months}} meses",
-      "growthOver_other": "Crescimento por ano · em {{months}} meses",
+      "growthOver_one": "Crescimento por ano (em {{months}} mês)",
+      "growthOver_many": "Crescimento por ano (em {{months}} meses)",
+      "growthOver_other": "Crescimento por ano (em {{months}} meses)",
       "doubling": "Tempo para dobrar o patrimônio líquido"
     },
     "cashflow": {
@@ -853,15 +853,15 @@
         "gapNote": "Ainda falta juntar até o valor que vai crescer sozinho até a meta, sem novos aportes"
       },
       "cagr": {
-        "title": "Crescimento do patrimônio líquido por ano · todo o histórico",
+        "title": "Crescimento do patrimônio líquido por ano (todo o histórico)",
         "unknown": "O ritmo necessário não está determinado",
         "required": "{{value}} necessário até o prazo da meta"
       },
       "beyond": {
-        "title": "Crescimento além da poupança por ano · todo o histórico",
-        "note_one": "Crescimento do patrimônio líquido descontada a sua própria poupança · {{used}} de {{count}} mês",
-        "note_many": "Crescimento do patrimônio líquido descontada a sua própria poupança · {{used}} de {{count}} meses",
-        "note_other": "Crescimento do patrimônio líquido descontada a sua própria poupança · {{used}} de {{count}} meses",
+        "title": "Crescimento além da poupança por ano (todo o histórico)",
+        "note_one": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} mês)",
+        "note_many": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} meses)",
+        "note_other": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} meses)",
         "tooFew": "Precisa de {{min}} meses com saldos, receitas e despesas; até agora, {{used}}",
         "collapsed": "Não definido: em um dos meses usados, o patrimônio líquido perdeu tudo o que tinha (−100% ou pior no mês)",
         "needCashflow": "Aparece quando receitas e despesas são acompanhadas"
@@ -925,8 +925,8 @@
       "historyMore": "Histórico detalhado: percentuais, séries separadas, quaisquer datas",
       "holdingsTitle": "Contas e imóveis",
       "cols": {
-        "holding": "Conta ou imóvel · titular",
-        "value": "Valor · parte",
+        "holding": "Conta ou imóvel, titular",
+        "value": "Valor, parte",
         "change": "Variação {{period}}"
       },
       "shareOf": "{{share}} dos ativos",
@@ -942,9 +942,9 @@
       "comparisonUnavailable": "comparação indisponível"
     },
     "accounts": {
-      "subtitle_one": "{{count}} conta · {{total}} em {{month}} · {{share}} dos ativos",
-      "subtitle_many": "{{count}} contas · {{total}} em {{month}} · {{share}} dos ativos",
-      "subtitle_other": "{{count}} contas · {{total}} em {{month}} · {{share}} dos ativos",
+      "subtitle_one": "{{count}} conta, {{total}} em {{month}}, {{share}} dos ativos",
+      "subtitle_many": "{{count}} contas, {{total}} em {{month}}, {{share}} dos ativos",
+      "subtitle_other": "{{count}} contas, {{total}} em {{month}}, {{share}} dos ativos",
       "noRate": "sem câmbio: {{count}}"
     }
   },
@@ -1047,9 +1047,9 @@
     "loans": {
       "title": "Empréstimos",
       "calculatedNote": "Os saldos, os juros e os valores de quitação dos empréstimos são calculados pelo cronograma. Confira com seu banco; os valores reais podem ser diferentes.",
-      "subtitle_one": "{{count}} empréstimo · {{total}} em {{date}} · {{payment}} por mês",
-      "subtitle_many": "{{count}} empréstimos · {{total}} em {{date}} · {{payment}} por mês",
-      "subtitle_other": "{{count}} empréstimos · {{total}} em {{date}} · {{payment}} por mês",
+      "subtitle_one": "{{count}} empréstimo, {{total}} em {{date}}, {{payment}} por mês",
+      "subtitle_many": "{{count}} empréstimos, {{total}} em {{date}}, {{payment}} por mês",
+      "subtitle_other": "{{count}} empréstimos, {{total}} em {{date}}, {{payment}} por mês",
       "subtitleShare": ", {{share}} das receitas de {{month}}",
       "owedOn": "Saldo devedor em {{date}}",
       "inCapital": "no patrimônio líquido de {{month}}: {{amount}}"
@@ -1065,9 +1065,9 @@
       "valuationDeleted": "Avaliação excluída",
       "noConversion": "Sem taxa de câmbio para converter o valor de um imóvel",
       "assetsIncomplete": "O total dos ativos não está disponível ou não é positivo neste mês fechado",
-      "subtitle_one": "{{count}} imóvel · {{total}} em {{month}} · {{share}} dos ativos",
-      "subtitle_many": "{{count}} imóveis · {{total}} em {{month}} · {{share}} dos ativos",
-      "subtitle_other": "{{count}} imóveis · {{total}} em {{month}} · {{share}} dos ativos"
+      "subtitle_one": "{{count}} imóvel, {{total}} em {{month}}, {{share}} dos ativos",
+      "subtitle_many": "{{count}} imóveis, {{total}} em {{month}}, {{share}} dos ativos",
+      "subtitle_other": "{{count}} imóveis, {{total}} em {{month}}, {{share}} dos ativos"
     },
     "goals": {
       "title": "Metas",
@@ -1198,7 +1198,7 @@
       },
       "timezoneHint": "Por exemplo America/Sao_Paulo ou Europe/Lisbon",
       "detect": "Detectar",
-      "zoneNow": "{{offset}} · agora {{time}}"
+      "zoneNow": "{{offset}}, agora {{time}}"
     }
   },
   "users": {
@@ -1254,7 +1254,7 @@
         "done": "O login pelo Telegram está ativo",
         "flow": {
           "intro": "Até a configuração terminar, todos continuam entrando com a senha da família.",
-          "progress": "Passo {{step}} de 3 · {{title}}",
+          "progress": "Passo {{step}} de 3: {{title}}",
           "stage0": "Bot",
           "stage1": "Seu perfil",
           "stage2": "Ativar",
@@ -1271,7 +1271,7 @@
           "grantHint": "Ativar o login pelo Telegram exige um administrador.",
           "manager": "Você já tem direitos de gerenciamento.",
           "enableSignIn": "Continuar vai ativar o login para esta conta.",
-          "ready": "{{member}} · {{account}} · administrador",
+          "ready": "{{member}}, {{account}}, administrador",
           "excluded": "Ainda não podem entrar: {{members}}",
           "excludedHint": "Conecte as contas do Telegram deles e ative o login. A senha da família deixará de funcionar para entrar.",
           "continue": "Continuar",

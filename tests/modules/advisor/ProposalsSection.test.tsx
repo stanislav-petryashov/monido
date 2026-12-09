@@ -68,7 +68,7 @@ describe('Advisor page: proposals', () => {
     expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('Accepted')
     expect(items[0]).toHaveTextContent('A new kitchen')
-    expect(items[0]).toHaveTextContent('Annika · Accepted 10/05/2031')
+    expect(items[0]).toHaveTextContent('Annika, Accepted 10/05/2031')
     expect(items[0]).toHaveTextContent('agreed: Ryan, Annika, Mila')
     expect(items[1]).toHaveTextContent('Withdrawn')
     expect(items[1]).not.toHaveTextContent('agreed')
@@ -287,7 +287,7 @@ describe('Advisor page: proposals', () => {
     expect(deadline).toBe(viewOf().deadlineAt)
     const items = within(screen.getByRole('region', { name: 'History' })).getAllByRole('listitem')
     expect(items.map(li => li.querySelector('.proposal__meta')?.textContent)).toEqual([
-      'Annika · Accepted 10/05/2031', 'Ryan · Withdrawn 10/05/2031', 'Ryan · Expired 10/05/2031',
+      'Annika, Accepted 10/05/2031', 'Ryan, Withdrawn 10/05/2031', 'Ryan, Expired 10/05/2031',
     ])
     fireEvent.click(within(items[2]).getByRole('button', { name: 'A sofa' }))
     expect(within(await card('A sofa')).getByText('Expired 10/05/2031')).toBeInTheDocument()

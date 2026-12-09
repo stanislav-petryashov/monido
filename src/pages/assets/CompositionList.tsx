@@ -69,7 +69,7 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
               <span className="comp__val num">{g.valueKnown ? fmt(g.valueBase) : '—'}<span className="comp__share">{g.valueKnown && totalKnown ? fmtPct(share(g.valueBase)) : '—'}</span></span>
               <span className="comp__bar" aria-hidden="true">{g.valueKnown && totalKnown && <i className={shown === 'member' ? 'comp__fill' : `comp__fill asset-tone--${tone}`} style={fill} />}</span>
               <span className="comp__meta">
-                {overLabel !== null && <><span className="num">{g.changeKnown ? signed(g.change, fmt) : '—'}</span>{` ${overLabel} · `}</>}
+                {overLabel !== null && <><span className="num">{g.changeKnown ? signed(g.change, fmt) : '—'}</span>{` ${overLabel}, `}</>}
                 {g.valueKnown ? t('pages.assets.holdings', { count: g.count }) : '—'}
               </span>
             </li>

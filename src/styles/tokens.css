@@ -933,7 +933,7 @@ summary:focus-visible {
 /* A label in a card: what it is made of, a row note, the period */
 
 /* The page's main number (Assets): the label, the value, the changes */
-/* The words above (or beside) a figure: what the number is ("Net worth · September 2026", "Came in", "Balance") */
+/* The words above (or beside) a figure: what the number is ("Net worth, September 2026", "Came in", "Balance") */
 .figure-label { color: var(--text-2); font-size: var(--fs-sm); }
 /* The page's one large figure: proportional digits, never broken across lines; a figure wider than its column scrolls
    inside itself, so the element is a focusable region (role="region", tabIndex 0, the figure as its name) */

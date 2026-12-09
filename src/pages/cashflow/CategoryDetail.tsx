@@ -77,7 +77,7 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
             {sources.map(s => (
               <li key={`${s.other ? 's' : 'a'}|${s.bank}|${s.member}|${s.currency}`}>
                 {s.member ? <OwnerAvatar member={s.member} members={members} /> : <span className="lane__avatar" aria-hidden="true" />}
-                <span className="cf-sources__name">{s.bank}{s.member ? <span className="cf-meta">{` · ${s.member}`}</span> : s.other && <span className="cf-meta">{` · ${t('cashflowPage.category.otherSource')}`}</span>}</span>
+                <span className="cf-sources__name">{s.bank}{s.member ? <span className="cf-meta">{` (${s.member})`}</span> : s.other && <span className="cf-meta">{`, ${t('cashflowPage.category.otherSource')}`}</span>}</span>
                 <b className="num">{s.currency ? moneyIn(s.amount, s.currency) : moneyIn(s.amount)}</b>
               </li>
             ))}

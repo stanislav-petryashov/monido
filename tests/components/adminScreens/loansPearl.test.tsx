@@ -48,7 +48,7 @@ describe('the Loans page on 10.11.2026', () => {
   it('the subtitle: the loans, the debt today, the payments a month and their share of the closed month’s income', async () => {
     stub()
     render(<LoansSubtitle />)
-    expect(await screen.findByText('2 loans · $384,061 on 11/10/2026 · $3,065 a month, 21.8% of September income')).toBeInTheDocument()
+    expect(await screen.findByText('2 loans, $384,061 on 11/10/2026, $3,065 a month, 21.8% of September income')).toBeInTheDocument()
   })
 
   it('the list leads with the debt today and names the closed month’s figure under it', async () => {
@@ -58,11 +58,11 @@ describe('the Loans page on 10.11.2026', () => {
     expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on 11/10/2026$384,061in the September net worth: $385,454')
     const row = screen.getByRole('button', { name: new RegExp(MORTGAGE.name) })
     expect(row).toHaveTextContent('$371,728')
-    expect(row).toHaveTextContent('Ryan · 6.5%')
+    expect(row).toHaveTextContent('Ryan, 6.5%')
     expect(row).toHaveTextContent('$2,569.75/mo')
-    expect(row).toHaveTextContent('until 06/15/2050 · 10.6% repaid')
+    expect(row).toHaveTextContent('until 06/15/2050, 10.6% repaid')
     expect(screen.getByRole('button', { name: /Car loan/ })).toHaveTextContent('$12,333')
-    expect(container.querySelector('.re-share')).toHaveTextContent('Payments a month$3,065 · 21.8% of income')
+    expect(container.querySelector('.re-share')).toHaveTextContent('Payments a month$3,065 (21.8% of income)')
     expect(screen.getByText('from Mar 2029: $2,570 a month')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Loan terms: from issue to the last payment' }).querySelectorAll('.ln-ends__bar')).toHaveLength(2)
   })
@@ -71,8 +71,8 @@ describe('the Loans page on 10.11.2026', () => {
     stub()
     render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026 · in the September net worth $372,282'])
-    expect(kpi('Monthly payment')).toEqual(['$2,569.75', '11/15/2026 · interest $2,013.53'])
+    expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026; in the September net worth $372,282'])
+    expect(kpi('Monthly payment')).toEqual(['$2,569.75', '11/15/2026, interest $2,013.53'])
     expect(kpi('Last payment')).toEqual(['06/15/2050', '284 payments left'])
     expect(kpi('Interest ahead')).toEqual(['$356,283', '$728,012 to pay in all'])
     expect(screen.getByText('Repaid $44,272 of $416,000')).toBeInTheDocument()
@@ -208,7 +208,7 @@ describe('the close flow', () => {
     expect(kpi('Total paid')[1]).toMatch(/^of which interest \$3,59\d$/)
     // the family figures leave it out at once: the debt, the payments, no «When they end» with one loan still paying
     expect(screen.getByText('Owed on 11/10/2026').nextElementSibling).toHaveTextContent('$371,728')
-    expect(screen.getByText('Payments a month').nextElementSibling).toHaveTextContent('$2,570 · 21.8% of income')
+    expect(screen.getByText('Payments a month').nextElementSibling).toHaveTextContent('$2,570 (21.8% of income)')
     expect(screen.queryByText('When they end')).toBeNull()
     expect(document.querySelectorAll('.re-share .re-track i')).toHaveLength(1)
     fireEvent.click(close)

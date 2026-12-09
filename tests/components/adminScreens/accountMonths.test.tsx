@@ -44,9 +44,9 @@ describe('Accounts: where the money comes from and goes', () => {
     const card = (await screen.findByRole('heading', { name: 'Where the money comes from and goes' })).closest('section') as HTMLElement
     const rows = (side: string) => [...within(card).getByRole('heading', { name: new RegExp(`^${side}`) }).parentElement!.querySelectorAll('li')].map(li => li.textContent)
     expect(within(card).getByRole('heading', { name: 'Comes in$2,000' })).toBeInTheDocument()
-    expect(rows('Comes in')).toEqual(['Salary$1,900 · 95%', 'Uncategorised$100 · 5%'])
+    expect(rows('Comes in')).toEqual(['Salary$1,900 (95%)', 'Uncategorised$100 (5%)'])
     expect(within(card).getByRole('heading', { name: 'Goes out$1,200' })).toBeInTheDocument()
-    expect(rows('Goes out')).toEqual(['Groceries$500 · 42%', 'Rent$100 · 8%', 'Uncategorised$600 · 50%'])
+    expect(rows('Goes out')).toEqual(['Groceries$500 (42%)', 'Rent$100 (8%)', 'Uncategorised$600 (50%)'])
   })
 
   it('is not drawn for an account without lines', async () => {

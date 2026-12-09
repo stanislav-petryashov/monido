@@ -87,10 +87,10 @@ describe('Assets page', () => {
 
   it('leads with the total assets of the month and how they changed, with no trend', () => {
     const { container } = renderPage(<Assets />, withStarts())
-    expect(screen.getByText('Assets · June 2031')).toBeInTheDocument()
+    expect(screen.getByText('Assets, June 2031')).toBeInTheDocument()
     // the total is the holdings' sum, the one the map's shares are of
     expect(container.querySelector('.assets-top .hl__value')).toHaveTextContent('$153,268')
-    expect(container.querySelector('.assets-top .hl__deltas')).toHaveTextContent('+$4,367over the month · +2.9%')
+    expect(container.querySelector('.assets-top .hl__deltas')).toHaveTextContent('+$4,367over the month, +2.9%')
     expect(screen.getByText('changes since May 31, 2031')).toBeInTheDocument()
     expect(container.querySelector('.hl__chart, .trend')).toBeNull()
   })
@@ -110,7 +110,7 @@ describe('Assets page', () => {
     const top = container.querySelector('section.card.assets-top')!
     expect(top).toHaveTextContent('City apartment added the most, $4,000; Lumiora Bank lost the most, $252, on the exchange rate alone.')
     fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: 'All time' }))
-    expect(top.querySelector('.hl__deltas')).toHaveTextContent('+$13,268since Jun 2030 · +9.5%')
+    expect(top.querySelector('.hl__deltas')).toHaveTextContent('+$13,268since Jun 2030, +9.5%')
     expect(top).toHaveTextContent('City apartment added the most, $14,000; Brisaluna Bank lost the most, $1,480, on the exchange rate alone.')
   })
 
@@ -137,7 +137,7 @@ describe('Assets page', () => {
     const base = withStarts()
     const twin = { ...base.capital!.accounts[1], name: 'Lumiora Bank' }
     const { container } = renderPage(<Assets />, { ...base, capital: { ...base.capital!, accounts: [base.capital!.accounts[0], twin] }, previousCapital: { ...base.previousCapital!, accounts: [base.previousCapital!.accounts[0], { ...base.previousCapital!.accounts[1], name: 'Lumiora Bank' }] } })
-    expect(container.querySelector('.assets-top__finding')).toHaveTextContent(`Lumiora Bank · ${DEMO_FAMILIES['en-US'].members[0]} lost the most`)
+    expect(container.querySelector('.assets-top__finding')).toHaveTextContent(`Lumiora Bank (${DEMO_FAMILIES['en-US'].members[0]}) lost the most`)
   })
 
   it('falls back to the first period with a start', () => {

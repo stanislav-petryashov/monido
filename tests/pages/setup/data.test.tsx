@@ -65,7 +65,7 @@ describe('DataStep', () => {
     fireEvent.click(await screen.findByRole('radio', { name: /Test data/ }))
     expect(screen.getByRole('button', { name: 'Load test data' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Next' })).toBeNull()
-    expect(liveLine()).toHaveTextContent('Step 2 of 4 · Data')
+    expect(liveLine()).toHaveTextContent('Step 2 of 4: Data')
   })
 
   it.each([[false, 'plain'], [true, 'word']])('opens the demo dialog (hasData %s) with %s', async (hasData, confirmation) => {

@@ -9,6 +9,7 @@ import { fmtMonth, fmtNum } from '../../lib/formatters'
 import { dataMonth } from '../../lib/snapshotSelectors'
 import { useAsOf, useSnapshot } from '../../lib/useFinanceData'
 import { Link } from '../ui/Link'
+import { MetaList } from '../ui/MetaList'
 
 /**
  * The data is stale this many months after its closed month: two finished months waiting to be closed. One is routine (the
@@ -26,7 +27,7 @@ function monthLine(asOf: FinanceSnapshot['asOf'], t: TFunction): ReactNode {
   return (
     <Link to="/close" className="link-quiet">
       {text}
-      <span className="title-row__stale"> · <Trans i18nKey="nav.monthsAgo" count={behind} values={{ value: behind }} components={{ tail: <span /> }} /></span>
+      <span className="title-row__stale">, <Trans i18nKey="nav.monthsAgo" count={behind} values={{ value: behind }} components={{ tail: <span /> }} /></span>
     </Link>
   )
 }
@@ -54,5 +55,5 @@ export function Freshness() {
   const fx = useFxText()
   const month = asOf.data ? monthLine(asOf.data, t) : null
   if (!month) return fx
-  return <>{month}{fx && <>{' · '}{fx}</>}</>
+  return <MetaList items={[month, fx]} />
 }

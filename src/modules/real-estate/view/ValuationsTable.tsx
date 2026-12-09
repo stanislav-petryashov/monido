@@ -48,7 +48,7 @@ export function ValuationEditor({ data, setData, currencies, saving, submitDisab
     : [
       t('modules.real_estate.live.change', { year: compare.year, change: signedMoney(typed - compare.value, currency), pct: compare.value ? fmtPct(((typed - compare.value) / compare.value) * 100, { sign: true }) : '' }),
       ...(compare.priceCurrency === currency ? [t('modules.real_estate.live.since', { change: signedMoney(typed - compare.price, currency) })] : []),
-    ].join(' · ')
+    ].join('; ')
   return (
     <tr className="re-edrow">
       <td colSpan={5}>

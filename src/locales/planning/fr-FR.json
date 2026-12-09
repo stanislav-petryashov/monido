@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Ce que vous pouvez dépenser",
-    "freeLabel": "Libre · {{month}}",
+    "freeLabel": "Libre ({{month}})",
     "freeLead": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés.",
     "freeLeadMonths": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés : {{months}} de dépenses habituelles.",
     "unavailable": "Non disponible immédiatement",
@@ -26,13 +26,13 @@
     "waitTitle": "Comptes en attente de confirmation",
     "waitHow": "Chaque mois, confirmez l’accès à votre argent et les montants mis de côté pour les réserves, les objectifs et les engagements. Les suggestions reprennent le mois précédent.",
     "missingRate": "Le calcul a besoin du taux de change de la devise du compte pour ce mois.",
-    "confirmAll_one": "Confirmer {{month}} · {{count}} compte",
-    "confirmAll_many": "Confirmer {{month}} · {{count}} comptes",
-    "confirmAll_other": "Confirmer {{month}} · {{count}} comptes",
+    "confirmAll_one": "Confirmer {{month}} ({{count}} compte)",
+    "confirmAll_many": "Confirmer {{month}} ({{count}} comptes)",
+    "confirmAll_other": "Confirmer {{month}} ({{count}} comptes)",
     "accountsTitle": "Comptes pour {{month}}",
-    "accountsMeta": "confirmés : {{confirmed}} sur {{total}} · montants dans la devise du compte",
+    "accountsMeta": "confirmés : {{confirmed}} sur {{total}} ; montants dans la devise du compte",
     "captionFree": "libre {{free}}",
-    "captionSetAside": "libre {{free}} · mis de côté {{amount}} : {{why}}",
+    "captionSetAside": "libre {{free}} ; mis de côté {{amount}} : {{why}}",
     "captionUnavailable": "non disponible immédiatement",
     "captionBefore": "{{month}} : disponible, mis de côté {{amount}}",
     "captionBeforeUnavailable": "{{month}} : non disponible",
@@ -66,7 +66,7 @@
     "missingBalances": "Des soldes de comptes attendus manquent. Les fonds disponibles restent inconnus tant que les soldes ne sont pas rapprochés.",
     "history": "Revoir les confirmations enregistrées",
     "historyNote": "Tous les mois enregistrés sont listés ici, y compris les comptes qui ne figurent plus ci-dessus. Effacez les confirmations obsolètes avant de supprimer un compte ou de corriger sa devise. Effacer une étiquette ne modifie pas les soldes des comptes.",
-    "historicalItem": "{{name}} / {{member}} · {{month}} · {{amount}}",
+    "historicalItem": "{{name}} / {{member}}, {{month}}, {{amount}}",
     "clearHistorical": "Effacer la confirmation {{name}} / {{member}} pour {{month}}",
     "clear": "Effacer la confirmation",
     "invalid": "Les affectations doivent être positives ou nulles et ne peuvent pas dépasser ensemble ce solde.",
@@ -104,7 +104,7 @@
         "percent": "Variation, %",
         "noPercent": "Aucune série sélectionnée n’a de base valide pour un pourcentage.",
         "showAmounts": "Afficher les montants",
-        "dates": "{{from}} – {{to}} · mois clôturés",
+        "dates": "{{from}} – {{to}} (mois clôturés)",
         "actualDates": "Calcul : {{from}} – {{to}}",
         "change": "Variation du patrimoine net",
         "insufficient": "La croissance exige deux soldes mensuels disponibles.",
@@ -130,9 +130,9 @@
   },
   "goalsPage": {
     "finding": "Vous épargnez {{saving}} par mois (la moyenne de {{months}}) ; les objectifs ont besoin de {{need}} pour tenir leurs échéances. {{onTime}} sur {{count}} dans les temps.",
-    "findingOff_one": "{{count}} objectif · {{need}} par mois permet de tenir son échéance. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
-    "findingOff_many": "{{count}} objectifs · {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
-    "findingOff_other": "{{count}} objectifs · {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
+    "findingOff_one": "{{count}} objectif : {{need}} par mois permet de tenir son échéance. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
+    "findingOff_many": "{{count}} objectifs : {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
+    "findingOff_other": "{{count}} objectifs : {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
     "findingNone": "Aucun objectif pour l’instant.",
     "add": "Ajouter un objectif",
     "back": "Objectifs",
@@ -145,8 +145,8 @@
       "spare": "suffisant, {{amount}} de marge",
       "bullet": "Épargne de {{saving}} face aux {{need}} nécessaires aux objectifs",
       "needOff": "Nécessaire par mois",
-      "needOffMeta": "pour tenir les échéances · combien vous épargnez : pas de données",
-      "amount": "{{current}} sur {{target}} · d’ici {{month, month}}",
+      "needOffMeta": "pour tenir les échéances ; combien vous épargnez : pas de données",
+      "amount": "{{current}} sur {{target}}, d’ici {{month, month}}",
       "progress": "Épargné {{pct}}"
     },
     "status": {
@@ -181,8 +181,8 @@
     "kpi": {
       "figures": "Les chiffres de l’objectif",
       "saved": "Épargné",
-      "savedMeta": "sur {{target}} · saisi à la main",
-      "savedFireMeta": "sur {{target}} · {{pct}}",
+      "savedMeta": "sur {{target}}, saisi à la main",
+      "savedFireMeta": "sur {{target}} ({{pct}})",
       "need": "Nécessaire par mois",
       "needMeta": "{{left}} restant sur {{span}}",
       "needOverdue": "échéance dépassée : tout ce qui reste",
@@ -199,7 +199,7 @@
       "needFlows": "nécessite les revenus et dépenses",
       "forecast": "Prévision à {{rate}} %",
       "growth": "Croissance nécessaire",
-      "growthMeta": "par an pour y arriver en {{month, month}} · {{actual}} sur tout l’historique",
+      "growthMeta": "par an pour y arriver en {{month, month}} ; {{actual}} sur tout l’historique",
       "growthNoHistory": "par an pour y arriver en {{month, month}}"
     },
     "progress": "Épargné {{current}} sur {{target}}",
@@ -229,8 +229,8 @@
     "chart": {
       "title": "Comment il s’accumule",
       "fireTitle": "Quand il est atteint",
-      "meta": "par mois, d’après l’épargne actuelle · en {{currency}}",
-      "fireMeta": "avec les versements que laisse la file des objectifs · en {{currency}}",
+      "meta": "par mois, d’après l’épargne actuelle, en {{currency}}",
+      "fireMeta": "avec les versements que laisse la file des objectifs, en {{currency}}",
       "label": "Comment « {{name}} » s’accumule selon le plan",
       "fireLabel": "La prévision d’épargne pour « {{name}} »",
       "deadline": "échéance {{month}}",
@@ -248,7 +248,7 @@
     "shares": {
       "title": "Comment les objectifs se partagent {{saving}} par mois",
       "titleOff": "Comment les objectifs se partagent l’épargne",
-      "meta": "l’échéance la plus proche d’abord · {{count}} mois",
+      "meta": "l’échéance la plus proche d’abord, {{count}} mois",
       "label": "Comment les objectifs se partagent l’épargne par mois",
       "bar": "{{name}} : {{amount}}, {{month}}",
       "goal": "Objectif",
@@ -315,9 +315,9 @@
       "saving": "Si nous épargnions par mois",
       "savingMeta": "une simulation ; vous épargnez la moyenne de {{months}}"
     },
-    "findingNoMonths_one": "{{count}} objectifs · {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
-    "findingNoMonths_many": "{{count}} objectifs · {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
-    "findingNoMonths_other": "{{count}} objectifs · {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
+    "findingNoMonths_one": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
+    "findingNoMonths_many": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
+    "findingNoMonths_other": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
     "noticeNoMonths": "Aucun mois comportant des revenus et des dépenses n’est encore clôturé ; il est donc impossible de connaître le montant de votre épargne ni de calculer quand un objectif sera atteint. Clôturez un mois dans l’assistant pour le visualiser."
   }
 }

@@ -25,12 +25,12 @@
       "baseline": "基准",
       "stress": "情景",
       "monthly": "月度余额",
-      "values": "基准{{base}} · 情景{{stress}}",
+      "values": "基准{{base}}，情景{{stress}}",
       "limitations": "这是假设推演，而非预测。支出保持不变，且已包含贷款还款。安全垫是初始现金的一部分。初始资金中请排除目标资金和已承诺账单；不要再把这些账单作为额外支出输入。只添加尚未包含的新支出。实际记录不会改变；月份或货币变化时草稿会重置。",
       "useConfirmed": "使用已确认的可用资金",
       "stressControls": "压力条件和额外支出",
       "invalidInputs": "请检查假设：金额不能为负，收入减少 0–100%，支出增加 0–300%，持续时间为 0–12 个整月，且支出月份在预测期内。",
-      "confirmSource": "{{date}}已确认的账户可用资金 · {{currency}}。初始资金{{starting}}包含指定的安全垫{{reserve}}；目标资金{{goals}}和已承诺账单{{commitments}}已排除。",
+      "confirmSource": "{{date}}已确认的账户可用资金，{{currency}}。初始资金{{starting}}包含指定的安全垫{{reserve}}；目标资金{{goals}}和已承诺账单{{commitments}}已排除。",
       "importEditable": "已导入此情景；所有假设仍可编辑。之后的确认不会覆盖你的修改。",
       "confirmUnavailable": "要导入，请为与此情景相同的已结算月份确认所有账户余额和货币。"
     }
@@ -68,10 +68,10 @@
       "saved": "储蓄",
       "overspent": "超支",
       "rate": "储蓄率",
-      "usual": "通常{{usual}} · {{delta}}",
+      "usual": "通常{{usual}}，{{delta}}",
       "average": "平均每月{{avg}}",
-      "averageUsual": "平均每月{{avg}}，通常{{usual}} · {{delta}}",
-      "rateUsual_other": "通常{{rate}} · {{month}}之前{{count}}个月的中位数",
+      "averageUsual": "平均每月{{avg}}，通常{{usual}}，{{delta}}",
+      "rateUsual_other": "通常{{rate}}，{{month}}之前{{count}}个月的中位数",
       "rateNone": "收入中留存的比例",
       "partialMonths": "已记录{{total}}个月中{{count}}个月的收支"
     },
@@ -102,7 +102,7 @@
       "noCompare": "无法比较：本期间之前没有分类。",
       "empty": "{{period}}的支出未按分类拆分。",
       "track": "必要支出、贷款、可选支出和未拆分支出",
-      "meta_other": "{{total}} · 平常值为本期间之前{{count}}个月的中位数",
+      "meta_other": "{{total}}；平常值为本期间之前{{count}}个月的中位数",
       "noRate": "有一行没有汇率：其金额和占比不计入。"
     },
     "category": {
@@ -212,7 +212,7 @@
   },
   "capitalChange": {
     "title": "是什么改变了我们的净资产",
-    "meta": "{{period}} · {{change}}",
+    "meta": "{{period}}：{{change}}",
     "label": "从开始到结束的净资产变动，按原因分类",
     "start": "{{date}} 上的净资产",
     "end": "{{date}} 上的净资产",

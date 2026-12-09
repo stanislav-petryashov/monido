@@ -105,7 +105,7 @@ describe('the proposal card', () => {
       'Claude’s assessment: moderate risk. The payment fits, but the fund gets thin',
       'Suggests: borrow less, $24,000 (loan payments 18.2% of income, emergency fund 5.3 months)',
       '',
-      'Ryan ✓ · Annika ⏳ · Mila ⏳ · decide by November 16',
+      'Ryan ✓, Annika ⏳, Mila ⏳, decide by November 16',
     ].join('\n'))
     expect(buttons).toEqual([
       [{ text: 'Agree', data: `v:${V1}:a` }, { text: 'Against', data: `v:${V1}:n` }],
@@ -176,12 +176,12 @@ describe('the proposal card', () => {
       'You answered Against. Add a comment for Ryan: write one message.',
     ])
     // a provisional vote is not counted yet
-    expect(provisional.text).toContain('Ryan ✓ · Annika ⏳ · Mila ⏳')
+    expect(provisional.text).toContain('Ryan ✓, Annika ⏳, Mila ⏳')
     expect(provisional.buttons).toEqual([[{ text: 'No comment', data: `v:${V1}:k` }, { text: 'Cancel vote', data: `v:${V1}:c` }]])
 
     const agreed = render(card(ANNIKA), viewOf({ current: versionOf({ votes: votes({ vote: 'agree', settled: true }, null) }) }), ctx)
     expect(agreed.text).not.toContain('You answered')
-    expect(agreed.text).toContain('Ryan ✓ · Annika ✓ · Mila ⏳')
+    expect(agreed.text).toContain('Ryan ✓, Annika ✓, Mila ⏳')
     expect(agreed.buttons).toEqual([[{ text: 'Change vote to Against', data: `v:${V1}:n` }], DETAILS])
 
     // the other voter's card shows the same votes line with their own buttons
@@ -190,7 +190,7 @@ describe('the proposal card', () => {
 
     const against = render(card(ANNIKA), viewOf({ current: versionOf({ votes: votes({ vote: 'against', settled: true }, null) }) }), ctx)
     expect(against.buttons).toEqual([])
-    expect(against.text).toContain('Ryan ✓ · Annika ✗ · Mila ⏳')
+    expect(against.text).toContain('Ryan ✓, Annika ✗, Mila ⏳')
   })
 
   it('a replaced version, a revising proposal and a final status render without buttons', async () => {
@@ -199,7 +199,7 @@ describe('the proposal card', () => {
 
     const revising = render(card(MILA), viewOf({ status: 'revising', current: frozen }), ctx)
     expect(revising.buttons).toEqual([])
-    expect(revising.text.split('\n').slice(-2)).toEqual(['Ryan ✓ · Annika ✗ · Mila ⏳', 'Back with Ryan for revision'])
+    expect(revising.text.split('\n').slice(-2)).toEqual(['Ryan ✓, Annika ✗, Mila ⏳', 'Back with Ryan for revision'])
 
     const v2 = versionOf({ id: V2, number: 2, votes: votes(null, null) })
     const replaced = render(card(MILA, V1), viewOf({ current: v2, previous: [frozen] }), ctx)
@@ -209,7 +209,7 @@ describe('the proposal card', () => {
     for (const [final, line] of Object.entries(finals)) {
       const done = render(card(MILA), viewOf({ status: final as keyof typeof finals, decidedAt: NOW.toISOString() }), ctx)
       expect(done.buttons).toEqual([])
-      expect(done.text.split('\n').slice(-2)).toEqual(['Ryan ✓ · Annika ⏳ · Mila ⏳', line])
+      expect(done.text.split('\n').slice(-2)).toEqual(['Ryan ✓, Annika ⏳, Mila ⏳', line])
     }
   })
 
@@ -327,7 +327,7 @@ describe('a goal proposal on the card', () => {
       'Claude’s assessment: moderate risk. The renovation comes later than asked',
       'Suggests: a later date, January 2029 (the money goes to it from April 2028, $2,013 a month)',
       '',
-      'Ryan ✓ · Annika ⏳ · Mila ⏳ · decide by November 16',
+      'Ryan ✓, Annika ⏳, Mila ⏳, decide by November 16',
     ].join('\n'))
   })
 
@@ -463,7 +463,7 @@ describe('the author’s status message and the notices', () => {
     const ctx = await contextIn('en-US')
     const open = render(status(), viewOf({ current: versionOf({ votes: votes({ vote: 'agree', settled: true }, null) }) }), ctx)
     expect(open).toEqual({
-      text: 'Your proposal: A car on credit, sent to Annika, Mila, decide by November 16\n\nRyan ✓ · Annika ✓ · Mila ⏳',
+      text: 'Your proposal: A car on credit, sent to Annika, Mila, decide by November 16\n\nRyan ✓, Annika ✓, Mila ⏳',
       buttons: [[{ text: 'Withdraw', data: `w:${PROPOSAL}` }], DETAILS],
     })
 
@@ -473,7 +473,7 @@ describe('the author’s status message and the notices', () => {
       text: [
         'Your proposal: A car on credit',
         '',
-        'Ryan ✓ · Annika ✗ · Mila ⏳',
+        'Ryan ✓, Annika ✗, Mila ⏳',
         '',
         'Annika is against: “Let us wait for the bonus”',
         'The proposal is back with you. To recalculate, tell Claude: “revise the proposal about A car on credit”; it will see the comment.',
@@ -549,7 +549,7 @@ describe('the author’s status message and the notices', () => {
   it('a deleted member is left out of the votes line; a deleted author is “Someone”', async () => {
     const ctx = await contextIn('en-US')
     const gone = versionOf({ votes: votes(null, null).map(v => (v.userId === MILA ? { ...v, member: '' } : v)) })
-    expect(render(card(ANNIKA), viewOf({ current: gone }), ctx).text).toContain('Ryan ✓ · Annika ⏳ · decide by November 16')
+    expect(render(card(ANNIKA), viewOf({ current: gone }), ctx).text).toContain('Ryan ✓, Annika ⏳, decide by November 16')
     expect(render(card(ANNIKA), viewOf({ author: { userId: RYAN, member: '' } }), ctx).text.split('\n')[0])
       .toBe('Someone proposes: A car on credit')
   })

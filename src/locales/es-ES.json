@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "Demo · solo tú ves tus cambios · quedan {{time}}",
-      "short": "Demo · {{time}}",
+      "full": "Demo: solo tú ves tus cambios, quedan {{time}}",
+      "short": "Demo: {{time}}",
       "details": "Esto es una demo: solo tú ves tus cambios, y se eliminarán dentro de {{time}}."
     },
     "startOver": "Empezar de nuevo",
@@ -814,7 +814,7 @@
       "toMonth": "{{amount}} respecto a {{month}}",
       "savingsRate": "tasa de ahorro {{rate}}",
       "cushionOf": "de {{target}} según el objetivo",
-      "netTwelve": "Queda tras los gastos · 12 meses",
+      "netTwelve": "Queda tras los gastos (12 meses)",
       "netWorthIncomplete": "Faltan algunos saldos o tipos de cambio de este mes, así que no se muestra su patrimonio neto.",
       "changeLane": "al mes",
       "windowLabel_one": "{{count}} mes hasta {{month}}",
@@ -828,9 +828,9 @@
       "historyHint_one": "{{count}} mes, desde {{start}}",
       "historyHint_many": "{{count}} meses, desde {{start}}",
       "historyHint_other": "{{count}} meses, desde {{start}}",
-      "growthOver_one": "Crecimiento anual · en {{months}} mes",
-      "growthOver_many": "Crecimiento anual · en {{months}} meses",
-      "growthOver_other": "Crecimiento anual · en {{months}} meses",
+      "growthOver_one": "Crecimiento anual (en {{months}} mes)",
+      "growthOver_many": "Crecimiento anual (en {{months}} meses)",
+      "growthOver_other": "Crecimiento anual (en {{months}} meses)",
       "doubling": "Tiempo de duplicación del patrimonio neto"
     },
     "cashflow": {
@@ -853,15 +853,15 @@
         "gapNote": "Lo que falta por ahorrar hasta el importe que crecerá por sí solo hasta el objetivo, sin nuevas aportaciones"
       },
       "cagr": {
-        "title": "Crecimiento anual del patrimonio neto · todo el historial",
+        "title": "Crecimiento anual del patrimonio neto (todo el historial)",
         "unknown": "No se ha determinado el ritmo necesario",
         "required": "Se necesita {{value}} para el plazo del objetivo"
       },
       "beyond": {
-        "title": "Crecimiento anual más allá del ahorro · todo el historial",
-        "note_one": "Crecimiento del patrimonio neto descontando tu propio ahorro · {{used}} de {{count}} mes",
-        "note_many": "Crecimiento del patrimonio neto descontando tu propio ahorro · {{used}} de {{count}} meses",
-        "note_other": "Crecimiento del patrimonio neto descontando tu propio ahorro · {{used}} de {{count}} meses",
+        "title": "Crecimiento anual más allá del ahorro (todo el historial)",
+        "note_one": "Crecimiento del patrimonio neto descontando tu propio ahorro ({{used}} de {{count}} mes)",
+        "note_many": "Crecimiento del patrimonio neto descontando tu propio ahorro ({{used}} de {{count}} meses)",
+        "note_other": "Crecimiento del patrimonio neto descontando tu propio ahorro ({{used}} de {{count}} meses)",
         "tooFew": "Necesita {{min}} meses con saldos, ingresos y gastos; por ahora {{used}}",
         "collapsed": "Sin definir: en uno de los meses usados el patrimonio neto perdió todo lo que tenía (−100 % o peor en el mes)",
         "needCashflow": "Aparece cuando se registran ingresos y gastos"
@@ -925,8 +925,8 @@
       "historyMore": "Historial detallado: porcentajes, series separadas, cualquier fecha",
       "holdingsTitle": "Cuentas e inmuebles",
       "cols": {
-        "holding": "Cuenta o inmueble · titular",
-        "value": "Valor · peso",
+        "holding": "Cuenta o inmueble, titular",
+        "value": "Valor, peso",
         "change": "Cambio {{period}}"
       },
       "shareOf": "{{share}} de los activos",
@@ -942,9 +942,9 @@
       "comparisonUnavailable": "comparación no disponible"
     },
     "accounts": {
-      "subtitle_one": "{{count}} cuenta · {{total}} a {{month}} · {{share}} de los activos",
-      "subtitle_many": "{{count}} cuentas · {{total}} a {{month}} · {{share}} de los activos",
-      "subtitle_other": "{{count}} cuentas · {{total}} a {{month}} · {{share}} de los activos",
+      "subtitle_one": "{{count}} cuenta, {{total}} a {{month}}, {{share}} de los activos",
+      "subtitle_many": "{{count}} cuentas, {{total}} a {{month}}, {{share}} de los activos",
+      "subtitle_other": "{{count}} cuentas, {{total}} a {{month}}, {{share}} de los activos",
       "noRate": "sin tipo de cambio: {{count}}"
     }
   },
@@ -1047,9 +1047,9 @@
     "loans": {
       "title": "Préstamos",
       "calculatedNote": "Los saldos, intereses e importes de amortización de los préstamos se calculan a partir del cuadro. Compruébalos con tu banco; los importes reales pueden diferir.",
-      "subtitle_one": "{{count}} préstamo · {{total}} a {{date}} · {{payment}} al mes",
-      "subtitle_many": "{{count}} préstamos · {{total}} a {{date}} · {{payment}} al mes",
-      "subtitle_other": "{{count}} préstamos · {{total}} a {{date}} · {{payment}} al mes",
+      "subtitle_one": "{{count}} préstamo, {{total}} a {{date}}, {{payment}} al mes",
+      "subtitle_many": "{{count}} préstamos, {{total}} a {{date}}, {{payment}} al mes",
+      "subtitle_other": "{{count}} préstamos, {{total}} a {{date}}, {{payment}} al mes",
       "subtitleShare": ", {{share}} de los ingresos de {{month}}",
       "owedOn": "Pendiente a {{date}}",
       "inCapital": "en el patrimonio neto de {{month}}: {{amount}}"
@@ -1065,9 +1065,9 @@
       "valuationDeleted": "Tasación eliminada",
       "noConversion": "No hay tipo de cambio para convertir el valor de un inmueble",
       "assetsIncomplete": "El total de activos no está disponible o no es positivo en este mes cerrado",
-      "subtitle_one": "{{count}} inmueble · {{total}} a {{month}} · {{share}} de los activos",
-      "subtitle_many": "{{count}} inmuebles · {{total}} a {{month}} · {{share}} de los activos",
-      "subtitle_other": "{{count}} inmuebles · {{total}} a {{month}} · {{share}} de los activos"
+      "subtitle_one": "{{count}} inmueble, {{total}} a {{month}}, {{share}} de los activos",
+      "subtitle_many": "{{count}} inmuebles, {{total}} a {{month}}, {{share}} de los activos",
+      "subtitle_other": "{{count}} inmuebles, {{total}} a {{month}}, {{share}} de los activos"
     },
     "goals": {
       "title": "Objetivos",
@@ -1198,7 +1198,7 @@
       },
       "timezoneHint": "Por ejemplo Europe/Madrid o America/Mexico_City",
       "detect": "Detectar",
-      "zoneNow": "{{offset}} · ahora {{time}}"
+      "zoneNow": "{{offset}}, ahora {{time}}"
     }
   },
   "users": {
@@ -1254,7 +1254,7 @@
         "done": "El inicio de sesión con Telegram está activado",
         "flow": {
           "intro": "Hasta completar la configuración, todos siguen iniciando sesión con la contraseña familiar.",
-          "progress": "Paso {{step}} de 3 · {{title}}",
+          "progress": "Paso {{step}} de 3: {{title}}",
           "stage0": "Bot",
           "stage1": "Tu perfil",
           "stage2": "Activar",
@@ -1271,7 +1271,7 @@
           "grantHint": "Activar el inicio de sesión con Telegram requiere un administrador.",
           "manager": "Ya tienes derechos de gestión.",
           "enableSignIn": "Al continuar se activará el inicio de sesión para esta cuenta.",
-          "ready": "{{member}} · {{account}} · administrador",
+          "ready": "{{member}}, {{account}}, administrador",
           "excluded": "Aún no pueden iniciar sesión: {{members}}",
           "excludedHint": "Conecta sus cuentas de Telegram y activa su inicio de sesión. La contraseña familiar dejará de servir para iniciar sesión.",
           "continue": "Continuar",

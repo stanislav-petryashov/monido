@@ -79,7 +79,7 @@ describe('Reminders block', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Detect' }))
     spy.mockRestore()
     expect(zone).toHaveValue('Asia/Yekaterinburg')
-    expect(screen.getByText(/^UTC\+5 · now \d{2}:\d{2}$/)).toBeInTheDocument()
+    expect(screen.getByText(/^UTC\+5, now \d{2}:\d{2}$/)).toBeInTheDocument()
   })
   it('keeps the time of the zone current while the page stays open', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
@@ -89,9 +89,9 @@ describe('Reminders block', () => {
       renderBlock()
       const zone = await screen.findByRole('combobox', { name: 'Time zone' })
       fireEvent.change(zone, { target: { value: 'Asia/Tashkent' } })
-      expect(screen.getByText('UTC+5 · now 17:00')).toBeInTheDocument()
+      expect(screen.getByText('UTC+5, now 17:00')).toBeInTheDocument()
       act(() => { vi.advanceTimersByTime(60_000) })
-      expect(screen.getByText('UTC+5 · now 17:01')).toBeInTheDocument()
+      expect(screen.getByText('UTC+5, now 17:01')).toBeInTheDocument()
     } finally {
       vi.useRealTimers()
     }
@@ -103,7 +103,7 @@ describe('Reminders block', () => {
     fireEvent.change(zone, { target: { value: 'Mars/Olympus' } })
     expect(screen.getByText('For example Europe/Berlin or America/New_York')).toBeInTheDocument()
     fireEvent.change(zone, { target: { value: 'America/St_Johns' } })
-    expect(screen.getByText(/^UTC\u2212[23]:30 · now /)).toBeInTheDocument()
+    expect(screen.getByText(/^UTC\u2212[23]:30, now /)).toBeInTheDocument()
   })
 
 

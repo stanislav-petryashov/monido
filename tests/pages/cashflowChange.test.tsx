@@ -18,7 +18,7 @@ describe('what changed our net worth', () => {
   it('replaces the two-step block: the sentence, the bridge and the history of September', () => {
     open('')
     expect(screen.queryByRole('region', { name: 'What changed in net worth' })).toBeNull()
-    expect(card().getByText(/^September 2026 · /)).toBeInTheDocument()
+    expect(card().getByText(/^September 2026: /)).toBeInTheDocument()
     expect(document.querySelector('.cc-lead')!.textContent).toMatch(/^In September 2026 net worth (rose|fell|barely changed)/)
     expect(card().getByText('Saved from income')).toBeInTheDocument()
     expect(document.querySelector('.ch')).not.toBeNull()
@@ -30,7 +30,7 @@ describe('what changed our net worth', () => {
     open('')
     fireEvent.click(card().getByRole('button', { name: /^August 2026: / }))
     expect(scroll).toHaveBeenCalled()
-    expect(card().getByText(/^August 2026 · /)).toBeInTheDocument()
+    expect(card().getByText(/^August 2026: /)).toBeInTheDocument()
     expect(window.location.search).toContain('m=2026-08')
   })
 

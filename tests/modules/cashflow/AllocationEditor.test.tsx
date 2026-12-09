@@ -30,8 +30,8 @@ afterEach(() => { vi.unstubAllGlobals() })
 describe('AllocationEditor', () => {
   it('two groups, each saying what of its total the lines allocate and what is left as Other', () => {
     draw(props())
-    expect(text(group('Income'))).toContain('Of 6,890.00: 6,500.00 allocated · 390.00 unallocated')
-    expect(text(group('Expenses'))).toContain('Of 5,280.00: 5,280.00 allocated · fully allocated')
+    expect(text(group('Income'))).toContain('Of 6,890.00: 6,500.00 allocated, 390.00 unallocated')
+    expect(text(group('Expenses'))).toContain('Of 5,280.00: 5,280.00 allocated, fully allocated')
     expect(within(group('Income')).getByLabelText('Amount: Income line 1')).toHaveValue('6,500')
   })
 
@@ -60,14 +60,14 @@ describe('AllocationEditor', () => {
 
   it('with one income total filled in and the other not, the header says each flow’s own state instead of “Of —”', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [], allocated: { active: 0, passive: 0, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0.00 of 5,000.00 allocated · Passive: total not filled in')
+    expect(text(group('Income'))).toContain('Active: 0.00 of 5,000.00 allocated; Passive: total not filled in')
     expect(text(group('Income'))).not.toContain('Of —')
     expect(within(group('Income')).getByText(/^Active:/)).not.toHaveClass('allocation__summary--over')
   })
 
   it('a flow whose total is not filled in still says how much is already allocated to it', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [{ categoryId: 12, amount: 200 }], allocated: { active: 0, passive: 200, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0.00 of 5,000.00 allocated · Passive: 200.00 allocated, total not filled in')
+    expect(text(group('Income'))).toContain('Active: 0.00 of 5,000.00 allocated; Passive: 200.00 allocated, total not filled in')
   })
 
   it('lines over the one total filled in say so, though the other total is not filled in yet', () => {
@@ -88,7 +88,7 @@ describe('AllocationEditor', () => {
     fireEvent.change(within(group('Income')).getByLabelText('Amount: Income line 1'), { target: { value: '6000' } })
     expect(p.onChange).toHaveBeenLastCalledWith([{ categoryId: 10, amount: 6000 }, { categoryId: 2, amount: 2100 }, { categoryId: 3, amount: 3180 }], false, expect.any(Array), p.items)
     // the header follows the edit at once
-    expect(text(group('Income'))).toContain('Of 6,890.00: 6,000.00 allocated · 890.00 unallocated')
+    expect(text(group('Income'))).toContain('Of 6,890.00: 6,000.00 allocated, 890.00 unallocated')
     fireEvent.click(within(group('Income')).getByRole('button', { name: 'Add income line' }))
     const added = within(group('Income line 2')).getByRole('combobox')
     expect(added).toHaveValue('11')
@@ -103,7 +103,7 @@ describe('AllocationEditor', () => {
   it('a group without categories of its direction is left out', () => {
     draw(props({ categories: [reserved, housing], items: [], allocated: { active: 0, passive: 0, expense: 0 } }))
     expect(screen.queryByRole('group', { name: 'Income' })).toBeNull()
-    expect(text(group('Expenses'))).toContain('Of 5,280.00: 0.00 allocated · 5,280.00 unallocated')
+    expect(text(group('Expenses'))).toContain('Of 5,280.00: 0.00 allocated, 5,280.00 unallocated')
   })
 
   it('without any category offers the standard ones and a link to the Records screen', async () => {

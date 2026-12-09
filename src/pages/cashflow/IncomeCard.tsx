@@ -40,7 +40,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
       </div>
       <div className="cf-ap">
         <span>{t('cashflowPage.income.active')} <b className="num">{fmt(flows.active)}</b></span>
-        <span>{t('cashflowPage.income.passive')} <b className="num">{flows.income > 0 ? `${fmt(flows.passive)} · ${fmtPct((flows.passive / flows.income) * 100)}` : fmt(flows.passive)}</b></span>
+        <span>{t('cashflowPage.income.passive')} <b className="num">{flows.income > 0 ? `${fmt(flows.passive)} (${fmtPct((flows.passive / flows.income) * 100)})` : fmt(flows.passive)}</b></span>
       </div>
       {flows.income > 0 && <div className="cf-track" role="img" aria-label={t('cashflowPage.income.track')}>
         <i className="cf-kind--mandatory" style={{ width: `${(flows.active / flows.income) * 100}%` }} />
@@ -59,7 +59,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
           ))}
           {(unallocated === null || unallocated > 0.005) && (
             <li className="cf-row cf-row--static cf-row--short">
-              <span className="cf-row__name">{t('cashflowPage.expenses.unallocated')}{splitTo && <>{' · '}<Link to={splitTo} className="link-accent">{t('cashflowPage.expenses.split')}</Link></>}</span>
+              <span className="cf-row__name">{t('cashflowPage.expenses.unallocated')}{splitTo && <>{', '}<Link to={splitTo} className="link-accent">{t('cashflowPage.expenses.split')}</Link></>}</span>
               <span className="cf-row__bar cf-row__bar--unallocated" aria-hidden="true"><i style={{ width: `${share(unallocated)}%` }} /></span>
               <span className="cf-row__value num">{money(unallocated)}</span>
             </li>

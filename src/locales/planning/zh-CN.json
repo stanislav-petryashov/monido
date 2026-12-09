@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "你可以花多少",
-    "freeLabel": "可自由支配 · {{month}}",
+    "freeLabel": "可自由支配（{{month}}）",
     "freeLead": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱。",
     "freeLeadMonths": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱：相当于{{months}}的平常支出。",
     "unavailable": "无法立即动用",
@@ -24,11 +24,11 @@
     "waitTitle": "待确认的账户",
     "waitHow": "每月确认你的资金可动用情况，以及为安全垫、目标和承诺付款预留的金额。建议值来自上个月。",
     "missingRate": "计算需要该账户货币本月的汇率。",
-    "confirmAll_other": "确认{{month}} · {{count}}个账户",
+    "confirmAll_other": "确认{{month}}（{{count}}个账户）",
     "accountsTitle": "{{month}}的账户",
-    "accountsMeta": "已确认{{confirmed}}/{{total}} · 金额以账户货币计",
+    "accountsMeta": "已确认{{confirmed}}/{{total}}；金额以账户货币计",
     "captionFree": "可自由支配{{free}}",
-    "captionSetAside": "可自由支配{{free}} · 预留{{amount}}：{{why}}",
+    "captionSetAside": "可自由支配{{free}}；预留{{amount}}：{{why}}",
     "captionUnavailable": "无法立即动用",
     "captionBefore": "{{month}}：可动用，预留{{amount}}",
     "captionBeforeUnavailable": "{{month}}：不可动用",
@@ -62,7 +62,7 @@
     "missingBalances": "缺少预期的账户余额。在余额核对之前，可用资金仍未知。",
     "history": "查看已保存的确认",
     "historyNote": "这里列出所有已保存的月份，包括上方不再显示的账户。在删除账户或更正其货币之前，请清除过时的确认。清除标记不会改变账户余额。",
-    "historicalItem": "{{name}} / {{member}} · {{month}} · {{amount}}",
+    "historicalItem": "{{name}} / {{member}}，{{month}}，{{amount}}",
     "clearHistorical": "清除{{name}} / {{member}}在{{month}}的确认",
     "clear": "清除确认",
     "invalid": "预留金额不能为负，且合计不能超过此余额。",
@@ -100,7 +100,7 @@
         "percent": "变化，%",
         "noPercent": "所选系列都没有有效的百分比基准。",
         "showAmounts": "显示金额",
-        "dates": "{{from}} – {{to}} · 已结算月份",
+        "dates": "{{from}} – {{to}}（已结算月份）",
         "actualDates": "计算：{{from}} – {{to}}",
         "change": "净资产变化",
         "insufficient": "计算增长需要两个可用的月度余额。",
@@ -126,7 +126,7 @@
   },
   "goalsPage": {
     "finding": "你每月储蓄{{saving}}（{{months}}的平均值）；目标需要{{need}}才能按期完成。{{count}}个目标中有{{onTime}}个按期。",
-    "findingOff_other": "{{count}}个目标 · 每月{{need}}可按期完成。能否完成未知：未跟踪收入和支出。",
+    "findingOff_other": "{{count}}个目标：每月{{need}}可按期完成。能否完成未知：未跟踪收入和支出。",
     "findingNone": "还没有目标。",
     "add": "添加目标",
     "back": "目标",
@@ -139,8 +139,8 @@
       "spare": "足够，富余{{amount}}",
       "bullet": "储蓄{{saving}}，目标需要{{need}}",
       "needOff": "每月需要",
-      "needOffMeta": "以按期完成 · 你的储蓄：无数据",
-      "amount": "{{current}}/{{target}} · {{month, month}}前",
+      "needOffMeta": "以按期完成；你的储蓄：无数据",
+      "amount": "{{current}}/{{target}}，{{month, month}}前",
       "progress": "已储蓄{{pct}}"
     },
     "status": {
@@ -175,8 +175,8 @@
     "kpi": {
       "figures": "目标数据",
       "saved": "已储蓄",
-      "savedMeta": "/ {{target}} · 手动录入",
-      "savedFireMeta": "/ {{target}} · {{pct}}",
+      "savedMeta": "/ {{target}}，手动录入",
+      "savedFireMeta": "/ {{target}}（{{pct}}）",
       "need": "每月需要",
       "needMeta": "{{span}}内还差{{left}}",
       "needOverdue": "已过截止日期：剩余全部",
@@ -193,7 +193,7 @@
       "needFlows": "需要收入和支出数据",
       "forecast": "按{{rate}}%预测",
       "growth": "所需增长",
-      "growthMeta": "每年，才能在{{month, month}}达成 · 全部历史期间为{{actual}}",
+      "growthMeta": "每年，才能在{{month, month}}达成；全部历史期间为{{actual}}",
       "growthNoHistory": "每年，才能在{{month, month}}达成"
     },
     "progress": "已储蓄{{current}}/{{target}}",
@@ -223,8 +223,8 @@
     "chart": {
       "title": "如何积累",
       "fireTitle": "何时达成",
-      "meta": "按月，基于目前的储蓄 · 以{{currency}}计",
-      "fireMeta": "按目标队列留下的存入额 · 以{{currency}}计",
+      "meta": "按月，基于目前的储蓄，以{{currency}}计",
+      "fireMeta": "按目标队列留下的存入额，以{{currency}}计",
       "label": "“{{name}}”按计划如何积累",
       "fireLabel": "“{{name}}”的储蓄预测",
       "deadline": "截止{{month}}",
@@ -242,7 +242,7 @@
     "shares": {
       "title": "各目标如何分配每月{{saving}}",
       "titleOff": "各目标如何分配储蓄",
-      "meta": "截止日期最近的优先 · {{count}}个月",
+      "meta": "截止日期最近的优先，{{count}}个月",
       "label": "各目标按月如何分配储蓄",
       "bar": "{{name}}：{{amount}}，{{month}}",
       "goal": "目标",
@@ -309,7 +309,7 @@
       "saving": "如果每月存",
       "savingMeta": "假设；您实际存的是 {{months}} 的平均值"
     },
-    "findingNoMonths_other": "{{count}} 目标 · {{need}} 每月能否达成这些目标尚不确定，需等到第一个月的收支结算后才能知晓。",
+    "findingNoMonths_other": "{{count}} 目标：{{need}} 每月能否达成这些目标尚不确定，需等到第一个月的收支结算后才能知晓。",
     "noticeNoMonths": "目前尚无任何月份的收支结算完成，因此无法确定您的储蓄金额，也无法计算何时能达到目标。请在向导中结算该月份以查看详情。"
   }
 }

@@ -42,7 +42,7 @@ interface WaterfallSvgProps {
   end: WaterfallTick
   /** The drawing's accessible name */
   label: string
-  /** The names' lane when wide, for longer names (Real estate's «Value change · 520,000 → $568,000»); 210 by default */
+  /** The names' lane when wide, for longer names (Real estate's «Value change: 520,000 → $568,000»); 210 by default */
   lane?: number
 }
 

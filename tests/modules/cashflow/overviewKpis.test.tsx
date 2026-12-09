@@ -48,7 +48,7 @@ describe('the cash-flow KPI cells', () => {
     const [, , left, cushion] = items()
     expect(left.querySelector('.figure-label')).toHaveTextContent('Left after expenses')
     expect(left.querySelector('.kpi__value')).toHaveTextContent('$1,034')
-    expect(left.querySelector('.kpi__meta')).toHaveTextContent('+$34 to August 2026 · savings rate 20.1%')
+    expect(left.querySelector('.kpi__meta')).toHaveTextContent('+$34 to August 2026, savings rate 20.1%')
     expect(cushion.querySelector('.figure-label')).toHaveTextContent('Emergency fund')
     expect(cushion.querySelector('.kpi__value')).toHaveTextContent('1.8 mo')
     expect(cushion.querySelector('.kpi__meta')).toHaveTextContent('of 6 mo by the goal')

@@ -6,7 +6,7 @@ import { useMoney } from '../../../lib/privacy'
 import { useSnapshot } from '../../../lib/useFinanceData'
 
 /**
- * The Accounts title row's subtitle (`RouteDef.subtitle`): «N accounts · total on <month> · share of assets» from the
+ * The Accounts title row's subtitle (`RouteDef.subtitle`): «N accounts, total on <month>, share of assets» from the
  * snapshot's capital (the accounts of the last closed month); the data month and rate (`Freshness`) until it has one.
  */
 export function AccountsSubtitle() {
@@ -23,5 +23,5 @@ export function AccountsSubtitle() {
     total: money(total, data.baseCurrency),
     month: fmtMonth(monthOf(capital.date)),
     share: fmtPct(capital.assets ? (total / capital.assets) * 100 : 0),
-  })}{noRate > 0 && ` · ${t('pages.accounts.noRate', { count: noRate })}`}</>
+  })}{noRate > 0 && `; ${t('pages.accounts.noRate', { count: noRate })}`}</>
 }

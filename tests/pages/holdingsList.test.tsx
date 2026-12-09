@@ -16,7 +16,7 @@ const dollars = (text: string) => Number(text.replace(/[^\d−-]/g, '').replace(
 describe('Holdings list', () => {
   it('groups the holdings by type: real estate, brokerage, bank', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(groups().map(g => g.querySelector('h3')!.textContent)).toEqual(['Real estate · 2', 'Brokerage accounts · 3', 'Bank accounts · 3'])
+    expect(groups().map(g => g.querySelector('h3')!.textContent)).toEqual(['Real estate 2', 'Brokerage accounts 3', 'Bank accounts 3'])
     expect(groups()[0].querySelector('.holdings__head')).toHaveTextContent('$913,094 79.8%−$2,024')
   })
 
@@ -32,7 +32,7 @@ describe('Holdings list', () => {
 
   it('shows a foreign holding in its own currency, a rate-only move, no change and the % of the start', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`${noa} · 299,500.00 EUR`)
+    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`${noa} 299,500.00 EUR`)
     expect(row('Apartment in Leipzig').querySelector('.holdings__chg')).toHaveTextContent('−$2,024the EUR rate only')
     expect(row('House on Maple Street').querySelector('.holdings__meta')).toHaveTextContent(new RegExp(`^${robin}$`))
     expect(row('House on Maple Street').querySelector('.holdings__chg')).toHaveTextContent('$0no change')
@@ -45,7 +45,7 @@ describe('Holdings list', () => {
     const gone = { name: 'Old savings', member: robin, class: 'bank' as const, currency: 'USD', value: 500, valueBase: 500 }
     renderPage(<Assets />, { ...base, accountLifecycle: [{ name: gone.name, member: gone.member, firstObservedMonth: '2031-05', lastObservedMonth: '2031-05', closedMonth: '2031-06' }], previousCapital: { ...base.previousCapital!, accounts: [...base.previousCapital!.accounts, gone] } })
     expect(row('Old savings').querySelector('.holdings__chg')).toHaveTextContent('−$500closed in the period')
-    expect(groups()[2].querySelector('h3')).toHaveTextContent('Bank accounts · 3')
+    expect(groups()[2].querySelector('h3')).toHaveTextContent('Bank accounts 3')
   })
 
   it('keeps a holding without a rate, its value and change unknown, out of the waterfall', () => {

@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "Demo · nur Sie sehen Ihre Änderungen · noch {{time}}",
-      "short": "Demo · {{time}}",
+      "full": "Demo: nur Sie sehen Ihre Änderungen, noch {{time}}",
+      "short": "Demo: {{time}}",
       "details": "Dies ist eine Demo: Nur Sie sehen Ihre Änderungen, und sie werden in {{time}} gelöscht."
     },
     "startOver": "Neu beginnen",
@@ -802,7 +802,7 @@
       "toMonth": "{{amount}} gegenüber {{month}}",
       "savingsRate": "Sparquote {{rate}}",
       "cushionOf": "von {{target}} laut Ziel",
-      "netTwelve": "Nach Ausgaben übrig · 12 Monate",
+      "netTwelve": "Nach Ausgaben übrig (12 Monate)",
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
       "changeLane": "pro Monat",
       "windowLabel_one": "{{count}} Monat bis {{month}}",
@@ -814,8 +814,8 @@
       "history": "Verlauf",
       "historyHint_one": "{{count}} Monat, seit {{start}}",
       "historyHint_other": "{{count}} Monate, seit {{start}}",
-      "growthOver_one": "Wachstum pro Jahr · über {{months}} Mon.",
-      "growthOver_other": "Wachstum pro Jahr · über {{months}} Mon.",
+      "growthOver_one": "Wachstum pro Jahr (über {{months}} Mon.)",
+      "growthOver_other": "Wachstum pro Jahr (über {{months}} Mon.)",
       "doubling": "Verdopplungszeit des Nettovermögens"
     },
     "cashflow": {
@@ -838,14 +838,14 @@
         "gapNote": "Noch zu sparen bis zu dem Betrag, der ohne neue Beiträge von selbst bis zum Ziel wächst"
       },
       "cagr": {
-        "title": "Wachstum des Nettovermögens pro Jahr · gesamter Verlauf",
+        "title": "Wachstum des Nettovermögens pro Jahr (gesamter Verlauf)",
         "unknown": "Das nötige Tempo ist nicht bestimmt",
         "required": "{{value}} nötig bis zur Frist des Ziels"
       },
       "beyond": {
-        "title": "Wachstum über die Ersparnisse hinaus pro Jahr · gesamter Verlauf",
-        "note_one": "Wachstum des Nettovermögens ohne Ihre eigenen Ersparnisse · {{used}} von {{count}} Monat",
-        "note_other": "Wachstum des Nettovermögens ohne Ihre eigenen Ersparnisse · {{used}} von {{count}} Monaten",
+        "title": "Wachstum über die Ersparnisse hinaus pro Jahr (gesamter Verlauf)",
+        "note_one": "Wachstum des Nettovermögens ohne Ihre eigenen Ersparnisse ({{used}} von {{count}} Monat)",
+        "note_other": "Wachstum des Nettovermögens ohne Ihre eigenen Ersparnisse ({{used}} von {{count}} Monaten)",
         "tooFew": "Benötigt {{min}} Monate mit Salden, Einnahmen und Ausgaben; bisher {{used}}",
         "collapsed": "Nicht bestimmt: In einem der verwendeten Monate hat das Nettovermögen alles verloren (−100 % oder schlechter im Monat)",
         "needCashflow": "Erscheint, wenn Einnahmen und Ausgaben erfasst werden"
@@ -906,8 +906,8 @@
       "historyMore": "Detaillierter Verlauf: Prozente, einzelne Datenreihen, beliebige Daten",
       "holdingsTitle": "Konten und Immobilien",
       "cols": {
-        "holding": "Konto oder Immobilie · Inhaber",
-        "value": "Wert · Anteil",
+        "holding": "Konto oder Immobilie, Inhaber",
+        "value": "Wert, Anteil",
         "change": "Änderung {{period}}"
       },
       "shareOf": "{{share}} der Vermögenswerte",
@@ -923,8 +923,8 @@
       "comparisonUnavailable": "Vergleich nicht verfügbar"
     },
     "accounts": {
-      "subtitle_one": "{{count}} Konto · {{total}} Ende {{month}} · {{share}} der Vermögenswerte",
-      "subtitle_other": "{{count}} Konten · {{total}} Ende {{month}} · {{share}} der Vermögenswerte",
+      "subtitle_one": "{{count}} Konto, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
+      "subtitle_other": "{{count}} Konten, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
       "noRate": "ohne Kurs: {{count}}"
     }
   },
@@ -1026,8 +1026,8 @@
     "loans": {
       "title": "Kredite",
       "calculatedNote": "Kreditsalden, Zinsen und Ablösebeträge werden aus dem Tilgungsplan berechnet. Gleichen Sie sie mit Ihrer Bank ab; die tatsächlichen Beträge können abweichen.",
-      "subtitle_one": "{{count}} Kredit · {{total}} am {{date}} · {{payment}} pro Monat",
-      "subtitle_other": "{{count}} Kredite · {{total}} am {{date}} · {{payment}} pro Monat",
+      "subtitle_one": "{{count}} Kredit, {{total}} am {{date}}, {{payment}} pro Monat",
+      "subtitle_other": "{{count}} Kredite, {{total}} am {{date}}, {{payment}} pro Monat",
       "subtitleShare": ", {{share}} der Einnahmen von {{month}}",
       "owedOn": "Geschuldet am {{date}}",
       "inCapital": "im Nettovermögen von {{month}}: {{amount}}"
@@ -1043,8 +1043,8 @@
       "valuationDeleted": "Bewertung gelöscht",
       "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen",
       "assetsIncomplete": "Die Summe der Vermögenswerte ist für diesen abgeschlossenen Monat nicht verfügbar oder nicht positiv",
-      "subtitle_one": "{{count}} Immobilie · {{total}} Ende {{month}} · {{share}} der Vermögenswerte",
-      "subtitle_other": "{{count}} Immobilien · {{total}} Ende {{month}} · {{share}} der Vermögenswerte"
+      "subtitle_one": "{{count}} Immobilie, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
+      "subtitle_other": "{{count}} Immobilien, {{total}} Ende {{month}}, {{share}} der Vermögenswerte"
     },
     "goals": {
       "title": "Ziele",
@@ -1174,7 +1174,7 @@
       },
       "timezoneHint": "Zum Beispiel Europe/Berlin oder America/New_York",
       "detect": "Ermitteln",
-      "zoneNow": "{{offset}} · jetzt {{time}}"
+      "zoneNow": "{{offset}}, jetzt {{time}}"
     }
   },
   "users": {
@@ -1230,7 +1230,7 @@
         "done": "Die Anmeldung über Telegram ist aktiv",
         "flow": {
           "intro": "Bis die Einrichtung abgeschlossen ist, melden sich alle weiter mit dem Familienpasswort an.",
-          "progress": "Schritt {{step}} von 3 · {{title}}",
+          "progress": "Schritt {{step}} von 3: {{title}}",
           "stage0": "Bot",
           "stage1": "Ihr Profil",
           "stage2": "Aktivieren",
@@ -1247,7 +1247,7 @@
           "grantHint": "Für die Telegram-Anmeldung muss jemand Benutzer und Einstellungen verwalten dürfen.",
           "manager": "Sie dürfen bereits Benutzer und Einstellungen verwalten.",
           "enableSignIn": "Wenn Sie fortfahren, wird die Anmeldung für dieses Benutzerkonto aktiviert.",
-          "ready": "{{member}} · {{account}} · verwaltet Benutzer und Einstellungen",
+          "ready": "{{member}}, {{account}}, verwaltet Benutzer und Einstellungen",
           "excluded": "Können sich noch nicht anmelden: {{members}}",
           "excludedHint": "Verbinden Sie ihre Telegram-Konten und aktivieren Sie die Anmeldung. Das Familienpasswort funktioniert dann nicht mehr für die Anmeldung.",
           "continue": "Weiter",

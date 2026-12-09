@@ -1,4 +1,4 @@
-[English](README.md) · [Русский](README.ru-RU.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+[English](README.md) | [Русский](README.ru-RU.md) | [Deutsch](README.de-DE.md) | [Español](README.es-ES.md) | [Français](README.fr-FR.md) | [Português](README.pt-BR.md) | [中文](README.zh-CN.md)
 
 ![Monido logo](docs/assets/logo.svg)
 
@@ -8,7 +8,7 @@ Acompanhe seu patrimônio líquido, suas receitas e despesas, sozinho ou em fam�
 
 [![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
 
-[Site](https://monido.dev) · [Demo ao vivo](https://demo.monido.dev) · [Ajude a construir o Monido](CONTRIBUTING.md) · [Versões](https://github.com/stanislav-petryashov/monido/releases)
+[Site](https://monido.dev) | [Demo ao vivo](https://demo.monido.dev) | [Ajude a construir o Monido](CONTRIBUTING.md) | [Versões](https://github.com/stanislav-petryashov/monido/releases)
 
 [Experimente a demo ao vivo](https://demo.monido.dev): uma família fictícia em uma cópia privada por 15 minutos, nada para instalar; a tela de login mostra a senha.
 
@@ -17,10 +17,10 @@ Acompanhe seu patrimônio líquido, suas receitas e despesas, sozinho ou em fam�
 ## Perguntas que o Monido responde
 
 - **Quanto temos, descontadas as dívidas?** Contas, investimentos, imóveis e empréstimos de cada membro da família, em todas as moedas, em um só número. [Exemplo](docs/use-cases/family-net-worth.md)
-- **Ficamos mais ricos este ano, ou foram os preços e o câmbio que mudaram?** O patrimônio líquido ao longo do tempo e seu crescimento real, descontada a inflação, na moeda em que você gasta. [Exemplo](docs/use-cases/wealth-change.md) · [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
-- **Quanto nós mesmos poupamos e quanto cresceu sozinho?** O valor poupado e a taxa de poupança de cada mês, e o crescimento além deles. [Exemplo](docs/use-cases/monthly-savings.md) · [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
-- **Por quanto tempo aguentaríamos sem renda?** A reserva de emergência em meses de despesas. [Exemplo](docs/use-cases/emergency-reserve.md) · [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Quando alcançamos nossas metas, e podemos pagar por isto?** Datas das metas a partir do que vocês realmente poupam; com o Consultor opcional do Claude, uma compra ou um empréstimo avaliado com os seus próprios números e enviado à família para votação. [Metas](docs/use-cases/savings-goal.md) · [Uma decisão em família](docs/use-cases/family-decision.md)
+- **Ficamos mais ricos este ano, ou foram os preços e o câmbio que mudaram?** O patrimônio líquido ao longo do tempo e seu crescimento real, descontada a inflação, na moeda em que você gasta. [Exemplo](docs/use-cases/wealth-change.md), [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
+- **Quanto nós mesmos poupamos e quanto cresceu sozinho?** O valor poupado e a taxa de poupança de cada mês, e o crescimento além deles. [Exemplo](docs/use-cases/monthly-savings.md), [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
+- **Por quanto tempo aguentaríamos sem renda?** A reserva de emergência em meses de despesas. [Exemplo](docs/use-cases/emergency-reserve.md), [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
+- **Quando alcançamos nossas metas, e podemos pagar por isto?** Datas das metas a partir do que vocês realmente poupam; com o Consultor opcional do Claude, uma compra ou um empréstimo avaliado com os seus próprios números e enviado à família para votação. [Metas](docs/use-cases/savings-goal.md), [Uma decisão em família](docs/use-cases/family-decision.md)
 
 ## Início rápido
 

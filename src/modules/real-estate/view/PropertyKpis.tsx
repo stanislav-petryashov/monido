@@ -66,7 +66,7 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
             <dd className="kpi__value num">{ltv === null ? '—' : fmtPct(ltv)}</dd>
             <dd className="kpi__meta">
               {loanHref ? <a className="link-accent" href={loanHref}>{equity.loans.map(l => l.name).join(', ')}</a> : equity.loans.map(l => l.name).join(', ')}
-              {equity.debtBase !== null && ` · ${money(equity.debtBase, base.currency)}`}
+              {equity.debtBase !== null && `, ${money(equity.debtBase, base.currency)}`}
             </dd>
           </div>
           {ltv !== null && equity.valueBase !== null && (

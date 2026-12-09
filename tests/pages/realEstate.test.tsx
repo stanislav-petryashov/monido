@@ -54,7 +54,7 @@ describe('Real estate: the title row', () => {
   it('says how many properties, their total on the closed month and their share of the assets', async () => {
     stub()
     renderAdmin(<RealEstateSubtitle />)
-    expect(await screen.findByText('2 properties · $913,094 on September 2026 · 79.8% of assets')).toBeInTheDocument()
+    expect(await screen.findByText('2 properties, $913,094 on September 2026, 79.8% of assets')).toBeInTheDocument()
   })
 })
 
@@ -65,9 +65,9 @@ describe('Real estate: the list', () => {
     await ready()
     const rows = screen.getAllByRole('button', { name: /House on Maple Street|Apartment in Leipzig/ }).filter(b => b.classList.contains('side-list__item'))
     expect(rows.map(r => r.querySelector('.record-row__name')!.textContent)).toEqual([HOUSE, FLAT])
-    expect(rows[0]).toHaveTextContent('Robin · USD · valuation 2025')
+    expect(rows[0]).toHaveTextContent('Robin USD valuation 2025')
     expect(rows[0]).toHaveTextContent('+$16,500 for 2025')
-    expect(rows[0]).toHaveTextContent('equity $195,718 · mortgage 65.5%')
+    expect(rows[0]).toHaveTextContent('equity $195,718, mortgage 65.5%')
     expect(rows[1]).toHaveTextContent('+€10,500 for 2025')
     expect(rows[1]).not.toHaveTextContent('equity')
     expect(rows[0]).toHaveAttribute('aria-current', 'true')
@@ -122,7 +122,7 @@ describe('Real estate: the head and the KPIs', () => {
     await ready()
     expect(kpi('Equity')).toBe('$195,718')
     expect(kpi('Mortgage-to-value')).toBe('65.5%')
-    expect(screen.getByText('valuation 2025 · on 09/30/2026')).toBeInTheDocument()
+    expect(screen.getByText('valuation 2025, on 09/30/2026')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: MORTGAGE })).toHaveAttribute('href', `/loans#${encodeURIComponent(MORTGAGE)}`)
     expect(screen.getByRole('img', { name: 'The value: equity 34.5%, mortgage 65.5%' })).toBeInTheDocument()
     fireEvent.click(rowOf(FLAT))
@@ -135,7 +135,7 @@ describe('Real estate: the head and the KPIs', () => {
     render()
     await ready()
     expect(kpi('Loan-to-value')).toBe('7%')
-    expect(rowOf(HOUSE)).toHaveTextContent('equity $528,000 · loan 7%')
+    expect(rowOf(HOUSE)).toHaveTextContent('equity $528,000, loan 7%')
     expect(screen.getByText('value − loan balance on 09/30/2026')).toBeInTheDocument()
   })
 
@@ -188,7 +188,7 @@ describe('Real estate: the charts', () => {
     expect(chart.querySelector('.re-chart__band')).not.toBeNull()
     expect(chart).toHaveTextContent('no valuation')
     expect([...chart.querySelectorAll('.re-chart__t--now')].map(t => t.textContent)).toEqual(['2026'])
-    expect(chart).toHaveTextContent('purchase $520,000 · 09/15/2022')
+    expect(chart).toHaveTextContent('purchase $520,000, 09/15/2022')
     expect([...chart.querySelectorAll('.re-chart__cl')].map(t => t.textContent)).toEqual(['0', '+15.5K', '+16K', '+16.5K', '—'])
   })
 
@@ -197,9 +197,9 @@ describe('Real estate: the charts', () => {
     render()
     await ready()
     const wf = screen.getByRole('img', { name: 'Equity: $104,000 at purchase, $195,718 now' })
-    expect([...wf.querySelectorAll('.wf__n')].map(n => n.textContent)).toEqual(['At purchase · 09/15/2022', 'Value change · 520,000 → $568,000', 'Mortgage repaid · 416,000 → $372,282', 'Now · September 2026'])
+    expect([...wf.querySelectorAll('.wf__n')].map(n => n.textContent)).toEqual(['At purchase (09/15/2022)', 'Value change: 520,000 → $568,000', 'Mortgage repaid: 416,000 → $372,282', 'Now (September 2026)'])
     expect([...wf.querySelectorAll('.wf__v')].map(n => n.textContent)).toEqual(['$104,000', '+$48,000', '+$43,718', '$195,718'])
-    expect(screen.getByText('$104,000 → $195,718 · mortgage 65.5% of the value')).toBeInTheDocument()
+    expect(screen.getByText('$104,000 → $195,718, mortgage 65.5% of the value')).toBeInTheDocument()
     fireEvent.click(rowOf(FLAT))
     await screen.findByRole('heading', { name: FLAT })
     expect(screen.queryByRole('heading', { name: 'How the equity grew' })).toBeNull()
@@ -224,7 +224,7 @@ describe('Real estate: the valuations and the editor', () => {
     expect(rows[0]).toHaveTextContent('+$16,500 +3%')
     expect(rows[3]).toHaveTextContent('= the purchase price')
     expect(rows[3]).toHaveTextContent('Agency')
-    expect(screen.getByText('4 valuations · newest first · in USD')).toBeInTheDocument()
+    expect(screen.getByText('4 valuations, newest first, in USD')).toBeInTheDocument()
   })
 
   it('the new valuation: the year prefilled, the last one as placeholder, the live comparison; the primary goes quiet', async () => {
@@ -238,7 +238,7 @@ describe('Real estate: the valuations and the editor', () => {
     expect(within(screen.getByRole('radiogroup', { name: 'Currency' })).getByRole('radio', { name: 'USD' })).toBeChecked()
     expect(screen.getByText('the last valuation, 2025: $568,000')).toBeInTheDocument()
     typeText(value, '585000')
-    expect(screen.getByText('vs the 2025 valuation: +$17,000 +3% · since purchase +$65,000')).toBeInTheDocument()
+    expect(screen.getByText('vs the 2025 valuation: +$17,000 +3%; since purchase +$65,000')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Enter the 2026 valuation' })).toHaveClass('btn--ghost')
   })
 
@@ -287,7 +287,7 @@ describe('Real estate: incomplete totals', () => {
     const values = [{ name: HOUSE, member: 'Robin', currency: 'EUR', value: 9122000, valueBase: null }, { name: FLAT, member: 'Noa', currency: 'EUR', value: 16078500, valueBase: null }]
     stub({ rows: [flat(1, 2025, 9122000), { ...flat(2, 2025, 16078500), name: HOUSE }], extra: { realEstate: values } })
     renderAdmin(<><RealEstateSubtitle /><DataPage screen={RealEstateScreen} /></>)
-    expect(await screen.findByText(/2 properties · — on September 2026 · — of assets/)).toBeInTheDocument()
+    expect(await screen.findByText(/2 properties, — on September 2026, — of assets/)).toBeInTheDocument()
     expect(screen.getAllByText(/no exchange rate to convert/i).length).toBeGreaterThan(0)
     expect(rowOf(HOUSE)).toHaveTextContent('€16,078,500')
     expect(rowOf(FLAT)).toHaveTextContent('€9,122,000')
@@ -303,7 +303,7 @@ describe('Real estate: incomplete totals', () => {
   it('shows a known zero total and share', async () => {
     stub({ extra: { realEstate: [{ name: HOUSE, member: 'Robin', currency: 'USD', value: 0, valueBase: 0 }, { name: FLAT, member: 'Noa', currency: 'EUR', value: 0, valueBase: 0 }] } })
     renderAdmin(<RealEstateSubtitle />)
-    expect(await screen.findByText('2 properties · $0 on September 2026 · 0% of assets')).toBeInTheDocument()
+    expect(await screen.findByText('2 properties, $0 on September 2026, 0% of assets')).toBeInTheDocument()
   })
 })
 
@@ -313,7 +313,7 @@ describe('Real estate: coverage and privacy', () => {
     const data = { ...snapshot(), capitalCoverage: [{ month: '2026-09', assetsKnown: false, liquidKnown: false, capitalKnown: false, missingAccounts: [] }] }
     stubApi({ real_estate: ROWS, members: [], currencies: [] }, { answer: { '/api/snapshot': () => jsonResponse(data) } })
     renderAdmin(<><RealEstateSubtitle /><DataPage screen={RealEstateScreen} /></>)
-    expect(await screen.findByText(/2 properties · \$913,094 on September 2026 · — of assets/)).toBeInTheDocument()
+    expect(await screen.findByText(/2 properties, \$913,094 on September 2026, — of assets/)).toBeInTheDocument()
     expect(screen.getAllByText(/asset total is unavailable/i).length).toBeGreaterThan(0)
     expect(kpi('Share of assets')).toBe('—')
     expect(screen.queryByRole('img', { name: "Each property's share of the assets" })).toBeNull()
@@ -326,7 +326,7 @@ describe('Real estate: coverage and privacy', () => {
     const data = { ...snapshot(), capitalCoverage }
     stubApi({ real_estate: ROWS, members: [], currencies: [] }, { answer: { '/api/snapshot': () => jsonResponse(data) } })
     renderAdmin(<><RealEstateSubtitle /><DataPage screen={RealEstateScreen} /></>)
-    expect(await screen.findByText(/2 properties · \$913,094 on September 2026 · — of assets/)).toBeInTheDocument()
+    expect(await screen.findByText(/2 properties, \$913,094 on September 2026, — of assets/)).toBeInTheDocument()
     expect(screen.getAllByText(/asset total is unavailable/i).length).toBeGreaterThan(0)
     expect(kpi('Value')).toBe('$568,000')
     expect(kpi('Share of assets')).toBe('—')
@@ -339,7 +339,7 @@ describe('Real estate: coverage and privacy', () => {
     stubPrivacyOn()
     stub({ extra: { realEstate: [{ name: HOUSE, member: 'Robin', currency: 'USD', value: 568000, valueBase: 568000 }, { name: FLAT, member: 'Noa', currency: 'EUR', value: 9122000, valueBase: null }] } })
     renderAdmin(<><RealEstateSubtitle /><DataPage screen={RealEstateScreen} /></>, { dashboard: true })
-    expect(await screen.findByText(/2 properties · — on September 2026 · — of assets/)).toBeInTheDocument()
+    expect(await screen.findByText(/2 properties, — on September 2026, — of assets/)).toBeInTheDocument()
     expect(screen.getAllByText(/no exchange rate to convert/i).length).toBeGreaterThan(0)
     const page = document.querySelector('.admin-split') as HTMLElement
     expect(page).not.toHaveTextContent(/568,000|9,122,000|1,144,127/)

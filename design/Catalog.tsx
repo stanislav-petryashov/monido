@@ -101,7 +101,7 @@ export function Catalog({ language = 'ru-RU', settingsKey = '' }: { language?: s
   const duplicates = hash === 'to-merge'
   const title = tokens ? copy.tokens : duplicates ? copy.duplicates : names[entry.name] ?? entry.name
   return <div className="dc__layout"><aside>
-    <button className="dc-menu btn btn--ghost" aria-expanded={menu} aria-controls="dc-nav" onClick={() => setMenu(!menu)}>{copy.contents} · {title}</button>
+    <button className="dc-menu btn btn--ghost" aria-expanded={menu} aria-controls="dc-nav" onClick={() => setMenu(!menu)}>{copy.contents}: {title}</button>
     <nav id="dc-nav" className={menu ? 'dc-nav expanded' : 'dc-nav'} aria-label={copy.contents}>
       <h2>{copy.elements}</h2>
       {Object.entries(directory).map(([section, items]) => <details key={section + hash} open={!tokens && !duplicates && group === section}>

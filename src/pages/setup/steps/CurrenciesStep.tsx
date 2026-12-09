@@ -49,7 +49,7 @@ export function CurrenciesStep({ wizard }: StepProps) {
               <Select value={stored} disabled={writes > 0} onChange={e => {
                 if (e.target.value !== stored) save.mutate({ currency: e.target.value })
               }}>
-                {options.map(code => <option key={code} value={code}>{code} · {currencyName(code, i18n.language)}</option>)}
+                {options.map(code => <option key={code} value={code}>{code} ({currencyName(code, i18n.language)})</option>)}
               </Select>
             </Field>
           </div>

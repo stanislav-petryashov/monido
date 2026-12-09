@@ -37,7 +37,7 @@ describe('AppShell', () => {
     window.history.replaceState(null, '', '/admin')
     renderApp()
     await waitFor(() => expect(window.location.pathname).toBe('/accounts'))
-    await waitFor(() => expect(document.title).toBe(`${title('/accounts')} · ${APP_TITLE}`))
+    await waitFor(() => expect(document.title).toBe(`${title('/accounts')} | ${APP_TITLE}`))
   })
 
   it.each([
@@ -78,7 +78,7 @@ describe('AppShell', () => {
     expect(await screen.findByRole('heading', { level: 1, name: title('/') })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('link', { name: title('/assets') }))
     expect(await screen.findByRole('heading', { level: 1, name: title('/assets') })).toBeInTheDocument()
-    expect(document.title).toBe(`${title('/assets')} · ${APP_TITLE}`)
+    expect(document.title).toBe(`${title('/assets')} | ${APP_TITLE}`)
   })
 
   it('the first visit to a lazily loaded data page focuses its heading', async () => {
@@ -100,7 +100,7 @@ describe('AppShell', () => {
     window.history.replaceState(null, '', '/accounts')
     renderWithSnapshot(<AppShell />, makeSnapshot(), { notify: true })
     expect(await screen.findByRole('heading', { level: 1, name: 'Accounts' })).toBeInTheDocument()
-    expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts · $19,268 on June 2031 · 10.4% of assets')
+    expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts, $19,268 on June 2031, 10.4% of assets')
     const add = await headerAction('Add account')
     expect(add.closest('.title-row')).not.toBeNull()
     expect(document.querySelectorAll('.page-action-slot')).toHaveLength(1)
@@ -114,7 +114,7 @@ describe('AppShell', () => {
     snapshot.capital!.accounts[1] = { ...snapshot.capital!.accounts[1], valueBase: null }
     renderWithSnapshot(<AppShell />, snapshot, { notify: true })
     await screen.findByRole('heading', { level: 1, name: 'Accounts' })
-    await waitFor(() => expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts · $15,748 on June 2031 · 8.5% of assets · without a rate: 1'))
+    await waitFor(() => expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts, $15,748 on June 2031, 8.5% of assets; without a rate: 1'))
   })
 
   it('does not steal focus on the initial load, even in StrictMode', async () => {

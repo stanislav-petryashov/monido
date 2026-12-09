@@ -5,6 +5,7 @@ import type { HoldingChange } from '../../domain/assetChanges'
 import { fmtPct } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { holdingKey, holdingTones, TONES } from './tones'
+import { MetaList } from '../../components/ui/MetaList'
 
 type MapType = keyof typeof TONES
 /** Under this share of the assets a tile shows only its share */
@@ -60,7 +61,7 @@ export function AssetMap({ holdings, total, totalKnown = true, scopeKnown = true
     const tiny = share < TINY
     const pct = totalKnown ? fmtPct(share * 100) : '—'
     const change = overLabel === null || !h.changeKnown ? null : `${signed(h.change, fmt)} ${overLabel}`
-    const label = `${h.member ? `${h.name} · ${h.member}` : h.name}: ${fmt(h.valueBase)}${change ? `, ${change}` : ''}`
+    const label = `${h.member ? `${h.name} (${h.member})` : h.name}: ${fmt(h.valueBase)}${change ? `, ${change}` : ''}`
     const props = {
       className: `asset-tile asset-tone--${toneOf(h)}${tiny ? ' asset-tile--tiny' : ''}`,
       style: flex(h.valueBase),
@@ -70,8 +71,8 @@ export function AssetMap({ holdings, total, totalKnown = true, scopeKnown = true
     const body: ReactNode = tiny ? <span className="asset-tile__v">{pct}</span> : (
       <>
         <b>{h.name}</b>
-        <span className="asset-tile__v">{`${pct} · ${fmt(h.valueBase)}`}</span>
-        {(h.member || change) && <span className="asset-tile__c">{[h.member, change].filter(Boolean).join(' · ')}</span>}
+        <span className="asset-tile__v"><MetaList items={[pct, fmt(h.valueBase)]} /></span>
+        {(h.member || change) && <span className="asset-tile__c"><MetaList items={[h.member, change]} /></span>}
       </>
     )
     const to = recordOf(h)

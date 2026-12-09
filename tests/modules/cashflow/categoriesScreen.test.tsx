@@ -10,7 +10,7 @@ import { renderAdmin, testClient } from '../../helpers/render'
 // the demo family on 12.11.2026: September is the last closed month, October is open; September's accounts leave
 // 1 144,15 $ of expenses and 280 $ of income without a category
 const { snapshot, spending } = await demoFamilyData()
-const HARBORLINE = 'Break down: Harborline Checking · Ryan, September 2026'
+const HARBORLINE = 'Break down: Harborline Checking (Ryan), September 2026'
 
 interface Call { url: string; method: string; body?: unknown }
 
@@ -59,7 +59,7 @@ describe('the categories screen on the demo family', () => {
     // the cells say how much of each closed month's expenses is split, as progress; no status fills
     expect(screen.getByRole('button', { name: /^September 2026:/ })).toHaveTextContent('89.1% of expenses')
     expect(screen.getByRole('button', { name: /^March 2026:/ })).toHaveTextContent('83.9% of expenses')
-    expect(screen.getByText('89.1% of expenses split · 98% of income · not split $1,144 · $280')).toBeInTheDocument()
+    expect(screen.getByText('89.1% of expenses split, 98% of income; not split $1,144, $280')).toBeInTheDocument()
   })
 
   it('a month with income categories and no expense lines says income only', async () => {
@@ -82,7 +82,7 @@ describe('the categories screen on the demo family', () => {
     render()
     const rows = within(await table()).getAllByRole('row').slice(1).map(r => within(r).getAllByRole('cell')[0]!.textContent)
     expect(rows).toEqual([
-      'ABluefinch High-Yield Savings Annika · USD', 'RHarborline Checking Ryan · USD', 'RKestrel Brokerage Ryan · USD', 'ARheinau Bank Annika · EUR',
+      'ABluefinch High-Yield Savings Annika USD', 'RHarborline Checking Ryan USD', 'RKestrel Brokerage Ryan USD', 'ARheinau Bank Annika EUR',
       'Loan payments Car loan, Maple Street mortgage', 'Brisaluna card (Annika)Other source', 'Harborline card (Ryan)Other source',
     ])
     const harborline = within(await table()).getByText('Harborline Checking').closest('tr')!
@@ -98,7 +98,7 @@ describe('the categories screen on the demo family', () => {
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
     const editor = await screen.findByRole('form', { name: HARBORLINE })
     const expenses = within(editor).getByRole('group', { name: 'Expenses' })
-    expect(expenses).toHaveTextContent('Of 3,530.00: 3,230.00 allocated · 300.00 unallocated')
+    expect(expenses).toHaveTextContent('Of 3,530.00: 3,230.00 allocated, 300.00 unallocated')
     fireEvent.click(within(editor).getByRole('button', { name: 'Add expense line' }))
     const lines = within(expenses).getAllByRole('group', { name: /^Expense line/ })
     const last = lines[lines.length - 1]!

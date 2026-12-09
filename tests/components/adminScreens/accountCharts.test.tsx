@@ -134,7 +134,7 @@ describe('MonthHeatmap', () => {
     // −300 against the largest change, +500: the second step
     expect(heat.querySelector('[title="Mar 2031: −$300"]')).toHaveClass('acc-heat__cell--down-2')
     expect(heat.querySelector('[title="Apr 2031: +$500"]')).toHaveTextContent('+500')
-    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('change of the balance · 15 months up, 1 down')
+    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('change of the balance: 15 months up, 1 down')
     // the grid is an image: its content in words beside it
     expect(container.querySelector('.sr-only')).toHaveTextContent(
       'The balance rose in 15 months and fell in 1. The biggest rise: April 2031, +$500. The biggest fall: March 2031, −$300.')
@@ -174,21 +174,21 @@ describe('FlowsChart', () => {
     expect(container.querySelectorAll('.acc-flows__inc')).toHaveLength(12 + 1)
     expect(container.querySelectorAll('rect.acc-flows__exp')).toHaveLength(12)
     expect(pointsOf(container.querySelector('polyline.acc-flows__left')!)).toHaveLength(12)
-    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('over 12 months: income $85,200 · expenses $43,800 · left +$41,400')
+    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('over 12 months: income $85,200, expenses $43,800, left +$41,400')
   })
 
   it('a month without a flow row is a gap: no column, the «left» line broken there', () => {
     const { container } = renderWithClient(<FlowsChart name="Harborline" currency="USD" flows={flows.filter(f => f.month !== '2030-12')} lastMonth={LAST} window="12" firstMonth={null} compact={false} />)
     expect(container.querySelectorAll('rect.acc-flows__exp')).toHaveLength(11)
     expect([...container.querySelectorAll('polyline.acc-flows__left')].map(l => pointsOf(l).length)).toEqual([6, 5])
-    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('income $78,100 · expenses $40,300 · left +$37,800')
+    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('income $78,100, expenses $40,300, left +$37,800')
   })
 
   it('over all time it starts where the balance card does; amounts masked in privacy mode', () => {
     stubPrivacyOn()
     const { container } = renderWithClient(<FlowsChart name="Harborline" currency="USD" flows={flows} lastMonth={LAST} window="all" firstMonth="2030-01" compact={false} />, { dashboard: true })
     expect(within(container).getByRole('img', { name: 'Harborline: income and expenses by month, January 2030 – May 2031' })).toBeInTheDocument()
-    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('over all time: income ••• · expenses ••• · left •••')
+    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('over all time: income •••, expenses •••, left •••')
     expect(container.textContent).not.toMatch(/\$/)
   })
 })

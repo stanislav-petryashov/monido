@@ -15,7 +15,7 @@ vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const PAGES: [string, ReactElement, string[]][] = [
   ['Overview', <Overview />, ['Family goals and stability', 'Current stability']],
-  ['Assets', <Assets />, ['Assets · June 2031', 'Accounts and property']],
+  ['Assets', <Assets />, ['Assets, June 2031', 'Accounts and property']],
   ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
   ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Gets now']],
 ]
@@ -159,7 +159,7 @@ describe('CashFlow income by source', () => {
   })
   it('without income lines in the month: active and passive, and the card says the income is not split', () => {
     renderPage(<CashFlow />, withIncome([month({ month: '2031-05' })]))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 · 6.1%')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 (6.1%)')
     expect(card().getByText('Income of the period is not split by category.')).toBeInTheDocument()
   })
 })
