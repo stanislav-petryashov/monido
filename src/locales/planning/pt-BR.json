@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Quanto você pode gastar",
-    "freeLabel": "Livre · {{month}}",
+    "freeLabel": "Livre ({{month}})",
     "freeLead": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos.",
     "freeLeadMonths": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos: {{months}} de despesas habituais.",
     "unavailable": "Não disponível de imediato",
@@ -26,13 +26,13 @@
     "waitTitle": "Quais contas aguardam confirmação",
     "waitHow": "Todo mês, confirme o acesso ao seu dinheiro e os valores separados para o colchão, as metas e os compromissos. As sugestões vêm do mês anterior.",
     "missingRate": "O cálculo precisa da taxa de câmbio da moeda da conta para este mês.",
-    "confirmAll_one": "Confirmar {{month}} · {{count}} conta",
-    "confirmAll_many": "Confirmar {{month}} · {{count}} contas",
-    "confirmAll_other": "Confirmar {{month}} · {{count}} contas",
+    "confirmAll_one": "Confirmar {{month}} ({{count}} conta)",
+    "confirmAll_many": "Confirmar {{month}} ({{count}} contas)",
+    "confirmAll_other": "Confirmar {{month}} ({{count}} contas)",
     "accountsTitle": "Contas de {{month}}",
-    "accountsMeta": "confirmadas {{confirmed}} de {{total}} · valores na moeda da conta",
+    "accountsMeta": "confirmadas {{confirmed}} de {{total}}; valores na moeda da conta",
     "captionFree": "livre {{free}}",
-    "captionSetAside": "livre {{free}} · separado {{amount}}: {{why}}",
+    "captionSetAside": "livre {{free}}; separado {{amount}}: {{why}}",
     "captionUnavailable": "não disponível de imediato",
     "captionBefore": "{{month}}: disponível, separado {{amount}}",
     "captionBeforeUnavailable": "{{month}}: não disponível",
@@ -66,7 +66,7 @@
     "missingBalances": "Faltam saldos de contas esperados. O dinheiro disponível fica desconhecido até os saldos serem conciliados.",
     "history": "Revisar confirmações salvas",
     "historyNote": "Todos os meses salvos aparecem aqui, incluindo contas que não são mais mostradas acima. Limpe confirmações desatualizadas antes de excluir uma conta ou corrigir a moeda dela. Limpar um rótulo não altera os saldos das contas.",
-    "historicalItem": "{{name}} / {{member}} · {{month}} · {{amount}}",
+    "historicalItem": "{{name}} / {{member}}, {{month}}, {{amount}}",
     "clearHistorical": "Limpar a confirmação de {{name}} / {{member}} de {{month}}",
     "clear": "Limpar confirmação",
     "invalid": "Os valores separados não podem ser negativos e, juntos, não podem passar deste saldo.",
@@ -104,7 +104,7 @@
         "percent": "Variação, %",
         "noPercent": "Nenhuma série selecionada tem uma base percentual válida.",
         "showAmounts": "Mostrar valores",
-        "dates": "{{from}} – {{to}} · meses fechados",
+        "dates": "{{from}} – {{to}} (meses fechados)",
         "actualDates": "Cálculo: {{from}} – {{to}}",
         "change": "Variação do patrimônio líquido",
         "insufficient": "Para calcular o crescimento, são necessários dois saldos mensais disponíveis.",
@@ -130,9 +130,9 @@
   },
   "goalsPage": {
     "finding": "Você poupa {{saving}} por mês (a média de {{months}}); as metas precisam de {{need}} para cumprir os prazos. {{onTime}} de {{count}} no prazo.",
-    "findingOff_one": "{{count}} meta · {{need}} por mês cumpre o prazo. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
-    "findingOff_many": "{{count}} metas · {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
-    "findingOff_other": "{{count}} metas · {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
+    "findingOff_one": "{{count}} meta: {{need}} por mês cumpre o prazo. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
+    "findingOff_many": "{{count}} metas: {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
+    "findingOff_other": "{{count}} metas: {{need}} por mês cumprem os prazos. Não se sabe se você consegue: receitas e despesas não são acompanhadas.",
     "findingNone": "Ainda não há metas.",
     "add": "Adicionar meta",
     "back": "Metas",
@@ -145,8 +145,8 @@
       "spare": "suficiente, sobram {{amount}}",
       "bullet": "Valor poupado de {{saving}} frente aos {{need}} de que as metas precisam",
       "needOff": "Necessário por mês",
-      "needOffMeta": "para cumprir os prazos · quanto você poupa: sem dados",
-      "amount": "{{current}} de {{target}} · até {{month, month}}",
+      "needOffMeta": "para cumprir os prazos; quanto você poupa: sem dados",
+      "amount": "{{current}} de {{target}}, até {{month, month}}",
       "progress": "Poupado {{pct}}"
     },
     "status": {
@@ -181,8 +181,8 @@
     "kpi": {
       "figures": "Os números da meta",
       "saved": "Poupado",
-      "savedMeta": "de {{target}} · informado à mão",
-      "savedFireMeta": "de {{target}} · {{pct}}",
+      "savedMeta": "de {{target}}, informado à mão",
+      "savedFireMeta": "de {{target}} ({{pct}})",
       "need": "Necessário por mês",
       "needMeta": "faltam {{left}} em {{span}}",
       "needOverdue": "prazo vencido: tudo o que falta",
@@ -199,7 +199,7 @@
       "needFlows": "precisa de receitas e despesas",
       "forecast": "Previsão a {{rate}}%",
       "growth": "Crescimento necessário",
-      "growthMeta": "por ano para cumprir o prazo de {{month, month}} · {{actual}} em todo o histórico",
+      "growthMeta": "por ano para cumprir o prazo de {{month, month}}; {{actual}} em todo o histórico",
       "growthNoHistory": "por ano para cumprir o prazo de {{month, month}}"
     },
     "progress": "Poupado {{current}} de {{target}}",
@@ -229,8 +229,8 @@
     "chart": {
       "title": "Como ela se acumula",
       "fireTitle": "Quando ela é alcançada",
-      "meta": "por mês, a partir do que é poupado hoje · em {{currency}}",
-      "fireMeta": "com os aportes que a fila de metas deixa · em {{currency}}",
+      "meta": "por mês, a partir do que é poupado hoje, em {{currency}}",
+      "fireMeta": "com os aportes que a fila de metas deixa, em {{currency}}",
       "label": "Como “{{name}}” se acumula pelo plano",
       "fireLabel": "A previsão do valor poupado para “{{name}}”",
       "deadline": "prazo {{month}}",
@@ -248,7 +248,7 @@
     "shares": {
       "title": "Como as metas dividem {{saving}} por mês",
       "titleOff": "Como as metas dividem o valor poupado",
-      "meta": "o prazo mais próximo primeiro · {{count}} meses",
+      "meta": "o prazo mais próximo primeiro, {{count}} meses",
       "label": "Como as metas dividem o valor poupado por mês",
       "bar": "{{name}}: {{amount}}, {{month}}",
       "goal": "Meta",
@@ -315,9 +315,9 @@
       "saving": "Se poupássemos por mês",
       "savingMeta": "uma simulação; você poupa a média de {{months}}"
     },
-    "findingNoMonths_one": "{{count}} metas · {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
-    "findingNoMonths_many": "{{count}} metas · {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
-    "findingNoMonths_other": "{{count}} metas · {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
+    "findingNoMonths_one": "{{count}} metas: {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
+    "findingNoMonths_many": "{{count}} metas: {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
+    "findingNoMonths_other": "{{count}} metas: {{need}} por mês cumprem seus prazos. Não se sabe se você vai cumpri-los até que o primeiro mês com receitas e despesas seja encerrado.",
     "noticeNoMonths": "Ainda não foi encerrado nenhum mês com receitas e despesas, portanto, não se sabe quanto você economiza e não é possível calcular quando uma meta será atingida. Encerre um mês no assistente para verificar isso."
   }
 }

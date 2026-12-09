@@ -7,6 +7,7 @@ import { loanTone, useCents } from './money'
 import '../../../../styles/accounts.css'
 import '../../../../styles/real-estate.css'
 import '../../../../styles/loans.css'
+import { MetaList } from '../../../../components/ui/MetaList'
 
 /** A loan as the list shows it */
 export interface ListLoan {
@@ -56,7 +57,7 @@ interface LoanListProps {
 
 /**
  * The Loans list: «Owed on <today>» with the family total and the closed month's figure under it, a row per loan — the
- * owner, the name, the balance today; «owner · rate» and the payment a month; «until <last payment> · N% repaid» (a
+ * owner, the name, the balance today; «owner, rate» and the payment a month; «until <last payment>, N% repaid» (a
  * closed loan dimmed, «closed <date>», no balance) — then the payments a month as one track and, with two or more paying
  * loans, «When they end». Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
  */
@@ -88,10 +89,10 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           <span className="record-row__bal num">{l.balance === null ? '' : money(l.balance, l.currency)}</span>
           <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: fmtPct(l.rate, { digits: 2 }) })}</span>
           <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: cents(l.payment, l.currency) }) : ''}</span>
-          <span className="ln-row__end">{[
+          <span className="ln-row__end"><MetaList items={[
             l.closed !== null && (l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')),
             l.balance !== null && l.last && t('data.loans.listing.until', { date: fmtDayNumeric(l.last), share: l.repaid === null ? '—' : fmtPct(l.repaid) }),
-          ].filter(Boolean).join(' · ')}</span>
+          ]} /></span>
         </button>
       ))}
       {loans.length === 0 && <p className="empty">{empty}</p>}

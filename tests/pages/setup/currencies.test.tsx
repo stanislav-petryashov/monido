@@ -13,7 +13,7 @@ it('lists seeded currencies, names the base and protects it from removal', async
   renderWizard({ step: 'currencies' })
   await open()
   expect(await screen.findByRole('combobox', { name: 'Currency for totals' })).toHaveValue('USD')
-  expect(screen.getByRole('option', { name: /USD · US Dollar/ })).toBeInTheDocument()
+  expect(screen.getByRole('option', { name: /USD \(US Dollar\)/ })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Remove: USD' })).toBeNull()
   expect(screen.getAllByRole('button', { name: /Remove:/ })).toHaveLength(2)
 })

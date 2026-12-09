@@ -57,11 +57,11 @@ describe('the hero, confirmed', () => {
   it('shows the free amount, its months of usual expenses and the two minis', async () => {
     await draw()
     const h = within(hero())
-    expect(h.getByText('Free · June 2031')).toBeInTheDocument()
+    expect(h.getByText('Free (June 2031)')).toBeInTheDocument()
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$8,000')
     expect(h.getByText(/committed payments: 4 mo of usual expenses/)).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Cushion$4,400')
-    expect(h.getByText('2.2 mo of expenses · goal 6 mo')).toBeInTheDocument()
+    expect(h.getByText('2.2 mo of expenses, goal 6 mo')).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Available at once$15,500')
     expect(h.getByText('43.7% of the money on the accounts')).toBeInTheDocument()
   })
@@ -82,7 +82,7 @@ describe('the hero, confirmed', () => {
     const amounts = [...document.querySelectorAll('.avail-legend td.num:not(.avail-legend__share)')].map(td => Number(td.textContent!.replace(/[$,]/g, '')))
     expect(amounts.reduce((s, a) => s + a, 0)).toBe(35500)
     expect([...document.querySelectorAll('.avail-legend__why')].map(e => e.textContent)).toEqual([
-      'Other: invested or locked', 'on Savings · compare in Financial health', 'on Savings · goal progress is entered separately', 'on Checking'])
+      'Other: invested or locked', 'on Savings compare in Financial health', 'on Savings goal progress is entered separately', 'on Checking'])
   })
   it('masks every amount and drops the proportions in privacy mode', async () => {
     await draw(undefined, { hidden: true })
@@ -101,14 +101,14 @@ describe('the hero, waiting', () => {
     expect(h.getByText('—')).toBeInTheDocument()
     expect(h.getByText(/Confirm all accounts to calculate the total\. 2 of 3 confirmed\./)).toBeInTheDocument()
     expect([...hero().querySelectorAll('.avail-wait__segs > i')].map(i => i.classList.contains('is-on'))).toEqual([true, true, false])
-    expect(h.getByRole('button', { name: 'Confirm June · 1 account' })).toHaveClass('btn--primary')
+    expect(h.getByRole('button', { name: 'Confirm June (1 account)' })).toHaveClass('btn--primary')
   })
   it('the button opens the first unconfirmed account, focuses its editor and steps back from primary', async () => {
     await draw()
-    fireEvent.click(within(hero()).getByRole('button', { name: /Confirm June ·/ }))
+    fireEvent.click(within(hero()).getByRole('button', { name: /Confirm June \(/ }))
     const editor = within(row('Savings')).getByRole('form', { name: 'Confirm Savings' })
     expect(editor.contains(document.activeElement)).toBe(true)
-    expect(within(hero()).getByRole('button', { name: /Confirm June ·/ })).toHaveClass('btn--ghost')
+    expect(within(hero()).getByRole('button', { name: /Confirm June \(/ })).toHaveClass('btn--ghost')
   })
   it('viewers get no button', async () => {
     state.canEdit = false
@@ -123,19 +123,19 @@ describe('the account rows', () => {
   const caption = (name: string) => row(name).querySelector('.avail-row__caption')!.textContent
   it('draws each account in its currency with its own bar, caption and chip', async () => {
     await draw()
-    expect(within(row('Checking')).getByText('Robin · Bank · USD')).toBeInTheDocument()
+    expect(row('Checking').querySelector('.avail-row__meta')?.textContent).toBe('Robin Bank USD')
     expect(row('Checking').querySelector('.lane__avatar')).toHaveTextContent('R')
     expect(bar('Checking')).toEqual(['commitments', 'free'])
-    expect(caption('Checking')).toBe('free $8,000 · set aside $2,000: commitments')
+    expect(caption('Checking')).toBe('free $8,000; set aside $2,000: commitments')
     expect(chip('Checking')).toHaveTextContent('Confirmed')
     expect(chip('Checking')).toHaveAttribute('data-color', 'success')
     expect(within(row('Savings')).getByText('€5,000')).toBeInTheDocument()
-    expect(caption('Savings')).toBe('free €0 · set aside €5,000: cushion, goals')
+    expect(caption('Savings')).toBe('free €0; set aside €5,000: cushion, goals')
     expect(bar('Pension')).toEqual(['unavailable'])
     expect(caption('Pension')).toBe('not available at once')
     expect(chip('Pension')).toHaveTextContent('Not available')
     expect(chip('Pension')).toHaveAttribute('data-color', 'secondary')
-    expect(screen.getByText('confirmed 3 of 3 · amounts in the account\'s currency')).toBeInTheDocument()
+    expect(screen.getByText('confirmed 3 of 3; amounts in the account\'s currency')).toBeInTheDocument()
     expect(within(row('Pension')).getByRole('button', { name: 'Change Pension' })).toHaveClass('btn--quiet')
   })
   it('a negative account is left out of the total and says why; a confirmed one without a rate blocks the totals', async () => {
@@ -160,7 +160,7 @@ describe('the account rows', () => {
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('€7,200')
     expect(within(hero()).getByText('€32,000 in all')).toBeInTheDocument()
     expect(within(row('Checking')).getByText('$10,000')).toBeInTheDocument()
-    expect(caption('Checking')).toBe('free $8,000 · set aside $2,000: commitments')
+    expect(caption('Checking')).toBe('free $8,000; set aside $2,000: commitments')
   })
   it('last month\'s answer: "needs confirmation", its values as placeholders when the balance changed, prefilled when not', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 4800, reserve: 4000, goals: 800 })]
@@ -233,7 +233,7 @@ describe('the editor in the row', () => {
     expect(within(row('Savings')).queryByRole('form')).toBeNull()
     expect(writes.at(-1)!.body).toEqual(of(savings, { reserve: 4000 }))
     await waitFor(() => expect(row('Savings').querySelector('.chip')).toHaveTextContent('Confirmed'))
-    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €1,000 · set aside €4,000: cushion')
+    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €1,000; set aside €4,000: cushion')
   })
   it('a new account starts as not available: a bare confirm counts nothing as free', async () => {
     await draw()

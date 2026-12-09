@@ -133,7 +133,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
           const flow = t(`modules.cashflow.flows.kind.${f}`)
           const total = totals?.[f] ?? null
           return total === null ? (sums[f] > 0 ? t(`${P}.flowNoTotalAllocated`, { flow, allocated: money(sums[f]) }) : t(`${P}.flowNoTotal`, { flow })) : t(`${P}.flowOf`, { flow, allocated: money(sums[f]), total: money(total) })
-        }).join(' · ')
+        }).join('; ')
         // over a total goes first: a flow over its total while the other is not filled in still says why it is red
         const head = summary.over.length > 0
           ? summary.total === null ? t(`${P}.overNoTotal`, { allocated: money(summary.allocated) })
@@ -144,7 +144,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
         const free = own.filter(c => !mine.some(l => l.category === c.id))
         // the usual lines of this group whose category has no line yet
         const missingUsual = usual.filter(u => ids.has(u.categoryId) && !mine.some(l => l.category === u.categoryId))
-        const usualText = missingUsual.map(u => `${title(own.find(c => c.id === u.categoryId)!)} ${money(u.amount)}`).join(' · ')
+        const usualText = missingUsual.map(u => `${title(own.find(c => c.id === u.categoryId)!)} ${money(u.amount)}`).join(', ')
         const lineName = (n: number) => t(direction === 'income' ? `${P}.incomeLine` : `${P}.expenseLine`, { n })
         return (
           <div key={direction} className="allocation__group" role="group" aria-label={t(`${P}.${direction}`)}>

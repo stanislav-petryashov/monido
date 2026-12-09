@@ -93,14 +93,14 @@ type Formats = ReturnType<typeof formats>
 
 // --- the parts of a card ------------------------------------------------------------------------------------------
 
-/** "Ryan ✓ · Annika ✗ · Mila ⏳", then "decide by …" while the proposal waits for votes; a deleted voter is left out. */
+/** "Ryan ✓, Annika ✗, Mila ⏳", then "decide by …" while the proposal waits for votes; a deleted voter is left out. */
 function votesLine(f: Formats, view: ProposalView, version: ProposalVersionView, { deadline }: { deadline: boolean }): string {
   const marks = version.votes.filter(v => v.member !== '').map(v => {
     const mark = !v.settled || v.vote === null ? MARK.waiting : MARK[v.vote]
     return `${v.member} ${mark}`
   })
   if (deadline) marks.push(f.t('modules.advisor.bot.card.decideBy', { date: f.date(view.deadlineAt) }))
-  return marks.join(' · ')
+  return marks.join(', ')
 }
 
 function goalLine(f: Formats, g: GoalShift): string | null {

@@ -43,7 +43,7 @@ describe('where the money went', () => {
     expect(row).toHaveTextContent('Not split$1,1443 accountsSplit')
     expect(within(row as HTMLElement).getByRole('link', { name: 'Split' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
     expect(screen.queryByText(/Mandatory spending/)).toBeNull()
-    expect(screen.getByText('$10,509 · usual is the median of 6 months before the period')).toBeInTheDocument()
+    expect(screen.getByText('$10,509; usual is the median of 6 months before the period')).toBeInTheDocument()
   })
 
   it('categories + not split = the month expenses in the legend', () => {
@@ -86,7 +86,7 @@ describe('a category opened', () => {
     fireEvent.click(expenses().getByRole('button', { name: /^Loan payments/ }))
     const loans = document.querySelector<HTMLElement>('.cf-detail')!
     expect([...loans.querySelectorAll('.cf-sources li')].map(li => li.textContent)).toEqual([
-      'Harborline card (Ryan) · other source$2,570', 'Brisaluna card (Annika) · other source$495',
+      'Harborline card (Ryan), other source$2,570', 'Brisaluna card (Annika), other source$495',
     ])
     fireEvent.click(expenses().getByRole('button', { name: /^Travel/ }))
     expect(within(detail).getByRole('link', { name: 'Change the split of September' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
@@ -120,7 +120,7 @@ describe('where it came from', () => {
   it('active / passive, the sources, the unsplit income and the members adding up to the totals', () => {
     renderPage()
     const card = income()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550passive $1,543 · 10.9%')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550passive $1,543 (10.9%)')
     expect(card.getByText('Salary')).toBeInTheDocument()
     const rows = [...document.querySelectorAll('.cf-who tbody tr')].map(r => r.textContent)
     expect(rows).toEqual(['RRyan$7,240$6,100', 'AAnnika$6,853$4,409'])

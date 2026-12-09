@@ -28,14 +28,14 @@ export function ChangeWaterfall({ changes, endMonth, fmt }: ChangeWaterfallProps
   const path = rows.reduce((run, h) => [...run, round2(run[run.length - 1] + h.change)], [changes.startTotal])
   const end = path[path.length - 1]
   const maxChange = Math.max(1, ...rows.map(h => Math.abs(h.change)))
-  const valueLabel = (h: (typeof rows)[number]) => (h.change === 0 ? fmt(0) : h.startNoRate ? `${signed(h.change, fmt)} · ${t('pages.assets.startNoRate')}`
-    : h.currencyOnly ? `${signed(h.change, fmt)} · ${t('pages.assets.fxShort')}` : signed(h.change, fmt))
+  const valueLabel = (h: (typeof rows)[number]) => (h.change === 0 ? fmt(0) : h.startNoRate ? `${signed(h.change, fmt)} (${t('pages.assets.startNoRate')})`
+    : h.currencyOnly ? `${signed(h.change, fmt)} (${t('pages.assets.fxShort')})` : signed(h.change, fmt))
 
   return (
     <section className="card card--p" aria-labelledby="assets-waterfall">
       <div className="card-hd--row">
         <h2 className="card-hd" id="assets-waterfall">{t('pages.assets.waterfallTitle')}</h2>
-        {changes.complete && <span className="assets-meta">{`${fmtMonth(changes.startMonth)} → ${fmtMonth(endMonth)} · ${signed(changes.change, fmt)}`}</span>}
+        {changes.complete && <span className="assets-meta">{`${fmtMonth(changes.startMonth)} → ${fmtMonth(endMonth)}: ${signed(changes.change, fmt)}`}</span>}
       </div>
       {!changes.complete ? <p className="note">{t('pages.assets.incomplete')}</p> : phone ? <div className="contributions">
         {[
@@ -45,7 +45,7 @@ export function ChangeWaterfall({ changes, endMonth, fmt }: ChangeWaterfallProps
         ].filter(group => group.items.length).map(group => <section className="contributions__group" key={group.title} aria-label={group.title}>
           <h3 className="contributions__heading">{group.title}</h3>
           <ul>{group.items.sort((a, b) => Math.abs(b.change) - Math.abs(a.change)).map(h => <li className="contributions__row" key={holdingKey(h)}>
-            <span className="contributions__name">{h.name}{(h.startNoRate || h.currencyOnly) && <span className="contributions__note"> · {t(h.startNoRate ? 'pages.assets.startNoRate' : 'pages.assets.fxShort')}</span>}</span>
+            <span className="contributions__name">{h.name}{(h.startNoRate || h.currencyOnly) && <span className="contributions__note"> ({t(h.startNoRate ? 'pages.assets.startNoRate' : 'pages.assets.fxShort')})</span>}</span>
             <div className="contributions__track" aria-hidden="true"><i className={`asset-tone--${toneOf(h)}`} style={{ width: `${Math.abs(h.change) / maxChange * 100}%` }} /></div>
             <span className="contributions__amount num">{h.change === 0 ? fmt(0) : signed(h.change, fmt)}</span>
           </li>)}</ul>

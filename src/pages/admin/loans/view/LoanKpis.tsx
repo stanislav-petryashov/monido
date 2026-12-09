@@ -54,7 +54,7 @@ export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, re
   ] : [
     {
       key: 'balance', label: notIssued ? t('data.loans.balanceAtIssue') : t('data.loans.kpi.balanceOn', { date: fmtDayNumeric(today) }), value: money(balance),
-      meta: [paidOn && t('data.loans.kpi.afterPayment', { date: fmtDayNumeric(paidOn) }), capital && t('data.loans.kpi.inCapital', { month: month(capital.month), amount: money(capital.balance) })].filter(Boolean).join(' · ') || null,
+      meta: [paidOn && t('data.loans.kpi.afterPayment', { date: fmtDayNumeric(paidOn) }), capital && t('data.loans.kpi.inCapital', { month: month(capital.month), amount: money(capital.balance) })].filter(Boolean).join('; ') || null,
     },
     {
       key: 'payment', label: t('data.loans.kpi.payment'), value: next ? cents(next.payment, currency) : '—',

@@ -84,7 +84,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
   </div>
   return <Disclosure className="family-member" titleAs="span" title={<span className="family-person">
     <span className="family-avatar" aria-hidden="true">{[...member.name][0]}</span>
-    <span><span className="family-name">{member.name}{current && <span className="family-you"> · {t('users.you')}</span>}</span><span className="family-status">{status}</span></span>
+    <span><span className="family-name">{member.name}{current && <span className="family-you"> ({t('users.you')})</span>}</span><span className="family-status">{status}</span></span>
   </span>}>
     <div className="family-member__body">
       <div className="family-row"><div><h3>{t('users.columns.telegram')}</h3><p className="note note--help">{linked ? user.telegram : t('family.personalHint')}</p></div>

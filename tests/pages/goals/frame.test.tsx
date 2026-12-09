@@ -80,7 +80,7 @@ describe('the chosen goal', () => {
   it('the KPIs, the verdict with the way out, and the source line', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(kpis()).toEqual([
-      'Saved$32,000of $63,000 · entered by hand',
+      'Saved$32,000of $63,000, entered by hand',
       'Needed a month$2,385$31,000 left over 1 year 1 mo',
       'Gets now$1,207from June 2027: $2,141',
       'ReachedMay 20285 mo after the deadline',
@@ -106,10 +106,10 @@ describe('the chosen goal', () => {
     window.history.replaceState(null, '', '/goals?goal=fire')
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(kpis()).toEqual([
-      'Saved$205,000of $2,000,000 · 10.3%',
+      'Saved$205,000of $2,000,000 (10.3%)',
       'Gets now$0from May 2028: $1,934, then $2,141',
       'Forecast at 8%May 20465 years 5 mo after the deadline',
-      'Growth needed+17.6%a year to make December 2040 · +12.8% over the whole history',
+      'Growth needed+17.6%a year to make December 2040; +12.8% over the whole history',
     ])
     expect(head().querySelector('.gl-verdict')).toHaveTextContent('Until May 2028 the goals with nearer deadlines take the savings. Then the savings and 8% a year give $1,190,083 by the deadline, 59.5% of the goal.')
     expect(head().textContent).not.toMatch(/2045|2098/)
@@ -133,11 +133,11 @@ describe('the chosen goal', () => {
 describe('tracking off, no goals, viewers, privacy', () => {
   it('tracking off: the need, "no data", dashes and the notice; never a 0', () => {
     const { container } = renderWithSnapshot(<Goals />, goalsSnapshot({ track: false }))
-    expect(container.querySelector('.gl-list')).toHaveTextContent('Needed a month$13,939to make the deadlines · how much you save: no data')
+    expect(container.querySelector('.gl-list')).toHaveTextContent('Needed a month$13,939to make the deadlines; how much you save: no data')
     expect([...container.querySelectorAll('.gl-row__st')].every(n => n.textContent === 'on time or not: no data')).toBe(true)
     // no goal is off track while it is unknown: the first one opens
     expect(kpis()).toEqual([
-      'Saved$3,400of $9,000 · entered by hand',
+      'Saved$3,400of $9,000, entered by hand',
       'Needed a month$933$5,600 left over 6 mo',
       'Gets now—savings unknown',
       'Reached—needs income and expenses',

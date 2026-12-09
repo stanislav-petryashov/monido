@@ -7,7 +7,7 @@ import { useMoney } from '../../lib/privacy'
 import { useSnapshot } from '../../lib/useFinanceData'
 
 /**
- * The Real estate title row's subtitle (`RouteDef.subtitle`): «N properties · total on <month> · share of assets» from the
+ * The Real estate title row's subtitle (`RouteDef.subtitle`): «N properties, total on <month>, share of assets» from the
  * snapshot's capital (the properties of the last closed month); the data month and rate (`Freshness`) until it has one.
  */
 export function RealEstateSubtitle() {
@@ -24,5 +24,5 @@ export function RealEstateSubtitle() {
     total: total === null ? '—' : money(total, data.baseCurrency),
     month: fmtMonth(monthOf(capital.date)),
     share: sharePct === null ? '—' : fmtPct(sharePct),
-  })}{reason && <> · {reason}</>}</>
+  })}{reason && <>; {reason}</>}</>
 }

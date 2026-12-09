@@ -12,6 +12,7 @@ import { parseAmount } from './amount'
 import { EntryTable } from './ui/EntryTable'
 import { NumberInput } from './ui/NumberInput'
 import type { CatchUpCells } from './useCatchUp'
+import { MetaList } from '../../components/ui/MetaList'
 
 interface CatchUpGridProps {
   state: CatchUpState
@@ -64,7 +65,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
                 <tr key={key}>
                   <th scope="row" className="td-name catch-up__account">
                     {row.name}
-                    <span className="note">{`${row.member} · ${row.currency} · ${classLabel(row.class)}`}</span>
+                    <span className="note"><MetaList items={[row.member, row.currency, classLabel(row.class)]} /></span>
                   </th>
                   {state.months.map((month, ci) => {
                     const value = row.cells[ci]

@@ -127,7 +127,6 @@
 
 .gl-total__m,.gl-total__ends,.gl-row__amt,.gl-row__st { line-height:1.55; }
 
-.gl-tag + .gl-tag::before { content:'·'; margin-right:var(--sp-15); color:var(--text-3); }
 
 .gl-calc, .gl-verdict { line-height:1.6; }
 

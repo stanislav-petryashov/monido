@@ -11,7 +11,7 @@ import { tableQuery } from '../../pages/admin/adminQuery'
 import { familyTotals, loanItems, withRowid, type StoredPayment } from '../../pages/admin/loans/figures'
 
 /**
- * «N loans · owed on <today> · paid a month, % of the closed month's income»: the family totals of the open loans
+ * «N loans, owed on <today>, paid a month, % of the closed month's income»: the family totals of the open loans
  * (familyTotals), the share the snapshot's health gives (`debt_payment_ratio`). Freshness until there is an open loan.
  */
 export function LoansSubtitleBody() {

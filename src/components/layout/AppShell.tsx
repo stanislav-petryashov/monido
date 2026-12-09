@@ -53,7 +53,7 @@ export function AppShell() {
 
   useEffect(() => {
     if (!route) return
-    document.title = `${t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} · ${t('app.title')}`
+    document.title = `${t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} | ${t('app.title')}`
     // Compare with the previous path rather than a "first time" flag: StrictMode runs the effect twice.
     const previous = shownPath.current
     shownPath.current = route.path

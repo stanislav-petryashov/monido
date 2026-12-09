@@ -195,6 +195,6 @@ describe('the catch-up grid', () => {
     stubState(offered, undefined, undefined, grid)
     renderScreen()
     await open()
-    expect(screen.getAllByText('Robin · RUB · Bank')).toHaveLength(2)
+    expect([...document.querySelectorAll('.meta-list')].filter(m => m.textContent === 'Robin RUB Bank')).toHaveLength(2)
   })
 })

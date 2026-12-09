@@ -76,7 +76,7 @@ export function FlowsScreen() {
   /** The kind column: an income category's flow or an expense one's kind, then "· one-off" */
   const kindText = (c: SpendingCategory) => {
     const kind = c.kind === 'loan_payment' ? t(`${F}.categories.protected`) : c.flow === 'expense' ? t(`${P}.kind.${c.kind}`) : t(`${F}.kind.${c.flow}`)
-    return c.oneOff ? `${kind} · ${t(`${F}.categories.oneOff`)}` : kind
+    return c.oneOff ? `${kind}, ${t(`${F}.categories.oneOff`)}` : kind
   }
 
   return (

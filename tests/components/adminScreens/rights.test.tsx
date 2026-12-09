@@ -42,7 +42,7 @@ describe('Rights in the screens', () => {
     stubApi({ change_log: [{ id: 3, ts: '2031-10-05T08:00:00Z', actor: 'me', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":5600}', after_json: '{"value":5800}', reverts_id: null }] })
     setAuth({ me: me(false, false) })
     renderPage(<DataPage screen={JournalView} />)
-    expect(await screen.findByText('Accounts · Value: 5,600 → 5,800')).toBeInTheDocument()
+    expect(await screen.findByText('Accounts; Value: 5,600 → 5,800')).toBeInTheDocument()
     fireEvent.click(document.querySelector('.journal-entry > summary')!)
     await screen.findByText('Technical details')
     expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull()
@@ -57,7 +57,7 @@ describe('Rights in the screens', () => {
     ] })
     setAuth({ me: me(true, false) })
     renderPage(<DataPage screen={JournalView} />)
-    await screen.findByText('Accounts · Value: 5,600 → 5,800')
+    await screen.findByText('Accounts; Value: 5,600 → 5,800')
     const rows = [...document.querySelectorAll<HTMLElement>('.journal-entry')]
     rows.forEach(row => fireEvent.click(row.querySelector('summary')!))
     await waitFor(() => expect(within(rows[1]).getByRole('button', { name: 'Undo' })).toBeInTheDocument())

@@ -39,7 +39,7 @@ export function FamilySettings({ currencies, children }: { currencies: string[];
     <SettingsSection title={t('data.params.currencies')}>
       {!canManage || !currency ? <p>{currency}</p> : <Field variant="inset" label={t('data.general.base')}>
         <Select value={currency} disabled={save.isPending} onChange={e => save.mutate({ currency: e.target.value })}>
-          {options.map(c => <option key={c} value={c}>{c} · {currencyName(c, i18n.language)}</option>)}
+          {options.map(c => <option key={c} value={c}>{c} ({currencyName(c, i18n.language)})</option>)}
         </Select>
       </Field>}
       <div className="general-meta general-meta--stacked"><span className="note note--help">{t('data.general.baseHint')}</span>{canManage && save.variables?.currency !== undefined && status}</div>

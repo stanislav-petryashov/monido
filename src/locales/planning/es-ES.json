@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Cuánto puedes gastar",
-    "freeLabel": "Libre · {{month}}",
+    "freeLabel": "Libre ({{month}})",
     "freeLead": "Lo que puedes gastar sin tocar el colchón, los objetivos ni los pagos comprometidos.",
     "freeLeadMonths": "Lo que puedes gastar sin tocar el colchón, los objetivos ni los pagos comprometidos: {{months}} de gastos habituales.",
     "unavailable": "No disponible de inmediato",
@@ -26,13 +26,13 @@
     "waitTitle": "Qué cuentas esperan confirmación",
     "waitHow": "Cada mes, confirma el acceso a tu dinero y los importes apartados para reservas, objetivos y compromisos. Las sugerencias vienen del mes anterior.",
     "missingRate": "El cálculo necesita el tipo de cambio de la moneda de la cuenta para este mes.",
-    "confirmAll_one": "Confirmar {{month}} · {{count}} cuenta",
-    "confirmAll_many": "Confirmar {{month}} · {{count}} cuentas",
-    "confirmAll_other": "Confirmar {{month}} · {{count}} cuentas",
+    "confirmAll_one": "Confirmar {{month}} ({{count}} cuenta)",
+    "confirmAll_many": "Confirmar {{month}} ({{count}} cuentas)",
+    "confirmAll_other": "Confirmar {{month}} ({{count}} cuentas)",
     "accountsTitle": "Cuentas de {{month}}",
-    "accountsMeta": "confirmadas {{confirmed}} de {{total}} · importes en la moneda de la cuenta",
+    "accountsMeta": "confirmadas {{confirmed}} de {{total}}; importes en la moneda de la cuenta",
     "captionFree": "libre {{free}}",
-    "captionSetAside": "libre {{free}} · apartado {{amount}}: {{why}}",
+    "captionSetAside": "libre {{free}}; apartado {{amount}}: {{why}}",
     "captionUnavailable": "no disponible de inmediato",
     "captionBefore": "{{month}}: disponible, apartado {{amount}}",
     "captionBeforeUnavailable": "{{month}}: no disponible",
@@ -66,7 +66,7 @@
     "missingBalances": "Faltan saldos de cuentas esperados. Los fondos disponibles seguirán siendo desconocidos hasta que se cuadren los saldos.",
     "history": "Revisar las confirmaciones guardadas",
     "historyNote": "Aquí aparecen todos los meses guardados, incluidas las cuentas que ya no se muestran arriba. Borra las confirmaciones obsoletas antes de eliminar una cuenta o corregir su moneda. Borrar una etiqueta no cambia los saldos de las cuentas.",
-    "historicalItem": "{{name}} / {{member}} · {{month}} · {{amount}}",
+    "historicalItem": "{{name}} / {{member}}, {{month}}, {{amount}}",
     "clearHistorical": "Borrar la confirmación de {{name}} / {{member}} de {{month}}",
     "clear": "Borrar confirmación",
     "invalid": "Los importes apartados no pueden ser negativos ni superar juntos este saldo.",
@@ -104,7 +104,7 @@
         "percent": "Cambio, %",
         "noPercent": "Ninguna serie seleccionada tiene una base porcentual válida.",
         "showAmounts": "Mostrar importes",
-        "dates": "{{from}} – {{to}} · meses cerrados",
+        "dates": "{{from}} – {{to}} (meses cerrados)",
         "actualDates": "Cálculo: {{from}} – {{to}}",
         "change": "Cambio del patrimonio neto",
         "insufficient": "El crecimiento necesita dos saldos mensuales disponibles.",
@@ -130,9 +130,9 @@
   },
   "goalsPage": {
     "finding": "Ahorras {{saving}} al mes (la media de {{months}}); los objetivos necesitan {{need}} para cumplir sus plazos. {{onTime}} de {{count}} a tiempo.",
-    "findingOff_one": "{{count}} objetivo · {{need}} al mes cumple su plazo. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
-    "findingOff_many": "{{count}} objetivos · {{need}} al mes cumplen sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
-    "findingOff_other": "{{count}} objetivos · {{need}} al mes cumple sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
+    "findingOff_one": "{{count}} objetivo: {{need}} al mes cumple su plazo. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
+    "findingOff_many": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
+    "findingOff_other": "{{count}} objetivos: {{need}} al mes cumple sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
     "findingNone": "Aún no hay objetivos.",
     "add": "Añadir objetivo",
     "back": "Objetivos",
@@ -145,8 +145,8 @@
       "spare": "suficiente, sobran {{amount}}",
       "bullet": "Ahorro de {{saving}} frente a los {{need}} que necesitan los objetivos",
       "needOff": "Necesario al mes",
-      "needOffMeta": "para cumplir los plazos · cuánto ahorras: sin datos",
-      "amount": "{{current}} de {{target}} · para {{month, month}}",
+      "needOffMeta": "para cumplir los plazos; cuánto ahorras: sin datos",
+      "amount": "{{current}} de {{target}}, para {{month, month}}",
       "progress": "Ahorrado {{pct}}"
     },
     "status": {
@@ -181,8 +181,8 @@
     "kpi": {
       "figures": "Las cifras del objetivo",
       "saved": "Ahorrado",
-      "savedMeta": "de {{target}} · introducido a mano",
-      "savedFireMeta": "de {{target}} · {{pct}}",
+      "savedMeta": "de {{target}}, introducido a mano",
+      "savedFireMeta": "de {{target}} ({{pct}})",
       "need": "Necesario al mes",
       "needMeta": "quedan {{left}} en {{span}}",
       "needOverdue": "plazo vencido: todo lo que queda",
@@ -199,7 +199,7 @@
       "needFlows": "necesita ingresos y gastos",
       "forecast": "Previsión al {{rate}} %",
       "growth": "Crecimiento necesario",
-      "growthMeta": "al año para llegar a {{month, month}} · {{actual}} en todo el historial",
+      "growthMeta": "al año para llegar a {{month, month}}; {{actual}} en todo el historial",
       "growthNoHistory": "al año para llegar a {{month, month}}"
     },
     "progress": "Ahorrado {{current}} de {{target}}",
@@ -229,8 +229,8 @@
     "chart": {
       "title": "Cómo se acumula",
       "fireTitle": "Cuándo se alcanza",
-      "meta": "por mes, a partir de lo ahorrado hoy · en {{currency}}",
-      "fireMeta": "con las aportaciones que deja la cola de objetivos · en {{currency}}",
+      "meta": "por mes, a partir de lo ahorrado hoy, en {{currency}}",
+      "fireMeta": "con las aportaciones que deja la cola de objetivos, en {{currency}}",
       "label": "Cómo se acumula «{{name}}» según el plan",
       "fireLabel": "La previsión de ahorro de «{{name}}»",
       "deadline": "plazo {{month}}",
@@ -248,7 +248,7 @@
     "shares": {
       "title": "Cómo se reparten los objetivos {{saving}} al mes",
       "titleOff": "Cómo se reparten los objetivos el ahorro",
-      "meta": "primero el plazo más cercano · {{count}} meses",
+      "meta": "primero el plazo más cercano, {{count}} meses",
       "label": "Cómo se reparten los objetivos el ahorro por mes",
       "bar": "{{name}}: {{amount}}, {{month}}",
       "goal": "Objetivo",
@@ -315,9 +315,9 @@
       "saving": "Si ahorráramos al mes",
       "savingMeta": "un «y si»; ahorras la media de {{months}}"
     },
-    "findingNoMonths_one": "{{count}} objetivo · {{need}} al mes cumple su plazo. No se sabrá si lo has conseguido hasta que se cierre el primer mes con ingresos y gastos.",
-    "findingNoMonths_many": "{{count}} objetivos · {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
-    "findingNoMonths_other": "{{count}} objetivos · {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
+    "findingNoMonths_one": "{{count}} objetivo: {{need}} al mes cumple su plazo. No se sabrá si lo has conseguido hasta que se cierre el primer mes con ingresos y gastos.",
+    "findingNoMonths_many": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
+    "findingNoMonths_other": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
     "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en el asistente para verlo."
   }
 }

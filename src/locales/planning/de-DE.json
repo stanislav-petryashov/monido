@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Wie viel Sie ausgeben können",
-    "freeLabel": "Frei · {{month}}",
+    "freeLabel": "Frei ({{month}})",
     "freeLead": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten.",
     "freeLeadMonths": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten: {{months}} üblicher Ausgaben.",
     "unavailable": "Nicht sofort verfügbar",
@@ -25,12 +25,12 @@
     "waitTitle": "Welche Konten auf Bestätigung warten",
     "waitHow": "Bestätigen Sie jeden Monat, welches Geld verfügbar ist und welche Beträge für Reserven, Ziele und Verpflichtungen zurückgelegt sind. Die Vorschläge stammen aus dem Vormonat.",
     "missingRate": "Die Berechnung braucht den Wechselkurs der Kontowährung für diesen Monat.",
-    "confirmAll_one": "{{month}} bestätigen · {{count}} Konto",
-    "confirmAll_other": "{{month}} bestätigen · {{count}} Konten",
+    "confirmAll_one": "{{month}} bestätigen ({{count}} Konto)",
+    "confirmAll_other": "{{month}} bestätigen ({{count}} Konten)",
     "accountsTitle": "Konten für {{month}}",
-    "accountsMeta": "{{confirmed}} von {{total}} bestätigt · Beträge in der Kontowährung",
+    "accountsMeta": "{{confirmed}} von {{total}} bestätigt; Beträge in der Kontowährung",
     "captionFree": "frei {{free}}",
-    "captionSetAside": "frei {{free}} · zurückgelegt {{amount}}: {{why}}",
+    "captionSetAside": "frei {{free}}; zurückgelegt {{amount}}: {{why}}",
     "captionUnavailable": "nicht sofort verfügbar",
     "captionBefore": "{{month}}: verfügbar, zurückgelegt {{amount}}",
     "captionBeforeUnavailable": "{{month}}: nicht verfügbar",
@@ -64,7 +64,7 @@
     "missingBalances": "Erwartete Kontosalden fehlen. Das verfügbare Geld bleibt unbekannt, bis die Salden abgeglichen sind.",
     "history": "Gespeicherte Bestätigungen prüfen",
     "historyNote": "Hier stehen alle gespeicherten Monate, auch Konten, die oben nicht mehr angezeigt werden. Löschen Sie veraltete Bestätigungen, bevor Sie ein Konto löschen oder seine Währung korrigieren. Das Löschen einer Bestätigung ändert keine Kontosalden.",
-    "historicalItem": "{{name}} / {{member}} · {{month}} · {{amount}}",
+    "historicalItem": "{{name}} / {{member}}, {{month}}, {{amount}}",
     "clearHistorical": "Bestätigung von {{name}} / {{member}} für {{month}} löschen",
     "clear": "Bestätigung löschen",
     "invalid": "Zweckbindungen dürfen nicht negativ sein und zusammen diesen Saldo nicht übersteigen.",
@@ -102,7 +102,7 @@
         "percent": "Änderung, %",
         "noPercent": "Keine gewählte Datenreihe hat eine gültige Basis für Prozente.",
         "showAmounts": "Beträge anzeigen",
-        "dates": "{{from}} – {{to}} · abgeschlossene Monate",
+        "dates": "{{from}} – {{to}} (abgeschlossene Monate)",
         "actualDates": "Berechnung: {{from}} – {{to}}",
         "change": "Änderung des Nettovermögens",
         "insufficient": "Für das Wachstum braucht es zwei verfügbare Monatssalden.",
@@ -128,8 +128,8 @@
   },
   "goalsPage": {
     "finding": "Sie sparen {{saving}} pro Monat (der Durchschnitt von {{months}}); die Ziele brauchen {{need}}, um ihre Fristen zu halten. {{onTime}} von {{count}} rechtzeitig.",
-    "findingOff_one": "{{count}} Ziel · mit {{need}} pro Monat hält es seine Frist. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
-    "findingOff_other": "{{count}} Ziele · mit {{need}} pro Monat halten sie ihre Fristen. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
+    "findingOff_one": "{{count}} Ziel: mit {{need}} pro Monat hält es seine Frist. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
+    "findingOff_other": "{{count}} Ziele: mit {{need}} pro Monat halten sie ihre Fristen. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "findingNone": "Noch keine Ziele.",
     "add": "Ziel hinzufügen",
     "back": "Ziele",
@@ -142,8 +142,8 @@
       "spare": "reicht, {{amount}} übrig",
       "bullet": "Ersparnisse von {{saving}} gegenüber den {{need}}, die die Ziele brauchen",
       "needOff": "Nötig pro Monat",
-      "needOffMeta": "um die Fristen zu halten · wie viel Sie sparen: keine Daten",
-      "amount": "{{current}} von {{target}} · bis {{month, month}}",
+      "needOffMeta": "um die Fristen zu halten; wie viel Sie sparen: keine Daten",
+      "amount": "{{current}} von {{target}}, bis {{month, month}}",
       "progress": "Gespart {{pct}}"
     },
     "status": {
@@ -178,8 +178,8 @@
     "kpi": {
       "figures": "Die Zahlen des Ziels",
       "saved": "Gespart",
-      "savedMeta": "von {{target}} · von Hand eingetragen",
-      "savedFireMeta": "von {{target}} · {{pct}}",
+      "savedMeta": "von {{target}}, von Hand eingetragen",
+      "savedFireMeta": "von {{target}} ({{pct}})",
       "need": "Nötig pro Monat",
       "needMeta": "{{left}} fehlen, noch {{span}}",
       "needOverdue": "Frist abgelaufen: alles, was fehlt",
@@ -196,7 +196,7 @@
       "needFlows": "braucht Einnahmen und Ausgaben",
       "forecast": "Prognose bei {{rate}} %",
       "growth": "Nötiges Wachstum",
-      "growthMeta": "pro Jahr, um es bis {{month, month}} zu schaffen · {{actual}} über den ganzen Verlauf",
+      "growthMeta": "pro Jahr, um es bis {{month, month}} zu schaffen; {{actual}} über den ganzen Verlauf",
       "growthNoHistory": "pro Jahr, um es bis {{month, month}} zu schaffen"
     },
     "progress": "{{current}} von {{target}} gespart",
@@ -226,8 +226,8 @@
     "chart": {
       "title": "Wie es sich ansammelt",
       "fireTitle": "Wann es erreicht wird",
-      "meta": "nach Monat, ausgehend vom heute Gesparten · in {{currency}}",
-      "fireMeta": "mit den Beiträgen, die die Reihenfolge der Ziele übrig lässt · in {{currency}}",
+      "meta": "nach Monat, ausgehend vom heute Gesparten, in {{currency}}",
+      "fireMeta": "mit den Beiträgen, die die Reihenfolge der Ziele übrig lässt, in {{currency}}",
       "label": "Wie sich „{{name}}“ nach Plan ansammelt",
       "fireLabel": "Die Prognose der Ersparnisse für „{{name}}“",
       "deadline": "Frist {{month}}",
@@ -245,7 +245,7 @@
     "shares": {
       "title": "Wie sich die Ziele {{saving}} pro Monat teilen",
       "titleOff": "Wie sich die Ziele die Ersparnisse teilen",
-      "meta": "die nächste Frist zuerst · {{count}} Monate",
+      "meta": "die nächste Frist zuerst, {{count}} Monate",
       "label": "Wie sich die Ziele die Ersparnisse nach Monat teilen",
       "bar": "{{name}}: {{amount}}, {{month}}",
       "goal": "Ziel",
@@ -312,8 +312,8 @@
       "saving": "Wenn wir monatlich sparen",
       "savingMeta": "ein Was-wäre-wenn; Sie sparen den Durchschnitt von {{months}}"
     },
-    "findingNoMonths_one": "{{count}} Ziel · {{need}} pro Monat ist die Frist. Ob Sie es schaffen, ist erst bekannt, wenn der erste Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
-    "findingNoMonths_other": "{{count}} Ziele · {{need}} pro Monat werden ihre Fristen eingehalten. Ob Sie diese einhalten, ist erst nach Abschluss des ersten Monats mit Einnahmen und Ausgaben bekannt.",
+    "findingNoMonths_one": "{{count}} Ziel: {{need}} pro Monat ist die Frist. Ob Sie es schaffen, ist erst bekannt, wenn der erste Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
+    "findingNoMonths_other": "{{count}} Ziele: {{need}} pro Monat werden ihre Fristen eingehalten. Ob Sie diese einhalten, ist erst nach Abschluss des ersten Monats mit Einnahmen und Ausgaben bekannt.",
     "noticeNoMonths": "Da noch kein Monat mit Einnahmen und Ausgaben abgeschlossen ist, ist nicht bekannt, wie viel Sie sparen, und es lässt sich nicht berechnen, wann ein Ziel erreicht ist. Schließen Sie einen Monat im Assistenten ab, um dies zu sehen."
   }
 }

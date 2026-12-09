@@ -35,7 +35,7 @@ export const CSS_ENTRIES: DesignEntry[] = [
   { name: '.link-accent', use: 'An accented text link: use on a native anchor or the routed Link component.', kind: 'css', owner: T, variants: [
     { label: 'default', render: () => <a className="link-accent" href="#links">Enter spending by category</a> },
   ] },
-  { name: '.figure-label', use: 'The words above or beside a figure (what the number is: "Net worth · September 2026", "Came in"); KpiCell and RecordKpis use it; a heading is SectionLabel or .card-hd.', kind: 'css', owner: T, variants: [
+  { name: '.figure-label', use: 'The words above or beside a figure (what the number is: "Net worth, September 2026", "Came in"); KpiCell and RecordKpis use it; a heading is SectionLabel or .card-hd.', kind: 'css', owner: T, variants: [
     { label: 'default', render: () => <Amounts>{a => <div><span className="figure-label">Came in</span><div className="num">{a('$14,093')}</div></div>}</Amounts> },
   ] },
   { name: '.control-caption', use: 'The word before a control ("Show in:", "Period"), aria-hidden because the control has its own name; not a label above a figure (.figure-label).', kind: 'css', owner: 'src/styles/controls.css', variants: [

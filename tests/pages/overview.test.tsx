@@ -280,7 +280,7 @@ describe('the requested month', () => {
     renderPage(<Overview />, snapshot)
     const heading = await screen.findByRole('heading', { name: 'Results for June 2030' })
     expect(heading.parentElement).toHaveTextContent('Net worth: $127,500')
-    expect(heading.parentElement).toHaveTextContent('Income: $120 · Expenses: $50 · Left after expenses: $70')
+    expect(heading.parentElement).toHaveTextContent('Income: $120. Expenses: $50. Left after expenses: $70')
     expect(heading.parentElement).not.toHaveTextContent('$900')
     expect(follows(heading, screen.getByRole('heading', { name: 'Family goals and stability' }))).toBe(true)
   })
@@ -292,7 +292,7 @@ describe('the requested month', () => {
       { month: '2030-06', bank: 'Bank', member: '', currency: 'USD', active: 50, passive: 0, expense: 120, activeBase: 50, passiveBase: 0, expenseBase: 120 },
     ] } }))
     const heading = await screen.findByRole('heading', { name: 'Results for June 2030' })
-    expect(heading.parentElement).toHaveTextContent('Income: $50 · Expenses: $120 · Overspent: $70')
+    expect(heading.parentElement).toHaveTextContent('Income: $50. Expenses: $120. Overspent: $70')
   })
 })
 

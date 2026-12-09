@@ -53,17 +53,17 @@ describe('the KPIs and the period', () => {
   it('September against the usual month', () => {
     renderWithSnapshot(<CashFlow />, snapshot)
     expect(kpis()).toEqual([
-      'Came in$14,093usually $13,966 · +$126',
-      'Went out$10,509usually $11,328 · −$819',
-      'Saved$3,584usually $2,701 · +$882',
-      'Savings rate25.4%usually 19.3% · median of 6 months before September',
+      'Came in$14,093usually $13,966, +$126',
+      'Went out$10,509usually $11,328, −$819',
+      'Saved$3,584usually $2,701, +$882',
+      'Savings rate25.4%usually 19.3%, median of 6 months before September',
     ])
   })
 
   it('the quarter compares its average month', () => {
     window.history.replaceState({}, '', '/cashflow?p=quarter')
     renderWithSnapshot(<CashFlow />, snapshot)
-    expect(kpis()[0]).toBe('Came in$41,991$13,997 a month on average, usually $13,974 · +$23')
+    expect(kpis()[0]).toBe('Came in$41,991$13,997 a month on average, usually $13,974, +$23')
   })
 
   it('a month picked on the chart and with ‹ moves every figure; › stops at the last closed month', () => {

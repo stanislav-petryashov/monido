@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "Démo · vous seul voyez vos modifications · encore {{time}}",
-      "short": "Démo · {{time}}",
+      "full": "Démo : vous seul voyez vos modifications, encore {{time}}",
+      "short": "Démo : {{time}}",
       "details": "Ceci est une démo : vous seul voyez vos modifications, et elles seront supprimées dans {{time}}."
     },
     "startOver": "Recommencer",
@@ -814,7 +814,7 @@
       "toMonth": "{{amount}} par rapport à {{month}}",
       "savingsRate": "taux d’épargne {{rate}}",
       "cushionOf": "sur {{target}} visés",
-      "netTwelve": "Reste après dépenses · 12 mois",
+      "netTwelve": "Reste après dépenses (12 mois)",
       "netWorthIncomplete": "Des soldes ou des taux de change de ce mois manquent : son patrimoine net n’est donc pas affiché.",
       "changeLane": "par mois",
       "windowLabel_one": "{{count}} mois jusqu’à {{month}}",
@@ -828,9 +828,9 @@
       "historyHint_one": "{{count}} mois, depuis {{start}}",
       "historyHint_many": "{{count}} mois, depuis {{start}}",
       "historyHint_other": "{{count}} mois, depuis {{start}}",
-      "growthOver_one": "Croissance par an · sur {{months}} mois",
-      "growthOver_many": "Croissance par an · sur {{months}} mois",
-      "growthOver_other": "Croissance par an · sur {{months}} mois",
+      "growthOver_one": "Croissance par an (sur {{months}} mois)",
+      "growthOver_many": "Croissance par an (sur {{months}} mois)",
+      "growthOver_other": "Croissance par an (sur {{months}} mois)",
       "doubling": "Durée de doublement du patrimoine net"
     },
     "cashflow": {
@@ -853,15 +853,15 @@
         "gapNote": "Reste à épargner jusqu’au montant qui atteindra l’objectif de lui-même, sans nouveaux versements"
       },
       "cagr": {
-        "title": "Croissance annuelle du patrimoine net · tout l’historique",
+        "title": "Croissance annuelle du patrimoine net (tout l’historique)",
         "unknown": "Le rythme nécessaire n’est pas déterminé",
         "required": "{{value}} nécessaires d’ici l’échéance de l’objectif"
       },
       "beyond": {
-        "title": "Croissance annuelle hors épargne · tout l’historique",
-        "note_one": "Croissance du patrimoine net, votre propre épargne retirée · {{used}} sur {{count}} mois",
-        "note_many": "Croissance du patrimoine net, votre propre épargne retirée · {{used}} sur {{count}} mois",
-        "note_other": "Croissance du patrimoine net, votre propre épargne retirée · {{used}} sur {{count}} mois",
+        "title": "Croissance annuelle hors épargne (tout l’historique)",
+        "note_one": "Croissance du patrimoine net, votre propre épargne retirée ({{used}} sur {{count}} mois)",
+        "note_many": "Croissance du patrimoine net, votre propre épargne retirée ({{used}} sur {{count}} mois)",
+        "note_other": "Croissance du patrimoine net, votre propre épargne retirée ({{used}} sur {{count}} mois)",
         "tooFew": "Nécessite {{min}} mois avec soldes, revenus et dépenses ; {{used}} pour l’instant",
         "collapsed": "Non défini : pendant l’un des mois utilisés, le patrimoine net a tout perdu (−100 % ou pire sur le mois)",
         "needCashflow": "Apparaît quand les revenus et dépenses sont suivis"
@@ -925,8 +925,8 @@
       "historyMore": "Historique détaillé : pourcentages, séries séparées, dates au choix",
       "holdingsTitle": "Comptes et biens",
       "cols": {
-        "holding": "Compte ou bien · titulaire",
-        "value": "Valeur · part",
+        "holding": "Compte ou bien, titulaire",
+        "value": "Valeur, part",
         "change": "Variation {{period}}"
       },
       "shareOf": "{{share}} des actifs",
@@ -942,9 +942,9 @@
       "comparisonUnavailable": "comparaison indisponible"
     },
     "accounts": {
-      "subtitle_one": "{{count}} compte · {{total}} en {{month}} · {{share}} des actifs",
-      "subtitle_many": "{{count}} comptes · {{total}} en {{month}} · {{share}} des actifs",
-      "subtitle_other": "{{count}} comptes · {{total}} en {{month}} · {{share}} des actifs",
+      "subtitle_one": "{{count}} compte, {{total}} en {{month}}, {{share}} des actifs",
+      "subtitle_many": "{{count}} comptes, {{total}} en {{month}}, {{share}} des actifs",
+      "subtitle_other": "{{count}} comptes, {{total}} en {{month}}, {{share}} des actifs",
       "noRate": "sans taux : {{count}}"
     }
   },
@@ -1047,9 +1047,9 @@
     "loans": {
       "title": "Crédits",
       "calculatedNote": "Les soldes des crédits, les intérêts et les montants de remboursement sont calculés d’après l’échéancier. Vérifiez-les auprès de votre banque ; les montants réels peuvent différer.",
-      "subtitle_one": "{{count}} crédit · {{total}} au {{date}} · {{payment}} par mois",
-      "subtitle_many": "{{count}} crédits · {{total}} au {{date}} · {{payment}} par mois",
-      "subtitle_other": "{{count}} crédits · {{total}} au {{date}} · {{payment}} par mois",
+      "subtitle_one": "{{count}} crédit, {{total}} au {{date}}, {{payment}} par mois",
+      "subtitle_many": "{{count}} crédits, {{total}} au {{date}}, {{payment}} par mois",
+      "subtitle_other": "{{count}} crédits, {{total}} au {{date}}, {{payment}} par mois",
       "subtitleShare": ", {{share}} des revenus de {{month}}",
       "owedOn": "Dû au {{date}}",
       "inCapital": "dans le patrimoine net de {{month}} : {{amount}}"
@@ -1065,9 +1065,9 @@
       "valuationDeleted": "Estimation supprimée",
       "noConversion": "Pas de taux de change pour convertir la valeur d’un bien",
       "assetsIncomplete": "Le total des actifs est indisponible ou non positif pour ce mois clôturé",
-      "subtitle_one": "{{count}} bien · {{total}} en {{month}} · {{share}} des actifs",
-      "subtitle_many": "{{count}} biens · {{total}} en {{month}} · {{share}} des actifs",
-      "subtitle_other": "{{count}} biens · {{total}} en {{month}} · {{share}} des actifs"
+      "subtitle_one": "{{count}} bien, {{total}} en {{month}}, {{share}} des actifs",
+      "subtitle_many": "{{count}} biens, {{total}} en {{month}}, {{share}} des actifs",
+      "subtitle_other": "{{count}} biens, {{total}} en {{month}}, {{share}} des actifs"
     },
     "goals": {
       "title": "Objectifs",
@@ -1198,7 +1198,7 @@
       },
       "timezoneHint": "Par exemple Europe/Paris ou America/New_York",
       "detect": "Détecter",
-      "zoneNow": "{{offset}} · actuellement {{time}}"
+      "zoneNow": "{{offset}}, actuellement {{time}}"
     }
   },
   "users": {
@@ -1254,7 +1254,7 @@
         "done": "La connexion via Telegram est activée",
         "flow": {
           "intro": "Jusqu’à la fin de la configuration, tout le monde continue de se connecter avec le mot de passe familial.",
-          "progress": "Étape {{step}} sur 3 · {{title}}",
+          "progress": "Étape {{step}} sur 3 : {{title}}",
           "stage0": "Bot",
           "stage1": "Votre profil",
           "stage2": "Activer",
@@ -1271,7 +1271,7 @@
           "grantHint": "L’activation de la connexion via Telegram nécessite le droit de gestion.",
           "manager": "Vous avez déjà les droits de gestion.",
           "enableSignIn": "En continuant, vous activez la connexion pour ce compte.",
-          "ready": "{{member}} · {{account}} · gestionnaire",
+          "ready": "{{member}}, {{account}}, gestionnaire",
           "excluded": "Ne peuvent pas encore se connecter : {{members}}",
           "excludedHint": "Liez leurs comptes Telegram et activez leur connexion. Le mot de passe familial ne permettra plus de se connecter.",
           "continue": "Continuer",

@@ -20,8 +20,8 @@ describe('AccountKpis', () => {
   it('shows the balance, the month and the year change with %, and the share of assets', () => {
     renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="USD" base={USD} />)
     expect(within(screen.getByLabelText('The account in figures')).getAllByRole('term').map(t => t.textContent))
-      .toEqual(['Balance · May 2031', 'Over the month', 'Over the year', 'Share of assets'])
-    expect(cell('Balance · May 2031')).toEqual(['$10,520', 'at the month end'])
+      .toEqual(['Balance, May 2031', 'Over the month', 'Over the year', 'Share of assets'])
+    expect(cell('Balance, May 2031')).toEqual(['$10,520', 'at the month end'])
     expect(cell('Over the month')).toEqual(['+$1,720', '+19.5% since the end of April 2031'])
     expect(cell('Over the year')).toEqual(['+$920', '+9.6% since the end of May 2030'])
     expect(cell('Share of assets')).toEqual(['0.9%', 'of $1,144,127 assets'])
@@ -30,7 +30,7 @@ describe('AccountKpis', () => {
 
   it('a foreign account adds its value in the snapshot currency at the snapshot\'s rate and date', () => {
     renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />)
-    expect(cell('Balance · May 2031')).toEqual(['€10,520', '≈ $12,121 at the rate of May 31, 2031'])
+    expect(cell('Balance, May 2031')).toEqual(['€10,520', '≈ $12,121 at the rate of May 31, 2031'])
     expect(cell('Over the month')[0]).toBe('+€1,720')
   })
 
@@ -45,7 +45,7 @@ describe('AccountKpis', () => {
     stubPrivacyOn()
     const { container } = renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />, { dashboard: true })
     expect(container.textContent).not.toMatch(/\d,\d{3}/)
-    expect(cell('Balance · May 2031')).toEqual(['•••', '≈ ••• at the rate of May 31, 2031'])
+    expect(cell('Balance, May 2031')).toEqual(['•••', '≈ ••• at the rate of May 31, 2031'])
     expect(cell('Over the month')).toEqual(['•••', '+19.5% since the end of April 2031'])
   })
 })
@@ -61,7 +61,7 @@ describe('UsualRange', () => {
     expect(left('.acc-range__now')).toBe('96%')
     expect(parseFloat(left('.acc-range__avg'))).toBeCloseTo(4 + ((range.avg - 8180) / (10520 - 8180)) * 92, 3)
     expect(screen.getByRole('img')).toHaveAccessibleName('The balance’s range over the year, now $10,520')
-    expect([...container.querySelectorAll('.acc-range__ends span')].map(s => s.textContent)).toEqual(['minimum · Dec 2030', 'now $10,520', 'maximum'])
+    expect([...container.querySelectorAll('.acc-range__ends span')].map(s => s.textContent)).toEqual(['minimum, Dec 2030', 'now $10,520', 'maximum'])
   })
 
   it('puts the minimum at 4%, and no dot without a balance now', () => {

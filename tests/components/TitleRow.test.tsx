@@ -95,7 +95,7 @@ describe('TitleRow', () => {
     renderRow(makeSnapshot())
     const link = screen.getByRole('link', { name: /June 2031/ })
     expect(subtitle()).toContainElement(link)
-    expect(link).toHaveTextContent('Data for June 2031 · 5 mo ago')
+    expect(link).toHaveTextContent('Data for June 2031, 5 mo ago')
     expect(link).toHaveAttribute('href', '/close')
     // the age is the warning, not the whole line
     expect(link.querySelector('.title-row__stale')).toHaveTextContent('5 mo ago')
@@ -143,7 +143,7 @@ describe('TitleRow', () => {
   it("shows the base currency's rate to the dollar after the month, and nothing for dollars", () => {
     const base = makeSnapshot()
     const { unmount } = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'RUB', rates: { date: '2031-06-30', perUsd: 83.99 } }))
-    expect(subtitle()?.textContent).toBe('Data for October 2031 · 1 USD = 83.99 RUB')
+    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 83.99 RUB')
     unmount()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
     expect(subtitle()?.textContent).toBe('Data for October 2031')

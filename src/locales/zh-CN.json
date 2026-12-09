@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "演示 · 只有你能看到你的更改 · 剩余{{time}}",
-      "short": "演示 · {{time}}",
+      "full": "演示：只有你能看到你的更改，剩余{{time}}",
+      "short": "演示：{{time}}",
       "details": "这是演示：只有你能看到你的更改，它们将在{{time}}后被删除。"
     },
     "startOver": "重新开始",
@@ -790,7 +790,7 @@
       "toMonth": "相比{{month}} {{amount}}",
       "savingsRate": "储蓄率{{rate}}",
       "cushionOf": "目标为{{target}}",
-      "netTwelve": "支出后结余 · 12 个月",
+      "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
       "changeLane": "每月",
       "windowLabel_other": "截至{{month}}的{{count}}个月"
@@ -800,7 +800,7 @@
       "noMember": "无成员",
       "history": "历史",
       "historyHint_other": "{{count}}个月，自{{start}}起",
-      "growthOver_other": "年增长 · {{months}}个月内",
+      "growthOver_other": "年增长（{{months}}个月内）",
       "doubling": "净资产翻倍时间"
     },
     "cashflow": {
@@ -823,13 +823,13 @@
         "gapNote": "还需存多少，才能达到无需新存入也会自行增长到目标的金额"
       },
       "cagr": {
-        "title": "净资产年增长 · 全部历史",
+        "title": "净资产年增长（全部历史）",
         "unknown": "无法确定所需速度",
         "required": "到目标截止日期需要{{value}}"
       },
       "beyond": {
-        "title": "储蓄以外的年增长 · 全部历史",
-        "note_other": "扣除你自己储蓄后的净资产增长 · {{used}}/{{count}}个月",
+        "title": "储蓄以外的年增长（全部历史）",
+        "note_other": "扣除你自己储蓄后的净资产增长（{{used}}/{{count}}个月）",
         "tooFew": "需要{{min}}个有余额、收入和支出的月份；目前有{{used}}个",
         "collapsed": "无法确定：在所用的某个月份中净资产全部损失（当月 −100% 或更差）",
         "needCashflow": "跟踪收入和支出后显示"
@@ -887,8 +887,8 @@
       "historyMore": "详细历史：百分比、单独的系列、任意日期",
       "holdingsTitle": "账户和房产",
       "cols": {
-        "holding": "账户或房产 · 持有人",
-        "value": "价值 · 占比",
+        "holding": "账户或房产，持有人",
+        "value": "价值，占比",
         "change": "{{period}}变化"
       },
       "shareOf": "占资产的{{share}}",
@@ -904,7 +904,7 @@
       "comparisonUnavailable": "无法比较"
     },
     "accounts": {
-      "subtitle_other": "{{count}}个账户 · {{month}}共{{total}} · 占资产的{{share}}",
+      "subtitle_other": "{{count}}个账户，{{month}}共{{total}}，占资产的{{share}}",
       "noRate": "无汇率：{{count}}"
     }
   },
@@ -1005,7 +1005,7 @@
     "loans": {
       "title": "贷款",
       "calculatedNote": "贷款余额、利息和结清金额根据还款计划计算。请与银行核对；实际金额可能不同。",
-      "subtitle_other": "{{count}}笔贷款 · {{date}}共{{total}} · 每月{{payment}}",
+      "subtitle_other": "{{count}}笔贷款，{{date}}共{{total}}，每月{{payment}}",
       "subtitleShare": "，占{{month}}收入的{{share}}",
       "owedOn": "{{date}}欠款",
       "inCapital": "在{{month}}的净资产中：{{amount}}"
@@ -1021,7 +1021,7 @@
       "valuationDeleted": "估值已删除",
       "noConversion": "没有可用于换算房产价值的汇率",
       "assetsIncomplete": "此已结算月份的资产合计不可用或不为正",
-      "subtitle_other": "{{count}}处房产 · {{month}}共{{total}} · 占资产的{{share}}"
+      "subtitle_other": "{{count}}处房产，{{month}}共{{total}}，占资产的{{share}}"
     },
     "goals": {
       "title": "目标",
@@ -1150,7 +1150,7 @@
       },
       "timezoneHint": "例如 Asia/Shanghai 或 America/New_York",
       "detect": "检测",
-      "zoneNow": "{{offset}} · 当前{{time}}"
+      "zoneNow": "{{offset}}，当前{{time}}"
     }
   },
   "users": {
@@ -1206,7 +1206,7 @@
         "done": "Telegram 登录已开启",
         "flow": {
           "intro": "在设置完成之前，所有人继续用家庭密码登录。",
-          "progress": "第{{step}}步，共 3 步 · {{title}}",
+          "progress": "第{{step}}步，共 3 步：{{title}}",
           "stage0": "机器人",
           "stage1": "你的个人资料",
           "stage2": "启用",
@@ -1223,7 +1223,7 @@
           "grantHint": "启用 Telegram 登录需要一位有管理权限的成员。",
           "manager": "你已拥有管理权限。",
           "enableSignIn": "继续将为此账号启用登录。",
-          "ready": "{{member}} · {{account}} · 管理权限",
+          "ready": "{{member}}，{{account}}，管理权限",
           "excluded": "暂时无法登录：{{members}}",
           "excludedHint": "连接他们的 Telegram 账号并启用登录。家庭密码将不能再用于登录。",
           "continue": "继续",

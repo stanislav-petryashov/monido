@@ -13,8 +13,8 @@ describe('page helpers', () => {
   })
 
   it('appends the month to a label from a month or a date, and nothing without a period', () => {
-    expect(periodSuffix('2031-09')).toBe(' · September 2031')
-    expect(periodSuffix('2031-09-30')).toBe(' · September 2031')
+    expect(periodSuffix('2031-09')).toBe(', September 2031')
+    expect(periodSuffix('2031-09-30')).toBe(', September 2031')
     expect(periodSuffix(null)).toBe('')
     expect(periodSuffix(undefined)).toBe('')
   })

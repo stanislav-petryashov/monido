@@ -25,12 +25,12 @@
       "baseline": "Basis",
       "stress": "Szenario",
       "monthly": "Monatliche Stände",
-      "values": "Basis {{base}} · Szenario {{stress}}",
+      "values": "Basis {{base}}, Szenario {{stress}}",
       "limitations": "Eine Was-wäre-wenn-Rechnung, keine Vorhersage. Die Ausgaben bleiben fest und enthalten bereits die Kreditraten. Die Reserve ist Teil des Startkapitals. Nehmen Sie Geld für Ziele und feste Rechnungen aus dem Startkapital heraus; tragen Sie diese Rechnungen nicht zusätzlich als Ausgaben ein. Fügen Sie nur neue, noch nicht enthaltene Ausgaben hinzu. Die tatsächlichen Einträge bleiben unverändert; Entwürfe werden zurückgesetzt, wenn sich der Monat oder die Währung ändert.",
       "useConfirmed": "Bestätigtes verfügbares Geld übernehmen",
       "stressControls": "Stressbedingungen und zusätzliche Ausgaben",
       "invalidInputs": "Prüfen Sie die Annahmen: Beträge dürfen nicht negativ sein, Einnahmenrückgang 0–100 %, Ausgabenanstieg 0–300 %, Dauer 0–12 ganze Monate, und der Monat der Ausgabe muss im Prognosezeitraum liegen.",
-      "confirmSource": "Bestätigte Verfügbarkeit der Konten zum {{date}} · {{currency}}. Das Startkapital {{starting}} enthält die festgelegte Reserve {{reserve}}; Geld für Ziele {{goals}} und feste Rechnungen {{commitments}} sind ausgenommen.",
+      "confirmSource": "Bestätigte Verfügbarkeit der Konten zum {{date}}, {{currency}}. Das Startkapital {{starting}} enthält die festgelegte Reserve {{reserve}}; Geld für Ziele {{goals}} und feste Rechnungen {{commitments}} sind ausgenommen.",
       "importEditable": "In dieses Szenario übernommen; alle Annahmen bleiben bearbeitbar. Spätere Bestätigungen überschreiben Ihre Änderungen nicht.",
       "confirmUnavailable": "Bestätigen Sie zum Übernehmen alle Kontosalden und Währungen für denselben abgeschlossenen Monat wie dieses Szenario."
     }
@@ -68,11 +68,11 @@
       "saved": "Gespart",
       "overspent": "Mehr ausgegeben",
       "rate": "Sparquote",
-      "usual": "üblich {{usual}} · {{delta}}",
+      "usual": "üblich {{usual}}, {{delta}}",
       "average": "{{avg}} pro Monat im Schnitt",
-      "averageUsual": "{{avg}} pro Monat im Schnitt, üblich {{usual}} · {{delta}}",
-      "rateUsual_one": "üblich {{rate}} · Median von {{count}} Monat vor {{month}}",
-      "rateUsual_other": "üblich {{rate}} · Median von {{count}} Monaten vor {{month}}",
+      "averageUsual": "{{avg}} pro Monat im Schnitt, üblich {{usual}}, {{delta}}",
+      "rateUsual_one": "üblich {{rate}}, Median von {{count}} Monat vor {{month}}",
+      "rateUsual_other": "üblich {{rate}}, Median von {{count}} Monaten vor {{month}}",
       "rateNone": "der Anteil der Einnahmen, der übrig bleibt",
       "partialMonths": "Einnahmen und Ausgaben für {{count}} von {{total}} Monaten erfasst"
     },
@@ -104,8 +104,8 @@
       "noCompare": "Kein Vergleich: Vor dem Zeitraum gibt es keine Kategorien.",
       "empty": "Die Ausgaben von {{period}} sind nicht nach Kategorie aufgeteilt.",
       "track": "Notwendige, Kredite, freiwillige und nicht aufgeteilte Ausgaben",
-      "meta_one": "{{total}} · üblich ist der Median von {{count}} Monat vor dem Zeitraum",
-      "meta_other": "{{total}} · üblich ist der Median von {{count}} Monaten vor dem Zeitraum",
+      "meta_one": "{{total}}; üblich ist der Median von {{count}} Monat vor dem Zeitraum",
+      "meta_other": "{{total}}; üblich ist der Median von {{count}} Monaten vor dem Zeitraum",
       "noRate": "Eine Zeile hat keinen Wechselkurs: Ihr Betrag und die Anteile werden nicht gezählt."
     },
     "category": {
@@ -216,7 +216,7 @@
   },
   "capitalChange": {
     "title": "Was hat unser Nettovermögen verändert?",
-    "meta": "{{period}} · {{change}}",
+    "meta": "{{period}}: {{change}}",
     "label": "Vermögen von Anfang bis Ende, nach Ursachen",
     "start": "Vermögen auf {{date}}",
     "end": "Vermögen auf {{date}}",

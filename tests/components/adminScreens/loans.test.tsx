@@ -808,7 +808,7 @@ describe('Loans screen', () => {
     fireEvent.click(within(await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })).getByRole('button', { name: 'Discard changes' }))
     await waitFor(() => expect(document.querySelector('.ln-editor')).toBeNull())
 
-    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029 · ₽3,000\.00$/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029, ₽3,000\.00$/ }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
     dialog = editor()
     typeText(within(dialog).getByLabelText(/^Applied to principal \(/), '2,')
@@ -839,7 +839,7 @@ describe('Loans screen', () => {
   it('editing an early payment opens the same editor in its row, prefilled, and saves with PUT', async () => {
     const fetchMock = stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029 · ₽3,000\.00$/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029, ₽3,000\.00$/ }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
     const dialog = editor()
     expect(within(dialog).getByLabelText('Date')).toHaveValue('09/15/2029')
@@ -853,7 +853,7 @@ describe('Loans screen', () => {
   it('reaches early-payment actions through a menu named by the payment date', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
-    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029 · ₽3,000\.00$/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029, ₽3,000\.00$/ }))
     expect(screen.getByRole('menuitem', { name: 'Edit' })).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: 'Delete' })).toBeInTheDocument()
   })
@@ -898,7 +898,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     await loaded()
     const value = (term: string) => screen.getByText(term).nextElementSibling
     expect(value('Monthly payment')).toHaveTextContent(/^\$480\.91$/)
-    expect(value('Monthly payment')!.nextElementSibling).toHaveTextContent(/ · interest \$\d+\.\d\d$/)
+    expect(value('Monthly payment')!.nextElementSibling).toHaveTextContent(/, interest \$\d+\.\d\d$/)
     expect(value('Last payment')!.nextElementSibling).toHaveTextContent('48 payments left')
     expect(value('Interest ahead')!.nextElementSibling).toHaveTextContent(/^\$[\d,]+ to pay in all$/)
     expect(screen.getByText(/^Repaid \$[\d,]+ of \$24,000$/)).toBeInTheDocument()
@@ -969,7 +969,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     const item = await screen.findByRole('button', { name: /Car loan/ })
     expect(within(item).getByText('$24,000')).toHaveClass('record-row__bal')
     expect(within(item).getByText('$480.91/mo')).toBeInTheDocument()
-    expect(within(item).getByText('until 06/01/2034 · 0% repaid')).toBeInTheDocument()
+    expect(within(item).getByText('until 06/01/2034, 0% repaid')).toBeInTheDocument()
   })
 
   it('masks the list balance, the family total and the KPIs in privacy mode', async () => {

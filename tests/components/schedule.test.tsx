@@ -14,8 +14,8 @@ describe('ScheduleTable', () => {
   it('shows the two rows before the current one, the current one and the three after it', () => {
     const { container } = render(<ScheduleTable schedule={schedule} currentIdx={4} currency="USD" />)
     expect(dates(container)).toEqual(['03/01/2031', '04/01/2031', '05/01/2031', '06/01/2031', '07/01/2031', '08/01/2031'])
-    expect(screen.getByText('next 05/01/2031 · USD')).toBeInTheDocument()
-    expect(screen.getByText('Coming payments · 10 in all')).toBeInTheDocument()
+    expect(screen.getByText('next 05/01/2031, USD')).toBeInTheDocument()
+    expect(screen.getByText('Coming payments (10 in all)')).toBeInTheDocument()
   })
 
   it('marks the current row for sight and for a screen reader, without a warning colour', () => {
@@ -39,7 +39,7 @@ describe('ScheduleTable', () => {
     const { container } = render(<ScheduleTable schedule={schedule} currentIdx={-1} currency="USD" />)
     expect(dates(container).at(-1)).toBe('10/01/2031')
     expect(container.querySelectorAll('tr.is-past')).toHaveLength(0)
-    expect(screen.getByText('last payment 10/01/2031 · USD')).toBeInTheDocument()
+    expect(screen.getByText('last payment 10/01/2031, USD')).toBeInTheDocument()
     expect(screen.getByText('Last payments')).toBeInTheDocument()
   })
 
@@ -69,7 +69,7 @@ describe('EarlyPaymentsTable', () => {
     expect(screen.getByText(/No early payments yet\. Choose “Early payment”/)).toBeInTheDocument()
     unmount()
     render(<EarlyPaymentsTable total={500} selectedEPs={[{ rowid: 1, id: 1, loan_name: 'L', payment_date: '2031-02-10', amount: 500, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }]} {...props} />)
-    expect(screen.getByText('1 payment · $500 · newest first')).toBeInTheDocument()
+    expect(screen.getByText('1 payment, $500, newest first')).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: '$500.00' })).toBeInTheDocument()
   })
 })

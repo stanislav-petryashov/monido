@@ -22,7 +22,7 @@ describe('Change waterfall', () => {
     expect(values[0]).toBe('$1,141,971')
     expect(values.at(-1)).toBe('$1,144,127')
     expect(chart().querySelector('.wf__tick--now')).not.toBeNull()
-    expect(screen.getByText('May 2031 → June 2031 · +$2,156')).toBeInTheDocument()
+    expect(screen.getByText('May 2031 → June 2031: +$2,156')).toBeInTheDocument()
   })
 
   it('a holding without a rate at the start counts like an opened one: the waterfall still ends at the headline', () => {
@@ -45,7 +45,7 @@ describe('Change waterfall', () => {
   it('names a move of the rate alone, shows a zero without a bar, paints each bar in its map tone', () => {
     renderPage(<Assets />, mockupMonth())
     const row = (name: string) => rows().find(r => r.querySelector('.wf__n')!.textContent === name)!
-    expect(row('Apartment in Leipzig')).toHaveTextContent('−$2,024 · rate')
+    expect(row('Apartment in Leipzig')).toHaveTextContent('−$2,024 (rate)')
     expect(row('Harborline Checking')).toHaveTextContent('+$1,720')
     expect(row('Harborline Checking')).not.toHaveTextContent('rate')
     expect(row('House on Maple Street').querySelector('.wf__bar')).toBeNull()
@@ -67,11 +67,11 @@ describe('Change waterfall', () => {
 
   it('keeps a long rouble label inside the frame', () => {
     const changes = assetChanges(mockupMonth(), 'month')!
-    // a rouble-sized amount: "+₽17,200,000 · rate" and the like
+    // a rouble-sized amount: "+₽17,200,000 (rate)" and the like
     const rub = (v: number) => `${v < 0 ? '−' : ''}₽${Math.abs(Math.round(v * 10000)).toLocaleString('en-US')}`
     renderPage(<ChangeWaterfall changes={changes} endMonth="2031-06" fmt={rub} />, mockupMonth())
     const width = Number(chart().getAttribute('viewBox')!.split(' ')[2])
-    expect(chart()).toHaveTextContent('−₽20,240,000 · rate')
+    expect(chart()).toHaveTextContent('−₽20,240,000 (rate)')
     for (const v of chart().querySelectorAll('.wf__v')) {
       expect(Number(v.getAttribute('x')) + v.textContent!.length * 7, v.textContent!).toBeLessThanOrEqual(width)
     }

@@ -27,7 +27,7 @@ const GAP = 4
 export function Ring({ pct, segments = 12, size = 104, label, center, amberAt = [], redAt = [] }: RingProps) {
   const clamped = Number.isFinite(pct) ? Math.min(100, Math.max(0, pct)) : 0
   const centreText = center ?? fmtPct(clamped)
-  // a count-derived share (7/9 · 100) lands a hair above the whole number: the tolerance keeps the ceil at 7, not 8
+  // a count-derived share (7/9 × 100) lands a hair above the whole number: the tolerance keeps the ceil at 7, not 8
   const filled = Math.min(segments, Math.max(0, Math.ceil((clamped / 100) * segments - 1e-9)))
   const stroke = size === 104 ? 9 : 6
   const half = size / 2

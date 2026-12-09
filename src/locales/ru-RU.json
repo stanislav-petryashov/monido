@@ -129,8 +129,8 @@
   },
   "demo": {
     "pill": {
-      "full": "Демо · изменения видите только вы · осталось {{time}}",
-      "short": "Демо · {{time}}",
+      "full": "Демо: изменения видите только вы, осталось {{time}}",
+      "short": "Демо: {{time}}",
       "details": "Это демо: изменения видите только вы, через {{time}} они удалятся."
     },
     "startOver": "Начать заново",
@@ -848,7 +848,7 @@
       "toMonth": "{{amount}} к {{month}}",
       "savingsRate": "норма сбережений {{rate}}",
       "cushionOf": "из {{target}} по цели",
-      "netTwelve": "Осталось после расходов · 12 месяцев",
+      "netTwelve": "Осталось после расходов (12 месяцев)",
       "netWorthIncomplete": "За этот месяц не хватает остатков или курсов валют, поэтому капитал не показан.",
       "changeLane": "за месяц",
       "windowLabel_one": "{{count}} месяц до {{month}}",
@@ -864,10 +864,10 @@
       "historyHint_few": "{{count}} месяца, с {{start}}",
       "historyHint_many": "{{count}} месяцев, с {{start}}",
       "historyHint_other": "{{count}} месяца, с {{start}}",
-      "growthOver_one": "Рост в год · по {{months}} мес",
-      "growthOver_few": "Рост в год · по {{months}} мес",
-      "growthOver_many": "Рост в год · по {{months}} мес",
-      "growthOver_other": "Рост в год · по {{months}} мес",
+      "growthOver_one": "Рост в год (по {{months}} мес)",
+      "growthOver_few": "Рост в год (по {{months}} мес)",
+      "growthOver_many": "Рост в год (по {{months}} мес)",
+      "growthOver_other": "Рост в год (по {{months}} мес)",
       "doubling": "Удвоение капитала"
     },
     "cashflow": {
@@ -890,16 +890,16 @@
         "gapNote": "Осталось накопить до суммы, которая сама дорастёт до цели без новых взносов"
       },
       "cagr": {
-        "title": "Рост капитала в год · вся история",
+        "title": "Рост капитала в год (вся история)",
         "unknown": "Нужный темп не определён",
         "required": "Нужно {{value}} к сроку цели"
       },
       "beyond": {
-        "title": "Рост сверх сбережений в год · вся история",
-        "note_one": "Рост капитала без ваших собственных сбережений · {{used}} из {{count}} месяца",
-        "note_few": "Рост капитала без ваших собственных сбережений · {{used}} из {{count}} месяцев",
-        "note_many": "Рост капитала без ваших собственных сбережений · {{used}} из {{count}} месяцев",
-        "note_other": "Рост капитала без ваших собственных сбережений · {{used}} из {{count}} месяца",
+        "title": "Рост сверх сбережений в год (вся история)",
+        "note_one": "Рост капитала без ваших собственных сбережений ({{used}} из {{count}} месяца)",
+        "note_few": "Рост капитала без ваших собственных сбережений ({{used}} из {{count}} месяцев)",
+        "note_many": "Рост капитала без ваших собственных сбережений ({{used}} из {{count}} месяцев)",
+        "note_other": "Рост капитала без ваших собственных сбережений ({{used}} из {{count}} месяца)",
         "tooFew": "Нужно {{min}} месяцев с остатками и доходами-расходами; пока {{used}}",
         "collapsed": "Не определён: в одном из учтённых месяцев капитал потерял всё (−100% или хуже за месяц)",
         "needCashflow": "Появится при учёте доходов и расходов"
@@ -966,8 +966,8 @@
       "historyMore": "Подробная история: проценты, отдельные ряды, любые даты",
       "holdingsTitle": "Счета и имущество",
       "cols": {
-        "holding": "Счёт или имущество · владелец",
-        "value": "Стоимость · доля",
+        "holding": "Счёт или имущество, владелец",
+        "value": "Стоимость, доля",
         "change": "Изменение {{period}}"
       },
       "shareOf": "{{share}} активов",
@@ -983,10 +983,10 @@
       "comparisonUnavailable": "сравнение недоступно"
     },
     "accounts": {
-      "subtitle_one": "{{count}} счёт · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_few": "{{count}} счёта · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_many": "{{count}} счетов · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_other": "{{count}} счёта · {{total}} на {{month}} · {{share}} активов",
+      "subtitle_one": "{{count}} счёт, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_few": "{{count}} счёта, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_many": "{{count}} счетов, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_other": "{{count}} счёта, {{total}} на {{month}}, {{share}} активов",
       "noRate": "без курса: {{count}}"
     }
   },
@@ -1090,10 +1090,10 @@
     "loans": {
       "title": "Кредиты",
       "calculatedNote": "Остатки долга, проценты и суммы погашения рассчитаны по графику. Сверяйте их с банком: фактические суммы могут отличаться.",
-      "subtitle_one": "{{count}} кредит · {{total}} на {{date}} · {{payment}} в месяц",
-      "subtitle_few": "{{count}} кредита · {{total}} на {{date}} · {{payment}} в месяц",
-      "subtitle_many": "{{count}} кредитов · {{total}} на {{date}} · {{payment}} в месяц",
-      "subtitle_other": "{{count}} кредита · {{total}} на {{date}} · {{payment}} в месяц",
+      "subtitle_one": "{{count}} кредит, {{total}} на {{date}}, {{payment}} в месяц",
+      "subtitle_few": "{{count}} кредита, {{total}} на {{date}}, {{payment}} в месяц",
+      "subtitle_many": "{{count}} кредитов, {{total}} на {{date}}, {{payment}} в месяц",
+      "subtitle_other": "{{count}} кредита, {{total}} на {{date}}, {{payment}} в месяц",
       "subtitleShare": ", {{share}} дохода {{month}}",
       "owedOn": "Долг на {{date}}",
       "inCapital": "в капитале {{month}}: {{amount}}"
@@ -1109,10 +1109,10 @@
       "valuationDeleted": "Оценка удалена",
       "noConversion": "Нет курса для пересчёта стоимости недвижимости",
       "assetsIncomplete": "Итог активов за закрытый месяц недоступен или не положителен",
-      "subtitle_one": "{{count}} объект · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_few": "{{count}} объекта · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_many": "{{count}} объектов · {{total}} на {{month}} · {{share}} активов",
-      "subtitle_other": "{{count}} объекта · {{total}} на {{month}} · {{share}} активов"
+      "subtitle_one": "{{count}} объект, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_few": "{{count}} объекта, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_many": "{{count}} объектов, {{total}} на {{month}}, {{share}} активов",
+      "subtitle_other": "{{count}} объекта, {{total}} на {{month}}, {{share}} активов"
     },
     "goals": {
       "title": "Цели",
@@ -1244,7 +1244,7 @@
       },
       "timezoneHint": "Например, Europe/Moscow или Asia/Yekaterinburg",
       "detect": "Определить",
-      "zoneNow": "{{offset}} · сейчас {{time}}"
+      "zoneNow": "{{offset}}, сейчас {{time}}"
     }
   },
   "users": {
@@ -1301,7 +1301,7 @@
         "done": "Вход через Telegram включён",
         "flow": {
           "intro": "До завершения настройки все входят по семейному паролю.",
-          "progress": "Шаг {{step}} из 3 · {{title}}",
+          "progress": "Шаг {{step}} из 3: {{title}}",
           "stage0": "Бот",
           "stage1": "Ваш профиль",
           "stage2": "Включение",
@@ -1318,7 +1318,7 @@
           "grantHint": "Для включения нужен хотя бы один администратор.",
           "manager": "Права администратора уже есть.",
           "enableSignIn": "При продолжении вход для этого аккаунта будет разрешён.",
-          "ready": "{{member}} · {{account}} · администратор",
+          "ready": "{{member}}, {{account}}, администратор",
           "excluded": "Пока не смогут войти: {{members}}",
           "excludedHint": "Подключите их Telegram-аккаунты и разрешите вход. Семейный пароль перестанет работать для входа.",
           "continue": "Продолжить",

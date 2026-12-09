@@ -25,12 +25,12 @@
       "baseline": "Baseline",
       "stress": "Scenario",
       "monthly": "Monthly balances",
-      "values": "Baseline {{base}} · Scenario {{stress}}",
+      "values": "Baseline {{base}}, Scenario {{stress}}",
       "limitations": "A what-if, not a prediction. Expenses stay fixed and already include debt payments. Reserve is part of starting cash. Exclude goal funds and committed bills from starting funds; do not also enter those bills as extra expenses. Add only new expenses not already included. Actual records are unchanged; drafts reset when the month or currency changes.",
       "useConfirmed": "Use confirmed available funds",
       "stressControls": "Stress conditions and additional expenses",
       "invalidInputs": "Check the assumptions: amounts must be nonnegative, income loss 0–100%, expense increase 0–300%, duration 0–12 whole months, and the expense month within the horizon.",
-      "confirmSource": "Confirmed account availability at {{date}} · {{currency}}. Starting funds {{starting}} include the designated reserve {{reserve}}; goal funds {{goals}} and committed bills {{commitments}} are excluded.",
+      "confirmSource": "Confirmed account availability at {{date}}, {{currency}}. Starting funds {{starting}} include the designated reserve {{reserve}}; goal funds {{goals}} and committed bills {{commitments}} are excluded.",
       "importEditable": "Imported into this scenario; all assumptions remain editable. Later confirmations do not overwrite your edits.",
       "confirmUnavailable": "To import, confirm all account balances and currencies for the same closed month as this scenario."
     }
@@ -69,11 +69,11 @@
       "saved": "Saved",
       "overspent": "Overspent",
       "rate": "Savings rate",
-      "usual": "usually {{usual}} · {{delta}}",
+      "usual": "usually {{usual}}, {{delta}}",
       "average": "{{avg}} a month on average",
-      "averageUsual": "{{avg}} a month on average, usually {{usual}} · {{delta}}",
-      "rateUsual_one": "usually {{rate}} · median of {{count}} month before {{month}}",
-      "rateUsual_other": "usually {{rate}} · median of {{count}} months before {{month}}",
+      "averageUsual": "{{avg}} a month on average, usually {{usual}}, {{delta}}",
+      "rateUsual_one": "usually {{rate}}, median of {{count}} month before {{month}}",
+      "rateUsual_other": "usually {{rate}}, median of {{count}} months before {{month}}",
       "rateNone": "the share of income left"
     },
     "chart": {
@@ -104,8 +104,8 @@
       "noCompare": "No comparison: there are no categories before the period.",
       "empty": "Expenses of {{period}} are not split by category.",
       "track": "Mandatory, loans, by choice and unsplit expenses",
-      "meta_one": "{{total}} · usual is the median of {{count}} month before the period",
-      "meta_other": "{{total}} · usual is the median of {{count}} months before the period",
+      "meta_one": "{{total}}; usual is the median of {{count}} month before the period",
+      "meta_other": "{{total}}; usual is the median of {{count}} months before the period",
       "noRate": "A line has no exchange rate: its amount and the shares are not counted."
     },
     "category": {
@@ -216,7 +216,7 @@
   },
   "capitalChange": {
     "title": "What changed our net worth",
-    "meta": "{{period}} · {{change}}",
+    "meta": "{{period}}: {{change}}",
     "label": "Net worth from start to end, by cause",
     "start": "Net worth on {{date}}",
     "end": "Net worth on {{date}}",

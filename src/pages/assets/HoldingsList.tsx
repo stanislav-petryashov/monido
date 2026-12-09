@@ -7,6 +7,7 @@ import { signed } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { holdingKey, TONES, TYPES } from './tones'
+import { MetaList } from '../../components/ui/MetaList'
 
 interface HoldingsListProps {
   /** At the period's end, or the current capital's with no period */
@@ -73,7 +74,7 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
               <h3>
                 <i className={`asset-map__swatch asset-tone--${TONES[type][0]}`} />
                 {t(`pages.assets.type.${type}`)}
-                <span className="holdings__dim">{` · ${scopeKnown && rows.every(h => !h.missingEnd) ? rows.filter(h => !h.closed).length : '—'}`}</span>
+                <span className="holdings__dim">{` ${scopeKnown && rows.every(h => !h.missingEnd) ? rows.filter(h => !h.closed).length : '—'}`}</span>
               </h3>
               <span className="holdings__n num">{scopeKnown && rows.every(h => h.valueKnown) ? fmt(subtotal) : '—'} <span className="holdings__dim">{totalKnown && scopeKnown && rows.every(h => h.valueKnown) ? share(subtotal) : '—'}</span></span>
               {overLabel !== null && <span className="holdings__n num">{changeScopeKnown && rows.every(h => h.changeKnown) ? change(sum(rows, h => h.change)) : '—'}</span>}
@@ -82,7 +83,6 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
               {rows.map(h => {
                 const to = recordOf(h)
                 const own = h.currency !== baseCurrency && !h.closed && !h.missingEnd ? `${hidden ? PRIVACY_MASK : fmtMoney(h.value)} ${h.currency}` : null
-                const meta = [h.member, own].filter(Boolean).join(' · ')
                 return (
                   <li key={holdingKey(h)} className={overLabel === null ? 'holdings__row holdings--still' : 'holdings__row'}>
                     <div className="holdings__who">
@@ -90,7 +90,7 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
                       {h.member ? <OwnerAvatar member={h.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
                       <div>
                         {to ? <Link to={to} className="holdings__name">{h.name}</Link> : <span className="holdings__name">{h.name}</span>}
-                        {meta && <div className="holdings__meta">{meta}</div>}
+                        {(h.member || own) && <div className="holdings__meta"><MetaList items={[h.member, own]} /></div>}
                       </div>
                     </div>
                     <div className="holdings__val num">

@@ -122,7 +122,7 @@ describe('Breakdown screen', () => {
     expect(await screen.findByRole('form', { name: 'Break down: Quiet Bank, July 2031' })).toBeInTheDocument()
   })
 
-  it('lists the categories with direction, kind and “· one-off”; the reserved one shows its translated title and no menu', async () => {
+  it('lists the categories with direction, kind and “, one-off”; the reserved one shows its translated title and no menu', async () => {
     stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
     const catalog = await screen.findByRole('region', { name: 'Categories' })
@@ -130,8 +130,8 @@ describe('Breakdown screen', () => {
     const income = within(catalog).getByRole('list', { name: 'Categories: Income' })
     const rows = [...within(expenses).getAllByRole('listitem'), ...within(income).getAllByRole('listitem')]
     expect(rows.map(row => [...row.querySelectorAll('.category-catalog__name, .category-catalog__kind')].map(c => c.textContent))).toEqual([
-      ['Loan payments', 'System · from loans'], ['Groceries', 'Mandatory'], ['Cinema', 'Optional'],
-      ['Salary', 'Active'], ['Bonus', 'Active · one-off'], ['Dividends', 'Passive'],
+      ['Loan payments', 'System (from loans)'], ['Groceries', 'Mandatory'], ['Cinema', 'Optional'],
+      ['Salary', 'Active'], ['Bonus', 'Active, one-off'], ['Dividends', 'Passive'],
     ])
     expect(within(rows[0]!).queryByRole('button')).toBeNull()
     expect(await screen.findByRole('table', { name: 'Breakdown by month' })).toHaveClass('spending-table')
@@ -371,15 +371,15 @@ describe('Breakdown screen', () => {
     const table = await screen.findByRole('table', { name: 'Breakdown by month' })
     const rows = within(table).getAllByRole('row').slice(1)
     expect(rows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin · USD', '$6,000.00 of $6,890.00$890.00 left', '$2,100.00 of $5,280.00$3,180.00 left'],
+      ['RQuillmark Bank Robin USD', '$6,000.00 of $6,890.00$890.00 left', '$2,100.00 of $5,280.00$3,180.00 left'],
       ['Wallet EUR', '€0.00 of €0.00No activity', '€0.00 of €300.00€300.00 left'],
-      ['Brisaluna CardOther source', '—', '1,200.50 EUR · 300.00 USD'],
+      ['Brisaluna CardOther source', '—', '1,200.50 EUR, 300.00 USD'],
       ['CashOther source', '—', '80.00 EUR'],
     ])
     await openMonth('2031-08')
     const augustRows = within(screen.getByRole('table', { name: 'Breakdown by month' })).getAllByRole('row').slice(1)
     expect(augustRows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin · USD', '$6,500.00 of —Total not entered', '$0.00 of $5,000.00$5,000.00 left'],
+      ['RQuillmark Bank Robin USD', '$6,500.00 of —Total not entered', '$0.00 of $5,000.00$5,000.00 left'],
       ['Old Bank the account is not in this month', '—', '—'],
       ['Brisaluna CardOther source', '—', '900.00 EUR'],
     ])
@@ -404,11 +404,11 @@ describe('Breakdown screen', () => {
   it('“Break down” opens the editor in place on the account’s lines with its header; Save sends the account’s lines', async () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank · Robin, September 2031' }))
-    const dialog = await screen.findByRole('form', { name: 'Break down: Quillmark Bank · Robin, September 2031' })
+    fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank (Robin), September 2031' }))
+    const dialog = await screen.findByRole('form', { name: 'Break down: Quillmark Bank (Robin), September 2031' })
     // in place: inside the month's table, under its account's row
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toContainElement(dialog)
-    expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890.00: 6,000.00 allocated · 890.00 unallocated')
+    expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890.00: 6,000.00 allocated, 890.00 unallocated')
     expect(within(dialog).getByLabelText('Amount: Income line 1')).toHaveValue('6,000')
     // the editor has the one Save; the only other filled buttons are the ones that add
     expect(within(dialog).getAllByRole('button', { name: 'Save' })).toHaveLength(1)
@@ -428,7 +428,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     await screen.findByRole('button', { name: 'Break down: Wallet, September 2031' })
     expect(screen.queryByRole('button', { name: 'Actions: Wallet, September 2031' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Actions: Quillmark Bank · Robin, September 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Actions: Quillmark Bank (Robin), September 2031' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Clear lines' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Clear lines' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/months/2031-09/account', method: 'PUT', body: { bank: 'Quillmark Bank', member: 'Robin', items: [], base: [{ categoryId: 10, amount: 6000 }, { categoryId: 2, amount: 2100 }] } }]))
@@ -726,9 +726,9 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
-    expect(screen.getByText('1,200.50 EUR · 300.00 USD')).toBeInTheDocument()
+    expect(screen.getByText('1,200.50 EUR, 300.00 USD')).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
-    expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin · USD')
+    expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin USD')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
@@ -756,21 +756,21 @@ describe('Breakdown screen', () => {
 it('shows allocation progress and remaining money without inventing completion for zero or unknown totals', async () => {
   stub()
   renderAdmin(<FlowsScreen />)
-  const income = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank · Robin' })
+  const income = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
   expect(Number(income.getAttribute('aria-valuenow'))).toBeCloseTo(6000 / 6890 * 100)
   expect(income).toHaveAttribute('aria-valuetext', '$6,000.00 of $6,890.00')
   expect(screen.getByText('$890.00 left')).toBeInTheDocument()
   expect(screen.queryByRole('progressbar', { name: 'Income: Wallet' })).toBeNull()
   expect(screen.getByText('No activity')).toBeInTheDocument()
   await openMonth('2031-08')
-  expect(screen.queryByRole('progressbar', { name: 'Income: Quillmark Bank · Robin' })).toBeNull()
+  expect(screen.queryByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })).toBeNull()
   expect(screen.getByText('Total not entered')).toBeInTheDocument()
 })
 
 it('flags per-flow over-allocation even if combined income remains below its total', async () => {
   stub({ ...base, sources: [], accounts: [{ ...base.accounts[0]!, allocated: { active: 6600, passive: 0, expense: 2100 } }] })
   renderAdmin(<FlowsScreen />)
-  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank · Robin' })
+  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
   expect(Number(meter.getAttribute('aria-valuenow'))).toBeLessThan(100)
   expect(screen.getByText('A total is exceeded. Review the breakdown.')).toBeInTheDocument()
 })
@@ -778,7 +778,7 @@ it('flags per-flow over-allocation even if combined income remains below its tot
 it('masks allocation details and accessible amount text without hiding relative progress', async () => {
   stub()
   renderAdmin(<PrivacyContext.Provider value={{ hidden: true, toggle: vi.fn() }}><FlowsScreen /></PrivacyContext.Provider>)
-  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank · Robin' })
+  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
   expect(meter).toHaveAttribute('aria-valuetext', '••• of •••')
   expect(meter.parentElement).not.toHaveTextContent('6,000.00')
   expect(meter.parentElement).toHaveTextContent('••• left')
@@ -795,7 +795,7 @@ it('places the months first, the category catalog under them, and groups directi
   const income = within(catalog).getByRole('list', { name: 'Categories: Income' })
   expect(within(expense).getByText('Groceries')).toBeInTheDocument()
   expect(within(income).getByText('Bonus')).toBeInTheDocument()
-  expect(within(income).getByText('Active · one-off')).toBeInTheDocument()
+  expect(within(income).getByText('Active, one-off')).toBeInTheDocument()
   expect(within(catalog).getByRole('button', { name: 'Add category' })).toBeInTheDocument()
 })
 
@@ -840,7 +840,7 @@ it('shows the protected category when it is the only category instead of an empt
   const list = await screen.findByRole('list', { name: 'Categories: Expenses' })
   const row = within(list).getByRole('listitem')
   expect(row).toHaveClass('category-catalog__item--preview', 'category-catalog__item--first')
-  expect(row).toHaveTextContent('System · from loans')
+  expect(row).toHaveTextContent('System (from loans)')
   expect(within(row).queryByRole('button')).toBeNull()
 })
 
@@ -957,8 +957,8 @@ it('switches years without disclosure, remembers the selected month and keeps on
 it('protects edited account allocation on cancel and retains input when discard is rejected', async () => {
   const calls = stub()
   renderAdmin(<FlowsScreen />)
-  fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank · Robin, September 2031' }))
-  const editor = await screen.findByRole('form', { name: 'Break down: Quillmark Bank · Robin, September 2031' })
+  fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank (Robin), September 2031' }))
+  const editor = await screen.findByRole('form', { name: 'Break down: Quillmark Bank (Robin), September 2031' })
   fireEvent.change(within(editor).getByLabelText('Amount: Income line 1'), { target: { value: '6200' } })
   fireEvent.click(within(editor).getByRole('button', { name: 'Cancel' }))
   const warning = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
@@ -968,7 +968,7 @@ it('protects edited account allocation on cancel and retains input when discard 
   expect(calls).toEqual([])
   fireEvent.click(within(editor).getByRole('button', { name: 'Cancel' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Discard changes' }))
-  await waitFor(() => expect(screen.queryByRole('form', { name: 'Break down: Quillmark Bank · Robin, September 2031' })).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('form', { name: 'Break down: Quillmark Bank (Robin), September 2031' })).toBeNull())
   expect(calls).toEqual([])
 })
 

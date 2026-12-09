@@ -52,7 +52,7 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, perMont
   }
   const reserve = parts.parts.find(p => p.key === 'reserve')!.amount
   const free = parts.parts.find(p => p.key === 'free')!.amount
-  const reserveMeta = [perMonth !== null && t('availability.reserveMonths', { months: masked(fmtMonths(reserve / perMonth)) }), t('availability.reserveGoal', { months: fmtMonths(goalMonths) })].filter(Boolean).join(' · ')
+  const reserveMeta = [perMonth !== null && t('availability.reserveMonths', { months: masked(fmtMonths(reserve / perMonth)) }), t('availability.reserveGoal', { months: fmtMonths(goalMonths) })].filter(Boolean).join(', ')
   return <section className="card card--p avail-hero" aria-label={t('availability.heroLabel')}>
     <div>
       {label}

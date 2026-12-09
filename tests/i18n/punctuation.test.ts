@@ -28,4 +28,20 @@ describe('UI punctuation', () => {
       .filter(([, v]) => /(^|\s)—(\s|$)/.test(v.replace(/—\s*:/g, ''))).map(([k]) => `${relative(ROOT, file)}: ${k}`))
     expect(bad).toEqual([])
   })
+
+  it('no UI string or demo name joins parts with a middle dot', () => {
+    // parts are parted by a comma, a colon or brackets in a sentence, by spacing (MetaList) on screen
+    const bad = files.flatMap(file => values(JSON.parse(readFileSync(file, 'utf8')) as Tree)
+      .filter(([, v]) => v.includes('·')).map(([k]) => `${relative(ROOT, file)}: ${k}`))
+    expect(bad).toEqual([])
+  })
+
+  it('no source file joins parts with a middle dot', () => {
+    // "···" (the row menu's glyph) and a product sign such as "r·B" are not separators
+    const source = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? (e.name === 'locales' ? [] : source(join(dir, e.name))) : /\.(tsx?|css)$/.test(e.name) ? [join(dir, e.name)] : [])
+    const bad = [join(ROOT, 'src'), join(ROOT, 'design')].flatMap(source).flatMap(file => readFileSync(file, 'utf8').split('\n')
+      .flatMap((line, i) => /\s·\s|['"`]·['"`]/.test(line) ? [`${relative(ROOT, file)}:${i + 1}`] : []))
+    expect(bad).toEqual([])
+  })
 })

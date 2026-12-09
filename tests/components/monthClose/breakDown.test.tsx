@@ -421,7 +421,7 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 10, amount: 6500 }]))
     renderScreen()
     fireEvent.click(await breakDown('Quillmark Bank'))
-    expect(await screen.findByText(/Of 6,890\.00: 6,500\.00 allocated · 390\.00 unallocated/)).toBeInTheDocument()
+    expect(await screen.findByText(/Of 6,890\.00: 6,500\.00 allocated, 390\.00 unallocated/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Break down: Quillmark Bank' })).toHaveAttribute('aria-expanded', 'true')
     fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
     expect(screen.queryByRole('group', { name: 'Breakdown by category: Quillmark Bank' })).toBeNull()

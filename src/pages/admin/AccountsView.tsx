@@ -54,7 +54,7 @@ type BankAccount = AccountRef
 const WRITES = [tableQuery('assets').queryKey, tableQuery('monthly_cashflow').queryKey, tableQuery('account_transfers').queryKey, monthCloseQuery.queryKey, ['admin', 'availability']]
 
 const accKey = (a: BankAccount) => accountKey(a.bank, a.member)
-const accTitle = (a: BankAccount) => `${a.bank} · ${a.member}`
+const accTitle = (a: BankAccount) => `${a.bank} (${a.member})`
 const isBalanceOf = (acc: BankAccount) => (r: Row) => String(r['name']) === acc.bank && String(r['member'] ?? '') === acc.member
 const isFlowOf = (acc: BankAccount) => (r: Row) => String(r['bank']) === acc.bank && String(r['member'] ?? '') === acc.member
 
@@ -261,7 +261,7 @@ export function AccountsView() {
     }
     let changedElsewhere = false
     const saved = await write(() => apiSend('/api/accounts/month', 'POST', request),
-      [t('data.accounts.monthSaved'), `${monthAccount.bank} · ${fmtMonth(mForm.ym)}`], t('data.common.saveFailed'),
+      [t('data.accounts.monthSaved'), `${monthAccount.bank}, ${fmtMonth(mForm.ym)}`], t('data.common.saveFailed'),
       e => { changedElsewhere = e instanceof ApiError && e.code === 'row_changed'; return false })
     if (!saved) {
       // the error said so and the rows were read again: the next save starts from the month as it is now

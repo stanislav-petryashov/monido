@@ -13,7 +13,7 @@ describe('privacy mode', () => {
     expect(describeChange({ ...asset, before_json: '{"name":"Deposit","value":9000}', after_json: '{"name":"Deposit","value":9200}' }, true)).toBe('value: ••• → •••')
     expect(describeChange({ ...asset, op: 'insert', after_json: '{"name":"Deposit","value":9200,"member":null}' }, true)).toBe('name=Deposit, value=•••')
     expect(describeChange({ ...asset, before_json: '{"value":9000}', after_json: '{"value":9000}' }, true)).toBe('no changes')
-    expect(journalLine(entry({}) as ChangeEntry, true)).toBe('Accounts · change: value: ••• → •••')
+    expect(journalLine(entry({}) as ChangeEntry, true)).toBe('Accounts, change: value: ••• → •••')
   })
   it('keeps what is not an amount: parameters and other columns', () => {
     expect(describeChange({ ...base, before_json: '{"key":"k","value":1}', after_json: '{"key":"k","value":2}' }, true)).toBe('value: 1 → 2')
@@ -39,34 +39,34 @@ const entry = (over: object) => ({ id: 1, ts: '2031-04-09T08:00:00Z', actor: 'me
 describe('journalLine', () => {
   it('titles a family settings change', () => {
     const line = journalLine(entry({ table_name: 'app_settings', before_json: '{"key":"language","value":"en-US"}', after_json: '{"key":"language","value":"ru-RU"}' }) as ChangeEntry)
-    expect(line.startsWith('Family settings · ')).toBe(true)
+    expect(line.startsWith('Family settings, ')).toBe(true)
     expect(ru('data.journal.table.app_settings')).not.toBe('data.journal.table.app_settings')
   })
 
   it('names the modules and reminders tables', () => {
     expect(journalLine({ id: 1, ts: 't', actor: 'a', source: 'admin', table_name: 'modules', row_id: 1, op: 'update', before_json: '{"enabled":1}', after_json: '{"enabled":0}', reverts_id: null }))
-      .toBe('Modules · change: enabled: 1 → 0')
+      .toBe('Modules, change: enabled: 1 → 0')
   })
 
   it('says where, what kind of change and what changed, in one line', () => {
-    expect(journalLine(entry({}))).toBe('Accounts · change: value: 6400 → 6650')
+    expect(journalLine(entry({}))).toBe('Accounts, change: value: 6400 → 6650')
   })
   it('names a revert by the entry it undoes', () => {
-    expect(journalLine(entry({ op: 'revert', reverts_id: 19 }))).toBe('Accounts · revert #19')
+    expect(journalLine(entry({ op: 'revert', reverts_id: 19 }))).toBe('Accounts, revert #19')
   })
   it('names the manual rates table', () => {
-    expect(journalLine(entry({ table_name: 'fx_manual_rates', op: 'insert', before_json: null, after_json: '{"currency":"ARS"}' }))).toMatch(/^Manual rates · /)
+    expect(journalLine(entry({ table_name: 'fx_manual_rates', op: 'insert', before_json: null, after_json: '{"currency":"ARS"}' }))).toMatch(/^Manual rates, /)
   })
   it('falls back to the raw table name it does not know', () => {
-    expect(journalLine(entry({ table_name: 'mystery', op: 'delete', after_json: null }))).toBe('mystery · deletion: value=6400')
+    expect(journalLine(entry({ table_name: 'mystery', op: 'delete', after_json: null }))).toBe('mystery, deletion: value=6400')
   })
 })
 
 describe('journalLine in Russian', () => {
   it('uses the Russian names of the table, the operation and the revert', async () => {
     await withLanguage('ru-RU', () => {
-      expect(journalLine(entry({}))).toBe(`${ru('data.journal.table.assets')} · ${ru('data.journal.op.update')}: value: 6400 → 6650`)
-      expect(journalLine(entry({ op: 'revert', reverts_id: 19 }))).toBe(`${ru('data.journal.table.assets')} · ${ru('data.journal.revertLine', { id: 19 })}`)
+      expect(journalLine(entry({}))).toBe(`${ru('data.journal.table.assets')}, ${ru('data.journal.op.update')}: value: 6400 → 6650`)
+      expect(journalLine(entry({ op: 'revert', reverts_id: 19 }))).toBe(`${ru('data.journal.table.assets')}, ${ru('data.journal.revertLine', { id: 19 })}`)
       expect(describeChange({ ...base, before_json: '{"a":1}', after_json: '{"a":1}' })).toBe(ru('data.journal.noChanges'))
     })
   })
@@ -77,13 +77,13 @@ describe('whole-database entries', () => {
   const wipe = entry({ table_name: '*', row_id: 0, op: 'wipe', before_json: null, after_json: null }) as ChangeEntry
 
   it('reads a restore and a wipe as lines about all the data', () => {
-    expect(journalLine(restore)).toBe('All data · restore from a file: the previous data is kept as before-restore-20311019-100000.sqlite')
-    expect(journalLine(wipe)).toBe('All data · deletion of all data')
+    expect(journalLine(restore)).toBe('All data, restore from a file: the previous data is kept as before-restore-20311019-100000.sqlite')
+    expect(journalLine(wipe)).toBe('All data, deletion of all data')
   })
 
   it('reads a test-data load as a line about all the data, with nothing more to say', () => {
     const demoData = entry({ table_name: '*', row_id: 0, op: 'demo_data', before_json: null, after_json: '{"family":"ru-RU"}' }) as ChangeEntry
-    expect(journalLine(demoData)).toBe('All data · test data loaded')
+    expect(journalLine(demoData)).toBe('All data, test data loaded')
     expect(isRevertible(demoData, true)).toBe(false)
     expect(describeChange(demoData)).toBe('')
   })
@@ -156,7 +156,7 @@ describe('the council tables', () => {
     const titles = { proposals: 'Proposals', proposal_versions: 'Proposal versions', proposal_votes: 'Votes', advisor_settings: 'Advisor settings' }
     for (const [table_name, title] of Object.entries(titles)) {
       expect(journalLine(entry({ table_name, op: 'update', before_json: '{"status":"open"}', after_json: '{"status":"accepted"}' }) as ChangeEntry))
-        .toBe(`${title} · change: status: open → accepted`)
+        .toBe(`${title}, change: status: open → accepted`)
       expect(ru(`data.journal.table.${table_name}`)).not.toBe(`data.journal.table.${table_name}`)
     }
   })
@@ -209,7 +209,7 @@ it('names the language, currency and income and expenses tracking family setting
   expect(journalSummary(setting('language', 'en-US', 'ru-RU'))).toContain('Language: en-US → ru-RU')
   expect(journalSummary(setting('currency', 'USD', 'EUR'))).toContain('Currency: USD → EUR')
   expect(journalSummary(setting('track_flows', '1', '0'))).toContain('Track income and expenses: Yes → No')
-  expect(journalSummary(setting('auth_epoch', 3, 4))).toBe('Family settings · change · Internal setting updated; see technical details')
+  expect(journalSummary(setting('auth_epoch', 3, 4))).toBe('Family settings; change; Internal setting updated; see technical details')
 })
 
 it.each(['"123456"', '123456', '[123456]', 'null', 'true'])('masks unsupported known-money payload %s in privacy mode', payload => {
@@ -242,7 +242,7 @@ it('uses only recorded category names and translates category metadata changes',
 })
 it('keeps added valuations focused on property, year and value without empty notes or purchase metadata', () => {
   const change = entry({ table_name: 'real_estate', op: 'insert', before_json: null, after_json: '{"name":"Home","valuation_year":2031,"value":120000,"currency":"USD","purchase_price":100000,"purchase_currency":"USD","purchase_date":"2020-01-01","notes":""}' })
-  expect(journalSummary(change)).toContain('Home · 2031')
+  expect(journalSummary(change)).toContain('Home, 2031')
   expect(journalSummary(change)).toContain('Valuation: 120,000 USD')
   expect(journalSummary(change)).not.toMatch(/Purchase|Notes|Currency:/)
   expect(journalDetails(change)).toContain('purchase_price')
@@ -260,6 +260,6 @@ it('translates recorded category metadata and unavailable labels in Russian', as
 
 it('keeps compact log amounts in their own currency and masks both sides', () => {
   const change = { ...base, table_name: 'assets', before_json: '{"name":"Savings","value":100,"currency":"USD"}', after_json: '{"name":"Savings","value":200,"currency":"EUR"}' }
-  expect(journalSummary(change, false, true)).toBe('Savings · Value: 100 USD → 200 EUR; Currency: USD → EUR')
-  expect(journalSummary(change, true, true)).toBe('Savings · Value: ••• → •••; Currency: USD → EUR')
+  expect(journalSummary(change, false, true)).toBe('Savings; Value: 100 USD → 200 EUR; Currency: USD → EUR')
+  expect(journalSummary(change, true, true)).toBe('Savings; Value: ••• → •••; Currency: USD → EUR')
 })

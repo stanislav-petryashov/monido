@@ -7,6 +7,7 @@ import { usePrivacy } from '../../../lib/privacy'
 import { Chip } from '../../ui/Chip'
 import { OwnerAvatar } from '../../ui/OwnerAvatar'
 import type { SemanticColor } from '../../ui/types'
+import { MetaList } from '../../ui/MetaList'
 
 type Status = ReturnType<typeof aggregateAvailability>['accounts'][number]['status']
 type Shown = Status | 'unavailable'
@@ -29,7 +30,7 @@ interface AccountRowProps {
 }
 
 /**
- * An account of the month: the owner, name and «owner · type · currency», its own bar of the earmarks and the free rest
+ * An account of the month: the owner, name and «owner, type, currency», its own bar of the earmarks and the free rest
  * (hatched when not available at once, empty until confirmed) with the caption, the balance in its currency, the status
  * chip and the action.
  */
@@ -55,7 +56,7 @@ export function AccountRow({ account, assessment, status, month, members, money,
     {account.member ? <OwnerAvatar member={account.member} members={members} /> : <span className="lane__avatar" aria-hidden="true" />}
     <div className="avail-row__who">
       <div className="avail-row__name">{account.name}</div>
-      <div className="avail-row__meta">{[account.member, classLabel(account.class), account.currency].filter(Boolean).join(' · ')}</div>
+      <div className="avail-row__meta"><MetaList items={[account.member, classLabel(account.class), account.currency]} /></div>
     </div>
     <div className="avail-row__bar">
       <div className="avail-mb" aria-hidden="true">

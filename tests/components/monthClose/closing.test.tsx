@@ -377,7 +377,7 @@ it('formats successful results in their own currencies even when the quick view 
   const summary = (await screen.findByRole('link', { name: 'View results' })).parentElement!
   expect(summary).toHaveTextContent('Account balances: $12,345.00')
   expect(summary).toHaveTextContent('Account balances: −£12.34')
-  expect(summary).toHaveTextContent('Income: $1.25 · Expenses: $0.00 · Left after expenses: $1.25')
+  expect(summary).toHaveTextContent('Income: $1.25. Expenses: $0.00. Left after expenses: $1.25')
   expect(summary).not.toHaveTextContent('USD')
   expect(summary).not.toHaveTextContent('EUR')
   sessionStorage.removeItem('fc.viewCurrency')
@@ -404,7 +404,7 @@ it('masks every successful result amount including accessible attributes', async
   fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
   const summary = (await screen.findByRole('link', { name: 'View results' })).parentElement!
   expect(summary).toHaveTextContent('Account balances: •••')
-  expect(summary).toHaveTextContent('Income: ••• · Expenses: ••• · Left after expenses: •••')
+  expect(summary).toHaveTextContent('Income: •••. Expenses: •••. Left after expenses: •••')
   expect(summary.outerHTML).not.toMatch(/12,?345|25\.00/)
   expect(summary.querySelector('[title], [aria-label]')).toBeNull()
 })

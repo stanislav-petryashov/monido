@@ -63,7 +63,7 @@ export function EarlyPaymentsTable({ selectedEPs, currency, total, adding, editi
                 <td role="cell" className={`num ln-payment-detail${Number(ep.principal_credit) > 0 ? '' : ' ln-payment-empty'}`} data-label={t('data.loans.ep.credited')}>{Number(ep.principal_credit) > 0 ? amount(ep.principal_credit) : '—'}</td>
                 <td role="cell" className={`re-vals__note ln-eps__note${ep.notes ? '' : ' ln-payment-empty'}`} data-label={t('data.loans.ep.note')}>{ep.notes ?? ''}</td>
                 <td role="cell" className="re-vals__act">
-                  {actions && <RowMenu label={`${fmtDayNumeric(String(ep.payment_date))} · ${amount(ep.amount)}`} items={[
+                  {actions && <RowMenu label={`${fmtDayNumeric(String(ep.payment_date))}, ${amount(ep.amount)}`} items={[
                     { label: t('data.common.edit'), onSelect: () => actions.edit(ep) },
                     { label: t('data.common.delete'), onSelect: () => actions.remove(ep.rowid), danger: true },
                   ]} />}

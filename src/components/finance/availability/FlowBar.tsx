@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { availabilityParts } from '../../../domain/availability'
 import { classLabel, fmtPct } from '../../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
+import { MetaList } from '../../ui/MetaList'
 
 type Parts = NonNullable<ReturnType<typeof availabilityParts>>
 
@@ -23,7 +24,7 @@ export function FlowBar({ parts, baseCurrency, links, money }: { parts: Parts; b
       ? t('availability.whyUnavailable', { types: unique(part.accounts.map(a => classLabel(a.class))) })
       : t('availability.whyHolders', { accounts: unique(part.accounts.map(a => a.name)) })
     const link = part.key === 'reserve' || part.key === 'goals' ? links[part.key] : null
-    return <span className="avail-legend__why">{text}{link && <> · {link}</>}</span>
+    return <span className="avail-legend__why"><MetaList items={[text, link]} /></span>
   }
   return <div className="avail-flow">
     <div className="avail-flow__head">
