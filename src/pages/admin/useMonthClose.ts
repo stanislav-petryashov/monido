@@ -244,7 +244,8 @@ export function useMonthClose() {
       (tracksTransfers(row.class) ? row.deposited === 0 : row.deposited == null) && !invalidRow(row)
   }
   function canFillEmptyFlows(row: DraftRow) {
-    return !!state?.flows && flowFields.some(field => row[field] === null) && !invalidRow(row)
+    // once one flow is typed the empty ones close as zero by themselves: the button is for a month with none at all
+    return !!state?.flows && flowFields.every(field => row[field] === null) && !invalidRow(row)
   }
   const currentRow = (key: AccountKey) => latest.current.rows.find(r => keyOf(r) === key)
 

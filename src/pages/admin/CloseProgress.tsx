@@ -38,7 +38,7 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, first, late
       {later.length > 0 && <p className="close-intro__later">{t('data.close.later', { months: later.map(fmtMonth).join(', ') })}</p>}
       <div className="close-intro__tools">
         <Disclosure variant="inline" className="close-entry-help" title={t(flows ? 'data.close.entryHelp' : 'data.close.entryHelpBalance')}>
-          <p>{t(flows ? 'data.close.hintFlows' : 'data.close.hintBalance')}</p>
+          <p>{t(flows ? 'data.close.hintEntry' : 'data.close.hintBalance')}</p>
           <p>{t(flows ? 'data.close.unchangedHelp' : 'data.close.unchangedHelpBalance')}</p>
           {flows && loans && <p>{t('monthClose.loans.expenseHint')}</p>}
         </Disclosure>

@@ -300,10 +300,9 @@ export function problemsIn(rows: DraftRow[], flows = true, loans: DraftLoanPayme
   if (!rows.length) return [{ key: '', name: '', member: '', problem: { code: 'no_accounts' } }]
   const seen = new Map<AccountKey, number>()
   for (const r of rows) seen.set(keyOf(r), (seen.get(keyOf(r)) ?? 0) + 1)
-  const fields = flows ? FIELDS : FIELDS.filter(f => f === 'balance')
   const problems: ProblemEntry[] = []
   for (const r of rows) {
-    const empty = fields.filter(f => !filled(r[f]))
+    const empty = missingFields(r, flows)
     const negative = flows ? FLOWS.filter(f => filled(r[f]) && r[f] < 0) : []
     const problem: MonthProblem | null = !r.name.trim() ? { code: 'no_name' }
       : !r.currency.trim() ? { code: 'no_currency' }
@@ -323,6 +322,15 @@ export function problemsIn(rows: DraftRow[], flows = true, loans: DraftLoanPayme
     }
   }
   return problems
+}
+
+/**
+ * The fields a row still lacks: the balance always; the flows only while none of them has a value, because once one
+ * income or expense is typed an empty one means "there was none" and closes as zero (closingWrites).
+ */
+export function missingFields(row: Pick<DraftRow, ProblemField>, flows = true): ProblemField[] {
+  const balance: ProblemField[] = filled(row.balance) ? [] : ['balance']
+  return flows && !FLOWS.some(f => filled(row[f])) ? [...balance, ...FLOWS] : balance
 }
 
 /** Rows that close the month: the balance on the last day, flows and loan payments on the first; zeros are written explicitly. While income and expenses are not tracked — balances only. */
@@ -345,14 +353,15 @@ export function closingWrites(month: string, rows: DraftRow[], flows = true, loa
   }
 }
 
-/** Per-currency totals for a self-check: flows from rows entered in full (and the loan payments, as expenses), balances against last month. */
+/** Per-currency totals for a self-check: every flow typed so far (and the loan payments, as expenses), balances against last month. */
 export function draftTotals(rows: DraftRow[], hints: Record<AccountKey, number>, flows = true, loans: DraftLoanPayment[] = []): CurrencyTotals[] {
   const totals = new Map<string, CurrencyTotals>()
   for (const r of rows) {
     const t = totals.get(r.currency) ?? emptyTotals(r.currency)
-    if (flows && filled(r.active) && filled(r.passive) && filled(r.expense)) {
-      t.income += r.active + r.passive
-      t.expense += r.expense
+    // what is typed counts at once: a row still being filled shows its income and expenses, not zeros
+    if (flows) {
+      t.income += (filled(r.active) ? r.active : 0) + (filled(r.passive) ? r.passive : 0)
+      t.expense += filled(r.expense) ? r.expense : 0
     }
     if (filled(r.balance)) t.balanceChange += r.balance - (hints[keyOf(r)] ?? 0)
     totals.set(r.currency, t)
