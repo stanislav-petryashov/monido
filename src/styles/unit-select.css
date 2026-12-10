@@ -4,13 +4,20 @@
 [data-theme="dark"] .input-compound { background: var(--paper); }
 .input-compound:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
 .input-compound:has([aria-invalid="true"]) { outline: 2px solid var(--error); outline-offset: -2px; }
+/* the unit in focus beside a refused number: the ring says where the focus is, the words under the field say the error */
+.input-compound:has([aria-invalid="true"]):has(.admin-select:focus-visible) { outline-color: var(--primary); }
 .input-compound > :first-child { flex: 1; min-width: 0; }
 label .input-compound :is(.admin-input, .admin-select) { height: 100%; min-height: 0; border: 0; background: none; outline: 0; }
-.input-compound__unit { flex: none; margin-block: var(--sp-1); border-left: 1px solid var(--rule); }
+/* the dropdown is as tall as the box (a 44px touch target); only the divider is inset */
+.input-compound__unit { position: relative; flex: none; }
+.input-compound__unit::before { content: ""; position: absolute; inset-block: var(--sp-1); left: 0; border-left: 1px solid var(--rule); }
 .input-compound__unit .select { height: 100%; }
-/* the unit's text stands on the number's line (the wrapper is inset by --sp-1, the number's line starts at --sp-3) */
+/* the unit's text stands on the number's line */
 label .input-compound__unit .admin-select { width: auto; padding: calc(var(--sp-2) + var(--sp-05)) var(--sp-4) 0 var(--sp-15); cursor: pointer; transition: padding-top .12s; }
+label .input-compound__unit .admin-select { border-radius: 0 var(--r-control) var(--r-control) 0; }
 label .input-compound__unit .admin-select:focus-visible { background: var(--hover); }
+/* forced colours drop the background, the only thing that tells the unit's focus from the number's */
+@media (forced-colors: active) { label .input-compound__unit .admin-select:focus-visible { outline: 2px solid Highlight; outline-offset: -4px; } }
 /* in an empty field out of focus the unit goes to the middle with the caption (controls.css) */
 label:has(input.admin-input:placeholder-shown:not(:focus)) .input-compound__unit .admin-select { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) { label .input-compound__unit .admin-select { transition: none; } }

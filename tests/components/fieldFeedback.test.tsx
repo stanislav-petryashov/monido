@@ -83,4 +83,10 @@ describe('a number with its unit in one box', () => {
     fireEvent.change(unit, { target: { value: 'EUR' } })
     expect(screen.getByRole('textbox', { name: 'Loan amount (EUR)' })).toBe(amount)
   })
+
+  it('keeps a stored unit that is no longer offered as the chosen one', () => {
+    render(<UnitSelect label="Currency" options={['USD']} value="EUR" onChange={() => {}} />)
+    expect(screen.getByRole('combobox', { name: 'Currency' })).toHaveValue('EUR')
+    expect(screen.getAllByRole('option').map(o => o.textContent)).toEqual(['EUR', 'USD'])
+  })
 })

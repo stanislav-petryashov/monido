@@ -24,7 +24,7 @@ export const CSS_ENTRIES: DesignEntry[] = [
     { label: 'default', render: () => <span className="select"><select className="admin-select" aria-label="Currency" defaultValue="USD"><option>USD</option><option>EUR</option></select></span> },
   ] },
   { name: '.select', use: 'The wrapper that draws the chevron of .admin-select; always around it.', kind: 'css', owner: C, variants: [] },
-  { name: '.input-compound', use: 'The box of a number with its unit dropdown: it owns the edge, the focus ring and the error ring. Drawn by NumberInput for unitSelect (UnitSelect), never by hand.', kind: 'css', owner: C, variants: [] },
+  { name: '.input-compound', use: 'The box of a number with its unit dropdown: it owns the edge, the focus ring and the error ring. Drawn by NumberInput for unitSelect (UnitSelect), never by hand.', kind: 'css', owner: 'src/styles/unit-select.css', variants: [] },
   { name: '.input-unit', use: 'A field with its unit after the value (%, months), inside Field; not a currency (CurrencyCombobox).', kind: 'css', owner: C, variants: [
     { label: 'percent', render: () => <span className="input-unit"><input className="admin-input admin-input--num" aria-label="Inflation" defaultValue="6" /><span className="input-unit__suffix" aria-hidden="true">%</span></span> },
   ] },

@@ -61,11 +61,15 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       ))}
     </Select>
   )
-  if (f === 'member') return (
-    <Select {...aria} value={data[f] ?? (adding ? members[0] : undefined) ?? ''} onChange={e => set(e.target.value)}>
-      {members.map(m => <option key={m} value={m}>{m}</option>)}
-    </Select>
-  )
+  if (f === 'member') {
+    const member = data[f] ?? (adding ? members[0] : undefined) ?? ''
+    // a stored owner that is empty or no longer in the family stays the chosen option: the dropdown never shows another
+    return (
+      <Select {...aria} value={member} onChange={e => set(e.target.value)}>
+        {(members.includes(member) ? members : [member, ...members]).map(m => <option key={m} value={m}>{m}</option>)}
+      </Select>
+    )
+  }
   if (f === 'issue_date') return (
     <DateInput label={label} {...aria} value={data[f] ?? ''} onChange={set} />
   )
