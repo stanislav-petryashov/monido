@@ -65,7 +65,7 @@ export function NotificationsPage() {
         <Link to="/settings/family" className="link-accent">{t('notifications.linkPersonal')}</Link>
       </>} />}
       {testing && <div className="notification-test"><p className="note">{t('notifications.testHint')}</p>
-        <Field variant="inset" label={t('notifications.sendTo')}><Select value={recipientId} disabled={pending} onChange={e => setSelected(e.target.value)}>{candidates.map(r => <option key={r.id} value={r.id}>{r.title || t('modules.reminders.noName')}</option>)}</Select></Field>
+        <Field label={t('notifications.sendTo')}><Select value={recipientId} disabled={pending} onChange={e => setSelected(e.target.value)}>{candidates.map(r => <option key={r.id} value={r.id}>{r.title || t('modules.reminders.noName')}</option>)}</Select></Field>
         <div className="family-actions"><button className="btn btn--ghost" type="button" disabled={pending} onClick={() => setTesting(false)}>{t('common.cancel')}</button>
           <button className="btn btn--primary" type="button" disabled={pending || !recipientId} onClick={() => void run(async () => {
             const ok = await write(() => apiSend<RemindersView>('/api/reminders/test-recipient', 'POST', { recipientId }), t('modules.reminders.sent'), t('modules.reminders.sendFailed'))

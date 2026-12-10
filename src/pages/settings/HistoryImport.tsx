@@ -13,6 +13,7 @@ import { useConfirm } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
 import { monthCloseQuery, useSnapshotWrite } from '../admin/adminQuery'
+import { Field } from '../admin/ui/Field'
 import { Select } from '../admin/ui/Select'
 import { SettingsSection } from '../admin/ui/SettingsSection'
 
@@ -119,12 +120,11 @@ export function HistoryImport() {
           </div>
         )}
         <p className="note note--help">{rule}</p>
-        {!hidden && <label className="history-import__label" htmlFor={textId}>{t('data.history.paste')}</label>}
         {/* privacy mode hides the pasted amounts; the sheet stays as it was pasted */}
         {hidden
           ? <p id={textId} className="note note--help">{t(text ? 'data.history.hiddenPasted' : 'data.history.hidden')}</p>
-          : <textarea id={textId} className="admin-input history-import__text" rows={6} value={text} spellCheck={false}
-          placeholder={t('data.history.placeholder')} onChange={e => read(e.target.value)} />}
+          : <Field label={t('data.history.paste')}><textarea id={textId} className="admin-input history-import__text" rows={6} value={text} spellCheck={false}
+            placeholder={t('data.history.placeholder')} onChange={e => read(e.target.value)} /></Field>}
         <div className="form-actions form-actions--start">
           <label className="btn btn--ghost">
             {t('data.history.file')}

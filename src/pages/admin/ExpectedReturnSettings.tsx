@@ -55,7 +55,7 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
         <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.return')}>
           <fieldset className="general-fieldset" disabled={pending}>
             <div className="general-fields">
-              <Field variant="inset" label={t('data.params.returnInput')}>
+              <Field label={t('data.params.returnInput')}>
                 <NumberInput label={t('data.params.returnInput')} unit={t('common.unit.percent')} value={shown} placeholder={fmtNum(DEFAULT_PCT, 0)}
                   onChange={setDraft} decimals={1} invalid={invalid} invalidMessage={t('data.params.returnInvalid', { max: MAX_EXPECTED_RETURN_PCT })} />
               </Field>

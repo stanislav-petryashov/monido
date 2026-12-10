@@ -86,16 +86,16 @@ export function ManualRates({ currencies, readOnly }: { currencies: string[]; re
   const addForm = !readOnly && adding && (
       <fieldset disabled={busy} className="general-fieldset general-rate-form" role="group" aria-label={t('data.params.rates')}>
         <div className="general-fields">
-        <Field variant="inset" label={t('data.params.rateCurrency')}>
+        <Field label={t('data.params.rateCurrency')}>
           <Select value={form.currency} onChange={e => setForm(f => ({ ...f, currency: e.target.value }))}>
             <option value="">—</option>
             {offered.map(c => <option key={c} value={c}>{c}</option>)}
           </Select>
         </Field>
-        <Field variant="inset" label={t('data.field.date')}>
+        <Field label={t('data.field.date')}>
           <DateInput label={t('data.field.date')} value={form.date} onChange={date => setForm(f => ({ ...f, date }))} />
         </Field>
-        <Field variant="inset" label={t('data.params.ratePerUsd')}>
+        <Field label={t('data.params.ratePerUsd')}>
           <div onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) void add() }}>
             <NumberInput label={t('data.params.ratePerUsd')} value={form.rate} onChange={rate => setForm(f => ({ ...f, rate }))} decimals={6}
               prefix={t('data.params.ratePrefix')} unit={form.currency || undefined} invalid={formRate.invalid} invalidMessage={t('data.params.ratePositive')}

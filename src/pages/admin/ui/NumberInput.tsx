@@ -20,11 +20,13 @@ export interface NumberInputProps {
   guessThousands?: boolean
   /** A suffix inside the field (a currency code, %): shown, and read after the label */
   unit?: string
+  /** A `Select` of the number's unit (a currency, years / months), named by its own aria-label: drawn in the field's box on the right, behind a divider */
+  unitSelect?: ReactNode
   /** Drawn on the left inside the field, before the number ("1 USD =") */
   prefix?: string
   /** Under the field: a limit, where the value comes from */
   hint?: ReactNode
-  /** Shown in the empty field: what was there last time (Close month: last month's balance) */
+  /** Shown in the empty field: what was there last time (Close month: last month's balance); blank by default, so a Field's caption can tell an empty field (:placeholder-shown) */
   placeholder?: string
   /** A description drawn elsewhere (one note for several fields) */
   describedBy?: string
@@ -49,7 +51,7 @@ export interface NumberInputProps {
  * the decimals cut to `decimals`. No spinner and no wheel, unlike type="number". The decimal keypad has no minus, so a
  * signed field gets it on a touchscreen only together with the ± button; with a mouse the keyboard has a minus.
  */
-export function NumberInput({ id, label, value, onChange, decimals, signed = false, guessThousands = false, unit, prefix, hint, placeholder, describedBy, autoFocus, submitted = false, invalid = false, invalidMessage, errorLine = true, onBlur, 'aria-describedby': fieldHint }: NumberInputProps) {
+export function NumberInput({ id, label, value, onChange, decimals, signed = false, guessThousands = false, unit, unitSelect, prefix, hint, placeholder, describedBy, autoFocus, submitted = false, invalid = false, invalidMessage, errorLine = true, onBlur, 'aria-describedby': fieldHint }: NumberInputProps) {
   const { t } = useTranslation()
   const coarse = useMedia('(pointer: coarse)')
   const { ref, display, onChange: onInput, setValue } = useMaskedInput(value, onChange, { decimals, signed, guessThousands })
@@ -73,25 +75,28 @@ export function NumberInput({ id, label, value, onChange, decimals, signed = fal
   }, [prefix])
   const input = (
     <input ref={ref} id={id} className="admin-input admin-input--num" inputMode={signed && !coarse ? undefined : 'decimal'}
-      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder} value={display} onChange={onInput} autoFocus={autoFocus} {...field}
+      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder ?? ' '} value={display} onChange={onInput} autoFocus={autoFocus} {...field}
       aria-invalid={invalid || undefined} onBlur={() => { field.onBlur(); onBlur?.() }} />
   )
-  const wrapped = unit || prefix || signButton
+  // beside a unit dropdown the unit is read in the name but not drawn again
+  const suffix = unitSelect ? undefined : unit
+  const wrapped = suffix || prefix || signButton
   const classes = ['input-unit', prefix && 'input-unit--prefixed', signButton && 'input-unit--signed'].filter(Boolean).join(' ')
+  const control = wrapped ? (
+    <span className={classes} style={prefix ? { '--input-prefix-w': `${prefixWidth}px` } as CSSProperties : undefined}>
+      {prefix && <span ref={prefixRef} className="input-unit__prefix" aria-hidden="true">{prefix}</span>}
+      {input}
+      {(suffix || signButton) && (
+        <span className="input-unit__end">
+          {signButton && <SignButton value={value} onToggle={setValue} />}
+          {suffix && <span className="input-unit__suffix" aria-hidden="true">{suffix}</span>}
+        </span>
+      )}
+    </span>
+  ) : input
   return (
     <>
-      {wrapped ? (
-        <span className={classes} style={prefix ? { '--input-prefix-w': `${prefixWidth}px` } as CSSProperties : undefined}>
-          {prefix && <span ref={prefixRef} className="input-unit__prefix" aria-hidden="true">{prefix}</span>}
-          {input}
-          {(unit || signButton) && (
-            <span className="input-unit__end">
-              {signButton && <SignButton value={value} onToggle={setValue} />}
-              {unit && <span className="input-unit__suffix" aria-hidden="true">{unit}</span>}
-            </span>
-          )}
-        </span>
-      ) : input}
+      {unitSelect ? <span className="input-compound">{control}<span className="input-compound__unit">{unitSelect}</span></span> : control}
       {hint && <div id={hintId} className="field__hint">{hint}</div>}
       {error}
     </>

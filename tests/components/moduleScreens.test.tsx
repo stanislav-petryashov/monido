@@ -58,9 +58,9 @@ describe('Real estate screen', () => {
     for (const name of ['Name', 'Purchase price', 'Valuation year', 'Value', 'Note']) {
       expect(within(dialog).getByRole('textbox', { name })).toBeInTheDocument()
     }
-    expect(within(dialog).getByRole('radiogroup', { name: 'Purchase currency' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('combobox', { name: 'Purchase currency' })).toBeInTheDocument()
     // the first valuation is in the purchase currency: no second currency to choose
-    expect(within(dialog).queryByRole('radiogroup', { name: 'Valuation currency' })).toBeNull()
+    expect(within(dialog).queryByRole('combobox', { name: 'Valuation currency' })).toBeNull()
     expect(within(dialog).getByRole('textbox', { name: 'Purchase date' })).toHaveAttribute('placeholder', 'MM/DD/YYYY')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -72,9 +72,9 @@ describe('Real estate screen', () => {
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await headerAction('Add property'))
     const dialog = screen.getByRole('dialog', { name: 'New property' })
-    const purchase = within(dialog).getByRole('radiogroup', { name: 'Purchase currency' })
-    await waitFor(() => expect(within(purchase).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['EUR', 'USD']))
-    fireEvent.click(within(purchase).getByRole('radio', { name: 'USD' }))
+    const purchase = within(dialog).getByRole('combobox', { name: 'Purchase currency' })
+    await waitFor(() => expect(within(purchase).getAllByRole('option').map(o => o.textContent)).toEqual(['EUR', 'USD']))
+    fireEvent.change(purchase, { target: { value: 'USD' } })
     const price = within(dialog).getByRole('textbox', { name: 'Purchase price (USD)' })
     expect(price).toHaveClass('admin-input--num')
     fireEvent.change(price, { target: { value: '61000,5' } })

@@ -1,4 +1,5 @@
 import { SegmentedPills } from '../../../components/ui/SegmentedPills'
+import { Field } from '../ui/Field'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { round2 } from '../../../domain/fx'
@@ -79,7 +80,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
   return (
     <div className="side-list acc-list" role="group" aria-label={label}>
       {ownerFilter}
-      <label className="acc-search">{t('data.accounts.search')}<input className="admin-input" type="search" value={query} onChange={e => onQuery(e.target.value)} /></label>
+      <div className="acc-search"><Field label={t('data.accounts.search')}><input className="admin-input" type="search" value={query} onChange={e => onQuery(e.target.value)} /></Field></div>
       {LIST_TYPES.map(type => {
         const rows = shown.filter(a => listType(a.acc) === type)
         if (rows.length === 0) return null

@@ -80,11 +80,11 @@ export function InflationSettings({ parameters, currencies, readOnly }: { parame
         <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.inflation')}>
           <fieldset className="general-fieldset" disabled={pending}>
             <div className="general-fields">
-              <Field variant="inset" label={t('data.params.inflationInput')}>
+              <Field label={t('data.params.inflationInput')}>
                 <NumberInput label={t('data.params.inflationInput')} unit={t('common.unit.percent')} value={shown.text}
                   onChange={text => setDraft({ ...shown, text })} decimals={3} signed invalid={invalid} />
               </Field>
-              <Field variant="inset" label={t('common.currency')}>
+              <Field label={t('common.currency')}>
                 <Select value={shown.currency} onChange={e => setDraft({ ...shown, currency: e.target.value })}>
                   <option value="">—</option>
                   {currencies.map(c => <option key={c.rowid} value={c.code}>{c.code}</option>)}

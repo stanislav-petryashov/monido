@@ -26,13 +26,41 @@
 
 [data-theme="dark"] :is(.admin-input, .admin-select) { background: var(--paper); }
 
-/* Explicit field variants; pages own layout, controls own their appearance. */
-label.field--inset { display: block; position: relative; min-width: 0; }
-.field--inset > .field__label { position: absolute; z-index: 1; top: 6px; left: var(--sp-15); max-width: calc(100% - 40px); color: var(--text-2); font-size: var(--fs-meta); font-weight: 400; line-height: 18px; pointer-events: none; }
+/* A Field's box: the caption inside a 58px control; pages own layout, controls own their appearance. */
+label.field--inset { position: relative; }
+.field--inset > .field__label { position: absolute; z-index: 1; top: 6px; left: var(--sp-15); max-width: calc(100% - 40px); overflow: hidden; color: var(--text-2); font-size: var(--fs-meta); font-weight: 400; line-height: 18px; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; transform-origin: left top; transition: transform .12s; }
 .field--inset :is(.admin-input, .admin-select) { width: 100%; height: 58px; padding-top: var(--sp-3); padding-bottom: var(--sp-05); }
 .field--inset .admin-select { padding-right: calc(var(--sp-4) + var(--sp-15)); text-overflow: ellipsis; }
-.field--inset :is(.input-unit__end, .input-unit__prefix), .field--inset > .input-unit > .input-unit__suffix { top: 37px; }
-.field--comfortable :is(.admin-input, .admin-select) { min-height: 44px; padding-block: var(--sp-1); background: var(--paper); }
+.field--inset :is(.input-unit__end, .input-unit__prefix), .field--inset > .input-unit > .input-unit__suffix { top: 37px; transition: top .12s; }
+/* the calendar button is centred in the box, like the password's eye */
+.field--inset .input-unit--picker > .input-unit__end { top: 50%; }
+/* a number in a form starts under its caption; tables keep theirs on the right */
+.field--inset .admin-input--num { text-align: left; }
+/* An empty input out of focus: the caption rests in the value's place at the value's size (12px × 1.333), and the
+   placeholder (a blank, or a date's pattern) shows once the caption is up. Not beside a prefix ("1 USD ="), which stands there. */
+.field--inset:has(input.admin-input:placeholder-shown:not(:focus)):not(:has(.input-unit__prefix)) > .field__label { max-width: calc(75% - 30px); transform: translateY(13px) scale(1.333); }
+/* the unit goes to the middle with it */
+.field--inset:has(input.admin-input:placeholder-shown:not(:focus)):not(:has(.input-unit__prefix)) :is(.input-unit__end, .input-unit > .input-unit__suffix) { top: 50%; }
+.field--inset:has(input.admin-input:placeholder-shown:not(:focus)):not(:has(.input-unit__prefix)) .input-compound__unit .admin-select { padding-top: 0; }
+.field--inset input.admin-input:not(:focus)::placeholder { color: transparent; }
+@media (prefers-reduced-motion: reduce) { .field--inset :is(.field__label, .input-unit__end, .input-unit__suffix, .admin-select) { transition: none; } }
+/* a textarea: the caption stays on a strip of the field's fill, over the text that scrolls under it */
+.field--inset textarea.admin-input { height: auto; padding-top: calc(var(--sp-3) + var(--sp-05)); padding-bottom: var(--sp-1); }
+.field--inset:has(textarea) > .field__label { top: 2px; right: var(--sp-2); max-width: none; padding: var(--sp-05) 0; background: var(--raised); }
+[data-theme="dark"] .field--inset:has(textarea) > .field__label { background: var(--paper); }
+/* A number and its unit (NumberInput's unitSelect: a currency, years / months) in one box: the wrapper owns the edge,
+   the focus ring and the error ring; the unit is a native dropdown behind a divider. */
+.input-compound { display: flex; height: 58px; min-width: 0; border: 1px solid var(--input-border); border-radius: var(--r-control); background: var(--raised); }
+[data-theme="dark"] .input-compound { background: var(--paper); }
+.input-compound:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+.input-compound:has([aria-invalid="true"]) { outline: 2px solid var(--error); outline-offset: -2px; }
+.input-compound > :first-child { flex: 1; min-width: 0; }
+.field--inset .input-compound :is(.admin-input, .admin-select) { height: 100%; min-height: 0; border: 0; background: none; outline: 0; }
+.input-compound__unit { flex: none; margin-block: var(--sp-1); border-left: 1px solid var(--rule); }
+.input-compound__unit .select { height: 100%; }
+/* the unit's text stands on the number's line (the wrapper is inset by --sp-1, the number's line starts at --sp-3) */
+.field--inset .input-compound__unit .admin-select { width: auto; padding: calc(var(--sp-2) + var(--sp-05)) var(--sp-4) 0 var(--sp-15); cursor: pointer; transition: padding-top .12s; }
+.field--inset .input-compound__unit .admin-select:focus-visible { background: var(--hover); }
 .admin-select.admin-select--navigation { min-height: 44px; background: var(--paper); padding-right: calc(var(--sp-4) + var(--sp-15)); }
 
 /* ── The word before a control ("Show in:", "Period"): aria-hidden, the control carries its own accessible name ── */

@@ -6,7 +6,7 @@ import { parseAmount } from '../../../pages/admin/amount'
 import { DateInput } from '../../../pages/admin/ui/DateInput'
 import { Field } from '../../../pages/admin/ui/Field'
 import { onEscape } from '../../../pages/admin/ui/onEscape'
-import { CurrencyField, OwnerField } from './fields'
+import { CurrencyUnit, OwnerField } from './fields'
 
 type Fields = Record<string, string>
 
@@ -42,9 +42,9 @@ export function PropertyForm({ data, setData, currency, currencies, members, cou
         <Field label={t('modules.real_estate.field.purchase_date')}><DateInput label={t('modules.real_estate.field.purchase_date')} value={data['purchase_date'] ?? ''} onChange={set('purchase_date')} /></Field>
         <Field label={t('modules.real_estate.field.purchase_price')}>
           <AmountInput label={t('modules.real_estate.field.purchase_price')} unit={currency || undefined} value={data['purchase_price'] ?? ''} onChange={set('purchase_price')}
+            unitSelect={<CurrencyUnit label={t('modules.real_estate.field.purchase_currency')} value={currency} currencies={currencies} onChange={set('purchase_currency')} />}
             errorLine submitted={submitted} invalid={submitted && parseAmount(data['purchase_price'] ?? '').value === null} invalidMessage={data['purchase_price'] ? t('data.common.notNumber') : t('modules.real_estate.priceRequired')} />
         </Field>
-        <CurrencyField label={t('modules.real_estate.field.purchase_currency')} value={currency} currencies={currencies} onChange={set('purchase_currency')} />
         <div className="re-form__wide"><OwnerField value={data['member'] ?? ''} members={members} onChange={set('member')} /></div>
       </fieldset>
       <div className="form-actions">

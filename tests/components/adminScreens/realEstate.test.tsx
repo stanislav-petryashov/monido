@@ -256,7 +256,7 @@ it.each(['new', 'edit'])('labels every %s valuation field and keeps its actions 
   const row = screen.getByRole('textbox', { name: 'Value (USD)' }).closest('tr')!
   expect(row).toHaveClass('re-edrow')
   expect((within(row).getByRole('textbox', { name: 'Year' }) as HTMLInputElement).value).toMatch(mode === 'new' ? /^\d{4}$/ : /^2024$/)
-  expect(within(row).getByRole('radiogroup', { name: 'Currency' })).toBeInTheDocument()
+  expect(within(row).getByRole('combobox', { name: 'Currency' })).toBeInTheDocument()
   expect(within(row).getByRole('textbox', { name: 'Note' })).toBeInTheDocument()
   expect(within(row).getByRole('button', { name: mode === 'new' ? 'Add' : 'Save' })).toBeVisible()
   expect(within(row).getByRole('button', { name: 'Cancel' })).toBeVisible()

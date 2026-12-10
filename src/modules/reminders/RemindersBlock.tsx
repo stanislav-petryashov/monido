@@ -155,19 +155,19 @@ function RemindersForm({ view }: { view: RemindersView }) {
       <div className="reminder-form">
         <div className="family-toggle"><span>{t('notifications.remind')}</span><Switch checked={form.enabled} label={t('notifications.remind')} disabled={busy} onChange={enabled => setForm(f => ({ ...f, enabled }))} /></div>
         <div className="form-grid">
-          <Field variant="inset" label={t('modules.reminders.startDay')}>
+          <Field label={t('modules.reminders.startDay')}>
             <Select disabled={busy} value={form.startDay} onChange={e => setForm(f => ({ ...f, startDay: Number(e.target.value) }))}>
               {DAYS.map(d => <option key={d} value={d}>{d}</option>)}
             </Select>
           </Field>
-          <Field variant="inset" label={t('modules.reminders.hour')}>
+          <Field label={t('modules.reminders.hour')}>
             <Select disabled={busy} value={form.hour} onChange={e => setForm(f => ({ ...f, hour: Number(e.target.value) }))}>
               {HOURS.map(h => <option key={h} value={h}>{clock(h)}</option>)}
             </Select>
           </Field>
           <div className="reminder-zone">
             <div className="reminder-zone__row">
-              <Field variant="inset" label={t('modules.reminders.timezone')}>
+              <Field label={t('modules.reminders.timezone')}>
                 <input
                   disabled={busy} className="admin-input" list="reminder-zones" value={form.timezone} aria-invalid={zoneError || undefined}
                   aria-describedby={[zoneHintId, zoneError ? zoneErrorId : ''].filter(Boolean).join(' ')}

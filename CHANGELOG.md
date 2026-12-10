@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Form fields carry their name inside the box: while a field is empty the name stands in the value's place, and moves to the top edge once the field is clicked or filled. This is now the look of every form (loans, goals, accounts, real estate, income and expenses, sign-in, settings), not only of Settings. Hints and errors stay under the field; a date's pattern shows once the field is clicked. Numbers in a form start at the left, under the name.
+- An amount's currency is chosen inside the amount's field (a new loan, a goal, a property's price and valuation, a spending line, mandatory spending), and a loan's term has "Years" or "Months" in its field, instead of a separate row of buttons. A new loan's owner is a list beside the name, and the loan type has no caption above its buttons.
+- The forecast fields on "Income and expenses" are as tall as every other field and sit two to a row, so their long names fit.
+
 ## [1.23.0] - 2026-12-10
 
 ### Changed

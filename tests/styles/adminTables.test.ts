@@ -103,8 +103,8 @@ describe('spending by category', () => {
     expect(line).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\) \S+ \S+ auto/)
   })
 
-  it('on a phone the category takes its own row and amount and currency share the next', () => {
-    expect(phoneRule('.spending-line')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1fr\) auto/)
+  it('on a phone the category takes its own row and the amount with its currency the next', () => {
+    expect(phoneRule('.spending-line')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\) auto/)
     expect(phoneRule('.spending-line > .field:first-child')).toMatch(/grid-column:\s*1 \/ -1/)
   })
 

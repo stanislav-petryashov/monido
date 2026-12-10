@@ -1,7 +1,6 @@
 import { round2 } from '../../../domain/fx'
 import { calcMonthlyPayment, isPaymentDay, LOAN_TYPES, MAX_TERM_MONTHS, type LoanType } from '../../../domain/loans'
 import { amountsInvalid, parseAmount, parseDecimal, readAmounts } from '../amount'
-import { isOptionGroup } from '../ui/optionGroup'
 
 /** Values of a loan or early-payment form: column → typed text. */
 export type Fields = Record<string, string>
@@ -21,25 +20,15 @@ export const LOAN_FIELDS = [
 ] as const
 
 /**
- * Whether the Field of a loan field is a group, not a label: an OptionPicker radiogroup (type, currency, member with at
- * most four options), and the term, whose TermInput holds the years / months radios.
- */
-export function isGroupField(f: string, currencies: readonly string[], members: readonly string[]): boolean {
-  if (f === 'term_months') return true
-  const count = f === 'type' ? LOAN_TYPE_OPTIONS.length : f === 'currency' ? currencies.length : f === 'member' ? members.length : null
-  return count !== null && isOptionGroup(count)
-}
-
-/**
- * Loan fields as the form shows them: the name and the type each on a row of their own, then pairs (owner and currency,
- * principal and rate, term and payment, issue day and payment day): [column, locale key of the caption]. The caption
- * has no unit: the unit sits in the field (loanUnit). The property list of a loan uses LOAN_FIELDS and its fuller captions.
+ * Loan fields as the form shows them: the name beside the owner, the type on a row of its own, then pairs (principal and
+ * rate, term and payment, issue day and payment day): [column, locale key of the caption]. The currency is chosen in the
+ * principal's box and has no field of its own. The caption has no unit: the unit sits in the field (loanUnit). The
+ * property list of a loan uses LOAN_FIELDS and its fuller captions.
  */
 export const LOAN_FORM = [
   ['name',            'data.field.name'],
-  ['type',            'data.field.type'],
   ['member',          'data.field.member'],
-  ['currency',        'common.currency'],
+  ['type',            'data.field.type'],
   ['principal',       'data.loans.field.principal'],
   ['rate',            'data.loans.input.rate'],
   ['term_months',     'data.loans.input.term_months'],
@@ -48,7 +37,7 @@ export const LOAN_FORM = [
   ['payment_day',     'data.loans.field.payment_day'],
 ] as const satisfies readonly (readonly [(typeof LOAN_FIELDS)[number][0], string])[]
 
-/** The unit shown in a loan form field: % for the rate, the loan's currency for the amounts; the term has its years / months switch. */
+/** The unit shown in a loan form field: % for the rate, the loan's currency for the amounts (read in the principal's name, drawn in the payment); the term has its years / months dropdown. */
 export function loanUnit(field: string, currency: string | undefined, t: (key: string) => string): string | undefined {
   if (field === 'rate') return t('common.unit.percent')
   if (field === 'principal' || field === 'monthly_payment') return currency || undefined

@@ -97,7 +97,7 @@ export function ClaudeConnection() {
       <h3 className="setup-card__title">{t(stage === 'add' ? 'modules.advisor.connect.add' : 'modules.advisor.connect.confirm')}</h3>
       {stage === 'add' ? <>
         <p className="note">{t('modules.advisor.connect.addHint')}</p>
-        <Field variant="inset" label={t('modules.advisor.connect.address')}><input className="admin-input" readOnly value={view.mcpUrl} onFocus={e => e.target.select()} /></Field>
+        <Field label={t('modules.advisor.connect.address')}><input className="admin-input" readOnly value={view.mcpUrl} onFocus={e => e.target.select()} /></Field>
         <form onSubmit={e => {
           e.preventDefault()
           window.open(CONNECTORS_URL, '_blank', 'noopener,noreferrer')

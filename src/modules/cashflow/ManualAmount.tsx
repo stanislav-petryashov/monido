@@ -10,7 +10,7 @@ import { amountText, parseAmount } from '../../pages/admin/amount'
 import { withCurrent } from '../../pages/admin/shared'
 import { AmountInput } from '../../pages/admin/ui/AmountInput'
 import { Field } from '../../pages/admin/ui/Field'
-import { Select } from '../../pages/admin/ui/Select'
+import { UnitSelect } from '../../pages/admin/ui/UnitSelect'
 import { Notice } from '../../components/ui/Notice'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
@@ -89,13 +89,9 @@ function ManualAmount({ manual, currencies, familyCurrency, editable, embedded, 
     <form onSubmit={e => { e.preventDefault(); save() }} aria-label={t(`${P}.manual.title`)}>
       <fieldset className="general-fieldset" disabled={pending}>
         <div className="general-fields form-actions form-actions--fields">
-          <Field variant={embedded ? "inset" : "standard"} label={t(`${P}.manual.amount`)}>
-            <AmountInput label={t(`${P}.manual.amount`)} value={amount} onChange={setAmount} unit={currency || undefined} />
-          </Field>
-          <Field variant={embedded ? "inset" : "standard"} label={t('common.currency')}>
-            <Select value={currency} onChange={e => setCurrency(e.target.value)}>
-              {options.map(c => <option key={c} value={c}>{c}</option>)}
-            </Select>
+          <Field label={t(`${P}.manual.amount`)}>
+            <AmountInput label={t(`${P}.manual.amount`)} value={amount} onChange={setAmount} unit={currency || undefined}
+              unitSelect={<UnitSelect label={t('common.currency')} options={options} value={currency} onChange={setCurrency} />} />
           </Field>
         </div>
         {embedded && updated}
