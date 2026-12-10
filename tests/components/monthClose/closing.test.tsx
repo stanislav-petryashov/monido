@@ -81,7 +81,7 @@ describe('Month-close wizard', () => {
     expect(await screen.findByRole('button', { name: 'Close July 2031' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reopen June 2031' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View results' })).toHaveAttribute('href', '/?month=2031-06')
-    expect(screen.getByText(/^Account balances:/)).toBeInTheDocument()
+    expect(screen.getByText('Account balances')).toBeInTheDocument()
   })
 
   it('a double click on “Close” closes the month once: one save, one close, no failure notice', async () => {
@@ -344,6 +344,9 @@ it('reopen ignores duplicate submissions and clears its pending state after fail
 })
 
 
+/** The closed month's figures as "label: value" lines */
+const facts = (card: HTMLElement) => [...card.querySelectorAll('.kpi')].map(k => `${k.querySelector('dt')?.textContent}: ${k.querySelector('dd')?.textContent}`)
+
 it('keeps the saved backlog month and native currency groups after the queue advances', async () => {
   const ready = { ...base, problems: [], rows: [
     { ...base.rows[0], balance: 120, active: 100, passive: 0, expense: 60 },
@@ -355,11 +358,8 @@ it('keeps the saved backlog month and native currency groups after the queue adv
   fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
   const result = await screen.findByRole('link', { name: 'View results' })
   expect(result).toHaveAttribute('href', '/?month=2031-06')
-  const summary = result.parentElement!
-  expect(summary).toHaveTextContent('Account balances: ₽120.00')
-  expect(summary).toHaveTextContent('Account balances: $30.00')
-  expect(summary).toHaveTextContent('Left after expenses: ₽40.00')
-  expect(summary).toHaveTextContent('Overspent: $5.00')
+  const summary = result.closest('section')!
+  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: ₽120.00', 'Account balances: $30.00', 'Left after expenses: ₽40.00', 'Overspent: $5.00']))
   expect(summary).not.toHaveTextContent('Net worth')
 })
 
@@ -374,10 +374,8 @@ it('formats successful results in their own currencies even when the quick view 
   stubState(ready, url => url.endsWith('/close') ? next : ready)
   renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
   fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-  const summary = (await screen.findByRole('link', { name: 'View results' })).parentElement!
-  expect(summary).toHaveTextContent('Account balances: $12,345.00')
-  expect(summary).toHaveTextContent('Account balances: −£12.34')
-  expect(summary).toHaveTextContent('Income: $1.25. Expenses: $0.00. Left after expenses: $1.25')
+  const summary = (await screen.findByRole('link', { name: 'View results' })).closest('section')!
+  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: $12,345.00', 'Account balances: −£12.34', 'Income: $1.25', 'Expenses: $0.00', 'Left after expenses: $1.25']))
   expect(summary).not.toHaveTextContent('USD')
   expect(summary).not.toHaveTextContent('EUR')
   sessionStorage.removeItem('fc.viewCurrency')
@@ -390,8 +388,8 @@ it('formats Russian successful results in rubles with cents', async () => {
     stubState(ready, url => url.endsWith('/close') ? next : ready)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))
-    const summary = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).parentElement!
-    expect(summary.textContent?.replace(/\u00a0/g, ' ')).toContain(`${ru('data.close.resultBalances')}: 12 345,67 ₽`)
+    const summary = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).closest('section')!
+    expect(facts(summary).map(f => f.replace(/\u00a0/g, ' '))).toContain(`${ru('data.close.resultBalances')}: 12 345,67 ₽`)
   })
 })
 
@@ -402,9 +400,8 @@ it('masks every successful result amount including accessible attributes', async
   stubState(ready, url => url.endsWith('/close') ? next : ready)
   renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
   fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-  const summary = (await screen.findByRole('link', { name: 'View results' })).parentElement!
-  expect(summary).toHaveTextContent('Account balances: •••')
-  expect(summary).toHaveTextContent('Income: •••. Expenses: •••. Left after expenses: •••')
+  const summary = (await screen.findByRole('link', { name: 'View results' })).closest('section')!
+  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: •••', 'Income: •••', 'Expenses: •••', 'Left after expenses: •••']))
   expect(summary.outerHTML).not.toMatch(/12,?345|25\.00/)
   expect(summary.querySelector('[title], [aria-label]')).toBeNull()
 })

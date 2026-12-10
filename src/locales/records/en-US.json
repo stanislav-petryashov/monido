@@ -604,7 +604,6 @@
       "reopenedToast": "{{month}} reopened",
       "allClosed": "All months are closed",
       "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
-      "hintFlows": "Enter the balance at the end of the month and the month’s flows for each account. Zero is a value; an empty field means “not filled in”. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “Break down” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
       "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
       "stray_one": "This month already has {{count}} entry that was not made through the wizard: it is shown in the fields and will be replaced by what is entered here when the month is closed.",
@@ -650,8 +649,8 @@
       "listChangedText": "Check the table and close the month again",
       "closeFailed": "Could not close the month",
       "reopenFailed": "Could not reopen the month",
-      "breakDown": "Break down",
-      "breakDownFor": "Break down: {{account}}",
+      "breakDown": "By category",
+      "breakDownFor": "By category: {{account}}",
       "breakDownNotNumber": "<account/>, breakdown by category: not a number",
       "breakDownFailed": "Breakdown not saved: {{error}}",
       "breakDownFailedText": "The breakdown by category is not saved: fix it in the account’s panel and close the month again",
@@ -666,7 +665,6 @@
       "undoUnchanged": "Undo",
       "enterFlows": "Enter amounts",
       "operations": "Income and expenses",
-      "fillEmptyZeros": "Fill blanks with zeros",
       "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
       "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
       "expenseHelp": "Money spent from this account during the month. Exclude transfers between your own accounts. Record loan payments in the loan section.",
@@ -692,7 +690,7 @@
       "resultUnavailable": "No saved totals for this month are available in this view.",
       "resultOverspent": "Income: {{income}}. Expenses: {{expense}}. Overspent: {{net}}",
       "obstacleLine": "<account/>: {{text}}",
-      "hideBreakDown": "Hide breakdown",
+      "hideBreakDown": "Hide categories",
       "noMovementChip": "no activity",
       "autosave": "Changes save on their own",
       "savedAnnouncement": "Saved",
@@ -739,7 +737,10 @@
       },
       "changeLink": "What changed our net worth",
       "yearResults": "The year's results",
-      "yearLink": "{{year}}: the year on Income and expenses"
+      "yearLink": "{{year}}: the year on Income and expenses",
+      "hintEntry": "Enter the balance at the end of the month and the month’s flows for each account. The balance is required; once one income or expense is entered, an empty one counts as zero. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “By category” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
+      "noFlows": "No income or expenses this month",
+      "overspent": "Overspent"
     },
     "goals": {
       "newTitle": "New goal"

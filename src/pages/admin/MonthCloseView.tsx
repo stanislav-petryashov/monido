@@ -14,6 +14,7 @@ import { useCan } from '../../lib/rights'
 import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { Link } from '../../components/ui/Link'
+import { RecordKpis } from '../../components/cards/RecordKpis'
 import { MetaList } from '../../components/ui/MetaList'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
 import { AllocationEditor } from '../../modules/cashflow/AllocationEditor'
@@ -205,6 +206,7 @@ export function MonthCloseView() {
   }
   const problems = m.problemsWith(excess)
   const obstaclesTitleId = useId()
+  const doneId = useId()
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
   const narrow = useMedia('(max-width: 1199px)')
@@ -339,7 +341,8 @@ export function MonthCloseView() {
   const showObstacles = canEdit && rows.length > 0 && obstacles.some(o => o.id !== 'not-started')
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
   const reopenButton = reopenable && (
-    <button className="btn btn--quiet close-head__reopen" disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
+    // beside the title a quiet button; in the card of a finished month an outlined one, flush with the text above it
+    <button className={month ? 'btn btn--quiet close-head__reopen' : 'btn btn--ghost'} disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
       {t('data.close.reopen', { month: fmtMonth(reopenable) })}
     </button>
   )
@@ -364,7 +367,8 @@ export function MonthCloseView() {
     const showFlows = flowPanel === scope
     const flowFields = ['active', 'passive', 'expense'] as const
     const { active, passive, expense } = r
-    const allFlows = active !== null && passive !== null && expense !== null && active >= 0 && passive >= 0 && expense >= 0 &&
+    // one typed flow is enough for a summary: the empty ones close as zero (missingFields)
+    const allFlows = flowFields.some(f => r[f] !== null) && flowFields.every(f => (r[f] ?? 0) >= 0) &&
       !flowFields.some(f => m.unreadable.includes(key + '|' + f))
     const hasAllocations = alloc.hasLines(r.name, r.member)
     const actionsAvailable = !m.conflict && !m.reloading
@@ -373,8 +377,8 @@ export function MonthCloseView() {
     const balanceTitle = month ? t('data.close.balanceAt', { date: fmtDay(monthEnd(month)) }) : t('data.field.balance')
     const flowText = (value: number, expense: boolean) => hidden ? PRIVACY_MASK : (value > 0 ? expense ? '−' : '+' : '') + fmtCurrencyCents(value, r.currency)
     const summary = allFlows ? <span className="close-ops__summary">
-      <span className="close-ops__income">{t('charts.income')} <b>{flowText(active + passive, false)}</b></span>
-      <span className="close-ops__expense">{t('data.field.expense')} <b>{flowText(expense, true)}</b></span>
+      <span className="close-ops__income">{t('charts.income')} <b>{flowText((active ?? 0) + (passive ?? 0), false)}</b></span>
+      <span className="close-ops__expense">{t('data.field.expense')} <b>{flowText(expense ?? 0, true)}</b></span>
     </span> : t(canEdit ? 'data.close.enterFlows' : 'data.close.operations')
     const toggleFlows = () => setFlowPanel(showFlows ? null : scope)
     const foldFlows = () => {
@@ -474,7 +478,7 @@ export function MonthCloseView() {
         })}</div>
         <div className="close-ops__tools">
           {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--quiet" disabled={!actionsAvailable}
-            onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.fillEmptyZeros')}</button>}
+            onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.noFlows')}</button>}
           <button type="button" className="btn btn--quiet" onClick={foldFlows}>{t('data.close.foldOperations')}</button>
         </div>
       </td></tr>}
@@ -520,18 +524,33 @@ export function MonthCloseView() {
     <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
     <fieldset key={reloadVersion} className="close-view" disabled={terminalBusy} onBlur={onBlur}>
       <ViewOnlyNote right="edit" />
-      {m.closedResult && <div className="admin-panel">
-        <h2 className="admin-panel__name">{t('data.close.closedToast', { month: capital(fmtMonth(m.closedResult.month)) })}</h2>
-        {draftTotals(m.closedResult.rows, {}, m.closedResult.flows, m.closedResult.loans).map(({ currency, income, expense, balanceChange: balance }) => {
-          const saved = m.closedResult!
-          const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrencyCents(n, currency)
-          return <div key={currency}>
-            <p>{t('data.close.resultBalances', { currency })}: {money(balance)}</p>
-            {saved.flows && <p>{t(income - expense < -0.005 ? 'data.close.resultOverspent' : 'data.close.resultFlow', { income: money(income), expense: money(expense), net: money(Math.abs(income - expense)) })}</p>}
-          </div>
-        })}
-        <Link to={`/?month=${m.closedResult.month}`} className="btn btn--primary">{t('data.close.viewResults')}</Link>
-      </div>}
+      {/* the month just closed, or nothing left to close: one card with the figures, what comes next and the undo */}
+      {(m.closedResult || (!month && state.nextOpensOn)) && (
+        <section className="card card--p close-done" aria-labelledby={doneId}>
+          <h2 id={doneId} className="close-done__title">
+            {m.closedResult ? t('data.close.closedToast', { month: capital(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
+          </h2>
+          {m.closedResult && draftTotals(m.closedResult.rows, {}, m.closedResult.flows, m.closedResult.loans).map(({ currency, income, expense, balanceChange: balance }) => {
+            const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrencyCents(n, currency)
+            const overspent = income - expense < -0.005
+            return <RecordKpis key={currency} className="close-done__figures" cells={[
+              { key: 'balance', label: t('data.close.resultBalances', { currency }), value: money(balance), meta: null },
+              ...(m.closedResult!.flows ? [
+                { key: 'income', label: t('charts.income'), value: money(income), meta: null },
+                { key: 'expense', label: t('charts.expenses'), value: money(expense), meta: null },
+                { key: 'net', label: t(overspent ? 'data.close.overspent' : 'metrics.cashflow_net.title'), value: money(Math.abs(income - expense)), meta: null, bad: overspent },
+              ] : []),
+            ]} />
+          })}
+          {!month && state.nextOpensOn && <p className="note note--help">
+            {t('data.close.nextOne', { month: fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1)), day: fmtDay(state.nextOpensOn) })}
+          </p>}
+          {(m.closedResult || (!month && reopenButton)) && <div className="close-done__actions">
+            {m.closedResult && <Link to={`/?month=${m.closedResult.month}`} className="btn btn--primary">{t('data.close.viewResults')}</Link>}
+            {!month && reopenButton}
+          </div>}
+        </section>
+      )}
 
       {/* not while the wizard holds input it has not saved: closing its month in the grid would drop it */}
       {canEdit && state.catchUp && !m.closedResult && !m.dirty && (
@@ -540,15 +559,6 @@ export function MonthCloseView() {
           <button type="button" className="btn btn--quiet" onClick={() => { catchUp.reset(); setCatchingUp(true) }}>{t('data.close.catchUp.offerButton', { count: state.queue.length })}</button>
         </div>
       )}
-      {!month && state.nextOpensOn && (
-        <div className="admin-panel">
-          <div className="admin-panel__name">{t('data.close.allClosed')}</div>
-          <p className="note note--help mb-2">
-            {t('data.close.nextOne', { month: fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1)), day: fmtDay(state.nextOpensOn) })}
-          </p>
-        </div>
-      )}
-
       {month && (
         <>
           <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
@@ -649,7 +659,7 @@ export function MonthCloseView() {
       )}
 
       {/* with every month closed there is no header: the undo of the last one stands on its own */}
-      {!month && reopenButton && <div className="close-head">{reopenButton}</div>}
+      {!month && !state.nextOpensOn && !m.closedResult && reopenButton && <div className="close-head">{reopenButton}</div>}
 
       {state.incomplete.length > 0 && (
         <Disclosure variant="inline" className="close-old" title={t('data.close.old')}>
@@ -694,8 +704,8 @@ export function MonthCloseView() {
               </p>
             )}
             {canEdit && m.saveError && <p className="close-bar__status">{t('data.close.saveUncertain')}</p>}
-            {/* the reason a blocked close is off, for a screen reader: the eye has the progress card and the obstacles */}
-            {canEdit && blocked && <span id={whyId} className="sr-only">{t(notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</span>}
+            {/* why the close is off, said beside it: a greyed button alone does not tell where to go */}
+            {canEdit && blocked && <p id={whyId} className="close-bar__why">{t(notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
           </div>
           {canEdit && (
             <div className="close-bar__actions">

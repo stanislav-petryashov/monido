@@ -65,7 +65,7 @@ function stub(state: MonthCloseState, spending: SpendingRecords, answer?: (call:
   return calls
 }
 
-const breakDown = (name: string) => screen.findByRole('button', { name: `Break down: ${name}` })
+const breakDown = (name: string) => screen.findByRole('button', { name: `By category: ${name}` })
 const panel = (name: string) => screen.getByRole('group', { name: `Breakdown by category: ${name}` })
 
 afterEach(() => { act(() => resetAuth()) })
@@ -107,7 +107,7 @@ describe('Close month: Break down', () => {
     }
     await waitFor(() => expect(reads).toBe(2))
     await waitFor(() => expect(screen.getByLabelText('Balance: Quillmark Bank')).toBeEnabled())
-    if (child === 'allocation') fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
+    if (child === 'allocation') fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
     else fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     const input = child === 'allocation'
       ? within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
@@ -414,7 +414,7 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([]))
     renderScreen()
     expect(await breakDown('Quillmark Bank')).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('button', { name: 'Break down: Deposit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'By category: Deposit' })).toBeNull()
   })
 
   it('opens one panel at a time, under its account, with the totals it allocates', async () => {
@@ -422,22 +422,22 @@ describe('Close month: Break down', () => {
     renderScreen()
     fireEvent.click(await breakDown('Quillmark Bank'))
     expect(await screen.findByText(/Of 6,890\.00: 6,500\.00 allocated, 390\.00 unallocated/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Break down: Quillmark Bank' })).toHaveAttribute('aria-expanded', 'true')
-    fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
+    expect(screen.getByRole('button', { name: 'By category: Quillmark Bank' })).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
     expect(screen.queryByRole('group', { name: 'Breakdown by category: Quillmark Bank' })).toBeNull()
   })
 
-  it('below 1200px the row menu says “Hide breakdown” while the panel is open, and closes it', async () => {
+  it('below 1200px the row menu says “Hide categories” while the panel is open, and closes it', async () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 1199px)', addEventListener: () => {}, removeEventListener: () => {} }))
     stub(ready, withLines([]))
     renderScreen()
     await breakDown('Quillmark Bank')
     fireEvent.click(screen.getByRole('button', { name: 'Actions: Quillmark Bank' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Break down' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'By category' }))
     expect(panel('Quillmark Bank')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Actions: Quillmark Bank' }))
-    expect(screen.queryByRole('menuitem', { name: 'Break down' })).toBeNull()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Hide breakdown' }))
+    expect(screen.queryByRole('menuitem', { name: 'By category' })).toBeNull()
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Hide categories' }))
     expect(screen.queryByRole('group', { name: 'Breakdown by category: Quillmark Bank' })).toBeNull()
   })
 
@@ -463,7 +463,7 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 2, amount: 5000 }]))
     renderScreen()
     const expense = await screen.findByLabelText('Expense: Quillmark Bank')
-    await screen.findByRole('button', { name: 'Break down: Quillmark Bank' })
+    await screen.findByRole('button', { name: 'By category: Quillmark Bank' })
     await waitFor(() => expect(closable(screen.getByRole('button', { name: 'Close June 2031' }))).toBe(true))
     fireEvent.change(expense, { target: { value: '4000' } })
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
@@ -477,7 +477,7 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 2, amount: 5000 }]))
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     const expense = await screen.findByLabelText('Expense: Quillmark Bank')
-    await screen.findByRole('button', { name: 'Break down: Quillmark Bank' })
+    await screen.findByRole('button', { name: 'By category: Quillmark Bank' })
     fireEvent.change(expense, { target: { value: '4000' } })
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
     expect(list).toHaveTextContent(/“Quillmark Bank”: the lines by category \(•••\) exceed the expenses \(•••\)/)
@@ -492,8 +492,8 @@ describe('Close month: Break down', () => {
     const amount = within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
     typeText(amount, '12,')
     fireEvent.blur(amount, { relatedTarget: document.body })
-    fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Break down: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
     // the field keeps the text as typed ("12," reads "12.")
     expect(within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')).toHaveValue('12.')
     expect(screen.getByRole('list', { name: 'What prevents closing the month' })).toHaveTextContent('“Quillmark Bank”, breakdown by category: not a number')
@@ -811,7 +811,7 @@ it('a save over lines filed elsewhere since the panel took its own is refused, n
   }))
   const client = testClient()
   renderAdmin(<DataPage screen={MonthCloseView} />, { client })
-  fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'By category: Quillmark Bank' }))
   const panel = () => screen.getByRole('group', { name: 'Breakdown by category: Quillmark Bank' })
   let amount = within(panel()).getByLabelText('Amount: Expense line 1')
   typeText(amount, '200')

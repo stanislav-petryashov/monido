@@ -46,22 +46,20 @@ describe('Month-close wizard', () => {
     expect(screen.queryAllByText('not filled')).toHaveLength(0)
   })
 
-  it('marks a row only when it is partly filled: “not filled” under each empty field', async () => {
-    const rows = [{ ...base.rows[0], balance: 1, active: 0 }, base.rows[1]]
+  it('marks a row only when it is partly filled: “not filled” under the balance, an empty flow beside a typed one is a zero', async () => {
+    const rows = [{ ...base.rows[0], active: 0 }, base.rows[1]]
     const problems = [
-      { key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing' as const, fields: ['passive' as const, 'expense' as const] } },
+      { key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing' as const, fields: ['balance' as const] } },
       base.problems[1],
     ]
     stubState({ ...base, rows, problems })
     renderScreen()
     const field = (label: string) => screen.getByLabelText(label).closest<HTMLElement>('.close-ops__field, td')!
     await screen.findByLabelText('Balance: Quillmark Bank')
-    fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
-    for (const label of ['Passive income: Quillmark Bank', 'Expense: Quillmark Bank']) {
-      expect(within(field(label)).getByText('not filled')).toHaveClass('close-table__unfilled')
-      expect(screen.getByLabelText(label)).toHaveAccessibleDescription('RUB not filled')
-    }
-    for (const label of ['Balance: Quillmark Bank', 'Active income: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
+    expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('close-table__unfilled')
+    expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAccessibleDescription('RUB not filled')
+    for (const label of ['Active income: Quillmark Bank', 'Passive income: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
     // the name cell no longer lists what is missing
     expect(within(screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('td')!).queryByText(/not filled/i)).toBeNull()
     expect(within(screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!).queryByText('not filled')).toBeNull()
@@ -91,10 +89,10 @@ describe('Month-close wizard', () => {
   })
 
   it('a started row says what it lacks, an untouched one is only named as not started', async () => {
-    stubState({ ...base, rows: [{ ...base.rows[0], balance: 1, passive: 0 }, base.rows[1]] })
+    stubState({ ...base, rows: [{ ...base.rows[0], passive: 0 }, base.rows[1]] })
     renderScreen()
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
-    expect(obstacleLines(list)).toEqual(['“Quillmark Bank”: not filled in: active income, expenses', 'Not started: Deposit'])
+    expect(obstacleLines(list)).toEqual(['“Quillmark Bank”: not filled in: balance', 'Not started: Deposit'])
     expect(within(list).getByRole('link', { name: '“Quillmark Bank”' })).toHaveAttribute('href', `#${screen.getByLabelText('Balance: Quillmark Bank').id}`)
     expect(within(list).getByRole('link', { name: 'Deposit' })).toHaveAttribute('href', `#${screen.getByLabelText('Balance: Deposit').id}`)
   })
@@ -126,7 +124,7 @@ describe('Month-close wizard in Russian', () => {
       expect(screen.getByText(ru('data.close.later', { months: fmtMonth('2031-07') }))).toBeInTheDocument()
       expect(screen.getByLabelText(`${ru('data.field.balance')}: Quillmark Bank`)).toHaveValue('')
       expect(barFigure()).toBe(ru('data.close.filledFigure', { count: '2', filled: '0' }) + ru('data.close.filledLabel', { count: 2 }))
-      expect(screen.getByText(ru('data.close.hintFlows'))).toBeInTheDocument()
+      expect(screen.getByText(ru('data.close.hintEntry'))).toBeInTheDocument()
     })
   })
 
@@ -148,14 +146,14 @@ describe('Month-close wizard in Russian', () => {
   it('says “not filled” in Russian under each empty field of a started row', async () => {
     await withLanguage('ru-RU', async () => {
       const problems = [
-        { key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing' as const, fields: ['passive' as const, 'expense' as const] } },
+        { key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing' as const, fields: ['balance' as const] } },
         base.problems[1],
       ]
-      stubState({ ...base, rows: [{ ...base.rows[0], balance: 1, active: 0 }, base.rows[1]], problems })
+      stubState({ ...base, rows: [{ ...base.rows[0], active: 0 }, base.rows[1]], problems })
       renderScreen()
       await screen.findByLabelText(`${ru('data.field.balance')}: Quillmark Bank`)
-      fireEvent.click(screen.getByRole('button', { name: ru('data.close.enterFlows') + ': Quillmark Bank' }))
-      expect(screen.getAllByText(ru('data.close.fieldMissing'))).toHaveLength(2)
+      fireEvent.click(screen.getByRole('button', { name: ru('data.close.operations') + ': Quillmark Bank' }))
+      expect(screen.getAllByText(ru('data.close.fieldMissing'))).toHaveLength(1)
     })
   })
 
@@ -181,7 +179,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     expect(marks()).not.toEqual([])
-    expect(screen.queryByRole('button', { name: 'Fill blanks with zeros' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'No income or expenses this month' })).toBeNull()
     fireEvent.change(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), { target: { value: '0' } })
     expect(screen.getByLabelText('Expense: Quillmark Bank')).toHaveValue('0')
     expect(marks()).toEqual([])
@@ -200,7 +198,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
       return current
     })
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))

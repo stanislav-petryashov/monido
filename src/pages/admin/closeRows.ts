@@ -1,5 +1,5 @@
 import type { AccountKey } from '../../domain/accounts'
-import type { DraftRow } from '../../domain/monthClose'
+import { missingFields, type DraftRow } from '../../domain/monthClose'
 import type { NumberField } from './useMonthClose'
 
 // The month-close wizard's rows as the screen asks for them: shared by MonthCloseView and its CloseProgress card
@@ -13,9 +13,8 @@ const COLUMNS: readonly Column[] = [
 /** The columns the wizard asks for: without the cash-flow module the balance only */
 export const closeColumns = (flows: boolean): readonly Column[] => (flows ? COLUMNS : COLUMNS.filter(([f]) => f === 'balance'))
 
-/** A row is filled when every asked field holds a number (zero is a value): the progress card and the bar count the same way */
-export const rowFilled = (row: DraftRow, columns: readonly Column[]) =>
-  columns.every(([field]) => typeof row[field] === 'number' && Number.isFinite(row[field]))
+/** A row is filled when it lacks nothing the close needs (missingFields): the progress card and the bar count the same way */
+export const rowFilled = (row: DraftRow, columns: readonly Column[]) => missingFields(row, columns.length > 1).length === 0
 
 /** The id of a row's first amount field: what a segment of the progress card jumps to */
 export const rowInputId = (key: AccountKey) => `close-row-${encodeURIComponent(key)}`

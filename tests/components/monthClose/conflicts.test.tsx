@@ -204,7 +204,7 @@ it.each(['invalid', 'saving'])('protects %s category lines with clean month tota
   }))
   history.replaceState(null, '', '/close')
   renderScreen()
-  fireEvent.click(await screen.findByRole('button', { name: 'Break down: Quillmark Bank' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'By category: Quillmark Bank' }))
   fireEvent.click(screen.getByRole('button', { name: 'Add income line' }))
   const field = screen.getByLabelText('Amount: Income line 1')
   typeText(field, state === 'invalid' ? '12,' : '50')

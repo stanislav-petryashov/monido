@@ -38,7 +38,7 @@ describe('Month-close wizard', () => {
   })
 
   it('summarizes complete flows and keeps quick entry for an incomplete row', async () => {
-    const rows = [{ ...base.rows[0], balance: 1, active: 0, passive: 0, expense: 0 }, { ...base.rows[1], balance: 1, active: 0, passive: 0 }]
+    const rows = [{ ...base.rows[0], balance: 1, active: 0, passive: 0, expense: 0 }, { ...base.rows[1], balance: 1 }]
     stubState({ ...base, rows, problems: [] })
     renderScreen()
     const bank = await screen.findByRole('button', { name: 'Income and expenses: Quillmark Bank' })
@@ -110,11 +110,11 @@ describe('Month-close wizard', () => {
     expect(screen.getByText(/balance change \+300\.00/)).toBeInTheDocument()
   })
 
-  it('“Fill blanks with zeros” fills the three flows with zeros and leaves the balance for the person', async () => {
+  it('“No income or expenses this month” fills the three flows with zeros and leaves the balance for the person', async () => {
     stubState(base, () => base)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Fill blanks with zeros' }))
+    fireEvent.click(screen.getByRole('button', { name: 'No income or expenses this month' }))
     for (const col of ['Active income', 'Passive income', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
   })

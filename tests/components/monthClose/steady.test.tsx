@@ -44,7 +44,7 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: Quillmark Bank' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Fill steady figures (2)' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
     expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveValue('5,000')
     expect(screen.getByLabelText('Passive income: Quillmark Bank')).toHaveValue('0')
     expect(screen.getByLabelText('Expense: Quillmark Bank')).toHaveValue('')

@@ -208,9 +208,12 @@ describe('problemsIn', () => {
   it('accepts zeros and a negative balance', () => {
     expect(problemsIn([row({ balance: -80, active: 0, passive: 0, expense: 0 })])).toEqual([])
   })
-  it('names each empty field', () => {
+  it('names the empty balance; an empty flow beside a typed one is a zero, three empty flows are missing', () => {
     const [p] = problemsIn([row({ balance: null, expense: null })])
-    expect(p).toEqual({ key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing', fields: ['balance', 'expense'] } })
+    expect(p).toEqual({ key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing', fields: ['balance'] } })
+    expect(problemsIn([row({ active: null, expense: null })])).toEqual([])
+    expect(problemsIn([row({ active: null, passive: null, expense: null })])[0].problem).toEqual({ code: 'missing', fields: ['active', 'passive', 'expense'] })
+    expect(problemsIn([row({ active: null, passive: null, expense: null })], false)).toEqual([])
   })
   it('rejects negative flows and non-finite numbers', () => {
     expect(problemsIn([row({ active: -1 })])[0].problem).toEqual({ code: 'negative', fields: ['active'] })
@@ -251,11 +254,11 @@ describe('closingWrites', () => {
 })
 
 describe('draftTotals', () => {
-  it('sums by currency and compares balances with last month, counting only filled rows', () => {
-    const rows = [row({ balance: 310, active: 30, passive: 4, expense: 14 }), row({ name: 'Pinecrown Wallet', balance: null, active: null }), row({ name: 'Euro', currency: 'EUR', balance: 9, active: 0, passive: 0, expense: 0 })]
+  it('sums by currency and compares balances with last month, counting every flow typed so far', () => {
+    const rows = [row({ balance: 310, active: 30, passive: 4, expense: 14 }), row({ name: 'Pinecrown Wallet', balance: null, active: null, passive: 5, expense: 3 }), row({ name: 'Euro', currency: 'EUR', balance: 9, active: 0, passive: 0, expense: 0 })]
     expect(draftTotals(rows, { '["Quillmark Bank","Robin"]': 240, '["Pinecrown Wallet","Robin"]': 730 })).toEqual([
       { currency: 'EUR', income: 0, expense: 0, balanceChange: 9 },
-      { currency: 'USD', income: 34, expense: 14, balanceChange: 70 },
+      { currency: 'USD', income: 39, expense: 17, balanceChange: 70 },
     ])
   })
 })

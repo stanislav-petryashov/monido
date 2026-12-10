@@ -44,17 +44,19 @@ it('copies the previous balance and zero flows together; undo survives saving bu
   expect(result.current.canUndoUnchanged(result.current.rows[0]!)).toBe(false)
 })
 
-it('preserves invalid text and entered amounts when filling empty flows', async () => {
+it('fills the flows with zeros only while none is typed, never over invalid text', async () => {
   const result = await load()
   act(() => result.current.edit(key, 'passive', 27))
-  act(() => result.current.edit(key, 'active', null, true))
-  act(() => result.current.markUnchanged(key))
   act(() => result.current.fillEmptyFlows(key))
-  expect(result.current.rows[0]).toMatchObject({ balance: null, active: null, passive: 27 })
+  expect(result.current.rows[0]).toMatchObject({ balance: null, active: null, passive: 27, expense: null })
+  act(() => result.current.edit(key, 'passive', null))
+  act(() => result.current.edit(key, 'active', null, true))
+  act(() => result.current.fillEmptyFlows(key))
+  expect(result.current.rows[0]).toMatchObject({ balance: null, active: null, passive: null, expense: null })
   expect(result.current.unreadable).toContain(key + '|active')
   act(() => result.current.edit(key, 'active', null))
   act(() => result.current.fillEmptyFlows(key))
-  expect(result.current.rows[0]).toMatchObject({ balance: null, active: 0, passive: 27, expense: 0 })
+  expect(result.current.rows[0]).toMatchObject({ balance: null, active: 0, passive: 0, expense: 0 })
 })
 
 it('copies only the balance when cash flow is disabled', async () => {

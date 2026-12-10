@@ -263,6 +263,13 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .close-bar__totals { display: grid; gap: var(--sp-05); }
 .close-bar__currency { margin-right: var(--sp-1); color: var(--text-1); font-weight: 500; }
 .close-bar__status { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
+.close-bar__why { margin: 0; color: var(--warning-text); font-size: var(--fs-meta); }
+/* the month just closed, or all closed: title, the figures, what comes next, then the actions, each step apart */
+.close-done { display: grid; gap: var(--sp-2); justify-items: start; }
+.close-done__title { margin: 0; color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; }
+.close-done__figures { width: 100%; margin: 0; }
+.close-done .note { margin: 0; }
+.close-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); margin-top: var(--sp-1); }
 .close-bar__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-1); }
 .close-foot__error { color: var(--error-text); }
 .close-table__actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-05); }
