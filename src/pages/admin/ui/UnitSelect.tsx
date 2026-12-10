@@ -1,4 +1,5 @@
 import { Select } from './Select'
+import '../../../styles/unit-select.css'
 
 interface UnitSelectProps<T extends string> {
   /** The dropdown's own name ("Currency", "Years or months"): the field's caption names the number */

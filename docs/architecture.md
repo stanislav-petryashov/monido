@@ -756,7 +756,7 @@ The rows of facts share `src/components/cards/RecordKpis.tsx` (`dl.kpis.kpis--fa
 
 Shared presentation ownership: `ProgressTrack.tsx` and `progress-track.css` own
 continuous progress and labels; `FieldError.tsx` owns inline validation messages.
-`controls.css` owns fields/selects: the label inside the box (`.field--inset`), a number with its unit (`.input-compound`) and the navigation select.
+`controls.css` owns fields/selects: the label inside the box (`.field--inset`) and the navigation select; `src/styles/unit-select.css` owns a number with its unit (`.input-compound`), loaded with `UnitSelect` so the first page does not carry it.
 `ui-surfaces.css` owns modal and floating surfaces and explicit appearance variants.
 `record-list.css` owns entity rows and their account/property layout variants.
 See [Shared presentation ownership](design-system.md#shared-presentation-ownership)

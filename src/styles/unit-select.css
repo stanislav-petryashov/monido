@@ -1,0 +1,16 @@
+/* A number and its unit (NumberInput's unitSelect: a currency, years / months) in one box: the wrapper owns the edge,
+   the focus ring and the error ring; the unit is a native dropdown behind a divider. */
+.input-compound { display: flex; height: 58px; min-width: 0; border: 1px solid var(--input-border); border-radius: var(--r-control); background: var(--raised); }
+[data-theme="dark"] .input-compound { background: var(--paper); }
+.input-compound:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+.input-compound:has([aria-invalid="true"]) { outline: 2px solid var(--error); outline-offset: -2px; }
+.input-compound > :first-child { flex: 1; min-width: 0; }
+label .input-compound :is(.admin-input, .admin-select) { height: 100%; min-height: 0; border: 0; background: none; outline: 0; }
+.input-compound__unit { flex: none; margin-block: var(--sp-1); border-left: 1px solid var(--rule); }
+.input-compound__unit .select { height: 100%; }
+/* the unit's text stands on the number's line (the wrapper is inset by --sp-1, the number's line starts at --sp-3) */
+label .input-compound__unit .admin-select { width: auto; padding: calc(var(--sp-2) + var(--sp-05)) var(--sp-4) 0 var(--sp-15); cursor: pointer; transition: padding-top .12s; }
+label .input-compound__unit .admin-select:focus-visible { background: var(--hover); }
+/* in an empty field out of focus the unit goes to the middle with the caption (controls.css) */
+label:has(input.admin-input:placeholder-shown:not(:focus)) .input-compound__unit .admin-select { padding-top: 0; }
+@media (prefers-reduced-motion: reduce) { label .input-compound__unit .admin-select { transition: none; } }

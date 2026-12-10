@@ -26,7 +26,7 @@ export const FOLDERS = ['src/components/ui', 'src/components/cards', 'src/pages/
 
 /** The shared stylesheets every block class of which must have an entry or a reason */
 export const SHARED_CSS = [
-  'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
+  'src/styles/controls.css', 'src/styles/unit-select.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
   'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
 ]
 

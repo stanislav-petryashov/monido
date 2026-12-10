@@ -55,7 +55,7 @@ describe('Month-close wizard', () => {
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     expect(closable(await screen.findByRole('button', { name: 'Close June 2031' }))).toBe(false)
     expect(screen.getAllByText(fmtDay('2031-05-31') + ': •••')).toHaveLength(2)
-    expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAttribute('placeholder', ' ')
+    expect(screen.getByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
     expect(screen.queryByText(/5,800/)).toBeNull()
     fireEvent.change(screen.getByLabelText('Balance: Quillmark Bank'), { target: { value: '1200' } })
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('1,200')
@@ -84,7 +84,7 @@ describe('Month-close wizard', () => {
     renderScreen()
     expect(closable(await screen.findByRole('button', { name: 'Close June 2031' }))).toBe(false)
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
-    expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAttribute('placeholder', ' ')
+    expect(screen.getByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
     expect(screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))).toBeInTheDocument()
     expect(barFigure()).toBe('0 of 2accounts filled')
   })
@@ -299,9 +299,9 @@ describe('Month-close wizard: one ruled table per member', () => {
   it('shows the dated balance in the account caption and keeps editable amounts empty', async () => {
     stubState(base)
     renderScreen()
-    expect(await screen.findByLabelText('Balance: Quillmark Bank')).toHaveAttribute('placeholder', ' ')
+    expect(await screen.findByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
     fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
-    expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveAttribute('placeholder', ' ')
+    expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).not.toHaveAttribute('placeholder')
     const meta = screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))
     expect(meta.closest('.close-table__meta')).not.toBeNull()
     // the figure is no longer a line of its own
@@ -311,7 +311,7 @@ describe('Month-close wizard: one ruled table per member', () => {
   it('without last month the meta line is the currency and the kind', async () => {
     stubState({ ...base, hints: {} })
     renderScreen()
-    expect(await screen.findByLabelText('Balance: Quillmark Bank')).toHaveAttribute('placeholder', ' ')
+    expect(await screen.findByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
     expect([...document.querySelectorAll('.close-table__meta .meta-list')].map(m => [...m.children].map(c => c.textContent))).toEqual([['RUB', 'Bank'], ['RUB', 'Bank']])
   })
 

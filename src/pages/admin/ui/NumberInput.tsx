@@ -75,7 +75,7 @@ export function NumberInput({ id, label, value, onChange, decimals, signed = fal
   }, [prefix])
   const input = (
     <input ref={ref} id={id} className="admin-input admin-input--num" inputMode={signed && !coarse ? undefined : 'decimal'}
-      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder ?? ' '} value={display} onChange={onInput} autoFocus={autoFocus} {...field}
+      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder ?? (prefix ? undefined : ' ')} value={display} onChange={onInput} autoFocus={autoFocus} {...field}
       aria-invalid={invalid || undefined} onBlur={() => { field.onBlur(); onBlur?.() }} />
   )
   // beside a unit dropdown the unit is read in the name but not drawn again

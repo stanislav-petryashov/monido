@@ -367,7 +367,7 @@ primary button through an ancestor selector.
 
 | Pattern | Owner and supported variation |
 | --- | --- |
-| Fields and selects | `Field`, `Select`, `UnitSelect`, `controls.css`; the label inside the box (`.field--inset`), a number with its unit (`.input-compound`), navigation select |
+| Fields and selects | `Field`, `Select`, `UnitSelect`, `controls.css`, `unit-select.css`; the label inside the box (`.field--inset`), a number with its unit (`.input-compound`), navigation select |
 | Inline errors | `FieldError`; Field's stable `error` slot or existing useFieldError validation state |
 | Loading and load failures | `Loading` never shows the word, only to a screen reader: no className is a page (`PageSkeleton`), a className is a section's box with three `.skeleton-lines`, `quiet` is the boot before the shell; `PageError` with the existing retry callbacks |
 | Skeletons | Existing `Skeleton`/`PageSkeleton`; predictable content loading, not saving actions |
