@@ -392,6 +392,8 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .option-picker__input:checked + .option-picker__text { background: var(--paper); color: var(--text-1); }
 .option-picker__input:focus-visible + .option-picker__text { outline: 2px solid var(--primary); }
 .option-picker__input:disabled + .option-picker__text { opacity: 0.5; cursor: default; }
+/* a group of segments whose caption is hidden is a box of the field's height, so a row of fields and segments is level */
+.field > .sr-only + .option-picker { min-height: 58px; }
 /* Account selectors retain their native button and current-record semantics. */
 /* More air around financial entry forms, without moving controls out of their form. */
 .close-table td { padding-block: var(--sp-2); }

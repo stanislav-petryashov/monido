@@ -47,6 +47,8 @@ label.field--inset { position: relative; }
 .field--inset textarea.admin-input { height: auto; padding-top: calc(var(--sp-3) + var(--sp-05)); padding-bottom: var(--sp-1); }
 .field--inset:has(textarea) > .field__label { top: 2px; right: var(--sp-2); max-width: none; padding: var(--sp-05) 0; background: var(--raised); }
 [data-theme="dark"] .field--inset:has(textarea) > .field__label { background: var(--paper); }
+/* Chrome's black triangle on an input with a datalist; the suggestions still open on typing and on ArrowDown */
+.admin-input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 .admin-select.admin-select--navigation { min-height: 44px; background: var(--paper); padding-right: calc(var(--sp-4) + var(--sp-15)); }
 
 /* ── The word before a control ("Show in:", "Period"): aria-hidden, the control carries its own accessible name ── */
