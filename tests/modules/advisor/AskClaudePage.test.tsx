@@ -31,7 +31,7 @@ function stub(view: ConnectorView | (() => ConnectorView | Response), proposals 
       return answer instanceof Response ? answer : json(answer)
     }
     if (url === '/api/advisor/proposals') return json(proposals)
-    if (url === '/api/spending') return json({ categories: [], sources: [], manual: null })
+    if (url === '/api/spending') return json({ categories: [], sources: [] })
     if (url === '/api/advisor/connector/mine' && method === 'DELETE') {
       const value = typeof current === 'function' ? current() as ConnectorView : current
       current = { ...value, connected: value.connected.filter(c => !c.you) }

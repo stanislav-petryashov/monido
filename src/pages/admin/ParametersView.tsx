@@ -1,4 +1,3 @@
-import { ManualAmountBlock } from '../../modules/cashflow/ManualAmount'
 import '../settings/settings-navigation.css'
 import { useTranslation } from 'react-i18next'
 import { AdminReadNotice } from './ui/AdminReadNotice'
@@ -28,7 +27,7 @@ function TrackFlowsSetting({ on }: { on: boolean }) {
         <span>{t('data.general.trackFlows')}</span>
       </label>
       {(save.isPending || save.isError) && <p className="note general-status" aria-live="polite">{t(save.isPending ? 'data.common.saving' : 'data.common.saveFailed')}</p>}
-      {on ? <ManualAmountBlock embedded /> : <p className="note note--help">{t('data.general.trackOff')}</p>}
+      {!on && <p className="note note--help">{t('data.general.trackOff')}</p>}
     </SettingsSection>
   )
 }

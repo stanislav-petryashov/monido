@@ -725,16 +725,11 @@
       "accountCurrencies": "账户货币",
       "addCurrency": "添加货币",
       "trackOff": "仅用余额结算月份。之前录入的收入和支出会保留。",
-      "baselineHelp": "生活支出，不含贷款还款。",
-      "baselineMissing": "有支出历史时，计算会使用支出历史。",
-      "fallback": "何时使用此金额",
-      "fallbackText": "这是计算的备用值，不是支出记录。当最近一个已结算月份之前的三个自然月中，必要支出分类没有金额时使用。贷款还款单独计算。",
       "inflationHint": "用于计算净资产的实际增长。",
       "inflationHelp": "选择日常支出的货币。",
       "imf": "IMF 数据",
       "inflationMissing": "不计算净资产的实际增长。",
       "forTotals": "用于合计",
-      "baselineMissingTitle": "未设置基础支出",
       "inflationMissingTitle": "未设置通货膨胀率"
     },
     "history": {

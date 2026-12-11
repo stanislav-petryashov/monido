@@ -542,7 +542,7 @@ describe('draft conflict input retention', () => {
     let acknowledge!: (response: Response) => void
     let authoritative: MonthCloseState = { ...base, draftRevision: 'external-revision', rows: base.rows.map(r => ({ ...r, balance: 999 })) }
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      if (String(input) === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [], manual: null })
+      if (String(input) === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [] })
       if (!init?.method || init.method === 'GET') return jsonResponse(base)
       const body = JSON.parse(String(init.body)) as DraftRequest
       bodies.push(body)
@@ -576,7 +576,7 @@ describe('draft conflict input retention', () => {
   it('keeps typed values and stops retries on draft conflict', async () => {
     let writes = 0
     const fetcher = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      if (String(input) === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [], manual: null })
+      if (String(input) === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [] })
       if (init?.method === 'PUT') { writes++; return jsonResponse({ error: { code: 'draft_conflict' } }, 409) }
       return jsonResponse(base)
     })

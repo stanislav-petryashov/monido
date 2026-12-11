@@ -110,7 +110,7 @@ describe('AllocationEditor', () => {
     const posts: unknown[] = []
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       if (String(input) === '/api/spending/categories' && init?.method === 'POST') posts.push(JSON.parse(String(init.body)))
-      return jsonResponse({ categories: [], accounts: [], sources: [], manual: null })
+      return jsonResponse({ categories: [], accounts: [], sources: [] })
     }))
     draw(props({ categories: [reserved], items: [], allocated: { active: 0, passive: 0, expense: 0 } }))
     expect(screen.getByText('No categories yet.')).toBeInTheDocument()

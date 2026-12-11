@@ -24,7 +24,7 @@ const TIME_ZONE = /^[A-Z][A-Za-z]+(?:\/[A-Z][A-Za-z_]+)+$/
 // except the documented ones (docs/architecture.md, Known exceptions): the Income and expenses page and the wizard use Cash
 // flow's parts, Goals its key, the stdio command the advisor's MCP server, the core cards the prompts' copy button
 const MODULE_FILES = {
-  regex: '^(\\.\\./)+modules/(?!(cashflow/(spendingWrites|AllocationEditor|useAllocations|ManualAmount)|goals/goalKey|advisor/(mcp|tools/registry)|claude-prompts/CopyPromptButton)$)[^/]+/',
+  regex: '^(\\.\\./)+modules/(?!(cashflow/(spendingWrites|AllocationEditor|useAllocations)|goals/goalKey|advisor/(mcp|tools/registry)|claude-prompts/CopyPromptButton)$)[^/]+/',
   message: "the core does not import a module's files: add an extension point, or document an exception in docs/architecture.md first",
 }
 

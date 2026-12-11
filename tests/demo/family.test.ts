@@ -179,7 +179,7 @@ describe('buildFamily(en-US) numbers', () => {
     const { db } = migratedFile()
     writeFamily(db.sqlite, family)
     const snapshot = await getSnapshot(db, { now: new Date(`${TODAY}T12:00:00Z`), fetchImpl: (() => { throw new Error('no rate request expected') }) as unknown as typeof fetch })
-    expect(snapshot.spending.mandatory).toMatchObject({ source: 'categories', months: 3 })
+    expect(snapshot.spending.mandatory).toMatchObject({ months: 3 })
     expect(snapshot.spending.mandatory!.perMonthBase).toBeGreaterThan(3000)
     expect(snapshot.spending.mandatory!.perMonthBase).toBeLessThan(6500)
     // the reserved category keeps its id: the loan debits of the statements point to it
@@ -380,7 +380,7 @@ describe.each(LANGUAGES)('buildFamily(%s) shape', key => {
       expect(m.coveragePct, m.month).toBeGreaterThanOrEqual(80)
       expect(m.coveragePct, m.month).toBeLessThanOrEqual(98)
     }
-    expect(snapshot.spending.mandatory).toMatchObject({ source: 'categories', months: 3 })
+    expect(snapshot.spending.mandatory).toMatchObject({ months: 3 })
   })
 
   it('has a rate for every date the snapshot and the wizard need, tomorrow included', () => {
@@ -501,7 +501,7 @@ describe('buildFamily(ru-RU) numbers', () => {
     writeFamily(db.sqlite, family)
     // writeFamily leaves app_settings alone (the family currency is the load's to set), so the base is asked for
     const snapshot = await getSnapshot(db, { now: new Date(`${TODAY}T12:00:00Z`), fetchImpl: noFetch, currency: 'RUB' })
-    expect(snapshot.spending.mandatory).toMatchObject({ source: 'categories', months: 3 })
+    expect(snapshot.spending.mandatory).toMatchObject({ months: 3 })
     expect(snapshot.spending.mandatory!.perMonthBase).toBeGreaterThan(90000)
     expect(snapshot.spending.mandatory!.perMonthBase).toBeLessThan(160000)
   })

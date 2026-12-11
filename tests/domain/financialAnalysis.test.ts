@@ -65,7 +65,7 @@ it('a gap outside the bridge\'s months (a goal in a currency without a rate) doe
   const rows = {
     assets: months.map((m, i) => ({ date: new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).toISOString().slice(0, 10), class: 'bank', name: 'A', value: 10000 + 1000 * i, currency: 'USD', member: 'Robin' })),
     cashflow: months.map(m => ({ date: `${m}-01`, bank: 'A', member: 'Robin', active_income: 3000, passive_income: 0, expense: 2000, currency: 'USD' })),
-    loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null, members: [], realEstate: [], loans: [], earlyPayments: [],
+    loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [],
     parameters: {}, closedMonths: months.map(month => ({ month, source: 'wizard' as const })), trackFlows: true, currencies: ['USD', 'KZT'], inflationCurrency: null,
   }
   const bridge = (goals: unknown[]) => periodChange(buildSnapshot({ rows: { ...rows, goals } as never, rateAt: () => ({}), baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-09-10T00:00:00Z') }).capitalChange!, ['2031-07', '2031-08'])

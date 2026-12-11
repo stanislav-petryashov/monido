@@ -33,7 +33,7 @@ const spending = {
     month('2031-05', [{ categoryId: 1, amount: 777 }], 'Other'),
     month('2030-01', [{ categoryId: 1, amount: 5000 }]),
   ],
-  sources: [], manual: null,
+  sources: [],
 }
 const withSpending = { answer: { '/api/spending': () => jsonResponse(spending) } }
 

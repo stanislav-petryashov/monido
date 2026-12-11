@@ -506,7 +506,6 @@
     "orphan_lines": "{{month, month}}: {{count}} líneas por categoría pertenecen a una cuenta sin ingresos ni gastos este mes; no se cuentan",
     "fx_unknown_currency": "No hay tipo de cambio para {{currency}}: «{{name}}» queda fuera de los totales",
     "fx_unknown_currency_loan_payments": "No hay tipo de cambio para {{currency}}: las cuotas de préstamos quedan fuera de los gastos por categoría",
-    "fx_unknown_currency_mandatory_spending": "No hay tipo de cambio para {{currency}}: los gastos obligatorios que introdujiste quedan fuera",
     "fx_fallback": "No hay tipo de {{currency}} del {{date}}; se ha usado el del {{used}}",
     "loan_balance_differs": "«{{name}}»: el banco indica que quedan {{bank, amount}} {{currency}} a {{date}} y el cuadro {{scheduled, amount}} {{currency}}; una diferencia de {{diff, amount}}, por encima de la tolerancia de {{tolerance, amount}}. Puede faltar una amortización anticipada o un recálculo del banco",
     "fx_unknown_currency_inflation": "No se incluye el tipo de cambio para {{currency}}: no se puede calcular el crecimiento real frente a la inflación."
@@ -1008,14 +1007,7 @@
           "deleteText": "Se quitarán todas las líneas de este origen en el mes."
         },
         "manual": {
-          "title": "Gastos mensuales base",
-          "text": "Una estimación para los cálculos financieros cuando no hay importes en categorías obligatorias en los tres últimos meses naturales hasta el último mes cerrado. No añade gastos a tus registros. Introduce los gastos de vida sin las cuotas de préstamos; los préstamos se cuentan aparte.",
-          "amount": "Importe",
-          "updated": "Actualizado el {{date}}",
-          "none": "Sin introducir",
-          "saved": "Importe guardado",
-          "cleared": "Importe borrado",
-          "clear": "Borrar"
+          "amount": "Importe"
         },
         "defaults": {
           "housing": "Vivienda",

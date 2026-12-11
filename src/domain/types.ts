@@ -52,7 +52,6 @@ export interface FlowLineInput { date: string; bank: string; member: string; cat
 /** A month's spending in one category from one statement source; `date` is the month's first day. */
 export interface CategorySpendingInput { date: string; category_id: number; source: string; amount: number; currency: string }
 /** A mandatory monthly spending the family typed by hand, used when there is no category data. */
-export interface ManualMandatory { amount: number; currency: string; updated_at: string }
 export interface RealEstateInput {
   name: string; purchase_date: string; purchase_price: number; purchase_currency: string
   valuation_year: number; value: number; currency: string
@@ -75,8 +74,6 @@ export interface FinanceRows {
   categorySpending: CategorySpendingInput[]
   /** Lines by category allocating an account's month totals (the monthly_cashflow row with the same date, bank and member) */
   flowLines: FlowLineInput[]
-  /** The hand-typed mandatory spending; null — not set */
-  manualMandatory: ManualMandatory | null
   realEstate: RealEstateInput[]
   loans: LoanRow[]
   earlyPayments: LoanEarlyPayment[]

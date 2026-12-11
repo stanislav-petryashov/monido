@@ -753,16 +753,11 @@
       "accountCurrencies": "Account currencies",
       "addCurrency": "Add a currency",
       "trackOff": "Close months with balances only. Previously entered income and expenses are kept.",
-      "baselineHelp": "Living expenses excluding loan payments.",
-      "baselineMissing": "Calculations use expense history when available.",
-      "fallback": "When this amount is used",
-      "fallbackText": "This is a fallback for calculations, not an expense record. When mandatory categories have no amounts in the three calendar months before the last closed month. Loan payments are accounted for separately.",
       "inflationHint": "For calculating real capital growth.",
       "inflationHelp": "Choose the currency of everyday expenses.",
       "imf": "IMF data",
       "inflationMissing": "Real capital growth is not calculated.",
       "forTotals": "for totals",
-      "baselineMissingTitle": "Base expenses are not set",
       "inflationMissingTitle": "Inflation is not set"
     },
     "history": {

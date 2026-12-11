@@ -506,7 +506,6 @@
     "orphan_lines": "{{month, month}} : {{count}} lignes par catégorie appartiennent à un compte sans revenus ni dépenses ce mois-ci ; elles ne sont pas comptées",
     "fx_unknown_currency": "Pas de taux de change pour {{currency}} : « {{name}} » est exclu des totaux",
     "fx_unknown_currency_loan_payments": "Pas de taux de change pour {{currency}} : les mensualités de crédit sont exclues des dépenses par catégorie",
-    "fx_unknown_currency_mandatory_spending": "Pas de taux de change pour {{currency}} : les dépenses obligatoires que vous avez saisies sont exclues",
     "fx_fallback": "Pas de taux {{currency}} au {{date}} ; le taux du {{used}} a été utilisé",
     "loan_balance_differs": "« {{name}} » : la banque indique {{bank, amount}} {{currency}} restant au {{date}}, l’échéancier {{scheduled, amount}} {{currency}} ; un écart de {{diff, amount}}, au-delà des {{tolerance, amount}} tolérés. Il manque peut-être un remboursement anticipé ou un recalcul de la banque",
     "fx_unknown_currency_inflation": "Pas de taux de change pour {{currency}} : la croissance réelle par rapport à l’inflation ne peut pas être calculée"
@@ -1008,14 +1007,7 @@
           "deleteText": "Toutes les lignes de cette source pour le mois seront supprimées."
         },
         "manual": {
-          "title": "Dépenses mensuelles de base",
-          "text": "Une estimation pour les calculs financiers quand les catégories obligatoires n’ont aucun montant sur les trois derniers mois civils jusqu’au dernier mois clôturé. Elle n’ajoute pas de dépenses à vos écritures. Saisissez le coût de la vie hors mensualités de crédit ; les crédits sont comptés séparément.",
-          "amount": "Montant",
-          "updated": "Mis à jour le {{date}}",
-          "none": "Non saisi",
-          "saved": "Montant enregistré",
-          "cleared": "Montant effacé",
-          "clear": "Effacer"
+          "amount": "Montant"
         },
         "defaults": {
           "housing": "Logement",

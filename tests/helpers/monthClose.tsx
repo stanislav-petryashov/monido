@@ -27,7 +27,7 @@ export const base: MonthCloseState = {
 }
 
 /** The Cash flow module's records with nothing in them: what the wizard's breakdown reads by default */
-export const noSpending: SpendingRecords = { categories: [], accounts: [], sources: [], manual: null }
+export const noSpending: SpendingRecords = { categories: [], accounts: [], sources: [] }
 
 /** GET /api/month-close returns state (GET /api/spending — `spending`, GET the catch-up grid — `catchUp`); other requests go to onRequest (returns a new state or throws). */
 export function stubState(state: MonthCloseState, onRequest?: (url: string, init: RequestInit) => MonthCloseState, spending: SpendingRecords = noSpending, catchUp: CatchUpState | null = null) {

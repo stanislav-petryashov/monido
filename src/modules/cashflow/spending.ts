@@ -7,7 +7,7 @@ import type { AccountIdentity, SpendingRecords } from '../../domain/api'
 import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
 import { openMonths, prevFinishedMonth } from '../../domain/monthClose'
 import { allocatedByFlow, allocationExcess } from '../../domain/spending'
-import type { CategoryFlow, CategoryKind, ManualMandatory, MsgParams, SpendingCategory } from '../../domain/types'
+import type { CategoryFlow, CategoryKind, MsgParams, SpendingCategory } from '../../domain/types'
 import { categoryRow, loadClosedMonths } from '../../server/data'
 import type { Database, PreparedStatement } from '../../server/db'
 import { InputError, isConstraint, type Actor } from '../../server/http'
@@ -69,16 +69,15 @@ async function accountLines(db: Database, categories: SpendingCategory[], now: D
 
 /**
  * The whole screen's data: the categories, every account's lines per month (with its totals to allocate), the free
- * sources' totals per month, the manual amount. `now` finds the first open month's draft.
+ * sources' totals per month. `now` finds the first open month's draft.
  */
 export async function getSpending(db: Database, now = new Date()): Promise<SpendingRecords> {
-  const [categoryRows, sources, lines, manual] = await Promise.all([
+  const [categoryRows, sources, lines] = await Promise.all([
     db.prepare('SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id').all().then(r => r.results),
     db.prepare('SELECT substr(date, 1, 7) AS month, source, currency, SUM(amount) AS amount FROM category_spending GROUP BY month, source, currency ORDER BY month DESC, source, currency')
       .all().then(r => r.results),
     db.prepare('SELECT substr(date, 1, 7) AS month, source, category_id, currency, SUM(amount) AS amount FROM category_spending GROUP BY month, source, category_id, currency ORDER BY category_id, currency')
       .all().then(r => r.results),
-    db.prepare('SELECT amount, currency, updated_at FROM manual_mandatory_spending WHERE id = 1').first(),
   ])
   const categories = categoryRows.map(categoryRow)
   const grouped: SpendingRecords['sources'] = []
@@ -95,7 +94,6 @@ export async function getSpending(db: Database, now = new Date()): Promise<Spend
     categories,
     accounts: await accountLines(db, categories, now),
     sources: grouped,
-    manual: manual ? ({ amount: num(manual.amount), currency: str(manual.currency), updated_at: str(manual.updated_at) } satisfies ManualMandatory) : null,
   }
 }
 
@@ -419,32 +417,4 @@ export async function buildMoveAccountLines(db: Database, actor: Actor, from: Ac
     db.prepare('UPDATE flow_lines SET bank = ?, member = ? WHERE rowid = ?').bind(to.name, to.member, rowid),
     logStatement(db, actor, { table: 'flow_lines', rowid: num(rowid), op: 'update', before, afterColumns: columns, ts }),
   ])
-}
-
-/** Sets the hand-typed mandatory monthly spending; the time is the server's. */
-export async function saveManual(db: Database, actor: Actor, body: unknown, now = new Date()): Promise<SpendingRecords> {
-  if (!isObject(body)) throw new InputError('expected_object')
-  const amount = readAmount(body.amount)
-  const currency = await readCurrency(db, body.currency)
-  const [columns, before] = await Promise.all([
-    tableColumns(db, 'manual_mandatory_spending'),
-    db.prepare('SELECT * FROM manual_mandatory_spending WHERE id = 1').first(),
-  ])
-  const ts = now.toISOString()
-  await db.batch([
-    insertStatement(db, 'manual_mandatory_spending', columns, { amount, currency, updated_at: ts }, 1, true),
-    logStatement(db, actor, { table: 'manual_mandatory_spending', rowid: 1, op: before ? 'update' : 'insert', before, afterColumns: columns, ts }),
-  ])
-  return getSpending(db, now)
-}
-
-export async function clearManual(db: Database, actor: Actor, now = new Date()): Promise<SpendingRecords> {
-  const before = await db.prepare('SELECT * FROM manual_mandatory_spending WHERE id = 1').first()
-  if (before) {
-    await db.batch([
-      db.prepare('DELETE FROM manual_mandatory_spending WHERE id = 1'),
-      logStatement(db, actor, { table: 'manual_mandatory_spending', rowid: 1, op: 'delete', before, afterColumns: null }),
-    ])
-  }
-  return getSpending(db, now)
 }

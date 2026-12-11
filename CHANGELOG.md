@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- "Base monthly expenses" is gone from "Settings → General". Mandatory spending now comes only from the mandatory categories of the last three closed months. Without them Claude counts all expenses in the stress test, leaves "left for living" unknown and asks for the amount. An amount typed earlier is no longer used.
+
 ## [1.24.0] - 2026-12-11
 
 ### Changed

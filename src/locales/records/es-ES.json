@@ -765,16 +765,11 @@
       "accountCurrencies": "Monedas de las cuentas",
       "addCurrency": "Añadir una moneda",
       "trackOff": "Cerrar los meses solo con saldos. Los ingresos y gastos introducidos antes se conservan.",
-      "baselineHelp": "Gastos de vida sin las cuotas de préstamos.",
-      "baselineMissing": "Los cálculos usan el historial de gastos cuando lo hay.",
-      "fallback": "Cuándo se usa este importe",
-      "fallbackText": "Es un valor de respaldo para los cálculos, no un registro de gasto. Se usa cuando las categorías obligatorias no tienen importes en los tres meses naturales anteriores al último mes cerrado. Las cuotas de préstamos se tienen en cuenta por separado.",
       "inflationHint": "Para calcular el crecimiento real del patrimonio.",
       "inflationHelp": "Elige la moneda de los gastos diarios.",
       "imf": "Datos del FMI",
       "inflationMissing": "El crecimiento real del patrimonio no se calcula.",
       "forTotals": "para los totales",
-      "baselineMissingTitle": "No se han fijado los gastos base",
       "inflationMissingTitle": "No se ha fijado la inflación"
     },
     "history": {

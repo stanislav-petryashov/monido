@@ -2,11 +2,11 @@
 // income); what is left is unallocated (shown as “Unallocated”). Also the mandatory-spending average.
 import { groupBy } from './cashflow'
 import { shiftMonth } from './dates'
-import { convert, convertRounded, round2 } from './fx'
+import { convert, round2 } from './fx'
 import {
   directionOf,
   type CashflowRowBase, type CategoryDirection, type CategoryFlow, type CategoryKind, type CategorySpendingInput, type FlowLineInput,
-  type ManualMandatory, type RateLookup, type Rates, type SpendingCategory, type Warning,
+  type RateLookup, type SpendingCategory, type Warning,
 } from './types'
 
 /** How many closed months the mandatory average looks at (calendar months ending at the closed month). */
@@ -54,11 +54,8 @@ export interface CategorisedMonth {
 
 export interface MandatorySpending {
   perMonthBase: number
-  source: 'categories' | 'manual'
-  /** Months the average is taken over; 0 for a manual amount */
+  /** Months the average is taken over */
   months: number
-  /** The date the manual amount was typed; null for categories */
-  updatedAt: string | null
 }
 
 /** What categorisedMonths reads: the free-source spending and the account lines. */
@@ -235,7 +232,7 @@ export function allocationSummary(
 }
 
 /** The months of the window (the last three calendar months up to the closed month) that have an amount in a `mandatory` category. */
-export function mandatoryMonths(months: CategorisedMonth[], closedMonth: string | null): CategorisedMonth[] {
+function mandatoryMonths(months: CategorisedMonth[], closedMonth: string | null): CategorisedMonth[] {
   if (!closedMonth) return []
   const start = shiftMonth(closedMonth, -(MANDATORY_WINDOW_MONTHS - 1))
   return months.filter(m => m.month >= start && m.month <= closedMonth && m.categories.some(c => c.kind === 'mandatory'))
@@ -243,24 +240,17 @@ export function mandatoryMonths(months: CategorisedMonth[], closedMonth: string 
 
 /**
  * What the family must spend each month: the mandatory categories averaged over the months with such data among the last
- * three calendar months up to the closed month (the divisor is the number of those months). Without a mandatory amount in
- * the window the manual amount at today's rate is used (a list of only optional categories says nothing about the
- * mandatory spending). Null when there is nothing, when the manual currency has no rate, or when a mandatory amount in the
- * window has no rate (a sum without it would understate; the manual amount does not replace it). Loan payments are never mandatory.
+ * three calendar months up to the closed month (the divisor is the number of those months). Null without a mandatory
+ * amount in the window (a list of only optional categories says nothing about the mandatory spending) or when one of them
+ * has no rate (a sum without it would understate). Loan payments are never mandatory.
  */
-export function mandatorySpending(
-  months: CategorisedMonth[], closedMonth: string | null, manual: ManualMandatory | null, todayRates: Rates, base: string,
-): MandatorySpending | null {
+export function mandatorySpending(months: CategorisedMonth[], closedMonth: string | null): MandatorySpending | null {
   const window = mandatoryMonths(months, closedMonth)
-  if (window.length) {
-    const amounts = window.flatMap(m => m.categories.filter(c => c.kind === 'mandatory').map(c => c.amountBase))
-    if (amounts.some(v => v === null)) return null
-    const total = amounts.reduce<number>((sum, v) => sum + (v ?? 0), 0)
-    return { perMonthBase: round2(total / window.length), source: 'categories', months: window.length, updatedAt: null }
-  }
-  if (!manual) return null
-  const perMonth = convertRounded(manual.amount, manual.currency, base, todayRates)
-  return perMonth === null ? null : { perMonthBase: perMonth, source: 'manual', months: 0, updatedAt: manual.updated_at }
+  if (!window.length) return null
+  const amounts = window.flatMap(m => m.categories.filter(c => c.kind === 'mandatory').map(c => c.amountBase))
+  if (amounts.some(v => v === null)) return null
+  const total = amounts.reduce<number>((sum, v) => sum + (v ?? 0), 0)
+  return { perMonthBase: round2(total / window.length), months: window.length }
 }
 
 /**

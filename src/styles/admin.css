@@ -80,13 +80,8 @@
 .form-actions--start { justify-content: flex-start; }
 .form-actions--row { margin-top: 0; flex-wrap: nowrap; justify-content: flex-start; }
 .form-actions--end { justify-content: flex-end; }
-/* A row of fields with captions under a settings heading (inflation, a manual rate): fields take their own width and the row wraps on a phone */
-/* the fields line up at the top, so a note under one (a date in words) does not lift it; the button skips the caption's line (--fs-sm × body line-height) and the gap */
-.form-actions--fields { margin: var(--sp-1) 0 var(--sp-15); justify-content: flex-start; align-items: flex-start; }
-.form-actions--fields > .btn { margin-top: calc(var(--fs-sm) * 1.47 + var(--sp-1)); }
 /* a button beside a 40px field is as tall as the field (a touchscreen's 44px .btn still wins on height) */
-:is(.form-actions--fields, .tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 40px; }
-.form-actions--fields > .field { flex: 0 1 10rem; }
+:is(.tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 40px; }
 .param-input { width: 220px; min-width: 0; }
 /* A form in a window (FormDialog): creating an account, a loan, a property, an early payment */
 .form-dialog { width: min(35rem, calc(100vw - 2 * var(--sp-2))); }
@@ -441,7 +436,7 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .close-progress__intro, .close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
 @media (pointer: coarse) {
-  :is(.form-actions--fields, .tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
+  :is(.tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
   .close-segs:has(> button) { height: 44px; overflow-x: auto; align-items: stretch; }
   button.close-seg { flex: 1 0 44px; min-width: 44px; height: 44px; background: transparent; }
   button.close-seg::after { inset: 0; }

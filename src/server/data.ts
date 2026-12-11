@@ -101,14 +101,13 @@ export async function readTrackFlows(db: Database): Promise<boolean> {
 
 /** Every table the snapshot needs, normalized to domain input rows. */
 export async function loadAll(db: Database): Promise<FinanceRows> {
-  const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, manual, realEstate, loans, earlyPayments, transfers, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
+  const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, realEstate, loans, earlyPayments, transfers, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
     loadAssets(db),
     loadCashflow(db),
     loadLoanPayments(db),
     rows(db, 'SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id'),
     rows(db, 'SELECT date, category_id, source, amount, currency FROM category_spending'),
     rows(db, 'SELECT date, bank, member, category_id, amount FROM flow_lines'),
-    rows(db, 'SELECT amount, currency, updated_at FROM manual_mandatory_spending WHERE id = 1'),
     rows(db, 'SELECT * FROM real_estate'),
     loadLoans(db),
     loadEarlyPayments(db),
@@ -134,7 +133,6 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     flowLines: flowLines.map((r): FlowLineInput => ({
       date: day(r.date), bank: str(r.bank), member: str(r.member), category_id: num(r.category_id), amount: num(r.amount),
     })),
-    manualMandatory: manual[0] ? { amount: num(manual[0].amount), currency: str(manual[0].currency), updated_at: str(manual[0].updated_at) } : null,
     realEstate: realEstate.map(r => ({
       name: str(r.name), purchase_date: day(r.purchase_date), purchase_price: num(r.purchase_price),
       purchase_currency: str(r.purchase_currency), valuation_year: num(r.valuation_year),

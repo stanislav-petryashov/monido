@@ -111,7 +111,7 @@ describe('advisorContext', () => {
           { month: '2031-05', categories: [], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 85 },
           { month: '2031-06', categories: [], allocatedBase: 0, totalBase: 0, unallocatedBase: null, coveragePct: null },
         ],
-        mandatory: { perMonthBase: 1800, source: 'categories', months: 2, updatedAt: null },
+        mandatory: { perMonthBase: 1800, months: 2 },
       },
       goals: { ...s.goals, items: [goal, noRate] },
     }), TODAY)
@@ -128,7 +128,7 @@ describe('advisorContext', () => {
     expect(ctx.loanPaymentsPerMonth).toBe(538)
     // a loan without a rate is left out of the payments but named; one with no payment this month changes nothing
     expect(ctx.rateless).toEqual({ loans: [{ name: 'Car loan', currency: 'XYZ' }], goals: [{ id: 'boat', name: 'Car', currency: 'XYZ' }] })
-    expect(ctx.mandatory).toEqual({ perMonthBase: 1800, source: 'categories', months: 2, updatedAt: null })
+    expect(ctx.mandatory).toEqual({ perMonthBase: 1800, months: 2 })
     expect(ctx.coverage).toEqual([85, null])
     expect(ctx.liquid).toBe(19268)
     expect(ctx.earners).toEqual([{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }])

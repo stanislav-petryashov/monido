@@ -270,7 +270,7 @@ describe('warningText', () => {
     expect(warningText({ code: 'fx_unknown_currency', ref: 'goal:trip', params: { currency: 'GBP', name: 'Cabin trip' } }))
       .toBe('No exchange rate for GBP: “Cabin trip” is left out of the totals')
     expect(warningText({ code: 'empty_data', params: { context: 'cashflow' } })).toBe('No income and expense data')
-    for (const context of ['loan_payments', 'mandatory_spending']) {
+    for (const context of ['loan_payments']) {
       const text = warningText({ code: 'fx_unknown_currency', params: { currency: 'GBP', name: context, context } })
       expect(text, context).toContain('GBP')
       expect(text, context).not.toContain(context)

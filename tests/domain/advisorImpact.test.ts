@@ -13,7 +13,7 @@ function ctxOf(over: Partial<AdvisorContext> = {}): AdvisorContext {
   return {
     base: 'USD', today: TODAY, annualReturn: 0.08, month: '2031-06', months: 3,
     incomePerMonth: 5000, expensePerMonth: 3500, closed: { income: 5000, expense: 3500 }, fundExpense: 3500, loanPaymentsPerMonth: 600,
-    mandatory: { perMonthBase: 1800, source: 'categories', months: 3, updatedAt: null },
+    mandatory: { perMonthBase: 1800, months: 3 },
     coverage: [90, 85, 95],
     liquid: 12000,
     earners: [{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }],
@@ -300,16 +300,14 @@ describe('evaluateScenario: risk level', () => {
 })
 
 describe('evaluateScenario: data gaps', () => {
-  it('gaps: short_history under 3 months, stale_manual after 6 months, low_coverage under 80%', () => {
+  it('gaps: short_history under 3 months, no_mandatory without the average, low_coverage under 80%', () => {
     const fine = evaluateScenario(ctxOf(), CREDIT, {})
     expect(fine.gaps).toEqual([])
 
     const short = evaluateScenario(ctxOf({ months: 2 }), CREDIT, {})
     expect(short.gaps).toEqual([{ code: 'short_history', params: { months: 2 }, affects: expect.arrayContaining(['savingsPerMonth', 'emergencyMonths', 'goals']) }])
 
-    const manual = (updatedAt: string) => evaluateScenario(ctxOf({ mandatory: { perMonthBase: 1800, source: 'manual', months: 0, updatedAt } }), CREDIT, {})
-    expect(manual('2030-12-20').gaps).toEqual([{ code: 'stale_manual', params: { month: '2030-12' }, affects: ['leftForLiving', 'stress'] }])
-    expect(codes(manual('2031-01-01'))).toEqual([]) // six months is not more than six
+    expect(evaluateScenario(ctxOf({ mandatory: null }), CREDIT, {}).gaps).toEqual([{ code: 'no_mandatory', affects: ['leftForLiving', 'stress'] }])
 
     const low = evaluateScenario(ctxOf({ coverage: [90, 79.5, null] }), CREDIT, {})
     expect(low.gaps).toEqual([{ code: 'low_coverage', params: { pct: 79.5 }, affects: ['leftForLiving', 'stress'] }])
@@ -670,7 +668,7 @@ describe('evaluate: the first real session', () => {
   const real = (over: Partial<AdvisorContext> = {}) => ctxOf({
     today: REAL_TODAY, month: '2026-09',
     incomePerMonth: 13997.21, expensePerMonth: 11859.47, closed: { income: 13997.21, expense: 11859.47 }, fundExpense: 11859.47, loanPaymentsPerMonth: 3067.92, liquid: 58816.79,
-    mandatory: { perMonthBase: 7000, source: 'categories', months: 3, updatedAt: null },
+    mandatory: { perMonthBase: 7000, months: 3 },
     earners: [{ member: 'Ryan', activePerMonth: 9000 }, { member: 'Annika', activePerMonth: 4997.21 }],
     goals: GOALS,
     ...over,
@@ -765,7 +763,7 @@ describe('evaluate: the first real session', () => {
     const ctx = real({
       today: new Date('2026-10-26T09:00:00Z'), base: 'EUR', incomeCurrencies: ['EUR'],
       incomePerMonth: eur(13997.21), expensePerMonth: eur(11859.47), closed: { income: eur(13997.21), expense: eur(11859.47) },
-      loanPaymentsPerMonth: eur(3067.92), liquid: eur(58816.79), mandatory: { perMonthBase: eur(7000), source: 'categories', months: 3, updatedAt: null },
+      loanPaymentsPerMonth: eur(3067.92), liquid: eur(58816.79), mandatory: { perMonthBase: eur(7000), months: 3 },
       earners: [{ member: 'Ryan', activePerMonth: eur(9000) }, { member: 'Annika', activePerMonth: eur(4997.21) }],
       goals: GOALS.map(g => ({ ...g, target: eur(g.target), current: eur(g.current), currency: 'EUR' })),
     })
@@ -832,7 +830,7 @@ describe('contextGaps and currentNumbers', () => {
   it('contextGaps + scenario gaps equal the old dataGaps for every existing gap test', () => {
     const variants = [
       ctxOf(), ctxOf({ months: 2 }), ctxOf({ coverage: [90, 79.5, null] }), ctxOf({ goals: [] }),
-      ctxOf({ mandatory: null }), ctxOf({ mandatory: { perMonthBase: 1800, source: 'manual', months: 0, updatedAt: '2030-12-20' } }),
+      ctxOf({ mandatory: null }),
       ctxOf({ months: 0, incomePerMonth: 0, expensePerMonth: 0 }),
       ctxOf({ goals: [], rateless: { loans: [{ name: 'Car loan', currency: 'XYZ' }], goals: [{ id: 'boat', name: 'Boat', currency: 'XYZ' }] } }),
     ]

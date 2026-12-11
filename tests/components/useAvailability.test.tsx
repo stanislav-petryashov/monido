@@ -37,7 +37,7 @@ describe('useAvailability completeness', () => {
     const months = ['2024-01', '2024-02', '2024-03']
     const snapshot = buildSnapshot({ baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2024-04-15'), rateAt: () => ({}), rows: {
       assets: [{ date: '2024-01-31', name: 'Missing', member: '', currency: 'USD', class: 'bank' as const, value: 100 }, ...months.map(month => ({ ...account, date: `${month}-28` }))],
-      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null, members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {},
+      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {},
       closedMonths: months.map(month => ({ month, source: 'migration' as const })), closures: [], trackFlows: false, currencies: ['USD'], inflationCurrency: null,
     } })
     const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })

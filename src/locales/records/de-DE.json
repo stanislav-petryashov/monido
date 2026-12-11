@@ -745,16 +745,11 @@
       "accountCurrencies": "Kontowährungen",
       "addCurrency": "Währung hinzufügen",
       "trackOff": "Monate nur mit Salden abschließen. Bisher eingegebene Einnahmen und Ausgaben bleiben erhalten.",
-      "baselineHelp": "Lebenshaltungskosten ohne Kreditraten.",
-      "baselineMissing": "Die Berechnungen nutzen den Ausgabenverlauf, sofern vorhanden.",
-      "fallback": "Wann dieser Betrag verwendet wird",
-      "fallbackText": "Dies ist ein Ersatzwert für Berechnungen, kein Ausgabeneintrag. Er gilt, wenn notwendige Kategorien in den drei Kalendermonaten vor dem letzten abgeschlossenen Monat keine Beträge haben. Kreditraten werden separat berücksichtigt.",
       "inflationHint": "Zur Berechnung des realen Wachstums des Nettovermögens.",
       "inflationHelp": "Wählen Sie die Währung der alltäglichen Ausgaben.",
       "imf": "IWF-Daten",
       "inflationMissing": "Das reale Wachstum des Nettovermögens wird nicht berechnet.",
       "forTotals": "für Summen",
-      "baselineMissingTitle": "Grundausgaben sind nicht festgelegt",
       "inflationMissingTitle": "Inflation ist nicht festgelegt"
     },
     "history": {

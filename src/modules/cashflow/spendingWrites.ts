@@ -1,5 +1,4 @@
-// The Breakdown screen's data: the one query ['admin', 'spending'] (GET /api/spending) and its writes, shared with
-// Settings → General, which shows the manual amount block (ManualAmount.tsx) over the same query and writes.
+// The Breakdown screen's data: the one query ['admin', 'spending'] (GET /api/spending) and its writes.
 import { useTranslation } from 'react-i18next'
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { SpendingRecords } from '../../domain/api'
@@ -17,7 +16,7 @@ import { useAdminRows } from '../../pages/admin/useAdminRows'
 const P = 'modules.cashflow.spending'
 
 export const SPENDING_BASE = '/api/spending'
-/** The Breakdown screen's one query: the categories, the accounts' lines, the free sources and the manual amount */
+/** The Breakdown screen's one query: the categories, the accounts' lines, and the free sources */
 export const spendingQuery = queryOptions({ queryKey: ['admin', 'spending'], queryFn: () => apiFetch<SpendingRecords>(SPENDING_BASE), ...ADMIN_QUERY })
 
 /**
@@ -85,17 +84,6 @@ export function useStandardCategories(categories: SpendingCategory[]) {
     }
   }, t(`${P}.categories.standardAdded`, { count: missing.length }), t('data.common.saveFailed')))
   return { missing, addStandard, adding }
-}
-
-/** ManualAmount's two writes: save the amount in a currency, clear it. */
-export function useManualAmountWrites() {
-  const { t } = useTranslation()
-  const send = useSpendingWrite()
-  return {
-    onSave: (amount: number, currency: string) =>
-      send(() => apiSend(`${SPENDING_BASE}/manual`, 'PUT', { amount, currency }), t(`${P}.manual.saved`), t('data.common.saveFailed')),
-    onClear: () => send(() => apiSend(`${SPENDING_BASE}/manual`, 'DELETE'), t(`${P}.manual.cleared`), t('data.common.deleteFailed')),
-  }
 }
 
 /**

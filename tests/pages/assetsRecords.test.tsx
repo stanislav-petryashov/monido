@@ -48,7 +48,7 @@ it('keeps an account observed only inside the window in every available period',
   const bank = (month: string, name: string, value: number) => ({ date: `2031-${month}-28`, class: 'bank' as const, name, value, currency: 'USD', member: 'Robin' })
   const snapshot = buildSnapshot({ rows: {
     assets: [...['06', '07', '08', '09', '10'].map(m => bank(m, 'B', 100)), bank('08', 'A', 1000000096)],
-    cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null,
+    cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [],
     members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {},
     closedMonths: ['06', '07', '08', '09', '10'].map(m => ({ month: `2031-${m}`, source: 'migration' as const })),
     trackFlows: false, currencies: ['USD'], inflationCurrency: null,
@@ -71,7 +71,7 @@ it('keeps the group change unavailable while showing a known holding after a mis
   const snapshot = buildSnapshot({ rows: {
     assets: [bank('05', 'A', 500), bank('06', 'B', 100), bank('07', 'A', 0), bank('07', 'B', 100), bank('08', 'B', 100), bank('09', 'B', 120)],
     closures: [{ name: 'A', member: 'Robin', closedMonth: '2031-07' }],
-    cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null,
+    cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [],
     members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {},
     closedMonths: ['05', '06', '07', '08', '09'].map(m => ({ month: `2031-${m}`, source: 'migration' as const })),
     trackFlows: false, currencies: ['USD'], inflationCurrency: null,
