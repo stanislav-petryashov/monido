@@ -1,21 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { withCurrent } from '../../../pages/admin/shared'
+import { UnitSelect } from '../../../pages/admin/ui/UnitSelect'
 import { Field } from '../../../pages/admin/ui/Field'
 import { OptionPicker } from '../../../pages/admin/ui/OptionPicker'
 import { isOptionGroup } from '../../../pages/admin/ui/optionGroup'
 
-/** A currency of the family as a short choice; one no longer in the list is still shown. Takes Field's aria-*. */
-export function CurrencyPicker({ value, currencies, onChange, ...aria }: { value: string; currencies: string[]; onChange: (code: string) => void; 'aria-labelledby'?: string; 'aria-describedby'?: string }) {
-  return <OptionPicker {...aria} options={withCurrent(value, currencies).map(c => ({ value: c, label: c }))} value={value} onChange={onChange} />
-}
-
-/** The currency field: a segmented choice, a dropdown when long */
-export function CurrencyField({ label, value, currencies, onChange }: { label: string; value: string; currencies: string[]; onChange: (code: string) => void }) {
-  return (
-    <Field label={label} group={isOptionGroup(withCurrent(value, currencies).length)}>
-      <CurrencyPicker value={value} currencies={currencies} onChange={onChange} />
-    </Field>
-  )
+/** An amount's currency inside the amount's box (AmountInput's `unitSelect`); one no longer in the list is still shown. */
+export function CurrencyUnit({ label, value, currencies, onChange }: { label: string; value: string; currencies: string[]; onChange: (code: string) => void }) {
+  return <UnitSelect label={label} options={withCurrent(value, currencies)} value={value} onChange={onChange} />
 }
 
 /** The property owner: a member from the list or none (''); an owner no longer in the list is still shown. */

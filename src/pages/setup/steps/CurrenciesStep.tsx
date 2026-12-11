@@ -45,7 +45,7 @@ export function CurrenciesStep({ wizard }: StepProps) {
       {ready && !failed ? (
         <fieldset className="setup-fields form-stack" disabled={save.isPending || finishing} aria-label={t('data.setup.currencies.title')}>
           <div className="setup-base-currency">
-            <Field variant="inset" label={t('data.setup.currencies.base')} hint={t('data.setup.currencies.baseHint')}>
+            <Field label={t('data.setup.currencies.base')} hint={t('data.setup.currencies.baseHint')}>
               <Select value={stored} disabled={writes > 0} onChange={e => {
                 if (e.target.value !== stored) save.mutate({ currency: e.target.value })
               }}>

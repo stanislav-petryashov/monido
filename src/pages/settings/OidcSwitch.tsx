@@ -87,7 +87,7 @@ export function OidcSwitch({ view, refused, onCancel }: { view: AuthSettingsView
               </div>
             </form>
           ) : users.data && !managers.length ? <p className="note note--help">{t('users.signIn.oidc.noManager')}</p> : <>
-            <Field variant="inset" label={t('users.signIn.oidc.profile')}>
+            <Field label={t('users.signIn.oidc.profile')}>
               <Select value={chosen ?? ''} disabled={busy || !managers.length} onChange={event => setSelected(Number(event.target.value))}>
                 {managers.map(user => <option key={user.id} value={user.id}>{user.member}</option>)}
               </Select>

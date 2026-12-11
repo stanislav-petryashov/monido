@@ -1,6 +1,7 @@
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UNREAD_DATE } from '../../dateMask'
+import { focusInvalid } from '../../ui/focusInvalid'
 import { FormDialog } from '../../ui/FormDialog'
 import { revealUnreadDate } from '../../ui/revealUnreadDate'
 import { termTooLong, type Fields } from '../loanForm'
@@ -33,7 +34,7 @@ export function NewLoanDialog({ data, setData, currencies, members, defaultCurre
     }
     // refused here, before any save: a save in flight disables the fields, and a disabled field loses the focus
     if (termTooLong(data)) {
-      root.current?.querySelector<HTMLInputElement>('.term-input input')?.focus()
+      focusInvalid(root.current)
       return false
     }
     return onSubmit()

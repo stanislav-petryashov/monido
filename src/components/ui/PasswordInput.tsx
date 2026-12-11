@@ -27,7 +27,7 @@ export function PasswordInput({
   return (
     <span className="password-field">
       <input
-        type={shown ? 'text' : 'password'} className="admin-input" autoComplete={autoComplete} autoFocus={autoFocus} spellCheck={false}
+        type={shown ? 'text' : 'password'} className="admin-input" autoComplete={autoComplete} autoFocus={autoFocus} spellCheck={false} placeholder=" "
         aria-labelledby={labelledBy} aria-describedby={describedBy} aria-invalid={invalid || undefined} value={value} onChange={e => onChange(e.target.value)}
       />
       <button type="button" className="password-field__toggle" aria-label={t('auth.showPassword')} aria-pressed={shown} onClick={() => setShown(s => !s)}>

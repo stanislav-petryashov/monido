@@ -8,15 +8,16 @@ import { parseDecimal } from '../amount'
 import { AmountInput } from '../ui/AmountInput'
 import { DateInput } from '../ui/DateInput'
 import { NumberInput } from '../ui/NumberInput'
-import { followPayment, formulaPayment, HIGH_RATE, LOAN_FIELDS, LOAN_TYPE_OPTIONS, paymentFollows, rateCheck, type Fields } from './loanForm'
+import { followPayment, formulaPayment, HIGH_RATE, LOAN_FORM, LOAN_TYPE_OPTIONS, paymentFollows, rateCheck, type Fields } from './loanForm'
 import { Field } from '../ui/Field'
 import { OptionPicker } from '../ui/OptionPicker'
 import { isOptionGroup } from '../ui/optionGroup'
 import { Select } from '../ui/Select'
 import { TermInput } from '../ui/TermInput'
+import { UnitSelect } from '../ui/UnitSelect'
 
 interface LoanFieldInputProps {
-  field: (typeof LOAN_FIELDS)[number][0]
+  field: (typeof LOAN_FORM)[number][0]
   data: Fields
   setData: Dispatch<SetStateAction<Fields>>
   currencies: string[]
@@ -60,20 +61,24 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       ))}
     </Select>
   )
-  if (f === 'currency') return (
-    <OptionPicker {...aria} options={currencies.map(c => ({ value: c, label: c }))} value={data[f] ?? (adding ? defaultCurrency : undefined) ?? ''} onChange={set} />
-  )
-  if (f === 'member') return (
-    <OptionPicker {...aria} options={members.map(m => ({ value: m, label: m }))} value={data[f] ?? (adding ? members[0] : undefined) ?? ''} onChange={set} />
-  )
+  if (f === 'member') {
+    const member = data[f] ?? (adding ? members[0] : undefined) ?? ''
+    // a stored owner that is empty or no longer in the family stays the chosen option: the dropdown never shows another
+    return (
+      <Select {...aria} value={member} onChange={e => set(e.target.value)}>
+        {(members.includes(member) ? members : [member, ...members]).map(m => <option key={m} value={m}>{m}</option>)}
+      </Select>
+    )
+  }
   if (f === 'issue_date') return (
     <DateInput label={label} {...aria} value={data[f] ?? ''} onChange={set} />
   )
   if (f === 'principal') return (
-    <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} describedBy={aria['aria-describedby']} />
+    <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} describedBy={aria['aria-describedby']}
+      unitSelect={<UnitSelect label={t('common.currency')} options={currencies} value={data.currency ?? (adding ? defaultCurrency : undefined) ?? ''} onChange={v => setData(d => ({ ...d, currency: v }))} />} />
   )
   if (f === 'term_months') return (
-    <TermInput submitted={submitted} invalid={submitted && Number(data[f] ?? 0) > MAX_TERM_MONTHS} invalidMessage={t('data.loans.termTooLong', { years: fmtNum(MAX_TERM_MONTHS / 12), months: fmtNum(MAX_TERM_MONTHS) })} label={label} aria-labelledby={aria['aria-labelledby']} value={data[f] ?? ''} onChange={setLoan(f)} />
+    <TermInput submitted={submitted} invalid={submitted && Number(data[f] ?? 0) > MAX_TERM_MONTHS} invalidMessage={t('data.loans.termTooLong', { years: fmtNum(MAX_TERM_MONTHS / 12), months: fmtNum(MAX_TERM_MONTHS) })} label={label} aria-describedby={aria['aria-describedby']} value={data[f] ?? ''} onChange={setLoan(f)} />
   )
   if (f === 'rate') {
     const rate = parseDecimal(data[f] ?? '')
@@ -101,7 +106,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
-  return <input className="admin-input" {...aria} aria-invalid={invalid || undefined} maxLength={f === 'name' ? NAME_MAX : undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
+  return <input className="admin-input" placeholder=" " {...aria} aria-invalid={invalid || undefined} maxLength={f === 'name' ? NAME_MAX : undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />
 }
 
 interface CollateralFieldProps {

@@ -7,7 +7,7 @@ import { parseAmount } from '../../../pages/admin/amount'
 import { AmountInput } from '../../../pages/admin/ui/AmountInput'
 import { Field } from '../../../pages/admin/ui/Field'
 import { RowMenu } from '../../../pages/admin/ui/RowMenu'
-import { CurrencyField } from './fields'
+import { CurrencyUnit } from './fields'
 import { useSignedMoney } from './money'
 
 type Fields = Record<string, string>
@@ -62,9 +62,9 @@ export function ValuationEditor({ data, setData, currencies, saving, submitDisab
             </Field>
             <Field label={t('modules.real_estate.field.value')}>
               <AmountInput label={t('modules.real_estate.field.value')} unit={currency || undefined} value={data['value'] ?? ''} onChange={set('value')} autoFocus
-                describedBy={live ? liveId : undefined} placeholder={placeholder === undefined ? undefined : hidden ? PRIVACY_MASK : fmtNum(placeholder, 0)} />
+                describedBy={live ? liveId : undefined} placeholder={placeholder === undefined ? undefined : hidden ? PRIVACY_MASK : fmtNum(placeholder, 0)}
+                unitSelect={<CurrencyUnit label={t('common.currency')} value={currency} currencies={currencies} onChange={set('currency')} />} />
             </Field>
-            <CurrencyField label={t('common.currency')} value={currency} currencies={currencies} onChange={set('currency')} />
             <div className="re-editor__note">
               <Field label={t('modules.real_estate.field.notes')}>
                 <input className="admin-input" value={data['notes'] ?? ''} onChange={e => set('notes')(e.target.value)} />

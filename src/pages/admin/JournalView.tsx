@@ -14,6 +14,7 @@ import { tableQuery, useAdminWrite, useLoadFailedToast } from './adminQuery'
 import { useCan } from '../../lib/rights'
 import { usePrivacy } from '../../lib/privacy'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
+import { Field } from './ui/Field'
 import { Select } from './ui/Select'
 import '../settings/settings-navigation.css'
 import './journal.css'
@@ -81,14 +82,14 @@ export function JournalView() {
     <div className="general-settings journal-sheet">
       <ViewOnlyNote right="edit" />
       <div className="journal-filters">
-        <label className="field"><span className="field__label">{t('ux.journalObject')}</span><Select value={object} onChange={event => setObject(event.target.value)}>
+        <Field label={t('ux.journalObject')}><Select value={object} onChange={event => setObject(event.target.value)}>
           <option value="">{t('ux.allObjects')}</option>
           {objects.map(table => <option key={table} value={table}>{journalTableName(table)}</option>)}
-        </Select></label>
-        <label className="field"><span className="field__label">{t('data.journal.who')}</span><Select value={author} onChange={event => setAuthor(event.target.value)}>
+        </Select></Field>
+        <Field label={t('data.journal.who')}><Select value={author} onChange={event => setAuthor(event.target.value)}>
           <option value="">{t('ux.allAuthors')}</option>
           {authors.map(name => <option key={name} value={name}>{journalActor(entries.find(entry => entry.actor === name)!)}</option>)}
-        </Select></label>
+        </Select></Field>
         {(object || author) && <button className="btn btn--quiet" onClick={() => { setObject(''); setAuthor('') }}>{t('data.journal.resetFilters')}</button>}
       </div>
       {visible.length === 0 && <p role="status" className="empty">{t('ux.noMatchingChanges')}</p>}

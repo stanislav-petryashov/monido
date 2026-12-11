@@ -21,7 +21,6 @@
 
 /* Import history: the paste, the accounts of the sheet, what the check found */
 .history-import { display: grid; gap: var(--sp-2); min-width: 0; }
-.history-import__label { color: var(--text-1); font-weight: 500; }
 .history-import__text { width: 100%; min-height: 8rem; resize: vertical; }
 .history-import__decimal { display: grid; gap: var(--sp-1); max-width: 32rem; }
 .history-import__table { overflow-x: auto; }

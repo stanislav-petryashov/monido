@@ -18,6 +18,7 @@ import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { MonthInput } from '../../pages/admin/ui/MonthInput'
 import { Select } from '../../pages/admin/ui/Select'
+import { UnitSelect } from '../../pages/admin/ui/UnitSelect'
 import { useCategoryTitle } from './spendingWrites'
 
 const P = 'modules.cashflow.spending'
@@ -127,15 +128,11 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
                 {categories.map(c => <option key={c.id} value={c.id}>{title(c)}</option>)}
               </Select>
             </Field>
-            <Field label={t(`${P}.manual.amount`)}>
+            <Field label={t(`${P}.manual.amount`)} error={submitted && !(line.currency || currency) ? t('data.close.currencyRequired') : undefined}>
+              {/* a currency that left the project stays selectable on the line that holds it */}
               <AmountInput label={t(`${P}.manual.amount`)} value={line.amount} onChange={amount => patch(line.id, { amount })} submitted={submitted} errorLine
-                invalid={submitted && i === 0 && filled.length === 0} invalidMessage={filled.length === 0 ? t(`${P}.months.needLine`) : undefined} />
-            </Field>
-            <Field label={t('common.currency')} error={submitted && !(line.currency || currency) ? t('data.close.currencyRequired') : undefined}>
-              <Select value={line.currency || currency} onChange={e => patch(line.id, { currency: e.target.value })}>
-                {/* a currency that left the project stays selectable on the line that holds it */}
-                {withCurrent(line.currency, currencies).map(c => <option key={c} value={c}>{c}</option>)}
-              </Select>
+                invalid={submitted && i === 0 && filled.length === 0} invalidMessage={filled.length === 0 ? t(`${P}.months.needLine`) : undefined}
+                unitSelect={<UnitSelect label={t('common.currency')} options={withCurrent(line.currency, currencies)} value={line.currency || currency} onChange={v => patch(line.id, { currency: v })} />} />
             </Field>
             {lines.length > 1 && (
               <button type="button" className="icon-btn" aria-label={t('data.common.removeNamed', { name: t(`${P}.months.lineN`, { n: i + 1 }) })}

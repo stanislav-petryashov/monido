@@ -17,7 +17,7 @@ export type { AccountFormValues }
 function ListField({ label, items, labelOf = x => x, value, onChange, invalid = false, message = '', submitted = false }: { invalid?: boolean; message?: string; submitted?: boolean; label: string; items: readonly string[]; labelOf?: (item: string) => string; value: string; onChange: (value: string) => void }) {
   const { field, error } = useFieldError(invalid, message, undefined, submitted)
   return (
-    <Field label={label} hint={<>{error}</>} group={isOptionGroup(items.length)}>
+    <Field label={label} hint={<>{error}</>} group={isOptionGroup(items.length)} hideLabel>
       <OptionPicker aria-invalid={field['aria-invalid']} onBlur={field.onBlur} options={items.map(x => ({ value: x, label: labelOf(x) }))} value={value} onChange={onChange} />
     </Field>
   )

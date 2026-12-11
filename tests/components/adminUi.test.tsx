@@ -724,19 +724,20 @@ describe('TermInput', () => {
   function Harness({ initial, onChange }: { initial: string; onChange: (months: string) => void }) {
     const [value, setValue] = useState(initial)
     return (
-      <Field label="Term" group>
+      <Field label="Term">
         <TermInput label="Term" value={value} onChange={m => { setValue(m); onChange(m) }} />
       </Field>
     )
   }
   const input = () => screen.getByRole('textbox', { name: 'Term' })
+  const unit = () => screen.getByRole('combobox', { name: 'Years or months' })
 
   it('opens in years for whole years or no term, in months otherwise', () => {
     const { unmount } = render(<Harness initial="" onChange={() => {}} />)
-    expect(screen.getByRole('radio', { name: 'Years' })).toBeChecked()
+    expect(unit()).toHaveValue('years')
     unmount()
     render(<Harness initial="15" onChange={() => {}} />)
-    expect(screen.getByRole('radio', { name: 'Months' })).toBeChecked()
+    expect(unit()).toHaveValue('months')
     expect(input()).toHaveValue('15')
     expect(screen.getByText('1 year 3 mo')).toBeInTheDocument()
   })
@@ -744,7 +745,7 @@ describe('TermInput', () => {
   it('shows years with two decimals, which give the same months back', () => {
     const onChange = vi.fn()
     render(<Harness initial="15" onChange={onChange} />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Years' }))
+    fireEvent.change(unit(), { target: { value: 'years' } })
     expect(input()).toHaveValue('1.25')
     expect(onChange).not.toHaveBeenCalled()
   })
@@ -752,7 +753,7 @@ describe('TermInput', () => {
   it('a 13-month term switched to years stays 13 untouched and when the shown years are typed again', () => {
     const onChange = vi.fn()
     render(<Harness initial="13" onChange={onChange} />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Years' }))
+    fireEvent.change(unit(), { target: { value: 'years' } })
     expect(input()).toHaveValue('1.08')
     expect(screen.getByText('13 mo')).toBeInTheDocument()
     expect(onChange).not.toHaveBeenCalled()
@@ -762,11 +763,10 @@ describe('TermInput', () => {
     expect(input()).toHaveValue('1.08')
   })
 
-  it('is a group named by the Field caption, the switch inside it', () => {
+  it('draws the number and its unit dropdown in one box, each with its own name', () => {
     render(<Harness initial="240" onChange={() => {}} />)
-    const group = screen.getByRole('group', { name: 'Term' })
-    expect(within(group).getByRole('radiogroup', { name: 'Years or months' })).toBeInTheDocument()
-    expect(within(group).getByRole('textbox', { name: 'Term' })).toBeInTheDocument()
+    expect(input().closest('.input-compound')).toBe(unit().closest('.input-compound'))
+    expect(input().closest('.input-compound')).not.toBeNull()
   })
 })
 

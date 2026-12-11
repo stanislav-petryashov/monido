@@ -41,6 +41,7 @@ import { SettingsSection } from '../../src/pages/admin/ui/SettingsSection'
 import { SignButton } from '../../src/pages/admin/ui/SignButton'
 import { TagList } from '../../src/pages/admin/ui/TagList'
 import { TermInput } from '../../src/pages/admin/ui/TermInput'
+import { UnitSelect } from '../../src/pages/admin/ui/UnitSelect'
 import { makeSnapshot } from '../../tests/helpers/snapshot'
 import type { DesignEntry } from '../registry'
 import { Amounts, CloseOwnerGroupSample, FormDialogSample, HistorySample, NavigationSample, Stateful } from '../samples'
@@ -109,9 +110,16 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'default', render: () => <CloseOwnerGroupSample /> },
   ] },
   // admin/ui
-  { name: 'Field', use: 'Every form field: the caption, the hint, the unit and the error slot around one control.', kind: 'component', from: admin('Field.tsx'), owner: A, variants: [
-    { label: 'with hint', render: () => <Field label="Account name" hint="As the bank names it."><input className="admin-input" defaultValue="Savings" /></Field> },
+  { name: 'Field', use: 'Every form field: the caption inside the 58px box (resting in the value\'s place while the input is empty and not focused), the hint, the unit and the error slot around one control.', kind: 'component', from: admin('Field.tsx'), owner: A, variants: [
+    { label: 'empty: the caption rests in the value\'s place, focus lifts it', render: () => <Field label="Account name"><input className="admin-input" defaultValue="" /></Field> },
+    { label: 'filled, with hint', render: () => <Field label="Account name" hint="As the bank names it."><input className="admin-input" defaultValue="Savings" /></Field> },
     { label: 'with error', render: () => <Field label="Balance" error="Enter a number."><input className="admin-input" aria-invalid="true" defaultValue="12," /></Field> },
+    { label: 'with a fixed unit', render: () => <Stateful initial="">{(v, set) => <Field label="Rate"><NumberInput label="Rate" unit="%" value={v} onChange={set} decimals={3} /></Field>}</Stateful> },
+    { label: 'a dropdown: the caption stays at the top', render: () => <Field label="Payment day"><Select defaultValue=""><option value="">Not set</option><option value="5">The 5th</option></Select></Field> },
+    { label: 'a group whose options explain themselves: the caption is for a screen reader only', render: () => <Stateful initial="mortgage">{(v, set) => <Field label="Type" group hideLabel><OptionPicker options={[{ value: 'consumer', label: 'Consumer' }, { value: 'mortgage', label: 'Mortgage' }, { value: 'car', label: 'Car loan' }]} value={v} onChange={set} /></Field>}</Stateful> },
+  ] },
+  { name: 'UnitSelect', use: 'The unit of a number chosen inside the number\'s own box (a currency, years / months): pass it as unitSelect to AmountInput or NumberInput; not a separate currency field or a row of segments beside the number.', kind: 'component', from: admin('UnitSelect.tsx'), owner: 'src/styles/unit-select.css', variants: [
+    { label: 'an amount with its currency', render: () => <Stateful initial="USD">{(currency, setCurrency) => <Stateful initial="">{(v, set) => <Field label="Loan amount"><AmountInput label="Loan amount" unit={currency} value={v} onChange={set} unitSelect={<UnitSelect label="Currency" options={['USD', 'EUR', 'RUB']} value={currency} onChange={setCurrency} />} /></Field>}</Stateful>}</Stateful> },
   ] },
   { name: 'FieldError', use: 'The error line under a field (role alert); Field draws it, not by hand.', kind: 'component', from: admin('FieldError.tsx'), owner: A, variants: [
     { label: 'default', render: () => <FieldError>Enter a number.</FieldError> },
@@ -126,8 +134,8 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'signed number (touch adds a sign button)', render: () => <Stateful initial="-12">{(v, set) => <NumberInput label="Change" value={v} onChange={set} decimals={2} signed />}</Stateful> },
     { label: 'percent', render: () => <Stateful initial="6">{(v, set) => <NumberInput label="Inflation" value={v} onChange={set} unit="%" decimals={1} />}</Stateful> },
   ] },
-  { name: 'TermInput', use: 'A loan term in years or months, switchable.', kind: 'component', from: admin('TermInput.tsx'), owner: A, variants: [
-    { label: 'default', render: () => <Stateful initial="60">{(v, set) => <TermInput label="Term" value={v} onChange={set} />}</Stateful> },
+  { name: 'TermInput', use: 'A loan term in years or months, the unit chosen in the same box (UnitSelect).', kind: 'component', from: admin('TermInput.tsx'), owner: A, variants: [
+    { label: 'default', render: () => <Stateful initial="60">{(v, set) => <Field label="Term"><TermInput label="Term" value={v} onChange={set} /></Field>}</Stateful> },
   ] },
   { name: 'DateInput', use: 'A date typed in the family date format, with a calendar.', kind: 'component', from: admin('DateInput.tsx'), owner: C, variants: [
     { label: 'default', render: () => <Stateful initial="2026-09-30">{(v, set) => <DateInput label="Date" value={v} onChange={set} />}</Stateful> },

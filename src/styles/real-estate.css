@@ -50,7 +50,7 @@
 /* the editor in place: a row of filled fields on the track, the live comparison beside the actions */
 .re-vals tr.re-edrow td { padding: var(--sp-1) 0 var(--sp-15); border-top: 0; text-align: left; }
 .re-editor { display: grid; gap: var(--sp-15); padding: var(--sp-2); border-radius: var(--r-tile); background: var(--track); }
-.re-editor__fields { display: grid; grid-template-columns: 96px minmax(0, 1.3fr) auto minmax(0, 1.4fr); gap: var(--sp-15); align-items: start; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.re-editor__fields { display: grid; grid-template-columns: 96px minmax(0, 1.3fr) minmax(0, 1.4fr); gap: var(--sp-15); align-items: start; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .re-editor .option-picker__text { white-space: nowrap; }
 .re-editor :is(.admin-input, .option-picker) { background: var(--paper); }
 .re-editor__live { margin-right: auto; color: var(--text-2); font-size: var(--fs-sm); }

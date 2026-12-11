@@ -8,7 +8,7 @@ import type { ComponentProps } from 'react'
 import { AmountInput } from '../admin/ui/AmountInput'
 import { Field } from '../admin/ui/Field'
 import { MonthInput } from '../admin/ui/MonthInput'
-import { OptionPicker } from '../admin/ui/OptionPicker'
+import { UnitSelect } from '../admin/ui/UnitSelect'
 import '../../styles/admin.css'
 
 /** A goal's form as typed: amounts as canonical text, the month as an ISO day, `fire` 'on' while the switch is on */
@@ -18,11 +18,11 @@ export type GoalFields = Record<'name' | 'target' | 'current' | 'target_date' | 
 const MONTH_CHIPS = [1, 5, 10]
 
 /** Both goal editors share the input types, month shortcuts and validation presentation. */
-export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'invalid' | 'invalidMessage' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
+export function GoalInput({ field, ...props }: Pick<ComponentProps<typeof AmountInput>, 'label' | 'value' | 'onChange' | 'autoFocus' | 'unitSelect' | 'invalid' | 'invalidMessage' | 'submitted' | 'aria-labelledby' | 'aria-describedby'> & { field: 'name' | 'target' | 'current' | 'target_date' }) {
   if (field === 'target_date') return <MonthInput {...props} chips={MONTH_CHIPS} />
   if (field !== 'name') return <AmountInput {...props} />
   const { label, value, onChange, invalid, autoFocus, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy } = props
-  return <input autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" maxLength={NAME_MAX} aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
+  return <input placeholder=" " autoFocus={autoFocus} aria-labelledby={labelledBy} aria-describedby={describedBy} className="admin-input" maxLength={NAME_MAX} aria-label={label} value={value} aria-invalid={invalid || undefined} onChange={e => onChange(e.target.value)} />
 }
 
 interface GoalFieldInputsProps {
@@ -38,11 +38,11 @@ interface GoalFieldInputsProps {
   submitted: boolean
 }
 
-/** The goal's fields: name, target, saved, currency, the month with «In 1 / 5 / 10 years», and the independence switch. */
+/** The goal's fields: name, target with its currency in the same box, saved, the month with «In 1 / 5 / 10 years», and the independence switch. */
 export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, focusSaved = false, submitted }: GoalFieldInputsProps) {
   const { t } = useTranslation()
   const unit = data.currency || undefined
-  const options = (currencies.includes(data.currency) || !data.currency ? currencies : [...currencies, data.currency]).map(c => ({ value: c, label: c }))
+  const options = currencies.includes(data.currency) || !data.currency ? currencies : [...currencies, data.currency]
   return (
     <>
       <div className="gl-form__grid">
@@ -51,16 +51,12 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
             <GoalInput field="name" label={t('goalsPage.form.name')} value={data.name} autoFocus={!focusSaved} invalid={submitted && !data.name.trim()} onChange={name => setData({ name })} />
           </Field>
         </div>
-        <Field label={t('goalsPage.form.target')} unit={unit} error={submitted && !data.target.trim() ? t('goalsPage.form.needAmount') : undefined}>
-          <GoalInput field="target" label={t('goalsPage.form.target')} value={data.target} onChange={v => setData({ target: v })} submitted={submitted} invalid={submitted && !data.target.trim()} />
+        <Field label={t('goalsPage.form.target')} error={submitted && !data.target.trim() ? t('goalsPage.form.needAmount') : undefined}>
+          <GoalInput field="target" label={t('goalsPage.form.target')} value={data.target} onChange={v => setData({ target: v })} submitted={submitted} invalid={submitted && !data.target.trim()}
+            unitSelect={<UnitSelect label={t('goalsPage.form.currency')} options={options} value={data.currency} onChange={v => setData({ currency: v })} />} />
         </Field>
         <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(new Date().toISOString().slice(0, 10)) })}>
           <GoalInput field="current" label={t('goalsPage.form.current')} value={data.current} onChange={v => setData({ current: v })} autoFocus={focusSaved} submitted={submitted} />
-        </Field>
-      </div>
-      <div className="gl-form__grid">
-        <Field label={t('goalsPage.form.currency')} group>
-          <OptionPicker options={options} value={data.currency} onChange={v => setData({ currency: v })} />
         </Field>
         <div className="gl-form__wide">
           <Field label={t('goalsPage.form.month')} hint={wasMonth ? t('goalsPage.form.monthWas', { month: fmtMonthNumeric(wasMonth) }) : undefined}>

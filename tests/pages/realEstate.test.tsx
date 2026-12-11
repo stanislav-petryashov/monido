@@ -235,7 +235,7 @@ describe('Real estate: the valuations and the editor', () => {
     expect(screen.getByRole('textbox', { name: 'Year' })).toHaveValue('2026')
     const value = screen.getByRole('textbox', { name: 'Value (USD)' })
     expect(value).toHaveAttribute('placeholder', '568,000')
-    expect(within(screen.getByRole('radiogroup', { name: 'Currency' })).getByRole('radio', { name: 'USD' })).toBeChecked()
+    expect(screen.getByRole('combobox', { name: 'Currency' })).toHaveValue('USD')
     expect(screen.getByText('the last valuation, 2025: $568,000')).toBeInTheDocument()
     typeText(value, '585000')
     expect(screen.getByText('vs the 2025 valuation: +$17,000 +3%; since purchase +$65,000')).toBeInTheDocument()

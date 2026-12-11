@@ -15,6 +15,8 @@ import { AmountInput } from '../../pages/admin/ui/AmountInput'
 import { NumberInput } from '../../pages/admin/ui/NumberInput'
 import { Field } from '../../pages/admin/ui/Field'
 import { resolveColor } from '../../lib/chartColors'
+// the unit suffix and the horizon's segments are styled there
+import '../../styles/admin.css'
 
 const FIELDS = ['starting', 'income', 'expense', 'reserve', 'goalContribution', 'incomeLossPct', 'lossMonths', 'expenseIncreasePct', 'purchase', 'purchaseMonth'] as const
 /** A new month or currency starts a new draft: numeric assumptions cannot leak between currencies. */
@@ -42,7 +44,7 @@ function ForecastDraft({ snapshot }: { snapshot: FinanceSnapshot }) {
     const max = key === 'incomeLossPct' ? 100 : key === 'lossMonths' ? 12 : key === 'purchaseMonth' ? horizon : key === 'expenseIncreasePct' ? 300 : Infinity
     const value = fields[key].trim() === '' ? null : Number(fields[key])
     const invalid = value !== null && (value > max || (key === 'purchaseMonth' && value < 1))
-    return <Field variant="comfortable" key={key} label={label}>{money
+    return <Field key={key} label={label}>{money
       ? <AmountInput label={label} unit={snapshot.baseCurrency} value={fields[key]} onChange={onChange} />
       : <NumberInput label={label} value={fields[key]} onChange={onChange} decimals={key === 'lossMonths' || key === 'purchaseMonth' ? 0 : 2} invalid={invalid} invalidMessage={t('financialQuestions.forecast.invalidInputs')} />}</Field>
   }
@@ -57,7 +59,7 @@ function ForecastDraft({ snapshot }: { snapshot: FinanceSnapshot }) {
     <Disclosure variant="inline" initiallyOpen title={t('financialQuestions.forecast.settings')}>
       <div className="financial-controls">
         {FIELDS.slice(0, 5).map(renderField)}
-        <Field variant="comfortable" label={t('financialQuestions.forecast.horizon')} group>
+        <Field label={t('financialQuestions.forecast.horizon')} group>
           <OptionPicker options={([3, 6, 12] as const).map(n => ({ value: String(n), label: t('financialQuestions.months', { count: n }) }))}
             value={String(horizon)} onChange={v => setHorizon(Number(v) as 3 | 6 | 12)} />
         </Field>

@@ -7,7 +7,7 @@ import { AmountInput } from '../../../pages/admin/ui/AmountInput'
 import { DateInput } from '../../../pages/admin/ui/DateInput'
 import { Field } from '../../../pages/admin/ui/Field'
 import { FormDialog } from '../../../pages/admin/ui/FormDialog'
-import { CurrencyField, OwnerField } from './fields'
+import { CurrencyUnit, OwnerField } from './fields'
 
 type Fields = Record<string, string>
 
@@ -65,10 +65,10 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
       <div className="re-form__pair">
         <Field label={t('modules.real_estate.field.purchase_date')}><DateInput submitted={submitted} requiredMessage={t('modules.real_estate.dateRequired')} label={t('modules.real_estate.field.purchase_date')} value={data['purchase_date'] ?? ''} onChange={set('purchase_date')} /></Field>
         <Field label={t('modules.real_estate.field.purchase_price')}>
-          <AmountInput errorLine submitted={submitted} invalid={submitted && parseAmount(data['purchase_price'] ?? '').value === null} invalidMessage={data['purchase_price'] ? t('data.common.notNumber') : t('modules.real_estate.priceRequired')} label={t('modules.real_estate.field.purchase_price')} unit={currency || undefined} value={data['purchase_price'] ?? ''} onChange={set('purchase_price')} />
+          <AmountInput errorLine submitted={submitted} invalid={submitted && parseAmount(data['purchase_price'] ?? '').value === null} invalidMessage={data['purchase_price'] ? t('data.common.notNumber') : t('modules.real_estate.priceRequired')} label={t('modules.real_estate.field.purchase_price')} unit={currency || undefined} value={data['purchase_price'] ?? ''} onChange={set('purchase_price')}
+            unitSelect={<CurrencyUnit label={t('modules.real_estate.field.purchase_currency')} value={currency} currencies={currencies} onChange={set('purchase_currency')} />} />
         </Field>
       </div>
-      <CurrencyField label={t('modules.real_estate.field.purchase_currency')} value={currency} currencies={currencies} onChange={set('purchase_currency')} />
       <p className="re-form__section">{t('modules.real_estate.firstValuation')}</p>
       <div className="re-form__pair">
         <Field label={t('modules.real_estate.field.valuation_year')}>{input(year)}</Field>

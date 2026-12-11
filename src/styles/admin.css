@@ -62,11 +62,6 @@
 .field__error { display: block; color: var(--error-text); font-size: var(--fs-sm); }
 /* MonthInput: "In 1 year", "In 5 years" under the field, the 32px buttons of a table row anywhere */
 .month-chips { display: flex; flex-wrap: wrap; gap: var(--sp-05); margin-top: var(--sp-05); }
-/* TermInput: the number with the years / months switch beside it, then the term in the other unit and any error */
-.term-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-1); min-width: 0; }
-.term-input > .option-picker { grid-area: 1 / 2; }
-.term-input > :not(:first-child, .option-picker) { grid-column: 1 / -1; }
-.term-input > .field__hint { margin-top: 0; }
 /* A check of a typed value under its field ("0.12%: did you mean 12%?"): an assessment, never an obstacle */
 .field__check { color: var(--warning-text); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--sp-2); min-inline-size: 0; }
@@ -356,10 +351,10 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 @media (max-width: 640px) { .close-table__panel > td { padding: 0; } }
 
 /* ── Records → Breakdown by category ── */
-/* A line of the month totals window: the category (the rest of the width, enough for "Loan payments"), the amount, the currency, the remove button */
-.spending-line { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem 6rem auto; gap: var(--sp-1); align-items: start; }
-/* the button skips the caption's line, like a button in a row of fields */
-.spending-line > .icon-btn { margin-top: calc(var(--fs-sm) * 1.47 + var(--sp-1)); color: var(--text-3); }
+/* A line of the month totals window: the category (enough for "Loan payments"), the amount with its currency, the remove button */
+.spending-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--sp-1); align-items: start; }
+/* the button sits at the middle of the 58px field beside it */
+.spending-line > .icon-btn { margin-top: var(--sp-1); color: var(--text-3); }
 /* the breakdown table sits in the narrow column beside its caption: the month cell wraps its "not closed" note, the account may wrap and the cells are snug, so the amounts and the menu stay on screen */
 @media (min-width: 641px) {
   .admin-table.spending-table td:first-child { white-space: normal; }
@@ -367,8 +362,8 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
   .admin-table.spending-table th, .admin-table.spending-table td { padding-inline: var(--sp-1); }
 }
 @media (max-width: 640px) {
-  /* the category on a row of its own; the amount and the currency share the next, the remove button after them */
-  .spending-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  /* the category on a row of its own; the amount on the next, the remove button after it */
+  .spending-line { grid-template-columns: minmax(0, 1fr) auto; }
   .spending-line > .field:first-child { grid-column: 1 / -1; }
   /* the tables stack a row's cells, the menu on the right, instead of scrolling the totals out of sight */
   .spending-table thead { display: none; }
@@ -397,6 +392,8 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .option-picker__input:checked + .option-picker__text { background: var(--paper); color: var(--text-1); }
 .option-picker__input:focus-visible + .option-picker__text { outline: 2px solid var(--primary); }
 .option-picker__input:disabled + .option-picker__text { opacity: 0.5; cursor: default; }
+/* a group of segments whose caption is hidden is a box of the field's height, so a row of fields and segments is level */
+.field > .sr-only + .option-picker { min-height: 58px; }
 /* Account selectors retain their native button and current-record semantics. */
 /* More air around financial entry forms, without moving controls out of their form. */
 .close-table td { padding-block: var(--sp-2); }

@@ -113,7 +113,7 @@ describe('the editor in place', () => {
     const { api } = render()
     fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))
     await screen.findByRole('textbox', { name: /^Already saved/ })
-    fireEvent.click(await within(form()).findByRole('radio', { name: 'EUR' }))
+    fireEvent.change(await within(form()).findByRole('combobox', { name: 'Currency' }), { target: { value: 'EUR' } })
     expect(preview()).toHaveTextContent('EUR has no rate: what changes in the plan cannot be computed. You can still save.')
     fireEvent.submit(form())
     await waitFor(() => expect(sent(api, WRITES)[0]).toMatchObject({ method: 'PUT', body: { currency: 'EUR' } }))

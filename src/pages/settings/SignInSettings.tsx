@@ -135,7 +135,7 @@ function BotCard({ view, write, hideHeading = false }: { view: AuthSettingsView;
       {bot.source === null ? (
         <form className="form-stack" onSubmit={e => void connect(e)}>
           <p className="note note--help">{t('users.signIn.bot.none')}</p>
-          <TokenField inset value={token} onChange={setToken} />
+          <TokenField value={token} onChange={setToken} />
           <div className="form-actions form-actions--start">
             <button type="submit" className="btn btn--primary" disabled={checking}>{t('users.signIn.bot.check')}</button>
           </div>
@@ -224,7 +224,7 @@ function ModePicker({ view, write }: { view: AuthSettingsView; write: AdminWrite
   const close = () => setChoice(view.mode)
   return (
     <>
-      <Field variant="inset" label={t('users.signIn.choose')}>
+      <Field label={t('users.signIn.choose')}>
         <Select value={choice} disabled={view.locked || view.mode === 'none'} onChange={e => setChoice(e.target.value as AuthSettingsView['mode'])}>
           {view.mode === 'none' && <option value="none">{t('users.signIn.options.none')}</option>}
           {SIGN_IN_MODES.map(mode => <option key={mode} value={mode}>{t(`users.signIn.options.${mode}`)}</option>)}
