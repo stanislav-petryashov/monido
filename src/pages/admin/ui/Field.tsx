@@ -14,7 +14,7 @@ type Control = ReactElement<{ 'aria-describedby'?: string, 'aria-labelledby'?: s
  * goes under the control and is read with it through aria-describedby — not in a placeholder, which vanishes as one types.
  * `group` — the control is an OptionPicker (a group of radios): it is not inside a <label>, which would pass a click on the
  * caption to the first option; the caption names the group through aria-labelledby and stays above it; `hideLabel` leaves it to a screen reader only, for
- * options that explain themselves (a loan's type).
+ * options that explain themselves (a loan's type; an account's owner, currency and type).
  */
 interface FieldProps {
   label: string
