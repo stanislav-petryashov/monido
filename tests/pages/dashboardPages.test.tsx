@@ -89,7 +89,7 @@ describe('CashFlow spending by category', () => {
   const card = () => within(screen.getByRole('region', { name: 'Where the money went' }))
 
   it('shows the categories by kind and what is not split; no mandatory line (its 3 months are the cushion\'s rule, not this page\'s usual)', () => {
-    renderPage(<CashFlow />, spending({ perMonthBase: 2400, source: 'categories', months: 3, updatedAt: null }))
+    renderPage(<CashFlow />, spending({ perMonthBase: 2400, months: 3 }))
     expect(card().getByText('$3,809')).toBeInTheDocument()
     expect(card().getByRole('button', { name: /^Housing/ })).toHaveTextContent('$2,400')
     // the reserved category is titled by its translation key, not by the stored name

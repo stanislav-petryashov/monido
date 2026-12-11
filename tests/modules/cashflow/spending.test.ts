@@ -103,18 +103,14 @@ describe('spending months and sources', () => {
     const food = await category('Food')
     await records('PUT', `/api/spending/months/${MONTH}/A`, { items: [{ categoryId: food, amount: 1, currency: 'USD' }] })
     await records('PUT', `/api/spending/months/${MONTH}/A`, { items: [{ categoryId: food, amount: 2, currency: 'USD' }] })
-    await records('PUT', '/api/spending/manual', { amount: 900, currency: 'USD' })
-    await records('PUT', '/api/spending/manual', { amount: 950, currency: 'USD' })
     await records('PATCH', `/api/spending/categories/${food}`, { name: 'Groceries' })
     await records('DELETE', `/api/spending/months/${MONTH}/A`)
-    await records('DELETE', '/api/spending/manual')
     expect(logOf(db, 'spending_categories')).toEqual([
       { actor: 'family', op: 'insert', row_id: food }, { actor: 'family', op: 'update', row_id: food },
     ])
     expect(logOf(db, 'category_spending').map(e => [e.actor, e.op])).toEqual([
       ['family', 'insert'], ['family', 'delete'], ['family', 'insert'], ['family', 'delete'],
     ])
-    expect(logOf(db, 'manual_mandatory_spending').map(e => e.op)).toEqual(['insert', 'update', 'delete'])
     const last = db.sqlite.prepare("SELECT before_json, after_json FROM change_log WHERE table_name = 'category_spending' AND op = 'insert' ORDER BY id").all() as { before_json: string | null; after_json: string }[]
     expect(JSON.parse(last[1].after_json)).toMatchObject({ amount: 2, currency: 'USD', source: 'A', date: `${MONTH}-01` })
   })
@@ -131,8 +127,6 @@ describe('spending months and sources', () => {
       ['DELETE', '/api/spending/categories/1'],
       ['PUT', `/api/spending/months/${MONTH}/A`, { items: [] }],
       ['DELETE', `/api/spending/months/${MONTH}/A`],
-      ['PUT', '/api/spending/manual', { amount: 1, currency: 'USD' }],
-      ['DELETE', '/api/spending/manual'],
     ] as const) {
       const res = await call(method, path, body, anna)
       expect([method, path, res.status, ((await res.json()) as { error: { code: string } }).error.code]).toEqual([method, path, 403, 'no_right_edit'])
@@ -303,26 +297,6 @@ describe('spending categories', () => {
     expect(await failure('POST', '/api/spending/categories', { name: 'Tab\there', kind: 'optional' })).toEqual([400, 'invalid_name'])
     expect(await failure('POST', '/api/spending/categories', { name: 'Zero\u200Bwidth', kind: 'optional' })).toEqual([400, 'invalid_name'])
     expect(await failure('PATCH', `/api/spending/categories/${food}`, { name: 'Flip\u202Eed' })).toEqual([400, 'invalid_name'])
-  })
-})
-
-describe('the manual mandatory amount', () => {
-  it('is stored with the server time and cleared by DELETE', async () => {
-    const { records, failure } = setup()
-    expect((await records('GET', '/api/spending')).manual).toBeNull()
-    const before = Date.now()
-    const saved = await records('PUT', '/api/spending/manual', { amount: 1800, currency: 'EUR' })
-    expect(saved.manual).toMatchObject({ amount: 1800, currency: 'EUR' })
-    expect(Date.parse(saved.manual!.updated_at)).toBeGreaterThanOrEqual(before)
-    expect(Date.parse(saved.manual!.updated_at)).toBeLessThanOrEqual(Date.now())
-    const replaced = await records('PUT', '/api/spending/manual', { amount: 2000, currency: 'USD', updated_at: '1999-01-01T00:00:00.000Z' })
-    expect(replaced.manual).toMatchObject({ amount: 2000, currency: 'USD' })
-    expect(replaced.manual!.updated_at).not.toBe('1999-01-01T00:00:00.000Z')
-    expect(await failure('PUT', '/api/spending/manual', { amount: -5, currency: 'USD' })).toEqual([400, 'invalid_amount'])
-    expect(await failure('PUT', '/api/spending/manual', { amount: 5, currency: 'XXX' })).toEqual([400, 'unknown_currency'])
-    expect((await records('DELETE', '/api/spending/manual')).manual).toBeNull()
-    // clearing what is not there is fine and writes no journal entry
-    expect((await records('DELETE', '/api/spending/manual')).manual).toBeNull()
   })
 })
 

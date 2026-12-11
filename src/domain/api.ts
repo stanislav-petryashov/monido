@@ -6,7 +6,7 @@ import type { AccountInfo, DraftLoanPayment, DraftRow, FlowHints, MonthDraft, dr
 import type { CatchUpRow } from './catchUp'
 import type { ReminderSettings, Schedule } from '../modules/reminders/domain'
 import type { Language } from '../i18n/languages'
-import type { ManualMandatory, SpendingCategory } from './types'
+import type { SpendingCategory } from './types'
 import type { Scenario } from './advisor'
 import type { Evaluation } from './advisorImpact'
 import type { NumberChange, ProposalStatus, ScenarioChange, Verdict, VoteValue } from './proposals'
@@ -194,7 +194,6 @@ export interface SpendingRecords {
   }[]
   /** `items` — the stored lines of the source's month (the screen edits them); `totals` — their sum per currency */
   sources: { month: string; source: string; totals: { currency: string; amount: number }[]; items: { categoryId: number; amount: number; currency: string }[] }[]
-  manual: ManualMandatory | null
 }
 
 // --- Advisor ------------------------------------------------------------------------------------------------------

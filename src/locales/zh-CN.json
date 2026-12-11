@@ -488,7 +488,6 @@
     "orphan_lines": "{{month, month}}：{{count}}条按分类的明细行属于本月没有收入和支出的账户；它们不计入",
     "fx_unknown_currency": "没有{{currency}}的汇率：“{{name}}”不计入合计",
     "fx_unknown_currency_loan_payments": "没有{{currency}}的汇率：贷款还款不计入按分类的支出",
-    "fx_unknown_currency_mandatory_spending": "没有{{currency}}的汇率：你录入的必要支出不计入",
     "fx_fallback": "没有{{date}}的{{currency}}汇率；已使用{{used}}的汇率",
     "loan_balance_differs": "“{{name}}”：银行显示{{date}}剩余{{bank, amount}} {{currency}}，还款计划为{{scheduled, amount}} {{currency}}；相差{{diff, amount}}，超出允许的{{tolerance, amount}}。可能缺少一笔提前还款或银行重新计算",
     "fx_unknown_currency_inflation": "{{currency}} 无需提供汇率：无法计算扣除通胀后的实际增长率"
@@ -966,14 +965,7 @@
           "deleteText": "此来源在该月的所有明细行都将被移除。"
         },
         "manual": {
-          "title": "每月基础支出",
-          "text": "当截至最近一个已结算月份的最近三个自然月中没有必要支出分类金额时，用于财务计算的估计值。它不会在你的记录中增加支出。请输入不含贷款还款的生活费用；贷款单独计算。",
-          "amount": "金额",
-          "updated": "更新于{{date}}",
-          "none": "未录入",
-          "saved": "金额已保存",
-          "cleared": "金额已清除",
-          "clear": "清除"
+          "amount": "金额"
         },
         "defaults": {
           "housing": "住房",

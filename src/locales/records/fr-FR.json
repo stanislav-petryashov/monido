@@ -765,16 +765,11 @@
       "accountCurrencies": "Devises des comptes",
       "addCurrency": "Ajouter une devise",
       "trackOff": "Clôturer les mois avec les soldes seulement. Les revenus et dépenses déjà saisis sont conservés.",
-      "baselineHelp": "Dépenses courantes hors mensualités de crédit.",
-      "baselineMissing": "Les calculs utilisent l’historique des dépenses quand il est disponible.",
-      "fallback": "Quand ce montant est utilisé",
-      "fallbackText": "C’est une valeur de repli pour les calculs, pas une écriture de dépense. Elle sert quand les catégories obligatoires n’ont aucun montant dans les trois mois civils précédant le dernier mois clôturé. Les mensualités de crédit sont comptées séparément.",
       "inflationHint": "Pour calculer la croissance réelle du patrimoine.",
       "inflationHelp": "Choisissez la devise des dépenses courantes.",
       "imf": "Données du FMI",
       "inflationMissing": "La croissance réelle du patrimoine n’est pas calculée.",
       "forTotals": "pour les totaux",
-      "baselineMissingTitle": "Les dépenses de base ne sont pas définies",
       "inflationMissingTitle": "L’inflation n’est pas définie"
     },
     "history": {

@@ -29,7 +29,7 @@ export type ApiMock = Mock<Fetch> & { answer: (more: Answers) => ApiMock }
  * Returns the fetch mock so a test can check which requests went out (`sent`).
  */
 /** GET /api/spending with nothing in it: the Breakdown query, which the Accounts screen's categories read too */
-export const NO_SPENDING = { categories: [], accounts: [], sources: [], manual: null }
+export const NO_SPENDING = { categories: [], accounts: [], sources: [] }
 
 export function stubApi(tables: TableRows = {}, { answer = {} }: { answer?: Answers } = {}): ApiMock {
   let settings = { language: 'en-US', currency: 'USD', trackFlows: true }

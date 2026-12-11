@@ -7,7 +7,7 @@ import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCas
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
 import { openMonths, type AccountClosure } from './monthClose'
 import { convert, convertRounded, round2 } from './fx'
-import { categorisedMonths, mandatoryMonths, mandatorySpending } from './spending'
+import { categorisedMonths, mandatorySpending } from './spending'
 import {
   ANNUAL_RETURN, allocateGoals, expectedReturn, fireReturnRange, unknownSavingsPlan, computeCagr, computeCoastFire, fireValues, isFireGoal,
   monthsUntil, realReturn, requiredCagr,
@@ -54,7 +54,6 @@ export function requiredRateCurrencies(rows: FinanceRows): string[] {
   for (const c of rows.cashflow) codes.add(c.currency)
   for (const p of rows.loanPayments) codes.add(p.currency)
   for (const s of rows.categorySpending) codes.add(s.currency)
-  if (rows.manualMandatory) codes.add(rows.manualMandatory.currency)
   for (const r of rows.realEstate) { codes.add(r.currency); codes.add(r.purchase_currency) }
   for (const l of rows.loans) codes.add(l.currency)
   for (const g of rows.goals) codes.add(g.currency)
@@ -108,7 +107,7 @@ export interface SnapshotInputs {
  * and count again once tracking is back on. Every flow figure then shows its "no data" state, not a zero.
  */
 function withoutFlows(rows: FinanceRows): FinanceRows {
-  return { ...rows, cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null }
+  return { ...rows, cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [] }
 }
 
 /** context: the name is not a title (the reserved category, the manual amount) — the client words it by the context, not by `name` */
@@ -383,8 +382,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   // Goals, FIRE and `rates` use today's rate; it is looked up only when needed, so a USD snapshot
   // whose goals are all in USD does not warn about a fallback rate for today.
   const todayDate = isoDate(today)
-  const manualNeedsRate = !!rows.manualMandatory && rows.manualMandatory.currency !== base
-  const todayRates = rows.goals.some(g => g.currency !== base) || base !== 'USD' || manualNeedsRate ? rateAt(todayDate) : {}
+  const todayRates = rows.goals.some(g => g.currency !== base) || base !== 'USD' ? rateAt(todayDate) : {}
   const items: GoalItem[] = rows.goals.map(g => {
     const targetBase = convertRounded(g.target, g.currency, base, todayRates)
     if (targetBase === null) warn(unknownCurrency(g.currency, g.name, `goal:${g.id}`))
@@ -399,11 +397,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const plan = monthlySavings === null ? unknownSavingsPlan(planned) : planned
   const fire = fireSummary(rows.goals, todayRates, base, monthlySavings, today, history, partial, annualReturn)
 
-  const mandatory = mandatorySpending(spendingByMonth, closed, rows.manualMandatory, todayRates, base)
-  // the manual amount is the one in use (no mandatory category data) but has no rate
-  if (!mandatory && rows.manualMandatory && !mandatoryMonths(spendingByMonth, closed).length) {
-    warn(unknownCurrency(rows.manualMandatory.currency, 'mandatory_spending', 'mandatory_spending', 'mandatory_spending'))
-  }
+  const mandatory = mandatorySpending(spendingByMonth, closed)
 
   return {
     generatedAt: today.toISOString(),

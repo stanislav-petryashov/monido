@@ -40,7 +40,7 @@ describe('routeRight', () => {
     // GET /api/auth-settings checks manage in its handler
     ['GET', '/api/auth-settings'],
     // module routes check their own right (cashflow: edit on /api/spending writes)
-    ['PUT', '/api/spending/manual'], ['POST', '/api/spending/categories'],
+    ['POST', '/api/spending/categories'],
   ])('needs none: %s %s', (method, path) => {
     expect(routeRight(method, path)).toBeNull()
   })

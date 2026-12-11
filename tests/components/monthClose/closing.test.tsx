@@ -304,7 +304,7 @@ it('close sends the saved revision and keeps the visible draft when close confli
   const requests: { url: string; body: unknown }[] = []
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
-    if (url === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [], manual: null })
+    if (url === '/api/spending') return jsonResponse({ categories: [], accounts: [], sources: [] })
     if (url === '/api/month-close' && !init?.method) { reads++; return jsonResponse(ready) }
     requests.push({ url, body: JSON.parse(String(init?.body)) })
     if (url.endsWith('/draft')) return jsonResponse({ ...ready, draftRevision: 'saved-revision' })

@@ -48,7 +48,7 @@ function rowsOf(w: World): { rows: FinanceRows; rateAt: (date: string) => Rates;
   const rateAt = (date: string) => w.rates[Math.min(w.n - 1, Math.max(0, monthsBetween(w.start, monthOf(date))))]
   const payer = w.banks[0].currency
   const rows: FinanceRows = {
-    assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null, realEstate: [],
+    assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], realEstate: [],
     loans: [], earlyPayments: [], accountTransfers: [], goals: [], parameters: {}, closedMonths: window.map(month => ({ month, source: 'wizard' as const })),
     trackFlows: true, currencies: ['EUR', 'GBP', 'RUB', 'USD'], members: ['Robin'], inflationCurrency: null,
   }

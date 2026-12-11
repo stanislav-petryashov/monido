@@ -117,7 +117,7 @@ describe('get_family_overview', () => {
     expect(result.monthsOfData).toBe(12)
     expect(result.now.incomePerMonth).toBeGreaterThan(10000)
     expect(result.now.loanPaymentsPerMonth).toBeGreaterThan(0)
-    expect(result.mandatory).toMatchObject({ source: 'categories' })
+    expect(result.mandatory?.months).toBeGreaterThan(0)
     expect(result.loans.map(l => l.name).length).toBeGreaterThanOrEqual(2)
     expect(result.goals.length).toBe(3)
     expect(result.health.length).toBeGreaterThan(0)

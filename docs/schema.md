@@ -199,7 +199,7 @@ CREATE TABLE category_spending (
 
 ## `manual_mandatory_spending`
 
-The mandatory monthly spending typed by hand: at most one row (`id = 1`). The snapshot uses it, converted at today's rate, only while none of the last three calendar months up to the closed month has an amount in a `mandatory` category (a list of only optional categories does not count); `updated_at` is when it was typed (an amount older than six months is stale).
+The mandatory monthly spending once typed by hand in Settings: at most one row (`id = 1`). Nothing writes or reads it any more (the mandatory spending comes only from the `mandatory` categories); the table stays so old journal entries, backups and the wipe keep working, and goes with the next schema step.
 
 ```sql
 CREATE TABLE manual_mandatory_spending (

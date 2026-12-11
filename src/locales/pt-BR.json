@@ -506,7 +506,6 @@
     "orphan_lines": "{{month, month}}: {{count}} linhas por categoria pertencem a uma conta sem receitas e despesas neste mês; elas não são contadas",
     "fx_unknown_currency": "Sem taxa de câmbio para {{currency}}: “{{name}}” fica fora dos totais",
     "fx_unknown_currency_loan_payments": "Sem taxa de câmbio para {{currency}}: as parcelas de empréstimos ficam fora das despesas por categoria",
-    "fx_unknown_currency_mandatory_spending": "Sem taxa de câmbio para {{currency}}: as despesas obrigatórias que você informou ficam de fora",
     "fx_fallback": "Sem taxa de {{currency}} para {{date}}; foi usada a taxa de {{used}}",
     "loan_balance_differs": "“{{name}}”: o banco mostra {{bank, amount}} {{currency}} restantes em {{date}}, o cronograma {{scheduled, amount}} {{currency}}; uma diferença de {{diff, amount}}, acima da tolerância de {{tolerance, amount}}. Pode estar faltando uma amortização antecipada ou um recálculo do banco",
     "fx_unknown_currency_inflation": "Não há taxa de câmbio para {{currency}}: o crescimento real em relação à inflação não pode ser calculado"
@@ -1008,14 +1007,7 @@
           "deleteText": "Todas as linhas desta origem no mês serão removidas."
         },
         "manual": {
-          "title": "Despesas mensais básicas",
-          "text": "Uma estimativa para os cálculos financeiros quando não há valores em categorias obrigatórias nos últimos três meses do calendário até o último mês fechado. Ela não adiciona despesas aos seus registros. Informe o custo de vida sem as parcelas de empréstimos; os empréstimos são contados à parte.",
-          "amount": "Valor",
-          "updated": "Atualizado em {{date}}",
-          "none": "Não informado",
-          "saved": "Valor salvo",
-          "cleared": "Valor apagado",
-          "clear": "Apagar"
+          "amount": "Valor"
         },
         "defaults": {
           "housing": "Moradia",

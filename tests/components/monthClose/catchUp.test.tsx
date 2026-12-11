@@ -116,7 +116,7 @@ describe('the catch-up grid', () => {
     vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input)
       if (url === '/api/month-close/catch-up') return new Response(JSON.stringify({ grid: current }), { status: 200, headers: { 'content-type': 'application/json' } })
-      if (url === '/api/spending') return new Response(JSON.stringify({ categories: [], accounts: [], sources: [], manual: null }), { status: 200, headers: { 'content-type': 'application/json' } })
+      if (url === '/api/spending') return new Response(JSON.stringify({ categories: [], accounts: [], sources: [] }), { status: 200, headers: { 'content-type': 'application/json' } })
       void init
       return new Response(JSON.stringify(offered), { status: 200, headers: { 'content-type': 'application/json' } })
     })
@@ -135,7 +135,7 @@ describe('the catch-up grid', () => {
     vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
       const url = String(input)
       if (url === '/api/month-close/catch-up') return new Response(JSON.stringify({ error: 'boom' }), { status: 500, headers: { 'content-type': 'application/json' } })
-      if (url === '/api/spending') return new Response(JSON.stringify({ categories: [], accounts: [], sources: [], manual: null }), { status: 200, headers: { 'content-type': 'application/json' } })
+      if (url === '/api/spending') return new Response(JSON.stringify({ categories: [], accounts: [], sources: [] }), { status: 200, headers: { 'content-type': 'application/json' } })
       return new Response(JSON.stringify(offered), { status: 200, headers: { 'content-type': 'application/json' } })
     })
     renderScreen()
@@ -152,7 +152,7 @@ describe('the catch-up grid', () => {
       const url = String(input)
       const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
       if (url === '/api/month-close/catch-up') return init?.method === 'POST' ? json({ error: { code: 'draft_conflict' } }, 409) : json({ grid })
-      if (url === '/api/spending') return json({ categories: [], accounts: [], sources: [], manual: null })
+      if (url === '/api/spending') return json({ categories: [], accounts: [], sources: [] })
       return json(offered)
     })
     renderScreen()

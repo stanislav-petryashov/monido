@@ -18,7 +18,7 @@ const rateAt: RateLookup = () => RATES
 function rows(o: Partial<FinanceRows> = {}): FinanceRows {
   const months = new Set([...(o.assets ?? []), ...(o.cashflow ?? []), ...(o.loanPayments ?? []), ...(o.categorySpending ?? [])].map(r => r.date.slice(0, 7)))
   const closedMonths = [...months].sort().map(month => ({ month, source: 'migration' as const }))
-  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], manualMandatory: null, members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
+  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
 }
 const bank = (date: string, name: string, value: number, currency = 'USD'): AssetInput =>
   ({ date, class: 'bank', name, value, currency, member: 'Robin' })
@@ -573,11 +573,11 @@ describe('spending by category', () => {
     const s = build(rows(base))
     expect(s.spending.months.map(m => m.month)).toEqual(['2031-04', '2031-05'])
     expect(s.spending.months[1]).toMatchObject({ allocatedBase: 700, totalBase: 1000, coveragePct: 70 })
-    expect(s.spending.mandatory).toEqual({ perMonthBase: 400, source: 'categories', months: 2, updatedAt: null })
+    expect(s.spending.mandatory).toEqual({ perMonthBase: 400, months: 2 })
   })
 
   it('spending is empty and mandatory null while income and expenses are not tracked', () => {
-    const s = build(rows({ ...base, manualMandatory: { amount: 900, currency: 'USD', updated_at: 't' }, trackFlows: false }))
+    const s = build(rows({ ...base, trackFlows: false }))
     expect(s.spending).toEqual({ months: [], mandatory: null })
     expect(s.income).toEqual({ months: [] })
   })
@@ -588,15 +588,8 @@ describe('spending by category', () => {
     expect(s.spending.mandatory).toMatchObject({ perMonthBase: 300, months: 1 })
   })
 
-  it('falls back to the manual amount at today’s rate', () => {
-    const s = build(rows({ ...base, categorySpending: [], manualMandatory: { amount: 7500, currency: 'RUB', updated_at: '2031-03-01' } }))
-    expect(s.spending.mandatory).toEqual({ perMonthBase: 100, source: 'manual', months: 0, updatedAt: '2031-03-01' })
-  })
-
-  it('a manual amount without a rate gives null and warns', () => {
-    const s = build(rows({ ...base, categorySpending: [], manualMandatory: { amount: 900, currency: 'GBP', updated_at: 't' } }))
-    expect(s.spending.mandatory).toBeNull()
-    expect(s.warnings.filter(w => w.code === 'fx_unknown_currency' && w.ref === 'mandatory_spending')).toHaveLength(1)
+  it('without mandatory category data there is no mandatory spending', () => {
+    expect(build(rows({ ...base, categorySpending: [] })).spending.mandatory).toBeNull()
   })
 
   it('a category amount without a rate warns with the category name', () => {
@@ -604,22 +597,20 @@ describe('spending by category', () => {
     expect(s.warnings).toContainEqual({ code: 'fx_unknown_currency', ref: 'category:2', params: { currency: 'GBP', name: 'Groceries' } })
   })
 
-  it('the reserved category and the manual amount are named by a context, not by their raw names', () => {
+  it('the reserved category is named by a context, not by its raw name', () => {
     const reserved = build(rows({ ...base, categorySpending: [spend('2031-05-01', 1, 50, 'GBP')] }))
     expect(reserved.warnings).toContainEqual({ code: 'fx_unknown_currency', ref: 'category:1', params: { currency: 'GBP', name: 'loan_payments', context: 'loan_payments' } })
-    const manual = build(rows({ ...base, categorySpending: [], manualMandatory: { amount: 900, currency: 'GBP', updated_at: 't' } }))
-    expect(manual.warnings).toContainEqual({ code: 'fx_unknown_currency', ref: 'mandatory_spending', params: { currency: 'GBP', name: 'mandatory_spending', context: 'mandatory_spending' } })
   })
 
-  it('a mandatory amount without a rate leaves no mandatory spending (nothing falls back to the manual amount)', () => {
-    const s = build(rows({ ...base, categorySpending: [spend('2031-05-01', 2, 50, 'GBP')], manualMandatory: { amount: 900, currency: 'USD', updated_at: 't' } }))
+  it('a mandatory amount without a rate leaves no mandatory spending', () => {
+    const s = build(rows({ ...base, categorySpending: [spend('2031-05-01', 2, 50, 'GBP')] }))
     expect(s.spending.mandatory).toBeNull()
   })
 
   it('asks for the rates the spending needs', () => {
-    const r = rows({ ...base, categorySpending: [spend('2031-07-01', 2, 5, 'CHF')], manualMandatory: { amount: 1, currency: 'SEK', updated_at: 't' } })
+    const r = rows({ ...base, categorySpending: [spend('2031-07-01', 2, 5, 'CHF')] })
     expect(requiredRateDates(r, TODAY)).toContain('2031-07-01')
-    expect(requiredRateCurrencies(r)).toEqual(expect.arrayContaining(['CHF', 'SEK']))
+    expect(requiredRateCurrencies(r)).toContain('CHF')
   })
 })
 
@@ -877,7 +868,7 @@ it('an inflation currency without a rate leaves real growth unknown and says so;
   const a = (date: string, value: number) => ({ date, class: 'bank', name: 'A', value, currency: 'USD', member: 'Robin' })
   const rows = {
     assets: [a('2030-08-31', 10000), a('2031-08-31', 13000)], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [],
-    manualMandatory: null, members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: { inflation_rate: 8 },
+    members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: { inflation_rate: 8 },
     closedMonths: [{ month: '2030-08', source: 'wizard' as const }, { month: '2031-08', source: 'wizard' as const }], trackFlows: false, currencies: ['USD', 'KZT'], inflationCurrency: 'KZT',
   }
   const at = (rateAt: () => Record<string, number>) => buildSnapshot({ rows: rows as never, rateAt, baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-09-10T00:00:00Z') })

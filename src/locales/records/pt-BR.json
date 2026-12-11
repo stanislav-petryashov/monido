@@ -765,16 +765,11 @@
       "accountCurrencies": "Moedas das contas",
       "addCurrency": "Adicionar uma moeda",
       "trackOff": "Fechar os meses só com saldos. Receitas e despesas informadas antes são mantidas.",
-      "baselineHelp": "Despesas do dia a dia, sem as parcelas de empréstimos.",
-      "baselineMissing": "Os cálculos usam o histórico de despesas quando disponível.",
-      "fallback": "Quando este valor é usado",
-      "fallbackText": "Este é um valor de reserva para os cálculos, não um registro de despesa. Ele é usado quando as categorias obrigatórias não têm valores nos três meses do calendário anteriores ao último mês fechado. As parcelas de empréstimos são consideradas à parte.",
       "inflationHint": "Para calcular o crescimento real do patrimônio.",
       "inflationHelp": "Escolha a moeda das despesas do dia a dia.",
       "imf": "Dados do FMI",
       "inflationMissing": "O crescimento real do patrimônio não é calculado.",
       "forTotals": "para os totais",
-      "baselineMissingTitle": "As despesas básicas não estão definidas",
       "inflationMissingTitle": "A inflação não está definida"
     },
     "history": {

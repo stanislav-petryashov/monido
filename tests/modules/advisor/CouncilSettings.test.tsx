@@ -7,7 +7,7 @@ import { jsonResponse as json } from '../../helpers/http'
 import { renderAdmin } from '../../helpers/render'
 import { pageOf, stubCouncil } from './proposalViews'
 
-const SPENDING: SpendingRecords = { categories: [], accounts: [], sources: [], manual: { amount: 1500, currency: 'EUR', updated_at: '2031-09-12T08:30:00.000Z' } }
+const SPENDING: SpendingRecords = { categories: [], accounts: [], sources: [] }
 const RIGHTS = { edit: true, vote: true, manage: true }
 
 beforeAll(() => loadLocaleChunk('advisor'))
@@ -23,7 +23,6 @@ describe('Proposal settings', () => {
     renderAdmin(<CouncilSettings />)
     await waitFor(() => expect(fetch.mock.calls.some(([url]) => url === '/api/advisor/proposals')).toBe(true))
     expect(screen.queryByRole('region', { name: 'Proposal settings' })).toBeNull()
-    expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
   })
 
   it('saves the days to decide and the reminder; with the reminder off it sends null', async () => {
@@ -101,6 +100,5 @@ describe('Proposal settings', () => {
     stubCouncil(pageOf([]), { spending: SPENDING })
     renderAdmin(<CouncilSettings />)
     await section()
-    expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
   })
 })

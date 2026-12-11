@@ -497,7 +497,6 @@
     "orphan_lines": "{{month, month}}: {{count}} Zeilen nach Kategorie gehören zu einem Konto, das in diesem Monat keine Einnahmen und Ausgaben hat; sie werden nicht gezählt",
     "fx_unknown_currency": "Kein Wechselkurs für {{currency}}: „{{name}}“ ist in den Summen nicht enthalten",
     "fx_unknown_currency_loan_payments": "Kein Wechselkurs für {{currency}}: Kreditraten sind in den Ausgaben nach Kategorie nicht enthalten",
-    "fx_unknown_currency_mandatory_spending": "Kein Wechselkurs für {{currency}}: Die eingegebenen notwendigen Ausgaben sind nicht enthalten",
     "fx_fallback": "Kein Kurs für {{currency}} zum {{date}}; der Kurs vom {{used}} wurde verwendet",
     "loan_balance_differs": "„{{name}}“: Die Bank zeigt am {{date}} eine Restschuld von {{bank, amount}} {{currency}}, der Tilgungsplan {{scheduled, amount}} {{currency}}; eine Differenz von {{diff, amount}}, mehr als die tolerierten {{tolerance, amount}}. Womöglich fehlt eine Sondertilgung oder eine Neuberechnung der Bank",
     "fx_unknown_currency_inflation": "Kein Wechselkurs für {{currency}}: Das reale Wachstum gegenüber der Inflation lässt sich nicht berechnen"
@@ -987,14 +986,7 @@
           "deleteText": "Alle Zeilen dieser Quelle für den Monat werden entfernt."
         },
         "manual": {
-          "title": "Monatliche Grundausgaben",
-          "text": "Ein Schätzwert für Finanzberechnungen, wenn es in den letzten drei Kalendermonaten bis zum letzten abgeschlossenen Monat keine Beträge in notwendigen Kategorien gibt. Er fügt Ihren Einträgen keine Ausgaben hinzu. Geben Sie Lebenshaltungskosten ohne Kreditraten ein; Kredite werden separat gezählt.",
-          "amount": "Betrag",
-          "updated": "Aktualisiert am {{date}}",
-          "none": "Nicht eingegeben",
-          "saved": "Betrag gespeichert",
-          "cleared": "Betrag gelöscht",
-          "clear": "Löschen"
+          "amount": "Betrag"
         },
         "defaults": {
           "housing": "Wohnen",

@@ -1,7 +1,7 @@
 // The server side of the Cash flow module: /api/spending* (the only write path of the spending tables).
 import { errorJson, guard, InputError, readJson, requireRight } from '../../server/http'
 import type { ServerModule } from '../server'
-import { addCategory, clearManual, deleteCategory, deleteSourceMonth, getSpending, isObject, buildMoveAccountLines, saveAccountLines, saveManual, saveSourceMonth, updateCategory } from './spending'
+import { addCategory, deleteCategory, deleteSourceMonth, getSpending, isObject, buildMoveAccountLines, saveAccountLines, saveSourceMonth, updateCategory } from './spending'
 
 const BASE = '/api/spending'
 const CATEGORY = new RegExp(`^${BASE}/categories/([^/]+)$`)
@@ -29,7 +29,7 @@ export const cashflowServer: ServerModule = {
     const monthAccount = path.match(MONTH_ACCOUNT)
     // a free source named "account" is still reachable by DELETE; PUT of that path is the account's lines
     const monthSource = path.match(MONTH_SOURCE)
-    if (path !== BASE && path !== `${BASE}/categories` && path !== `${BASE}/manual` && !category && !monthSource) return null
+    if (path !== BASE && path !== `${BASE}/categories` && !category && !monthSource) return null
     const method = request.method
     return guard(request, { tag: 'spending', conflict: 'category_exists' }, async () => {
       if (path === BASE && method === 'GET') return getSpending(db, new Date())
@@ -55,8 +55,6 @@ export const cashflowServer: ServerModule = {
         // the body (`base`) is optional on a delete
         return write(async () => deleteSourceMonth(db, actor, monthSource[1], decode(monthSource[2], 'invalid_source'), request.body ? await readJson(request) : undefined))
       }
-      if (path === `${BASE}/manual` && method === 'PUT') return write(async () => saveManual(db, actor, await readJson(request)))
-      if (path === `${BASE}/manual` && method === 'DELETE') return write(() => clearManual(db, actor))
       return errorJson('method_not_allowed', 405)
     })
   },

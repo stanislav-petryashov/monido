@@ -23,7 +23,7 @@ export interface KeyNumbers {
 }
 export type { GoalShift } from './goals'
 export type GapCode =
-  | 'short_history' | 'no_mandatory' | 'stale_manual' | 'low_coverage' | 'no_rate' | 'flows_not_tracked' | 'no_income' | 'no_goals'
+  | 'short_history' | 'no_mandatory' | 'low_coverage' | 'no_rate' | 'flows_not_tracked' | 'no_income' | 'no_goals'
   | 'loan_no_rate' | 'goal_no_rate' | 'no_earner' | 'unknown_goal' | 'month_no_rate' | 'liquid_unknown' | 'recent_drop'
 /** Missing or stale data and the parts of the answer it affects */
 export interface Gap { code: GapCode; params?: MsgParams; affects: readonly (keyof KeyNumbers | 'goals' | 'stress' | 'credit')[] }
@@ -55,8 +55,6 @@ export interface Impact {
 
 /** Coverage of a month's expenses by categories below this, % — the mandatory average may be understated */
 const COVERAGE_MIN_PCT = 80
-/** A manual mandatory amount older than this many months is stale */
-const MANUAL_STALE_MONTHS = 6
 /** Closed months the averages need */
 const HISTORY_MONTHS = 3
 /** The id of the goal a goal or save_up scenario adds: its GoalShift in `goals` */
@@ -175,12 +173,7 @@ function dataOnlyGaps(ctx: AdvisorContext): Gap[] {
   // income, but nobody's salary (all of it the Shared member's, or passive): no largest earner to stop
   // the earners are the recent months': judged on their income, so a recent month without a rate is not a missing salary
   if (ctx.recent.months > 0 && ctx.recent.incomePerMonth > 0 && ctx.earners.length === 0) gaps.push({ code: 'no_earner', affects: ['stress'] })
-  const m = ctx.mandatory
-  if (!m) { if (ctx.trackFlows) gaps.push({ code: 'no_mandatory', affects: MANDATORY }) }
-  else if (m.source === 'manual' && m.updatedAt
-    && monthsBetween(monthOf(m.updatedAt), monthOf(isoDate(ctx.today))) > MANUAL_STALE_MONTHS) {
-    gaps.push({ code: 'stale_manual', params: { month: monthOf(m.updatedAt) }, affects: MANDATORY })
-  }
+  if (!ctx.mandatory && ctx.trackFlows) gaps.push({ code: 'no_mandatory', affects: MANDATORY })
   const low = ctx.coverage.filter((c): c is number => c !== null && c < COVERAGE_MIN_PCT)
   if (low.length) gaps.push({ code: 'low_coverage', params: { pct: Math.min(...low) }, affects: MANDATORY })
   for (const l of ctx.rateless.loans) {

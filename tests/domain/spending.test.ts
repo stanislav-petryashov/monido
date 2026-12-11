@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { allocatedByFlow, allocationExcess, allocationSummary, categorisedMonths, mandatorySpending, steadyLines, totalsOfLines } from '../../src/domain/spending'
-import type { CashflowRowBase, CategorySpendingInput, FlowLineInput, ManualMandatory, RateLookup, SpendingCategory, Warning } from '../../src/domain/types'
+import type { CashflowRowBase, CategorySpendingInput, FlowLineInput, RateLookup, SpendingCategory, Warning } from '../../src/domain/types'
 
 const rateAt: RateLookup = () => ({ RUB: 75, EUR: 0.9 })
 const CATS: SpendingCategory[] = [
@@ -61,65 +61,42 @@ describe('categorisedMonths: free sources (expenses as before)', () => {
 
 describe('mandatorySpending', () => {
   const months = (rows: CategorySpendingInput[]) => spendingMonths(rows, CATS, [], rateAt, 'USD')
-  const manual: ManualMandatory = { amount: 900, currency: 'EUR', updated_at: '2031-03-10' }
 
   it('a loan_payment category counts toward coverage but never toward mandatory', () => {
     const rows = [spend('2031-06-01', 2, 500), spend('2031-06-01', 1, 400), spend('2031-06-01', 3, 90)]
     const [m] = spendingMonths(rows, CATS, [cf('2031-06', 1000)], rateAt, 'USD')
     expect(m.coveragePct).toBe(99)
-    expect(mandatorySpending([m], '2031-06', null, {}, 'USD')).toEqual({ perMonthBase: 500, source: 'categories', months: 1, updatedAt: null })
+    expect(mandatorySpending([m], '2031-06')).toEqual({ perMonthBase: 500, months: 1 })
   })
 
   it('mandatory averages the mandatory categories over the closed months of the last three that have data', () => {
     const m = months([spend('2031-04-01', 2, 300), spend('2031-06-01', 2, 500), spend('2031-06-01', 3, 80)])
-    expect(mandatorySpending(m, '2031-06', null, {}, 'USD')).toEqual({ perMonthBase: 400, source: 'categories', months: 2, updatedAt: null })
+    expect(mandatorySpending(m, '2031-06')).toEqual({ perMonthBase: 400, months: 2 })
   })
 
-  it('a month older than the three-month window is ignored', () => {
+  it('a month older than the three-month window is ignored; data only older than it gives null', () => {
     const m = months([spend('2031-02-01', 2, 9000), spend('2031-04-01', 2, 300), spend('2031-06-01', 2, 500)])
-    expect(mandatorySpending(m, '2031-06', null, {}, 'USD')).toMatchObject({ perMonthBase: 400, months: 2 })
-  })
-
-  it('without category data the manual amount is used at today’s rate, with its date', () => {
-    expect(mandatorySpending([], '2031-06', manual, { EUR: 0.9 }, 'USD')).toEqual({ perMonthBase: 1000, source: 'manual', months: 0, updatedAt: '2031-03-10' })
-  })
-
-  it('falls back to the manual amount when the data is all older than the window', () => {
-    const m = months([spend('2031-01-01', 2, 300)])
-    expect(mandatorySpending(m, '2031-06', manual, { EUR: 0.9 }, 'USD')).toMatchObject({ source: 'manual', perMonthBase: 1000 })
-  })
-
-  it('a manual amount in the base currency needs no rate', () => {
-    expect(mandatorySpending([], null, { amount: 700, currency: 'USD', updated_at: 't' }, {}, 'USD')).toMatchObject({ perMonthBase: 700, source: 'manual' })
-  })
-
-  it('a manual amount in a currency without a rate gives null', () => {
-    expect(mandatorySpending([], '2031-06', { ...manual, currency: 'GBP' }, { EUR: 0.9 }, 'USD')).toBeNull()
+    expect(mandatorySpending(m, '2031-06')).toMatchObject({ perMonthBase: 400, months: 2 })
+    expect(mandatorySpending(months([spend('2031-01-01', 2, 300)]), '2031-06')).toBeNull()
   })
 
   it('nothing at all gives null', () => {
-    expect(mandatorySpending([], null, null, {}, 'USD')).toBeNull()
+    expect(mandatorySpending([], null)).toBeNull()
   })
 
-  it('without a mandatory-kind amount in the window the average does not count: the manual amount is used, or nothing', () => {
+  it('without a mandatory-kind amount in the window there is no average', () => {
     const m = months([spend('2031-06-01', 3, 80), spend('2031-06-01', 1, 400)])
-    expect(mandatorySpending(m, '2031-06', manual, { EUR: 0.9 }, 'USD')).toMatchObject({ source: 'manual', perMonthBase: 1000 })
-    expect(mandatorySpending(m, '2031-06', null, {}, 'USD')).toBeNull()
+    expect(mandatorySpending(m, '2031-06')).toBeNull()
   })
 
-  it('a mandatory amount without a rate in the window gives null, not a sum without it and not the manual amount', () => {
+  it('a mandatory amount without a rate in the window gives null, not a sum without it', () => {
     const m = months([spend('2031-05-01', 2, 300), spend('2031-06-01', 4, 500, 'Bank A', 'GBP')])
-    expect(mandatorySpending(m, '2031-06', manual, { EUR: 0.9 }, 'USD')).toBeNull()
+    expect(mandatorySpending(m, '2031-06')).toBeNull()
   })
 
   it('an optional amount without a rate does not matter', () => {
     const m = months([spend('2031-06-01', 2, 300), spend('2031-06-01', 3, 50, 'Bank A', 'GBP')])
-    expect(mandatorySpending(m, '2031-06', null, {}, 'USD')).toMatchObject({ perMonthBase: 300 })
-  })
-
-  it('categories win over the manual amount', () => {
-    const m = months([spend('2031-06-01', 4, 650)])
-    expect(mandatorySpending(m, '2031-06', manual, { EUR: 0.9 }, 'USD')).toMatchObject({ perMonthBase: 650, source: 'categories' })
+    expect(mandatorySpending(m, '2031-06')).toMatchObject({ perMonthBase: 300 })
   })
 })
 
@@ -212,7 +189,7 @@ describe('categorisedMonths: account lines', () => {
     expect(months).toEqual([])
     const expense = run([line('A', 2, 300), line('A', 10, 1000)], [account('A', { active: 1000, expense: 500 })], 'expense').months
     expect(expense[0].categories.map(c => c.flow)).toEqual(['expense'])
-    expect(mandatorySpending(expense, '2031-05', null, {}, 'USD')).toMatchObject({ perMonthBase: 300 })
+    expect(mandatorySpending(expense, '2031-05')).toMatchObject({ perMonthBase: 300 })
   })
 
   it('an account without a rate gives null amounts and no excess', () => {

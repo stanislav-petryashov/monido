@@ -722,26 +722,16 @@ describe('CurrenciesBlock', () => {
   })
 })
 
-it('"Track income and expenses" saves the family parameter; off hides the baseline spending form', async () => {
+it('"Track income and expenses" saves the family parameter; off explains what that leaves out', async () => {
   const fetchMock = stubApi({ currencies: [{ rowid: 1, code: 'USD' }] })
   renderPage(<ParametersView />)
   const toggle = await screen.findByRole('switch', { name: 'Track income and expenses when closing the month' })
   expect(toggle).toHaveAttribute('aria-checked', 'true')
-  expect(await screen.findByRole('region', { name: 'Base monthly expenses' })).toBeInTheDocument()
+  expect(screen.queryByRole('textbox', { name: /^Amount/ })).toBeNull()
   fireEvent.click(toggle)
   await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([{ method: 'PUT', url: '/api/settings', body: { trackFlows: false } }]))
   await waitFor(() => expect(screen.getByRole('switch', { name: 'Track income and expenses when closing the month' })).toHaveAttribute('aria-checked', 'false'))
-  expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
-})
-
-it('shows the baseline spending form in general parameters', async () => {
-  stubApi({ currencies: [{ rowid: 1, code: 'USD' }] }, { answer: {
-    'GET /api/spending': () => jsonResponse({ categories: [], accounts: [], sources: [], manual: null }),
-  } })
-  renderPage(<ParametersView />)
-  const section = await screen.findByRole('region', { name: 'Base monthly expenses' })
-  expect(await within(section).findByRole('textbox', { name: /^Amount/ })).toBeVisible()
-  expect(section).toHaveTextContent('not an expense record')
+  expect(screen.getByText('Close months with balances only. Previously entered income and expenses are kept.')).toBeInTheDocument()
 })
 
 it('failed currencies read has persistent recovery instead of an empty catalog', async () => {

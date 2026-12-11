@@ -1,4 +1,3 @@
-import { ManualAmountBlock } from '../../../src/modules/cashflow/ManualAmount'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { FlowsScreen } from '../../../src/modules/cashflow/FlowsScreen'
 import { fmtMonth } from '../../../src/lib/formatters'
@@ -43,7 +42,6 @@ const base: SpendingRecords = {
     { month: '2031-09', source: 'Cash', totals: [{ currency: 'EUR', amount: 80 }], items: [{ categoryId: 2, amount: 80, currency: 'EUR' }] },
     { month: '2031-08', source: 'Brisaluna Card', totals: [{ currency: 'EUR', amount: 900 }], items: [{ categoryId: 2, amount: 600, currency: 'EUR' }, { categoryId: 3, amount: 300, currency: 'EUR' }] },
   ],
-  manual: { amount: 1500, currency: 'EUR', updated_at: '2031-09-12T08:30:00.000Z' },
 }
 
 /**
@@ -458,80 +456,6 @@ describe('Breakdown screen', () => {
   })
 
 
-
-  it('the embedded manual amount cancels edits and refuses unchanged or empty drafts', async () => {
-    const calls = stub()
-    renderAdmin(<ManualAmountBlock embedded />)
-    const field = await screen.findByRole('textbox', { name: /^Amount/ })
-    const save = screen.getByRole('button', { name: 'Save' })
-    expect(save).toBeDisabled()
-    fireEvent.change(field, { target: { value: '1650' } })
-    fireEvent.change(screen.getByRole('combobox', { name: 'Currency' }), { target: { value: 'USD' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(field).toHaveValue('1,500')
-    expect(screen.getByRole('combobox', { name: 'Currency' })).toHaveValue('EUR')
-    expect(save).toBeDisabled()
-    fireEvent.change(field, { target: { value: '1500.00' } })
-    expect(save).toBeDisabled()
-    fireEvent.change(field, { target: { value: '' } })
-    expect(save).toBeDisabled()
-    expect(calls).toHaveLength(0)
-  })
-
-  it('a failed manual save preserves the draft and prevents duplicate submissions', async () => {
-    const gate = deferred<Response>()
-    const fetchMock = stubApi({ currencies: [{ rowid: 1, code: 'EUR' }] }, { answer: {
-      'GET /api/settings': () => jsonResponse({ currency: 'EUR' }),
-      'GET /api/spending': () => jsonResponse(base),
-      'PUT /api/spending/manual': () => gate.promise,
-    } })
-    renderAdmin(<ManualAmountBlock />)
-    const field = await screen.findByRole('textbox', { name: /^Amount/ })
-    fireEvent.change(field, { target: { value: '1650' } })
-    const form = screen.getByRole('form', { name: 'Base monthly expenses' })
-    fireEvent.submit(form)
-    fireEvent.submit(form)
-    expect(field).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
-    await waitFor(() => expect(sent(fetchMock, 'PUT')).toHaveLength(1))
-    gate.resolve(jsonResponse({ error: 'failed save' }, 500))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled())
-    expect(field).toHaveValue('1,650')
-    expect(sent(fetchMock, 'PUT')).toHaveLength(1)
-  })
-
-  it('the manual amount shows its update date and saves through PUT /api/spending/manual', async () => {
-    const calls = stub()
-    renderAdmin(<ManualAmountBlock />); expandDisclosures()
-    expect(await screen.findByText('Updated 09/12/2031')).toBeInTheDocument()
-    const manual = screen.getByRole('region', { name: 'Base monthly expenses' })
-    expect(within(manual).getByRole('textbox', { name: /^Amount/ })).toHaveValue('1,500')
-    fireEvent.change(within(manual).getByRole('textbox', { name: /^Amount/ }), { target: { value: '1650' } })
-    fireEvent.change(within(manual).getByRole('combobox', { name: 'Currency' }), { target: { value: 'USD' } })
-    fireEvent.click(within(manual).getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/manual', method: 'PUT', body: { amount: 1650, currency: 'USD' } }]))
-    await waitFor(() => expect(within(manual).getByRole('button', { name: 'Clear' })).toBeEnabled())
-    fireEvent.click(within(manual).getByRole('button', { name: 'Clear' }))
-    await waitFor(() => expect(calls[1]).toEqual({ url: '/api/spending/manual', method: 'DELETE' }))
-  })
-
-  it('the manual amount waits for the currency lists: with nothing saved yet it never sends an empty currency', async () => {
-    let open!: () => void
-    const calls = stub({ ...base, manual: null }, undefined, new Promise<void>(resolve => { open = resolve }))
-    renderAdmin(<ManualAmountBlock />); expandDisclosures()
-    await screen.findByRole('region', { name: 'Base monthly expenses' })
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
-    open()
-    const manual = screen.getByRole('region', { name: 'Base monthly expenses' })
-    const amount = await within(manual).findByRole('textbox', { name: /^Amount/ })
-    expect(within(manual).getByRole('combobox', { name: 'Currency' })).toHaveValue('EUR')
-    fireEvent.change(amount, { target: { value: '700' } })
-    fireEvent.click(within(manual).getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/manual', method: 'PUT', body: { amount: 700, currency: 'EUR' } }]))
-    await waitFor(() => expect(calls.reads()).toBe(2))
-    await waitFor(() => expect(screen.queryByRole('form', { name: /^Break down:/ })).toBeNull())
-  })
-
   it('choosing an existing month and source loads its lines; Save sends them back with the edited one', async () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
@@ -637,7 +561,7 @@ describe('Breakdown screen', () => {
   })
 
   it('with no categories, a breakdown cannot be added and the screen says why', async () => {
-    stub({ categories: [], accounts: [], sources: [], manual: null })
+    stub({ categories: [], accounts: [], sources: [] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('Add a category first: a breakdown is entered by category')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
