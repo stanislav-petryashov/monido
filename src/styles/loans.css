@@ -31,12 +31,7 @@
 .ln-calc { margin: var(--sp-15) 0 0; color: var(--text-3); font-size: var(--fs-meta); }
 
 /* the balance chart: viewBox units, as Real estate's */
-.ln-chart__bal { fill: none; stroke: var(--chart-4); stroke-width: 2.5; stroke-linejoin: round; }
 .ln-chart__ahead { fill: none; stroke: var(--chart-4); stroke-width: 1.5; stroke-linejoin: round; opacity: .55; }
-.ln-chart__without { fill: none; stroke: var(--chart-6); stroke-width: 1.5; stroke-dasharray: 5 4; }
-.ln-chart__dot { fill: var(--chart-4); stroke: var(--paper); stroke-width: 2; }
-.ln-chart__today { stroke: var(--primary); stroke-width: 1.5; }
-.ln-chart__now { fill: var(--primary); stroke: var(--paper); stroke-width: 2; }
 .ln-chart__gap line { stroke: var(--text-2); stroke-width: 1.5; }
 .ln-key i { border-top-color: var(--chart-4); }
 .ln-key i.ln-key__ahead { border-top-width: 1.5px; opacity: .55; }

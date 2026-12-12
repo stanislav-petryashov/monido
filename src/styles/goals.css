@@ -13,11 +13,9 @@
 .gl-late { color: var(--warning-text); }
 .gl-mut { color: var(--text-3); }
 
-/* a track with one fill: progress is violet, the bullet's saving is ink */
-.gl-track { display: block; height: 4px; overflow: hidden; border-radius: var(--r-pill); background: var(--track); }
-.gl-track i { display: block; height: 100%; background: var(--primary); }
-.gl-track--bullet { height: 8px; margin-top: var(--sp-1); }
-.gl-track--bullet i { background: var(--chart-4); }
+/* the bullet under the family's saving: a track with one fill, the saving in ink */
+.gl-track { display: block; height: 8px; margin-top: var(--sp-1); overflow: hidden; border-radius: var(--r-pill); background: var(--track); }
+.gl-track i { display: block; height: 100%; background: var(--chart-4); }
 
 /* the list: sticky beside a long goal */
 .gl-list { position: sticky; top: var(--sp-2); display: grid; gap: var(--sp-05); padding: var(--sp-15); }
@@ -47,15 +45,11 @@
 .gl-tags { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-15); margin-top: var(--sp-1); padding: 0; list-style: none; }
 .gl-tag { display: inline-flex; align-items: center; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.6; }
 
-/* the KPI strip: one divided row of four cells, 2×2 below 1100px */
-
 .gl-progress { display: grid; gap: var(--sp-05); margin-top: var(--sp-2); }
 
 .gl-verdict { margin-top: var(--sp-15); color: var(--text-1); font-size: var(--fs-sm); max-width: 80ch; }
 .gl-notice { margin-top: var(--sp-2); padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--track); color: var(--text-2); font-size: var(--fs-sm); }
 .gl-calc { margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); max-width: 100ch; }
-
-/* no goals */
 
 @media (max-width: 900px) {
   .gl-split { grid-template-columns: minmax(0, 1fr); }
@@ -71,15 +65,10 @@
 .gl-card__hd { flex-wrap: wrap; margin-bottom: var(--sp-2); gap: var(--sp-1); }
 .gl-card__hd .card-hd { margin-bottom: 0; }
 .gl-card__meta { color: var(--text-3); font-size: var(--fs-sm); line-height: 1.5; }
-.gl-chart__plan { fill: none; stroke: var(--chart-4); stroke-width: 2.5; stroke-linejoin: round; }
-.gl-chart__pace { fill: none; stroke: var(--chart-6); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .gl-chart__band { fill: var(--chart-6); fill-opacity: 0.18; stroke: none; }
 .gl-chart__target { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 2 3; }
 .gl-chart__deadline { stroke: var(--text-2); stroke-width: 1; }
-.gl-chart__dot { fill: var(--chart-4); stroke: var(--paper); stroke-width: 2; }
 .gl-chart__held { fill: var(--paper); stroke: var(--chart-4); stroke-width: 2; }
-.gl-chart__today { stroke: var(--primary); stroke-width: 1.5; }
-.gl-chart__now { fill: var(--primary); stroke: var(--paper); stroke-width: 2; }
 /* the shares: the chosen goal ink, the others two greys */
 .gl-sh--sel { fill: var(--chart-4); background: var(--chart-4); }
 .gl-sh--a { fill: var(--chart-6); background: var(--chart-6); }

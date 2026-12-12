@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
-import { CSS_FILES, readCss, selectorsOnly } from '../helpers/css'
+import { classesOf, CSS_FILES, readCss } from '../helpers/css'
 import { readRepo, srcFiles } from '../helpers/repoFiles'
 
 /**
@@ -36,17 +36,20 @@ const code = [
 ].join('\n')
 const cssText = CSS_FILES.map(readCss).join('\n')
 
-/** Classes declared in CSS, with the file of the first declaration. */
+/** Classes declared in CSS, those inside `@media` and `@container` included, with the file of the first declaration. */
 function declaredClasses(): Map<string, string> {
   const found = new Map<string, string>()
   for (const file of CSS_FILES) {
-    for (const m of selectorsOnly(readCss(file)).matchAll(/\.([a-zA-Z_][\w-]*)/g)) if (!found.has(m[1])) found.set(m[1], file)
+    for (const name of classesOf(file)) if (!found.has(name)) found.set(name, file)
   }
   return found
 }
 
-/** Prefixes of classes built from a template or a concatenation: `insight--${severity}`, `'btn--' + size`. */
-const dynamicPrefixes = [...code.matchAll(/([\w-]+)\$\{\}/g)].map(m => m[1]).filter(p => p.length >= 4)
+/**
+ * Prefixes of classes built from a template or a concatenation: `insight--${severity}`, `'btn--' + size`. Only a BEM
+ * joint counts: a React key like `close-${month}` must not mark every `.close-*` class used.
+ */
+const dynamicPrefixes = [...code.matchAll(/([\w-]+(?:--|__))\$\{\}/g)].map(m => m[1])
 
 function classUsed(name: string): boolean {
   if (new RegExp(`(^|[^\\w-])${name}(?![\\w-])`).test(code)) return true

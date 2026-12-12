@@ -53,7 +53,6 @@
 .dc__dialog-body .dc__heading, .dc__dialog-body pre { width: 100%; }
 .dc__dialog-body code { overflow-wrap: anywhere; }
 .dc__dialog-body pre { margin: 0; box-sizing: border-box; max-height: 50dvh; overflow: auto; padding: var(--sp-2); background: var(--bg); border-radius: var(--r-control); font-size: var(--fs-sm); }
-.dc__dialog-body .dc__heading { width: 100%; }
 .dc__dialog-body h2 { margin: 0; }
 .dc-nav summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); }
 .dc-nav summary::after { content: ''; width: 0.45em; height: 0.45em; margin-right: var(--sp-1); border: solid var(--text-2); border-width: 0 1px 1px 0; transform: rotate(-45deg); }

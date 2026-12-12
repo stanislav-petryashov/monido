@@ -45,7 +45,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
           <div className="gl-total__m">{t(hypothetical ? 'goalsPage.whatIf.savingMeta' : 'goalsPage.list.savingMeta', { months })}</div>
           {need > 0 && (
             <>
-              <div className="gl-track gl-track--bullet" role="img" aria-label={t('goalsPage.list.bullet', { saving: fmt(saving), need: fmt(need) })}>
+              <div className="gl-track" role="img" aria-label={t('goalsPage.list.bullet', { saving: fmt(saving), need: fmt(need) })}>
                 <i style={{ width: `${Math.min(100, (saving / need) * 100)}%` }} />
               </div>
               <div className="gl-total__ends">

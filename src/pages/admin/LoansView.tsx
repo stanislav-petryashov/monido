@@ -1,5 +1,4 @@
 import { AdminReadNotice } from './ui/AdminReadNotice'
-import './journal-mobile.css'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'

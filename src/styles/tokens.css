@@ -397,8 +397,6 @@ h2 { text-wrap: balance; }
 
 /* The window with a question for Claude: what you see is what gets copied */
 .prompt-dialog { width: min(640px, calc(100vw - 2 * var(--sp-2))); font-size: var(--fs-sm); }
-/* Shared by the question window and the confirmation window: the backdrop and the title */
-
 .prompt-dialog__panel { display: flex; flex-direction: column; max-height: min(85vh, 760px); }
 .prompt-dialog__head {
   display: flex;
@@ -629,9 +627,6 @@ summary:focus-visible {
 
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
-
-/* ── State utilities ─────────────────────────────────────────────── */
-
 
 /* Login screen */
 .login { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-2); background: var(--bg); }
@@ -930,8 +925,6 @@ summary:focus-visible {
 .delta-pair { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-05); max-width: 100%; }
 .delta-pair__label { color: var(--text-3); font-size: var(--fs-sm); font-weight: 400; }
 
-/* A label in a card: what it is made of, a row note, the period */
-
 /* The page's main number (Assets): the label, the value, the changes */
 /* The words above (or beside) a figure: what the number is ("Net worth, September 2026", "Came in", "Balance") */
 .figure-label { color: var(--text-2); font-size: var(--fs-sm); }
@@ -945,10 +938,6 @@ summary:focus-visible {
 .cmp__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) 0; border-top: 1px solid var(--rule); color: var(--text-3); font-size: var(--fs-sm); }
 .cmp__row .num { color: var(--text-1); white-space: nowrap; flex-shrink: 0; margin-left: auto; }
 
-
-/* A progress bar under the list row with its caption beside it (the loan's repaid share) */
-.share { grid-column: 1 / -1; height: 4px; border-radius: var(--r-control); background: var(--track); overflow: hidden; }
-.share i { display: block; height: 100%; background: var(--secondary); }
 
 /* OwnerAvatar uses the member tint when one is assigned. */
 .lane__avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--track); color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
@@ -1012,11 +1001,6 @@ summary:focus-visible {
 .notice__text { color: var(--text-2); font-size: var(--fs-sm); min-width: 0; }
 .notice__title { display: inline; margin-right: var(--sp-1); color: var(--text-1); font-size: inherit; font-weight: 600; }
 
-/* Breakdown as a bar */
-.breakdown { display: flex; flex-direction: column; gap: var(--sp-15); }
-/* The switch of what the bar is split by: as wide as its pills, wrapping on a narrow card */
-.breakdown .pills { align-self: flex-start; flex-wrap: wrap; max-width: 100%; }
-
 /* The segmented bar: a share as whole segments on --track, the remainder fills the next one partly (goals, the main number, the Overview cards) */
 .segbar { display: flex; gap: var(--sp-05); height: 10px; }
 .segbar__seg { flex: 1; min-width: 0; border-radius: 3px; background: var(--track); overflow: hidden; }
@@ -1056,15 +1040,9 @@ summary:focus-visible {
   :root .currency-combo__option[aria-selected="true"],
   :root .option-picker__input:checked + .option-picker__text { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   :root .switch[aria-checked='true']::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
-  :root .admin-table tr.is-current,
-  :root .ln-sched tr.is-current,
-  :root .admin-table tr.is-new { outline: 2px solid Highlight; outline-offset: -2px; }
+  :root .ln-sched tr.is-current { outline: 2px solid Highlight; outline-offset: -2px; }
   .zones__seg--on::before { border-top-color: CanvasText; }
-  .share, .zones__seg, .segbar, .ring { forced-color-adjust: none; }
-  /* the setup stepper's bars (above 760px) carry done and current, so they keep system colours */
-  :root ol.setup-steps li::before { forced-color-adjust: none; background: GrayText; }
-  :root ol.setup-steps li.setup-steps__done::before { background: CanvasText; }
-  :root ol.setup-steps li[aria-current="step"]::before { background: Highlight; }
+  .zones__seg, .segbar, .ring { forced-color-adjust: none; }
   /* a text button in a hint ("Make it 12%", "Use the formula") would otherwise be drawn as plain button text */
   :root .link-button { color: LinkText; }
 }

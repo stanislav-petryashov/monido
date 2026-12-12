@@ -10,8 +10,6 @@
 .cf-period__range { min-width: 10rem; text-align: center; color: var(--text-1); font-size: var(--fs-sm); }
 .cf-period__hint { margin-left: auto; color: var(--text-3); font-size: var(--fs-meta); }
 
-/* The KPI strip: four cells in one container, a hairline between them; 2×2 on a phone */
-
 /* The band chart (BandChart.tsx): text sizes are viewBox units, a unit a CSS pixel at the measured width */
 .cfband-wrap { margin-top: var(--sp-1); }
 .cfband__grid, .cfband__zero { stroke: var(--rule); stroke-width: 1; }
@@ -96,10 +94,6 @@ button.cf-row:hover { background: var(--primary-8); }
 .cf-who { margin-top: var(--sp-2); }
 .cf-who__name { display: inline-flex; align-items: center; gap: var(--sp-1); }
 
-/* What changed in net worth: the waterfall (WaterfallSvg, its tones here: the saved ink, the rest a mid tone) beside the records */
-.asset-tone--ink { --tone: var(--chart-4); }
-.asset-tone--mid { --tone: var(--chart-6); }
-
 
 .cf-meta { line-height:1.5; }
 .cf-list .cf-group:first-child { margin-top:0; }
@@ -176,7 +170,6 @@ button.cc-row:hover { background: var(--primary-8); }
 .ch__line { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .ch__line--net { stroke: var(--text-1); }
 .ch__line--added { stroke: var(--chart-4); stroke-dasharray: 5 4; }
-.ch__dot { fill: var(--primary); stroke: var(--paper); stroke-width: 2; }
 .ch__mark { stroke: var(--text-3); stroke-width: 1; }
 .ch__note, .ch__end { fill: var(--text-1); font-size: var(--fs-sm); }
 .ch__end--muted { fill: var(--text-2); }

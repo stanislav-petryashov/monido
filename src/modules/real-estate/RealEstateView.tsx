@@ -1,6 +1,5 @@
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { AdminReadNotice } from '../../pages/admin/ui/AdminReadNotice'
-import '../../pages/admin/journal-mobile.css'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useMemo, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'

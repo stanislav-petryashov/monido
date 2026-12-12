@@ -27,8 +27,6 @@
 .td-name { font-weight: 600; }
 .admin-table td.td-muted { color: var(--text-3); }
 .td-actions { width: 56px; text-align: right; }
-.admin-table tr.is-current { background: var(--primary-8); font-weight: 600; }
-.admin-table tr.is-past td { color: var(--text-3); }
 .admin-table--fit { min-width: 0; }
 
 /* a unit sits inside the field, after the number: the input leaves room for it */
@@ -188,24 +186,6 @@
 .close-view { min-inline-size: 0; }
 /* every month closed: the undo of the last one on its own row */
 .close-head { display: flex; justify-content: flex-end; margin: var(--sp-3) 0 var(--sp-2); }
-/* the progress card: the figure, one segment per account (the brand hue for a filled one), the names still missing, what to enter */
-.close-progress { display: flex; align-items: flex-start; gap: var(--sp-15) var(--sp-4); margin-bottom: var(--sp-2); }
-.close-progress__fig { display: grid; flex: none; gap: var(--sp-05); }
-.close-progress__value { color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.1; white-space: nowrap; }
-.close-progress__body { display: grid; flex: 1 1 0; gap: var(--sp-1); min-width: 0; }
-.close-segs { display: flex; gap: var(--sp-05); height: 12px; }
-.close-seg { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: var(--bar-soft); transition: background .12s; }
-button.close-seg { cursor: pointer; }
-/* the drawn bar is 12px; the target to tap reaches a step above and below it */
-.close-seg::after { content: ''; position: absolute; inset: calc(-1 * var(--sp-1)) 0; }
-button.close-seg:hover:not(:disabled) { background: var(--bar); }
-.close-seg--on, button.close-seg--on:hover:not(:disabled) { background: var(--primary); }
-.close-seg:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.close-progress__missing, .close-progress__intro { margin: 0; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.6; }
-.close-progress__names { font-weight: 500; }
-@media (max-width: 640px) {
-  .close-progress { flex-direction: column; align-items: stretch; }
-}
 /* the table sits on the card's padding: its first and last columns reach the card's edges, the rows are hairlines, no hover band */
 :is(.close-owner, .close-loans) .close-table :is(th, td):first-child { padding-left: 0; }
 :is(.close-owner, .close-loans) .close-table :is(th, td):last-child { padding-right: 0; }
@@ -222,7 +202,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 .close-table__unfilled { color: var(--warning-text); }
 /* under a balance: a likely typo next to last month (a zero too many, a flipped sign); a warning, never a blocker */
 .close-check { color: var(--warning-text); }
-.close-why { color: var(--text-2); font-size: var(--fs-sm); }
 .close-table__account { display: flex; align-items: center; gap: var(--sp-05); color: var(--text-1); font-weight: 500; }
 /* a filled row: a check before the name, ink like the name (no coloured bar) */
 .close-table__filled { flex: none; color: var(--text-1); }
@@ -280,19 +259,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
   .close-bar__body { grid-column: 1 / -1; grid-row: 2; }
   .close-bar__totals { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-3); }
 }
-/* a phone: the figure and the text "Save draft" on one row, "Close" across under them, the save state last; above the menu bar */
-@media (max-width: 640px) {
-  .close-view .close-bar { bottom: calc(var(--bottom-bar-height) + var(--sp-1)); grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1); padding: var(--sp-15); }
-  .close-bar__fig { display: flex; align-items: baseline; gap: var(--sp-1); grid-column: 1; grid-row: 1; }
-  .close-bar__value { font-size: var(--fs-lg); }
-  .close-bar__actions { display: contents; }
-  .close-bar__save { grid-column: 2; grid-row: 1; }
-  .close-bar__reload { grid-column: 1 / -1; order: 1; }
-  .close-bar__close { grid-column: 1 / -1; order: 2; }
-  .close-bar__body { grid-column: 1 / -1; grid-row: auto; order: 3; }
-  .close-bar__totals { display: none; }
-
-}
 
 /* ── Telegram reminders ── */
 .reminder-state { color: var(--text-2); font-size: var(--fs-sm); margin: 0 0 var(--sp-15); }
@@ -310,8 +276,9 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
   .row-menu__trigger { width: 44px; height: 44px; }
   /* The ± and calendar fit the 44px field; its right padding keeps the text clear. */
   .input-btn { width: 44px; height: 44px; }
-  .input-unit--signed .admin-input, .input-unit--picker .admin-input { padding-right: calc(var(--sp-6) + var(--sp-1)); }
-  .input-unit--signed:has(.input-unit__suffix) .admin-input { padding-right: calc(var(--sp-6) + var(--sp-4) + var(--sp-1)); }
+  .input-unit--picker .admin-input { padding-right: calc(var(--sp-6) + var(--sp-1)); }
+  .input-unit--signed .admin-input { padding-right: calc(var(--sp-6) + var(--sp-2)); }
+  .input-unit--signed:has(.input-unit__suffix) .admin-input { padding-right: calc(var(--sp-6) + var(--sp-4) + var(--sp-2)); }
   .tag { height: auto; min-height: 46px; }
   .tag-list__input { height: 44px; }
   .currency-combo__option,
@@ -322,7 +289,6 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 /* ── Settings → Family and access ── */
 /* the fallback warning is a sentence: the chip grows to its lines */
 .users-fallback .chip { height: auto; padding-block: var(--sp-05); }
-/* the switch to Telegram sign-in: each condition a check or a cross in the assessment colour */
 
 /* ── An account's breakdown by category (Close month's row panel, the Records dialog) ── */
 .allocation { display: grid; gap: var(--sp-2); }
@@ -433,17 +399,10 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
 @container workspace (width < 48rem) {
   .shell__content .admin-split, .shell__content .admin-split.re-split { grid-template-columns: minmax(0, 1fr); }
 }
-.close-progress__intro, .close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
+.close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
 @media (pointer: coarse) {
   :is(.tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
-  .close-segs:has(> button) { height: 44px; overflow-x: auto; align-items: stretch; }
-  button.close-seg { flex: 1 0 44px; min-width: 44px; height: 44px; background: transparent; }
-  button.close-seg::after { inset: 0; }
-  button.close-seg::before { content: ''; position: absolute; left: 0; right: 0; top: 16px; height: 12px; border-radius: 3px; background: var(--bar-soft); }
-  button.close-seg:hover:not(:disabled) { background: transparent; }
-  button.close-seg:hover:not(:disabled)::before { background: var(--bar); }
-  button.close-seg--on::before, button.close-seg--on:hover:not(:disabled)::before { background: var(--primary); }
 }
 /* Dialogs are portaled outside workspace: let their labels determine each option's basis. */
 .form-dialog__panel { container: form / inline-size; }
@@ -452,26 +411,24 @@ button.close-seg:hover:not(:disabled) { background: var(--bar); }
   .form-dialog .option-picker__option { flex: 1 1 max-content; max-width: 100%; }
 }
 
-.close-progress__bar { width: 100%; accent-color: var(--primary); }
-
 .close-mobile-summary { display: none; }
 @media (max-width: 640px) { .close-mobile-summary { display: block; margin-top: var(--sp-3); } .close-mobile-summary .close-bar__totals { display: grid; } }
 @media (max-height: 480px) { .close-view .close-bar { position: static; } }
 
-/* Keep long account names inside their rows and progress summary. */
-.close-progress__missing, .close-progress__names, .close-table__account, .close-table__meta { min-width: 0; overflow-wrap: anywhere; }
+/* Keep long account names inside their rows. */
+.close-table__account, .close-table__meta { min-width: 0; overflow-wrap: anywhere; }
+/* a phone: the figure and the save state on one row, "Save draft" and "Close" under them, the reload across last; above the menu bar */
 @media (max-width: 640px) {
   .close-view .close-bar { bottom: var(--bottom-bar-height); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 var(--sp-1); padding: var(--sp-1); }
-  .close-bar__fig { grid-column: 1; grid-row: 1; }
+  .close-bar__fig { display: flex; align-items: baseline; gap: var(--sp-1); grid-column: 1; grid-row: 1; }
+  .close-bar__value { font-size: var(--fs-lg); }
   .close-bar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .close-bar__body { grid-column: 2; grid-row: 1; order: initial; text-align: right; }
+  .close-bar__actions { display: contents; }
+  .close-bar__body { grid-column: 2; grid-row: 1; text-align: right; }
   .close-bar__save { grid-column: 1; grid-row: 2; }
-  .close-bar__close { grid-column: 2; grid-row: 2; }
-  .close-bar__reload { grid-column: 1 / -1; grid-row: 3; }
-}
-@media (pointer: coarse) {
-  .input-unit--signed .admin-input { padding-right: calc(var(--sp-6) + var(--sp-2)); }
-  .input-unit--signed:has(.input-unit__suffix) .admin-input { padding-right: calc(var(--sp-6) + var(--sp-4) + var(--sp-2)); }
+  .close-bar__close { grid-column: 2; grid-row: 2; order: 2; }
+  .close-bar__reload { grid-column: 1 / -1; grid-row: 3; order: 1; }
+  .close-bar__totals { display: none; }
 }
 
 
