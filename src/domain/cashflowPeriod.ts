@@ -2,7 +2,7 @@
 // a closed month) and the one baseline the page compares with: "usual" — the median month of the last six closed months
 // before the period. The 3-month averages elsewhere (avg3m, historicalBudget, the cushion) are not this page's.
 import type { SpendingRecords } from './api'
-import { groupCashflow, ratelessRow, savingsRate, trend } from './cashflow'
+import { flowsByMember, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'
 import { round2 } from './fx'
 import type { CategorisedMonth } from './spending'
@@ -54,12 +54,12 @@ export function periodFlows(rows: CashflowRowBase[], months: string[]): PeriodFl
 export interface UsualMonth { months: string[]; income: number; expense: number; net: number; rate: number | null }
 
 /**
- * "Usual": the median month (income, expenses, net and the savings rate each on its own) of the last `count` closed
+ * "Usual": the median month (income, expenses, net and the savings rate each on its own) of the last USUAL_MONTHS closed
  * months before `first`, fewer at the start of history; months with a rateless row are left out. Null — none before.
  */
-export function usualMonth(rows: CashflowRowBase[], first: string, count = USUAL_MONTHS): UsualMonth | null {
+export function usualMonth(rows: CashflowRowBase[], first: string): UsualMonth | null {
   const rateless = new Set(rows.filter(ratelessRow).map(r => r.month))
-  const before = (trend(rows.filter(r => r.month < first && !rateless.has(r.month))) as MonthTotals[]).slice(-count)
+  const before = (trend(rows.filter(r => r.month < first && !rateless.has(r.month))) as MonthTotals[]).slice(-USUAL_MONTHS)
   if (!before.length) return null
   const med = (pick: (m: (typeof before)[number]) => number) => round2(median(before.map(pick))!)
   const rates = before.map(m => savingsRate(m.income, m.expense)).filter((r): r is number => r !== null)
@@ -97,15 +97,12 @@ export interface CategoryPeriod {
   usualMonths: number
 }
 
-/** Months with at least one category line: a month the screen never split is not a month of zeros */
-const withData = (source: CategorisedMonth[]) => source.filter(m => m.categories.length > 0)
-
 /**
- * One direction's categories over the period against usual. A month need not be fully split: a category's usual reads
- * the months where it has a line, so a month with an unallocated remainder still compares.
+ * One direction's categories over the period against usual (`data`: categorisedMonths, so only months with a category
+ * line; a month the screen never split is not a month of zeros). A month need not be fully split: a category's usual
+ * reads the months where it has a line, so a month with an unallocated remainder still compares.
  */
-export function categoryUsual(source: CategorisedMonth[], months: string[]): CategoryPeriod {
-  const data = withData(source)
+export function categoryUsual(data: CategorisedMonth[], months: string[]): CategoryPeriod {
   const have = data.filter(m => months.includes(m.month))
   const from = months[0]
   const prior = from === undefined ? [] : data.filter(m => m.month < from).slice(-USUAL_MONTHS)
@@ -135,7 +132,7 @@ export function categoryUsual(source: CategorisedMonth[], months: string[]): Cat
 /** One category month by month since categories began (0 in a month with data but no line) and its largest month */
 export function categorySeries(source: CategorisedMonth[], id: number): { months: { month: string; value: number | null }[]; top: { month: string; value: number } | null } {
   // a line without a rate: that month's amount is unknown (null), not 0
-  const months = withData(source).map(m => {
+  const months = source.map(m => {
     const c = m.categories.find(x => x.categoryId === id)
     return { month: m.month, value: c ? (c.amountBase === null ? null : round2(c.amountBase)) : 0 }
   })
@@ -157,7 +154,7 @@ export function categorySources(records: Pick<SpendingRecords, 'accounts' | 'sou
 
 /** Who brought and who spent over the period; a loan payment counts to the loan's owner; null — a row of theirs has no rate */
 export const periodMembers = (rows: CashflowRowBase[], months: string[]) =>
-  groupCashflow(rows.filter(r => months.includes(r.month)), 'member').map(g => ({ member: g.member ?? '', income: g.income, expense: g.expense }))
+  flowsByMember(rows.filter(r => months.includes(r.month)))
 
 /** A sentence of the page's finding: a translation key and its params (amounts and rates as numbers, formatted by the page) */
 export interface FindingPart { key: string; params: Record<string, string | number> }
@@ -260,4 +257,4 @@ export const unsplitAccounts = (accounts: SpendingRecords['accounts'], month: st
   accounts.filter(a => a.month === month && !a.orphaned && (a.totals?.expense ?? 0) - a.allocated.expense > 0.005).length
 
 /** The first month with category lines of a direction; null — none */
-export const categoriesSince = (source: CategorisedMonth[]): string | null => withData(source)[0]?.month ?? null
+export const categoriesSince = (source: CategorisedMonth[]): string | null => source[0]?.month ?? null

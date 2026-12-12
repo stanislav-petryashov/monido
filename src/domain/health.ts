@@ -95,15 +95,15 @@ export function consumerDebtBase(loans: LoanBalance[]): number {
 export interface HealthInputs {
   capital: CapitalSnapshot
   month: MonthTotals | null      // the closed month
-  /** The expenses the emergency fund is counted in months of: the year's average (`avg12m`); null — none. Omitted — the month's */
-  fundExpense?: number | null
+  /** The expenses the emergency fund is counted in months of: the year's average (`avg12m`); null — none */
+  fundExpense: number | null
   /** The month's `capitalCoverage`: every bank account (the liquid money), and every balance with the loans, observed and converted */
   coverage: { liquidKnown: boolean; capitalKnown: boolean }
   /** Net worth growth over the year beyond inflation, %, in the inflation currency; null — no inflation or no year-ago point */
   realGrowthYoy: number | null
 }
 
-export function computeHealth({ capital, month, fundExpense = month?.expense ?? null, coverage, realGrowthYoy }: HealthInputs): HealthReport {
+export function computeHealth({ capital, month, fundExpense, coverage, realGrowthYoy }: HealthInputs): HealthReport {
   const income = month?.income ?? 0
   const expense = month?.expense ?? 0
   const passive = month?.passive ?? 0

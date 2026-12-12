@@ -4,7 +4,7 @@ import type { DateFormat } from './dateFormat'
 import type { AccountKey } from './accounts'
 import type { AccountInfo, DraftLoanPayment, DraftRow, FlowHints, MonthDraft, draftTotals, problemsIn } from './monthClose'
 import type { CatchUpRow } from './catchUp'
-import type { ReminderSettings, Schedule } from '../modules/reminders/domain'
+import type { ReminderSettings } from '../modules/reminders/domain'
 import type { Language } from '../i18n/languages'
 import type { SpendingCategory } from './types'
 import type { Scenario } from './advisor'
@@ -153,7 +153,7 @@ export interface AccountMonthRequest {
 
 // --- Reminders ---------------------------------------------------------------------------------------------------
 
-/** GET /api/reminders and writes to settings, link and test. */
+/** GET /api/reminders and the answer of every write under it. */
 export interface RemindersView {
   recipients: { id: string; title: string; kind: 'user' | 'group' | 'legacy'; enabled: boolean }[]
   /** Whether the bot token is set; without it the block explains how to set it up */
@@ -164,12 +164,6 @@ export interface RemindersView {
   openMonths: string[]
   next: { date: string; hour: number; minute: number } | null
 }
-
-/** POST /api/reminders/pairing returns this code; POST /api/reminders/link must return it. */
-export interface ReminderPairing { pairingToken: string }
-
-/** PUT /api/reminders — the schedule. */
-export type RemindersRequest = Schedule
 
 // --- Spending: /api/spending (the Cash flow module) ---------------------------------------------------------------
 
@@ -198,7 +192,7 @@ export interface SpendingRecords {
 
 // --- Advisor ------------------------------------------------------------------------------------------------------
 
-/** A tool of the advisor as /api/advisor/tools lists it; `inputSchema` is JSON Schema, `readOnly` — it writes nothing. */
+/** A tool of the advisor as the MCP server lists it; `inputSchema` is JSON Schema, `readOnly` — it writes nothing. */
 export interface AdvisorToolInfo {
   name: string
   description: string

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { balanceFromSchedule, balanceToday, balanceTolerance, owedOn, earlyPaymentPreview, earlyPaymentsEffect, loansTotals, computeSchedule, loanBalanceDrift, currentPaymentIndex, earlyPaymentConflict, isPaymentDay, isScheduleDone, lateEarlyPayment, payoffDate, repayOrInvest, scheduledPaymentIn, summariseSchedule, type LoanEarlyPayment } from '../../src/domain/loans'
+import { balanceFromSchedule, balanceToday, balanceTolerance, owedOn, earlyPaymentPreview, earlyPaymentsEffect, loansTotals, computeSchedule, loanBalanceDrift, currentPaymentIndex, earlyPaymentConflict, isPaymentDay, isScheduleDone, lateEarlyPayment, payoffDate, repaidShare, repayOrInvest, scheduledPaymentIn, summariseSchedule, type LoanEarlyPayment } from '../../src/domain/loans'
 import { round2 } from '../../src/domain/fx'
 import { monthsBetween } from '../../src/domain/dates'
 import { earlyPaymentRow as makeEP, loanRow as makeLoan } from '../helpers/rows'
@@ -506,9 +506,10 @@ describe('summariseSchedule and isScheduleDone', () => {
   const rows = [row(1, '2031-01-01'), row(2, '2031-02-01', 50), row(3, '2031-03-01')]
 
   it('splits the sums at the current row and ends on the last payment', () => {
-    expect(summariseSchedule(rows, 1)).toEqual({ paymentsLeft: 2, lastPayment: '2031-03-01', toPay: 250, interestLeft: 20, totalPaid: 100, overpayment: 30 })
-    expect(summariseSchedule(rows, -1)).toMatchObject({ paymentsLeft: 0, toPay: 0, totalPaid: 350 })
-    expect(summariseSchedule([], -1).lastPayment).toBeNull()
+    const early = [makeEP({ payment_date: '2031-02-01', amount: 50 })], before = new Date('2030-12-01')
+    expect(summariseSchedule(rows, 1, early, before)).toEqual({ paymentsLeft: 2, lastPayment: '2031-03-01', toPay: 250, interestLeft: 20, totalPaid: 100, overpayment: 30 })
+    expect(summariseSchedule(rows, -1, early, before)).toMatchObject({ paymentsLeft: 0, toPay: 0, totalPaid: 350 })
+    expect(summariseSchedule([], -1, [], before).lastPayment).toBeNull()
   })
 
   it('a schedule is done once no payment is left this month or later', () => {
@@ -670,6 +671,15 @@ describe('status and payoff rules, round 3', () => {
     const without = summariseSchedule(computeSchedule(l, []), idx, [], today)
     expect(withPlanned.totalPaid).toBeCloseTo(without.totalPaid, 6)
     expect(withPlanned.toPay).toBeGreaterThan(5000 - 1)
+  })
+})
+
+describe('repaidShare', () => {
+  it('is 1 − balance / principal in percent, clamped to 0–100; none without a principal', () => {
+    expect(repaidShare(72000, 96000)).toBe(25)
+    expect(repaidShare(120000, 96000)).toBe(0)
+    expect(repaidShare(-5, 96000)).toBe(100)
+    expect(repaidShare(0, 0)).toBeNull()
   })
 })
 
@@ -873,7 +883,6 @@ describe('loansTotals', () => {
     const t = loansTotals(items, NOV_10, same)
     expect(t).toMatchObject({ count: 2, balance: 384061, payment: 3064.78, endsNext: { from: '2029-03', paymentAfter: 2569.75 } })
     expect(t.payments.map(p => p.name)).toEqual([MORTGAGE.name, CAR.name])
-    expect(t.interestAhead).toBe(356283 + 1033)
   })
 
   it('loans ending in the same month all stop paying then; with none paying on there is no "from then" figure', () => {

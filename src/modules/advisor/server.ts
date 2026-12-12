@@ -27,9 +27,8 @@ import { bodyOf, invalid, missing, nonEmptyString } from './input'
 import { handleMcp } from './mcp'
 import { answerConsent, connectorOf, consentRequest, oauthRoutes, startedHere, type Connector } from './oauth/routes'
 import { FAMILY_USER_ID, familyMarker, identityKey, listConnections, revokePersonTokens, revokeUser } from './oauth/store'
-import { ADVISOR_TOOLS, callTool, toolInfo } from './tools/registry'
+import { callTool } from './tools/registry'
 
-const LIST = '/api/advisor/tools'
 const CALL = /^\/api\/advisor\/tools\/([^/]+)$/
 const REQUEST = /^\/api\/advisor\/oauth\/requests\/([^/]+)$/
 const CONNECTOR = '/api/advisor/connector'
@@ -265,7 +264,6 @@ function councilRoute(request: Request, ctx: CouncilContext, path: string): (() 
   return null
 }
 
-/** The paths outside /api/: the OAuth endpoints and /mcp, all behind createApp's gate. */
 /**
  * A switch of the sign-in ends every person's connection, like the sessions: a new generation with a personal mode on one
  * side (setMode, the shared password back from Telegram or the provider, reset-password heard through SIGHUP). A password
@@ -283,6 +281,7 @@ function endPersonConnectionsOnSwitch(db: Database, auth: AuthRuntime): void {
   })
 }
 
+/** The paths outside /api/: the OAuth endpoints and /mcp, all behind createApp's gate. */
 function routes(ctx: { db: Database; config: AppConfig; auth: AuthRuntime; download: boolean }): Hono {
   const app = oauthRoutes(ctx)
   endPersonConnectionsOnSwitch(ctx.db, ctx.auth)
@@ -337,9 +336,8 @@ export const advisorServer: ServerModule = {
     const method = request.method
     const councilRun = councilRoute(request, { db, env, auth, actor }, path)
     if (councilRun) return guard(request, { tag: 'advisor' }, councilRun)
-    if (path !== LIST && path !== CONNECTOR && path !== MINE && !call && !pending) return null
+    if (path !== CONNECTOR && path !== MINE && !call && !pending) return null
     return guard(request, { tag: 'advisor' }, async () => {
-      if (path === LIST && method === 'GET') return { tools: ADVISOR_TOOLS.map(toolInfo) }
       if (call && method === 'POST') {
         return { result: await callTool(nameOf(call[1]), { db, actor, download, now: new Date(), env, authMode: auth.mode(), signInLink: auth.signInLink() }, await inputOf(request)) }
       }
@@ -358,9 +356,9 @@ export const advisorServer: ServerModule = {
       return errorJson('method_not_allowed', 405)
     })
   },
-  // the council's hourly run: settle, re-check, expire, remind, retry deliveries
   // the stdio command wrote a proposal: its cards go out now, from this process (the only one that sends)
   onNudge: async ({ db, env }) => { deliverSoon(db, env) },
+  // the council's hourly run: settle, re-check, expire, remind, retry deliveries
   scheduled: ({ db, env }) => runCouncilScheduled(db, env).then(() => undefined),
   // the council's presses and comments; the core's sign-in handler has heard the update first
   onBotUpdate: (update, { db, env }) => handleCouncilUpdate(update, { db, env }),

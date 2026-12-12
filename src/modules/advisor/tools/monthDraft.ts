@@ -11,7 +11,7 @@ import { InputError, isConstraint } from '../../../server/http'
 import { buildCloseMonth, getMonthCloseState } from '../../../server/monthClose'
 import { commitMutation } from '../../../server/mutations'
 import { getSpending } from '../../cashflow/spending'
-import { bodyOf, invalid, missing, nonEmptyString } from '../input'
+import { bodyOf, invalid, nonEmptyString } from '../input'
 import type { AdvisorTool, ToolContext } from './registry'
 
 export interface MonthView {
@@ -125,7 +125,6 @@ export const closeMonthTool: AdvisorTool = {
     const b = bodyOf(input)
     const month = nonEmptyString(b.month, 'month')
     if (!MONTH_RE.test(month)) throw invalid('month')
-    if (b.stateHash === undefined || b.stateHash === null) throw missing('stateHash')
     const stateHash = nonEmptyString(b.stateHash, 'stateHash')
     try {
       await commitMutation(ctx.db, async () => {

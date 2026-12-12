@@ -1,6 +1,4 @@
 import { createApp } from '../../../src/server/app'
-import { createBotDispatcher } from '../../../src/server/bot/dispatch'
-import type { BotUpdate } from '../../../src/server/bot/updates'
 import { createTestDb, testConfig } from '../../helpers/db'
 import { authFor, fakeAuthRuntime } from '../../helpers/auth'
 import { FAMILY_PASSWORD, familyCookie, userCookie } from '../../helpers/session'
@@ -20,50 +18,7 @@ describe('reminders as a module', () => {
 
 })
 
-// Exercise the authenticated API through recipient persistence and the eventual send.
-describe('pairing API', () => {
-  it('requires authentication and the same origin to issue or confirm a pairing code', async () => {
-    const auth = authFor(config())
-    const app = createApp({ db: createTestDb(), config: config(), auth })
-    const cookie = await familyCookie(auth)
-    for (const path of ['/api/reminders/pairing', '/api/reminders/link']) {
-      expect((await app.request(path, { method: 'POST' })).status).toBe(401)
-      expect((await app.request(path, { method: 'POST', headers: { Cookie: cookie, Origin: 'https://elsewhere.example' } })).status).toBe(403)
-    }
-  })
-
-  it('links only the chat that sent the issued code to the bot, and sends only there', async () => {
-    const db = createTestDb()
-    const auth = authFor(config())
-    const app = createApp({ db, config: config(), auth })
-    const hear = createBotDispatcher({ db, config: config(), auth, token: 'secret' })
-    const headers = { Cookie: await familyCookie(auth), 'Content-Type': 'application/json' }
-    const issued = await app.request('/api/reminders/pairing', { method: 'POST', headers })
-    expect(issued.status).toBe(200)
-    expect(issued.headers.get('Cache-Control')).toBe('no-store')
-    const pairing = await issued.json() as { pairingToken: string }
-    const info = await app.request('/api/reminders', { headers })
-    expect(JSON.stringify(await info.json())).not.toContain(pairing.pairingToken)
-    const message = (chatId: string, text: string): BotUpdate => ({ kind: 'message', chatId, chatType: 'private', from: { id: chatId, name: null }, text, date: 1 })
-    const confirm = () => app.request('/api/reminders/link', { method: 'POST', headers, body: JSON.stringify(pairing) })
-    await hear(message('7', '/start'))
-    const pending = await confirm()
-    expect(pending.status).toBe(404)
-    expect(await pending.json()).toEqual({ error: { code: 'reminders.no_start' } })
-    expect(db.sqlite.prepare('SELECT chat_id FROM reminder_settings').get()).toMatchObject({ chat_id: null })
-    await hear(message('42', `/start ${pairing.pairingToken}`))
-    const linked = await confirm()
-    expect(linked.status).toBe(200)
-    expect(await linked.json()).toMatchObject({ linked: true })
-    // the code is used up: sending it again from another chat changes nothing
-    await hear(message('7', `/start ${pairing.pairingToken}`))
-    const telegram = vi.fn(async () => new Response(JSON.stringify({ ok: true, result: {} })))
-    vi.stubGlobal('fetch', telegram)
-    expect((await app.request('/api/reminders/test', { method: 'POST', headers })).status).toBe(200)
-    const [, init] = telegram.mock.calls.at(-1) as unknown as [string, RequestInit]
-    expect(JSON.parse(String(init.body))).toMatchObject({ chat_id: '42' })
-  })
-
+describe('test message API', () => {
   it('logs a test delivery failure with the Telegram error code and omits its description', async () => {
     const db = createTestDb()
     db.sqlite.exec("INSERT OR REPLACE INTO reminder_settings (id, chat_id) VALUES (1, '42')")
@@ -71,7 +26,7 @@ describe('pairing API', () => {
     const app = createApp({ db, config: config(), auth })
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ ok: false, description: 'private upstream text' }, { status: 401 })))
-    const res = await app.request('/api/reminders/test', { method: 'POST', headers: { Cookie: await familyCookie(auth) } })
+    const res = await app.request('/api/reminders/test-recipient', { method: 'POST', headers: { Cookie: await familyCookie(auth), 'Content-Type': 'application/json' }, body: JSON.stringify({ recipientId: 'legacy' }) })
     expect(res.status).toBe(502)
     expect(log).toHaveBeenCalledTimes(1)
     expect(JSON.parse(log.mock.calls[0][0]).attributes).toMatchObject({
@@ -79,19 +34,6 @@ describe('pairing API', () => {
       'monido.request.id': res.headers.get('X-Request-Id'),
     })
     expect(log.mock.calls[0][0]).not.toContain('private upstream text')
-  })
-
-  it('rejects a legacy link request without a pairing code', async () => {
-    const auth = authFor(config())
-    const app = createApp({ db: createTestDb(), config: config(), auth })
-    const telegram = vi.fn()
-    vi.stubGlobal('fetch', telegram)
-    const response = await app.request('/api/reminders/link', {
-      method: 'POST', headers: { Cookie: await familyCookie(auth), 'Content-Type': 'application/json' }, body: '{}',
-    })
-    expect(response.status).toBe(409)
-    expect(await response.json()).toMatchObject({ error: { code: 'reminders.invalid_pairing' } })
-    expect(telegram).not.toHaveBeenCalled()
   })
 })
 

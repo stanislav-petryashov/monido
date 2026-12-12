@@ -1,5 +1,5 @@
-// The Cash flow module's category writes: categories, an account's lines of a month, a free source's totals for a month,
-// the hand-typed mandatory amount. Plain functions over the database and the actor: the /api/spending routes call them
+// The Cash flow module's category writes: categories, an account's lines of a month, a free source's totals for a month.
+// Plain functions over the database and the actor: the /api/spending routes call them
 // (and the advisor's spending tools). The generic rows API refuses these tables, so each write is one batch of its
 // statements and their journal entries.
 import { MONTH_RE } from '../../domain/dates'

@@ -119,18 +119,14 @@ describe('categorisedMonths: account lines', () => {
     return { months, warnings }
   }
 
-  it('income: the lines by category, the remainder per flow, the one-off sum and the coverage', () => {
+  it('income: the lines by category, the remainder and the coverage', () => {
     const { months: [m], warnings } = run(
       [line('A', 10, 1000), line('A', 11, 200), line('A', 12, 50), line('A', 2, 300)],
       [account('A', { active: 1500, passive: 50, expense: 800 })], 'income',
     )
     expect(warnings).toEqual([])
     expect(m.categories.map(c => [c.name, c.amountBase, c.oneOff])).toEqual([['Salary', 1000, false], ['Bonus', 200, true], ['Dividends', 50, false]])
-    expect(m).toMatchObject({ allocatedBase: 1250, totalBase: 1550, unallocatedBase: 300, oneOffBase: 200, coveragePct: 80.65 })
-    expect(m.byFlow).toEqual({
-      active: { allocatedBase: 1200, totalBase: 1500, unallocatedBase: 300 },
-      passive: { allocatedBase: 50, totalBase: 50, unallocatedBase: 0 },
-    })
+    expect(m).toMatchObject({ allocatedBase: 1250, totalBase: 1550, unallocatedBase: 300, coveragePct: 80.65 })
   })
 
   it('converts a line in its account row’s currency, at the rate of the month’s first day', () => {
@@ -167,8 +163,6 @@ describe('categorisedMonths: account lines', () => {
     expect(warnings).toEqual([])
     expect(m.categories.map(c => [c.name, c.amountBase])).toEqual([['Groceries', 400], ['Cinema', 50]])
     expect(m).toMatchObject({ allocatedBase: 450, totalBase: 1000, unallocatedBase: 550, coveragePct: 45 })
-    expect(m.byFlow).toBeUndefined()
-    expect(m.oneOffBase).toBeUndefined()
   })
 
   it('the pool holds the loan rows’ expense: a legacy card loan_payment line against a loan row gives no warning', () => {
@@ -197,7 +191,6 @@ describe('categorisedMonths: account lines', () => {
     const { months: [m], warnings } = run([line('A', 10, 500)], [noRate], 'income')
     expect(m.categories[0].amountBase).toBeNull()
     expect(m).toMatchObject({ totalBase: null, unallocatedBase: null, coveragePct: null })
-    expect(m.byFlow).toBeUndefined()
     expect(warnings).toEqual([])
   })
 

@@ -12,14 +12,14 @@ function backupFilename(now: Date): string {
   return `finance-${isoDate(now)}.sqlite`
 }
 
+/** The databases with a download under way: each holds a whole copy in the temporary folder (a tmpfs in the image: RAM) */
+const exporting = new WeakSet<SqliteDatabase>()
+
 /**
  * The database copy as one file to download. `VACUUM INTO` writes a consistent snapshot while running
  * and does not depend on WAL or Docker Desktop shared folders; the temporary folder is removed when the stream closes,
  * so the body must be read: the route answers HEAD with 405 instead of making a copy nobody reads.
  */
-/** The databases with a download under way: each holds a whole copy in the temporary folder (a tmpfs in the image: RAM) */
-const exporting = new WeakSet<SqliteDatabase>()
-
 export async function exportBackup(db: SqliteDatabase, now = new Date()): Promise<Response> {
   // one at a time: downloads left hanging would each keep a copy of the database in memory
   if (exporting.has(db)) throw new InputError('backup_in_progress', 409)

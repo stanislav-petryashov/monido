@@ -50,15 +50,12 @@ export const liquidKnown = (s: Pick<FinanceSnapshot, 'capital' | 'capitalCoverag
   !!s.capital && s.capitalCoverage?.find(c => c.month === monthOf(s.capital!.date))?.liquidKnown !== false
 
 /**
- * The month's net worth less the previous month's and less the same month a year earlier's; null when the month or
- * the compared one has no point (a gap is not bridged) or a partial one (`partial`).
+ * The month's net worth less the previous month's; null when either month has no point (a gap is not bridged) or a
+ * partial one (`partial`).
  */
-export function selectedDeltas(history: HistoryPoint[], month: string, partial: ReadonlySet<string>): { month: number | null; year: number | null } {
+export function selectedDeltas(history: HistoryPoint[], month: string, partial: ReadonlySet<string>): { month: number | null } {
   const byMonth = new Map(history.filter(p => !partial.has(monthOf(p.date))).map(p => [monthOf(p.date), p.netWorth]))
   const now = byMonth.get(month)
-  const delta = (ago: number): number | null => {
-    const then = byMonth.get(shiftMonth(month, -ago))
-    return now === undefined || then === undefined ? null : now - then
-  }
-  return { month: delta(1), year: delta(12) }
+  const then = byMonth.get(shiftMonth(month, -1))
+  return { month: now === undefined || then === undefined ? null : now - then }
 }

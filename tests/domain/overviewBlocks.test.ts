@@ -69,13 +69,13 @@ describe('monthWindow', () => {
 })
 
 describe('selectedDeltas', () => {
-  it('compares the month with the one before and the one a year earlier', () => {
-    expect(selectedDeltas(HIST, '2026-09', new Set())).toEqual({ month: 3122, year: 43278 })
+  it('compares the month with the one before', () => {
+    expect(selectedDeltas(HIST, '2026-09', new Set())).toEqual({ month: 3122 })
   })
 
   it('is null where the compared point does not exist', () => {
-    expect(selectedDeltas(HIST, '2023-10', new Set())).toEqual({ month: null, year: null })
-    expect(selectedDeltas(HIST, '2024-09', new Set())).toEqual({ month: 5908, year: null })
-    expect(selectedDeltas(HIST, '2030-01', new Set())).toEqual({ month: null, year: null })
+    expect(selectedDeltas(HIST, '2023-10', new Set())).toEqual({ month: null })
+    expect(selectedDeltas(HIST, '2024-09', new Set())).toEqual({ month: 5908 })
+    expect(selectedDeltas(HIST, '2030-01', new Set())).toEqual({ month: null })
   })
 })

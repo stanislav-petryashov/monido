@@ -1,7 +1,8 @@
 import { latestPerAccount, normalizeClass, type AccountClass } from './accounts'
+import { groupBy } from './cashflow'
 import { monthEnd, monthOf } from './dates'
 import { convertRounded, round2 } from './fx'
-import { balanceFromSchedule, computeSchedule, interestNext12m, repaidShare, scheduledPaymentIn, type LoanEarlyPayment, type LoanRow, type ScheduleRow } from './loans'
+import { balanceFromSchedule, computeSchedule, scheduledPaymentIn, type LoanEarlyPayment, type LoanRow, type ScheduleRow } from './loans'
 import type {
   AccountValue, AssetInput, CapitalSnapshot, HistoryPoint, LoanBalance,
   RateLookup, RealEstateInput, RealEstateValue, SecuredLoan,
@@ -31,12 +32,7 @@ function accountsIn(assets: AssetInput[], ym: string): AssetInput[] {
 function realEstateIn(rows: RealEstateInput[], ym: string): Omit<RealEstateValue, 'valueBase'>[] {
   const year = Number(ym.slice(0, 4))
   const end = monthEnd(ym)
-  const byName = new Map<string, RealEstateInput[]>()
-  for (const row of rows) {
-    const group = byName.get(row.name)
-    if (group) group.push(row)
-    else byName.set(row.name, [row])
-  }
+  const byName = groupBy(rows, row => row.name)
   const out: Omit<RealEstateValue, 'valueBase'>[] = []
   for (const [name, list] of byName) {
     const head = list[0]
@@ -54,21 +50,18 @@ function realEstateIn(rows: RealEstateInput[], ym: string): Omit<RealEstateValue
   return out
 }
 
-const sum = (values: (number | null)[]) => values.reduce<number>((s, v) => s + (v ?? 0), 0)
+/** A capital with an amount that had no rate: it counts as 0 in the sums, which would fake a move. */
+export const ratelessCapital = (c: CapitalSnapshot): boolean =>
+  c.accounts.some(a => a.valueBase === null) || c.realEstate.some(r => r.valueBase === null) || c.loans.some(l => l.balanceBase === null)
 
-/** Base-currency value summed per key, largest first; rows without a base value (no rate) are left out. */
-function breakdownBy<K extends string>(rows: { key: K; valueBase: number | null }[]): { key: K; valueBase: number }[] {
-  const totals = new Map<K, number>()
-  for (const r of rows) if (r.valueBase !== null) totals.set(r.key, (totals.get(r.key) ?? 0) + r.valueBase)
-  return [...totals].map(([key, v]) => ({ key, valueBase: round2(v) })).sort((a, b) => b.valueBase - a.valueBase)
-}
+const sum = (values: (number | null)[]) => values.reduce<number>((s, v) => s + (v ?? 0), 0)
 
 /**
  * Capital at the end of month `ym` in the `base` currency; every component uses that day's rate.
  * `schedules` (loan name → computeSchedule of that loan) spares rebuilding them per month.
  */
 export function capitalAt(
-  inputs: CapitalInputs, ym: string, rateAt: RateLookup, base: string, schedules?: Map<string, ScheduleRow[]>,
+  inputs: CapitalInputs, ym: string, rateAt: RateLookup, base: string, schedules: Map<string, ScheduleRow[]>,
 ): CapitalSnapshot {
   const date = monthEnd(ym)
   const rates = rateAt(date)
@@ -83,8 +76,7 @@ export function capitalAt(
   const loans: LoanBalance[] = []
   const securedLoans: SecuredLoan[] = []
   for (const loan of inputs.loans) {
-    const schedule = schedules?.get(loan.name)
-      ?? computeSchedule(loan, inputs.earlyPayments.filter(ep => ep.loan_name === loan.name))
+    const schedule = schedules.get(loan.name) ?? []
     const balance = balanceFromSchedule(loan, schedule, date)
     const issued = String(loan.issue_date).slice(0, 10) <= date
     // a closed loan secured by a property still says so, with nothing left owing
@@ -96,17 +88,13 @@ export function capitalAt(
       })
     }
     if (balance === null) continue
-    const interest = interestNext12m(schedule, date)
     const payment = round2(scheduledPaymentIn(schedule, ym))
-    const principal = Number(loan.principal)
     loans.push({
       name: loan.name, member: loan.member, type: loan.type || 'consumer', currency: loan.currency,
       rate: Number(loan.rate), balance: round2(balance),
-      repaidPct: repaidShare(balance, principal),
       // 0 owed is 0 in any currency, as for a secured loan above
       balanceBase: balance === 0 ? 0 : toBase(balance, loan.currency),
       payment, paymentBase: toBase(payment, loan.currency),
-      interestNext12m: round2(interest), interestNext12mBase: toBase(interest, loan.currency),
     })
   }
 
@@ -124,11 +112,6 @@ export function capitalAt(
     netWorth: round2(accountsBase + realEstateBase - liabilities),
     liquid: round2(sum(accounts.filter(a => a.class === 'bank').map(a => a.valueBase))),
     byClass: [...byClass].map(([c, v]) => ({ class: c, valueBase: round2(v) })).sort((a, b) => b.valueBase - a.valueBase),
-    byCurrency: breakdownBy([...accounts, ...realEstate].map(x => ({ key: x.currency, valueBase: x.valueBase })))
-      .map(({ key, valueBase }) => ({ currency: key, valueBase })),
-    // A property without an owner counts under '' like an account without a member
-    byMember: breakdownBy([...accounts, ...realEstate].map(x => ({ key: x.member, valueBase: x.valueBase })))
-      .map(({ key, valueBase }) => ({ member: key, valueBase })),
     accounts, realEstate, loans, securedLoans,
   }
 }

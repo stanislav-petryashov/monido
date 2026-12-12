@@ -9,7 +9,7 @@ import { InputError } from '../../../server/http'
 import { ANSWER_RULES } from '../guide'
 import { bodyOf, invalid, missing, nonEmptyString } from '../input'
 import { weighScenario } from './evaluate'
-import { advisorSnapshot } from './snapshot'
+import { advisorSnapshot, expectedReturnPct } from './snapshot'
 import type { AdvisorTool } from './registry'
 
 const STRATEGIES = ['reduce_term', 'reduce_payment'] as const
@@ -40,7 +40,7 @@ export const compareEarlyRepayment: AdvisorTool = {
     const today = isoDate(ctx.now)
     const date = b.date === undefined ? today : b.date
     if (typeof date !== 'string' || !isDay(date) || date < today) throw invalid('date')
-    const returnPct = b.returnPct === undefined ? Math.round((await advisorSnapshot(ctx)).expectedReturn * 10000) / 100 : b.returnPct
+    const returnPct = b.returnPct === undefined ? expectedReturnPct(await advisorSnapshot(ctx)) : b.returnPct
     if (typeof returnPct !== 'number' || !(returnPct >= 0) || returnPct > 100) throw invalid('returnPct')
 
     const loan = (await loadLoans(ctx.db)).find(l => l.name === name)

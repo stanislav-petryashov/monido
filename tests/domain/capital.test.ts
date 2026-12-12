@@ -1,13 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
-import { capitalAt, capitalHistory, type CapitalInputs } from '../../src/domain/capital'
+import { capitalAt as capitalAtWith, capitalHistory, loanSchedules, type CapitalInputs } from '../../src/domain/capital'
 import { computeSchedule, type LoanRow } from '../../src/domain/loans'
 import { shiftMonth, monthEnd } from '../../src/domain/dates'
 import type { AssetInput, RateLookup, Rates } from '../../src/domain/types'
-import { buildFamily, DEMO_FAMILIES } from '../../src/demo/family'
+import { buildFamily } from '../../src/demo/family'
 import { earlyPaymentRow, loanRow } from '../helpers/rows'
 
 const RATES: Rates = { RUB: 75, EUR: 75 / 90 }
 const rateAt: RateLookup = () => RATES
+const capitalAt = (inputs: CapitalInputs, ym: string, rates: RateLookup, base: string, schedules = loanSchedules(inputs)) => capitalAtWith(inputs, ym, rates, base, schedules)
 const empty: CapitalInputs = { assets: [], realEstate: [], loans: [], earlyPayments: [] }
 
 function asset(date: string, name: string, value: number, currency = 'USD', cls = 'bank', member: string | null = 'Robin'): AssetInput {
@@ -89,33 +90,22 @@ describe('capitalAt', () => {
     expect(capitalAt({ ...empty, realEstate }, '2031-06', rateAt, 'USD').realEstate[0]).toMatchObject({ value: 320000 })
   })
 
-  it('breaks assets down by currency and member, largest first, without rate-less rows', () => {
-    const c = capitalAt({ ...empty, assets: [...march, asset('2030-03-31', 'Tarn Savings', 140, 'GBP')] }, '2030-03', rateAt, 'USD')
-    expect(c.byCurrency).toEqual([{ currency: 'USD', valueBase: 6400 }, { currency: 'EUR', valueBase: 1680 }, { currency: 'RUB', valueBase: 1200 }])
-    expect(c.byMember).toEqual([
-      { member: 'Shared', valueBase: 6400 }, { member: 'Noa', valueBase: 1680 }, { member: 'Robin', valueBase: 1200 },
-    ])
-  })
-
-  it('counts real estate under its own currency and, without an owner, under no member like an account without one', () => {
+  it('gives a property without an owner an empty member', () => {
     const realEstate = [{
       name: 'Lake cabin', purchase_date: '2028-09-01', purchase_price: 90000, purchase_currency: 'EUR',
       valuation_year: 2030, value: 100000, currency: 'EUR', member: null,
     }]
     const c = capitalAt({ ...empty, assets: [asset('2030-03-31', 'Cash', 500, 'USD', 'bank', null)], realEstate }, '2030-03', rateAt, 'USD')
-    expect(c.byCurrency).toEqual([{ currency: 'EUR', valueBase: 120000 }, { currency: 'USD', valueBase: 500 }])
-    expect(c.byMember).toEqual([{ member: '', valueBase: 120500 }])
     expect(c.realEstate[0].member).toBe('')
   })
 
-  it('counts a property with an owner under that member', () => {
+  it('gives a property its owner', () => {
     const property = (name: string, value: number, member: string | null) => ({
       name, purchase_date: '2028-09-01', purchase_price: value, purchase_currency: 'USD',
       valuation_year: 2030, value, currency: 'USD', member,
     })
     const realEstate = [property('City apartment', 200000, 'Noa'), property('Lake cabin', 90000, null)]
     const c = capitalAt({ ...empty, assets: [asset('2030-03-31', 'Cash', 500, 'USD', 'bank', 'Noa')], realEstate }, '2030-03', rateAt, 'USD')
-    expect(c.byMember).toEqual([{ member: 'Noa', valueBase: 200500 }, { member: '', valueBase: 90000 }])
     expect(c.realEstate.map(r => r.member)).toEqual(['Noa', ''])
   })
 
@@ -155,32 +145,6 @@ describe('the scheduled payment of a loan', () => {
   })
 })
 
-describe('interest over the next 12 months', () => {
-  it('sums the schedule, so an amortising loan costs less than balance × rate', () => {
-    const long = loan({ term_months: 36 })
-    const schedule = computeSchedule(long, [])
-    const c = capitalAt({ ...empty, loans: [long] }, '2031-03', rateAt, 'USD')
-    const expected = schedule.filter(r => r.date > '2031-03-31' && r.date <= '2032-03-31').reduce((sum, r) => sum + r.interest, 0)
-    expect(c.loans[0].interestNext12m).toBeCloseTo(expected, 2)
-    expect(c.loans[0].interestNext12mBase).toBeCloseTo(expected / 75, 2)
-    expect(c.loans[0].interestNext12m).toBeLessThan(c.loans[0].balance * 0.09)
-    expect(c.loans[0].interestNext12m).toBeGreaterThan(0)
-  })
-
-  it('counts only the payments that are left when the loan ends sooner', () => {
-    const schedule = computeSchedule(loan(), [])
-    const c = capitalAt({ ...empty, loans: [loan()] }, '2031-10', rateAt, 'USD')
-    const left = schedule.filter(r => r.date > '2031-10-31').reduce((sum, r) => sum + r.interest, 0)
-    expect(c.loans[0].interestNext12m).toBeCloseTo(left, 2)
-  })
-
-  it('is the same whether the schedule is passed in or built on the spot', () => {
-    const long = loan({ term_months: 36 })
-    const withSchedule = capitalAt({ ...empty, loans: [long] }, '2031-03', rateAt, 'USD', new Map([[long.name, computeSchedule(long, [])]]))
-    expect(withSchedule.loans[0].interestNext12m).toBe(capitalAt({ ...empty, loans: [long] }, '2031-03', rateAt, 'USD').loans[0].interestNext12m)
-  })
-})
-
 describe('capitalHistory', () => {
   function monthly(from: string, count: number): AssetInput[] {
     return Array.from({ length: count }, (_, i) => asset(monthEnd(shiftMonth(from, i)), 'A', 2400 + i * 15))
@@ -190,25 +154,6 @@ describe('capitalHistory', () => {
     const history = capitalHistory({ ...empty, assets: monthly('2030-03', 2) }, rateAt, 'USD')
     expect(history.map(c => c.date)).toEqual(['2030-03-31', '2030-04-30'])
     expect(history.map(c => c.netWorth)).toEqual([2400, 2415])
-  })
-
-  it('gives the repaid share of each loan: 1 − balance / principal, none without a principal', () => {
-    const inputs: CapitalInputs = { ...empty, assets: monthly('2031-01', 14), loans: [loan(), loan({ name: 'Zero', principal: 0 })], earlyPayments: [] }
-    const [first, zero] = [capitalAt(inputs, '2031-06', rateAt, 'USD').loans.find(l => l.name === 'Loan'), capitalAt(inputs, '2031-06', rateAt, 'USD').loans.find(l => l.name === 'Zero')]
-    expect(first!.repaidPct).toBeCloseTo((1 - first!.balance / Number(loan().principal)) * 100, 3)
-    expect(first!.repaidPct).toBeGreaterThan(0)
-    expect(first!.repaidPct).toBeLessThan(100)
-    expect(zero).toBeDefined()
-    expect(zero!.repaidPct).toBeNull()
-  })
-
-  it('clamps the repaid share to 0–100: a balance above the principal is 0, a repaid loan 100', () => {
-    const inputs: CapitalInputs = { ...empty, assets: monthly('2031-01', 14), loans: [loan({ name: 'Over' }), loan({ name: 'Repaid' })], earlyPayments: [] }
-    const row = (closingBalance: number) => [{ rowNum: 1, date: '2031-03-18', openingBalance: 96000, scheduledPayment: 0, principalPart: 0, interest: 0, earlyPayment: 0, earlyPrincipal: 0, closingBalance }]
-    const schedules = new Map([['Over', row(120000)], ['Repaid', row(0)]])
-    const loans = capitalAt(inputs, '2031-06', rateAt, 'USD', schedules).loans
-    expect(loans.find(l => l.name === 'Over')!.repaidPct).toBe(0)
-    expect(loans.find(l => l.name === 'Repaid')!.repaidPct).toBe(100)
   })
 
   it('gives the same loan balances as month-by-month capitalAt, early payments included', () => {
@@ -224,30 +169,6 @@ describe('capitalHistory', () => {
     expect(history[1].loans).toHaveLength(2)
     const credit = (h: typeof history, i: number) => h[i].loans.find(l => l.name === 'Loan')!.balance
     expect(credit(history, 5)).toBeLessThan(credit(capitalHistory({ ...inputs, earlyPayments: [] }, rateAt, 'USD'), 5))
-  })
-})
-
-describe('asset breakdowns of the fictional family', () => {
-  const family = buildFamily({ today: '2026-07-03' })
-  const inputs: CapitalInputs = { assets: family.assets, realEstate: family.realEstate, loans: [], earlyPayments: [] }
-  const latest = capitalHistory(inputs, rateAt, 'USD').at(-1)!
-
-  it('sums to the assets in both views', () => {
-    const total = (list: { valueBase: number }[]) => Math.round(list.reduce((s, x) => s + x.valueBase, 0) * 100) / 100
-    expect(latest.assets).toBeGreaterThan(0)
-    expect(total(latest.byCurrency)).toBeCloseTo(latest.assets, 1)
-    expect(total(latest.byMember)).toBeCloseTo(latest.assets, 1)
-  })
-
-  it('has USD and EUR, and both members; every property has an owner', () => {
-    expect(latest.byCurrency.map(x => x.currency).sort()).toEqual(['EUR', 'USD'])
-    expect(latest.byMember.map(x => x.member).sort()).toEqual([...DEMO_FAMILIES['en-US'].members].sort())
-  })
-
-  it('is ordered by value, descending', () => {
-    for (const list of [latest.byCurrency, latest.byMember]) {
-      expect(list.map(x => x.valueBase)).toEqual([...list.map(x => x.valueBase)].sort((a, b) => b - a))
-    }
   })
 })
 

@@ -1,15 +1,13 @@
-// Telegram reminders on SQLite: settings for the Modules page (under the module card), linking a chat, and the hourly
+// Telegram reminders on SQLite: settings for Settings → Notifications, the recipients, and the hourly
 // run that decides whether to send. The bot token and the chat id never leave the server.
 import { errorType, logEvent } from '../../server/log'
 import type { ModuleEnv } from '../../server/config'
 import type { Database } from '../../server/db'
-import { randomId, sha256Hex } from '../../server/secrets'
 import { InputError } from '../../server/http'
 import { TelegramError, isBlocked, migratedTo, sendMessage } from '../../server/bot/telegram'
 import { sendToFamilyChat } from '../../server/familyTelegram'
 import { familyT } from '../../server/bot/texts'
-import type { BotUpdate } from '../../server/bot/updates'
-import type { ReminderPairing, RemindersView } from '../../domain/api'
+import type { RemindersView } from '../../domain/api'
 import { openMonths } from '../../domain/monthClose'
 import { localDay, nextReminder, parseSchedule, shouldRemind, type ReminderSettings, type StoredError } from './domain'
 import { reminderText, testMessage } from './message'
@@ -107,65 +105,21 @@ function asInputError(e: unknown): InputError {
   return e instanceof TelegramError ? new InputError(e.code, 502, e.params) : new InputError('reminders.unreachable', 502)
 }
 
-const PAIRING_TTL_MS = 10 * 60_000
-
-/** Only the initiating browser receives the code. Settings reads never expose it or its hash. */
-export async function beginPairing(db: Database, env: ModuleEnv, now = new Date()): Promise<ReminderPairing> {
-  requireToken(env)
-  const pairingToken = randomId(32)
-  await write(db,
-    `INSERT INTO reminder_settings (id, pairing_hash, pairing_expires_at) VALUES (1, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET pairing_hash = excluded.pairing_hash, pairing_expires_at = excluded.pairing_expires_at`,
-    sha256Hex(pairingToken), new Date(now.getTime() + PAIRING_TTL_MS).toISOString())
-  return { pairingToken }
-}
-
-const PAIRING_CODE = /^[A-Za-z0-9_-]{43}$/
-
-/**
- * The bot heard a private `/start <code>` with the pending, unexpired code: that chat becomes the recipient.
- * The code is consumed in the same conditional write, so a replaced, expired or used code changes nothing.
- * The consumed hash stays (without an expiry) until the next pairing, so the issuing browser can confirm.
- */
-export async function linkFromStart(db: Database, update: BotUpdate, now = new Date()): Promise<boolean> {
-  if (update.kind !== 'message' || update.chatType !== 'private') return false
-  const code = update.text.match(/^\/start (\S+)$/)?.[1]
-  if (!code || !PAIRING_CODE.test(code)) return false
-  const linked = await db.prepare(
-    `UPDATE reminder_settings SET chat_id = ?, chat_title = ?, last_error = NULL, pairing_expires_at = NULL
-     WHERE id = 1 AND pairing_hash = ? AND pairing_expires_at > ?`)
-    .bind(update.chatId, update.from.name, sha256Hex(code), now.toISOString()).run()
-  return linked.meta.changes === 1
-}
-
-/** The issuing browser asks whether its code reached the bot: still pending, linked by it, or no longer valid. */
-export async function linkChat(db: Database, env: ModuleEnv, body: unknown, now = new Date()): Promise<RemindersView> {
-  requireToken(env)
-  const pairingToken = (body as Partial<ReminderPairing> | null)?.pairingToken
-  if (typeof pairingToken !== 'string' || !PAIRING_CODE.test(pairingToken)) throw new InputError('reminders.invalid_pairing', 409)
-  const r = await db.prepare('SELECT chat_id, pairing_expires_at FROM reminder_settings WHERE id = 1 AND pairing_hash = ?').bind(sha256Hex(pairingToken)).first()
-  // consumed by this code: the chat it linked is still the recipient (an unlink or a purge clears it)
-  if (r && r.pairing_expires_at === null && r.chat_id !== null) return getReminders(db, env, now)
-  if (r && r.pairing_expires_at !== null && String(r.pairing_expires_at) > now.toISOString()) throw new InputError('reminders.no_start', 404)
-  throw new InputError('reminders.invalid_pairing', 409)
-}
-
 export async function unlinkChat(db: Database, env: ModuleEnv, now = new Date()): Promise<RemindersView> {
   // the delivery history was about this chat: the next recipient has no use for it
   await write(db, 'UPDATE reminder_settings SET chat_id = NULL, chat_title = NULL, last_error = NULL, last_sent_at = NULL, pairing_hash = NULL, pairing_expires_at = NULL WHERE id = 1')
   return getReminders(db, env, now)
 }
 
-/** A test message: checks the bot and the chat, leaves the schedule alone. */
-export async function sendTest(db: Database, env: ModuleEnv, now = new Date(), fetchImpl?: typeof fetch, recipientId?: unknown): Promise<RemindersView> {
+/** A test message to one enabled recipient: checks the bot and the chat, leaves the schedule alone. */
+export async function sendTest(db: Database, env: ModuleEnv, recipientId: unknown, now = new Date(), fetchImpl?: typeof fetch): Promise<RemindersView> {
   const token = requireToken(env)
   const settings = await readSettings(db)
-  const recipient = recipientId === undefined ? null : (await readRecipients(db, settings)).find(r => r.id === recipientId && r.enabled)
-  const chatId = recipientId === undefined ? settings.chatId : recipient?.chatId
+  const chatId = (await readRecipients(db, settings)).find(r => r.id === recipientId && r.enabled)?.chatId
   if (!chatId) throw new InputError('reminders.no_chat', 409)
   try {
     const { t } = await familyT(db)
-    const open = recipientId === undefined ? [] : await readOpenMonths(db, now, settings.timezone)
+    const open = await readOpenMonths(db, now, settings.timezone)
     const message = testMessage(t) + (open.length ? `\n\n${reminderText(t, open, env.APP_URL ?? null)}` : '')
     await sendMessage(token, chatId, message, fetchImpl)
   } catch (e) {

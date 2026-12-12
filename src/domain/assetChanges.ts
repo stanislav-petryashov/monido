@@ -27,7 +27,7 @@ export interface AssetChanges {
   /** The start capital's date, 'YYYY-MM-DD' */
   startDate: string
   startTotal: number; endTotal: number; change: number; changePct: number | null
-  startComplete: boolean; endComplete: boolean; complete: boolean
+  endComplete: boolean; complete: boolean
   /** Largest gain first */
   holdings: HoldingChange[]
   /** `count` — holdings held at the end; largest value first */
@@ -51,12 +51,12 @@ const pct = (change: number, start: number) => (start ? round2((change / Math.ab
 const sum = (xs: number[]) => round2(xs.reduce((a, b) => a + b, 0))
 
 /** The holdings of one capital with no change: the map when no period has a start */
-export function currentHoldings(c: CapitalSnapshot, snapshot?: FinanceSnapshot): HoldingChange[] {
+export function currentHoldings(c: CapitalSnapshot, snapshot: FinanceSnapshot): HoldingChange[] {
   const rows: HoldingChange[] = [...holdingsOf(c).values()].map(h => {
     const valueBase = round2(h.valueBase ?? 0)
     return { ...h, valueBase, startBase: valueBase, change: 0, changePct: null, currencyOnly: false, opened: false, closed: false, missingEnd: false, valueKnown: h.valueBase !== null, changeKnown: false, noRate: h.valueBase === null, startNoRate: false }
   })
-  for (const a of snapshot?.capitalCoverage?.find(cov => cov.month === monthOf(c.date))?.missingAccounts ?? []) {
+  for (const a of snapshot.capitalCoverage?.find(cov => cov.month === monthOf(c.date))?.missingAccounts ?? []) {
     if (!rows.some(h => h.kind === 'account' && h.name === a.name && h.member === a.member)) rows.push({
       kind: 'account', name: a.name, member: a.member, type: a.class === 'crypto' ? 'other' : a.class, currency: a.currency,
       value: 0, valueBase: 0, startBase: 0, change: 0, changePct: null, currencyOnly: false, opened: false, closed: false,
@@ -67,7 +67,7 @@ export function currentHoldings(c: CapitalSnapshot, snapshot?: FinanceSnapshot):
 }
 
 /** The holdings by type, member and currency: `count` — held at the end; largest value first */
-export function holdingGroups(holdings: HoldingChange[], scopeKnown = true, changeScopeKnown = scopeKnown): AssetChanges['groups'] {
+export function holdingGroups(holdings: HoldingChange[], scopeKnown: boolean, changeScopeKnown: boolean): AssetChanges['groups'] {
   const group = (by: GroupBy) => [...new Set(holdings.map(h => h[by]))].map(key => {
     const of = holdings.filter(h => h[by] === key)
     return { key, valueBase: sum(of.map(h => h.valueBase)), change: sum(of.map(h => h.change)), count: of.filter(h => !h.closed).length, valueKnown: scopeKnown && of.every(h => h.valueKnown), changeKnown: changeScopeKnown && of.every(h => h.changeKnown) }
@@ -128,7 +128,7 @@ export function assetChanges(snapshot: FinanceSnapshot, period: AssetPeriod): As
   const endComplete = coverage(endMonth)?.assetsKnown === true && holdings.every(h => h.valueKnown)
   const complete = startComplete && endComplete && holdings.every(h => h.changeKnown)
   return {
-    startComplete, endComplete, complete,
+    endComplete, complete,
     period, startMonth: monthOf(startCapital.date), startDate: startCapital.date,
     startTotal, endTotal: sum(holdings.map(h => h.valueBase)), change, changePct: pct(change, startTotal),
     holdings,

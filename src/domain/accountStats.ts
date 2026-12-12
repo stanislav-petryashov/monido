@@ -16,11 +16,10 @@ export interface AccountStats {
   changes: { month: string; change: number | null }[]
   /** One row per calendar year of the history, 12 cells: a month's change, null — no change known */
   heat: { year: string; cells: ({ month: string; change: number } | null)[] }[]
-  /** Months of the 12 up to `lastMonth` the balance rose / fell */
-  upMonths12: number; downMonths12: number
+  /** Months of the 12 up to `lastMonth` the balance rose */
+  upMonths12: number
   /** Any month with a non-zero income or expense */
   hasFlows: boolean
-  flows12: { income: number; expense: number; left: number }
   findings: AccountFinding[]
 }
 
@@ -69,7 +68,6 @@ export function accountStats(
 
   const changes12 = changes.filter(c => in12(c.month) && c.change !== null).map(c => c.change!)
   const upMonths12 = changes12.filter(c => c > 0).length
-  const downMonths12 = changes12.filter(c => c < 0).length
 
   const heat: AccountStats['heat'] = []
   if (oldest !== undefined && newest !== undefined) {
@@ -86,8 +84,6 @@ export function accountStats(
   }
 
   const flows12rows = flowRows.filter(f => in12(f.month))
-  const income = round2(flows12rows.reduce((s, f) => s + f.income, 0))
-  const expense = round2(flows12rows.reduce((s, f) => s + f.expense, 0))
 
   const findings: AccountFinding[] = []
   if (changes12.length >= 3) {
@@ -97,7 +93,7 @@ export function accountStats(
   }
   if (flows12rows.length) {
     // over the window's months with flows: a short history is not diluted by months it never had
-    const average = expense / flows12rows.length
+    const average = round2(flows12rows.reduce((s, f) => s + f.expense, 0)) / flows12rows.length
     const peak = flows12rows.reduce((a, b) => (b.expense > a.expense ? b : a))
     if (average > 0 && peak.expense >= average * PEAK) {
       findings.push({ key: 'pages.accounts.finding.expensePeak', params: { month: peak.month, amount: peak.expense, average: round2(average) } })
@@ -111,9 +107,8 @@ export function accountStats(
   return {
     last, monthChange, monthPct: pct(monthChange, bal.get(shiftMonth(lastMonth, -1))),
     yearChange, yearPct: pct(yearChange, yearAgo),
-    range, changes, heat, upMonths12, downMonths12,
+    range, changes, heat, upMonths12,
     hasFlows: flowRows.some(f => f.income !== 0 || f.expense !== 0),
-    flows12: { income, expense, left: round2(income - expense) },
     findings,
   }
 }

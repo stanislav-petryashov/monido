@@ -1,35 +1,35 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createBotDispatcher } from '../../../src/server/bot/dispatch'
 import type { BotUpdate } from '../../../src/server/bot/updates'
-import { beginPairing } from '../../../src/modules/reminders/reminders'
+import { advisorServer } from '../../../src/modules/advisor/server'
 import { fakeAuthRuntime } from '../../helpers/auth'
 import { createTestDb, testConfig } from '../../helpers/db'
 
 const config = testConfig({ TELEGRAM_BOT_TOKEN: 'T0KEN' })
-const env = { TELEGRAM_BOT_TOKEN: 'T0KEN' }
 const auth = fakeAuthRuntime({ botToken: 'T0KEN' })
-const start = (code: string): BotUpdate => ({ kind: 'message', chatId: '42', chatType: 'private', from: { id: '42', name: 'Robin' }, text: `/start ${code}`, date: 1 })
-const chat = (db: ReturnType<typeof createTestDb>) => (db.sqlite.prepare('SELECT chat_id FROM reminder_settings').get() as { chat_id: string | null }).chat_id
+const text: BotUpdate = { kind: 'message', chatId: '42', chatType: 'private', from: { id: '42', name: 'Robin' }, text: 'hello', date: 1 }
 
 describe('the bot dispatcher', () => {
   it('hands an update to a module, with no module state to read', async () => {
     const db = createTestDb()
-    const { pairingToken } = await beginPairing(db, env)
-    await createBotDispatcher({ db, config, auth, token: 'T0KEN' })(start(pairingToken))
-    expect(chat(db)).toBe('42')
+    const heard = vi.spyOn(advisorServer, 'onBotUpdate').mockResolvedValue(true)
+    await createBotDispatcher({ db, config, auth, token: 'T0KEN' })(text)
+    expect(heard).toHaveBeenCalledExactlyOnceWith(text, expect.objectContaining({ db }))
+    heard.mockRestore()
   })
 
   it('the core hears first; an update it takes goes no further', async () => {
     const db = createTestDb()
-    const { pairingToken } = await beginPairing(db, env)
+    const heard = vi.spyOn(advisorServer, 'onBotUpdate').mockResolvedValue(true)
     const seen: string[] = []
     const core = [
       vi.fn(async () => { seen.push('first'); return false }),
       vi.fn(async () => { seen.push('second'); return true }),
     ]
-    await createBotDispatcher({ db, config, auth, token: 'T0KEN', core })(start(pairingToken))
+    await createBotDispatcher({ db, config, auth, token: 'T0KEN', core })(text)
     expect(seen).toEqual(['first', 'second'])
-    expect(chat(db)).toBeNull()
+    expect(heard).not.toHaveBeenCalled()
+    heard.mockRestore()
   })
 
   it('a button press nobody takes is still answered, so its spinner stops; a taken one and a text are not', async () => {
@@ -47,7 +47,7 @@ describe('the bot dispatcher', () => {
 
     calls.length = 0
     await createBotDispatcher({ db, config, auth, token: 'T0KEN', fetchImpl, core: [async () => true] })(press('login:x'))
-    await createBotDispatcher({ db, config, auth, token: 'T0KEN', fetchImpl })(start('nothing-pending'))
+    await createBotDispatcher({ db, config, auth, token: 'T0KEN', fetchImpl })({ ...text, text: '/start nothing-pending' })
     expect(calls).toEqual([])
 
     // Telegram failing to take the answer is logged by its code, not thrown

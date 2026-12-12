@@ -1,7 +1,7 @@
 // A history import on SQLite: a dry run that writes nothing, the import in one batch (balances, closures, the closed
 // months, one journal entry), and removing every imported month together. The plan itself is pure (src/domain/historyImport.ts).
 import type { Database, PreparedStatement } from './db'
-import { IMPORT_CLOSER, loadAssets, loadClosedMonths } from './data'
+import { allRows, IMPORT_CLOSER, loadAssets, loadClosedMonths } from './data'
 import { InputError, type Actor } from './http'
 import { commitMutation } from './mutations'
 import { advanceDraftRevision } from './draftRevision'
@@ -28,9 +28,8 @@ function parseInput(body: unknown): HistoryInput {
 
 async function planFor(db: Database, body: unknown, now: Date): Promise<HistoryPlan> {
   const input = parseInput(body)
-  const q = (sql: string) => db.prepare(sql).all().then(r => r.results)
   const [closed, assets, currencies, members] = await Promise.all([
-    loadClosedMonths(db), loadAssets(db), q('SELECT code FROM currencies'), q('SELECT name FROM members'),
+    loadClosedMonths(db), loadAssets(db), allRows(db, 'SELECT code FROM currencies'), allRows(db, 'SELECT name FROM members'),
   ])
   // the latest balance names an account's class and currency
   assets.sort((a, b) => a.date.localeCompare(b.date))

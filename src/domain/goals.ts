@@ -126,7 +126,9 @@ export function unknownSavingsPlan(plan: GoalsPlan): GoalsPlan {
  * saved are the items' base amounts; a goal without a rate (no base amount) is left out, as allocateGoals leaves it out.
  */
 export function goalsInBase(items: GoalItem[], base: string): GoalRow[] {
-  return items.flatMap(g => (g.targetBase === null || g.currentBase === null ? [] : [{ ...g, target: g.targetBase, current: g.currentBase, currency: base }]))
+  return items.flatMap(g => g.targetBase === null || g.currentBase === null ? [] : [{
+    id: g.id, name: g.name, target: g.targetBase, current: g.currentBase, target_date: g.target_date, emoji: g.emoji, currency: base,
+  }])
 }
 
 /** Binary search steps of savingToMeet: the bound halves 50 times, far below a cent */

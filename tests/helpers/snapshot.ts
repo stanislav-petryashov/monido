@@ -22,9 +22,8 @@ export function makeGrowthBeyondSavings(over: Partial<GrowthBeyondSavings> = {})
     months.push({ month: shiftMonth('2030-07', i), startNetWorth: nw, endNetWorth: end, saving, monthlyRate: FIXTURE_MONTHLY_RATE })
     nw = end
   }
-  const growthTotal = Math.pow(1 + FIXTURE_MONTHLY_RATE, 12) - 1
   return {
-    annualRate: growthTotal, growthTotal, months,
+    annualRate: Math.pow(1 + FIXTURE_MONTHLY_RATE, 12) - 1, months,
     monthsSkipped: [{ month: '2030-05', reason: 'no_cashflow' }, { month: '2030-06', reason: 'no_cashflow' }],
     monthsConsidered: 14, minMonths: 6,
     startNetWorth: months[0].startNetWorth, endNetWorth: months[11].endNetWorth, savingsTotal: 10800,
@@ -55,25 +54,14 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
         { class: 'broker', valueBase: 31240 },
         { class: 'real_estate', valueBase: 134000 },
       ],
-      byCurrency: [
-        { currency: 'USD', valueBase: 165240 },
-        { currency: 'RUB', valueBase: 15748 },
-        { currency: 'EUR', valueBase: 3520 },
-      ],
-      byMember: [
-        { member: '', valueBase: 134000 },
-        { member: SHARED, valueBase: 31240 },
-        { member: robin, valueBase: 15748 },
-        { member: noa, valueBase: 3520 },
-      ],
       accounts: [
         { name: 'Lumiora Bank', member: robin, class: 'bank', currency: 'RUB', value: 1200000, valueBase: 15748 },
         { name: 'Brisaluna Bank', member: noa, class: 'bank', currency: 'EUR', value: 3000, valueBase: 3520 },
       ],
       realEstate: [{ name: 'City apartment', member: '', currency: 'USD', value: 134000, valueBase: 134000 }],
       loans: [
-        { name: 'City apartment mortgage', member: robin, type: 'mortgage', currency: 'RUB', rate: 10.4, balance: 3350000, balanceBase: 43963, payment: 41000, paymentBase: 538, repaidPct: 38, interestNext12m: 330000, interestNext12mBase: 4331 },
-        { name: 'Car loan', member: noa, type: 'consumer', currency: 'EUR', rate: 11.2, balance: 3300, balanceBase: 3872, payment: 310, paymentBase: 364, repaidPct: 62, interestNext12m: 330, interestNext12mBase: 387 },
+        { name: 'City apartment mortgage', member: robin, type: 'mortgage', currency: 'RUB', rate: 10.4, balance: 3350000, balanceBase: 43963, payment: 41000, paymentBase: 538 },
+        { name: 'Car loan', member: noa, type: 'consumer', currency: 'EUR', rate: 11.2, balance: 3300, balanceBase: 3872, payment: 310, paymentBase: 364 },
       ],
       securedLoans: [],
       monthDelta: -820, yoyDelta: 9173,

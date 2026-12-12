@@ -121,12 +121,12 @@ describe('the Overview with a partial net worth (#10)', () => {
   const s = build({ ...rows, loans: rows.loans.map(l => (l.type === 'mortgage' ? { ...l, currency: RATELESS } : l)) })
   const last = s.asOf.closedMonth!
 
-  it('the month is partial: no month or year change', () => {
+  it('the month is partial: no month change', () => {
     const partial = partialCapitalMonths(s)
     expect(partialCapitalMonths(clean).size).toBe(0)
     expect(partial.has(last)).toBe(true)
     expect(selectedDeltas(clean.history, last, partialCapitalMonths(clean)).month).not.toBeNull()
-    expect(selectedDeltas(s.history, last, partial)).toEqual({ month: null, year: null })
+    expect(selectedDeltas(s.history, last, partial)).toEqual({ month: null })
   })
 })
 
@@ -211,7 +211,7 @@ describe('real growth over the year needs both net worths known (review 4)', () 
 describe('a partial month is unknown wherever net worth is read (review 9)', () => {
   const s = build(ratelessLoans('mortgage'))
 
-  it('no month or year change, no net worth in the metric drawer, no capital growth', () => {
+  it('no month change, no net worth in the metric drawer, no capital growth', () => {
     expect(clean.capital).toMatchObject({ monthDelta: expect.any(Number), yoyDelta: expect.any(Number) })
     expect(s.capital).toMatchObject({ monthDelta: null, yoyDelta: null })
     expect(METRICS.net_worth.value(s).value).toBeNull()

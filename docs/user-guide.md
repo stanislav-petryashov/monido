@@ -329,7 +329,7 @@ Open **Settings → Notifications**:
 
 How the schedule works: starting from the chosen day, the bot writes every day at the chosen hour while there is at least one month not closed. Once all months are closed, the bot is silent until the next month. If Telegram did not accept the message, the reason is visible in the same block, and the next attempt is in an hour (within the same day; after 23:00, on the next day). When the bot is blocked or the chat is gone, the bot does not retry that day: the next attempt is the next day. When Telegram does not answer at all, the message may still have arrived, so the bot does not send it again that day either. The bot runs at the start of every hour by UTC: in a time zone with a half-hour offset (India, for one) the reminder for 10:00 comes at 10:30, and the time of the next reminder says so.
 
-A month counts as ended in your time zone, so choose the zone correctly: it is shown next to the time of the next reminder. The bot is public, so linking accepts only the exact one-time code issued for your attempt. Each code expires after 10 minutes and can be used once; requesting a new code invalidates the previous one. Other chats sending `/start` cannot become the recipient. The existing recipient is kept until a new pairing succeeds.
+A month counts as ended in your time zone, so choose the zone correctly: it is shown next to the time of the next reminder. The bot is public, so connecting a chat accepts only the exact one-time code issued for your attempt. Each code expires after 10 minutes and can be used once; requesting a new code invalidates the previous one.
 
 ## Categories
 

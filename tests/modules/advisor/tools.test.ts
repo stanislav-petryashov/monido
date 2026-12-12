@@ -21,16 +21,6 @@ function setup(db: TestDb = createTestDb(), env: Record<string, string> = { pass
 }
 
 describe('advisor tools over /api/advisor', () => {
-  it('GET /api/advisor/tools lists get_advisor_guide with its schema and readOnly true', async () => {
-    const res = await setup().call('GET', '/api/advisor/tools')
-    expect(res.status).toBe(200)
-    const { tools } = await res.json() as { tools: { name: string; description: string; inputSchema: Record<string, unknown>; readOnly: boolean }[] }
-    const guide = tools.find(t => t.name === 'get_advisor_guide')!
-    expect(guide).toMatchObject({ readOnly: true, inputSchema: { type: 'object', properties: {} } })
-    expect(guide.description).toMatch(/guide/i)
-    expect(Object.keys(guide).sort()).toEqual(['description', 'inputSchema', 'name', 'readOnly'])
-  })
-
   it('POST /api/advisor/tools/get_advisor_guide answers the guide text, with a body or without', async () => {
     const { call } = setup()
     const withBody = await call('POST', '/api/advisor/tools/get_advisor_guide', {})
@@ -62,24 +52,21 @@ describe('advisor tools over /api/advisor', () => {
   })
 
   it('refuses a request without a signed-in user', async () => {
-    const res = await setup().app.request('/api/advisor/tools')
+    const res = await setup().app.request('/api/advisor/tools/get_advisor_guide', { method: 'POST' })
     expect(res.status).toBe(401)
   })
 
   it('in the demo the advisor\'s paths do not exist: /api/advisor/* answers 404 not_found', async () => {
     const demo = createApp({ db: createTestDb(), config: testConfig({ AUTH_MODE: 'demo' }, 'demo-secret'), auth: authFor(testConfig({ AUTH_MODE: 'demo' }, 'demo-secret')), ratesOnline: false })
-    const res = await demo.request('/api/advisor/tools')
+    const res = await demo.request('/api/advisor/tools/get_advisor_guide', { method: 'POST', headers: { Origin: 'http://localhost' } })
     expect(res.status).toBe(404)
     expect(await res.json()).toEqual({ error: { code: 'not_found' } })
   })
 
-  it('GET on a call path or POST on the list answers 405', async () => {
-    const { call } = setup()
-    for (const [method, path] of [['GET', '/api/advisor/tools/get_advisor_guide'], ['POST', '/api/advisor/tools'], ['DELETE', '/api/advisor/tools']] as const) {
-      const res = await call(method, path, method === 'POST' ? {} : undefined)
-      expect(res.status, `${method} ${path}`).toBe(405)
-      expect(await res.json()).toEqual({ error: { code: 'method_not_allowed' } })
-    }
+  it('GET on a call path answers 405', async () => {
+    const res = await setup().call('GET', '/api/advisor/tools/get_advisor_guide')
+    expect(res.status).toBe(405)
+    expect(await res.json()).toEqual({ error: { code: 'method_not_allowed' } })
   })
 })
 
@@ -107,8 +94,7 @@ describe('get_family_overview', () => {
     writeFamily(db.sqlite, buildFamily({ today: isoDate(new Date()) }))
     const { call } = setup(db)
 
-    const list = await (await call('GET', '/api/advisor/tools')).json() as { tools: { name: string; readOnly: boolean }[] }
-    expect(list.tools.find(t => t.name === 'get_family_overview')).toMatchObject({ readOnly: true })
+    expect(toolInfo(ADVISOR_TOOLS.find(t => t.name === 'get_family_overview')!).readOnly).toBe(true)
 
     const res = await call('POST', '/api/advisor/tools/get_family_overview', {})
     expect(res.status).toBe(200)

@@ -154,12 +154,6 @@ describe('categorisedMonths', () => {
         expect(Math.abs(m.allocatedBase + m.unallocatedBase! - m.totalBase!)).toBeLessThanOrEqual(slack)
         expect(Math.abs(round2(m.categories.reduce((s, c) => s + c.amountBase!, 0)) - m.allocatedBase)).toBeLessThanOrEqual(0.01)
       }
-      for (const m of income) {
-        for (const flow of ['active', 'passive'] as const) {
-          const b = m.byFlow![flow]
-          expect(Math.abs(b.allocatedBase + b.unallocatedBase - b.totalBase)).toBeLessThanOrEqual(0.01 * (f.cfRows.length + 1))
-        }
-      }
     }), RUNS)
   })
 

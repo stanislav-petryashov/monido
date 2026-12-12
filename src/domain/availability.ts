@@ -15,7 +15,7 @@ export function validAssessment(a: AvailabilityAssessment): boolean {
     && (a.available || amounts.every(x => x === 0))
 }
 
-export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete = true) {
+export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete: boolean) {
   let unknown = 0, stale = 0, blocked = !complete || month === null || accounts.length === 0
   const totals = { available: 0, reserve: 0, goals: 0, commitments: 0, free: 0 }
   const rows = accounts.map(account => {

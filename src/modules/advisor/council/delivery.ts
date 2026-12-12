@@ -40,7 +40,7 @@ const lastCode = (lastError: string | null) => (isResent(lastError) ? lastError!
 
 interface DeliveryRow extends MessageRow {
   id: number; proposal_id: number; chat_id: string; message_id: number | null; state: string; dirty: number
-  last_error: string | null; sent_hash: string | null; linked: number
+  last_error: string | null; sent_hash: string | null
 }
 
 export interface DeliveryCounts { sent: number; edited: number; failed: number; blocked: number; skipped: number }
@@ -67,10 +67,8 @@ async function deliverOnce(db: Database, env: ModuleEnv, now: Date, fetchImpl: t
   const counts: DeliveryCounts = { sent: 0, edited: 0, failed: 0, blocked: 0, skipped: 0 }
   const token = env.TELEGRAM_BOT_TOKEN
   if (!token) return counts
-  // `linked`: the recipient still has this chat (a deleted user, or one linked to another account since, is not sent to)
-  const { results } = await db.prepare(`SELECT m.*, v.proposal_id, u.id IS NOT NULL AS linked FROM proposal_messages m
+  const { results } = await db.prepare(`SELECT m.*, v.proposal_id FROM proposal_messages m
     JOIN proposal_versions v ON v.id = m.version_id
-    LEFT JOIN users u ON u.id = m.user_id AND u.telegram_id = m.chat_id AND u.telegram_proposals = 1
     WHERE ((m.dirty > 0 AND m.state IN ('pending', 'sent')) OR (m.state = 'failed' AND m.attempts < ? AND m.updated_at <= ?))
       AND NOT (m.kind = 'notice' AND m.state = 'sent')
     ORDER BY m.id`).bind(MAX_ATTEMPTS, new Date(now.getTime() - (RETRY_AFTER_MS - RETRY_SLACK_MS)).toISOString()).all<DeliveryRow>()
@@ -98,7 +96,8 @@ async function deliverOnce(db: Database, env: ModuleEnv, now: Date, fetchImpl: t
   }
 
   for (const row of results) {
-    if (!row.linked || !await db.prepare('SELECT 1 FROM users WHERE id = ? AND telegram_id = ? AND telegram_proposals = 1').bind(row.user_id, row.chat_id).first()) {
+    // the recipient still has this chat (a deleted user, or one linked to another account since, is not sent to)
+    if (!await db.prepare('SELECT 1 FROM users WHERE id = ? AND telegram_id = ? AND telegram_proposals = 1').bind(row.user_id, row.chat_id).first()) {
       await block(row, 'unlinked')
       continue
     }

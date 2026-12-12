@@ -17,13 +17,13 @@ const acc = (date: string, name: string, value: number, o: Partial<AccountValue>
 const home = (name: string, value: number): RealEstateValue => ({ name, member: '', currency: 'RUB', value, valueBase: value })
 const debt = (date: string, name: string, balance: number, currency = 'RUB'): LoanBalance => ({
   name, member: 'Oleg', type: 'mortgage', currency, rate: 10, balance, balanceBase: round2(balance * rub(currency, date)),
-  payment: 0, paymentBase: 0, repaidPct: null, interestNext12m: 0, interestNext12mBase: 0,
+  payment: 0, paymentBase: 0,
 })
 const cap = (date: string, accounts: AccountValue[], realEstate: RealEstateValue[] = [], loans: LoanBalance[] = []): CapitalSnapshot => {
   const sum = (xs: (number | null)[]) => round2(xs.reduce<number>((a, b) => a + (b ?? 0), 0))
   const assets = sum([...accounts.map(a => a.valueBase), ...realEstate.map(r => r.valueBase)])
   const liabilities = sum(loans.map(l => l.balanceBase))
-  return { date, assets, liabilities, netWorth: round2(assets - liabilities), liquid: 0, byClass: [], byCurrency: [], byMember: [], accounts, realEstate, loans, securedLoans: [] }
+  return { date, assets, liabilities, netWorth: round2(assets - liabilities), liquid: 0, byClass: [], accounts, realEstate, loans, securedLoans: [] }
 }
 const flow = (bank: string, o: { active?: number; passive?: number; expense?: number; currency?: string; member?: string; loan?: true } = {}): CashflowRowBase => {
   const currency = o.currency ?? 'RUB', r = rub(currency, '2026-03-01')

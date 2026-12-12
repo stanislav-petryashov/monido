@@ -9,7 +9,7 @@ import { errorMessage } from '../../i18n/client'
 import { START_DAY_MAX, isTimezone, localTime, type Schedule } from './domain'
 import { fmtDay } from '../../lib/formatters'
 import { useToast } from '../../lib/notifyState'
-import type { RemindersRequest, RemindersView } from '../../domain/api'
+import type { RemindersView } from '../../domain/api'
 import { remindersQuery } from './remindersQuery'
 import { Switch } from '../../components/ui/Switch'
 import { Notice } from '../../components/ui/Notice'
@@ -24,15 +24,6 @@ const clock = (hour: number, minute = 0) => `${String(hour).padStart(2, '0')}:${
 
 /** Zones the browser knows — suggestions for the field; old browsers go without them. */
 const ZONES: string[] = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : []
-
-/** A write to /api/reminders*: its answer is the new view; ok and fail are the notification titles */
-interface Write {
-  url: string
-  method: 'PUT' | 'POST' | 'DELETE'
-  body?: RemindersRequest
-  ok: string
-  fail: string
-}
 
 /** “October 3, 10:05” in the schedule's time zone — not the browser's; nothing with a broken zone. */
 function sentAt(iso: string, timezone: string): string | null {
@@ -87,7 +78,7 @@ const same = (a: Form, b: Form) =>
 const untouched = (view: RemindersView) =>
   view.settings.timezone === 'UTC' && !view.settings.enabled && !view.linked && view.settings.lastSentAt === null
 
-/** Reminder settings under the module card on the Modules page: chat binding, schedule, test message. */
+/** The reminders schedule on Settings → Notifications. */
 export function RemindersBlock() {
   const { t } = useTranslation()
   const reminders = useQuery(remindersQuery)
@@ -116,27 +107,21 @@ function RemindersForm({ view }: { view: RemindersView }) {
   const zoneHintId = useId()
   const clockNow = useClock()
   const send = useMutation({
-    mutationFn: ({ url, method, body }: Write) => apiSend<RemindersView>(url, method, body),
+    mutationFn: (schedule: Form) => apiSend<RemindersView>('/api/reminders', 'PUT', schedule),
     // the answer is the new view
-    onSuccess: (next, { ok }) => {
+    onSuccess: next => {
       queryClient.setQueryData(remindersQuery.queryKey, next)
-      toast.success(ok)
+      toast.success(t('modules.reminders.saved'))
+      setForm(formOf(next))
+      setSuggested(false)
     },
-    onError: (e, { fail }) => toast.error(fail, e),
+    onError: e => toast.error(t('modules.reminders.saveFailed'), e),
   })
   const busy = send.isPending
-  /**
-   * A write to the server. Only saving touches the schedule form: binding a chat or a test
-   * message must not reset what the person chose but has not saved yet.
-   */
-  async function act(write: Write, saved = false) {
-    const next = await send.mutateAsync(write).catch(() => null)
-    if (next && saved) { setForm(formOf(next)); setSuggested(false) }
-  }
 
   function save() {
     if (!isTimezone(form.timezone)) return setZoneError(true)
-    void act({ url: '/api/reminders', method: 'PUT', body: form, ok: t('modules.reminders.saved'), fail: t('modules.reminders.saveFailed') }, true)
+    send.mutate(form)
   }
 
   function detect() {

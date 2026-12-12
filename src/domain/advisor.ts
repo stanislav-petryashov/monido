@@ -3,6 +3,7 @@ import { NAME_MAX } from './names'
 import { AVERAGE_MONTHS, averagedRows } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
+import { goalsInBase } from './goals'
 import { loanPaymentsBase } from './health'
 import { liquidKnown } from './overviewBlocks'
 import { MAX_TERM_MONTHS } from './loans'
@@ -87,7 +88,7 @@ export function parseScenario(body: unknown, today: Date): Scenario {
     case 'save_up': {
       const targetMonth = need('targetMonth')
       // strictly after this month: a target this month leaves no month to save in
-      return typeof targetMonth === 'string' && isMonth(targetMonth) && targetMonth > monthOf(todayIso)
+      return typeof targetMonth === 'string' && MONTH_RE.test(targetMonth) && targetMonth > monthOf(todayIso)
         ? { kind, amount, currency, targetMonth }
         : invalid('targetMonth')
     }
@@ -101,10 +102,6 @@ export function parseScenario(body: unknown, today: Date): Scenario {
         : invalid('targetDate')
     }
   }
-}
-
-function isMonth(v: string): boolean {
-  return MONTH_RE.test(v)
 }
 
 /** The family's numbers the advisor weighs a scenario against; every amount in `base`. */
@@ -194,9 +191,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     sharedActivePerMonth: round2(shared / divisor),
     // every month of the window, a rateless one too: the currency risk is about what the family is paid in, not about the sums
     incomeCurrencies: [...new Set(rows.filter(r => r.active > 0).map(r => r.currency))].sort(),
-    goals: s.goals.items.flatMap(g => g.targetBase === null || g.currentBase === null ? [] : [{
-      id: g.id, name: g.name, target: g.targetBase, current: g.currentBase, target_date: g.target_date, emoji: g.emoji, currency: s.baseCurrency,
-    }]),
+    goals: goalsInBase(s.goals.items, s.baseCurrency),
     rateless: {
       loans: (s.capital?.loans ?? []).filter(l => l.paymentBase === null && l.payment > 0).map(l => ({ name: l.name, currency: l.currency })),
       goals: s.goals.items.filter(g => g.targetBase === null || g.currentBase === null).map(g => ({ id: g.id, name: g.name, currency: g.currency })),

@@ -1,11 +1,10 @@
 import { NAME_MAX } from '../domain/names'
-import { parseDraft } from '../domain/monthClose'
 import { MIGRATION_CLOSER } from './data'
 import type { Database, PreparedStatement } from './db'
 import { advanceDraftRevision } from './draftRevision'
 import { InputError, plainObject, requireRight, type Actor } from './http'
 import { commitMutation } from './mutations'
-import { CHANGE_LOG_INSERT, MEMBER_TABLES } from './rows'
+import { CHANGE_LOG_INSERT, MEMBER_TABLES, storedDrafts } from './rows'
 
 /** A compound, non-revertible rename: reverting one ownership row would split the person's history. */
 export async function renameMember(db: Database, rowid: number, body: unknown, actor: Actor): Promise<{ rowid: number; name: string }> {
@@ -27,16 +26,13 @@ export async function renameMember(db: Database, rowid: number, body: unknown, a
       if (await db.prepare(`SELECT 1 FROM ${table} WHERE member = ? LIMIT 1`).bind(name).first()) throw new InputError('data_conflict', 409)
       statements.push(db.prepare(`UPDATE ${table} SET member = ? WHERE member = ?`).bind(name, before.name))
     }
-    const { results: drafts } = await db.prepare('SELECT month, payload FROM month_drafts').all<{ month: string; payload: string }>()
-    for (const stored of drafts) {
-      let draft
-      try { draft = parseDraft(JSON.parse(stored.payload)) } catch { throw new InputError('draft_conflict', 409) }
+    for (const { month, draft } of await storedDrafts(db)) {
       if (draft.rows.some(row => row.member === name)) throw new InputError('data_conflict', 409)
       if (!draft.rows.some(row => row.member === before.name)) continue
       draft.rows = draft.rows.map(row => row.member === before.name ? { ...row, member: name } : row)
       statements.push(
-        db.prepare('UPDATE month_drafts SET payload = ? WHERE month = ?').bind(JSON.stringify(draft), stored.month),
-        advanceDraftRevision(db, stored.month),
+        db.prepare('UPDATE month_drafts SET payload = ? WHERE month = ?').bind(JSON.stringify(draft), month),
+        advanceDraftRevision(db, month),
       )
     }
     statements.push(

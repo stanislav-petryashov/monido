@@ -210,16 +210,14 @@ describe('capitalChange of any records', () => {
 })
 
 describe('capital at a month end', () => {
-  it('net worth is assets less liabilities, and the breakdowns by class, currency and member sum to the assets', () => {
+  it('net worth is assets less liabilities, and the breakdown by class sums to the assets', () => {
     fc.assert(fc.property(world, w => {
       const { rows, rateAt, today } = rowsOf(w)
       const s = build(w, rows, rateAt, today)
       for (const h of s.history) expect(Math.abs(h.netWorth - (h.assets - h.liabilities))).toBeLessThanOrEqual(0.01)
       const c = s.capital!
       const parts = c.accounts.length + c.realEstate.length
-      for (const breakdown of [c.byClass, c.byCurrency, c.byMember]) {
-        expect(Math.abs(breakdown.reduce((a, b) => a + b.valueBase, 0) - c.assets)).toBeLessThanOrEqual(0.01 * (parts + 1))
-      }
+      expect(Math.abs(c.byClass.reduce((a, b) => a + b.valueBase, 0) - c.assets)).toBeLessThanOrEqual(0.01 * (parts + 1))
     }), RUNS)
   })
 })

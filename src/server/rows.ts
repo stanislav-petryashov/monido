@@ -14,9 +14,8 @@ import { checkModuleDelete, checkModuleRow } from '../modules/rowChecks'
 import { DATA_TABLES, isAuthSettingEntry, isDataTable, isRevertibleTable } from '../domain/journal'
 import { isDay, monthEnd } from '../domain/dates'
 import { ACCOUNT_CLASSES } from '../domain/accounts'
-import { parseDraft } from '../domain/monthClose'
+import { parseDraft, type MonthDraft } from '../domain/monthClose'
 
-export { DATA_TABLES }
 const READABLE_TABLES = [...DATA_TABLES, 'fx_rates', 'change_log'] as const
 export const isReadableTable = (t: string) => (READABLE_TABLES as readonly string[]).includes(t)
 
@@ -152,12 +151,17 @@ async function assertMemberUnused(db: Database, member: unknown): Promise<void> 
   for (const table of MEMBER_TABLES) {
     if (await db.prepare(`SELECT 1 FROM ${table} WHERE member = ? LIMIT 1`).bind(member).first()) throw new InputError('member_in_use', 409)
   }
-  const { results: drafts } = await db.prepare('SELECT payload FROM month_drafts').all<{ payload: string }>()
-  for (const stored of drafts) {
-    let draft
-    try { draft = parseDraft(JSON.parse(stored.payload)) } catch { throw new InputError('draft_conflict', 409) }
+  for (const { draft } of await storedDrafts(db)) {
     if (draft.rows.some(row => row.member === member)) throw new InputError('member_in_use', 409)
   }
+}
+
+/** Every stored month draft, parsed; 409 `draft_conflict` when one no longer parses. */
+export async function storedDrafts(db: Database): Promise<{ month: string; draft: MonthDraft }[]> {
+  const { results } = await db.prepare('SELECT month, payload FROM month_drafts').all<{ month: string; payload: string }>()
+  return results.map(stored => {
+    try { return { month: stored.month, draft: parseDraft(JSON.parse(stored.payload)) } } catch { throw new InputError('draft_conflict', 409) }
+  })
 }
 
 /** A rename moves every record of the member at once: only POST /api/members/:rowid/rename (memberRename.ts) does it. */
@@ -265,8 +269,10 @@ function identityOf(value: unknown): Values {
   return Object.fromEntries(entries) as Values
 }
 
-/** Read/validate only; compose the statements into one guarded mutation. */
-/** `ts`: the journal time, shared by every entry of a compound mutation (a revert finds the entries written with it) */
+/**
+ * Read/validate only; compose the statements into one guarded mutation. `ts`: the journal time, shared by every entry
+ * of a compound mutation (a revert finds the entries written with it).
+ */
 export async function buildUpdateRow(db: Database, table: string, rowid: number, body: unknown, actor: Actor, ts?: string): Promise<MutationPlan<Record<string, unknown>>> {
   if (!isDataTable(table)) throw new InputError('read_only_table', 403)
   assertNotRouteOnlyTable(table)
@@ -383,7 +389,6 @@ async function isClosedMonth(db: Database, month: string): Promise<boolean> {
 const sameRow = (current: Record<string, unknown>, expected: Record<string, unknown>) =>
   Object.keys(expected).every(k => String(current[k] ?? null) === String(expected[k] ?? null))
 
-/** Undoes one journaled change, if the row still looks exactly as that change left it. */
 /**
  * The loans' `secured_by` rewrites journaled with a property change (same time, actor and source; before: the property's
  * name), put back where the loan still holds what the change left. Each gets its own revert entry; one already reverted,
@@ -408,6 +413,7 @@ async function revertCollateral(db: Database, actor: Actor, entry: ChangeLogRow,
   return statements
 }
 
+/** Undoes one journaled change, if the row still looks exactly as that change left it. */
 export async function revertChange(db: Database, id: number, actor: Actor): Promise<{ reverted: number }> {
   // guarded: a write landing between the checks and the batch reruns them (a later edit is never overwritten)
   return commitMutation(db, async () => {

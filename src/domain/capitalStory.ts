@@ -2,6 +2,7 @@
 // bridge, the sentence that names the main cause, the yardstick "how often markets went negative" and the cumulative
 // history of what the family added against what net worth did.
 import { addedOf, isMonthChange, marketsOf } from './capitalChange'
+import { periodMonths } from './cashflowPeriod'
 import { shiftMonth } from './dates'
 import { round2 } from './fx'
 import type { AssetPeriod, ChangeCandidate, ChangeItem, ChangeRowKey, MonthChange, MonthChangeGap } from './types'
@@ -220,8 +221,7 @@ export function capitalChangeView(all: (MonthChange | MonthChangeGap)[], kind: A
   const last = closed.at(-1)
   if (!last) return null
   const end = month && closed.includes(month) ? month : last
-  const from = kind === 'all' ? '' : shiftMonth(end, -({ month: 1, quarter: 3, year: 12, all: 0 }[kind] - 1))
-  const inRange = closed.filter(m => m >= from && m <= end)
+  const inRange = periodMonths(closed, end, kind)
   // the first month of history has nothing before it: the period starts at its end
   const head = all.find(m => m.month === inRange[0])
   const months = head && !isMonthChange(head) && head.reason === 'no_previous' && inRange.length > 1 ? inRange.slice(1) : inRange

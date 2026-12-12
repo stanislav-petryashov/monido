@@ -27,7 +27,7 @@ export function goalsSnapshot({ track = true, goals = DEMO_GOALS, saving = DEMO_
   const base = makeSnapshot()
   const inUsd = goals.filter(g => g.currency === 'USD')
   const plan = allocateGoals(goals, saving, GOALS_TODAY, {}, 'USD', undefined, ANNUAL_RETURN)
-  const fire = fireSummary(inUsd, {}, 'USD', track ? saving : null, GOALS_TODAY, [])
+  const fire = fireSummary(inUsd, {}, 'USD', track ? saving : null, GOALS_TODAY, [], new Set(), ANNUAL_RETURN)
   return makeSnapshot({
     trackFlows: track,
     asOf: { ...base.asOf, closedMonth: '2026-09', today: '2026-11-12' },

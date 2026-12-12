@@ -25,9 +25,6 @@ export interface CategoryTotal {
   amountBase: number | null
 }
 
-/** One flow's allocation of the month (income only). */
-interface FlowAllocation { allocatedBase: number; totalBase: number; unallocatedBase: number }
-
 export interface CategorisedMonth {
   month: string
   /** The categories with an amount in the month, in the order of the category list, this direction only */
@@ -44,10 +41,6 @@ export interface CategorisedMonth {
    * plus the loan rows' expense (they have no account lines) less the free-source lines, at least 0. Null — a rate is missing
    */
   unallocatedBase: number | null
-  /** Income only: the allocation per flow; absent when a rate is missing */
-  byFlow?: Record<'active' | 'passive', FlowAllocation>
-  /** Income only: the sum of the one-off categories */
-  oneOffBase?: number
   /** allocatedBase ÷ totalBase, %; null without a total */
   coveragePct: number | null
 }
@@ -117,13 +110,11 @@ export function categorisedMonths(
 
     // per account and flow: the remainder the lines leave, an excess clamped and warned
     const remainder: Record<CategoryFlow, number | null> = { active: 0, passive: 0, expense: 0 }
-    const allocatedOf: Record<CategoryFlow, number> = { active: 0, passive: 0, expense: 0 }
     for (const row of monthRows.filter(r => !r.loan)) {
       for (const flow of flows) {
         const rowTotal = totalOf(row, flow)
         const own = (linesByRow.get(row) ?? []).filter(l => l.category.flow === flow).map(l => l.base)
         const sum = sumOrNull(own)
-        if (sum !== null) allocatedOf[flow] += sum
         if (rowTotal === null || sum === null) { remainder[flow] = null; continue }
         if (sum - rowTotal > TOLERANCE) {
           warn({ code: 'lines_exceed_total', params: { context: flow, month, name: row.bank, member: row.member, lines: round2(sum), total: round2(rowTotal) } })
@@ -146,23 +137,10 @@ export function categorisedMonths(
       unallocated = total === null || remainder.active === null || remainder.passive === null ? null : round2(remainder.active + remainder.passive)
     }
 
-    const out: CategorisedMonth = {
+    return {
       month, categories: totals, allocatedBase: allocated, totalBase: total === null ? null : round2(total), unallocatedBase: unallocated,
       coveragePct: total !== null && total > 0 ? round2((allocated / total) * 100) : null,
     }
-    if (direction === 'income') {
-      const flowTotal = (flow: 'active' | 'passive') => sumOrNull(monthRows.map(r => totalOf(r, flow)))
-      const active = flowTotal('active')
-      const passive = flowTotal('passive')
-      if (active !== null && passive !== null && remainder.active !== null && remainder.passive !== null) {
-        out.byFlow = {
-          active: { allocatedBase: round2(allocatedOf.active), totalBase: round2(active), unallocatedBase: round2(remainder.active) },
-          passive: { allocatedBase: round2(allocatedOf.passive), totalBase: round2(passive), unallocatedBase: round2(remainder.passive) },
-        }
-      }
-      out.oneOffBase = round2(totals.filter(c => c.oneOff).reduce((sum, c) => sum + (c.amountBase ?? 0), 0))
-    }
-    return out
   }).filter(m => m.categories.length)
 }
 

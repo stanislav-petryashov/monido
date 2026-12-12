@@ -76,7 +76,7 @@ export function incomeFlow(
     if (!extra || 'noRate' in extra) return { problem: 'noRate' }
     known.push(extra)
   }
-  const inPeriod = (list: CategorisedMonth[]) => list.filter(m => months.includes(m.month) && m.categories.length > 0)
+  const inPeriod = (list: CategorisedMonth[]) => list.filter(m => months.includes(m.month))
   const spendingMonths = inPeriod(categorised.spending)
   const incomeMonths = inPeriod(categorised.income)
   if ([...spendingMonths, ...incomeMonths].some(m => m.categories.some(c => c.amountBase === null))) return { problem: 'noRate' }

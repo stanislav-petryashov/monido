@@ -348,14 +348,8 @@ export function repaidShare(balance: number, principal: number): number | null {
   return principal > 0 ? Math.min(100, Math.max(0, (1 - balance / principal) * 100)) : null
 }
 
-/** Interest the schedule charges in the 12 months after month-end `date` — less than balance × rate while the debt shrinks. */
-export function interestNext12m(schedule: ScheduleRow[], date: string): number {
-  const until = `${Number(date.slice(0, 4)) + 1}${date.slice(4)}`
-  return schedule.reduce((sum, row) => (row.date > date && row.date <= until ? sum + row.interest : sum), 0)
-}
-
 /** Index of the current (next upcoming) payment row: the first one dated after today; -1 when the loan is fully paid. */
-export function currentPaymentIndex(schedule: ScheduleRow[], today = new Date()): number {
+export function currentPaymentIndex(schedule: ScheduleRow[], today: Date): number {
   const todayIso = isoDate(today)
   return schedule.findIndex(r => r.date > todayIso)
 }
@@ -378,19 +372,17 @@ export interface ScheduleSummary {
  * `today`), wherever computeSchedule attached it (the first row takes those made before it, and
  * the installment of this month may have passed with an early payment still planned later in it).
  */
-export function summariseSchedule(schedule: ScheduleRow[], currentIdx: number, earlyPayments: LoanEarlyPayment[] = [], today = new Date()): ScheduleSummary {
+export function summariseSchedule(schedule: ScheduleRow[], currentIdx: number, earlyPayments: LoanEarlyPayment[], today: Date): ScheduleSummary {
   const future = currentIdx === -1 ? [] : schedule.slice(currentIdx)
   const past = currentIdx === -1 ? schedule : schedule.slice(0, currentIdx)
   const sum = (rows: ScheduleRow[], pick: (r: ScheduleRow) => number) => rows.reduce((total, r) => total + pick(r), 0)
   const todayISO = isoDate(today)
   const lastRow = schedule.at(-1)
   const lastYM = lastRow ? monthOf(lastRow.date) : ''
-  // the early payments the schedule holds; without the list, the rows' own sums dated on the row
-  const early = earlyPayments.length > 0
-    ? earlyPayments
-        .filter(ep => monthOf(String(ep.payment_date)) <= lastYM)
-        .map(ep => ({ date: String(ep.payment_date).slice(0, 10), amount: Number(ep.amount) }))
-    : schedule.filter(r => r.earlyPayment > 0).map(r => ({ date: r.date, amount: r.earlyPayment }))
+  // the early payments the schedule holds
+  const early = earlyPayments
+    .filter(ep => monthOf(String(ep.payment_date)) <= lastYM)
+    .map(ep => ({ date: String(ep.payment_date).slice(0, 10), amount: Number(ep.amount) }))
   // nothing left to pay: whatever the dates say, all of it is paid
   const isPaid = (date: string) => currentIdx === -1 || date <= todayISO
   const earlyPaid = early.filter(e => isPaid(e.date)).reduce((total, e) => total + e.amount, 0)
@@ -412,12 +404,12 @@ export function summariseSchedule(schedule: ScheduleRow[], currentIdx: number, e
  * by then and for one not issued yet (the page shows its principal as the debt at issue); a closed loan without a close
  * date stays a debt, as in balanceFromSchedule.
  */
-export function balanceToday(loan: LoanRow, schedule: ScheduleRow[], today = new Date()): number | null {
+export function balanceToday(loan: LoanRow, schedule: ScheduleRow[], today: Date): number | null {
   return balanceFromSchedule(loan, schedule, isoDate(today))
 }
 
 /** What the page shows as owed on `today`: balanceToday, the principal for a loan not issued yet (its debt at issue); null for one closed by then. */
-export function owedOn(loan: LoanRow, schedule: ScheduleRow[], today = new Date()): number | null {
+export function owedOn(loan: LoanRow, schedule: ScheduleRow[], today: Date): number | null {
   const day = isoDate(today)
   return balanceToday(loan, schedule, today) ?? (owingOn(loan, day) && String(loan.issue_date ?? '').slice(0, 10) > day ? Number(loan.principal) : null)
 }
@@ -457,7 +449,7 @@ export interface EarlyPaymentPreview {
   reduce_payment: EarlyPaymentOutcome | null
 }
 
-export function earlyPaymentPreview(loan: LoanRow, payments: LoanEarlyPayment[], draft: EarlyPaymentDraft, today = new Date()): EarlyPaymentPreview | null {
+export function earlyPaymentPreview(loan: LoanRow, payments: LoanEarlyPayment[], draft: EarlyPaymentDraft, today: Date): EarlyPaymentPreview | null {
   const date = draft.payment_date
   if (!isDay(date) || !(Number(draft.amount) > 0)) return null
   const base = computeSchedule(loan, payments)
@@ -493,8 +485,6 @@ export interface LoansTotals {
   payment: number | null
   /** Each loan still paying (its last payment after today), with its next payment in the base currency (null — no rate): the payments track */
   payments: { name: string; payment: number | null }[]
-  /** Interest still ahead; null — no rate */
-  interestAhead: number | null
   /** The month after the first paying loans end, and the monthly payment of the ones still paying from then; null — no rate, or no loan pays on after them */
   endsNext: { from: string; paymentAfter: number } | null
 }
@@ -513,7 +503,7 @@ export function loansTotals(items: { loan: LoanRow; schedule: ScheduleRow[]; pay
     const s = summariseSchedule(schedule, idx, payments, today)
     const pay = schedule[idx]?.scheduledPayment ?? 0
     const base = (v: number) => toBase(v, loan.currency)
-    return { name: loan.name, balance: base(owed), payment: base(pay), interest: base(s.interestLeft), last: s.lastPayment }
+    return { name: loan.name, balance: base(owed), payment: base(pay), last: s.lastPayment }
   }).filter(p => p !== null)
   const sum = (pick: (p: (typeof parts)[number]) => number | null, digits: number) => parts.some(p => pick(p) === null)
     ? null : roundTo(parts.reduce((total, p) => total + roundTo(pick(p)!, digits), 0), digits)
@@ -529,7 +519,6 @@ export function loansTotals(items: { loan: LoanRow; schedule: ScheduleRow[]; pay
     count: open.length,
     balance: sum(p => p.balance, 0),
     payment,
-    interestAhead: sum(p => p.interest, 0),
     payments: paying.map(p => ({ name: p.name, payment: p.payment })),
     endsNext: endMonth !== undefined && paying.length > ending.length && payment !== null && stopping !== null
       ? { from: shiftMonth(endMonth, 1), paymentAfter: round2(payment - stopping) } : null,
@@ -549,7 +538,7 @@ function repaidWithin(schedule: ScheduleRow[]): number {
  * (within repaidWithin). A closing balance of 0 alone proves nothing while payments remain: every annuity ends at 0;
  * and a schedule that stops at the term limit with real debt left is not done.
  */
-export function isScheduleDone(schedule: ScheduleRow[], today = new Date()): boolean {
+export function isScheduleDone(schedule: ScheduleRow[], today: Date): boolean {
   const last = schedule.at(-1)
   if (!last) return false
   const nowYM = monthOf(isoDate(today))

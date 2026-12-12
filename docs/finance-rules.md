@@ -240,7 +240,6 @@ Each kind and level fires once (added this year: once a year); a month that pass
 
 **Logic:** Money must work. Excess cash with the emergency fund covered is lost return.  
 **Source:** `assets` (by class: bank, broker, crypto, other), `real_estate`  
-**Breakdowns:** the capital snapshot also groups assets by currency (the account's or property's own) and by member, in the display currency, largest first; rows without a rate are left out; a property counts under its owner (`real_estate.member`), and an account or property without one counts under an empty member ("No member").
 
 ### Target allocation (medium risk profile)
 

@@ -114,7 +114,7 @@ describe('assetChanges', () => {
 
 describe('currentHoldings', () => {
   it('lists one capital with no change, a holding without a rate at 0', () => {
-    const hs = currentHoldings({ ...end, accounts: [{ ...lumiora, valueBase: null }, brisaluna] })
+    const hs = currentHoldings({ ...end, accounts: [{ ...lumiora, valueBase: null }, brisaluna] }, makeSnapshot({ capitalCoverage: [] }))
     expect(hs.map(h => [h.name, h.valueBase, h.change, h.noRate])).toEqual([['City apartment', 134000, 0, false], ['Brisaluna Bank', 3520, 0, false], ['Lumiora Bank', 0, 0, true]])
   })
 })
@@ -180,7 +180,7 @@ describe('lifecycle provenance', () => {
       ['year', '2030-12', 300, -150, true], ['all', '2029-01', 400, -250, false],
     ] as const) {
       const result = assetChanges(s, period)!
-      expect(result).toMatchObject({ startMonth, startTotal, endTotal: 150, change, startComplete, endComplete: true, complete: startComplete })
+      expect(result).toMatchObject({ startMonth, startTotal, endTotal: 150, change, endComplete: true, complete: startComplete })
       if (!startComplete) expect(result.finding).toBeNull()
     }
   })
@@ -211,6 +211,6 @@ it('honors closure boundaries and does not promote old observations to new posit
 
 it('does not claim complete group totals when endpoint provenance is absent', async () => {
   const { holdingGroups } = await import('../../src/domain/assetChanges')
-  const groups = holdingGroups(currentHoldings(end), false)
+  const groups = holdingGroups(currentHoldings(end, makeSnapshot({ capitalCoverage: [] })), false, false)
   expect(groups.type.every(g => !g.valueKnown && !g.changeKnown)).toBe(true)
 })
