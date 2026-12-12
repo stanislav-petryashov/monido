@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { aggregateAvailability, validAssessment, type AvailabilityAssessment } from '../../src/domain/availability'
+import { aggregateAvailability as aggregate, validAssessment, type AvailabilityAssessment } from '../../src/domain/availability'
 import type { AccountValue } from '../../src/domain/types'
+const aggregateAvailability = (month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete = true) =>
+  aggregate(month, accounts, assessments, complete)
 const account: AccountValue = { name: 'Cash', member: '', class: 'bank', currency: 'USD', value: 100, valueBase: 200 }
 const assessment: AvailabilityAssessment = { month: '2024-03', name: 'Cash', member: '', currency: 'USD', balance: 100, available: true, reserve: 20, goals: 30, commitments: 10 }
 describe('availability', () => {

@@ -1,6 +1,7 @@
 // The first-run setup flag (app_settings.setup_state) and what the wizard needs to know about the data.
 import type { Database } from './db'
 import { InputError, type Actor } from './http'
+import { readSetting } from './familyCurrency'
 import { upsertSetting } from './familySettings'
 import { openMonths, parseDraft } from '../domain/monthClose'
 import type { SetupState, SetupView } from '../domain/api'
@@ -32,8 +33,8 @@ async function anyFamilyData(db: Database): Promise<boolean> {
 
 /** The stored flag; absent or any other value is 'pending'. */
 export async function readSetupState(db: Database): Promise<SetupState> {
-  const row = await db.prepare('SELECT value FROM app_settings WHERE key = ?').bind(KEY).first<{ value: string }>()
-  return row?.value === 'done' || row?.value === 'skipped' ? row.value : 'pending'
+  const value = await readSetting(db, KEY)
+  return value === 'done' || value === 'skipped' ? value : 'pending'
 }
 
 /** Writes 'done' or 'skipped' (anything else is 400 invalid_value) with one change_log entry, only when it differs. */

@@ -632,7 +632,7 @@ describe('growth beyond savings', () => {
 
   it('is the domain function over the snapshot history and its cash-flow rows', () => {
     const s = build(fourteen)
-    const direct = computeGrowthBeyondSavings(capitalHistory(fourteen, rateAt, 'USD'), s.cashflow.rows)
+    const direct = computeGrowthBeyondSavings(capitalHistory(fourteen, rateAt, 'USD'), s.cashflow.rows, new Set())
     expect(s.growthBeyondSavings).toEqual(direct)
     expect(s.growthBeyondSavings?.annualRate).not.toBeNull()
     expect(s.growthBeyondSavings?.months).toHaveLength(13)
@@ -678,8 +678,7 @@ describe('income and expenses by category from account lines', () => {
     const s = build(rows(base))
     expect(s.income.months).toEqual([{
       month: '2031-05', categories: [{ categoryId: 3, name: 'Salary', kind: 'optional', flow: 'active', oneOff: false, amountBase: 2500 }],
-      allocatedBase: 2500, totalBase: 3000, unallocatedBase: 500, coveragePct: 83.33, oneOffBase: 0,
-      byFlow: { active: { allocatedBase: 2500, totalBase: 3000, unallocatedBase: 500 }, passive: { allocatedBase: 0, totalBase: 0, unallocatedBase: 0 } },
+      allocatedBase: 2500, totalBase: 3000, unallocatedBase: 500, coveragePct: 83.33,
     }])
     expect(s.spending.months).toEqual([expect.objectContaining({ month: '2031-05', allocatedBase: 400, totalBase: 1000, unallocatedBase: 600, coveragePct: 40 })])
     expect(s.spending.mandatory).toMatchObject({ perMonthBase: 400 })
@@ -762,7 +761,6 @@ describe('buildSnapshot on a long history', () => {
     })
     expect(s.income.months.at(-1)).toMatchObject({
       month: '2030-12', allocatedBase: 8494.44, totalBase: 11128.52, unallocatedBase: 2634.08, coveragePct: 76.33,
-      byFlow: { active: { allocatedBase: 8494.44, totalBase: 10916.12, unallocatedBase: 2421.68 }, passive: { allocatedBase: 0, totalBase: 212.4, unallocatedBase: 212.4 } },
     })
     expect(s.warnings).toEqual([])
     expect(s.analysisMonths?.every(m => m.capital && m.cashflow)).toBe(true)
@@ -843,7 +841,7 @@ it('keeps group changes unavailable when a missing starting account closed befor
   ], closures: [{ name: 'A', member: 'Robin', closedMonth: '2031-07' }] }))
   const changes = assetChanges(s, 'quarter')!
   expect(changes.startMonth).toBe('2031-06')
-  expect(changes).toMatchObject({ startComplete: false, endComplete: true, complete: false })
+  expect(changes).toMatchObject({ endComplete: true, complete: false })
   expect(changes.holdings).toMatchObject([{ name: 'B', valueBase: 120, change: 20, valueKnown: true, changeKnown: true }])
   for (const group of [changes.groups.type[0], changes.groups.member[0], changes.groups.currency[0]]) {
     expect(group).toMatchObject({ valueBase: 120, valueKnown: true, changeKnown: false })

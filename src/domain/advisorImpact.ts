@@ -160,8 +160,11 @@ function recentDrop(ctx: AdvisorContext): { recentPerMonth: number; yearPerMonth
   return year - last > (RECENT_DROP_POINTS / 100) * ctx.incomePerMonth ? { recentPerMonth: round2(last), yearPerMonth: round2(year) } : null
 }
 
-/** The gaps of the data themselves, whatever the scenario: history, income, mandatory spending, rate-less loans and goals. */
-function dataOnlyGaps(ctx: AdvisorContext): Gap[] {
+/**
+ * The gaps that do not depend on a scenario (no `no_rate` for its amount, no `unknown_goal`): what the family's data
+ * lack, whatever is asked: history, income, mandatory spending, rate-less loans and goals.
+ */
+export function contextGaps(ctx: AdvisorContext): Gap[] {
   const gaps: Gap[] = []
   // the family does not track income and expenses: the monthly figures are unknown, so there is nothing to ask about them
   if (!ctx.trackFlows) gaps.push({ code: 'flows_not_tracked', affects: MONTHLY })
@@ -188,18 +191,13 @@ function dataOnlyGaps(ctx: AdvisorContext): Gap[] {
   return gaps
 }
 
-/** The gaps that do not depend on a scenario (no `no_rate` for its amount, no `unknown_goal`): what the family's data lack. */
-export function contextGaps(ctx: AdvisorContext): Gap[] {
-  return dataOnlyGaps(ctx)
-}
-
 /** The context gaps with the scenario's own: `no_rate` first, `unknown_goal` last. */
 function dataGaps(ctx: AdvisorContext, scenario: Scenario, amountBase: number | null): Gap[] {
   const gaps: Gap[] = []
   if (amountBase === null) {
     gaps.push({ code: 'no_rate', params: { currency: scenario.currency }, affects: [...Object.keys(NO_NUMBERS) as (keyof KeyNumbers)[], 'goals', 'stress', 'credit'] })
   }
-  gaps.push(...dataOnlyGaps(ctx))
+  gaps.push(...contextGaps(ctx))
   const goalId = scenario.kind === 'buy_now' ? scenario.goalId : undefined
   if (goalId !== undefined && !ctx.goals.some(g => g.id === goalId) && !ctx.rateless.goals.some(g => g.id === goalId)) {
     gaps.push({ code: 'unknown_goal', params: { goalId }, affects: ['goals'] })

@@ -26,8 +26,8 @@ const SNAPSHOT = makeSnapshot({
   capital: {
     ...base.capital!, date: '2026-09-30', liabilities: 385453.58,
     loans: [
-      { name: MORTGAGE.name, member: 'Ryan', type: 'mortgage', currency: 'USD', rate: 6.5, balance: 372281.53, balanceBase: 372281.53, payment: 2569.75, paymentBase: 2569.75, repaidPct: 10.5, interestNext12m: 24000, interestNext12mBase: 24000 },
-      { name: CAR.name, member: 'Annika', type: 'consumer', currency: 'USD', rate: 7, balance: 13172.05, balanceBase: 13172.05, payment: 495.03, paymentBase: 495.03, repaidPct: 47, interestNext12m: 800, interestNext12mBase: 800 },
+      { name: MORTGAGE.name, member: 'Ryan', type: 'mortgage', currency: 'USD', rate: 6.5, balance: 372281.53, balanceBase: 372281.53, payment: 2569.75, paymentBase: 2569.75 },
+      { name: CAR.name, member: 'Annika', type: 'consumer', currency: 'USD', rate: 7, balance: 13172.05, balanceBase: 13172.05, payment: 495.03, paymentBase: 495.03 },
     ],
   },
   health: { composite: null, metrics: { debt_payment_ratio: { value: 21.75, zone: 'green' } } },

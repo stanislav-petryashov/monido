@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth, consumerDebtBase, zoneOf, isInverse, zoneThresholds } from '../../src/domain/health'
+import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, zoneOf, isInverse, zoneThresholds } from '../../src/domain/health'
 import type { CapitalSnapshot, HealthKey, MonthTotals, Zone } from '../../src/domain/types'
+
+/** The fund counted in the month's own expenses unless the test names another */
+const computeHealth = (i: Omit<HealthInputs, 'fundExpense'> & { fundExpense?: number | null }) => health({ fundExpense: i.month?.expense ?? null, ...i })
 
 const capital: CapitalSnapshot = {
   date: '2030-08-31', assets: 120000, liabilities: 24000, netWorth: 96000, liquid: 10800,
-  byClass: [], byCurrency: [], byMember: [], accounts: [], realEstate: [], securedLoans: [],
-  loans: [{ name: 'Loan', member: 'Robin', type: 'consumer', currency: 'USD', rate: 16.5, repaidPct: null, balance: 24000, balanceBase: 24000, payment: 800, paymentBase: 800, interestNext12m: 3300, interestNext12mBase: 3300 }],
+  byClass: [], accounts: [], realEstate: [], securedLoans: [],
+  loans: [{ name: 'Loan', member: 'Robin', type: 'consumer', currency: 'USD', rate: 16.5, balance: 24000, balanceBase: 24000, payment: 800, paymentBase: 800 }],
 }
 const month: MonthTotals = { month: '2030-08', income: 6400, active: 5700, passive: 700, expense: 3600, net: 2800 }
 /** Net worth 91,500 a year ago → 96,000 now, beyond 4.5% inflation; the snapshot computes it in the inflation currency */

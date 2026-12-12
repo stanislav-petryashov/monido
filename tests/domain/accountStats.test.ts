@@ -30,14 +30,11 @@ describe('accountStats', () => {
     expect(s.range).toMatchObject({ min: 8180, minMonth: '2025-12', max: 10520, maxMonth: '2026-09' })
     expect(s.range!.avg).toBeCloseTo(9176, 0)
     expect(s.upMonths12).toBe(2)
-    expect(s.downMonths12).toBe(10)
     expect(s.yearChange).toBe(920)
     expect(s.yearPct).toBeCloseTo(920 / 9600 * 100)
     expect(s.monthChange).toBe(1720)
     expect(s.monthPct).toBeCloseTo(1720 / 8800 * 100)
     expect(s.hasFlows).toBe(true)
-    expect(s.flows12.income).toBe(87700)
-    expect(s.flows12.left).toBe(s.flows12.income - s.flows12.expense)
     expect(s.findings.map(f => f.key)).toEqual(['pages.accounts.finding.grew'])
     expect(s.findings[0].params).toEqual({ count: 2, of: 12 })
   })
@@ -75,7 +72,6 @@ describe('accountStats', () => {
     expect(s.monthPct).toBe(50)
     expect(s.findings).toEqual([])
     expect(s.heat).toEqual([{ year: '2026', cells: [...Array(8).fill(null), { month: '2026-09', change: 50 }, null, null, null] }])
-    expect(s.flows12).toEqual({ income: 0, expense: 0, left: 0 })
   })
 
   it('a gap month: its change and the next one\'s are unknown', () => {

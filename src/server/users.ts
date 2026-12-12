@@ -122,13 +122,13 @@ async function journalRow(db: Database, id: number, columns: Column[]): Promise<
   return Object.fromEntries(columns.map(c => [c.name, raw[c.name]]))
 }
 
-export async function createUser(db: Database, body: unknown, actor: Actor, now = new Date()): Promise<UserRow> {
+export async function createUser(db: Database, body: unknown, actor: Actor): Promise<UserRow> {
   const data = plainObject(body)
   if (typeof data.member !== 'string') throw new InputError('required_field', 400, { column: 'member' })
   if (!await db.prepare('SELECT 1 FROM members WHERE name = ?').bind(data.member).first()) throw new InputError('unknown_member', 400)
   if (await db.prepare('SELECT 1 FROM users WHERE member = ?').bind(data.member).first()) throw new InputError('user_exists', 409)
   const rights = parseRights(data.rights, DEFAULT_RIGHTS)
-  const ts = now.toISOString()
+  const ts = new Date().toISOString()
   const columns = await journalColumns(db)
   // AUTOINCREMENT numbers the row, so a deleted user's id is never given again; the journal reads the new id in the same batch
   const after = `(SELECT ${rowJson(columns)} FROM users WHERE id = last_insert_rowid())`
@@ -141,7 +141,7 @@ export async function createUser(db: Database, body: unknown, actor: Actor, now 
   return (await findUser(db, { id }))!
 }
 
-export async function updateUser(db: Database, id: number, body: unknown, actor: Actor, ctx: UserRules, now = new Date()): Promise<UserRow> {
+export async function updateUser(db: Database, id: number, body: unknown, actor: Actor, ctx: UserRules): Promise<UserRow> {
   const data = plainObject(body)
   // guarded: two managers demoted at once must not both pass the last-manager check
   await commitMutation(db, async () => {
@@ -152,7 +152,7 @@ export async function updateUser(db: Database, id: number, body: unknown, actor:
     assertManagerLeft(users, users.map(u => u.id === id ? { ...u, rights } : u), ctx)
     const columns = await journalColumns(db)
     const before = await journalRow(db, id, columns)
-    const ts = now.toISOString()
+    const ts = new Date().toISOString()
     return {
       statements: [
         db.prepare('UPDATE users SET can_edit = ?, can_vote = ?, can_manage = ?, updated_at = ? WHERE id = ?')
@@ -165,7 +165,7 @@ export async function updateUser(db: Database, id: number, body: unknown, actor:
   return (await findUser(db, { id }))!
 }
 
-export async function deleteUser(db: Database, id: number, actor: Actor, ctx: UserRules, now = new Date()): Promise<void> {
+export async function deleteUser(db: Database, id: number, actor: Actor, ctx: UserRules): Promise<void> {
   return commitMutation(db, async () => {
     if (!await findUser(db, { id })) throw new InputError('user_not_found', 404)
     const users = await readUsers(db)
@@ -174,7 +174,7 @@ export async function deleteUser(db: Database, id: number, actor: Actor, ctx: Us
     return {
       statements: [
         db.prepare('DELETE FROM users WHERE id = ?').bind(id),
-        logStatement(db, actor, { table: 'users', rowid: id, op: 'delete', before, afterColumns: null, ts: now.toISOString() }),
+        logStatement(db, actor, { table: 'users', rowid: id, op: 'delete', before, afterColumns: null, ts: new Date().toISOString() }),
       ],
       result: undefined,
     }

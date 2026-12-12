@@ -294,7 +294,7 @@ describe('savingToMeet and shareSteps (the demo, 12.11.2026)', () => {
       { ...goal({ id: 'a', currency: 'EUR', target: 900, current: 90 }), targetBase: 1000, currentBase: 100 },
       { ...goal({ id: 'b', currency: 'XYZ' }), targetBase: null, currentBase: null },
     ]
-    expect(goalsInBase(items, 'USD')).toEqual([{ ...items[0], target: 1000, current: 100, currency: 'USD' }])
+    expect(goalsInBase(items, 'USD')).toEqual([{ ...goal({ id: 'a' }), target: 1000, current: 100, currency: 'USD' }])
   })
 })
 

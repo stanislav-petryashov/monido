@@ -60,9 +60,9 @@ export function errorJson(code: string, status: number, params?: MsgParams) {
   return json({ error: params === undefined ? { code } : { code, params } }, status)
 }
 
-/** /api and everything under /api/: the app's JSON answers, not the SPA page. */
 export const notAllowed = () => errorJson('method_not_allowed', 405)
 
+/** /api and everything under /api/: the app's JSON answers, not the SPA page. */
 export function isApiPath(path: string): boolean {
   return path === '/api' || path.startsWith('/api/')
 }

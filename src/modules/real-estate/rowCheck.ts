@@ -8,7 +8,7 @@ import type { DeleteCheck, RowCheck } from '../rowChecks'
 const MIN_VALUATION_YEAR = 1900
 
 /** The columns every valuation of a property repeats: its purchase and its owner */
-const DETAILS = ['purchase_date', 'purchase_price', 'purchase_currency', 'member'] as const
+export const DETAILS = ['purchase_date', 'purchase_price', 'purchase_currency', 'member'] as const
 
 /** The property's newest valuation row (the one the screen reads its details from); null — no such property. */
 export async function storedProperty(db: Database, name: unknown): Promise<Record<string, unknown> | null> {

@@ -3,7 +3,7 @@ import { toHistoryPoint } from '../../src/domain/capital'
 import { monthEnd, monthsBetween, shiftMonth } from '../../src/domain/dates'
 import { round2 } from '../../src/domain/fx'
 import { computeCagr } from '../../src/domain/goals'
-import { computeGrowthBeyondSavings, MIN_RETURN_MONTHS } from '../../src/domain/returns'
+import { computeGrowthBeyondSavings as growth, MIN_RETURN_MONTHS } from '../../src/domain/returns'
 import type { AccountValue, CapitalSnapshot, CashflowRowBase } from '../../src/domain/types'
 
 const START = '2030-01'
@@ -13,7 +13,7 @@ const month = (i: number) => shiftMonth(START, i)
 function cap(m: string, netWorth: number, accounts: AccountValue[] = []): CapitalSnapshot {
   return {
     date: monthEnd(m), assets: netWorth, liabilities: 0, netWorth, liquid: 0,
-    byClass: [], byCurrency: [], byMember: [], accounts, realEstate: [], loans: [], securedLoans: [],
+    byClass: [], accounts, realEstate: [], loans: [], securedLoans: [],
   }
 }
 
@@ -26,6 +26,8 @@ function flow(m: string, income: number, expense: number, base: Partial<Cashflow
 }
 
 const chain = (rates: number[]) => rates.reduce((p, r) => p * (1 + r), 1) - 1
+const computeGrowthBeyondSavings = (history: CapitalSnapshot[], rows: CashflowRowBase[], partial: ReadonlySet<string> = new Set()) => growth(history, rows, partial)
+const chained = (g: { months: { monthlyRate: number }[] }) => chain(g.months.map(m => m.monthlyRate))
 const dietz = (nw0: number, nw1: number, f: number) => (nw1 - nw0 - f) / (nw0 + f / 2)
 
 describe('computeGrowthBeyondSavings', () => {
@@ -77,9 +79,9 @@ describe('computeGrowthBeyondSavings', () => {
     const g = computeGrowthBeyondSavings(history, flows)
     const r = 1000 / 101000
     expect(g.months[0].monthlyRate).toBeCloseTo(r, 12)
-    expect(g.growthTotal).toBeCloseTo(Math.pow(1 + r, 12) - 1, 6)
-    expect(g.growthTotal).toBeCloseTo(0.1255, 4)
-    expect(g.annualRate).toBeCloseTo(g.growthTotal!, 12)
+    expect(chained(g)).toBeCloseTo(Math.pow(1 + r, 12) - 1, 6)
+    expect(chained(g)).toBeCloseTo(0.1255, 4)
+    expect(g.annualRate).toBeCloseTo(chained(g), 12)
   })
 
   it('a missing balance month skips the gap and the month after it', () => {
@@ -93,7 +95,7 @@ describe('computeGrowthBeyondSavings', () => {
     expect(g.months.map(m => m.month)).not.toContain(month(k + 1))
     expect(g.months).toHaveLength(7)
     const rates = [1, 2, 3, 6, 7, 8, 9].map(i => dietz(nws[i - 1], nws[i], 1000))
-    expect(g.growthTotal).toBeCloseTo(chain(rates), 12)
+    expect(chained(g)).toBeCloseTo(chain(rates), 12)
     expect(g.annualRate).toBeCloseTo(Math.pow(1 + chain(rates), 12 / 7) - 1, 12)
     expect(g.monthsConsidered).toBe(9)
   })
@@ -107,7 +109,7 @@ describe('computeGrowthBeyondSavings', () => {
     const g = computeGrowthBeyondSavings(history, flows, new Set([month(k)]))
     expect(g.monthsSkipped).toEqual([{ month: month(k), reason: 'no_balance' }, { month: month(k + 1), reason: 'no_balance' }])
     const rates = [1, 2, 3, 6, 7, 8, 9].map(i => dietz(nws[i - 1], nws[i], 1000))
-    expect(g.growthTotal).toBeCloseTo(chain(rates), 12)
+    expect(chained(g)).toBeCloseTo(chain(rates), 12)
   })
 
   it('a month without cash flow is left out, not zero', () => {
@@ -119,7 +121,7 @@ describe('computeGrowthBeyondSavings', () => {
     const g = computeGrowthBeyondSavings(history, flows)
     expect(g.monthsSkipped).toEqual([{ month: month(k), reason: 'no_cashflow' }])
     const used = [1, 2, 4, 5, 6, 7].map(i => dietz(nws[i - 1], nws[i], 500))
-    expect(g.growthTotal).toBeCloseTo(chain(used), 12)
+    expect(chained(g)).toBeCloseTo(chain(used), 12)
     const withZero = computeGrowthBeyondSavings(history, [...flows, flow(month(k), 1000, 1000)])
     expect(withZero.annualRate).not.toBeCloseTo(g.annualRate!, 3)
   })
@@ -155,7 +157,6 @@ describe('computeGrowthBeyondSavings', () => {
     expect(g.minMonths).toBe(MIN_RETURN_MONTHS)
     expect(g.annualRate).toBeNull()
     expect(g.months).toHaveLength(5)
-    expect(g.growthTotal).not.toBeNull()
     expect(g.startNetWorth).toBe(100000)
     expect(g.endNetWorth).toBe(106000)
     expect(g.savingsTotal).toBe(2500)
@@ -216,7 +217,7 @@ describe('computeGrowthBeyondSavings', () => {
   it('fewer than two points', () => {
     for (const history of [[], [cap(month(0), 1000)]]) {
       expect(computeGrowthBeyondSavings(history, [])).toEqual({
-        annualRate: null, growthTotal: null, months: [], monthsSkipped: [], monthsConsidered: 0, minMonths: MIN_RETURN_MONTHS,
+        annualRate: null, months: [], monthsSkipped: [], monthsConsidered: 0, minMonths: MIN_RETURN_MONTHS,
         startNetWorth: null, endNetWorth: null, savingsTotal: null, growthAmount: null,
       })
     }
@@ -227,7 +228,7 @@ describe('computeGrowthBeyondSavings', () => {
     const g = computeGrowthBeyondSavings(nws.map((nw, i) => cap(month(i), nw)), nws.slice(1).map((_, i) => flow(month(i + 1), 1000, 1000)))
     expect(g.months).toHaveLength(6)
     expect(g.annualRate).toBeNull()
-    const numbers = [g.growthTotal, g.startNetWorth, g.endNetWorth, g.savingsTotal, ...g.months.flatMap(m => Object.values(m))]
+    const numbers = [g.startNetWorth, g.endNetWorth, g.savingsTotal, ...g.months.flatMap(m => Object.values(m))]
       .filter((v): v is number => typeof v === 'number')
     for (const v of numbers) expect(Number.isFinite(v)).toBe(true)
   })

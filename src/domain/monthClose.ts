@@ -294,7 +294,7 @@ export function balanceCheck(value: number, previous: number): BalanceCheck {
 /**
  * What keeps the month from closing: one entry per account, then per loan line (key `loan:<name>`, the name is in the
  * problem), then per account whose lines exceed a total (`excess`, from allocationExcess; the server enforces the same
- * rule at close); empty — it may close. Without the cash-flow module only the balance is needed.
+ * rule at close); empty — it may close. Without `flows` (the family does not track income and expenses) only the balance is needed.
  */
 export function problemsIn(rows: DraftRow[], flows = true, loans: DraftLoanPayment[] = [], excess: readonly AllocationExcess[] = []): ProblemEntry[] {
   if (!rows.length) return [{ key: '', name: '', member: '', problem: { code: 'no_accounts' } }]

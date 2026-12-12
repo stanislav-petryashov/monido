@@ -419,6 +419,8 @@ export function authRoutes(
     const mode = auth.mode()
     const key = auth.signingKey()
     const token = auth.botToken()
+    /** The way in, its key and its bot are still the ones this request started under */
+    const unchanged = () => auth.mode() === mode && auth.signingKey() === key && auth.botToken() === token
     if (mode !== 'telegram' && mode !== 'password') return errorJson('wrong_mode', 409)
     if (mode === 'password') {
       const actor = await resolveActor(c, db, auth)
@@ -438,7 +440,7 @@ export function authRoutes(
       if (!selected) return errorJson('user_not_found', 404)
       if (!selected.telegramSignIn) return errorJson('invalid_value', 400, { column: 'signIn' })
       target = {
-        valid: () => auth.mode() === mode && auth.signingKey() === key && auth.botToken() === token,
+        valid: unchanged,
         async confirm(telegram, valid) {
           const current = await findUser(db, { id: userId })
           if (!valid() || !current || !current.telegramSignIn || current.createdAt !== selected.createdAt || current.telegramId !== selected.telegramId || current.telegramLinkedAt !== selected.telegramLinkedAt) return 'expired'
@@ -457,12 +459,12 @@ export function authRoutes(
         },
       }
     }
-    if (auth.mode() !== mode || auth.signingKey() !== key || auth.botToken() !== token) return errorJson('wrong_mode', 409)
+    if (!unchanged()) return errorJson('wrong_mode', 409)
     const previous = (await getSignedCookie(c, key, LOGIN_COOKIE) || '').split('.')
     if (previous[0] && previous[1]) logins.cancel(previous[0], previous[1])
     deleteCookie(c, SWITCH_COOKIE, { path: '/api/auth-settings' })
     // capped per /64 like the limiter; ranked for eviction by /48, so a flood over one allocation's /64s goes first
-    const { code, secret } = logins.start(target ?? { valid: () => auth.mode() === mode && auth.signingKey() === key && auth.botToken() === token }, client, limiterKey(clientAddress(c, config), 48))
+    const { code, secret } = logins.start(target ?? { valid: unchanged }, client, limiterKey(clientAddress(c, config), 48))
     await setSignedCookie(c, LOGIN_COOKIE, `${code}.${secret}`, auth.signingKey(), { ...sessionCookie(config, LOGIN_TTL_S), path: '/api/auth/telegram' })
     return withCookies(c, json({ link: `https://t.me/${bot}?start=login_${code}`, attempt: code }))
   }))

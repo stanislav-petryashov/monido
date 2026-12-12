@@ -70,7 +70,7 @@ export async function bindIdentity(db: Database, userId: number, account: Provid
 }
 
 /** Unbinds the user's account; 409 `last_manager` when they are the last manager bound under `lastManagerIssuer` (the provider mode's) */
-export async function unbindIdentity(db: Database, userId: number, actor: Actor, rules: { lastManagerIssuer: string | null }, now = new Date()): Promise<void> {
+export async function unbindIdentity(db: Database, userId: number, actor: Actor, rules: { lastManagerIssuer: string | null }): Promise<void> {
   const read = db.readToken()
   const identity = await findIdentity(db, { userId })
   if (!identity) throw new InputError('identity_not_found', 404)
@@ -81,7 +81,7 @@ export async function unbindIdentity(db: Database, userId: number, actor: Actor,
     if (manager?.can_manage && !other) throw new InputError('last_manager', 409)
   }
   try {
-    await db.guardedBatch(read, deleteStatements(db, actor, identity, now.toISOString()))
+    await db.guardedBatch(read, deleteStatements(db, actor, identity, new Date().toISOString()))
   } catch (error) {
     // the rows changed while this was checked: the caller reloads and decides again
     if (error instanceof DbReadConflict) throw new InputError('draft_conflict', 409)

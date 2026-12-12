@@ -276,7 +276,7 @@ describe.each(LANGUAGES)('flow lines of the %s family', key => {
     expect(snapshot.warnings).toEqual([])
     const months = snapshot.income.months
     expect(months).toHaveLength(12)
-    expect(months.some(m => m.oneOffBase! > 0)).toBe(true)
+    expect(months.some(m => m.categories.some(c => c.oneOff && c.amountBase! > 0))).toBe(true)
     expect(months.at(-1)!.unallocatedBase).toBeGreaterThan(0)
     expect(months.slice(0, -1).every(m => m.unallocatedBase === 0 || m.unallocatedBase === null)).toBe(true)
     expect(snapshot.spending.months).toHaveLength(12)

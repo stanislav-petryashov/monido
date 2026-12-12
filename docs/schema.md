@@ -332,14 +332,14 @@ CREATE TABLE reminder_settings (
   last_sent_at TEXT,                             -- the last successful send, ISO
   last_error   TEXT,                             -- why the last send failed: JSON {"code", "params"?} (`errors.<code>`), or NULL
   language     TEXT    NOT NULL DEFAULT 'en-US', -- 0010; legacy, unused: the messages are in the family language (app_settings)
-  pairing_hash       TEXT,                       -- 0014: sha256 of the pending one-time link code
-  pairing_expires_at TEXT                        -- 0014: its expiry; NULL once the chat is linked
+  pairing_hash       TEXT,                       -- 0014: unused since the one-time link code went
+  pairing_expires_at TEXT                        -- 0014: unused, as pairing_hash
 );
 ```
 
 Migration `0010` added `language` (a chat bound before it got `ru-RU`, everything else `en-US`) and cleared the old prose `last_error` values. The column is no longer read for the messages, which go out in the family language (`app_settings.language`, `src/modules/reminders/reminders.ts`); migration `0015` read it once to seed that language.
 
-Migration `0014` adds `pairing_hash` and `pairing_expires_at`: the sha256 of the one-time code that links a chat and its expiry (10 minutes); issuing a new code replaces it. When the bot hears a private `/start <code>` with the pending code, the chat is linked and `pairing_expires_at` becomes NULL in the same write; the consumed hash stays until the next code or an unlink, so the browser that issued it can confirm the link.
+Migration `0014` added `pairing_hash` and `pairing_expires_at` for the one-time code that linked a chat through `/start <code>`. That flow is gone (recipients are the linked family accounts and groups; a chat linked by it keeps receiving as the `legacy` recipient until it is disconnected), so nothing writes the two columns any more: an unlink and the demo template only clear them.
 
 A restore keeps the live row and never copies a backup file's, so a chat unlinked since the backup is not linked again (`RESTORE_KEEP`, `src/server/restore.ts`).
 

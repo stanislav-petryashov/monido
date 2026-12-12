@@ -132,32 +132,10 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
   }
 }
 
-export type CashflowGroupBy = 'month' | 'member' | 'account' | 'currency'
-/** A group's sums; null — a row of it has no rate */
-export interface CashflowGroup {
-  month?: string; bank?: string; member?: string; currency?: string
-  income: number | null; active: number | null; passive: number | null; expense: number | null
-}
-
-export function groupCashflow(rows: CashflowRowBase[], by: CashflowGroupBy): CashflowGroup[] {
-  const dims = (r: CashflowRowBase) =>
-    by === 'month' ? { month: r.month }
-      : by === 'member' ? { member: r.member }
-        : by === 'currency' ? { currency: r.currency }
-          : { bank: r.bank, member: r.member }
-  const groups = new Map<string, { dims: ReturnType<typeof dims>; rows: CashflowRowBase[] }>()
-  for (const r of rows) {
-    const d = dims(r)
-    const key = JSON.stringify(d)
-    const group = groups.get(key)
-    if (group) group.rows.push(r)
-    else groups.set(key, { dims: d, rows: [r] })
-  }
-  return [...groups.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, g]) => {
-      const t = totals(g.rows)
-      return t ? { ...g.dims, income: round2(t.income), active: round2(t.active), passive: round2(t.passive), expense: round2(t.expense) }
-        : { ...g.dims, income: null, active: null, passive: null, expense: null }
-    })
+/** Income and expenses per member, in name order; null — a row of theirs has no rate */
+export function flowsByMember(rows: CashflowRowBase[]): { member: string; income: number | null; expense: number | null }[] {
+  return [...groupBy(rows, r => r.member)].sort(([a], [b]) => a.localeCompare(b)).map(([member, group]) => {
+    const t = totals(group)
+    return { member, income: t ? round2(t.income) : null, expense: t ? round2(t.expense) : null }
+  })
 }

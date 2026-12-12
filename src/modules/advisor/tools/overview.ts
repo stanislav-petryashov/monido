@@ -1,6 +1,6 @@
 import { familyOverview } from '../../../domain/advisorOverview'
 import { ANSWER_RULES } from '../guide'
-import { advisorSnapshot } from './snapshot'
+import { advisorSnapshot, expectedReturnPct } from './snapshot'
 import type { AdvisorTool } from './registry'
 
 export const getFamilyOverview: AdvisorTool = {
@@ -10,6 +10,6 @@ export const getFamilyOverview: AdvisorTool = {
   right: null,
   async run(ctx) {
     const snapshot = await advisorSnapshot(ctx)
-    return { ...familyOverview(snapshot, ctx.now), expectedReturnPct: Math.round(snapshot.expectedReturn * 10000) / 100, answerRules: ANSWER_RULES }
+    return { ...familyOverview(snapshot, ctx.now), expectedReturnPct: expectedReturnPct(snapshot), answerRules: ANSWER_RULES }
   },
 }

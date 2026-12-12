@@ -44,21 +44,19 @@ export type CategoryDirection = 'income' | 'expense'
 export const directionOf = (flow: CategoryFlow): CategoryDirection => (flow === 'expense' ? 'expense' : 'income')
 /**
  * A category of the family's list. `kind` applies to expense categories; an income one holds the stored default
- * `optional`, which means nothing for it. `oneOff` marks an income that does not repeat (a bonus); no metric reads it yet.
+ * `optional`, which means nothing for it. `oneOff` marks an income that does not repeat (a bonus).
  */
 export interface SpendingCategory { id: number; name: string; kind: CategoryKind; flow: CategoryFlow; oneOff: boolean }
 /** One account's amount in one category for a month; `date` is the month's first day; the currency is the account row's. */
 export interface FlowLineInput { date: string; bank: string; member: string; category_id: number; amount: number }
 /** A month's spending in one category from one statement source; `date` is the month's first day. */
 export interface CategorySpendingInput { date: string; category_id: number; source: string; amount: number; currency: string }
-/** A mandatory monthly spending the family typed by hand, used when there is no category data. */
 export interface RealEstateInput {
   name: string; purchase_date: string; purchase_price: number; purchase_currency: string
   valuation_year: number; value: number; currency: string
   /** The owner; null — none set */
   member: string | null
 }
-export interface AccountTransferInput { date: string; name: string; member: string; amount: number; currency: string }
 export interface GoalRow {
   id: string; name: string; target: number; current: number
   target_date: string; emoji: string | null; currency: string
@@ -129,7 +127,7 @@ export interface FireSummary {
   progressPct: number
   /** Already reached: what it holds is at least its target (then `forecastMonth` is this month) */
   reached: boolean
-  /** The month the plan reaches it, the 8% return included ('YYYY-MM'; this month once reached); null — never within the horizon, or the savings are unknown */
+  /** The month the plan reaches it, the expected return included ('YYYY-MM'; this month once reached); null — never within the horizon, or the savings are unknown */
   forecastMonth: string | null
   /** What it holds by its deadline month on the plan; null — the savings are unknown */
   atDeadlineBase: number | null
@@ -150,10 +148,6 @@ export interface LoanBalance {
   balance: number; balanceBase: number | null
   /** The scheduled payment of the snapshot month (the schedule's, early payments included; 0 when none falls in it); `paymentBase` is converted at the month-end rate, null — no rate */
   payment: number; paymentBase: number | null
-  /** Share of the original loan amount already repaid, % (0–100); null — the amount is unknown */
-  repaidPct: number | null
-  /** Scheduled interest for the 12 months after the snapshot date */
-  interestNext12m: number; interestNext12mBase: number | null
 }
 /**
  * A loan secured by a property of the snapshot (`loans.secured_by`), issued by the snapshot date: its balance there from
@@ -171,10 +165,6 @@ export interface CapitalSnapshot {
   date: string                   // last day of the snapshot month
   assets: number; liabilities: number; netWorth: number; liquid: number
   byClass: { class: AccountClass | 'real_estate'; valueBase: number }[]
-  /** Assets by the currency they are held in (value in the base currency); like byClass, largest first and without rate-less rows */
-  byCurrency: { currency: string; valueBase: number }[]
-  /** Assets by owner; '' — no member (accounts and properties without one) */
-  byMember: { member: string; valueBase: number }[]
   accounts: AccountValue[]
   realEstate: RealEstateValue[]
   loans: LoanBalance[]
@@ -257,8 +247,6 @@ export interface ReturnMonth { month: string; startNetWorth: number; endNetWorth
 export interface GrowthBeyondSavings {
   /** A year's growth, a fraction (0.054 = 5.4 %); null — fewer than `minMonths` used months, or the chain lost everything */
   annualRate: number | null
-  /** The chained growth over the used months, before it is brought to a year; null — no used month */
-  growthTotal: number | null
   /** The used months, ascending */
   months: ReturnMonth[]
   monthsSkipped: { month: string; reason: ReturnSkipReason }[]

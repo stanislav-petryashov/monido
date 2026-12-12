@@ -139,7 +139,7 @@ describe('CashFlow income by source', () => {
   const month = (over: Partial<CategorisedMonth> = {}): CategorisedMonth => ({
     month: '2031-06',
     categories: [cat(1, 'Salary', 'active', 5000), cat(2, 'Bonus', 'active', 800, true), cat(3, 'Rent', 'passive', 400)],
-    allocatedBase: 6200, totalBase: 6730, unallocatedBase: 530, oneOffBase: 800, coveragePct: 92.1, ...over,
+    allocatedBase: 6200, totalBase: 6730, unallocatedBase: 530, coveragePct: 92.1, ...over,
   })
   const withIncome = (months: CategorisedMonth[]) => flowsSnapshot({ income: { months } })
   const card = () => within(screen.getByRole('region', { name: 'Where it came from' }))
@@ -153,7 +153,7 @@ describe('CashFlow income by source', () => {
     expect(card().getByText('One-off income $800 (Bonus) is not counted in forecasts.')).toBeInTheDocument()
   })
   it('has no Not split row when everything is split, and no one-off line without one-off sources', () => {
-    renderPage(<CashFlow />, withIncome([month({ categories: [cat(1, 'Salary', 'active', 6730)], allocatedBase: 6730, unallocatedBase: 0, oneOffBase: 0, coveragePct: 100 })]))
+    renderPage(<CashFlow />, withIncome([month({ categories: [cat(1, 'Salary', 'active', 6730)], allocatedBase: 6730, unallocatedBase: 0, coveragePct: 100 })]))
     expect(card().queryByText(/^Not split/)).toBeNull()
     expect(card().queryByText(/One-off income/)).toBeNull()
   })

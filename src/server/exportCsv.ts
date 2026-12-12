@@ -2,7 +2,8 @@
 import { isoDate } from '../domain/dates'
 import type { Database } from './db'
 import { attachment } from './http'
-import { DATA_TABLES, tableColumns } from './rows'
+import { DATA_TABLES } from '../domain/journal'
+import { tableColumns } from './rows'
 import { zipStore } from './zip'
 
 /** The tables exported: every Data-section table and the list of closed months. */

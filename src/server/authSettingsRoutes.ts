@@ -28,14 +28,13 @@ const SHOWN_PARAMS: ReadonlySet<string> = new Set(['telegram.status', 'telegram.
 /** At most one getMe per this many ms: Telegram's own rate limits are real */
 const GET_ME_INTERVAL_MS = 5_000
 
-export function authSettingsRoutes({ db, config, auth, bot, limiter, telegramFetch, now = Date.now }: {
+export function authSettingsRoutes({ db, config, auth, bot, limiter, telegramFetch }: {
   db: SqliteDatabase
   config: AppConfig
   auth: AuthRuntime
   bot?: Pick<BotHandle, 'username' | 'status'>
   limiter: LoginLimiter
   telegramFetch?: typeof fetch
-  now?: () => number
 }): Hono<{ Variables: AuthVariables }> {
   const app = new Hono<{ Variables: AuthVariables }>()
   const demo = config.authMode === 'demo'
@@ -154,8 +153,8 @@ export function authSettingsRoutes({ db, config, auth, bot, limiter, telegramFet
     const raw = field(await readJson(c.req.raw), 'token')
     const token = typeof raw === 'string' ? raw.trim() : ''
     if (!BOT_TOKEN.test(token)) throw new InputError('invalid_value', 400, { column: 'token' })
-    if (now() - lastGetMe < GET_ME_INTERVAL_MS) throw new InputError('too_many_attempts', 429)
-    lastGetMe = now()
+    if (Date.now() - lastGetMe < GET_ME_INTERVAL_MS) throw new InputError('too_many_attempts', 429)
+    lastGetMe = Date.now()
     const verify = async (t: string) => {
       try {
         return await getMe(t, telegramFetch)
@@ -204,33 +203,26 @@ export function authSettingsRoutes({ db, config, auth, bot, limiter, telegramFet
     const assertFresh = () => {
       if (auth.generation() !== generation || auth.mode() !== mode || auth.botToken() !== botToken) throw new InputError('unauthorized', 401)
     }
-    if (next === 'oidc') {
-      // from the family password only: the test sign-in that earns the ticket runs there
-      if (mode !== 'password') throw new InputError('wrong_mode', 409)
-      const link = oidcLink()
-      if (config.oidc?.problem !== null || link === null) throw new InputError('oidc_unavailable', 409)
-      if (!await hasSignInManager(db, link)) throw new InputError('no_linked_manager', 409)
-      const ticket = await readOidcTicket(c)
+    if (next === 'oidc' || next === 'telegram') {
+      let ticket
+      if (next === 'oidc') {
+        // from the family password only: the test sign-in that earns the ticket runs there
+        if (mode !== 'password') throw new InputError('wrong_mode', 409)
+        const link = oidcLink()
+        if (config.oidc?.problem !== null || link === null) throw new InputError('oidc_unavailable', 409)
+        if (!await hasSignInManager(db, link)) throw new InputError('no_linked_manager', 409)
+        ticket = await readOidcTicket(c)
+      } else {
+        if (!botReady()) throw new InputError('no_bot', 409)
+        if (!await hasSignInManager(db)) throw new InputError('no_linked_manager', 409)
+        ticket = await readTicket(c)
+      }
       if (!ticket) throw new InputError('no_proof', 409)
-      if (now() - ticket.approvedAt >= SWITCH_TTL_MS) throw new InputError('proof_expired', 409)
+      if (Date.now() - ticket.approvedAt >= SWITCH_TTL_MS) throw new InputError('proof_expired', 409)
       const { actor } = ticket
       if (!actor.rights.manage) throw new InputError('proof_not_manager', 409, { member: actor.name })
       assertFresh()
-      await auth.setMode('oidc', actor)
-      deleteCookie(c, SWITCH_COOKIE, { path: '/api/auth-settings' })
-      await issueSession(c, auth, config, { userId: actor.userId! })
-      return withCookies(c, json({ ok: true }))
-    }
-    if (next === 'telegram') {
-      if (!botReady()) throw new InputError('no_bot', 409)
-      if (!await hasSignInManager(db)) throw new InputError('no_linked_manager', 409)
-      const ticket = await readTicket(c)
-      if (!ticket) throw new InputError('no_proof', 409)
-      if (now() - ticket.approvedAt >= SWITCH_TTL_MS) throw new InputError('proof_expired', 409)
-      const { actor } = ticket
-      if (!actor.rights.manage) throw new InputError('proof_not_manager', 409, { member: actor.name })
-      assertFresh()
-      await auth.setMode('telegram', actor)
+      await auth.setMode(next, actor)
       deleteCookie(c, SWITCH_COOKIE, { path: '/api/auth-settings' })
       await issueSession(c, auth, config, { userId: actor.userId! })
       return withCookies(c, json({ ok: true }))

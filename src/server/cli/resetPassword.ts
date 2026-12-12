@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { resetPasswordRows } from '../authSettings'
 import { ConfigError, loadConfig } from '../config'
 import { openDatabase, type SqliteDatabase } from '../db'
-import { InputError, type Actor } from '../http'
+import type { Actor } from '../http'
 
 const ACTOR: Actor = { name: 'reset-password', source: 'config', rights: { edit: false, vote: false, manage: false }, userId: null }
 
@@ -46,9 +46,6 @@ export async function run(_argv: string[], deps: ResetDeps): Promise<number> {
   }
   try {
     resetPasswordRows(db.sqlite, config, ACTOR)
-  } catch (err) {
-    if (err instanceof InputError) { print(`Nothing to reset in AUTH_MODE=${config.authMode}.`); return 1 }
-    throw err
   } finally {
     if (opened) db.close()
   }

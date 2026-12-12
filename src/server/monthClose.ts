@@ -1,7 +1,7 @@
 // The month-close wizard on SQLite: state for the screen, a draft per month, and closing a month
 // as one batch — balances, flows, journal and the closed mark land together or not at all.
 import type { Database, PreparedStatement } from './db'
-import { str, loadAssets, loadCashflow, loadClosedMonths, loadClosures, loadEarlyPayments, loadLoanPayments, loadLoans, readTrackFlows } from './data'
+import { allRows, str, loadAssets, loadCashflow, loadClosedMonths, loadClosures, loadEarlyPayments, loadLoanPayments, loadLoans, readTrackFlows } from './data'
 import { InputError, type Actor } from './http'
 import { commitMutation } from './mutations'
 import { advanceDraftRevision, draftRevision, requireDraftRevision, revisionRecords } from './draftRevision'
@@ -40,16 +40,15 @@ export interface Loaded {
 }
 
 export async function load(db: Database): Promise<Loaded> {
-  const q = (sql: string) => db.prepare(sql).all().then(r => r.results)
   const [closed, closures, assets, cashflow, members, currencies, flows, transfers] = await Promise.all([
     loadClosedMonths(db),
     loadClosures(db),
     loadAssets(db),
     loadCashflow(db),
-    q('SELECT name FROM members'),
-    q('SELECT code FROM currencies'),
+    allRows(db, 'SELECT name FROM members'),
+    allRows(db, 'SELECT code FROM currencies'),
     readTrackFlows(db),
-    q('SELECT rowid, date, name, member, amount, currency FROM account_transfers'),
+    allRows(db, 'SELECT rowid, date, name, member, amount, currency FROM account_transfers'),
   ])
   // hidden like the flows: while they are not tracked the wizard neither asks for nor touches loan payments
   const [loans, earlyPayments, loanPayments] = flows
@@ -129,6 +128,7 @@ async function stateFrom(db: Database, data: Loaded, now: Date, pendingDraft?: M
   const draft = saved ? readDraft(saved.payload)
     : month && strayRows ? draftFromRows(month, stray.balances, stray.flows, accountsIn(data, prev), new Set(), strayLoans, strayTransfers) : null
   const rows = month ? accountsFor(prev, data.assets, data.cashflow, data.closures, draft) : []
+  const suggested = month ? suggestedAccounts(prev, data.assets, data.cashflow, data.closures, rows) : []
   const loanPayments = month ? loanPaymentsFor(month, data.loans, data.earlyPayments, draft) : []
   const hints = month ? hintsFor(prev, data.assets) : {}
   // a closed month without loan payment rows kept them inside its expenses (before they were entered apart)
@@ -148,13 +148,13 @@ async function stateFrom(db: Database, data: Loaded, now: Date, pendingDraft?: M
       storedLoans: revisionRecords(strayLoans), storedTransfers: revisionRecords(strayTransfers), loans: revisionRecords(data.loans),
       earlyPayments: revisionRecords(data.earlyPayments.map(payment => ({ ...payment, notes: undefined }))),
       trackFlows: data.flows, members: data.members, currencies: data.currencies,
-      suggested: suggestedAccounts(prev, data.assets, data.cashflow, data.closures, rows),
+      suggested,
     }, pendingDraft !== undefined) : null,
     draftSavedAt: saved && draft ? saved.updated_at : null,
     lastClosed: last ? { month: last.month, reopenable: last.source === 'wizard' } : null,
     nextOpensOn: month ? null : `${shiftMonth(prevFinishedMonth(now), 2)}-01`,
     incomplete: incompleteMonths(data.closed, data.assets, data.cashflow, data.flows),
-    suggested: month ? suggestedAccounts(prev, data.assets, data.cashflow, data.closures, rows) : [],
+    suggested,
     strayRows,
     members: data.members,
     currencies: data.currencies,

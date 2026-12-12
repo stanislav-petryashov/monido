@@ -15,10 +15,14 @@ export async function projectCurrencies(db: Database): Promise<string[]> {
   return results.map(r => String(r.code))
 }
 
+/** The stored value of the app_settings row `key`; undefined — no row. */
+export async function readSetting(db: Database, key: string): Promise<string | undefined> {
+  return (await db.prepare('SELECT value FROM app_settings WHERE key = ?').bind(key).first<{ value: string }>())?.value
+}
+
 /** The family currency: the stored one picked among the project's currencies (`currencies`, when the caller has them already; else read). */
 export async function readFamilyCurrency(db: Database, currencies?: string[]): Promise<string> {
-  const stored = await db.prepare("SELECT value FROM app_settings WHERE key = 'currency'").first<{ value: string }>()
-  return pickCurrency(stored?.value, currencies ?? await projectCurrencies(db))
+  return pickCurrency(await readSetting(db, 'currency'), currencies ?? await projectCurrencies(db))
 }
 
 /** Refuses (409) removing or renaming away the `currencies` row whose code is the family currency (as `readFamilySettings` picks it: by code). */

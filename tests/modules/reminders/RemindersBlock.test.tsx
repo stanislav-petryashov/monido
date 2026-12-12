@@ -7,8 +7,6 @@ import { ru, withLanguage } from '../../helpers/i18n'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { renderAdmin } from '../../helpers/render'
 
-const pairing = { pairingToken: 'synthetic-pairing-code' }
-
 const base: RemindersView = {
   recipients: [], configured: true, linked: false, openMonths: ['2031-09'], next: null,
   settings: { enabled: false, startDay: 3, hour: 10, timezone: 'UTC', chatTitle: null, lastSentAt: null, lastError: null },
@@ -23,7 +21,6 @@ function stub(view: RemindersView, onWrite?: (url: string, method: string, body:
     if (method === 'GET') return json(view)
     const body = init?.body ? JSON.parse(String(init.body)) : undefined
     calls.push(body === undefined ? { url, method } : { url, method, body })
-    if (url === '/api/reminders/pairing') return json(pairing)
     try { return json(onWrite ? onWrite(url, method, body) : view) } catch (e) { return json({ error: (e as Error).message }, 400) }
   }))
   return calls

@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createApp, runScheduledModules } from '../../src/server/app'
 import { mountStatic } from '../../src/server/static'
-import type { Database } from '../../src/server/db'
+import type { SqliteDatabase } from '../../src/server/db'
 import type { BotHandle } from '../../src/server/bot/reader'
 import { createTestDb, testConfig } from '../helpers/db'
 import { remindersServer } from '../../src/modules/reminders/server'
@@ -31,7 +31,7 @@ function fixture() {
     first: vi.fn().mockResolvedValue(null),
   }
   const DB = { prepare: vi.fn(() => statement), batch: vi.fn(), readToken: vi.fn(() => ({})), guardedBatch: vi.fn().mockResolvedValue([]) }
-  const env = { DB, app: createApp({ db: DB as unknown as Database, config: config(), auth: authFor(config()) }) }
+  const env = { DB, app: createApp({ db: DB as unknown as SqliteDatabase, config: config(), auth: authFor(config()) }) }
   return { env, statement }
 }
 
@@ -269,7 +269,7 @@ describe('unexpected failures', () => {
 
   it('answers JSON 500 when the database throws synchronously', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-    const db = { prepare: () => { throw new Error('boom') }, batch: vi.fn(), readToken: vi.fn(() => ({})), guardedBatch: vi.fn().mockResolvedValue([]) } as unknown as Database
+    const db = { prepare: () => { throw new Error('boom') }, batch: vi.fn(), readToken: vi.fn(() => ({})), guardedBatch: vi.fn().mockResolvedValue([]) } as unknown as SqliteDatabase
     const res = await createApp({ db, config: config(), auth: authFor(config()) }).fetch(request('/api/admin/goals'))
     expect(res.status).toBe(500)
     const text = await res.text()
@@ -359,12 +359,9 @@ describe('reminder routes', () => {
     expect(bad.status).toBe(400)
     expect(await bad.json()).toEqual({ error: { code: 'reminders.invalid_schedule', params: { detail: 'Invalid startDay: 1–15' } } })
     expect((await env.app.fetch(request('/api/reminders', 'PUT', schedule(5)))).status).toBe(415)
-    expect((await env.app.fetch(request('/api/reminders/link', 'POST', '{}', jsonHeaders))).status).toBe(409)
-    expect((await env.app.fetch(request('/api/reminders/pairing', 'POST'))).status).toBe(409)
-    expect((await env.app.fetch(request('/api/reminders/test', 'POST'))).status).toBe(409)
     expect((await env.app.fetch(request('/api/reminders/link', 'DELETE'))).status).toBe(200)
     expect((await env.app.fetch(request('/api/reminders', 'POST'))).status).toBe(405)
-    expect((await env.app.fetch(request('/api/reminders/test', 'GET'))).status).toBe(405)
+    expect((await env.app.fetch(request('/api/reminders/test-recipient', 'GET'))).status).toBe(405)
     expect((await env.app.fetch(request('/api/reminders/nope'))).status).toBe(404)
   })
 

@@ -1,6 +1,6 @@
 // Family-wide settings (UI language, display currency, income and expenses tracking) kept in app_settings; every device reads the same values.
 import type { Database, PreparedStatement } from './db'
-import { projectCurrencies, readFamilyCurrency } from './familyCurrency'
+import { projectCurrencies, readFamilyCurrency, readSetting } from './familyCurrency'
 import { readTrackFlows } from './data'
 import { InputError, plainObject, type Actor } from './http'
 import { logStatement, nextRowid, tableColumns, type Column } from './rows'
@@ -9,17 +9,10 @@ import type { FamilySettings } from '../domain/api'
 
 import { isDateFormat } from '../domain/dateFormat'
 
-export { projectCurrencies }
-
-async function stored(db: Database, key: string): Promise<string | undefined> {
-  const row = await db.prepare('SELECT value FROM app_settings WHERE key = ?').bind(key).first<{ value: string }>()
-  return row?.value
-}
-
 /** The stored settings; a missing or invalid value falls back (English; the currency through `pickCurrency`). */
 export async function readFamilySettings(db: Database): Promise<FamilySettings> {
-  const [language, currency, trackFlows] = await Promise.all([stored(db, 'language'), readFamilyCurrency(db), readTrackFlows(db)])
-  const dateFormat = await stored(db, 'date_format')
+  const [language, currency, trackFlows] = await Promise.all([readSetting(db, 'language'), readFamilyCurrency(db), readTrackFlows(db)])
+  const dateFormat = await readSetting(db, 'date_format')
   return { language: languageOr(language), currency, trackFlows, dateFormat: isDateFormat(dateFormat) ? dateFormat : 'dmy' }
 }
 

@@ -5,9 +5,7 @@ import { commitMutation } from '../../server/mutations'
 import { buildDeleteRow, buildUpdateRow } from '../../server/rows'
 import { byOwnRoute } from '../ownRoute'
 import { planCollateral } from '../loans/operations'
-import { sameDetails, storedProperty } from './rowCheck'
-
-const DETAIL_COLUMNS = ['purchase_date', 'purchase_price', 'purchase_currency', 'member']
+import { DETAILS, sameDetails, storedProperty } from './rowCheck'
 
 function scopedObject(body: unknown, allowed: readonly string[]): Record<string, unknown> {
   const data = plainObject(body)
@@ -30,9 +28,9 @@ export async function updateProperty(db: Database, actor: Actor, body: unknown):
   requireRight(actor, 'edit')
   const request = scopedObject(body, ['name', 'values', 'expected'])
   const name = requiredText(request.name, 'name')
-  const values = scopedObject(request.values, ['name', ...DETAIL_COLUMNS])
+  const values = scopedObject(request.values, ['name', ...DETAILS])
   // the details the editor opened with: changed meanwhile (another tab, Claude) — 409 row_changed, not overwritten unseen
-  const expected = request.expected === undefined ? null : scopedObject(request.expected, DETAIL_COLUMNS)
+  const expected = request.expected === undefined ? null : scopedObject(request.expected, DETAILS)
   for (const column of ['name', 'purchase_date', 'purchase_currency']) requiredText(values[column], column)
   if (typeof values.purchase_price !== 'number' || !Number.isFinite(values.purchase_price)) throw new InputError('expected_number', 400, { column: 'purchase_price' })
   if (values.member !== null && typeof values.member !== 'string') throw new InputError('invalid_value', 400, { column: 'member' })

@@ -1,6 +1,6 @@
 import { MODULES, moduleMeta, tableOwner } from '../../src/modules/catalog'
 import { MODULE_KEYS } from '../../src/modules/types'
-import { DATA_TABLES } from '../../src/server/rows'
+import { DATA_TABLES } from '../../src/domain/journal'
 
 /** A proposal's versions, votes and Telegram messages */
 const COUNCIL_PARTS = ['proposal_votes', 'proposal_messages', 'proposal_versions']

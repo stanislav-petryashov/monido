@@ -647,8 +647,6 @@
       "invalid_schedule": "{{detail}}",
       "no_token": "Conecte primeiro o bot do Telegram em Configurações → Família e acesso",
       "unreachable": "Não foi possível acessar o Telegram",
-      "no_start": "Nenhum /start correspondente encontrado: envie o comando mostrado ao seu bot e depois confirme o chat",
-      "invalid_pairing": "O código de pareamento está ausente, expirou ou já foi usado. Gere um novo código e tente de novo",
       "no_chat": "Vincule um chat primeiro",
       "send_failed": "Não foi possível enviar"
     },

@@ -1,5 +1,6 @@
 // Reads tables into domain rows. The loaders of balances, flows and closed months serve both the snapshot and the wizard.
 import type { Database } from './db'
+import { readSetting } from './familyCurrency'
 import type { LoanEarlyPayment, LoanRow } from '../domain/loans'
 import type { AccountClosure, ClosedMonth } from '../domain/monthClose'
 import type { AccountTransferInput, AssetInput, CashflowInput, CategoryFlow, CategoryKind, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, SpendingCategory } from '../domain/types'
@@ -7,7 +8,8 @@ import type { AccountTransferInput, AssetInput, CashflowInput, CategoryFlow, Cat
 export const str = (v: unknown) => String(v ?? '')
 const num = (v: unknown) => Number(v ?? 0)
 const day = (v: unknown) => String(v ?? '').slice(0, 10)
-const rows = (db: Database, sql: string) => db.prepare(sql).all().then(r => r.results)
+/** Every row of a query without parameters. */
+export const allRows = (db: Database, sql: string) => db.prepare(sql).all().then(r => r.results)
 /** The snapshot does not need the row address. */
 export function withoutRowid<T extends { rowid: number }>(stored: T): Omit<T, 'rowid'> {
   const row: Partial<T> = { ...stored }
@@ -17,14 +19,14 @@ export function withoutRowid<T extends { rowid: number }>(stored: T): Omit<T, 'r
 
 /** Balances with rowid: the wizard replaces and deletes rows by it. */
 export async function loadAssets(db: Database): Promise<(AssetInput & { rowid: number })[]> {
-  return (await rows(db, 'SELECT *, rowid FROM assets')).map(r => ({
+  return (await allRows(db, 'SELECT *, rowid FROM assets')).map(r => ({
     rowid: num(r.rowid), date: day(r.date), class: str(r.class), name: str(r.name), value: num(r.value),
     currency: str(r.currency), member: r.member == null ? null : str(r.member),
   }))
 }
 
 export async function loadCashflow(db: Database): Promise<(CashflowInput & { rowid: number })[]> {
-  return (await rows(db, 'SELECT *, rowid FROM monthly_cashflow')).map(r => ({
+  return (await allRows(db, 'SELECT *, rowid FROM monthly_cashflow')).map(r => ({
     rowid: num(r.rowid), date: day(r.date), bank: str(r.bank), member: str(r.member), active_income: num(r.active_income),
     passive_income: num(r.passive_income), expense: num(r.expense), currency: str(r.currency),
   }))
@@ -32,7 +34,7 @@ export async function loadCashflow(db: Database): Promise<(CashflowInput & { row
 
 /** Loan payments with rowid: the wizard replaces and deletes rows by it. */
 export async function loadLoanPayments(db: Database): Promise<(LoanPaymentInput & { rowid: number })[]> {
-  return (await rows(db, 'SELECT *, rowid FROM loan_payments')).map(r => ({
+  return (await allRows(db, 'SELECT *, rowid FROM loan_payments')).map(r => ({
     rowid: num(r.rowid), date: day(r.date), loan_name: str(r.loan_name), amount: num(r.amount), currency: str(r.currency),
   }))
 }
@@ -54,7 +56,7 @@ export const MIGRATION_CLOSER = 'migration'
 
 /** Closed months; closed_by = migration is history entered before the wizard, import a history import (neither is reopened). */
 export async function loadClosedMonths(db: Database): Promise<ClosedMonth[]> {
-  return (await rows(db, 'SELECT month, closed_at, closed_by FROM closed_months'))
+  return (await allRows(db, 'SELECT month, closed_at, closed_by FROM closed_months'))
     .map(r => ({
       month: str(r.month), source: r.closed_by === MIGRATION_CLOSER ? 'migration' as const : r.closed_by === IMPORT_CLOSER ? 'import' as const : 'wizard' as const,
       closedAt: str(r.closed_at),
@@ -63,7 +65,7 @@ export async function loadClosedMonths(db: Database): Promise<ClosedMonth[]> {
 
 /** Accounts the wizard closed, each with the last month it is required in. */
 export async function loadClosures(db: Database): Promise<AccountClosure[]> {
-  return (await rows(db, 'SELECT name, member, closed_month FROM account_closings'))
+  return (await allRows(db, 'SELECT name, member, closed_month FROM account_closings'))
     .map(r => ({ name: str(r.name), member: str(r.member), closedMonth: str(r.closed_month) }))
 }
 
@@ -85,18 +87,17 @@ const earlyPaymentRow = (r: Record<string, unknown>): LoanEarlyPayment => ({
 
 /** The loans, as the schedule needs them. */
 export async function loadLoans(db: Database): Promise<LoanRow[]> {
-  return (await rows(db, 'SELECT *, rowid FROM loans')).map(loanRow)
+  return (await allRows(db, 'SELECT *, rowid FROM loans')).map(loanRow)
 }
 
 /** The early payments of all loans, as the schedule needs them. */
 export async function loadEarlyPayments(db: Database): Promise<LoanEarlyPayment[]> {
-  return (await rows(db, 'SELECT *, rowid FROM loan_early_payments')).map(earlyPaymentRow)
+  return (await allRows(db, 'SELECT *, rowid FROM loan_early_payments')).map(earlyPaymentRow)
 }
 
 /** The family parameter "Track income and expenses" (`app_settings.track_flows`): on unless it holds '0'. */
 export async function readTrackFlows(db: Database): Promise<boolean> {
-  const row = await db.prepare("SELECT value FROM app_settings WHERE key = 'track_flows'").first<{ value: string }>()
-  return row?.value !== '0'
+  return await readSetting(db, 'track_flows') !== '0'
 }
 
 /** Every table the snapshot needs, normalized to domain input rows. */
@@ -105,20 +106,20 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     loadAssets(db),
     loadCashflow(db),
     loadLoanPayments(db),
-    rows(db, 'SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id'),
-    rows(db, 'SELECT date, category_id, source, amount, currency FROM category_spending'),
-    rows(db, 'SELECT date, bank, member, category_id, amount FROM flow_lines'),
-    rows(db, 'SELECT * FROM real_estate'),
+    allRows(db, 'SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id'),
+    allRows(db, 'SELECT date, category_id, source, amount, currency FROM category_spending'),
+    allRows(db, 'SELECT date, bank, member, category_id, amount FROM flow_lines'),
+    allRows(db, 'SELECT * FROM real_estate'),
     loadLoans(db),
     loadEarlyPayments(db),
-    rows(db, 'SELECT date, name, member, amount, currency FROM account_transfers'),
-    rows(db, 'SELECT * FROM goals'),
-    rows(db, 'SELECT key, value FROM parameters'),
+    allRows(db, 'SELECT date, name, member, amount, currency FROM account_transfers'),
+    allRows(db, 'SELECT * FROM goals'),
+    allRows(db, 'SELECT key, value FROM parameters'),
     loadClosedMonths(db),
     loadClosures(db),
     readTrackFlows(db),
-    rows(db, 'SELECT * FROM currencies ORDER BY code'),
-    rows(db, 'SELECT name FROM members ORDER BY rowid'),
+    allRows(db, 'SELECT * FROM currencies ORDER BY code'),
+    allRows(db, 'SELECT name FROM members ORDER BY rowid'),
   ])
   // one currency carries the inflation flag; if several do, the first code
   const inflationCode = currencies.find(r => num(r.inflation) === 1)?.code

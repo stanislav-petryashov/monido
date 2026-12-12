@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { openDatabase, transaction, type SqliteDatabase } from './db'
 import { attachment, InputError, isConstraint, type Actor } from './http'
-import { SchemaError, upgradeSchema, validateSchema } from './schema'
+import { fileStamp, SchemaError, upgradeSchema, validateSchema } from './schema'
 import { CHANGE_LOG_INSERT } from './rows'
 import { quoteIdent } from './tables'
 import { AUTH_KEY_PREFIX } from '../domain/journal'
@@ -31,10 +31,7 @@ const invalid = () => new InputError('backup_invalid', 400)
 const names = (rows: unknown[]) => rows.map(r => String((r as { name: unknown }).name))
 
 /** before-restore-YYYYMMDD-HHMMSS.sqlite, UTC. */
-function keptName(now: Date): string {
-  const iso = now.toISOString()
-  return `before-restore-${iso.slice(0, 10).replace(/-/g, '')}-${iso.slice(11, 19).replace(/:/g, '')}.sqlite`
-}
+const keptName = (now: Date): string => `before-restore-${fileStamp(now)}.sqlite`
 
 /** An intact SQLite file with the core tables and a compatible current schema. */
 function checkUpload(upload: SqliteDatabase, schemaFile: string): void {

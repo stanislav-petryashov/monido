@@ -37,7 +37,7 @@ import { getSnapshot } from './snapshot'
 import { createUpdateChecker, isBehind } from './updates'
 
 interface AppDeps {
-  db: Database
+  db: SqliteDatabase
   config: AppConfig
   /** the live sign-in state: mode, password, bot token */
   auth: AuthRuntime
@@ -145,7 +145,7 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
     await next()
   })
   // the sign-in settings (Settings → Family and access) need a node:sqlite database: the switch writes in one transaction
-  if ('sqlite' in db) app.route('/', authSettingsRoutes({ db: db as SqliteDatabase, config, auth, bot, limiter, telegramFetch }))
+  app.route('/', authSettingsRoutes({ db, config, auth, bot, limiter, telegramFetch }))
 
   if (!demo) app.route('/', familyTelegramRoutes({ db, auth, botUsername: () => bot?.username() ?? null }))
   app.post('/api/members/:rowid/rename', c => guard(c.req, { tag: 'member-rename', conflict: 'data_conflict' }, async () => json(await renameMember(db, Number(c.req.param('rowid')), await readJson(c.req.raw), c.get('actor')))))
@@ -188,24 +188,22 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
     requireRight(c.get('actor'), 'manage')
     // each copy is a whole database file in /tmp: in the demo, anyone could fill it
     refuseInDemo()
-    if (!('sqlite' in db)) throw new Error('backup needs a node:sqlite database')
-    return exportBackup(db as SqliteDatabase)
+    return exportBackup(db)
   }))
   app.all('/api/backup', notAllowed)
 
   app.post('/api/backup/preview', c => guard(c.req, { tag: 'restore-preview', failure: 'restore_failed' }, async () => {
     requireRight(c.get('actor'), 'manage')
     refuseInDemo()
-    if (!('sqlite' in db)) throw new Error('preview needs a node:sqlite database')
     if (mediaType(c.req.raw) !== 'application/octet-stream') throw new InputError('backup_media_type', 415)
     const bytes = await readBytes(c.req.raw, RESTORE_MAX_BYTES, 'backup_too_large')
-    return previewBackup(db as SqliteDatabase, bytes, config.schemaFile)
+    return previewBackup(db, bytes, config.schemaFile)
   }))
   app.all('/api/backup/preview', notAllowed)
   app.get('/api/backup/result', c => guard(c.req, { tag: 'restore-result', failure: 'load_failed' }, async () => {
     requireRight(c.get('actor'), 'manage')
     refuseInDemo()
-    return restoreResult(db as SqliteDatabase)
+    return restoreResult(db)
   }))
   app.all('/api/backup/result', notAllowed)
   app.get('/api/backup/kept/:name', c => c.req.method === 'HEAD' ? notAllowed() : guard(c.req, { tag: 'restore-download', failure: 'backup_failed' }, () => {
@@ -218,20 +216,18 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   // replaces all the family's data with an uploaded backup file; never inside the public demo
   app.post('/api/backup/restore', c => guard(c.req, { tag: 'restore', failure: 'restore_failed' }, async () => {
     refuseInDemo()
-    if (!('sqlite' in db)) throw new Error('restore needs a node:sqlite database')
     if (mediaType(c.req.raw) !== 'application/octet-stream') throw new InputError('backup_media_type', 415)
     const bytes = await readBytes(c.req.raw, RESTORE_MAX_BYTES, 'backup_too_large')
-    return restoreBackup(db as SqliteDatabase, bytes, { schemaFile: config.schemaFile, dataDir: config.dataDir, actor: c.get('actor'), now: new Date() })
+    return restoreBackup(db, bytes, { schemaFile: config.schemaFile, dataDir: config.dataDir, actor: c.get('actor'), now: new Date() })
   }))
   app.all('/api/backup/restore', notAllowed)
 
   // deletes all the family's data (Backup → Danger zone); the body must say { confirm: true }; never inside the public demo
   app.post('/api/wipe', c => guard(c.req, { tag: 'wipe' }, async () => {
     refuseInDemo()
-    if (!('sqlite' in db)) throw new Error('wipe needs a node:sqlite database')
     const body = await readJson(c.req.raw) as { confirm?: unknown } | null
     if (body?.confirm !== true) throw new InputError('confirm_required', 400)
-    await wipeFamilyData(db as SqliteDatabase, c.get('actor'), new Date())
+    await wipeFamilyData(db, c.get('actor'), new Date())
     return { wiped: true }
   }))
   app.all('/api/wipe', notAllowed)
@@ -240,7 +236,6 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   // password; every refusal of the password plan comes before anything is deleted; never inside the public demo
   app.post('/api/demo-data', c => guard(c.req, { tag: 'demo-data' }, async () => {
     refuseInDemo()
-    if (!('sqlite' in db)) throw new Error('demo data needs a node:sqlite database')
     // the session was checked on arrival; a password change or a switch committed while this request awaited (a held
     // body, the scrypt) revoked it, so the load is refused rather than run on a dead session
     const generation = auth.generation()
@@ -258,7 +253,7 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
     const plan = mode === 'none' ? null : await planSharedPassword(auth, actor, given)
     // from here to COMMIT nothing awaits
     if (auth.generation() !== generation || auth.mode() !== mode) throw new InputError('unauthorized', 401)
-    const result = loadDemoData(db as SqliteDatabase, { language, actor, now: new Date(), plan })
+    const result = loadDemoData(db, { language, actor, now: new Date(), plan })
     plan?.committed()
     // the data is committed before the cookie is issued; issueSession throws only without a session secret
     if (mode !== 'none') await issueSession(c, auth, config, null)
@@ -408,24 +403,19 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   return app
 }
 
-/** SIGHUP: every module's onNudge (the family server only); one failing does not stop the others. */
-export async function nudgeModules({ db, config, auth }: { db: Database; config: AppConfig; auth: AuthRuntime }): Promise<void> {
+type ModuleRun = { db: Database; config: AppConfig; auth: AuthRuntime }
+
+/** One hook of every module (the family server only); one failing is logged and does not stop the others. */
+async function runModuleHook(hook: 'onNudge' | 'scheduled', { db, config, auth }: ModuleRun, event: `monido.${string}`, message: string): Promise<void> {
   const modules = serverModules({ demo: false })
-  const results = await Promise.allSettled(modules.map(async m => m.onNudge?.({ db, env: moduleEnv(config, auth), auth })))
+  const results = await Promise.allSettled(modules.map(async m => m[hook]?.({ db, env: moduleEnv(config, auth), auth })))
   results.forEach((r, i) => {
-    if (r.status === 'rejected') logEvent('ERROR', 'monido.module.nudge_failed', 'Module nudge failed', {
-      'monido.module': modules[i].key, 'error.type': errorType(r.reason),
-    })
+    if (r.status === 'rejected') logEvent('ERROR', event, message, { 'monido.module': modules[i].key, 'error.type': errorType(r.reason) })
   })
 }
 
-/** Hourly: the modules' tasks (the family server only: the demo has no timer); one failing does not stop the others. */
-export async function runScheduledModules({ db, config, auth }: { db: Database; config: AppConfig; auth: AuthRuntime }): Promise<void> {
-  const modules = serverModules({ demo: false })
-  const results = await Promise.allSettled(modules.map(async m => m.scheduled?.({ db, env: moduleEnv(config, auth), auth })))
-  results.forEach((r, i) => {
-    if (r.status === 'rejected') logEvent('ERROR', 'monido.module.scheduled_failed', 'Scheduled module task failed', {
-      'monido.module': modules[i].key, 'error.type': errorType(r.reason),
-    })
-  })
-}
+/** SIGHUP: every module's onNudge. */
+export const nudgeModules = (run: ModuleRun): Promise<void> => runModuleHook('onNudge', run, 'monido.module.nudge_failed', 'Module nudge failed')
+
+/** Hourly: the modules' tasks (the demo has no timer). */
+export const runScheduledModules = (run: ModuleRun): Promise<void> => runModuleHook('scheduled', run, 'monido.module.scheduled_failed', 'Scheduled module task failed')

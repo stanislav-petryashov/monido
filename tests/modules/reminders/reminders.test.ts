@@ -1,9 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { beginPairing, getReminders, linkChat, linkFromStart, runScheduled, saveSchedule, sendTest, unlinkChat } from '../../../src/modules/reminders/reminders'
-import { remindersServer } from '../../../src/modules/reminders/server'
-import type { BotUpdate } from '../../../src/server/bot/updates'
+import { getReminders, runScheduled, saveSchedule, sendTest, unlinkChat } from '../../../src/modules/reminders/reminders'
 import { createTestDb, type TestDb } from '../../helpers/db'
-import { fakeAuthRuntime } from '../../helpers/auth'
 import { ru } from '../../helpers/i18n'
 import { monthTitle } from '../../../src/i18n/dates'
 
@@ -18,11 +15,6 @@ const storedError = (db: TestDb) => JSON.parse(String(row(db).last_error)) as un
 /** August is closed: in October only September is in the queue. */
 const seedOpen = (db: TestDb) => db.sqlite.exec(`INSERT INTO closed_months VALUES ('2031-08', 't', 'migration')`)
 const closeAll = (db: TestDb) => db.sqlite.exec(`INSERT INTO closed_months VALUES ('2031-09', 't', 'migration')`)
-/** What the bot hears when someone sends /start with a code in a private chat. */
-const start = (chatId: number, name: string, code: string): BotUpdate => ({
-  kind: 'message', chatId: String(chatId), chatType: 'private', from: { id: String(chatId), name }, text: `/start ${code}`, date: Math.floor(NOW.getTime() / 1000),
-})
-
 /** A fake Telegram: sendMessage succeeds or refuses with a reason. */
 function tg({ sendError, status = 403 }: { sendError?: string; status?: number }) {
   return vi.fn<(url: RequestInfo | URL, init?: RequestInit) => Promise<Response>>(async () => {
@@ -69,125 +61,26 @@ describe('settings', () => {
   })
 })
 
-describe('linking a chat', () => {
-  let pairing: Awaited<ReturnType<typeof beginPairing>>
-  beforeEach(async () => { pairing = await beginPairing(db, env, NOW) })
-  const LATER = new Date(NOW.getTime() + 60_000)
-
-  it('/start with the pairing code links the chat through onBotUpdate', async () => {
-    // onBotUpdate reads the clock: a code issued now
-    const fresh = await beginPairing(db, env)
-    expect(await remindersServer.onBotUpdate!(start(7, 'Stranger', 'x'.repeat(43)), { db, env, auth: fakeAuthRuntime() })).toBe(false)
-    expect(row(db)).toMatchObject({ chat_id: null, pairing_hash: expect.any(String) })
-    expect(await remindersServer.onBotUpdate!(start(42, 'Robin', fresh.pairingToken), { db, env, auth: fakeAuthRuntime() })).toBe(true)
-    expect(row(db)).toMatchObject({ chat_id: '42', chat_title: 'Robin', pairing_expires_at: null })
-  })
-
-  it('names a chat without a name as such: the UI words it', async () => {
-    await linkFromStart(db, { ...start(42, 'Robin', pairing.pairingToken), from: { id: '42', name: null } }, LATER)
-    expect(row(db)).toMatchObject({ chat_id: '42', chat_title: null })
-  })
-
-  it.each<[string, (code: string) => BotUpdate]>([
-    ['a group', code => ({ ...start(-100, 'Family', code), chatType: 'group' })],
-    ['a bare /start', () => ({ ...start(7, 'Stranger', ''), text: '/start' })],
-    ['another pairing code', () => start(7, 'Stranger', 'y'.repeat(43))],
-    ['a partial code', code => start(7, 'Stranger', code.slice(1))],
-    ['a code with more after it', code => start(7, 'Stranger', `${code}x`)],
-    ['the code with more words', code => start(7, 'Stranger', `${code} again`)],
-    ['another command', code => ({ ...start(7, 'Stranger', code), text: `/startle ${code}` })],
-    ['a button press', code => ({ kind: 'callback', id: 'cb', chatId: '7', messageId: 1, from: { id: '7', name: null }, data: `/start ${code}` })],
-  ])('ignores %s and keeps the current recipient and the pending code', async (_, make) => {
-    link(db)
-    const hash = row(db).pairing_hash
-    expect(await linkFromStart(db, make(pairing.pairingToken), LATER)).toBe(false)
-    expect(row(db)).toMatchObject({ chat_id: '42', chat_title: 'Robin', pairing_hash: hash, pairing_expires_at: '2031-10-03T07:15:00.000Z' })
-  })
-
-  it('ignores an expired, a replaced or a used code', async () => {
-    expect(await linkFromStart(db, start(7, 'Late', pairing.pairingToken), new Date(NOW.getTime() + 10 * 60_000))).toBe(false)
-    const next = await beginPairing(db, env, NOW)
-    expect(await linkFromStart(db, start(7, 'Old code', pairing.pairingToken), LATER)).toBe(false)
-    expect(await linkFromStart(db, start(42, 'Robin', next.pairingToken), LATER)).toBe(true)
-    expect(await linkFromStart(db, start(7, 'Replay', next.pairingToken), LATER)).toBe(false)
-    expect(row(db)).toMatchObject({ chat_id: '42', chat_title: 'Robin' })
-  })
-
-  it('only one of two chats sending the code at once becomes the recipient', async () => {
-    const results = await Promise.all([linkFromStart(db, start(42, 'Robin', pairing.pairingToken), LATER), linkFromStart(db, start(7, 'Stranger', pairing.pairingToken), LATER)])
-    expect(results.filter(Boolean)).toHaveLength(1)
-  })
-
-  it('POST /api/reminders/link reports the result', async () => {
-    await expect(linkChat(db, env, pairing, LATER)).rejects.toMatchObject({ code: 'reminders.no_start', status: 404 })
-    await linkFromStart(db, start(42, 'Robin', pairing.pairingToken), LATER)
-    const view = await linkChat(db, env, pairing, LATER)
-    expect(view.linked).toBe(true)
-    expect(view.settings.chatTitle).toBe('Robin')
-    // the browser may ask again, even after the code's time is up
-    expect((await linkChat(db, env, pairing, new Date(NOW.getTime() + 60 * 60_000))).linked).toBe(true)
-  })
-
-  it('a code that expired, was replaced or whose chat was unlinked is no longer valid', async () => {
-    await expect(linkChat(db, env, pairing, new Date(NOW.getTime() + 10 * 60_000))).rejects.toMatchObject({ code: 'reminders.invalid_pairing', status: 409 })
-    await linkFromStart(db, start(42, 'Robin', pairing.pairingToken), LATER)
-    await unlinkChat(db, env, LATER)
-    await expect(linkChat(db, env, pairing, LATER)).rejects.toMatchObject({ code: 'reminders.invalid_pairing' })
-    const first = await beginPairing(db, env, NOW)
-    await linkFromStart(db, start(42, 'Robin', first.pairingToken), LATER)
-    await beginPairing(db, env, NOW)
-    await expect(linkChat(db, env, first, LATER)).rejects.toMatchObject({ code: 'reminders.invalid_pairing' })
-    expect(row(db).chat_id).toBe('42')
-  })
-
-  it('refuses to confirm without a token', async () => {
-    await expect(linkChat(db, {}, pairing, LATER)).rejects.toMatchObject({ code: 'reminders.no_token', status: 409 })
-  })
-
-  it('stores only a hash, does not expose it in settings, and preserves the current recipient and schedule', async () => {
-    link(db); enable(db)
-    const next = await beginPairing(db, env, NOW)
-    expect(next.pairingToken).toMatch(/^[A-Za-z0-9_-]{43}$/)
-    expect(next.pairingToken).not.toBe(pairing.pairingToken)
-    expect(row(db)).toMatchObject({ chat_id: '42', enabled: 1, timezone: 'Europe/Moscow', pairing_expires_at: '2031-10-03T07:15:00.000Z' })
-    expect(row(db).pairing_hash).not.toBe(next.pairingToken)
-    const settings = JSON.stringify(await getReminders(db, env, NOW))
-    expect(settings).not.toContain(next.pairingToken)
-    expect(settings).not.toContain(String(row(db).pairing_hash))
-  })
-
-  it.each([undefined, null, {}, { pairingToken: 42 }, { pairingToken: 'x' }, { pairingToken: 'x'.repeat(43) }])('refuses missing or invalid attempts: %j', async body => {
-    link(db)
-    await expect(linkChat(db, env, body, NOW)).rejects.toMatchObject({ code: 'reminders.invalid_pairing', status: 409 })
-    expect(row(db).chat_id).toBe('42')
-  })
-
-  it('clears an old delivery error when a chat is linked again', async () => {
-    db.sqlite.exec(`UPDATE reminder_settings SET last_error = 'Forbidden: bot was blocked by the user'`)
-    await linkFromStart(db, start(42, 'Robin', pairing.pairingToken), LATER)
-    expect(row(db).last_error).toBeNull()
-  })
-})
-
 describe('test message', () => {
   it('goes to the linked chat and does not move the schedule', async () => {
-    link(db)
+    // no month is waiting: the message is the test line alone
+    seedOpen(db); closeAll(db); link(db)
     const calls = tg({})
-    await sendTest(db, env, NOW, calls)
+    await sendTest(db, env, 'legacy', NOW, calls)
     expect(sentTexts(calls)).toEqual(['Test message: reminders about months not closed yet are set up.'])
     expect(row(db).last_sent_at).toBeNull()
   })
 
   it('reports a failure with Telegram’s reason', async () => {
     link(db)
-    await expect(sendTest(db, env, NOW, tg({ sendError: 'Forbidden: bot was blocked by the user' })))
+    await expect(sendTest(db, env, 'legacy', NOW, tg({ sendError: 'Forbidden: bot was blocked by the user' })))
       .rejects.toMatchObject({ status: 502, code: 'telegram.external', params: { detail: expect.stringContaining('bot was blocked') } })
   })
 
   it('is refused without a linked chat or without a token', async () => {
-    await expect(sendTest(db, env, NOW, tg({}))).rejects.toMatchObject({ status: 409 })
+    await expect(sendTest(db, env, 'legacy', NOW, tg({}))).rejects.toMatchObject({ status: 409 })
     link(db)
-    await expect(sendTest(db, {}, NOW, tg({}))).rejects.toMatchObject({ status: 409 })
+    await expect(sendTest(db, {}, 'legacy', NOW, tg({}))).rejects.toMatchObject({ status: 409 })
   })
 })
 
@@ -312,22 +205,18 @@ describe('review: robustness', () => {
     expect(storedError(db)).toEqual(typeof reason === 'string' ? { code: 'telegram.external', params: { status, detail: reason } } : reason)
   })
 
-  it('saves the schedule and links a chat even when the settings row is gone', async () => {
+  it('saves the schedule even when the settings row is gone', async () => {
     db.sqlite.exec('DELETE FROM reminder_settings')
     await saveSchedule(db, env, { enabled: true, startDay: 5, hour: 9, timezone: 'Europe/Moscow' }, NOW)
     expect(row(db)).toMatchObject({ enabled: 1, start_day: 5 })
-    db.sqlite.exec('DELETE FROM reminder_settings')
-    const pairing = await beginPairing(db, env, NOW)
-    await linkFromStart(db, start(42, 'Robin', pairing.pairingToken), NOW)
-    expect(row(db)).toMatchObject({ chat_id: '42', enabled: 0 })
   })
 
   it('a test message that goes through clears an old delivery error; one that fails records why', async () => {
     link(db)
     db.sqlite.exec(`UPDATE reminder_settings SET last_error = 'Forbidden: bot was blocked by the user'`)
-    await sendTest(db, env, NOW, tg({}))
+    await sendTest(db, env, 'legacy', NOW, tg({}))
     expect(row(db).last_error).toBeNull()
-    await sendTest(db, env, NOW, tg({ sendError: 'Bad Request: chat not found' })).catch(() => {})
+    await sendTest(db, env, 'legacy', NOW, tg({ sendError: 'Bad Request: chat not found' })).catch(() => {})
     expect(storedError(db)).toEqual({ code: 'telegram.external', params: { status: 403, detail: 'Bad Request: chat not found' } })
   })
 
@@ -351,9 +240,9 @@ describe('message language', () => {
   })
 
   it('the test message is in the family language too', async () => {
-    link(db); speak(db, 'ru-RU')
+    seedOpen(db); closeAll(db); link(db); speak(db, 'ru-RU')
     const calls = tg({})
-    await sendTest(db, env, NOW, calls)
+    await sendTest(db, env, 'legacy', NOW, calls)
     expect(sentTexts(calls)).toEqual([ru('modules.reminders.message.test')])
   })
 
@@ -368,7 +257,7 @@ describe('message language', () => {
 describe('stored errors', () => {
   it('a failed test message stores the code, and the view returns it', async () => {
     link(db)
-    await sendTest(db, env, NOW, tg({ sendError: 'Forbidden: bot was blocked by the user' })).catch(() => {})
+    await sendTest(db, env, 'legacy', NOW, tg({ sendError: 'Forbidden: bot was blocked by the user' })).catch(() => {})
     expect(storedError(db)).toEqual({ code: 'telegram.external', params: { status: 403, detail: 'Forbidden: bot was blocked by the user' } })
     expect((await getReminders(db, env, NOW)).settings.lastError)
       .toEqual({ code: 'telegram.external', params: { status: 403, detail: 'Forbidden: bot was blocked by the user' } })
@@ -418,12 +307,12 @@ it('tests only the selected opted-in recipient without consuming the scheduled s
   seedOpen(db); enable(db)
   db.sqlite.exec(`INSERT INTO users (id, member, telegram_id, telegram_reminders, created_at, updated_at) VALUES (1, 'Alex', '9001', 1, 't', 't'), (2, 'Maria', '9002', 0, 't', 't')`)
   const fetchImpl = tg({})
-  await sendTest(db, env, NOW, fetchImpl, 'user:1')
+  await sendTest(db, env, 'user:1', NOW, fetchImpl)
   expect(fetchImpl.mock.calls).toHaveLength(1)
   expect(JSON.parse(String(fetchImpl.mock.calls[0][1]?.body))).toMatchObject({ chat_id: '9001' })
   expect(db.sqlite.prepare('SELECT * FROM family_telegram_reminder_delivery').all()).toEqual([])
-  await expect(sendTest(db, env, NOW, fetchImpl, 'user:2')).rejects.toMatchObject({ status: 409 })
-  await expect(sendTest(db, env, NOW, fetchImpl, '9001')).rejects.toMatchObject({ status: 409 })
-  await expect(sendTest(db, env, NOW, fetchImpl, null)).rejects.toMatchObject({ status: 409 })
+  await expect(sendTest(db, env, 'user:2', NOW, fetchImpl)).rejects.toMatchObject({ status: 409 })
+  await expect(sendTest(db, env, '9001', NOW, fetchImpl)).rejects.toMatchObject({ status: 409 })
+  await expect(sendTest(db, env, null, NOW, fetchImpl)).rejects.toMatchObject({ status: 409 })
   expect(fetchImpl.mock.calls).toHaveLength(1)
 })

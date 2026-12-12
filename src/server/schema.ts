@@ -76,10 +76,15 @@ function versionOf(db: SqliteDatabase): number {
   return version
 }
 
+/** YYYYMMDD-HHMMSS, UTC: the time in the name of a kept copy. */
+export function fileStamp(now: Date): string {
+  const iso = now.toISOString()
+  return `${iso.slice(0, 10).replace(/-/g, '')}-${iso.slice(11, 19).replace(/:/g, '')}`
+}
+
 /** before-upgrade-v1-YYYYMMDD-HHMMSS.sqlite, UTC; -2, -3… when that name is taken (two processes in one second). */
 function copyPath(dir: string, from: number, now: Date): string {
-  const iso = now.toISOString()
-  const stem = join(dir, `before-upgrade-v${from}-${iso.slice(0, 10).replace(/-/g, '')}-${iso.slice(11, 19).replace(/:/g, '')}`)
+  const stem = join(dir, `before-upgrade-v${from}-${fileStamp(now)}`)
   let path = `${stem}.sqlite`
   for (let n = 2; existsSync(path); n++) path = `${stem}-${n}.sqlite`
   return path

@@ -9,7 +9,7 @@ import { openMonths, type AccountClosure } from './monthClose'
 import { convert, convertRounded, round2 } from './fx'
 import { categorisedMonths, mandatorySpending } from './spending'
 import {
-  ANNUAL_RETURN, allocateGoals, expectedReturn, fireReturnRange, unknownSavingsPlan, computeCagr, computeCoastFire, fireValues, isFireGoal,
+  allocateGoals, expectedReturn, fireReturnRange, unknownSavingsPlan, computeCagr, computeCoastFire, fireValues, isFireGoal,
   monthsUntil, realReturn, requiredCagr,
 } from './goals'
 import { computeHealth } from './health'
@@ -71,13 +71,14 @@ const rounded = (v: number | null) => (v === null ? null : round2(v))
  */
 function inflationOf(
   rows: FinanceRows, rateAt: RateLookup, latest: CapitalSnapshot | null, yearAgo: CapitalSnapshot | null, known: (month: string) => boolean,
+  schedules: ReturnType<typeof loanSchedules>,
 ): Inflation | null {
   const ratePct = rows.parameters.inflation_rate
   const currency = rows.inflationCurrency
   if (ratePct === undefined || !currency) return null
   if (!latest || !yearAgo) return { ratePct, currency, netWorthNow: null, netWorthYearAgo: null }
   const netWorthIn = (c: CapitalSnapshot) =>
-    !known(monthOf(c.date)) || convert(1, 'USD', currency, rateAt(c.date)) === null ? null : capitalAt(rows, monthOf(c.date), rateAt, currency).netWorth
+    !known(monthOf(c.date)) || convert(1, 'USD', currency, rateAt(c.date)) === null ? null : capitalAt(rows, monthOf(c.date), rateAt, currency, schedules).netWorth
   return { ratePct, currency, netWorthNow: netWorthIn(latest), netWorthYearAgo: netWorthIn(yearAgo) }
 }
 
@@ -175,7 +176,7 @@ function unknownRateWarnings(history: CapitalSnapshot[], cfRows: CashflowRowBase
  */
 export function fireSummary(
   goals: GoalRow[], todayRates: Rates, base: string, monthlySavings: number | null, today: Date, history: CapitalSnapshot[],
-  partial: ReadonlySet<string> = new Set(), annualReturn = ANNUAL_RETURN,
+  partial: ReadonlySet<string>, annualReturn: number,
 ): FireSummary | null {
   const fireGoal = goals.find(isFireGoal)
   if (!fireGoal) return null
@@ -308,7 +309,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const growthBeyondSavings = trackFlows ? computeGrowthBeyondSavings(history, cfRows, partial) : null
   const knownChange = (from: CapitalSnapshot | null) =>
     latest && from && capitalKnownIn(monthOf(latest.date)) && capitalKnownIn(monthOf(from.date)) ? round2(latest.netWorth - from.netWorth) : null
-  const inflation = inflationOf(rows, rateAt, latest, yearAgo, capitalKnownIn)
+  const inflation = inflationOf(rows, rateAt, latest, yearAgo, capitalKnownIn, schedules)
   const analysisMonths = [...closedSet].sort().map(month => {
     const capital = historyByMonth.get(month) ?? null
     const missing = missingCashflowWarnings(month, accountRowsByMonth, rows.closures ?? [])

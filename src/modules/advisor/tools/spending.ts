@@ -4,7 +4,7 @@
 import type { SpendingRecords } from '../../../domain/api'
 import { prevFinishedMonth } from '../../../domain/monthClose'
 import type { SpendingCategory } from '../../../domain/types'
-import { projectCurrencies } from '../../../server/familySettings'
+import { projectCurrencies } from '../../../server/familyCurrency'
 import { InputError } from '../../../server/http'
 import { getMonthCloseState } from '../../../server/monthClose'
 import { addCategory, getSpending, isObject, saveAccountLines, saveSourceMonth } from '../../cashflow/spending'
