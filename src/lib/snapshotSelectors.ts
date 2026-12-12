@@ -7,13 +7,12 @@ import { round2 } from '../domain/fx'
 import { computeCagr, realReturn } from '../domain/goals'
 import { METRICS, type Fact, type MetricKey } from '../domain/metricCatalog'
 import type {
-  FinanceSnapshot, FireSummary, GoalItem, GoalsPlan, GrowthBeyondSavings, HistoryPoint, Inflation, MonthTotals, ReturnSkipReason,
-  SavingsSummary, Warning,
+  FinanceSnapshot, FireSummary, GrowthBeyondSavings, HistoryPoint, Inflation, MonthTotals, ReturnSkipReason, Warning,
 } from '../domain/types'
 import { t } from '../i18n/client'
 import { fmtMonthYear, fmtMonths, fmtPct } from './formatters'
 import { flowStart, type PeriodKey } from './period'
-import type { MonthlyTrendRow, NetWorthTotals } from './types'
+import type { MonthlyTrendRow } from './types'
 
 /**
  * The month the dashboard data is for: the last closed month with flows,
@@ -21,17 +20,6 @@ import type { MonthlyTrendRow, NetWorthTotals } from './types'
  */
 export function dataMonth(asOf: FinanceSnapshot['asOf']): string | null {
   return asOf.closedMonth ?? (asOf.capitalDate ? monthOf(asOf.capitalDate) : null)
-}
-
-export interface OverviewMetrics {
-  nw: NetWorthTotals
-}
-
-export function overviewMetrics(s: FinanceSnapshot): OverviewMetrics {
-  const c = s.capital
-  return {
-    nw: { assets_total: c?.assets ?? 0, liabilities_total: c?.liabilities ?? 0, net_worth: c?.netWorth ?? 0 },
-  }
 }
 
 /** months — the length of the window the growth is computed over */
@@ -87,10 +75,7 @@ export function overviewFlow(s: FinanceSnapshot): OverviewFlow {
 }
 
 export interface GoalMetrics {
-  goals: GoalItem[]
-  plan: GoalsPlan
   fire: FireSummary | null
-  avg3m: SavingsSummary
   /** Capital growth per year over the whole history, the family's savings included, %; null — fewer than two points */
   actualCagrPct: number | null
   /** Growth beyond savings with its inputs; null — income and expenses are not tracked */
@@ -111,10 +96,7 @@ const pct = (ratio: number | null | undefined) => (ratio == null ? null : ratio 
 export function goalMetrics(s: FinanceSnapshot): GoalMetrics {
   const inflation = s.inflation
   return {
-    goals: s.goals.items,
-    plan: s.goals.plan,
     fire: s.goals.fire,
-    avg3m: s.cashflow.avg3m,
     actualCagrPct: pct(computeCagr(s.history, partialCapitalMonths(s))),
     beyondSavings: s.growthBeyondSavings,
     beyondSavingsPct: pct(s.growthBeyondSavings?.annualRate),

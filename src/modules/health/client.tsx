@@ -7,7 +7,6 @@ import { StabilityCard } from './StabilityCard'
 // The page sits right in the route: this file exports no component, and a named lazy here breaks fast refresh
 export const healthClient: ClientModule = {
   key: 'health',
-  icon: IconHeartbeat,
   overview: {
     // only what is really wrong: a stability metric in the red (the amber ones stay on the Health page; independence is not a to-do),
     // each named by its title

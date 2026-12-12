@@ -11,7 +11,7 @@ const FAKE_PATH = vi.hoisted(() => '/records/fake-properties')
 vi.mock('../../src/modules/client', async importOriginal => {
   const real = await importOriginal<typeof import('../../src/modules/client')>()
   const modules: ClientModule[] = real.CLIENT_MODULES.map(m => (m.key === 'real_estate'
-    ? { key: m.key, icon: m.icon, assetRecords: { kind: 'realEstate', path: FAKE_PATH } }
+    ? { key: m.key, assetRecords: { kind: 'realEstate', path: FAKE_PATH } }
     : m))
   return { ...real, CLIENT_MODULES: modules }
 })

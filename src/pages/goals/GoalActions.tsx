@@ -5,7 +5,7 @@ import { apiSend } from '../../lib/api'
 import { ToastContext, useConfirm } from '../../lib/notifyState'
 import { useSnapshotWrite } from '../admin/adminQuery'
 import { RowMenu } from '../admin/ui/RowMenu'
-import { setParam } from './address'
+import { setQueryParams } from '../../lib/queryAddress'
 import { GOAL_ROWS } from './goalRows'
 
 interface GoalActionsProps {
@@ -31,7 +31,7 @@ function Actions({ id, name, onUpdate, onEdit }: GoalActionsProps) {
 
   async function remove() {
     if (!row || !(await confirm({ title: t('goalsPage.head.deleteTitle', { name }), confirmLabel: t('data.common.delete'), tone: 'danger' }))) return
-    if (await write(() => apiSend(`/api/admin/goals/${row.rowid}`, 'DELETE'), [t('goalsPage.head.deleted'), name], t('data.common.deleteFailed'))) setParam('goal', null)
+    if (await write(() => apiSend(`/api/admin/goals/${row.rowid}`, 'DELETE'), [t('goalsPage.head.deleted'), name], t('data.common.deleteFailed'))) setQueryParams({ goal: null })
   }
 
   return (

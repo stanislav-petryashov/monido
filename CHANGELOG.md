@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - "Add standard categories" on "Income and expenses → Categories" is shown while any standard category is missing, without unfolding the list first. A new family saw only "Loan payments" and had to press "Show all" to find it.
+- A range of months reads the same everywhere: "July–September 2026", and across a new year "December 2025–February 2026". Income and expenses wrote it with spaces around the dash, and the catch-up grid of missed months repeated the year ("June 2031 – August 2031").
 
 ### Fixed
 

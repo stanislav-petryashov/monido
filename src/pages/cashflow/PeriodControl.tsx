@@ -30,12 +30,12 @@ export function PeriodControl({ kind, end, months, all, last, onKind, onMonth }:
   return (
     <div className="cf-period">
       <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.period.group')} items={ASSET_PERIODS} active={kind} onSelect={onKind} label={p => t(`cashflowPage.period.${p}`)} />
-      {kind === 'all' ? <span className="cf-period__range">{periodLabel(t, months)}</span> : (
+      {kind === 'all' ? <span className="cf-period__range">{periodLabel(months)}</span> : (
         <div className="cf-period__step">
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.earlier')} disabled={i <= 0} onClick={() => onMonth(all[i - 1])}>
             <IconChevronLeft size={18} stroke={2} aria-hidden="true" />
           </button>
-          <span className="cf-period__range" aria-live="polite">{periodLabel(t, months)}</span>
+          <span className="cf-period__range" aria-live="polite">{periodLabel(months)}</span>
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.later')} disabled={end >= last}
             title={end >= last ? t('cashflowPage.period.notClosed', { month: fmtMonth(shiftMonth(last, 1)) }) : undefined} onClick={() => onMonth(all[i + 1])}>
             <IconChevronRight size={18} stroke={2} aria-hidden="true" />

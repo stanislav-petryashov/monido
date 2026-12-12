@@ -59,12 +59,12 @@ describe('the switch to the provider', () => {
     stub(view)
     const users = { mode: 'password' as const, bot: { configured: false, username: null, problem: null }, users: [anna], meId: null, provider: 'auth.example.org' }
     window.history.replaceState(null, '', '/settings/access?tab=1&sign_in_error=oidc_taken#users')
-    const first = renderAdmin(<SignInSettings users={users} hideBot />)
+    const first = renderAdmin(<SignInSettings users={users} />)
     expect(await screen.findByText('This account at the identity provider is already linked to another member.')).toBeInTheDocument()
     expect(`${window.location.pathname}${window.location.search}${window.location.hash}`).toBe('/settings/access?tab=1#users')
     first.unmount()
     // a reload: nothing in the address, so the panel stays closed
-    renderAdmin(<SignInSettings users={users} hideBot />)
+    renderAdmin(<SignInSettings users={users} />)
     expect(await screen.findByLabelText('Sign-in method')).toHaveValue('password')
     expect(screen.queryByText('This account at the identity provider is already linked to another member.')).toBeNull()
   })
@@ -73,7 +73,7 @@ describe('the switch to the provider', () => {
     const view = authSettingsView({ switchToOidc: { ...READY, linkedManager: true, proof: { member: 'Anna', manage: true, provider: 'Anna Example' } } })
     stub(view)
     window.history.replaceState(null, '', '/settings/access?oidc_test=done')
-    renderAdmin(<SignInSettings users={{ mode: 'password', bot: { configured: false, username: null, problem: null }, users: [anna], meId: null, provider: 'auth.example.org' }} hideBot />)
+    renderAdmin(<SignInSettings users={{ mode: 'password', bot: { configured: false, username: null, problem: null }, users: [anna], meId: null, provider: 'auth.example.org' }} />)
     expect(await screen.findByText('Anna confirmed, signed in at auth.example.org as Anna Example')).toBeInTheDocument()
     expect(window.location.search).toBe('')
   })
@@ -89,7 +89,7 @@ describe('the switch to the provider', () => {
   it('from Telegram, the choice says to go back to the family password first', async () => {
     const view = authSettingsView({ mode: 'telegram', stored: 'telegram', switchToOidc: READY })
     stub(view)
-    renderAdmin(<SignInSettings users={{ mode: 'telegram', bot: { configured: false, username: null, problem: null }, users: [anna], meId: 1, provider: 'auth.example.org' }} hideBot />)
+    renderAdmin(<SignInSettings users={{ mode: 'telegram', bot: { configured: false, username: null, problem: null }, users: [anna], meId: 1, provider: 'auth.example.org' }} />)
     fireEvent.change(await screen.findByLabelText('Sign-in method'), { target: { value: 'oidc' } })
     expect(screen.getByText('Switch to the family password first, then to the identity provider.')).toBeInTheDocument()
   })

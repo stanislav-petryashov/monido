@@ -9,8 +9,8 @@ import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
 import { signed } from '../../lib/pageHelpers'
 import { usePrivacy } from '../../lib/privacy'
-import { useClientModules } from '../../modules/client'
 import '../../styles/household-review.css'
+import { fmtMonthName } from '../../lib/formatters'
 
 const views = ['capital', 'spending'] as const
 const key = (name: string) => `pages.overview.household.${name}`
@@ -19,7 +19,6 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const { hidden } = usePrivacy()
-  const spendingEnabled = useClientModules().some(m => m.overview?.spendingBreakdown)
   const [selected, setSelected] = useState<typeof views[number]>('capital')
   const [expanded, setExpanded] = useState(false)
   const changes = snapshot.capitalChange ?? []
@@ -29,7 +28,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
 
   const prevMonth = shiftMonth(month, -1)
   const prevChange = changes.find(c => c.month === prevMonth)
-  const hasSpending = spendingEnabled && snapshot.trackFlows && snapshot.cashflow.rows.some(r => r.month === month)
+  const hasSpending = snapshot.trackFlows && snapshot.cashflow.rows.some(r => r.month === month)
   if (!change && !hasSpending) return null
   const capital = change && (!hasSpending || selected === 'capital')
   const flow = hasSpending ? monthFlow(snapshot, month) : null
@@ -66,7 +65,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const max = Math.abs(rows[0]?.amount ?? 0)
   const visible = capital || expanded ? rows : rows.slice(0, 4)
   const amountText = (v: number) => capital ? signed(v, fmt) : fmt(v)
-  const period = month.slice(0, 4) === snapshot.asOf.today.slice(0, 4) ? t(`dates.month.${Number(month.slice(5))}`) : monthTitle(t, month)
+  const period = month.slice(0, 4) === snapshot.asOf.today.slice(0, 4) ? fmtMonthName(month) : monthTitle(t, month)
   const title = t(key('title'), { month: period })
 
   return <section className="card card--p household-review" aria-labelledby="household-review-title">

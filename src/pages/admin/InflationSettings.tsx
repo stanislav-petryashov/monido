@@ -5,7 +5,7 @@ import { apiSend } from '../../lib/api'
 import { refreshSnapshot } from '../../lib/useFinanceData'
 import { fmtNum } from '../../lib/formatters'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
-import type { Currency, Parameter } from './shared'
+import { saveParameter, type Currency, type Parameter } from './shared'
 import { parseDecimal } from './amount'
 import { Field } from './ui/Field'
 import { NumberInput } from './ui/NumberInput'
@@ -13,8 +13,6 @@ import { Select } from './ui/Select'
 import { Notice } from '../../components/ui/Notice'
 import { SettingsSection } from './ui/SettingsSection'
 import { useSingleFlight } from './useSingleFlight'
-
-/** inflation = 1 — the currency inflation is measured in */
 
 /** Inflation by country, % a year */
 const IMF_URL = 'https://www.imf.org/external/datamapper/PCPIPCH'
@@ -52,18 +50,14 @@ export function InflationSettings({ parameters, currencies, readOnly }: { parame
       if (!next) return
       const done = await send(async () => {
         try {
-          if (value !== current?.value) {
-            if (current) await apiSend(`/api/admin/parameters/${current.rowid}`, 'PUT', { value })
-            else await apiSend('/api/admin/parameters', 'POST', { key: 'inflation_rate', value })
-          }
+          if (value !== current?.value) await saveParameter(current, 'inflation_rate', value)
           if (previous?.rowid !== next.rowid) {
             // Clear the old flag first: a failed move leaves none, never two inflation currencies.
             if (previous) await apiSend(`/api/admin/currencies/${previous.rowid}`, 'PUT', { inflation: 0 })
             await apiSend(`/api/admin/currencies/${next.rowid}`, 'PUT', { inflation: 1 })
           }
         } catch (error) {
-          // These writes are separate: expose any partial save before a retry or Cancel.
-          await Promise.all(WRITES.map(queryKey => queryClient.invalidateQueries({ queryKey })))
+          // These writes are separate: a partial save has changed the snapshot (the tables are read again by the write itself)
           void refreshSnapshot(queryClient)
           throw error
         }

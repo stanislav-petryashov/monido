@@ -1,6 +1,5 @@
-import { classLabel, fmtCompact, fmtCompactCurrency, fmtCurrency, fmtCurrencyCents, fmtDay, fmtDayNumeric, fmtDayYear, fmtDayTime, fmtInMonth, fmtMoney, fmtMonth, fmtNum, fmtPct, fmtDate, fmtMonths, fmtMonthShort, fmtMonthYear, fmtSpan, fmtYears } from '../../src/lib/formatters'
+import { classLabel, fmtCompact, fmtCompactCurrency, fmtCurrency, fmtCurrencyCents, fmtDay, fmtDayNumeric, fmtDayYear, fmtDayTime, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtMonthRange, fmtNum, fmtPct, fmtDate, fmtMonths, fmtMonthShort, fmtMonthYear, fmtSpan, fmtYears } from '../../src/lib/formatters'
 import { applyFamilyLanguage, t } from '../../src/i18n/client'
-import { monthRange } from '../../src/pages/goals/text'
 import { ru, withLanguage } from '../helpers/i18n'
 
 // Tests run in English (tests/setup.ts); the Russian cases switch with withLanguage.
@@ -308,15 +307,18 @@ describe('month and year in the language order', () => {
     await applyFamilyLanguage('zh-CN')
     expect(fmtMonthYear('2026-11')).toBe('2026年11月')
     expect(fmtDate('2026-11')).toBe('26年11月')
-    expect(monthRange(t, ['2026-07', '2026-08', '2026-09'])).toBe('2026年7月–9月')
-    expect(monthRange(t, ['2026-12'])).toBe('2026年12月')
+    expect(fmtMonthRange(['2026-07', '2026-08', '2026-09'])).toBe('2026年7月–9月')
+    expect(fmtMonthRange(['2026-12'])).toBe('2026年12月')
   })
 
   it('English keeps its order', () => {
     expect(fmtMonthYear('2026-11')).toBe('Nov 2026')
     expect(fmtDate('2026-11')).toBe("Nov'26")
-    expect(monthRange(t, ['2026-07', '2026-09'])).toBe('July–September 2026')
-    expect(monthRange(t, ['2025-12', '2026-02'])).toBe('December 2025 – February 2026')
+    expect(fmtMonthRange(['2026-07', '2026-09'])).toBe('July–September 2026')
+    expect(fmtMonthRange(['2025-12', '2026-02'])).toBe('December 2025–February 2026')
+    expect(fmtMonthRange([])).toBe('—')
+    expect(fmtMonthOf('2026-09')).toBe('September')
+    expect(fmtMonthName('2026-09-30')).toBe('September')
   })
 })
 

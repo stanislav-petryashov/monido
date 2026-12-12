@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { IconHeartbeat } from '@tabler/icons-react'
 import App from '../../../src/App'
 import { HEALTH_KEYS } from '../../../src/domain/health'
 import type { FinanceSnapshot, HealthKey } from '../../../src/domain/types'
@@ -200,7 +201,7 @@ describe('To do on the second floor', () => {
   })
 
   it('names only the metrics that are really wrong, each a row to Financial health', () => {
-    expect(todo(makeSnapshot())).toEqual([expect.objectContaining({ to: '/health', label: 'Savings rate needs work', icon: healthClient.icon })])
+    expect(todo(makeSnapshot())).toEqual([expect.objectContaining({ to: '/health', label: 'Savings rate needs work', icon: IconHeartbeat })])
   })
 
   it('nothing without a report', () => {

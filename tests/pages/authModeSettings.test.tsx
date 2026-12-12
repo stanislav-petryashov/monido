@@ -9,7 +9,7 @@ import { renderAdmin } from '../helpers/render'
 function render(mode: AuthSettingsView['mode'], locked = false) {
   const users: UsersView = { mode, bot: { configured: false, username: null, problem: null }, meId: null, users: [], provider: null }
   stubApi().answer({ 'GET /api/auth-settings': () => jsonResponse(authSettingsView({ mode, locked })) })
-  return renderAdmin(<SignInSettings users={users} hideBot />)
+  return renderAdmin(<SignInSettings users={users} />)
 }
 
 beforeEach(() => setAuth({ mode: 'password', authenticated: true, me: { name: null, rights: { edit: true, vote: true, manage: true } } }))

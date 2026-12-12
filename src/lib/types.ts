@@ -1,10 +1,3 @@
-/** Net worth totals on a date: assets, liabilities, net worth, all in the snapshot currency. */
-export interface NetWorthTotals {
-  assets_total: number
-  liabilities_total: number
-  net_worth: number
-}
-
 export interface AssetRow {
   name: string
   value: number

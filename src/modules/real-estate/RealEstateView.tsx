@@ -18,6 +18,7 @@ import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
 import { tableQuery, useSnapshotWrite } from '../../pages/admin/adminQuery'
 import { amountText, amountsInvalid, parseAmount, readAmounts, readable } from '../../pages/admin/amount'
 import { useReferenceLists } from '../../pages/admin/shared'
+import { optimisticRows } from '../../pages/admin/useAdminRows'
 import { PageAction } from '../../pages/admin/ui/PageAction'
 import type { MenuItem } from '../../pages/admin/ui/RowMenu'
 import { useRecordPane } from '../../pages/admin/useRecordPane'
@@ -242,11 +243,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   async function deleteValuation(rowid: number) {
     // the only valuation is the property itself: deleting it deletes the property, so it asks like one
     if (shownName && rowsOf(shownName).length <= 1) return deleteProperty()
-    const prevRows = [...rows]
-    let optimistic: typeof rows | null = null
-    setRows(rs => (optimistic = rs.filter(r => r.rowid !== rowid)))
-    // a valuation already gone (404) stays gone: the read after the failure replaced the rows
-    if (!(await write(() => apiSend(`/api/admin/real_estate/${rowid}`, 'DELETE'), t('modules.real_estate.valuationDeleted'), t('data.common.deleteFailed')))) setRows(rs => (rs === optimistic ? prevRows : rs))
+    await optimisticRows(rows, setRows, rs => rs.filter(r => r.rowid !== rowid),
+      () => write(() => apiSend(`/api/admin/real_estate/${rowid}`, 'DELETE'), t('modules.real_estate.valuationDeleted'), t('data.common.deleteFailed')))
   }
 
   async function deleteProperty() {

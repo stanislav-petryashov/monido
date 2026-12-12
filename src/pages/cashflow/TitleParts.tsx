@@ -5,7 +5,7 @@ import { cashflowPeriodView, unsplitTotals } from '../../domain/cashflowPeriod'
 import { Freshness } from '../../components/layout/Freshness'
 import { Link } from '../../components/ui/Link'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
+import { fmtMonth, fmtMonthOf } from '../../lib/formatters'
 import { useCan } from '../../lib/rights'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { usePageState } from './period'
@@ -31,7 +31,7 @@ export function SplitAction() {
   if (!left || left.expense === null || left.income === null) return null
   return (
     <Link to={`/cashflow/categories?month=${left.month}`} className="btn btn--primary">
-      {t('cashflowPage.split', { amount: fmt(left.expense > 0.005 ? left.expense : left.income), month: t(`dates.monthOf.${Number(left.month.slice(5, 7))}`) })}
+      {t('cashflowPage.split', { amount: fmt(left.expense > 0.005 ? left.expense : left.income), month: fmtMonthOf(left.month) })}
     </Link>
   )
 }

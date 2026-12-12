@@ -4,7 +4,7 @@ import type { CategoryRow, categorySeries, categorySources } from '../../domain/
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { Link } from '../../components/ui/Link'
 import { useChartFrame } from '../../components/charts/useChartFrame'
-import { fmtInMonth, fmtMonth, fmtMonthShort } from '../../lib/formatters'
+import { fmtInMonth, fmtMonth, fmtMonthShort, fmtMonthOf } from '../../lib/formatters'
 
 interface CategoryDetailProps {
   row: CategoryRow
@@ -85,7 +85,7 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
         </>}
         {editTo && (
           <Link to={editTo} className="link-accent cf-detail__edit">
-            {t('cashflowPage.category.edit', { month: t(`dates.monthOf.${Number(end.slice(5, 7))}`) })}
+            {t('cashflowPage.category.edit', { month: fmtMonthOf(end) })}
             <IconArrowRight size={16} stroke={2} aria-hidden="true" />
           </Link>
         )}

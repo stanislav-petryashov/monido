@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconX } from '@tabler/icons-react'
-import { useFieldError } from './useFieldError'
 import { useSingleFlight } from '../useSingleFlight'
 
 interface TagListBase {
@@ -21,9 +20,6 @@ interface TagListField extends TagListBase {
   onChange: (value: string) => void
   onAdd: () => void
   placeholder: string
-  /** The field's text cannot be added: the field is marked, the button is off and `invalidMessage` says why */
-  invalid?: boolean
-  invalidMessage?: string
 }
 
 /** A control of the caller's own in place of the field and the button (the currency search) */
@@ -39,10 +35,8 @@ export function TagList(props: TagListProps) {
   const { t } = useTranslation()
   const adder = 'adder' in props ? props.adder : null
   const own = 'adder' in props ? null : props
-  const { field, error } = useFieldError(own?.invalid ?? false, own?.invalidMessage ?? '')
   const [runRemove, removing] = useSingleFlight()
   return (
-    <>
     <div className="tag-list">
       {tags.map(tag => (
         <span key={tag.key} className={`tag${readOnly || tag.fixed ? ' tag--fixed' : ''}`}>
@@ -59,15 +53,12 @@ export function TagList(props: TagListProps) {
           {own ? <>
             <label className={own.inputLabel ? 'field field--inset' : 'tag-list__field'}>
               {own.inputLabel && <span className="field__label">{own.inputLabel}</span>}
-            <input className="admin-input tag-list__input" aria-label={own.inputLabel ?? t('data.common.addTo', { label })} placeholder={own.inputLabel ? undefined : own.placeholder}
-              {...field} value={own.value} onChange={e => own.onChange(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') own.onAdd() }} />
+            <input className="admin-input tag-list__input" aria-label={own.inputLabel ?? t('data.common.addTo', { label })} placeholder={own.inputLabel ? undefined : own.placeholder} value={own.value} onChange={e => own.onChange(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') own.onAdd() }} />
             </label>
-            <button type="button" className="btn btn--primary" disabled={own.invalid} onClick={own.onAdd}>{t('data.common.addTag')}</button>
+            <button type="button" className="btn btn--primary" onClick={own.onAdd}>{t('data.common.addTag')}</button>
           </> : adder}
         </div>
       )}
     </div>
-    {error}
-    </>
   )
 }

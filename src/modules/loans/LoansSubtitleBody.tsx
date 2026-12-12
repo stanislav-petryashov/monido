@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Freshness } from '../../components/layout/Freshness'
 import type { LoanRow } from '../../domain/loans'
 import { isoDate, monthOf } from '../../domain/dates'
-import { fmtDayNumeric, fmtPct } from '../../lib/formatters'
+import { fmtDayNumeric, fmtPct, fmtMonthOf } from '../../lib/formatters'
 import { useMoney } from '../../lib/privacy'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { tableQuery } from '../../pages/admin/adminQuery'
@@ -27,5 +27,5 @@ export function LoansSubtitleBody() {
   const share = snapshot?.health?.metrics.debt_payment_ratio?.value
   const month = snapshot?.capital ? monthOf(snapshot.capital.date) : null
   return <>{t('modules.loans.subtitle', { count: totals.count, total: money(totals.balance), date: fmtDayNumeric(isoDate(today)), payment: money(totals.payment) })}
-    {share != null && month && t('modules.loans.subtitleShare', { share: fmtPct(share), month: t(`dates.monthOf.${Number(month.slice(5, 7))}`) })}</>
+    {share != null && month && t('modules.loans.subtitleShare', { share: fmtPct(share), month: fmtMonthOf(month) })}</>
 }

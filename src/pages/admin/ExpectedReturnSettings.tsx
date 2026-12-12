@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { ANNUAL_RETURN, MAX_EXPECTED_RETURN_PCT } from '../../domain/goals'
-import { apiSend } from '../../lib/api'
 import { fmtNum } from '../../lib/formatters'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
-import type { Parameter } from './shared'
+import { saveParameter, type Parameter } from './shared'
 import { parseDecimal } from './amount'
 import { Field } from './ui/Field'
 import { NumberInput } from './ui/NumberInput'
@@ -38,10 +37,7 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
     if (readOnly || !valid || !changed) return
     await run(async () => {
       const current = queryClient.getQueryData(tableQuery<Parameter>('parameters').queryKey)?.rows.find(p => p.key === 'expected_return') ?? stored
-      const done = await send(async () => {
-        if (current) await apiSend(`/api/admin/parameters/${current.rowid}`, 'PUT', { value })
-        else await apiSend('/api/admin/parameters', 'POST', { key: 'expected_return', value })
-      }, t('data.params.returnSaved'), t('data.common.saveFailed'))
+      const done = await send(() => saveParameter(current, 'expected_return', value), t('data.params.returnSaved'), t('data.common.saveFailed'))
       if (done) setDraft(null)
     })
   }

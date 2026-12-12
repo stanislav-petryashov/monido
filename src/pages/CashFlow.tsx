@@ -33,10 +33,11 @@ import { IncomeFlowCard } from './cashflow/IncomeFlowCard'
 import { usePageState } from './cashflow/period'
 import { PeriodControl } from './cashflow/PeriodControl'
 import { periodLabel } from './cashflow/text'
+import { fmtMonthOf } from '../lib/formatters'
 
 /** 'YYYY-MM' → "April 2026" in the genitive the coverage lines need ("since April 2026") */
 const sinceText = (t: (key: string, params?: Record<string, unknown>) => string, ym: string | null) =>
-  (ym ? t('dates.monthYear', { month: t(`dates.monthOf.${Number(ym.slice(5, 7))}`), year: ym.slice(0, 4) }) : null)
+  (ym ? t('dates.monthYear', { month: fmtMonthOf(ym), year: ym.slice(0, 4) }) : null)
 
 /**
  * Income and expenses over one period the person picks (a month by default, the last closed one): the KPIs against the
@@ -72,7 +73,7 @@ export function CashFlow() {
   // "What changed our net worth" for a period; a month picked in its history becomes the page's period and the bridge comes into view
   const bridgeInView = () => document.getElementById('cc-title')?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const capital = (cv: CapitalChangeView) => (
-    <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(t, cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones ?? [], cv.months)}>
+    <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones ?? [], cv.months)}>
       <CapitalHistory history={cv.history} period={cv.months} band={state.kind === 'month' || state.kind === 'quarter'}
         onPick={m => { setState({ kind: 'month', month: m === cv.last ? null : m, category: null }); bridgeInView() }}
         fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
@@ -108,7 +109,7 @@ export function CashFlow() {
   // tracked, but no month has flows yet (history imported as balances): the empty note, then the block by balances
   if (!view) return byBalances(<div className="card card--p"><p className="empty empty--tile">{t('pages.cashflow.empty')}</p></div>)
 
-  const name = periodLabel(t, view.months)
+  const name = periodLabel(view.months)
   const categorised = { spending: snapshot.spending.months, income: snapshot.income.months }
   const splitTo = canEdit ? `/cashflow/categories?month=${view.end}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })

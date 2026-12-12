@@ -7,7 +7,6 @@ import { GoalsPrimary, GoalsSubtitle } from './GoalsTitle'
 // Pages sit right in the route: this file exports no component, and a named lazy here breaks fast refresh
 export const goalsClient: ClientModule = {
   key: 'goals',
-  icon: IconTarget,
   overview: {
     // one row when the savings fall short of what the goals need each month; nothing without goals to put money to
     todo: (s, t, fmt) => {

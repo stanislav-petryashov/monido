@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue } from '../../../domain/types'
 import { accountParts, validAssessment, type AvailabilityAssessment } from '../../../domain/availability'
-import { fmtDayYear, fmtInMonth, fmtMonth, fmtNum } from '../../../lib/formatters'
+import { fmtDayYear, fmtInMonth, fmtMonth, fmtNum, fmtMonthName } from '../../../lib/formatters'
 import { amountText, parseAmount } from '../../../pages/admin/amount'
 import { NumberInput } from '../../../pages/admin/ui/NumberInput'
 import { SegmentedPills } from '../../ui/SegmentedPills'
@@ -60,7 +60,7 @@ export function AssessmentEditor({ account, prior, month, balanceDate, pending, 
   const before = prior && prior.month !== month
     ? prior.balance === account.value && prior.currency === account.currency ? t('availability.sameAs', { month: fmtInMonth(prior.month) }) : t('availability.wasIn', { month: fmtInMonth(prior.month), amount: money(prior.balance, prior.currency) })
     : null
-  const monthName = t(`dates.month.${Number(month.slice(5, 7))}`)
+  const monthName = fmtMonthName(month)
 
   return <form ref={ref} className="avail-ed" aria-label={t('availability.confirmName', { name: account.name })} onSubmit={event => { event.preventDefault(); if (valid && !pending) onSave(assessment) }}>
     <SegmentedPills items={['available', 'unavailable'] as const} active={available ? 'available' : 'unavailable'} ariaLabel={t('availability.switchLabel')}

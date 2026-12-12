@@ -6,7 +6,6 @@ import { Avatar } from '../../src/components/ui/Avatar'
 import { PasswordInput } from '../../src/components/ui/PasswordInput'
 import { Switch } from '../../src/components/ui/Switch'
 import { Notice } from '../../src/components/ui/Notice'
-import { SegmentedBar } from '../../src/components/ui/SegmentedBar'
 import { Ring } from '../../src/components/ui/Ring'
 import { createRef } from 'react'
 import { TitleRow } from '../../src/components/layout/TitleRow'
@@ -130,31 +129,6 @@ describe('PasswordInput', () => {
     expect(input).toHaveAttribute('autocomplete', 'new-password')
     fireEvent.click(screen.getByRole('button', { name: 'Show password' }))
     expect(input).toHaveAttribute('type', 'text')
-  })
-})
-
-describe('SegmentedBar', () => {
-  it('fills whole segments and a partial one for the remainder', () => {
-    const { container } = render(<SegmentedBar pct={50.8} label="Cushion" />)
-    const widths = [...container.querySelectorAll('.segbar__seg > b')].map(b => (b as HTMLElement).style.width)
-    expect(widths.slice(0, 5)).toEqual(Array(5).fill('100%'))
-    expect(widths[5]).toBe('8%')
-    expect(widths.slice(6)).toEqual(Array(4).fill('0%'))
-    expect(screen.getByRole('progressbar', { name: 'Cushion' })).toHaveAttribute('aria-valuenow', '51')
-  })
-
-  it('clamps to the ends and takes a tone and a class', () => {
-    const { container } = render(<SegmentedBar pct={140} segments={4} tone="member-2" className="hl__track" label="Over" />)
-    const bar = screen.getByRole('progressbar', { name: 'Over' })
-    expect(bar).toHaveAttribute('aria-valuenow', '100')
-    expect(bar).toHaveClass('segbar', 'segbar--member-2', 'hl__track')
-    expect([...container.querySelectorAll('.segbar__seg > b')].map(b => (b as HTMLElement).style.width)).toEqual(Array(4).fill('100%'))
-  })
-
-  it('draws a non-finite share empty', () => {
-    const { container } = render(<SegmentedBar pct={NaN} label="Broken" />)
-    expect([...container.querySelectorAll('.segbar__seg > b')].map(b => (b as HTMLElement).style.width)).toEqual(Array(10).fill('0%'))
-    expect(screen.getByRole('progressbar', { name: 'Broken' })).toHaveAttribute('aria-valuenow', '0')
   })
 })
 

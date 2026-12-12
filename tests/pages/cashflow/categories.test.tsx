@@ -79,7 +79,7 @@ describe('a category opened', () => {
     expect(travel).toHaveAttribute('aria-expanded', 'true')
     expect(window.location.search).toBe('?p=quarter&category=11')
     const detail = document.querySelector<HTMLElement>('.cf-detail')!
-    expect(detail).toHaveTextContent('Travel: $4,600 for July – September 2026 ($1,533 a month). Usually $430: the median of 6 months before the period. The largest month is July 2026, $3,820.')
+    expect(detail).toHaveTextContent('Travel: $4,600 for July–September 2026 ($1,533 a month). Usually $430: the median of 6 months before the period. The largest month is July 2026, $3,820.')
     expect(within(detail).getByText('Where it came from in September')).toBeInTheDocument()
     expect(within(detail).getByText('Bluefinch High-Yield Savings')).toBeInTheDocument()
     // the loan payments come from other sources (the statement cards): they are listed too and add up to the category

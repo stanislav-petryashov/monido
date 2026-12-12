@@ -4,7 +4,7 @@ import { isoDate } from '../../../../domain/dates'
 import { ANNUAL_RETURN } from '../../../../domain/goals'
 import { earlyPaymentPreview, repayOrInvest, type EarlyPaymentOutcome, type LoanEarlyPayment, type LoanRow } from '../../../../domain/loans'
 import { Disclosure } from '../../../../components/ui/Disclosure'
-import { fmtDayNumeric, fmtNum, fmtPct } from '../../../../lib/formatters'
+import { fmtDayNumeric, fmtNum, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../../lib/privacy'
 import { UNREAD_DATE } from '../../dateMask'
 import { AmountInput } from '../../ui/AmountInput'
@@ -64,7 +64,7 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError
   const pct = (v: number) => fmtPct(v, { digits: Number.isInteger(v) ? 0 : 1 })
   const versusLine = () => {
     if (!versus) return null
-    const params = { pct: pct(annualReturn), amount: masked(Math.abs(versus.diff), currency), date: t('dates.monthYear', { month: t(`dates.monthOf.${Number(versus.horizon.slice(5, 7))}`), year: versus.horizon.slice(0, 4) }) }
+    const params = { pct: pct(annualReturn), amount: masked(Math.abs(versus.diff), currency), date: t('dates.monthYear', { month: fmtMonthOf(versus.horizon), year: versus.horizon.slice(0, 4) }) }
     // under a thousandth of what is at stake: as good as level
     if (Math.abs(versus.diff) < Math.max(versus.investEnd, versus.repayEnd) * 0.001) return t('data.loans.ep.versusLevel', params)
     return t(versus.diff > 0 ? 'data.loans.ep.versusInvest' : 'data.loans.ep.versusRepay', params)

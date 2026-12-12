@@ -16,7 +16,7 @@ import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useFamilyCurrency } from '../../lib/familySettings'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
-import { useAdminRows } from './useAdminRows'
+import { optimisticRows, useAdminRows } from './useAdminRows'
 import { useSingleFlight } from './useSingleFlight'
 import { changed, useDiscardGuard } from '../../lib/useUnsavedChanges'
 import { amountText, readable } from './amount'
@@ -68,12 +68,10 @@ export function LoansView() {
   const propertyNames = [...new Set(propertyData?.rows.map(row => String(row.name)) ?? [])]
   const loanRows = useAdminRows<LoanRow>('loans')
   const paymentRows = useAdminRows<StoredPayment>('loan_early_payments')
-  const { currencies, members, queries: listQueries, ready: referencesReady } = useReferenceLists()
+  const { currencies, members, queries: listQueries, ready: referencesReady, settled: referencesSettled } = useReferenceLists()
   const familyCurrency = useFamilyCurrency()
   // a new loan is in the family currency, as a new account or goal; the first one when it is not listed
   const defaultCurrency = currencies.includes(familyCurrency) ? familyCurrency : currencies[0] ?? ''
-  const [referencesSettled, setReferencesSettled] = useState(false)
-  if (!referencesSettled && !listQueries.some(q => q.isPending)) setReferencesSettled(true)
   const loans = loanRows.rows
   const earlyPayments = useMemo(() => withRowid(paymentRows.rows), [paymentRows.rows])
   const today = new Date()
@@ -222,13 +220,11 @@ export function LoansView() {
     if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs.filter(ep => (ep.rowid ?? ep.id) !== id), selectedEPs.find(ep => (ep.rowid ?? ep.id) === id))) return false
     const amount = epAmount(epData['amount']) ?? 0
     if (selectedLoan && amount > Number(selectedLoan.principal)) return refuseEp('amount', t('data.loans.overPrincipal', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(Number(selectedLoan.principal), 0) }))
-    const prev = paymentRows.rows
-    let optimistic: StoredPayment[] | null = null
     // the row takes the read numbers, not the typed text: "6400,5" would show as NaN until the refetch
-    paymentRows.setRows(eps => (optimistic = eps.map(ep => (ep.rowid ?? ep.id) === id ? { ...ep, ...epPayload(epData) } as StoredPayment : ep)))
-    const saved = await write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'PUT', { ...epPayload(epData), expectedIdentity: epForm?.expectedIdentity }), t('data.loans.ep.saved'), t('data.common.saveFailed'))
-    // back to the stored rows only when the read after the failure did not already replace them (a 409 brings the new ones)
-    if (!saved) { paymentRows.setRows(eps => (eps === optimistic ? prev : eps)); return false }
+    const saved = await optimisticRows(paymentRows.rows, paymentRows.setRows,
+      eps => eps.map(ep => (ep.rowid ?? ep.id) === id ? { ...ep, ...epPayload(epData) } as StoredPayment : ep),
+      () => write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'PUT', { ...epPayload(epData), expectedIdentity: epForm?.expectedIdentity }), t('data.loans.ep.saved'), t('data.common.saveFailed')))
+    if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
     return true
@@ -272,12 +268,8 @@ export function LoansView() {
   }
 
   async function deleteEarlyPayment(id: number) {
-    const prev = paymentRows.rows
-    let optimistic: StoredPayment[] | null = null
-    paymentRows.setRows(eps => (optimistic = eps.filter(ep => (ep.rowid ?? ep.id) !== id)))
-    const done = await write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'DELETE'), t('data.loans.ep.deleted'), t('data.common.deleteFailed'))
-    // a row already gone (404) stays gone: the read after the failure replaced the rows
-    if (!done) { paymentRows.setRows(eps => (eps === optimistic ? prev : eps)); return }
+    await optimisticRows(paymentRows.rows, paymentRows.setRows, eps => eps.filter(ep => (ep.rowid ?? ep.id) !== id),
+      () => write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'DELETE'), t('data.loans.ep.deleted'), t('data.common.deleteFailed')))
   }
 
   const selectedLoan = loanTarget ?? (selectedName ? loans.find(l => l.name === selectedName) ?? null : null)
