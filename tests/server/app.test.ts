@@ -8,7 +8,7 @@ import type { BotHandle } from '../../src/server/bot/reader'
 import { createTestDb, testConfig } from '../helpers/db'
 import { remindersServer } from '../../src/modules/reminders/server'
 import { advisorServer } from '../../src/modules/advisor/server'
-import { authFor } from '../helpers/auth'
+import { authFor, cookieNamed } from '../helpers/auth'
 import { familyCookie, userCookie } from '../helpers/session'
 import { withTempDirs } from '../helpers/tmp'
 import { createLoginAttempts } from '../../src/server/loginAttempts'
@@ -499,7 +499,7 @@ describe('Telegram sign-in attempts behind a proxy', () => {
     const app = createApp({ db: createTestDb(), config, auth: authFor(config), logins: createLoginAttempts({ max: 4 }), bot })
     const start = (ip: string) => app.request('/api/auth/telegram', { method: 'POST', headers: { 'X-Forwarded-For': ip } })
     const family = await start('198.51.100.7')
-    const login = family.headers.getSetCookie().find(line => line.startsWith('login='))!.split(';')[0]
+    const login = cookieNamed(family, 'login')
     // one attempt from each of three /64s in one /48: per /64 no key holds more than one, the /48 holds three
     for (let i = 0; i < 3; i++) expect((await start(`2001:db8:1:${i}::1`)).status).toBe(200)
     expect((await start('203.0.113.9')).status).toBe(200)

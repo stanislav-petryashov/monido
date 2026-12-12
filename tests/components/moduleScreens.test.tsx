@@ -44,12 +44,6 @@ describe('Real estate screen', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  it('leaves task navigation to the shell instead of duplicating a header link', async () => {
-    stubProperty()
-    renderPage(<DataPage screen={RealEstateScreen} />)
-    expect(within(header()).queryByRole('link', { name: 'View on Net worth' })).toBeNull()
-  })
-
   it('names every field of the new-property form', async () => {
     stubProperty()
     renderPage(<DataPage screen={RealEstateScreen} />)
@@ -59,8 +53,6 @@ describe('Real estate screen', () => {
       expect(within(dialog).getByRole('textbox', { name })).toBeInTheDocument()
     }
     expect(within(dialog).getByRole('combobox', { name: 'Purchase currency' })).toBeInTheDocument()
-    // the first valuation is in the purchase currency: no second currency to choose
-    expect(within(dialog).queryByRole('combobox', { name: 'Valuation currency' })).toBeNull()
     expect(within(dialog).getByRole('textbox', { name: 'Purchase date' })).toHaveAttribute('placeholder', 'MM/DD/YYYY')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()

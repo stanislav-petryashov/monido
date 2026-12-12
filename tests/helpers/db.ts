@@ -16,6 +16,14 @@ export function createTestDb(): TestDb {
   return db
 }
 
+/** One stored setting, or undefined. */
+export const setting = (db: TestDb, key: string) =>
+  (db.sqlite.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as { value: string } | undefined)?.value
+
+/** The names of the database's own tables, sorted. */
+export const tables = (db: TestDb) => db.sqlite.prepare('PRAGMA main.table_list').all()
+  .filter(r => r.type === 'table' && !/^sqlite_/.test(String(r.name))).map(r => String(r.name)).sort()
+
 /** Marks every month with data as closed, for fixtures representing history entered before the wizard. */
 export function closeHistory(db: TestDb): void {
   db.sqlite.exec(`

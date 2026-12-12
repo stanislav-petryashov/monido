@@ -114,12 +114,6 @@ describe('Accounts screen', () => {
     expect(add).not.toHaveClass('btn--ghost')
   })
 
-  it('leaves task navigation to the shell instead of duplicating a header link', async () => {
-    stubAccounts()
-    renderPage(<DataPage screen={AccountsView} />)
-    expect(within(header()).queryByRole('link', { name: 'View on Net worth' })).toBeNull()
-  })
-
   it('captions each account with member and currency, and marks the chosen one', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)

@@ -81,7 +81,7 @@ export async function loadTestAuthRuntime(db: TestDb, config: TestConfig, opts: 
 
 export const cookieNamed = (res: Response, name: string) => res.headers.getSetCookie().find(line => line.startsWith(`${name}=`))?.split(';')[0] ?? ''
 
-export async function signInTelegram(app: ReturnType<typeof createApp>, logins: LoginAttempts, userId: number): Promise<string> {
+export async function signInTelegram(app: Pick<ReturnType<typeof createApp>, 'request'>, logins: LoginAttempts, userId: number): Promise<string> {
   const start = await app.request('/api/auth/telegram', { method: 'POST' })
   const { link } = await start.json() as { link: string }
   expect(logins.approve(/login_(.+)$/.exec(link)![1], userId)).toBe(true)

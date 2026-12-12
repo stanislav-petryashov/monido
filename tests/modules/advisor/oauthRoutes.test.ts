@@ -6,13 +6,13 @@ import { join } from 'node:path'
 import type { Hono } from 'hono'
 import { createApp } from '../../../src/server/app'
 import { mountStatic } from '../../../src/server/static'
-import { createLoginAttempts, type LoginAttempts } from '../../../src/server/loginAttempts'
+import { createLoginAttempts } from '../../../src/server/loginAttempts'
 import { acceptInvite, issueInvite } from '../../../src/server/users'
 import { connectorStatus } from '../../../src/modules/advisor/connector'
 import type { ConnectorView, ConsentRequest } from '../../../src/domain/api'
 import { createTestDb, testConfig } from '../../helpers/db'
 import { addUser } from '../../helpers/users'
-import { authFor, fakeAuthRuntime, loadTestAuthRuntime } from '../../helpers/auth'
+import { authFor, fakeAuthRuntime, loadTestAuthRuntime, signInTelegram as signIn } from '../../helpers/auth'
 import { withTempDirs } from '../../helpers/tmp'
 import { FAMILY_PASSWORD, familyCookie, userCookie } from '../../helpers/session'
 import { heldBody } from '../../helpers/heldBody'
@@ -42,16 +42,6 @@ function setup(env: Record<string, string> = TELEGRAM) {
   const app = createApp({ db, config: testConfig(env, 'test-secret'), auth: authFor(testConfig(env, 'test-secret')), logins, bot: BOT, ratesOnline: false })
   mountStatic(app, clientDir())
   return { db, app, logins }
-}
-
-/** The telegram sign-in: start, the bot approves for the user, the browser takes the session; the session cookie */
-async function signIn(app: Pick<Hono, 'request'>, logins: LoginAttempts, userId: number): Promise<string> {
-  const start = await app.request('/api/auth/telegram', { method: 'POST' })
-  const { link } = await start.json() as { link: string }
-  const login = start.headers.getSetCookie().find(l => l.startsWith('login='))!.split(';')[0]
-  expect(logins.approve(/login_(.+)$/.exec(link)![1], userId)).toBe(true)
-  const done = await app.request('/api/auth/telegram', { headers: { Cookie: login } })
-  return done.headers.getSetCookie().find(l => l.startsWith('session='))!.split(';')[0]
 }
 
 const pkce = () => {

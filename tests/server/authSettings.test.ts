@@ -5,7 +5,7 @@ import {
 } from '../../src/server/authSettings'
 import { InputError, type Actor } from '../../src/server/http'
 import { fakeAuthRuntime } from '../helpers/auth'
-import { createTestDb, testConfig, type TestDb } from '../helpers/db'
+import { createTestDb, setting, tables, testConfig, type TestDb } from '../helpers/db'
 
 const NONE = { edit: false, vote: false, manage: false }
 const FAMILY: Actor = { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
@@ -23,9 +23,6 @@ beforeEach(() => {
 const load = (db: TestDb, env: Record<string, string> = {}) =>
   loadAuthRuntime(db, testConfig(env), { now: () => clock, log: line => lines.push(line) })
 
-const setting = (db: TestDb, key: string) =>
-  (db.sqlite.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as { value: string } | undefined)?.value
-
 const put = (db: TestDb, key: string, value: string) =>
   db.sqlite.prepare('INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)').run(key, value)
 
@@ -36,8 +33,6 @@ const journal = (db: TestDb): JournalRow[] => (db.sqlite.prepare(
   .map(r => ({ actor: r.actor, source: r.source, op: r.op, before: r.before_json && JSON.parse(r.before_json), after: r.after_json && JSON.parse(r.after_json) }))
 
 /** The ordinary tables of the live database, SQLite's own left out. */
-const tables = (db: TestDb) => db.sqlite.prepare('PRAGMA main.table_list').all()
-  .filter(r => r.type === 'table' && !/^sqlite_/.test(String(r.name))).map(r => String(r.name)).sort()
 const rows = (db: TestDb, table: string) => db.sqlite.prepare(`SELECT rowid AS _rowid, * FROM "${table}" ORDER BY rowid`).all()
 /** Every table's rows, to compare before and after. */
 const everything = (db: TestDb) => Object.fromEntries(tables(db).map(t => [t, rows(db, t)]))

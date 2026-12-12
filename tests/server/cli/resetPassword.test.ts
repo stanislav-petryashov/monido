@@ -2,11 +2,9 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { run } from '../../../src/server/cli/resetPassword'
-import { createTestDb } from '../../helpers/db'
+import { createTestDb, setting } from '../../helpers/db'
 import { withTempDirs } from '../../helpers/tmp'
 
-const setting = (db: ReturnType<typeof createTestDb>, key: string) =>
-  (db.sqlite.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as { value: string } | undefined)?.value
 const put = (db: ReturnType<typeof createTestDb>, key: string, value: string) =>
   db.sqlite.prepare('INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)').run(key, value)
 

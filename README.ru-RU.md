@@ -130,7 +130,7 @@ Monido молод: его публичная история начинается
 - [Finance rules](docs/finance-rules.md): как считается и оценивается каждый показатель.
 - [Database schema](docs/schema.md): текущие таблицы и правила совместимости.
 - [Design system](docs/design-system.md): токены, компоненты и правила интерфейса.
-- [Maintaining](docs/maintaining.md): первый публичный релиз и выпуск релиза.
+- [Maintaining](docs/maintaining.md): выпуск релиза и настройки репозитория.
 
 ## Как помочь проекту
 

@@ -49,7 +49,7 @@ data-telegram/
 !/schema.sql
 !/tests/fixtures/releases/*.sql
 
-# Test coverage reports (npm run coverage)
+# Test coverage reports (npm test)
 coverage/
 
 # AI tools: local settings, plugins, skills and whatever they generate

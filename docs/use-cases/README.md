@@ -20,4 +20,4 @@ Every case starts with its own empty database initialized by the application. Fi
 
 **PASS** means the named assertion passed; **FAIL** means it did not; **PARTIAL** means the broader user outcome remains unproven; **BLOCKED** means a dependency prevented verification. Correct calculations do not establish that a person understands them or returns next month.
 
-See the [verification plan](verification-plan.md), [recorded results](results.md), and [reproducible runner](verify.mjs). The articles explain what you can try, what was observed, and where contributions would help.
+See the [recorded results](results.md) and the [reproducible runner](verify.mjs). The articles explain what you can try, what was observed, and where contributions would help.

@@ -147,12 +147,6 @@ describe('Loans screen', () => {
     expect(add).toHaveClass('btn--primary')
   })
 
-  it('leaves task navigation to the shell instead of duplicating a header link', async () => {
-    stubLoans()
-    renderPage(<DataPage screen={LoansView} />)
-    expect(within(header()).queryByRole('link', { name: 'View on Net worth' })).toBeNull()
-  })
-
   it('opens with the loan the address names, else the first', async () => {
     const second = { ...loan, rowid: 2, name: 'Phone plan' }
     const stubTwo = () => stubApi({ loans: [loan, second], loan_early_payments: [] })

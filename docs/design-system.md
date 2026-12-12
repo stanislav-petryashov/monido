@@ -13,7 +13,7 @@ ThemedChart renders each builder's explicit accessible description in React so p
 - **This file** is the one source of the rules: tokens and their roles, themes, components, shared classes, screen patterns.
 - **`/design/`** (local, `npm run dev`) draws every shared element with its `use:` line, from `design/registry.ts`; tests keep it complete.
 - **`CLAUDE.md`** repeats the shortest rules an agent needs on every task.
-- **`DESIGN.md`** (local, gitignored) describes the visual world for the impeccable skill (tokens in its frontmatter) and copies no section of this file (`tests/docs/designDocs.test.ts` checks it where it exists).
+- **`DESIGN.md`** (local, gitignored) describes the visual world for the impeccable skill (tokens in its frontmatter) and copies no section of this file.
 
 Where they disagree, this file wins and the others are corrected.
 

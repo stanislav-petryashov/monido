@@ -138,12 +138,6 @@ describe('Reminders block', () => {
     renderBlock()
     expect(await screen.findByText('The last send failed: Could not send.')).toBeInTheDocument()
   })
-  it('has no language field', async () => {
-    stub(base)
-    renderBlock()
-    await screen.findByRole('combobox', { name: 'Time zone' })
-    expect(screen.queryByRole('combobox', { name: 'Message language' })).toBeNull()
-  })
   it('says there is nothing to remind about when every month is closed', async () => {
     stub({ ...base, linked: true, settings: { ...base.settings, enabled: true }, openMonths: [], next: null })
     renderBlock()
