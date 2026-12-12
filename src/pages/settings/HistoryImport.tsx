@@ -12,7 +12,7 @@ import { historyTemplate, parseHistorySheet, type DecimalMark, type SheetProblem
 import { useConfirm } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
-import { monthCloseQuery, useSnapshotWrite } from '../admin/adminQuery'
+import { monthCloseQuery, useAdminWrite, useSnapshotWrite } from '../admin/adminQuery'
 import { Field } from '../admin/ui/Field'
 import { Select } from '../admin/ui/Select'
 import { SettingsSection } from '../admin/ui/SettingsSection'
@@ -32,6 +32,8 @@ export function HistoryImport() {
   const familyCurrency = useFamilyCurrency()
   const state = useQuery({ ...monthCloseQuery, enabled: !demo && canEdit })
   const write = useSnapshotWrite(WRITES)
+  /** The check is a dry run: nothing to refetch */
+  const dryRun = useAdminWrite([])
   const confirm = useConfirm()
   const { hidden } = usePrivacy()
   const textId = useId()
@@ -77,7 +79,7 @@ export function HistoryImport() {
   async function check() {
     if (!body) return
     setBusy(true)
-    await write(async () => setPreview({ ...await apiSend<Omit<Preview, 'sent'>>('/api/month-close/history/preview', 'POST', body), sent }), null, t('data.history.checkFailed'))
+    await dryRun(async () => setPreview({ ...await apiSend<Omit<Preview, 'sent'>>('/api/month-close/history/preview', 'POST', body), sent }), null, t('data.history.checkFailed'))
     setBusy(false)
   }
   async function run() {

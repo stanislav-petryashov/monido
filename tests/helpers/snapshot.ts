@@ -35,7 +35,7 @@ export function makeGrowthBeyondSavings(over: Partial<GrowthBeyondSavings> = {})
 /** A full snapshot with plausible numbers (amounts in USD) and family member names — to check they do not leak. */
 export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapshot {
   const [robin, noa] = DEMO_FAMILIES['en-US'].members
-  return {
+  const s: Omit<FinanceSnapshot, 'capitalCoverage' | 'analysisMonths'> = {
     generatedAt: '2031-07-03T09:00:00Z',
     baseCurrency: 'USD',
     expectedReturn: 0.08,
@@ -77,7 +77,6 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
       avg3m: { months: 3, incomePerMonth: 6530, expensePerMonth: 10010, passivePerMonth: 355, netPerMonth: -3480, ratePct: -52.4 },
       avg12m: { months: 12, incomePerMonth: 6220, expensePerMonth: 10120, passivePerMonth: 128, netPerMonth: -3900, ratePct: -61 },
       savingsRatePct: -55.72,
-      emergencyMonths: 1.84,
     },
     spending: { months: [], mandatory: null },
     income: { months: [] },
@@ -111,7 +110,15 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     inflation: { ratePct: 3.1, currency: 'USD', netWorthNow: 136673, netWorthYearAgo: 127500 },
     trackFlows: true,
     warnings: [{ code: 'fx_fallback', ref: 'RUB 2031-07-01', params: { currency: 'RUB', date: '2031-07-01', used: '2031-06-30' } }],
+    capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], fundHistory: [], milestones: [], markCrossings: [],
     ...over,
+  }
+  // buildSnapshot says these of every closed month; here each month of the history or with flows is complete
+  const months = [...new Set([...s.history.map(h => h.date.slice(0, 7)), ...s.cashflow.rows.map(r => r.month)])].sort()
+  return {
+    capitalCoverage: s.history.map(h => ({ month: h.date.slice(0, 7), assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] })),
+    analysisMonths: months.map(month => ({ month, capital: true, cashflow: true })),
+    ...s,
   }
 }
 
@@ -124,7 +131,7 @@ export function emptySnapshot(): FinanceSnapshot {
     capital: null,
     history: [],
     growthBeyondSavings: null,
-    cashflow: { closedMonth: null, rows: [], avg3m: empty, avg12m: empty, savingsRatePct: null, emergencyMonths: null },
+    cashflow: { closedMonth: null, rows: [], avg3m: empty, avg12m: empty, savingsRatePct: null },
     spending: { months: [], mandatory: null },
     income: { months: [] },
     health: null,

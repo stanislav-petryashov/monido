@@ -90,7 +90,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const familyOrder = snapshot?.members ?? members
   /** The last closed month and its year: the chart runs to it, the notice and «Enter the <year> valuation» read it */
   const month = capital ? monthOf(capital.date) : null
-  const assetsKnown = !!month && snapshot?.capitalCoverage?.find(c => c.month === month)?.assetsKnown === true
+  const assetsKnown = !!month && snapshot?.capitalCoverage.find(c => c.month === month)?.assetsKnown === true
   const currentYear = month ? Number(month.slice(0, 4)) : new Date().getUTCFullYear()
   // the rows are loaded before this view mounts: a property the address names (/real-estate#<name>, from Net worth) opens selected,
   // an unknown name opens none, no name opens the largest — as Accounts and Loans do

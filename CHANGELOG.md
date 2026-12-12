@@ -9,11 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Figures on Overview (net worth, its composition, the month's review, the account balances) use the regular weight, as every other figure in the app.
+- A restore deletes the database copies earlier restores kept: only the latest `before-restore-*.sqlite` stays in the data folder. Each copy holds the sign-in settings and the bot token. Copies made before a schema upgrade (`before-upgrade-*`) are still never deleted by the app.
+- For operators of a demo: the two sandboxes per address are counted per IPv6 /48, not per /64, so one site's subnets no longer each get their own.
 - "Add standard categories" on "Income and expenses → Categories" is shown while any standard category is missing, without unfolding the list first. A new family saw only "Loan payments" and had to press "Show all" to find it.
 - A range of months reads the same everywhere: "July–September 2026", and across a new year "December 2025–February 2026". Income and expenses wrote it with spaces around the dash, and the catch-up grid of missed months repeated the year ("June 2031 – August 2031").
 
+### Removed
+
+- Addresses that moved before 1.0 (`/data/*`, `/capital`, `/net-worth`, `/settings/parameters`, `/settings/users`, `/settings/backup`, `/settings/modules`, `/#history`) no longer redirect to their pages: such a bookmark opens Overview. `/goals/edit` still opens Goals.
+
 ### Fixed
 
+- A spending source can no longer be named "account". Claude could save one, and the Categories screen could then delete it but not change it.
+- "Check" in "Settings → Data → Import history" no longer reloads the month-close state and the dashboard figures: it writes nothing.
 - A signal from monido-mcp no longer reopens the set-up window after it closed. Before, every proposal Claude wrote through `monido-mcp` gave anyone who could reach the site another 15 minutes to set the family password on an install that had none. `reset-password` still opens the window.
 - The "What happens" preview of a goal being added or edited counts independence at the family's expected return, as the Goals page does. It used 8% whatever the setting, so the preview and the page could name different months.
 - A loan whose last payment left a few cents (the bank rounded the payment after an early payment) is repaid everywhere once its schedule ends: no leftover debt in net worth, no interest rate in the health figures, and the paid-off milestone appears.

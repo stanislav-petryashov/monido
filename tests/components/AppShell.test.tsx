@@ -40,26 +40,11 @@ describe('AppShell', () => {
     await waitFor(() => expect(document.title).toBe(`${title('/accounts')} | ${APP_TITLE}`))
   })
 
-  it.each([
-    ['/capital', '/'],
-    ['/data/parameters', '/settings/general'],
-    ['/data/journal', '/settings/history'],
-  ])('an old bookmark %s opens %s', async (from, to) => {
-    window.history.replaceState(null, '', from)
+  it('the old bookmark /goals/edit opens /goals', async () => {
+    window.history.replaceState(null, '', '/goals/edit')
     renderApp()
-    await waitFor(() => expect(window.location.pathname).toBe(to))
-    expect(await screen.findByRole('heading', { level: 1, name: title(to) })).toBeInTheDocument()
-  })
-
-  it.each([
-    ['/settings/modules#loans', '/settings/general'],
-    ['/data/modules', '/settings/general'],
-    ['/settings/modules#reminders', '/settings/reminders'],
-  ])('the old Modules page %s opens %s', async (from, to) => {
-    window.history.replaceState(null, '', from)
-    renderApp()
-    await waitFor(() => expect(window.location.pathname).toBe(to))
-    expect(await screen.findByRole('heading', { level: 1, name: title(to) })).toBeInTheDocument()
+    await waitFor(() => expect(window.location.pathname).toBe('/goals'))
+    expect(await screen.findByRole('heading', { level: 1, name: title('/goals') })).toBeInTheDocument()
   })
 
   it('in the demo a reminders or advisor address is unknown and opens Overview', async () => {

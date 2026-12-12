@@ -41,8 +41,10 @@ export function createDemoApp({ config, pool, secret, limiter = createLoginLimit
   if (!password) throw new Error('the demo router needs DEMO_PASSWORD (AUTH_MODE=demo)')
   const app = new Hono()
   const cookieOptions = { httpOnly: true, sameSite: 'Lax', path: '/', secure: secureCookies(config) } as const
-  /** the per-IP cap counts what the login limiter counts: an IPv6 /64 is one client */
+  /** the login limiter's client: an IPv6 /64 */
   const clientKey = (c: Context) => limiterKey(clientAddress(c, config))
+  /** the sandbox cap's client: an IPv6 /48, a site's usual allocation, or its /64s would each open their own sandboxes */
+  const poolKey = (c: Context) => limiterKey(clientAddress(c, config), 48)
   /** visitor → the time of their last fresh copy ("Start over" or a sign-in with another language); older entries are dropped at the next check */
   const restartedAt = new Map<string, number>()
   /** sandbox id → its requests in flight; an entry goes when its count is back to 0 */
@@ -128,7 +130,7 @@ export function createDemoApp({ config, pool, secret, limiter = createLoginLimit
       const wait = cooldown(visitor, now)
       if (wait !== null) return refusal('demo_restart_cooldown', 429, wait)
     }
-    const result = pool.open(visitor, client, language)
+    const result = pool.open(visitor, poolKey(c), language)
     if (replacing && 'sandbox' in result) restartedAt.set(visitor, now)
     return answer(c, result, visitor)
   }))
@@ -153,7 +155,7 @@ export function createDemoApp({ config, pool, secret, limiter = createLoginLimit
     // the browser's language: the pool uses it when the old sandbox is gone (expired), as at sign-in; no body or a
     // broken one (an older page) is English
     const body = await readJson(c.req.raw).catch(() => null) as { language?: unknown } | null
-    const result = pool.restart(visitor, clientKey(c), languageOr(body?.language))
+    const result = pool.restart(visitor, poolKey(c), languageOr(body?.language))
     if ('sandbox' in result) restartedAt.set(visitor, now)
     return answer(c, result, visitor)
   }))

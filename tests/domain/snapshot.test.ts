@@ -6,7 +6,7 @@ import { capitalHistory } from '../../src/domain/capital'
 import { computeGrowthBeyondSavings } from '../../src/domain/returns'
 import { isoDate, monthEnd, monthOf, shiftMonth } from '../../src/domain/dates'
 import { ANNUAL_RETURN, allocateGoals, fireReturnRange, computeCoastFire, fireValues, monthsUntil, requiredCagr } from '../../src/domain/goals'
-import { HEALTH_KEYS } from '../../src/domain/health'
+import { emergencyFundMonths, HEALTH_KEYS } from '../../src/domain/health'
 import type { AssetInput, CashflowInput, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, RateLookup, Rates } from '../../src/domain/types'
 import { loanRow } from '../helpers/rows'
 
@@ -18,7 +18,7 @@ const rateAt: RateLookup = () => RATES
 function rows(o: Partial<FinanceRows> = {}): FinanceRows {
   const months = new Set([...(o.assets ?? []), ...(o.cashflow ?? []), ...(o.loanPayments ?? []), ...(o.categorySpending ?? [])].map(r => r.date.slice(0, 7)))
   const closedMonths = [...months].sort().map(month => ({ month, source: 'migration' as const }))
-  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
+  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], closures: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
 }
 const bank = (date: string, name: string, value: number, currency = 'USD'): AssetInput =>
   ({ date, class: 'bank', name, value, currency, member: 'Robin' })
@@ -450,7 +450,7 @@ describe('every module counts; income and expenses only while tracked', () => {
     expect(s.cashflow.closedMonth).toBeNull()
     expect(s.cashflow.rows).toEqual([])
     expect(s.cashflow.savingsRatePct).toBeNull()
-    expect(s.cashflow.emergencyMonths).toBeNull()
+    expect(emergencyFundMonths(s)).toBeNull()
     expect(s.growthBeyondSavings).toBeNull()
     expect(s.analysisMonths?.every(m => !m.cashflow)).toBe(true)
     for (const k of ['savings_rate', 'emergency_months', 'fi_rate', 'income_diversification', 'consumer_debt_months', 'debt_payment_ratio'] as const) {
@@ -495,9 +495,8 @@ describe('every module counts; income and expenses only while tracked', () => {
     // April: (3600 − 2000) ÷ 3600; the fund: liquid 1700 ÷ the year's average expenses, not April's 2000
     expect(s.cashflow.savingsRatePct).toBe(44.44)
     expect(s.cashflow.avg12m.expensePerMonth).not.toBe(2000)
-    expect(s.cashflow.emergencyMonths).toBe(Math.round(1700 / s.cashflow.avg12m.expensePerMonth * 100) / 100)
+    expect(emergencyFundMonths(s)).toBe(Math.round(1700 / s.cashflow.avg12m.expensePerMonth * 100) / 100)
     expect(s.cashflow.savingsRatePct).toBe(s.health?.metrics.savings_rate?.value)
-    expect(s.cashflow.emergencyMonths).toBe(s.health?.metrics.emergency_months?.value)
   })
 })
 
@@ -546,7 +545,7 @@ describe('loan payments in month expenses', () => {
     // so the fund is counted in the other month's expenses
     expect(s.cashflow.closedMonth).toBeNull()
     expect(s.cashflow.savingsRatePct).toBeNull()
-    expect(s.cashflow.emergencyMonths).not.toBeNull()
+    expect(emergencyFundMonths(s)).not.toBeNull()
     expect(s.cashflow.avg12m.months).toBe(1)
     expect(s.health?.metrics.savings_rate?.value ?? null).toBeNull()
     expect(s.cashflow.avg3m).toMatchObject({ months: 1, netPerMonth: 2000 })
@@ -866,7 +865,7 @@ it('an inflation currency without a rate leaves real growth unknown and says so;
   const a = (date: string, value: number) => ({ date, class: 'bank', name: 'A', value, currency: 'USD', member: 'Robin' })
   const rows = {
     assets: [a('2030-08-31', 10000), a('2031-08-31', 13000)], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [],
-    members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: { inflation_rate: 8 },
+    members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], closures: [], goals: [], parameters: { inflation_rate: 8 },
     closedMonths: [{ month: '2030-08', source: 'wizard' as const }, { month: '2031-08', source: 'wizard' as const }], trackFlows: false, currencies: ['USD', 'KZT'], inflationCurrency: 'KZT',
   }
   const at = (rateAt: () => Record<string, number>) => buildSnapshot({ rows: rows as never, rateAt, baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-09-10T00:00:00Z') })

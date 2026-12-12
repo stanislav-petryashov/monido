@@ -20,7 +20,7 @@
 .month-ledger__years { display: flex; flex-wrap: nowrap; position: relative; min-width: 0; scrollbar-width: thin; }
 .month-ledger__years button { flex: 0 0 68px; min-height: 44px; padding: var(--sp-1) var(--sp-15); border: 0; border-radius: var(--r-pill); font: inherit; color: var(--text-2); background: transparent; cursor: pointer; }
 .month-ledger__years button[aria-pressed=true] { background: var(--paper); color: var(--text-1); font-weight: 500; }
-.month-ledger__arrow { flex: 0 0 36px; min-height: 44px; background: var(--paper); color: var(--text-2); border: 1px solid var(--rule); border-radius: 9px; font-size: 24px; cursor: pointer; }
+.month-ledger__arrow { flex: 0 0 36px; min-height: 44px; background: var(--paper); color: var(--text-2); border: 1px solid var(--rule); border-radius: var(--r-control); font-size: var(--fs-xl); cursor: pointer; }
 .month-ledger__arrow:disabled { opacity: .4; cursor: default; }
 .month-ledger__years button:focus-visible, .month-ledger__arrow:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
 .month-ledger__entry:disabled { cursor: default; border-color: transparent; background: none; }

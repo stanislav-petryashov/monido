@@ -2,7 +2,7 @@
 // The upload is checked as a separate file; the live database is copied aside (VACUUM INTO) and then
 // receives the upload's rows in one transaction on the app's own handle. Any failure before COMMIT leaves it as it was.
 import { errorType, logEvent } from './log'
-import { constants, existsSync } from 'node:fs'
+import { constants, existsSync, readdirSync, rmSync } from 'node:fs'
 import { mkdtemp, open, rm, writeFile } from 'node:fs/promises'
 import { Readable } from 'node:stream'
 import { tmpdir } from 'node:os'
@@ -32,6 +32,7 @@ const names = (rows: unknown[]) => rows.map(r => String((r as { name: unknown })
 
 /** before-restore-YYYYMMDD-HHMMSS.sqlite, UTC. */
 const keptName = (now: Date): string => `before-restore-${fileStamp(now)}.sqlite`
+const KEPT_NAME = /^before-restore-\d{8}-\d{6}\.sqlite$/
 
 /** An intact SQLite file with the core tables and a compatible current schema. */
 function checkUpload(upload: SqliteDatabase, schemaFile: string): void {
@@ -195,7 +196,8 @@ async function stageUpload(bytes: Uint8Array, schemaFile: string): Promise<{ dir
  * folder, checked (`backup_invalid` 400: not an intact Monido database; `backup_newer` 409: made by a newer app).
  * The live database is kept as DATA_DIR/before-restore-YYYYMMDD-HHMMSS.sqlite; then its tables take the
  * upload's rows in one transaction, with one journal entry (op 'restore'). On any failure the live database is unchanged,
- * the kept copy is removed again, and the temporary folder is always removed. Returns the kept copy's file name.
+ * the kept copy is removed again, and the temporary folder is always removed. After a restore the copies earlier
+ * restores kept are deleted. Returns the kept copy's file name.
  */
 export async function restoreBackup(
   db: SqliteDatabase, bytes: Uint8Array,
@@ -216,6 +218,12 @@ export async function restoreBackup(
       await rm(keptPath, { force: true }).catch(() => {})
       throw err
     }
+    // each copy holds the bot token and the password hash: only this restore's stays
+    try {
+      for (const name of readdirSync(dataDir)) {
+        if (name !== kept && KEPT_NAME.test(name)) rmSync(join(dataDir, name), { force: true })
+      }
+    } catch { /* the restore is committed: a copy that cannot be deleted must not fail it */ }
     return { kept }
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {})
@@ -238,8 +246,6 @@ export async function previewBackup(db: SqliteDatabase, bytes: Uint8Array, schem
     } finally { copy.close() }
   } finally { await rm(dir, { recursive: true, force: true }).catch(() => {}) }
 }
-
-const KEPT_NAME = /^before-restore-\d{8}-\d{6}\.sqlite$/
 
 /** The journal is committed with the data, so this result survives reloads and server restarts. */
 export function restoreResult(db: SqliteDatabase) {

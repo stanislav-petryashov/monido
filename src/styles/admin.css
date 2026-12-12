@@ -511,7 +511,7 @@
 .close-ops__summary { display: inline-grid; gap: var(--sp-05); text-align: start; color: var(--text-1); font-variant-numeric: tabular-nums; }
 .close-ops__income::before, .close-ops__expense::before {
   content: ''; display: inline-block; width: .5rem; height: .5rem; margin-inline-end: .4rem;
-  border-radius: 2px; background: var(--flow-income-mark); vertical-align: .05em;
+  border-radius: var(--r-mark); background: var(--flow-income-mark); vertical-align: .05em;
 }
 .close-ops__expense::before { background: var(--flow-expense-mark); }
 .close-table--owners tbody > tr[hidden] { display: none; }

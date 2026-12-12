@@ -39,6 +39,7 @@ const spendingRow = (month: string, expenseBase: number | null): CashflowRowBase
 const baselineSnapshot = (rows: CashflowRowBase[]) => ({
   asOf: { capitalDate: '2024-03-31', closedMonth: '2024-03' }, trackFlows: true, income: { months: [] }, warnings: [],
   cashflow: { rows, closedMonth: { month: '2024-03' } },
+  analysisMonths: rows.map(r => ({ month: r.month, capital: true, cashflow: true })),
 }) as unknown as FinanceSnapshot
 describe('reserve spending baseline', () => {
   it('uses exactly three consecutive complete closed months including debt expenses once', () => {

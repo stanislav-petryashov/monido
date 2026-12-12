@@ -1,5 +1,5 @@
 import { t } from '../../src/i18n/client'
-import { CORE_ROUTES, GROUP_LABEL, MENU_GROUPS, inMenu, matchRoute, movedPath, redirectFor, routesFor } from '../../src/routes'
+import { CORE_ROUTES, GROUP_LABEL, MENU_GROUPS, inMenu, matchRoute, redirectFor, routesFor } from '../../src/routes'
 import { ru } from '../helpers/i18n'
 
 const all = routesFor({ demo: false })
@@ -83,79 +83,21 @@ describe('routes from modules', () => {
 describe('old bookmarks', () => {
   const routes = all
 
-  it.each([
-    ['/data/close', '/close'],
-    ['/data/accounts', '/accounts'],
-    ['/data/real-estate', '/real-estate'],
-    ['/data/loans', '/loans'],
-    ['/data/flows', '/cashflow/categories'],
-    ['/data/goals', '/goals'],
-    ['/goals/edit', '/goals'],
-    ['/settings/parameters', '/settings/general'],
-    ['/settings/users', '/settings/family'],
-    ['/settings/backup', '/settings/data'],
-    ['/settings/parameters/backup', '/settings/data'],
-    ['/settings/parameters/maintenance', '/settings/data'],
-    ['/settings', '/settings/general'],
-    ['/capital', '/'],
-    ['/net-worth', '/'],
-    ['/data/parameters', '/settings/general'],
-    ['/data/journal', '/settings/history'],
-    ['/data/modules', '/settings/general'],
-    ['/settings/modules', '/settings/general'],
-    ['/data/spending', '/cashflow/categories'],
-  ])('%s moves to %s, keeping the hash and dropping a trailing slash', (from, to) => {
-    expect(redirectFor(from, routes)).toBe(to)
-    expect(redirectFor(`${from}/`, routes)).toBe(to)
-    expect(redirectFor(`${from}#loans`, routes)).toBe(`${to}#loans`)
+  it('/goals/edit moves to /goals, keeping the query and the hash and dropping a trailing slash', () => {
+    expect(redirectFor('/goals/edit', routes)).toBe('/goals')
+    expect(redirectFor('/goals/edit/', routes)).toBe('/goals')
+    expect(redirectFor('/goals/edit?edit=abc#x', routes)).toBe('/goals?edit=abc#x')
   })
 
-  it('the reminders card on the old Modules page opens the Reminders tab', () => {
-    expect(redirectFor('/settings/modules#reminders', routes)).toBe('/settings/reminders')
+  it('an address that moved before 1.0 is an unknown address now', () => {
+    expect(redirectFor('/data/loans', routes)).toBe('/')
+    expect(redirectFor('/settings', routes)).toBe('/')
+    expect(redirectFor('/#history', routes)).toBeNull()
   })
 
-  it('a current page with a hash needs no redirect', () => {
+  it('a current page with a hash or a query needs no redirect', () => {
     expect(redirectFor('/settings/general#loans', routes)).toBeNull()
-  })
-
-  it('a record hash on a records screen is no redirect either, even one that spells a module key', () => {
     expect(redirectFor('/accounts#Brisaluna%20Bank%7CRobin', routes)).toBeNull()
-    expect(redirectFor('/loans#loans', routes)).toBeNull()
-  })
-
-  it.each([
-    ['/net-worth#availability', '/available-money'],
-    ['/capital#availability', '/available-money'],
-    ['/net-worth#liabilities', '/loans'],
-    ['/net-worth/#liabilities', '/loans'],
-  ])('%s, a section that became a page, opens %s without the hash', (from, to) => {
-    expect(redirectFor(from, routes)).toBe(to)
-  })
-
-  it('movedPath names the page of an old section', () => {
-    expect(movedPath('/net-worth', '#liabilities')).toBe('/loans')
-    expect(movedPath('/net-worth', '#history')).toBe('/assets#history')
-    expect(movedPath('/', '#history')).toBe('/assets#history')
-    expect(movedPath('/')).toBe('')
-    expect(movedPath('/data/loans/')).toBe('/loans')
-  })
-
-  it('the history section, once on Net worth and then on Overview, opens on Assets with its hash', () => {
-    expect(redirectFor('/net-worth#history', routes)).toBe('/assets#history')
-    expect(redirectFor('/#history', routes)).toBe('/assets#history')
-    expect(redirectFor('/assets#history', routes)).toBeNull()
-    expect(redirectFor('/#other', routes)).toBeNull()
-    expect(redirectFor('/', routes)).toBeNull()
-  })
-
-  it('a moved address keeps its query and hash', () => {
-    expect(redirectFor('/data/flows?month=2026-09', routes)).toBe('/cashflow/categories?month=2026-09')
-    expect(redirectFor('/data/goals?edit=abc', routes)).toBe('/goals?edit=abc')
-    expect(redirectFor('/data/flows/?month=2026-09#x', routes)).toBe('/cashflow/categories?month=2026-09#x')
-    expect(redirectFor('/data/accounts#Bank%7CRobin', routes)).toBe('/accounts#Bank%7CRobin')
-  })
-
-  it('a current page with a query needs no redirect', () => {
     expect(redirectFor('/cashflow/categories?month=2026-09', routes)).toBeNull()
     expect(redirectFor('/?month=2026-09', routes)).toBeNull()
   })

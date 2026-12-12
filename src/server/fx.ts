@@ -138,7 +138,9 @@ export async function ensureRates(
   if (fetchImpl) {
     for (const [key, perUsd] of memory.provisional) {
       const [date, currency] = key.split('|')
-      if (date === today && !stored.get(currency)?.has(date)) addRate(stored, currency, date, perUsd)
+      // a past day is asked again and never read from here: forget it
+      if (date !== today) memory.provisional.delete(key)
+      else if (!stored.get(currency)?.has(date)) addRate(stored, currency, date, perUsd)
     }
     const budget: FetchBudget = { left: Date.now() - memory.failedAt < FAILURE_BACKOFF_MS ? 0 : MAX_FETCHES, refused: memory.refused }
     // Newest first: today's rate matters most (goals, the snapshot's currency).

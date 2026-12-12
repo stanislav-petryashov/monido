@@ -42,7 +42,7 @@ export function AssetHistoryCard({ snapshot, period, changes, overLabel, compact
   const { fmt, fmtCompact } = useDashboard()
   const last = snapshot.capital?.date ?? snapshot.history.at(-1)?.date
   if (!last) return null
-  const months = monthWindow(snapshot.history, monthOf(last), SIZE[period], 'assets')
+  const months = monthWindow(snapshot.history, monthOf(last), SIZE[period])
   const { points } = months
   const unavailable = assetHistoryView(snapshot).unavailableAssets
   const hasUnavailable = points.some((p, i) => unavailable.includes(monthOf(p.date)) || (i > 0 && monthsBetween(monthOf(points[i - 1].date), monthOf(p.date)) !== 1))

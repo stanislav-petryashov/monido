@@ -3,7 +3,7 @@
 
 .data-task { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-width: 0; }
 .data-task + .data-task { border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
-.data-task h3, .data-restore-result h3 { color: var(--text-1); margin: 0 0 var(--sp-05); font-size: 15px; line-height: 22px; font-weight: 500; }
+.data-task h3, .data-restore-result h3 { color: var(--text-1); margin: 0 0 var(--sp-05); font-size: var(--fs-md); line-height: 22px; font-weight: 500; }
 .data-task .note { max-width: 46ch; }
 .data-task .btn { flex-shrink: 0; }
 .data-restore-result { display: grid; gap: var(--sp-1); padding: var(--sp-2); background: var(--track); border-radius: var(--r-control); overflow-wrap: anywhere; }

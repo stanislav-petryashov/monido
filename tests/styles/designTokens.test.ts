@@ -412,7 +412,7 @@ describe('type scale', () => {
     const heavy: string[] = []
     for (const f of files) {
       read(f).split('\n').forEach((line, i) => {
-        if (/font-?[wW]eight:\s*['"]?(700|800|900|bold)/.test(line)) heavy.push(`${rel(f)}:${i + 1}`)
+        if (/font-?[wW]eight:\s*['"]?(?!400\b|500\b|600\b)(\d+|bold)/.test(line)) heavy.push(`${rel(f)}:${i + 1}`)
       })
     }
     expect(heavy).toEqual([])
@@ -461,8 +461,8 @@ describe('spacing, radii and shadows', () => {
       read(f).split('\n').forEach((line, i) => {
         for (const m of line.matchAll(isCss(f) ? cssDecl : jsDecl)) {
           const value = m[3].replace(/['"`]/g, '')
-          // multipliers and divisors inside calc() are not pixels
-          const px = [...value.replace(/[*/]\s*[\d.]+/g, '').matchAll(/(?<![\w.-])(\d+)(px)?(?![\w%.])/g)].map(n => Number(n[1])).filter(n => n > 1)
+          // multipliers and divisors inside calc() are not pixels, nor are the digits of a token's name; a minus does not hide a number
+          const px = [...value.replace(/[*/]\s*-?[\d.]+/g, '').replace(/--[\w-]+/g, '').matchAll(/(?<![\w.])(\d+)(px)?(?![\w%.])/g)].map(n => Number(n[1])).filter(n => n > 1)
           if (px.length) raw.push(`${rel(f)}:${i + 1} ${m[1]}: ${value.trim()}`)
         }
       })

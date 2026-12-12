@@ -73,7 +73,7 @@ export function CashFlow() {
   // "What changed our net worth" for a period; a month picked in its history becomes the page's period and the bridge comes into view
   const bridgeInView = () => document.getElementById('cc-title')?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const capital = (cv: CapitalChangeView) => (
-    <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones ?? [], cv.months)}>
+    <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones, cv.months)}>
       <CapitalHistory history={cv.history} period={cv.months} band={state.kind === 'month' || state.kind === 'quarter'}
         onPick={m => { setState({ kind: 'month', month: m === cv.last ? null : m, category: null }); bridgeInView() }}
         fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
@@ -82,7 +82,7 @@ export function CashFlow() {
 
   // with no flows to show: the period over the closed months and what changed net worth by balances
   const byBalances = (notice: ReactNode) => {
-    const cv = capitalChangeView(snapshot.capitalChange ?? [], state.kind, state.month)
+    const cv = capitalChangeView(snapshot.capitalChange, state.kind, state.month)
     return (
       <div className="cf-page">
         {notice}
@@ -144,7 +144,7 @@ export function CashFlow() {
       </section>
 
       <IncomeFlowCard periodName={name} end={view.end} fmt={fmt} compact={compact} splitTo={canEdit ? m => `/cashflow/categories?month=${m}` : null}
-        flows={{ source: incomeFlow(view, snapshot.flowExtras ?? [], categorised, 'source'), person: incomeFlow(view, snapshot.flowExtras ?? [], categorised, 'person') }}
+        flows={{ source: incomeFlow(view, snapshot.flowExtras, categorised, 'source'), person: incomeFlow(view, snapshot.flowExtras, categorised, 'person') }}
         onOpenCategory={id => {
           // the category already open does not change the state, so the effect would not run: scroll now
           if (id === state.category) document.getElementById(`cf-cat-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -159,7 +159,7 @@ export function CashFlow() {
           people={view.members} members={snapshot.members} splitTo={splitTo} fmt={fmt} />}
       </div>
 
-      {(() => { const cv = capitalChangeView(snapshot.capitalChange ?? [], state.kind, view.end); return cv && capital(cv) })()}
+      {(() => { const cv = capitalChangeView(snapshot.capitalChange, state.kind, view.end); return cv && capital(cv) })()}
 
       <DisclosureGroup>
         <Disclosure title={t('financialQuestions.forecast.question')} anchor="forecast"><ForecastPanel snapshot={snapshot} /></Disclosure>

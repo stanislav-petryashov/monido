@@ -16,7 +16,7 @@ export function useAvailability(snapshot: FinanceSnapshot) {
   const save = useMutation({ mutationFn: (assessment: AvailabilityAssessment) => apiSend('/api/availability', 'PUT', assessment), onSuccess: invalidate })
   const remove = useMutation({ mutationFn: (assessment: AvailabilityAssessment) => apiSend('/api/availability', 'DELETE', assessment), onSuccess: invalidate })
   const month = snapshot.asOf.capitalDate?.slice(0, 7) ?? null
-  const complete = snapshot.capitalCoverage?.find(entry => entry.month === month)?.capitalKnown === true
+  const complete = snapshot.capitalCoverage.find(entry => entry.month === month)?.capitalKnown === true
   const aggregate = cardOrder(aggregateAvailability(month, snapshot.capital?.accounts ?? [], query.data?.assessments ?? [], complete))
   return { query, aggregate, save, remove }
 }

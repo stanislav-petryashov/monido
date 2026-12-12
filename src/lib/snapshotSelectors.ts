@@ -1,5 +1,6 @@
 // Page-shaped views over the one snapshot the dashboard loads. Pure functions.
 import { emergencyMonths, trend, windowRows } from '../domain/cashflow'
+import { emergencyFundMonths } from '../domain/health'
 import { accountKey } from '../domain/accounts'
 import { liquidKnown, partialCapitalMonths } from '../domain/overviewBlocks'
 import { monthOf, monthsBetween, shiftMonth } from '../domain/dates'
@@ -154,14 +155,14 @@ export function compareView(s: FinanceSnapshot, key: CompareKey, money: (usd: nu
       return { value: cash(closedMonth?.net), rows: windows(w => money(w.netPerMonth)) }
     case 'passive_income':
       return { value: cash(closedMonth?.passive), rows: windows(w => money(w.passivePerMonth)) }
-    // cash-flow numbers, not the health report's: they stay without a report
+    // a cash-flow number, not the health report's: it stays without a report
     case 'savings_rate':
       return { value: fmtPct(s.cashflow.savingsRatePct), rows: windows(w => fmtPct(w.ratePct)) }
     case 'emergency_months': {
       // a bank account missing or without a rate: the liquid money is unknown, so is the cushion
       const typical = s.capital && liquidKnown(s) && avg3m.months > 0 ? emergencyMonths(s.capital.liquid, avg3m.expensePerMonth) : null
       return {
-        value: fmtMonths(s.cashflow.emergencyMonths),
+        value: fmtMonths(emergencyFundMonths(s)),
         rows: [{ label: t('cards.compare.typical'), short: t('cards.compare.typicalShort'), value: fmtMonths(typical) }],
       }
     }

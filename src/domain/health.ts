@@ -1,6 +1,6 @@
 import { emergencyMonths, savingsRate } from './cashflow'
 import { round2, roundTo } from './fx'
-import type { CapitalSnapshot, HealthKey, HealthReport, LoanBalance, MonthTotals, Zone } from './types'
+import type { CapitalSnapshot, FinanceSnapshot, HealthKey, HealthReport, LoanBalance, MonthTotals, Zone } from './types'
 
 export const HEALTH_KEYS: readonly HealthKey[] = [
   'savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset',
@@ -91,6 +91,9 @@ const isConsumer = (l: LoanBalance) => l.type !== 'mortgage'
 export function consumerDebtBase(loans: LoanBalance[]): number {
   return loans.filter(isConsumer).reduce((s, l) => s + (l.balanceBase ?? 0), 0)
 }
+
+/** The emergency fund in months of the year's average expenses (the report's `emergency_months`); null — unknown, or no balances yet */
+export const emergencyFundMonths = (s: Pick<FinanceSnapshot, 'health'>): number | null => s.health?.metrics.emergency_months?.value ?? null
 
 export interface HealthInputs {
   capital: CapitalSnapshot

@@ -45,7 +45,7 @@ export async function handleFamilyTelegram(update: BotUpdate, { db, token, usern
     const snapshot = await getSnapshot(db, { download: false, now })
     const capital = snapshot.capital
     // a balance missing or without a rate leaves the totals it is part of unknown, as on Overview
-    const coverage = capital && snapshot.capitalCoverage?.find(c => c.month === capital.date.slice(0, 7))
+    const coverage = capital && snapshot.capitalCoverage.find(c => c.month === capital.date.slice(0, 7))
     const amount = (known: boolean | undefined, v: number) => (known ? new Intl.NumberFormat(lang, { maximumFractionDigits: 0, useGrouping: GROUPING }).format(v) : '—')
     text = capital ? t('familyTelegram.bot.summary', {
       date: snapshot.asOf.capitalDate, currency: snapshot.baseCurrency,
@@ -64,12 +64,12 @@ export async function handleFamilyTelegram(update: BotUpdate, { db, token, usern
 
 /** The latest closed month after the balances: its change, what the family added apart from markets, its milestones */
 function monthLines(t: Translate, s: FinanceSnapshot, fmt: (v: number) => string): string {
-  const change = s.capitalChange?.at(-1)
+  const change = s.capitalChange.at(-1)
   if (!change) return ''
   // Intl writes a hyphen: the app's minus sign, as on screen
   const signedFmt = (v: number) => (v < 0 ? `−${fmt(-v)}` : fmt(v))
   const sign = (v: number) => (v > 0 ? `+${fmt(v)}` : signedFmt(v))
-  const milestones = (s.milestones ?? []).filter(m => m.month === change.month && m.announced).sort((a, b) => Number(b.headline) - Number(a.headline))
+  const milestones = s.milestones.filter(m => m.month === change.month && m.announced).sort((a, b) => Number(b.headline) - Number(a.headline))
   // a gap month has no change to tell; its milestones (a loan paid off) still count
   const told = isMonthChange(change)
     ? [t('data.close.monthChange', { month: monthTitle(t, change.month), change: sign(change.end - change.start) }), changeText(t, change, signedFmt)]

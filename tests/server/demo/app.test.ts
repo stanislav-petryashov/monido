@@ -399,6 +399,14 @@ describe('createDemoApp', () => {
     expect(pool.status().live).toBe(2)
   })
 
+  it('IPv6 addresses of one /48 share the per-address cap, whatever their /64', async () => {
+    const { app, pool } = makeDemo()
+    const statuses: number[] = []
+    for (const ip of ['2001:db8:1:1::1', '2001:db8:1:2::1', '2001:db8:1:3::1', '2001:db8:2:1::1']) statuses.push((await signIn(app, visitor(ip))).status)
+    expect(statuses).toEqual([200, 200, 429, 200])
+    expect(pool.status().live).toBe(3)
+  })
+
   it('the advisor\'s OAuth paths never reach a sandbox, signed in or not', async () => {
     const { app } = makeDemo()
     const who = visitor()

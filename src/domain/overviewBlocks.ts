@@ -4,7 +4,7 @@ import type { FinanceSnapshot, HistoryPoint } from './types'
 
 /** The assets window's gridline steps, the smallest first */
 const TICK_STEPS = [5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000, 20000000, 50000000]
-/** The net-worth window's step (the Overview's grid), and a flat assets window's (no step giving three ticks) */
+/** A flat window's step (no step of TICK_STEPS gives three ticks) */
 const FIXED_STEP = 20000
 
 /** The multiples of `step` from the floor of the lowest value to the ceiling of the highest, at least two */
@@ -22,32 +22,31 @@ function adaptiveTicks(values: number[]): number[] {
 
 /**
  * The last `size` points up to the month (the last point not after it ends the window; clamped to the start, so the
- * window may be shorter), `index` the position of that point and `ticks` the gridlines around the window's `field`:
- * multiples of 20 000 for net worth (the Overview's grid); for the assets the smallest step of TICK_STEPS giving three
- * to five of them (a flat window keeps 20 000; a range past the largest step takes it, however many ticks). `changes[i]` is the point's `field` less the previous month's point (the one
- * before the window counts for the first); null after a gap or for the first month.
+ * window may be shorter), `index` the position of that point and `ticks` the gridlines around the window's assets: the
+ * smallest step of TICK_STEPS giving three to five of them (a flat window takes 20 000; a range past the largest step
+ * takes it, however many ticks). `changes[i]` is the point's assets less the previous month's point (the one before
+ * the window counts for the first); null after a gap or for the first month.
  */
-export function monthWindow(history: HistoryPoint[], month: string, size = 13, field: 'netWorth' | 'assets' = 'netWorth'): { points: HistoryPoint[]; index: number; ticks: number[]; changes: (number | null)[] } {
+export function monthWindow(history: HistoryPoint[], month: string, size: number): { points: HistoryPoint[]; index: number; ticks: number[]; changes: (number | null)[] } {
   const upTo = history.filter(p => monthOf(p.date) <= month)
   const start = Math.max(0, upTo.length - size)
   const points = upTo.slice(start)
   const index = points.length - 1
-  const values = points.map(p => p[field])
-  const ticks = field === 'netWorth' ? ticksAt(values, FIXED_STEP) : adaptiveTicks(values)
+  const ticks = adaptiveTicks(points.map(p => p.assets))
   const changes = points.map((p, i) => {
     const prev = upTo[start + i - 1]
-    return prev && monthOf(prev.date) === shiftMonth(monthOf(p.date), -1) ? round2(p[field] - prev[field]) : null
+    return prev && monthOf(prev.date) === shiftMonth(monthOf(p.date), -1) ? round2(p.assets - prev.assets) : null
   })
   return { points, index, ticks, changes }
 }
 
 /** The closed months whose net worth is partial: a balance is missing or has no rate (`capitalCoverage[].capitalKnown` false) */
 export const partialCapitalMonths = (s: Pick<FinanceSnapshot, 'capitalCoverage'>): Set<string> =>
-  new Set((s.capitalCoverage ?? []).filter(c => !c.capitalKnown).map(c => c.month))
+  new Set(s.capitalCoverage.filter(c => !c.capitalKnown).map(c => c.month))
 
 /** The latest balances' liquid money (the bank accounts) is known: there are balances and none of them is missing or without a rate (`liquidKnown`) */
 export const liquidKnown = (s: Pick<FinanceSnapshot, 'capital' | 'capitalCoverage'>): boolean =>
-  !!s.capital && s.capitalCoverage?.find(c => c.month === monthOf(s.capital!.date))?.liquidKnown !== false
+  !!s.capital && s.capitalCoverage.find(c => c.month === monthOf(s.capital!.date))?.liquidKnown === true
 
 /**
  * The month's net worth less the previous month's; null when either month has no point (a gap is not bridged) or a

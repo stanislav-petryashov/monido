@@ -76,13 +76,13 @@ export interface FinanceRows {
   loans: LoanRow[]
   earlyPayments: LoanEarlyPayment[]
   /** Deposits (+) and withdrawals (−) of investment accounts by month, in each account's currency (`account_transfers`); absent — none read */
-  accountTransfers?: AccountTransferInput[]
+  accountTransfers: AccountTransferInput[]
   goals: GoalRow[]
   parameters: Record<string, number>
   /** The dashboard sees only these months; balance and flow rows of other months are ignored */
   closedMonths: ClosedMonth[]
-  /** Accounts the wizard closed: one closed last month is not missing this month; none — no closures */
-  closures?: AccountClosure[]
+  /** Accounts the wizard closed: one closed last month is not missing this month */
+  closures: AccountClosure[]
   /** The family tracks income and expenses (Settings → Parameters); false — the snapshot reads no flows, as if none were entered */
   trackFlows: boolean
   /** Codes of the project's currencies, sorted */
@@ -315,10 +315,10 @@ export interface FinanceSnapshot {
   /** Previous adjacent capital observation, for record-by-record changes. No inferred causes. */
   previousCapital: CapitalSnapshot | null
   /** The capital at the end of the month 3 and 12 months before `capital.date` and at the first history month; null — that month has no observation. A month back is `previousCapital` */
-  capitalBack?: Partial<Record<Exclude<AssetPeriod, 'month'>, CapitalSnapshot | null>>
+  capitalBack: Partial<Record<Exclude<AssetPeriod, 'month'>, CapitalSnapshot | null>>
   history: HistoryPoint[]
   /** The same closed balances behind the family history, for owner filters and individual trends. */
-  balanceHistory?: {
+  balanceHistory: {
     month: string
     accounts: Pick<AccountValue, 'name' | 'member' | 'valueBase'>[]
     realEstate: Pick<RealEstateValue, 'member' | 'valueBase'>[]
@@ -327,18 +327,18 @@ export interface FinanceSnapshot {
   /** Closed observations and canonical closures through the capital endpoint. */
   accountLifecycle: AccountLifecycleEvidence[]
   /** Completeness of each closed month's capital without carrying balances forward. */
-  capitalCoverage?: { month: string; assetsKnown: boolean; /** Every bank account (the liquid money) observed and converted */ liquidKnown: boolean; capitalKnown: boolean; missingAccounts: { name: string; member: string; class: AccountClass; currency: string; lastObservedMonth: string }[] }[]
+  capitalCoverage: { month: string; assetsKnown: boolean; /** Every bank account (the liquid money) observed and converted */ liquidKnown: boolean; capitalKnown: boolean; missingAccounts: { name: string; member: string; class: AccountClass; currency: string; lastObservedMonth: string }[] }[]
   /** Evidence for question-led analytics, computed before historical amounts are flattened. */
-  analysisMonths?: { month: string; capital: boolean; cashflow: boolean }[]
+  analysisMonths: { month: string; capital: boolean; cashflow: boolean }[]
   /** Every closed month's net-worth change by cause, oldest first (src/domain/capitalChange.ts) */
-  capitalChange?: (MonthChange | MonthChangeGap)[]
+  capitalChange: (MonthChange | MonthChangeGap)[]
   /** Every closed month with cash flow: what its income-flow picture needs beyond the flows (src/domain/flowExtras.ts) */
-  flowExtras?: FlowExtra[]
+  flowExtras: FlowExtra[]
   /** The emergency fund in months of the 12-month average expense, each closed month (the health list's rule) */
-  fundHistory?: { month: string; months: number | null }[]
+  fundHistory: { month: string; months: number | null }[]
   /** The closed months' milestones and the marks markets carried, in the family currency (src/domain/milestones.ts) */
-  milestones?: Milestone[]
-  markCrossings?: MarkCrossing[]
+  milestones: Milestone[]
+  markCrossings: MarkCrossing[]
   /** Growth of net worth beyond the family's own savings: monthly Modified Dietz chained and annualised; null — income and expenses are not tracked */
   growthBeyondSavings: GrowthBeyondSavings | null
   cashflow: {
@@ -346,9 +346,8 @@ export interface FinanceSnapshot {
     rows: CashflowRowBase[]
     avg3m: SavingsSummary
     avg12m: SavingsSummary
-    /** Closed month: savings rate, % and emergency fund, months — cash-flow numbers, present without a health report too */
+    /** Closed month: savings rate, % — a cash-flow number, present without a health report too */
     savingsRatePct: number | null
-    emergencyMonths: number | null
   }
   health: HealthReport | null
   /** Spending by category of the closed months and the mandatory-spending average; empty while income and expenses are not tracked */

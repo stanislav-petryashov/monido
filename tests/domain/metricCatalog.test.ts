@@ -78,10 +78,10 @@ describe('metric catalog', () => {
     expect(zoneOf('debt_to_asset', 40)).toBe('amber')
   })
 
-  it('takes savings rate and emergency months from cash flow, not from the health report', () => {
+  it('takes the savings rate from cash flow and the emergency fund from the health report (none without balances)', () => {
     const s = makeSnapshot({ health: null })
     expect(METRICS.savings_rate.value(s)).toMatchObject({ value: -55.72, kind: 'pct' })
-    expect(METRICS.emergency_months.value(s)).toMatchObject({ value: 1.84, kind: 'months' })
+    expect(METRICS.emergency_months.value(s)).toMatchObject({ value: null, kind: 'months' })
   })
 
   it('reads values and parts from the snapshot', () => {

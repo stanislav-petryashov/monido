@@ -10,7 +10,7 @@ import { allocatedByFlow } from '../../../domain/spending'
 import { InputError, isConstraint } from '../../../server/http'
 import { buildCloseMonth, getMonthCloseState } from '../../../server/monthClose'
 import { commitMutation } from '../../../server/mutations'
-import { getSpending } from '../../cashflow/spending'
+import { getMonthSpending } from '../../cashflow/spending'
 import { bodyOf, invalid, nonEmptyString } from '../input'
 import type { AdvisorTool, ToolContext } from './registry'
 
@@ -65,13 +65,11 @@ export async function monthView(ctx: ToolContext, pending?: {
 }): Promise<MonthView> {
   const state = await getMonthCloseState(ctx.db, ctx.now, pending?.draft)
   const { month, rows, flows } = state
-  const spending = flows && month ? await getSpending(ctx.db, ctx.now) : null
-  const spendingSources = (spending?.sources ?? []).filter(s => s.month === month).map(({ source, items }) => ({
-    source, categories: items.map(({ categoryId, amount, currency }) => ({ categoryId, amount, currency })),
-  })).sort((a, b) => text(a.source, b.source))
-  let accountLines = (spending?.accounts ?? []).filter(a => a.month === month && a.items.length > 0).map(({ bank, member, items, allocated, orphaned }) => ({
-    bank, member, items: items.map(({ categoryId, amount }) => ({ categoryId, amount })).sort((x, y) => x.categoryId - y.categoryId), allocated, orphaned,
-  })).sort((a, b) => text(a.bank, b.bank) || text(a.member, b.member))
+  // a line is orphaned against the stored draft's accounts, not the pending one's
+  const stored = flows && month && pending?.draft ? (await getMonthCloseState(ctx.db, ctx.now)).rows : rows
+  const spending = flows && month ? await getMonthSpending(ctx.db, month, stored) : null
+  const spendingSources = (spending?.sources ?? []).map(({ source, items }) => ({ source, categories: items }))
+  let accountLines = spending?.accounts ?? []
   if (pending?.lines && spending) {
     const { bank, member, items } = pending.lines
     accountLines = accountLines.filter(a => a.bank !== bank || a.member !== member)

@@ -9,12 +9,12 @@ import {
   balanceToday, calcMonthlyPayment, computeSchedule, currentPaymentIndex, isPaymentDay, LOAN_TYPES, MAX_RATE_PCT, MAX_TERM_MONTHS, payoffDate, summariseSchedule,
   type LoanRow,
 } from '../../../domain/loans'
+import { getMonthCloseState } from '../../../server/monthClose'
 import { insertRow } from '../../../server/rows'
 import { InputError, isConstraint } from '../../../server/http'
 import { readText } from '../../cashflow/spending'
 import { bodyOf, invalid, missing, nonEmptyString } from '../input'
 import type { AdvisorTool, ToolContext } from './registry'
-import { monthView } from './monthDraft'
 import { stage, STAGED_PER_KIND, takeStaged } from './staged'
 import { driftWarning } from './loanBalance'
 import { MAX_NOTE, type Warning } from './statementInput'
@@ -57,7 +57,7 @@ async function parseLoan(ctx: ToolContext, input: unknown): Promise<{ values: Lo
     const similar = similarNames(name, names)
     if (similar.length) throw new InputError('advisor.similar_loan', 409, { similar })
   }
-  const view = await monthView(ctx)
+  const view = await getMonthCloseState(ctx.db, ctx.now)
   const member = nonEmptyString(b.member, 'member')
   if (!view.members.includes(member)) throw new InputError('unknown_member', 400, { members: view.members })
   const currency = nonEmptyString(b.currency, 'currency')
@@ -186,7 +186,7 @@ export const commitLoan: AdvisorTool = {
     const { row, warnings } = item.payload
     if (await nameTaken(ctx, row.name)) throw exists(row.name)
     // the member or the currency may have been renamed or removed since the preview: the row would point at nothing
-    const view = await monthView(ctx)
+    const view = await getMonthCloseState(ctx.db, ctx.now)
     if (!view.members.includes(row.member) || !view.currencies.includes(row.currency)) throw new InputError('advisor.draft_stale', 409)
     try {
       await insertRow(ctx.db, 'loans', row, ctx.actor)
@@ -194,7 +194,7 @@ export const commitLoan: AdvisorTool = {
       if (isConstraint(e)) throw exists(row.name)
       throw e
     }
-    const after = await monthView(ctx)
+    const after = await getMonthCloseState(ctx.db, ctx.now)
     return { row, loanLineThisMonth: after.flows && after.loanPayments.some(l => l.name === row.name), warnings, nextStep: COMMITTED_NEXT }
   },
 }

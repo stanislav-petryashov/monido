@@ -15,7 +15,7 @@ function withFlows(rows: CashflowRowBase[]): FinanceSnapshot {
     cashflow: {
       ...base.cashflow, rows,
       closedMonth: { month: '2026-09', income: 5134, active: 5134, passive: 0, expense: 4100, net: 1034 },
-      savingsRatePct: 20.14, emergencyMonths: 1.84,
+      savingsRatePct: 20.14,
     },
   }
 }

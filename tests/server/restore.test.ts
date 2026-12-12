@@ -149,6 +149,19 @@ describe('restoreBackup', () => {
     expect(attached(db)).toEqual([])
   })
 
+  it('a restore removes the copies earlier restores kept: only its own stays', async () => {
+    ownTmp()
+    const { db, dataDir } = liveDb()
+    const old = 'before-restore-20310101-000000.sqlite'
+    writeFileSync(join(dataDir, old), 'an earlier copy')
+    writeFileSync(join(dataDir, 'before-upgrade-v1-20310101-000000.sqlite'), 'not a restore copy')
+    // a refused file removes nothing
+    await expect(restoreBackup(db, new TextEncoder().encode('not a database'), opts(dataDir))).rejects.toThrow()
+    expect(existsSync(join(dataDir, old))).toBe(true)
+    await restoreBackup(db, currentBackup(), opts(dataDir))
+    expect(readdirSync(dataDir).filter(n => n.startsWith('before-')).sort()).toEqual([KEPT, 'before-upgrade-v1-20310101-000000.sqlite'])
+  })
+
   it('the current users are kept, not the file\'s', async () => {
     const { db, dataDir } = liveDb()
     db.sqlite.exec("INSERT INTO members (name) VALUES ('Ann'); INSERT INTO users (member, email, created_at, updated_at) VALUES ('Ann', 'ann@example.com', 'live', 'live')")

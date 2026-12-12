@@ -5,7 +5,7 @@ import type { FinanceSnapshot } from './types'
 
 const finite = (n: number | null): n is number => n !== null && Number.isFinite(n)
 const flowKnown = (s: FinanceSnapshot, month: string) => {
-  if (s.analysisMonths && !s.analysisMonths.find(m => m.month === month)?.cashflow) return false
+  if (!s.analysisMonths.find(m => m.month === month)?.cashflow) return false
   const rows = s.cashflow.rows.filter(r => r.month === month)
   return rows.length > 0 && rows.every(r => [r.activeBase, r.passiveBase, r.expenseBase].every(finite))
 }

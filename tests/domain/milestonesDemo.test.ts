@@ -1,3 +1,4 @@
+import { emergencyFundMonths } from '../../src/domain/health'
 import { buildFamily, familyCurrency } from '../../src/demo/family'
 import { isMonthChange } from '../../src/domain/capitalChange'
 import { buildSnapshot } from '../../src/domain/snapshot'
@@ -52,7 +53,7 @@ describe.each(LANGUAGES)('the %s demo family milestones', family => {
 describe('milestones on the snapshot', () => {
   it('the fund history ends at the health list figure', async () => {
     const { snapshot } = await demoFamilyData()
-    expect(snapshot.fundHistory?.at(-1)?.months).toBe(snapshot.cashflow.emergencyMonths)
+    expect(snapshot.fundHistory.at(-1)?.months).toBe(emergencyFundMonths(snapshot))
   })
 
   it('without flow tracking only a loan payoff can fire', async () => {

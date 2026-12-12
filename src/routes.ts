@@ -31,6 +31,8 @@ export interface RouteDef {
   page: LazyExoticComponent<ComponentType>
   /** The screen's main action, drawn in the title row's end cluster before the currency pills; none: the row has no action */
   primary?: ComponentType
+  /** The screen draws its own main action ("Add account") into the title row through `DataPage`'s action slot */
+  actionInTitle?: true
   /** The title row's line under the title in place of the data month and rate (`Freshness`) */
   subtitle?: ComponentType
   badge?: RouteBadge
@@ -65,7 +67,7 @@ export const CORE_ROUTES: RouteDef[] = [
   { section: 'dashboard', path: '/assets', group: 'money', bottomBar: 30, title: 'routes.assets', icon: IconBuildingBank,    order: 20, page: Assets },
   { section: 'dashboard', path: '/available-money', area: '/assets', menu: false, title: 'routes.availableMoney', icon: IconCoins, order: 45, page: AvailableMoney },
   { section: 'data', path: '/close', group: 'main', bottomBar: 20,    title: 'routes.close',    icon: IconCalendarCheck, order: 10, page: MonthClose, badge: 'openMonths' },
-  { section: 'data', path: '/accounts', area: '/assets', menu: false, title: 'routes.accounts', icon: IconWallet,        order: 20, page: Accounts, subtitle: AccountsSubtitle },
+  { section: 'data', path: '/accounts', area: '/assets', menu: false, title: 'routes.accounts', icon: IconWallet,        order: 20, page: Accounts, subtitle: AccountsSubtitle, actionInTitle: true },
   { section: 'settings', path: '/settings/general', group: 'settings', navigationTitle: 'ux.settingsGeneral', title: 'routes.settings', icon: IconSettings, order: 10, page: Parameters },
   { section: 'settings', path: '/settings/family', area: '/settings/general', menu: false, title: 'routes.familyAccess', icon: IconUsers, order: 15, page: Users },
   { section: 'settings', path: '/settings/history', area: '/settings/general', menu: false,    title: 'routes.history',    icon: IconHistory,        order: 30, page: Journal },
@@ -73,45 +75,10 @@ export const CORE_ROUTES: RouteDef[] = [
   { section: 'settings', path: '/setup',              title: 'routes.setup',      icon: IconWand,           order: 50, page: SetupPage, menu: false },
 ]
 
-/** Pages that moved: an old bookmark opens the new address, with its hash */
-/**
- * Sections of the old Net worth page that became pages of their own, and sections that moved to another page: here the
- * hash names the target. A target with its own hash is a section on the new page (the history on Assets); one without a
- * hash is a page (the hash is dropped).
- */
-const MOVED_SECTION: Record<string, string> = {
-  '/net-worth#availability': '/available-money',
-  '/capital#availability': '/available-money',
-  '/net-worth#liabilities': '/loans',
-  '/capital#liabilities': '/loans',
-  '/net-worth#history': '/assets#history',
-  '/capital#history': '/assets#history',
-  '/#history': '/assets#history',
-  '/settings/modules#reminders': '/settings/reminders',
-}
-
+/** Pages that moved since 1.0: an old bookmark opens the new address, with its query and hash. */
 const MOVED: Record<string, string> = {
-  '/settings': '/settings/general',
-  '/settings/backup': '/settings/data',
-  '/settings/parameters/backup': '/settings/data',
-  '/settings/parameters/maintenance': '/settings/data',
-  '/capital': '/',
-  '/net-worth': '/',
-  '/data/parameters': '/settings/general',
-  '/data/journal': '/settings/history',
-  '/data/modules': '/settings/general',
-  '/settings/modules': '/settings/general',
-  '/data/spending': '/cashflow/categories',
-  '/data/close': '/close',
-  '/data/accounts': '/accounts',
-  '/data/real-estate': '/real-estate',
-  '/data/loans': '/loans',
-  '/data/flows': '/cashflow/categories',
   // the Records screen of goals is gone: the Goals page adds, edits and deletes
-  '/data/goals': '/goals',
   '/goals/edit': '/goals',
-  '/settings/parameters': '/settings/general',
-  '/settings/users': '/settings/family',
 }
 
 /** The menu, the router and the tab title: the core and the modules (in the demo, without those absent there), by section and order. */
@@ -138,27 +105,16 @@ export function matchRoute(path: string, routes: RouteDef[]): RouteDef | null {
 }
 
 /**
- * A path without its trailing slash, at its current address if the page moved; `hash` can name a section that became a
- * page or moved to another one (the result then carries that page's hash). The root stays `/` for the section lookup.
- */
-export function movedPath(path: string, hash = ''): string {
-  const trimmed = path.replace(/\/+$/, '')
-  return MOVED_SECTION[(trimmed || '/') + hash] ?? MOVED[trimmed] ?? trimmed
-}
-
-/**
- * Where to send an address with no page: a trailing "/", a moved page (the query and the hash stay), a section that moved
- * to another page (`/#history` → `/assets#history`), the old admin, an unknown address (also a page absent in the demo). The address may carry a `?query` and a `#hash`.
+ * Where to send an address with no page: a trailing "/", a moved page (the query and the hash stay), the old admin, an
+ * unknown address (also a page absent in the demo). The address may carry a `?query` and a `#hash`.
  */
 export function redirectFor(address: string, routes: RouteDef[]): string | null {
   const [beforeHash, hash] = splitAt(address, '#')
   const [path, query] = splitAt(beforeHash, '?')
-  const target = movedPath(path, hash)
-  // a page that exists stays, unless the hash names a section that moved elsewhere
-  if (matchRoute(path, routes) && target === movedPath(path)) return null
-  const [targetPath, targetHash] = splitAt(target, '#')
-  const hashKept = targetHash || (target === movedPath(path) ? hash : '')
-  if (targetPath && matchRoute(targetPath, routes)) return targetPath + query + hashKept
+  if (matchRoute(path, routes)) return null
+  const trimmed = path.replace(/\/+$/, '')
+  const target = MOVED[trimmed] ?? trimmed
+  if (target && matchRoute(target, routes)) return target + query + hash
   if (path === '/admin' || path.startsWith('/admin/')) return '/accounts'
   return '/'
 }

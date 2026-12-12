@@ -2,6 +2,7 @@
 // that amount. Each case changes one row of the demo family to a rateless currency and rebuilds the snapshot.
 import { describe, expect, it } from 'vitest'
 import { advisorContext } from '../../src/domain/advisor'
+import { emergencyFundMonths } from '../../src/domain/health'
 import { familyOverview } from '../../src/domain/advisorOverview'
 import { evaluate } from '../../src/domain/advisorImpact'
 import type { Scenario } from '../../src/domain/advisor'
@@ -107,7 +108,7 @@ describe('health with a rateless loan or account (#7, #8)', () => {
     const bank = rows.assets.find(a => a.class === 'bank')!
     const s = build({ ...rows, assets: rows.assets.map(a => (a.name === bank.name && a.member === bank.member ? { ...a, currency: RATELESS } : a)) })
     expect(metric(s, 'emergency_months')).toBeNull()
-    expect(s.cashflow.emergencyMonths).toBeNull()
+    expect(emergencyFundMonths(s)).toBeNull()
   })
 
   it('a car loan is consumer debt', () => {

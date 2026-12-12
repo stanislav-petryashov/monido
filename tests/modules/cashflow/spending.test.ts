@@ -208,6 +208,16 @@ describe('spending months and sources', () => {
     expect((await records('GET', '/api/spending')).sources.map(s => s.source)).toContain(typed)
     expect((await records('DELETE', `/api/spending/months/${MONTH}/${encodeURIComponent(typed)}`)).sources.map(s => s.source)).not.toContain(typed)
   })
+
+  it('a new source may not be named "account" in any case: that address is the account lines\' own', async () => {
+    const { failure, category, db } = setup()
+    const food = await category('Food')
+    const items = [{ categoryId: food, amount: 1, currency: 'USD' }]
+    expect(await failure('PUT', `/api/spending/months/${MONTH}/Account`, { items })).toEqual([400, 'invalid_source'])
+    const actor: Actor = { name: 'tester', source: 'mcp', rights: { edit: true, vote: false, manage: false }, userId: null }
+    await expect(saveSourceMonth(db, actor, MONTH, ' account ', { items }, new Date('2024-06-15T00:00:00Z'))).rejects.toMatchObject({ code: 'invalid_source' })
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM category_spending').get()).toEqual({ n: 0 })
+  })
 })
 
 describe('spending categories', () => {

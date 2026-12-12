@@ -156,6 +156,20 @@ describe('runScheduled', () => {
     expect(calls).not.toHaveBeenCalled()
   })
 
+  it('follows a linked group upgraded to a supergroup: the reminder goes to its new id, which is kept', async () => {
+    seedOpen(db); link(db); enable(db)
+    const chats: string[] = []
+    const fetchImpl = vi.fn<typeof fetch>(async (_url, init) => {
+      const chat = String((JSON.parse(String(init?.body)) as { chat_id: unknown }).chat_id)
+      chats.push(chat)
+      if (chat === '42') return new Response(JSON.stringify({ ok: false, error_code: 400, description: 'Bad Request: group chat was upgraded to a supergroup chat', parameters: { migrate_to_chat_id: -100777 } }), { status: 400 })
+      return new Response(JSON.stringify({ ok: true, result: {} }))
+    })
+    expect(await runScheduled(db, env, NOW, fetchImpl)).toBe('sent')
+    expect(chats).toEqual(['42', '-100777'])
+    expect(row(db)).toMatchObject({ chat_id: '-100777', last_sent_at: NOW.toISOString(), last_error: null })
+  })
+
   it('sends without a link when the address of the app is not set', async () => {
     seedOpen(db); link(db); enable(db)
     const calls = tg({})

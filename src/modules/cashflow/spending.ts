@@ -13,6 +13,7 @@ import type { Database, PreparedStatement } from '../../server/db'
 import { InputError, isConstraint, type Actor } from '../../server/http'
 import { getMonthCloseState } from '../../server/monthClose'
 import { commitMutation } from '../../server/mutations'
+import { linesOfMonth } from './allocation'
 import { insertStatement, logStatement, nextRowid, tableColumns } from '../../server/rows'
 
 /** Control and format characters (bidi overrides, zero-width): these texts reach Claude, so they stay plain */
@@ -97,6 +98,46 @@ export async function getSpending(db: Database, now = new Date()): Promise<Spend
   }
 }
 
+/**
+ * What getSpending says of one open month, read by that month's dates alone: the categories, the accounts that have
+ * lines (sorted by bank and member, the items by category) and the free sources (sorted by name). `rows` are the
+ * month's draft accounts: lines of any other account are orphaned.
+ */
+export async function getMonthSpending(db: Database, month: string, rows: { name: string; member: string }[]): Promise<{
+  categories: SpendingCategory[]
+  accounts: Pick<AccountLines, 'bank' | 'member' | 'items' | 'allocated' | 'orphaned'>[]
+  sources: { source: string; items: SpendingRecords['sources'][number]['items'] }[]
+}> {
+  const [categoryRows, lines, sourceRows] = await Promise.all([
+    db.prepare('SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id').all().then(r => r.results),
+    linesOfMonth(db, month),
+    db.prepare('SELECT source, category_id, currency, SUM(amount) AS amount FROM category_spending WHERE date BETWEEN ? AND ? GROUP BY source, category_id, currency ORDER BY category_id, currency')
+      .bind(`${month}-01`, `${month}-31`).all().then(r => r.results),
+  ])
+  const categories = categoryRows.map(categoryRow)
+  const text = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+  const accounts = new Map<string, { bank: string; member: string; items: { categoryId: number; amount: number }[] }>()
+  for (const { bank, member, categoryId, amount } of lines) {
+    const key = JSON.stringify([bank, member])
+    if (!accounts.has(key)) accounts.set(key, { bank, member, items: [] })
+    accounts.get(key)!.items.push({ categoryId, amount })
+  }
+  const sources = new Map<string, SpendingRecords['sources'][number]['items']>()
+  for (const r of sourceRows) {
+    const source = str(r.source)
+    if (!sources.has(source)) sources.set(source, [])
+    sources.get(source)!.push({ categoryId: num(r.category_id), amount: num(r.amount), currency: str(r.currency) })
+  }
+  return {
+    categories,
+    accounts: [...accounts.values()].map(a => {
+      const items = a.items.sort((x, y) => x.categoryId - y.categoryId)
+      return { ...a, items, allocated: allocatedByFlow(items, categories), orphaned: !rows.some(r => r.name === a.bank && r.member === a.member) }
+    }).sort((a, b) => text(a.bank, b.bank) || text(a.member, b.member)),
+    sources: [...sources].map(([source, items]) => ({ source, items })).sort((a, b) => text(a.source, b.source)),
+  }
+}
+
 /** A name or a source from a request: trimmed text of 1–60 characters without control or format characters; a refusal is 400 `code` with `params`. */
 export function readText(value: unknown, code: string, params?: MsgParams): string {
   if (typeof value !== 'string') throw new InputError(code, 400, params)
@@ -107,11 +148,13 @@ export function readText(value: unknown, code: string, params?: MsgParams): stri
 
 /**
  * A free source (a card, cash), as stored. The statement prefix belongs to the legacy sources the statement import
- * derived from an account before account lines existed: a new write may not use it (`fresh`), a delete may.
+ * derived from an account before account lines existed: a new write may not use it (`fresh`), a delete may. Nor may
+ * a new source be named "account".
  */
 function readSource(value: unknown, fresh = false): string {
   const source = readText(value, 'invalid_source')
-  if (fresh && source.startsWith(STATEMENT_SOURCE_PREFIX)) throw new InputError('invalid_source')
+  // "account" is the address of an account's lines (PUT …/months/:month/account)
+  if (fresh && (source.startsWith(STATEMENT_SOURCE_PREFIX) || source.toLowerCase() === 'account')) throw new InputError('invalid_source')
   return source
 }
 
@@ -338,8 +381,8 @@ async function readAccountItems(db: Database, items: unknown): Promise<{ items: 
 async function capOf(db: Database, month: string, bank: string, member: string, now: Date): Promise<Totals> {
   const closed = (await loadClosedMonths(db)).map(c => c.month)
   if (closed.includes(month)) {
-    const row = await db.prepare('SELECT active_income, passive_income, expense FROM monthly_cashflow WHERE substr(date, 1, 7) = ? AND bank = ? AND member = ?')
-      .bind(month, bank, member).first()
+    const row = await db.prepare('SELECT active_income, passive_income, expense FROM monthly_cashflow WHERE date BETWEEN ? AND ? AND bank = ? AND member = ?')
+      .bind(`${month}-01`, `${month}-31`, bank, member).first()
     if (!row) throw new InputError('account_not_in_month', 409)
     return { active: num(row.active_income), passive: num(row.passive_income), expense: num(row.expense) }
   }

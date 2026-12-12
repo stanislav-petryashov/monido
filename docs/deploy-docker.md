@@ -259,7 +259,7 @@ Give the workflow its own key and limit it to the update: copy `deploy/demo/demo
   ```
 
   `VACUUM INTO` does not overwrite a file: if `/data/backup.sqlite` is left over from last time, remove it first.
-- Restore from the application: "Settings → Data → Restore from file" takes a copy made by "Download database copy" (at most 100 MB), validates its current schema for a read-only preview, then after explicit confirmation keeps the current database as `/data/before-restore-YYYYMMDD-HHMMSS.sqlite` in the volume and swaps the data in one transaction; a file that does not pass the checks changes nothing. Remove old `before-restore-*` files yourself when they are no longer needed (`docker compose exec app sh -c 'rm /data/before-restore-*'`).
+- Restore from the application: "Settings → Data → Restore from file" takes a copy made by "Download database copy" (at most 100 MB), validates its current schema for a read-only preview, then after explicit confirmation keeps the current database as `/data/before-restore-YYYYMMDD-HHMMSS.sqlite` in the volume and swaps the data in one transaction; a file that does not pass the checks changes nothing. Each restore deletes the copies earlier restores kept, so only the latest `before-restore-*` file stays; it holds the sign-in settings and the bot token, so remove it too once it is no longer needed (`docker compose exec app sh -c 'rm /data/before-restore-*'`).
 - Restore by hand: put the copy next to `docker-compose.yml` as `restore.sqlite`, readable by uid 1000 (`chmod 644 restore.sqlite`), then replace the database in the volume and drop its WAL files (the database runs in WAL mode):
 
   ```bash
