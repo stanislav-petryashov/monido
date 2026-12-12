@@ -284,7 +284,7 @@ describe('Breakdown screen', () => {
   it('a double click on “Add standard categories” adds them once', async () => {
     const calls = stub({ ...base, categories: [loanPayments, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
+    // offered with the list folded: a new family sees it next to the built-in loan payments
     const add = await screen.findByRole('button', { name: 'Add standard categories' })
     fireEvent.click(add)
     fireEvent.click(add)
@@ -730,13 +730,12 @@ it('expands the counted catalog without writing data and can collapse it again',
   const controlled = document.getElementById(toggle.getAttribute('aria-controls')!)!
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(controlled).not.toHaveClass('category-catalog--expanded')
-  expect(screen.queryByRole('button', { name: 'Add standard categories' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Add standard categories' })).toBeInTheDocument()
   fireEvent.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
   expect(toggle).toHaveTextContent('Show fewer')
   expect(controlled).toHaveClass('category-catalog--expanded')
   expect(within(controlled).getByRole('button', { name: 'Actions: Cinema' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Add standard categories' })).toBeInTheDocument()
   fireEvent.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(calls).toHaveLength(0)
