@@ -88,8 +88,6 @@
   .kpis--facts.re-eq { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Property-specific layout; common account/property rules live in accounts.css. */
-
 /* After the base equity rule: the property detail keeps the same spacing for both KPI strips. */
 .re-split .kpis--facts { margin-top: var(--sp-2); }
 

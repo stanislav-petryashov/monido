@@ -146,7 +146,7 @@ describe('windows float', () => {
     expect(bar).not.toMatch(/border:\s*1px/)
     expect(admin).not.toMatch(/\.close-foot\s*\{/)
     // on a phone it rides above the menu bar
-    expect(admin).toMatch(/\.close-view \.close-bar\s*\{[^}]*bottom:\s*calc\(var\(--bottom-bar-height\) \+ var\(--sp-1\)\)/)
+    expect(admin).toMatch(/\.close-view \.close-bar\s*\{[^}]*bottom:\s*var\(--bottom-bar-height\)/)
   })
   it('the warning alert is the warning ground with the warning ink', () => {
     const r = rule(tokens, '.alert--warning')

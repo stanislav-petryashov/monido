@@ -10,8 +10,6 @@
 .acc-group__hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-1); padding: var(--sp-15) var(--sp-15) var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
 .acc-group__title { color: var(--text-1); font-weight: 500; }
 
-/* two classes: outranks admin.css's `.side-list__item` (display, padding) */
-
 /* the detail head: the name and tags, the correction and the «···» menu */
 .acc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-2); }
 .acc-head__text { min-width: 0; }
@@ -21,8 +19,6 @@
 .acc-tag .lane__avatar { width: 18px; height: 18px; font-size: var(--fs-meta); }
 .acc-tag .asset-map__swatch { margin-right: 0; }
 .acc-head__actions { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--sp-1); }
-
-/* the KPI strip: one divided row of four cells, 2×2 below 1100px */
 
 /* the usual range: a track with the min–max band, the average's tick and the dot at the balance now */
 .acc-range { margin-top: var(--sp-3); }

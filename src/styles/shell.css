@@ -325,7 +325,6 @@ html { scroll-padding-top: var(--sp-2); }
 
 /* ── Narrow screen: the menu is a slide-in drawer ────────────────────── */
 @media (max-width: 1199px) {
-  .shell__content { padding-left: var(--sp-3); }
   .sidebar {
     position: fixed;
     left: 0;
@@ -349,7 +348,6 @@ html { scroll-padding-top: var(--sp-2); }
 .bottom-bar { display: none; }
 
 @media (max-width: 640px) {
-  .shell { --bottom-bar-height: 68px; }
   .title-row__menu { display: none; }
   .shell__main { padding-bottom: var(--bottom-bar-height); }
   /* the More sheet: the whole width, so the same tiles fit three across with whole words */

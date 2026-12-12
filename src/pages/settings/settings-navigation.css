@@ -14,9 +14,9 @@
 .general-settings .settings-section__panel { gap: var(--sp-15); }
 .general-settings .field__hint { color: var(--text-2); font-size: var(--fs-help); line-height: 1.5385; }
 .general-fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(100px, .8fr); gap: var(--sp-1); }
-.general-actions, .general-meta { display: flex; gap: var(--sp-1); align-items: center; justify-content: flex-start; flex-wrap: wrap; }
-.general-actions { justify-content: flex-end; }
-.general-meta { gap: var(--sp-15); }
+.general-actions, .general-meta { display: flex; align-items: center; flex-wrap: wrap; }
+.general-actions { gap: var(--sp-1); justify-content: flex-end; }
+.general-meta { gap: var(--sp-15); justify-content: flex-start; }
 .general-meta--stacked { flex-direction: column; align-items: flex-start; gap: var(--sp-05); }
 .general-settings .general-status { font-size: var(--fs-meta); line-height: 1.5; }
 .general-settings .general-subtitle { color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; margin-top: var(--sp-1); }
@@ -52,4 +52,3 @@
 .general-rate-form .general-fields { grid-template-columns: minmax(100px, .8fr) minmax(0, 1.4fr); }
 
 .general-settings p.general-subtitle { margin-top: var(--sp-1); }
-.general-settings .settings-section__text { margin-top: var(--sp-05); }

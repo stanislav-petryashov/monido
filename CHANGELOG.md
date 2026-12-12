@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A loan whose last payment left a few cents (the bank rounded the payment after an early payment) is repaid everywhere once its schedule ends: no leftover debt in net worth, no interest rate in the health figures, and the paid-off milestone appears.
 - After the family currency changes while another currency is shown, choosing the former family currency in the header shows that currency, not the new family one.
 - Claude can no longer prepare a loan with a rate above 100% a year or a principal above 1,000,000,000; such terms were stored or failed only at the saving step. The Loans form refuses a rate above 100% too.
+- The Journal's details no longer change text size after opening Loans or Real estate.
 
 ## [1.25.0] - 2026-12-11
 

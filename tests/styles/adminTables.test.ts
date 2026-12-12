@@ -54,7 +54,8 @@ describe('data section follows the v2 system', () => {
     expect(touch).toMatch(/\.tag__remove[^{]*\{[^}]*width:\s*44px/)
     // the ± and the calendar inside a field: 44px touch targets, and the text keeps clear of them
     expect(touch).toMatch(/\.input-btn\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/)
-    expect(touch).toMatch(/\.input-unit--signed \.admin-input, \.input-unit--picker \.admin-input\s*\{\s*padding-right:\s*calc\(var\(--sp-6\) \+ var\(--sp-1\)\)/)
+    expect(touch).toMatch(/\.input-unit--picker \.admin-input\s*\{\s*padding-right:\s*calc\(var\(--sp-6\) \+ var\(--sp-1\)\)/)
+    expect(touch).toMatch(/\.input-unit--signed \.admin-input\s*\{\s*padding-right:\s*calc\(var\(--sp-6\) \+ var\(--sp-2\)\)/)
   })
 
 

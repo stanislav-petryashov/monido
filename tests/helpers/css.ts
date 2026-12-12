@@ -37,13 +37,6 @@ export function contrast(a: Rgb, b: Rgb): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** Selectors without rule bodies: the bodies are stripped in layers so that @media does not interfere. */
-export function selectorsOnly(css: string): string {
-  let out = css
-  for (let i = 0; i < 5; i++) out = out.replace(/\{[^{}]*\}/g, ' ')
-  return out
-}
-
 /** The selectors of a CSS text, those inside at-rules included: the declaration blocks (the innermost braces) go, then the at-rules' own braces */
 const selectorText = (css: string): string => css.replace(/\{[^{}]*\}/g, ' ').replace(/[{}]/g, ' ')
 

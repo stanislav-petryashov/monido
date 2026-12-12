@@ -37,6 +37,7 @@ const ALLOWED: Record<string, string> = {
   'contributions__note': 'an inline aside inside a holding name, not a paragraph',
   'ln-eps__note': 'a table cell of the loan payments, laid out by the table',
   're-vals__note': 'a table cell of the property values, laid out by the table',
+  'admin-table': 'the entry table itself: admin.css is its one home',
   'close-table': 'the month-close layout on .admin-table',
   'history-import__table': 'a scroll wrapper around the import table',
   'spending-table': 'the spending layout on .admin-table',
