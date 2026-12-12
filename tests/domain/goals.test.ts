@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
-  ANNUAL_RETURN, allocateGoals, computeCagr, computeCoastFire, fireValues, firstShare, goalsInBase, isFireGoal, planPreview, savingToMeet, shareSteps, unknownSavingsPlan,
+  ANNUAL_RETURN, allocateGoals as allocate, computeCagr, computeCoastFire, fireValues, firstShare, goalsInBase, isFireGoal, planPreview, savingToMeet as meet, shareSteps, unknownSavingsPlan,
   expectedReturn, fireReturnRange, monthsUntil, realReturn, requiredCagr, todaysMoneyFactor, savingsTakenAhead,
 } from '../../src/domain/goals'
 import type { GoalRow, HistoryPoint, Rates } from '../../src/domain/types'
 
 const RATES: Rates = { RUB: 75, EUR: 75 / 90 }
+
+// the plan at the default return unless a test names another: the domain functions take it explicitly
+const allocateGoals = (goals: GoalRow[], saving: number, at: Date, rates: Rates, base: string, cut?: Parameters<typeof allocate>[5], annualReturn = ANNUAL_RETURN) =>
+  allocate(goals, saving, at, rates, base, cut, annualReturn)
+const savingToMeet = (...args: [GoalRow[], string, number | null, Date, Rates, string]) => meet(...args, ANNUAL_RETURN)
 
 function goal(o: Partial<GoalRow> & { id: string }): GoalRow {
   return {
@@ -302,7 +307,7 @@ describe('planPreview (the demo, 12.11.2026)', () => {
     goal({ id: 'fire', name: 'Financial independence', target: 2000000, current: 205000, target_date: '2040-12-31' }),
   ]
   it('the cushion moved to 05.2028: 1 722 a month, 1 207 now and 1 980 from 06.2027, on time; independence starts 06.2027, still 05.2046', () => {
-    const p = planPreview(DEMO, { ...DEMO[1], target_date: '2028-05-31' }, SAVING, today, {}, 'USD')
+    const p = planPreview(DEMO, { ...DEMO[1], target_date: '2028-05-31' }, SAVING, today, {}, 'USD', ANNUAL_RETURN)
     if (p.noRate) throw new Error('rate')
     expect(p.need).toBeCloseTo(31000 / 18, 6)
     expect(p.order).toBe(2)
@@ -312,17 +317,28 @@ describe('planPreview (the demo, 12.11.2026)', () => {
     expect(p.plan!.moves).toEqual([{ goalId: 'fire', name: 'Financial independence', before: '2046-05', after: '2046-05', startBefore: '2028-05', startAfter: '2027-06', statusAfter: 'at_risk' }])
   })
   it('a new car of 25 000 by 12.2029: third in the queue, 676 a month, on time; independence 12.2046 instead of 05.2046', () => {
-    const p = planPreview(DEMO, goal({ id: 'draft', name: 'Car', target: 25000, target_date: '2029-12-31' }), SAVING, today, {}, 'USD')
+    const p = planPreview(DEMO, goal({ id: 'draft', name: 'Car', target: 25000, target_date: '2029-12-31' }), SAVING, today, {}, 'USD', ANNUAL_RETURN)
     if (p.noRate) throw new Error('rate')
     expect(p.order).toBe(3)
     expect(Math.round(p.need)).toBe(676)
     expect(p.plan).toMatchObject({ status: 'on_track', projectedDate: '2029-12' })
     expect(p.plan!.moves.find(m => m.goalId === 'fire')).toMatchObject({ before: '2046-05', after: '2046-12' })
   })
+  it('runs at the family\'s expected return, as the page does: independence of 1 000 000 by 12.2045 at 3% is late, at 8% on time', () => {
+    const fire = goal({ id: 'fire', name: 'Financial independence', target: 1000000, current: 200000, target_date: '2045-12-31' })
+    const at = (annualReturn: number) => {
+      const p = planPreview([fire], fire, 2000, today, {}, 'USD', annualReturn)
+      if (p.noRate) throw new Error('rate')
+      return p.plan
+    }
+    expect(at(0.03)).toMatchObject({ status: 'at_risk', projectedDate: allocate([fire], 2000, today, {}, 'USD', undefined, 0.03).allocations[0].projectedDate })
+    expect(at(0.03)!.projectedDate! > '2045-12').toBe(true)
+    expect(at(ANNUAL_RETURN)).toMatchObject({ status: 'on_track' })
+  })
   it('a draft in a currency without a rate: no rate; with the saving unknown, the need and the place only', () => {
-    expect(planPreview(DEMO, goal({ id: 'draft', currency: 'XYZ' }), SAVING, today, {}, 'USD')).toEqual({ noRate: true })
-    expect(planPreview(DEMO, goal({ id: 'draft', currency: 'EUR', target: 900 }), SAVING, today, RATES, 'USD')).toMatchObject({ noRate: false })
-    expect(planPreview(DEMO, goal({ id: 'draft', target: 3700, target_date: '2027-12-31' }), null, today, {}, 'USD')).toMatchObject({ noRate: false, order: 3, plan: null, need: expect.closeTo(3700 / 13, 6) })
+    expect(planPreview(DEMO, goal({ id: 'draft', currency: 'XYZ' }), SAVING, today, {}, 'USD', ANNUAL_RETURN)).toEqual({ noRate: true })
+    expect(planPreview(DEMO, goal({ id: 'draft', currency: 'EUR', target: 900 }), SAVING, today, RATES, 'USD', ANNUAL_RETURN)).toMatchObject({ noRate: false })
+    expect(planPreview(DEMO, goal({ id: 'draft', target: 3700, target_date: '2027-12-31' }), null, today, {}, 'USD', ANNUAL_RETURN)).toMatchObject({ noRate: false, order: 3, plan: null, need: expect.closeTo(3700 / 13, 6) })
   })
 })
 
@@ -454,22 +470,22 @@ describe('firstShare', () => {
 
   it('a goal funded from the first month: that month and its share', () => {
     const goals = [goal({ id: 'later', target: 3000, target_date: '2033-09-30' }), goal({ id: 'soon', target: 600, target_date: '2032-03-31' })]
-    expect(firstShare(goals, 140, today, RATES, 'USD', NO_CUT, 'soon')).toEqual({ month: '2031-10', perMonthBase: 100 })
-    expect(firstShare(goals, 140, today, RATES, 'USD', NO_CUT, 'later')).toEqual({ month: '2031-10', perMonthBase: 40 })
+    expect(firstShare(goals, 140, today, RATES, 'USD', NO_CUT, 'soon', ANNUAL_RETURN)).toEqual({ month: '2031-10', perMonthBase: 100 })
+    expect(firstShare(goals, 140, today, RATES, 'USD', NO_CUT, 'later', ANNUAL_RETURN)).toEqual({ month: '2031-10', perMonthBase: 40 })
   })
   it('a goal behind a nearer one: the month that one is reached, and the whole share of the month after, not the rest of the first', () => {
     // 300 a month go to the first goal until January 2032, which takes 100 then: the second gets 200 in January, 300 after
     const goals = [goal({ id: 'a', target: 1000, target_date: '2031-12-31' }), goal({ id: 'b', target: 1000, target_date: '2032-02-29' })]
-    expect(firstShare(goals, 300, today, RATES, 'USD', NO_CUT, 'b')).toEqual({ month: '2032-01', perMonthBase: 300 })
+    expect(firstShare(goals, 300, today, RATES, 'USD', NO_CUT, 'b', ANNUAL_RETURN)).toEqual({ month: '2032-01', perMonthBase: 300 })
   })
   it('is null for a goal that never gets money, one reached already, one not in the plan', () => {
     const goals = [
       goal({ id: 'huge', target: 5e9, target_date: '2031-12-31' }), goal({ id: 'trip', target: 1100, target_date: '2032-08-31' }),
       goal({ id: 'done', target: 100, current: 100 }),
     ]
-    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'trip')).toBeNull()
-    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'done')).toBeNull()
-    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'none')).toBeNull()
+    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'trip', ANNUAL_RETURN)).toBeNull()
+    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'done', ANNUAL_RETURN)).toBeNull()
+    expect(firstShare(goals, 250, today, RATES, 'USD', NO_CUT, 'none', ANNUAL_RETURN)).toBeNull()
   })
 })
 

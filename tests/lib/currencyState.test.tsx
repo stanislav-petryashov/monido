@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { QueryClientProvider } from '@tanstack/react-query'
 import { CurrencyProvider } from '../../src/lib/CurrencyProvider'
 import { VIEW_STORAGE_KEY, useDisplayCurrency } from '../../src/lib/currencyState'
+import { snapshotQueryKey } from '../../src/lib/useFinanceData'
 import { jsonResponse } from '../helpers/http'
 import { appClient, testClient } from '../helpers/render'
 import { makeSnapshot } from '../helpers/snapshot'
@@ -13,7 +14,7 @@ function Probe() {
     <>
       <output>{view ?? 'family'}</output>
       <button onClick={() => setView('EUR')}>EUR</button>
-      <button onClick={() => setView('RUB')}>family</button>
+      <button onClick={() => setView('RUB')}>RUB</button>
     </>
   )
 }
@@ -69,9 +70,23 @@ describe('useDisplayCurrency', () => {
     serve(['EUR', 'RUB', 'USD'])
     mount()
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('EUR'))
-    fireEvent.click(screen.getByRole('button', { name: 'family' }))
+    fireEvent.click(screen.getByRole('button', { name: 'RUB' }))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('family'))
     expect(stored.has(VIEW_STORAGE_KEY)).toBe(false)
+  })
+
+  it('a view in the former family currency holds after the family currency changed under another view', async () => {
+    const stored = stubStorage('session', { [VIEW_STORAGE_KEY]: 'USD' })
+    // Settings changed the family currency RUB → EUR while USD was shown: the family entry in the cache is from before
+    const fetchMock = serve(['EUR', 'RUB', 'USD'], 'EUR')
+    const client = appClient()
+    client.setQueryData(snapshotQueryKey(null), { ...makeSnapshot(), baseCurrency: 'RUB', familyCurrency: 'RUB' })
+    mount(client)
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/snapshot?currency=USD', expect.anything()))
+    fireEvent.click(screen.getByRole('button', { name: 'RUB' }))
+    expect(screen.getByRole('status')).toHaveTextContent('RUB')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/snapshot?currency=RUB', expect.anything()))
+    expect(stored.get(VIEW_STORAGE_KEY)).toBe('RUB')
   })
 
   it('clears a view that becomes the family currency', async () => {

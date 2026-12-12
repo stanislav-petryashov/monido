@@ -1,12 +1,16 @@
 name: e2e
 # Real-browser tests against the built app (playwright.config.ts, tests/e2e/): a broken route, a lazy chunk that fails
 # to load, a server/client contract break or a sign-in regression. Separate from `check` so a browser problem is
-# reported on its own; a local run is `npm run e2e`.
+# reported on its own; a local run is `npm run e2e`. docker.yml calls it before publishing the image (workflow_call), so
+# the commit a release promotes passed it on master itself, not only on the bases of its pull requests.
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+# a new push to a pull request cancels its running e2e; every other run (master through docker.yml, on demand) has a
+# group of its own: a cancelled job would fail the master run a release tag waits for
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 jobs:
   e2e:

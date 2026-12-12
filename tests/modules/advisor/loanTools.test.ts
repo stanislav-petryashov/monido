@@ -81,6 +81,9 @@ describe('the loan tools', () => {
     await t.refused('preview_loan', { ...LOAN, currency: 'XXX' }, 400, 'unknown_currency', { currencies: expect.any(Array) })
     await t.refused('preview_loan', { ...LOAN, name: 'Bad‮name' }, 400, 'advisor.invalid_name', { field: 'name' })
     await t.refused('preview_loan', { ...LOAN, term_months: 421 }, 400, 'invalid_value', { column: 'term_months' })
+    await t.refused('preview_loan', { ...LOAN, rate: 100.01 }, 400, 'invalid_value', { column: 'rate' })
+    await t.refused('preview_loan', { ...LOAN, rate: 1e6, term_months: 420 }, 400, 'invalid_value', { column: 'rate' })
+    await t.refused('preview_loan', { ...LOAN, principal: 1e9 + 1 }, 400, 'invalid_value', { column: 'principal' })
     await t.refused('preview_loan', { ...LOAN, type: 'boat' }, 400, 'invalid_value', { column: 'type' })
     for (const date of ['2026-13-01', '2026-00-10', '2026-02-30']) {
       await t.refused('preview_loan', { ...LOAN, issue_date: date }, 400, 'invalid_param', { param: 'issue_date' })

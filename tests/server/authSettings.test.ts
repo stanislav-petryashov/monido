@@ -502,6 +502,25 @@ describe('resetPasswordRows and reload', () => {
     expect(auth.bootstrapOpen()).toBe(false)
   })
 
+  it('reload() without a new generation keeps a closed window closed, and an open one at its first clock', async () => {
+    const db = createTestDb()
+    const auth = await load(db)
+    clock += BOOTSTRAP_WINDOW_MS - 1
+    auth.reload()
+    expect(auth.bootstrapOpen()).toBe(true)
+    clock += 1
+    expect(auth.bootstrapOpen()).toBe(false)
+    // the signal monido-mcp sends after a proposal
+    auth.reload()
+    expect(auth.mode()).toBe('bootstrap')
+    expect(auth.bootstrapOpen()).toBe(false)
+    expect(await refusal(auth.completeBootstrap(PASSWORD, FAMILY))).toEqual(new InputError('bootstrap_closed', 409))
+    // reset-password bumps the generation: its signal opens a fresh window
+    resetPasswordRows(db.sqlite, testConfig(), RESET)
+    auth.reload()
+    expect(auth.bootstrapOpen()).toBe(true)
+  })
+
   it('reload() while a password exists does not open a window', async () => {
     const db = createTestDb()
     const auth = await load(db)

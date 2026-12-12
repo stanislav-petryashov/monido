@@ -59,7 +59,7 @@ function Editor({ goal: shown, was, focusSaved = false, month = null, context, o
   const others = (stored ?? []).filter(r => r.id !== goal.id)
   const otherFire = others.find(isFireGoal)
   const { row: draft, error } = rowOf(data, goal.id)
-  const preview = draft ? planPreview(context.goals, draft, context.saving, context.today, context.rates, context.base) : null
+  const preview = draft ? planPreview(context.goals, draft, context.saving, context.today, context.rates, context.base, context.expectedReturn) : null
 
   async function save() {
     setSubmitted(true)

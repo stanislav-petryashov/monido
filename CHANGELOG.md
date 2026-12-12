@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A signal from monido-mcp no longer reopens the set-up window after it closed. Before, every proposal Claude wrote through `monido-mcp` gave anyone who could reach the site another 15 minutes to set the family password on an install that had none. `reset-password` still opens the window.
+- The "What happens" preview of a goal being added or edited counts independence at the family's expected return, as the Goals page does. It used 8% whatever the setting, so the preview and the page could name different months.
+- A loan whose last payment left a few cents (the bank rounded the payment after an early payment) is repaid everywhere once its schedule ends: no leftover debt in net worth, no interest rate in the health figures, and the paid-off milestone appears.
+- After the family currency changes while another currency is shown, choosing the former family currency in the header shows that currency, not the new family one.
+- Claude can no longer prepare a loan with a rate above 100% a year or a principal above 1,000,000,000; such terms were stored or failed only at the saving step. The Loans form refuses a rate above 100% too.
+
 ## [1.25.0] - 2026-12-11
 
 ### Removed

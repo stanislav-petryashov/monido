@@ -4,7 +4,7 @@ import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { monthOf } from '../../../src/domain/dates'
 import { convert } from '../../../src/domain/fx'
-import { allocateGoals } from '../../../src/domain/goals'
+import { ANNUAL_RETURN, allocateGoals } from '../../../src/domain/goals'
 import type { GoalRow } from '../../../src/domain/types'
 import { cents, currency, month, rates, runs } from '../../helpers/arbitraries'
 
@@ -23,7 +23,7 @@ const goals = fc.uniqueArray(fc.record({
 describe('allocateGoals', () => {
   it('each month the goals together take at most the savings, never a negative share', () => {
     fc.assert(fc.property(goals, cents(-2_000, 10_000), rates(), (gs, savings, r) => {
-      const plan = allocateGoals(gs, savings, TODAY, r, BASE)
+      const plan = allocateGoals(gs, savings, TODAY, r, BASE, undefined, ANNUAL_RETURN)
       const longest = Math.max(0, ...plan.allocations.map(a => a.shares.length))
       for (let n = 0; n < longest; n++) {
         const taken = plan.allocations.reduce((s, a) => s + (a.shares[n] ?? 0), 0)
@@ -38,7 +38,7 @@ describe('allocateGoals', () => {
 
   it('no goal takes more than it still needs; a reached one is done or has its month', () => {
     fc.assert(fc.property(goals, cents(0, 10_000), rates(), (gs, savings, r) => {
-      for (const a of allocateGoals(gs, savings, TODAY, r, BASE).allocations) {
+      for (const a of allocateGoals(gs, savings, TODAY, r, BASE, undefined, ANNUAL_RETURN).allocations) {
         const target = convert(a.goal.target, a.goal.currency, BASE, r)!, current = convert(a.goal.current, a.goal.currency, BASE, r)!
         const need = Math.max(0, target - current)
         const taken = a.shares.reduce((s, v) => s + v, 0)

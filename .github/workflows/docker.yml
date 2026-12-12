@@ -2,7 +2,7 @@ name: docker
 # Image tags (docs/deploy-docker.md, "Image tags"): a push to master builds the image once and publishes it as :edge
 # and :sha-<7-char commit>; a vX.Y.Z tag does not rebuild, it promotes the sha- image of its commit (job promote) to
 # :X.Y.Z and, when it is the highest vX.Y.Z tag, :latest, so a release is the bytes master tested. The tag may be pushed right after the merge: job
-# master-build waits for the master run of the same commit, then the release and the demo follow in this one run.
+# master-build waits for the master run of the same commit (check, e2e, smoke, then the build), then the release and the demo follow in this one run.
 on:
   push:
     branches: [master]
@@ -20,6 +20,12 @@ jobs:
     secrets:
       # the privacy test's denylist (tests/privacy/noRealData.test.ts)
       PRIVACY_DENY: ${{ secrets.PRIVACY_DENY }}
+    permissions:
+      contents: read
+  e2e:
+    # master only, as check: pull requests run it on their own bases, this is the merged commit a tag promotes
+    if: github.ref_type == 'branch'
+    uses: ./.github/workflows/e2e.yml
     permissions:
       contents: read
   smoke:
@@ -102,7 +108,7 @@ jobs:
   publish:
     # master: :edge and :sha-<7-char commit>, never :latest (that is a release's, job promote)
     if: github.ref_type == 'branch'
-    needs: [smoke, check]
+    needs: [smoke, check, e2e]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -148,7 +154,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=publish
   master-build:
     # a vX.Y.Z tag: wait for the master docker run of the tagged commit instead of racing it. The sha- image is pushed
-    # only at the end of a green master run (check, smoke, then the build), so a green run is the proof that this commit
+    # only at the end of a green master run (check, e2e, smoke, then the build), so a green run is the proof that this commit
     # passed. A failed or cancelled master run (a newer push supersedes a pending one) fails here at once, with the reason;
     # a commit master never built (one in the middle of a multi-commit push) fails after a few minutes.
     if: github.ref_type == 'tag'

@@ -33,5 +33,7 @@ export interface PreviewContext {
   base: string
   /** The plan's today: the snapshot's day */
   today: Date
+  /** The family's expected return a year, a fraction (the snapshot's) */
+  expectedReturn: number
   fmt: (v: number) => string
 }
