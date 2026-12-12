@@ -45,12 +45,11 @@ describe('buildMetricPrompt', () => {
     expect(buildMetricPrompt(makeSnapshot(), 'net_worth', usd)).toContain('- Emergency fund: 1.8 mo of expenses')
   })
 
-  it('keeps savings rate and the cushion when the health module is off', () => {
-    const s = makeSnapshot({ health: null })
-    expect(buildMetricPrompt(s, 'emergency_months', usd)).toContain('Value: 1.8 mo')
-    const net = buildMetricPrompt(s, 'net_worth', usd)
+  it('keeps the savings rate without a health report; the cushion comes from the report', () => {
+    const net = buildMetricPrompt(makeSnapshot({ health: null }), 'net_worth', usd)
     expect(net).toContain('- Savings rate: −55.7% over the month')
-    expect(net).toContain('- Emergency fund: 1.8 mo of expenses')
+    expect(net).not.toContain('Emergency fund')
+    expect(buildMetricPrompt(makeSnapshot(), 'net_worth', usd)).toContain('- Emergency fund: 1.8 mo of expenses')
   })
 
   it('lists data warnings and ends with the question', () => {
@@ -69,7 +68,6 @@ describe('buildMetricPrompt', () => {
   it('asks for the missing data when the metric is not computed', () => {
     const s = makeSnapshot()
     s.health!.metrics.emergency_months = { value: null, zone: null }
-    s.cashflow.emergencyMonths = null
     const text = buildMetricPrompt(s, 'emergency_months', usd)
     expect(text).toContain('Value: no data')
     expect(text).toContain('The value is not computed. Explain which data is missing and how to collect it.')

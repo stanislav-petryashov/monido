@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { monthWindow, selectedDeltas } from '../../src/domain/overviewBlocks'
+import { liquidKnown, monthWindow, selectedDeltas } from '../../src/domain/overviewBlocks'
+import { makeSnapshot } from '../helpers/snapshot'
 import { monthOf } from '../../src/domain/dates'
 import { HIST } from '../helpers/history'
 
 describe('monthWindow', () => {
-  it('takes thirteen points ending at the month, with 20 000 ticks around their range', () => {
-    const w = monthWindow(HIST, '2026-09')
+  it('takes the asked number of points ending at the month, with ticks around their assets', () => {
+    const w = monthWindow(HIST, '2026-09', 13)
     expect(w.points).toHaveLength(13)
     expect(w.index).toBe(12)
     expect(monthOf(w.points[0].date)).toBe('2025-09')
     expect(monthOf(w.points[12].date)).toBe('2026-09')
-    expect(w.ticks).toEqual([700000, 720000, 740000, 760000])
+    expect(w.ticks).toEqual([1100000, 1120000, 1140000, 1160000])
   })
 
   it('clamps to the start of history', () => {
-    const w = monthWindow(HIST, '2023-12')
+    const w = monthWindow(HIST, '2023-12', 13)
     expect(w.index).toBe(2)
     expect(w.points).toHaveLength(3)
     expect(monthOf(w.points[0].date)).toBe('2023-10')
@@ -28,24 +29,19 @@ describe('monthWindow', () => {
   })
 
   it('gives each point its change over the previous month, the one before the window included', () => {
-    const w = monthWindow(HIST, '2026-09')
+    const w = monthWindow(HIST, '2026-09', 13)
     const before = HIST.find(p => monthOf(p.date) === '2025-08')!
     expect(w.changes).toHaveLength(13)
-    expect(w.changes[0]).toBeCloseTo(w.points[0].netWorth - before.netWorth, 2)
-    expect(w.changes[12]).toBeCloseTo(w.points[12].netWorth - w.points[11].netWorth, 2)
+    expect(w.changes[0]).toBeCloseTo(w.points[0].assets - before.assets, 2)
+    expect(w.changes[12]).toBeCloseTo(w.points[12].assets - w.points[11].assets, 2)
     // the history's first month has nothing to compare with; a gap is not bridged
-    expect(monthWindow(HIST, '2023-12').changes[0]).toBeNull()
+    expect(monthWindow(HIST, '2023-12', 13).changes[0]).toBeNull()
     const gap = HIST.filter(p => monthOf(p.date) !== '2026-05')
-    expect(monthWindow(gap, '2026-09').changes[monthWindow(gap, '2026-09').points.findIndex(p => monthOf(p.date) === '2026-06')]).toBeNull()
+    expect(monthWindow(gap, '2026-09', 13).changes[monthWindow(gap, '2026-09', 13).points.findIndex(p => monthOf(p.date) === '2026-06')]).toBeNull()
   })
 
-  it('keeps the 20 000 grid for net worth, however few ticks it gives', () => {
-    expect(monthWindow(HIST, '2023-11').ticks).toEqual([520000, 540000, 560000])
-    expect(monthWindow(HIST, '2024-09').ticks).toEqual([520000, 540000, 560000, 580000, 600000, 620000])
-  })
-
-  it('reads the assets when asked, with a step that gives three to five ticks', () => {
-    const w = monthWindow(HIST, '2026-09', 36, 'assets')
+  it('reads the assets, with a step that gives three to five ticks', () => {
+    const w = monthWindow(HIST, '2026-09', 36)
     expect(w.points).toHaveLength(36)
     const values = w.points.map(p => p.assets)
     expect([Math.min(...values), Math.max(...values)]).toEqual([919543, 1144127])
@@ -53,18 +49,18 @@ describe('monthWindow', () => {
     expect(w.changes[35]).toBeCloseTo(w.points[35].assets - w.points[34].assets, 2)
     // a narrow range takes a small step
     const narrow = [{ date: '2026-01-31', assets: 101000, liabilities: 0, netWorth: 0 }, { date: '2026-02-28', assets: 112000, liabilities: 0, netWorth: 0 }]
-    expect(monthWindow(narrow, '2026-02', 13, 'assets').ticks).toEqual([100000, 105000, 110000, 115000])
+    expect(monthWindow(narrow, '2026-02', 13).ticks).toEqual([100000, 105000, 110000, 115000])
   })
 
   it('steps a window of tens of millions in 10M–50M', () => {
     const big = [40, 90, 150].map((m, i) => ({ date: `2026-0${i + 1}-28`, assets: m * 1000000, liabilities: 0, netWorth: 0 }))
-    const { ticks } = monthWindow(big, '2026-03', 13, 'assets')
+    const { ticks } = monthWindow(big, '2026-03', 13)
     expect(ticks).toEqual([0, 50000000, 100000000, 150000000])
   })
 
   it('always gives at least two ticks', () => {
-    expect(monthWindow(HIST, '2023-10').ticks).toEqual([520000, 540000])
-    expect(monthWindow([], '2023-10')).toEqual({ points: [], index: -1, ticks: [0, 20000], changes: [] })
+    expect(monthWindow(HIST, '2023-10', 13).ticks).toEqual([900000, 920000])
+    expect(monthWindow([], '2023-10', 13)).toEqual({ points: [], index: -1, ticks: [0, 20000], changes: [] })
   })
 })
 
@@ -78,4 +74,11 @@ describe('selectedDeltas', () => {
     expect(selectedDeltas(HIST, '2024-09', new Set())).toEqual({ month: 5908 })
     expect(selectedDeltas(HIST, '2030-01', new Set())).toEqual({ month: null })
   })
+})
+
+it('a month without a coverage row is unknown, as one whose row says so', () => {
+  const s = makeSnapshot()
+  expect(liquidKnown(s)).toBe(true)
+  expect(liquidKnown({ ...s, capitalCoverage: [] })).toBe(false)
+  expect(liquidKnown({ ...s, capitalCoverage: s.capitalCoverage.map(c => ({ ...c, liquidKnown: false })) })).toBe(false)
 })

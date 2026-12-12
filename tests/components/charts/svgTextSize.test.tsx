@@ -32,7 +32,7 @@ it('fits the SVG to its container and gives enlarged text its own geometry witho
   document.documentElement.style.fontSize = '32px'
   document.documentElement.style.setProperty('--fs-meta', '.75rem')
   const history = [100, 200].map((netWorth, i) => ({ date: `2026-0${i + 1}-28`, netWorth, assets: netWorth, liabilities: 0 }))
-  const window = monthWindow(history, '2026-02'), original = structuredClone(window)
+  const window = monthWindow(history, '2026-02', 13), original = structuredClone(window)
   try {
     const { container } = renderWithClient(<WindowChart window={window} fmtCompact={String} value="200 USD" label="History" />)
     const svg = container.querySelector('svg')!
@@ -55,7 +55,7 @@ it('moves long narrow-frame captions into wrapped rows without losing their text
   const history = [100, 200, 300, 400].map((netWorth, i) => ({ date: `2026-0${i + 1}-28`, netWorth, assets: netWorth, liabilities: 0 }))
   const text = 'September 2026: +$264,719, the biggest month'
   const heading = 'A very long caption for the current month'
-  const { container } = renderWithClient(<WindowChart window={monthWindow(history, '2026-04')} fmtCompact={String} value="400" label="History" highlight={{ from: 1, label: heading }} event={() => text} />)
+  const { container } = renderWithClient(<WindowChart window={monthWindow(history, '2026-04', 13)} fmtCompact={String} value="400" label="History" highlight={{ from: 1, label: heading }} event={() => text} />)
   const event = container.querySelector('.wchart__event')!, span = container.querySelector('.wchart__spanLabel')!
   expect(event.querySelectorAll('tspan').length).toBeGreaterThan(1)
   expect(event.textContent).toBe(text)

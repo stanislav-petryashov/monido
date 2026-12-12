@@ -1,6 +1,6 @@
 import { monthOf, monthsBetween } from './dates'
 import { computeCagr } from './goals'
-import { consumerDebtBase, loanPaymentsBase } from './health'
+import { consumerDebtBase, emergencyFundMonths, loanPaymentsBase } from './health'
 import { partialCapitalMonths } from './overviewBlocks'
 import type { FinanceSnapshot, HealthKey, MsgParams, SavingsSummary } from './types'
 
@@ -52,7 +52,7 @@ const netWorthOf = (s: FinanceSnapshot, p: { date: string; netWorth: number } | 
 
 /** The latest assets; null when an account's balance is missing that month (the sum would leave it out) */
 const knownAssets = (s: FinanceSnapshot) =>
-  (s.capital && s.capitalCoverage?.find(c => c.month === monthOf(s.capital!.date))?.assetsKnown !== false ? s.capital.assets : null)
+  (s.capital && s.capitalCoverage.find(c => c.month === monthOf(s.capital!.date))?.assetsKnown === true ? s.capital.assets : null)
 
 /** The window average, or null when the window has no months with data. */
 const avg = (window: SavingsSummary, field: 'netPerMonth' | 'passivePerMonth' | 'expensePerMonth') =>
@@ -183,7 +183,7 @@ export const METRICS: Catalog = {
     health: { unit: 'pct' },
   },
   emergency_months: {
-    value: s => fact('months')('value', s.cashflow.emergencyMonths),
+    value: s => fact('months')('value', emergencyFundMonths(s)),
     facts: s => [
       money('liquidAccounts', s.capital?.liquid),
       money('avgExpenses12m', avg(s.cashflow.avg12m, 'expensePerMonth')),

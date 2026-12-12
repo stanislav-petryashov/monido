@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { KpiCell } from '../../components/cards/KpiCell'
-import { zoneThresholds } from '../../domain/health'
+import { emergencyFundMonths, zoneThresholds } from '../../domain/health'
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtMonth, fmtMonths, fmtPct } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
@@ -52,6 +52,6 @@ export function LeftCell() {
 export function CushionCell() {
   const { t, s } = useFlowKpi()
   return (
-    <KpiCell label={t('metrics.emergency_months.title')} value={fmtMonths(s?.cashflow.emergencyMonths)} delta={t('pages.overview.cushionOf', { target: fmtMonths(CUSHION_TARGET) })} current />
+    <KpiCell label={t('metrics.emergency_months.title')} value={fmtMonths(s ? emergencyFundMonths(s) : null)} delta={t('pages.overview.cushionOf', { target: fmtMonths(CUSHION_TARGET) })} current />
   )
 }

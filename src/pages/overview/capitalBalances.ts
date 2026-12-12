@@ -10,8 +10,8 @@ function sum(values: (number | null)[]) {
 export function overviewHistory(s: FinanceSnapshot, owner: string | null) {
   if (owner === null) return { history: s.history, partial: partialCapitalMonths(s) }
   const history: HistoryPoint[] = []
-  const partial = new Set((s.capitalCoverage ?? []).filter(c => c.missingAccounts.some(a => a.member === owner)).map(c => c.month))
-  for (const record of s.balanceHistory ?? []) {
+  const partial = new Set(s.capitalCoverage.filter(c => c.missingAccounts.some(a => a.member === owner)).map(c => c.month))
+  for (const record of s.balanceHistory) {
     const mine = (r: { member: string }) => r.member === owner
     const holdings = [...record.accounts, ...record.realEstate].filter(mine)
     const debts = record.loans.filter(mine)
@@ -29,7 +29,7 @@ export function overviewComposition(s: FinanceSnapshot, owner: string | null) {
   const c = s.capital
   if (!c) return null
   const mine = (r: { member: string }) => owner === null || r.member === owner
-  const missing = s.capitalCoverage?.find(row => row.month === monthOf(c.date))?.missingAccounts.filter(mine) ?? []
+  const missing = s.capitalCoverage.find(row => row.month === monthOf(c.date))?.missingAccounts.filter(mine) ?? []
   const accounts = c.accounts.filter(mine)
   const byType = (type: 'cash' | 'investments' | 'other') => {
     const belongs = (r: { class: string }) => (r.class === 'bank' ? 'cash' : r.class === 'other' ? 'other' : 'investments') === type

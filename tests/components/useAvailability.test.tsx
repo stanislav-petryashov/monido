@@ -8,7 +8,7 @@ import { buildSnapshot } from '../../src/domain/snapshot'
 import type { FinanceSnapshot } from '../../src/domain/types'
 const account = { name: 'Cash', member: '', currency: 'USD', class: 'bank' as const, value: 100, valueBase: 100 }
 const assessment = { month: '2024-03', name: 'Cash', member: '', currency: 'USD', balance: 100, available: true, reserve: 20, goals: 0, commitments: 0 }
-function aggregate(capitalCoverage?: FinanceSnapshot['capitalCoverage']) {
+function aggregate(capitalCoverage: FinanceSnapshot['capitalCoverage'] = []) {
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })
   client.setQueryData(['admin', 'availability'], { assessments: [assessment] })
   const base = makeSnapshot()
@@ -18,7 +18,7 @@ function aggregate(capitalCoverage?: FinanceSnapshot['capitalCoverage']) {
 it('keeps its answers under the Records key: a Records-wide refresh reaches them', async () => {
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })
   client.setQueryData(['admin', 'availability'], { assessments: [assessment] })
-  const snapshot = { capital: { accounts: [account] }, asOf: { capitalDate: '2024-03-31' }, warnings: [] } as unknown as FinanceSnapshot
+  const snapshot = { capital: { accounts: [account] }, asOf: { capitalDate: '2024-03-31' }, warnings: [], capitalCoverage: [] } as unknown as FinanceSnapshot
   const hook = renderHook(() => useAvailability(snapshot), { wrapper: ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children) })
   expect(hook.result.current.query.data?.assessments).toEqual([assessment])
   await client.invalidateQueries({ queryKey: ['admin'], refetchType: 'none' })
@@ -37,7 +37,7 @@ describe('useAvailability completeness', () => {
     const months = ['2024-01', '2024-02', '2024-03']
     const snapshot = buildSnapshot({ baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2024-04-15'), rateAt: () => ({}), rows: {
       assets: [{ date: '2024-01-31', name: 'Missing', member: '', currency: 'USD', class: 'bank' as const, value: 100 }, ...months.map(month => ({ ...account, date: `${month}-28` }))],
-      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], goals: [], parameters: {},
+      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], goals: [], parameters: {},
       closedMonths: months.map(month => ({ month, source: 'migration' as const })), closures: [], trackFlows: false, currencies: ['USD'], inflationCurrency: null,
     } })
     const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })

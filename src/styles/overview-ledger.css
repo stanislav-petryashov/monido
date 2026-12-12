@@ -8,7 +8,8 @@
 .overview-ledger table { table-layout: fixed; }
 .overview-ledger thead th { white-space: normal; }
 .overview-ledger th, .overview-ledger td { overflow-wrap: anywhere; }
-.overview-ledger tbody th, .ledger-amount strong { font-weight: 550; }
+.overview-ledger tbody th { font-weight: 500; }
+.ledger-amount strong { font-weight: 400; }
 .overview-ledger th:nth-child(2) { width: 22%; }
 .overview-ledger th:last-child, .overview-ledger td:last-child { width: 37%; text-align: end; padding-inline-end: 0; }
 .overview-ledger small { display: block; margin-top: var(--sp-05); }

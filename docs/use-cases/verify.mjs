@@ -163,7 +163,7 @@ try {
         result.checks.push({name:'Reserve confirmed through browser and shows six months',status:'PASS'})
         await shot('/available-money','confirmed')
         await check('Reserve confirmation persists on server',async()=>{const a=await api('/api/availability');assert.equal(a.assessments[0].reserve,900000)})
-        await check('Bank coverage is 6 months, property excluded',()=>closeTo(s.cashflow.emergencyMonths,6))
+        await check('Bank coverage is 6 months, property excluded',()=>closeTo(s.health.metrics.emergency_months.value,6))
         const bad = await context.request.put(base+'/api/availability',{headers:{Origin:base},data:{...result.assessment,reserve:900001}})
         await check('Cannot earmark more than balance',()=>assert.equal(bad.status(),400))
       }

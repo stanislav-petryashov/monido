@@ -56,7 +56,7 @@ export function currentHoldings(c: CapitalSnapshot, snapshot: FinanceSnapshot): 
     const valueBase = round2(h.valueBase ?? 0)
     return { ...h, valueBase, startBase: valueBase, change: 0, changePct: null, currencyOnly: false, opened: false, closed: false, missingEnd: false, valueKnown: h.valueBase !== null, changeKnown: false, noRate: h.valueBase === null, startNoRate: false }
   })
-  for (const a of snapshot.capitalCoverage?.find(cov => cov.month === monthOf(c.date))?.missingAccounts ?? []) {
+  for (const a of snapshot.capitalCoverage.find(cov => cov.month === monthOf(c.date))?.missingAccounts ?? []) {
     if (!rows.some(h => h.kind === 'account' && h.name === a.name && h.member === a.member)) rows.push({
       kind: 'account', name: a.name, member: a.member, type: a.class === 'crypto' ? 'other' : a.class, currency: a.currency,
       value: 0, valueBase: 0, startBase: 0, change: 0, changePct: null, currencyOnly: false, opened: false, closed: false,
@@ -82,7 +82,7 @@ export function availablePeriods(snapshot: FinanceSnapshot): AssetPeriod[] {
 
 // the month's start is `previousCapital`: the snapshot does not carry it twice
 const startOf = (snapshot: FinanceSnapshot, period: AssetPeriod) =>
-  (period === 'month' ? snapshot.previousCapital : snapshot.capitalBack?.[period]) ?? null
+  (period === 'month' ? snapshot.previousCapital : snapshot.capitalBack[period]) ?? null
 
 export function assetChanges(snapshot: FinanceSnapshot, period: AssetPeriod): AssetChanges | null {
   const startCapital = startOf(snapshot, period)
@@ -91,7 +91,7 @@ export function assetChanges(snapshot: FinanceSnapshot, period: AssetPeriod): As
   const start = holdingsOf(startCapital)
 
   const startMonth = monthOf(startCapital.date), endMonth = monthOf(snapshot.capital.date)
-  const coverage = (month: string) => snapshot.capitalCoverage?.find(c => c.month === month)
+  const coverage = (month: string) => snapshot.capitalCoverage.find(c => c.month === month)
   const missing = coverage(endMonth)?.missingAccounts ?? []
   for (const a of missing) {
     const key = 'account' + accountKey(a.name, a.member)
@@ -155,7 +155,7 @@ function findingOf(holdings: HoldingChange[]): AssetChanges['finding'] {
 /** Months whose source completeness cannot support history presentation. */
 export function assetHistoryView(snapshot: FinanceSnapshot): { unavailableAssets: string[]; unavailableCapital: string[] } {
   return {
-    unavailableAssets: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage?.find(c => c.month === m)?.assetsKnown !== true),
-    unavailableCapital: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage?.find(c => c.month === m)?.capitalKnown !== true),
+    unavailableAssets: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage.find(c => c.month === m)?.assetsKnown !== true),
+    unavailableCapital: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage.find(c => c.month === m)?.capitalKnown !== true),
   }
 }

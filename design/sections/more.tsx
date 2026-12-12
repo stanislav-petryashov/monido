@@ -78,7 +78,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'multiple warnings', render: () => <WarningsBanner warnings={[{ code: 'short_history' }, { code: 'missing_cashflow', params: { name: 'Savings', member: 'Alex', month: lastMonth } }]} /> },
   ] },
   { name: 'WindowChart', use: 'The chart of a selected history window and its monthly changes, on Overview, Assets and account records.', kind: 'component', from: 'src/pages/overview/WindowChart.tsx', owner: 'src/styles/wchart.css', variants: [
-    { label: 'net worth', render: () => <HistorySample window={monthWindow(snapshot.history, lastMonth)} /> },
+    { label: 'assets', render: () => <HistorySample window={monthWindow(snapshot.history, lastMonth, 13)} /> },
   ] },
   { name: 'AppNavigation', use: 'The application menu at desktop, tablet and phone widths: sidebar, drawer and bottom bar.', kind: 'pattern', from: 'src/components/layout/AppShell.tsx', owner: 'src/styles/shell.css', variants: [
     { label: 'responsive navigation', render: () => <NavigationSample /> },

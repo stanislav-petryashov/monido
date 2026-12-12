@@ -49,7 +49,7 @@ function rowsOf(w: World): { rows: FinanceRows; rateAt: (date: string) => Rates;
   const payer = w.banks[0].currency
   const rows: FinanceRows = {
     assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], realEstate: [],
-    loans: [], earlyPayments: [], accountTransfers: [], goals: [], parameters: {}, closedMonths: window.map(month => ({ month, source: 'wizard' as const })),
+    loans: [], earlyPayments: [], accountTransfers: [], closures: [], goals: [], parameters: {}, closedMonths: window.map(month => ({ month, source: 'wizard' as const })),
     trackFlows: true, currencies: ['EUR', 'GBP', 'RUB', 'USD'], members: ['Robin'], inflationCurrency: null,
   }
   let loan: LoanRow | null = null

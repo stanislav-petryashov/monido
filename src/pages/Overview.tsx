@@ -63,7 +63,7 @@ export function Overview() {
   const resultMonth = MONTH_RE.test(requested) ? requested : null
 
   const month = snapshot.asOf.capitalDate && monthOf(snapshot.asOf.capitalDate)
-  const milestone = month && owner === null && resultMonth !== month && snapshot.milestones?.find(m => m.month === month && m.headline && m.announced)
+  const milestone = month && owner === null && resultMonth !== month && snapshot.milestones.find(m => m.month === month && m.headline && m.announced)
 
   return (
     <div className="family-overview">

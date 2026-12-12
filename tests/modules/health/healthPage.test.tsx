@@ -39,7 +39,7 @@ describe('Financial health page', () => {
     const s = makeSnapshot()
     renderWithSnapshot(<HealthPage />, s)
     const row = within(card('emergency_months')!).getByText(`Based on expenses for ${fmtMonth(s.cashflow.closedMonth!.month)}`).closest('.cmp__row')
-    expect(row).toHaveTextContent(fmtMonths(s.cashflow.emergencyMonths))
+    expect(row).toHaveTextContent(fmtMonths(s.health!.metrics.emergency_months!.value))
   })
 
   it('without a closed month the emergency fund card names no month', () => {
@@ -50,7 +50,7 @@ describe('Financial health page', () => {
 
   it('a closed month whose totals are unknown (a row without a rate) is still named, with a dash', () => {
     const s = makeSnapshot()
-    renderWithSnapshot(<HealthPage />, { ...s, cashflow: { ...s.cashflow, closedMonth: null, emergencyMonths: null } })
+    renderWithSnapshot(<HealthPage />, { ...s, cashflow: { ...s.cashflow, closedMonth: null }, health: { ...s.health!, metrics: { ...s.health!.metrics, emergency_months: { value: null, zone: null } } } })
     const row = within(card('emergency_months')!).getByText(`Based on expenses for ${fmtMonth(s.asOf.closedMonth!)}`).closest('.cmp__row')
     expect(row).toHaveTextContent('—')
   })

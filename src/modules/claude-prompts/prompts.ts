@@ -1,4 +1,4 @@
-import { HEALTH_KEYS } from '../../domain/health'
+import { emergencyFundMonths, HEALTH_KEYS } from '../../domain/health'
 import { METRICS, type MetricKey } from '../../domain/metricCatalog'
 import { partialCapitalMonths } from '../../domain/overviewBlocks'
 import type { FinanceSnapshot, HealthKey, Warning } from '../../domain/types'
@@ -45,7 +45,7 @@ function summaryLines(s: FinanceSnapshot, key: MetricKey, f: PromptFormat): stri
     // a balance missing or without a rate: the net worth is unknown, as on Overview
     const netWorth = partialCapitalMonths(s).has(c.date.slice(0, 7)) ? '—' : f.money(c.netWorth)
     // the assets too, as the Telegram summary says them: a sum with an account missing is not a fact to rely on
-    const assetsKnown = s.capitalCoverage?.find(m => m.month === c.date.slice(0, 7))?.assetsKnown ?? true
+    const assetsKnown = s.capitalCoverage.find(m => m.month === c.date.slice(0, 7))?.assetsKnown === true
     const liabilitiesKnown = c.loans.every(l => l.balanceBase !== null)
     lines.push(t(`${S}.capital`, { netWorth, delta, assets: assetsKnown ? f.money(c.assets) : '—', liabilities: liabilitiesKnown ? f.money(c.liabilities) : '—' }))
   }
@@ -63,7 +63,7 @@ function summaryLines(s: FinanceSnapshot, key: MetricKey, f: PromptFormat): stri
     const cover = m.expense > 0 ? t(`${S}.cover`, { value: fmtNum((m.passive / m.expense) * 100) }) : ''
     lines.push(t(`${S}.passive`, { value: f.money(m.passive), cover }))
   }
-  const cushion = s.cashflow.emergencyMonths
+  const cushion = emergencyFundMonths(s)
   if (key !== 'emergency_months' && cushion !== null) lines.push(t(`${S}.cushion`, { value: fmtNum(cushion) }))
   const loans = (c?.loans ?? [])
     .filter(l => l.balanceBase === null || l.balanceBase > 0.01)

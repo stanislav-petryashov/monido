@@ -39,7 +39,7 @@ export function BalanceCard({ name, currency, balances, lastMonth, window, onWin
   const [lastYear, setLastYear] = useState(true)
   const titleId = useId()
   const history = balances.map(b => ({ date: monthEnd(b.month), assets: b.value, liabilities: 0, netWorth: 0 }))
-  const win = monthWindow(history, lastMonth, window === '12' ? 12 : history.length, 'assets')
+  const win = monthWindow(history, lastMonth, window === '12' ? 12 : history.length)
   const { points } = win
   if (points.length < 2) return null
   const byMonth = new Map(balances.map(b => [b.month, b.value]))

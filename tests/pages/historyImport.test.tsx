@@ -39,6 +39,8 @@ describe('Settings → Data → Import history', () => {
     expect(screen.getByRole('button', { name: 'Import' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Check' }))
     expect(await screen.findByText('Ready: months March 2031 – April 2031 (2), balances: 3, new accounts: 1, accounts that end: 1.')).toBeInTheDocument()
+    // the check wrote nothing: the month-close state is not read again
+    expect(calls.filter(c => c.method === 'GET' && c.url === '/api/month-close')).toHaveLength(1)
     fireEvent.click(screen.getByRole('button', { name: 'Import' }))
     await waitFor(() => expect(calls.some(c => c.method === 'POST' && c.url === '/api/month-close/history')).toBe(true))
     const sent = calls.find(c => c.method === 'POST' && c.url === '/api/month-close/history')!.body

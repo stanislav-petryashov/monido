@@ -39,7 +39,7 @@ function serve() {
 
 function snap(accounts: AccountValue[] = [checking, savings, pension], over: Partial<FinanceSnapshot> = {}): FinanceSnapshot {
   const base = makeSnapshot(over)
-  return { ...base, members: ['Robin', 'Noa'], capital: { ...base.capital!, accounts }, warnings: [], analysisMonths: undefined, capitalCoverage: [{ month: MONTH, assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }
+  return { ...base, members: ['Robin', 'Noa'], capital: { ...base.capital!, accounts }, warnings: [], capitalCoverage: [{ month: MONTH, assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }
 }
 const draw = async (snapshot = snap(), { hidden = false } = {}) => {
   const client = testClient()

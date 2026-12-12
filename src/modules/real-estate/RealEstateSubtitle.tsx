@@ -16,7 +16,7 @@ export function RealEstateSubtitle() {
   const { data } = useSnapshot()
   const capital = data?.capital
   if (!data || !capital || capital.realEstate.length === 0) return <Freshness />
-  const assetsKnown = data.capitalCoverage?.find(c => c.month === monthOf(capital.date))?.assetsKnown === true
+  const assetsKnown = data.capitalCoverage.find(c => c.month === monthOf(capital.date))?.assetsKnown === true
   const { total, sharePct } = propertyTotals(capital.realEstate.map(r => r.valueBase), assetsKnown ? capital.assets : null)
   const reason = total === null ? t('modules.real_estate.noConversion') : sharePct === null ? t('modules.real_estate.assetsIncomplete') : null
   return <>{t('modules.real_estate.subtitle', {

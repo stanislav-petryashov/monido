@@ -3,6 +3,7 @@
 import type { MonthEntries } from '../monthEntries'
 
 export const cashflowMonthEntries: MonthEntries = async (month, { db }) => {
-  const like = `${month}-%`
-  return (await db.prepare('SELECT 1 FROM flow_lines WHERE date LIKE ? UNION ALL SELECT 1 FROM category_spending WHERE date LIKE ? LIMIT 1').bind(like, like).first()) != null
+  // a range, not LIKE or substr(): the date index serves it
+  const [from, to] = [`${month}-01`, `${month}-31`]
+  return (await db.prepare('SELECT 1 FROM flow_lines WHERE date BETWEEN ? AND ? UNION ALL SELECT 1 FROM category_spending WHERE date BETWEEN ? AND ? LIMIT 1').bind(from, to, from, to).first()) != null
 }

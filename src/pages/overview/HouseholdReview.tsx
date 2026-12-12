@@ -21,7 +21,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { hidden } = usePrivacy()
   const [selected, setSelected] = useState<typeof views[number]>('capital')
   const [expanded, setExpanded] = useState(false)
-  const changes = snapshot.capitalChange ?? []
+  const changes = snapshot.capitalChange
   const change = changes.at(-1)
   const month = change?.month ?? snapshot.asOf.closedMonth
   if (!month) return null

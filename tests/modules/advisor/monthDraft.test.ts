@@ -152,6 +152,17 @@ describe('close_month', () => {
     guard.mockRestore()
   })
 
+  it('a constraint the database refuses the closing with is advisor.month_conflict, and nothing is closed', async () => {
+    const h = advisorHarness()
+    const month = await fill(h)
+    const stateHash = await hashOf(h)
+    const before = closedCount(h)
+    const guard = vi.spyOn(h.db, 'guardedBatch').mockRejectedValueOnce(new Error('UNIQUE constraint failed: closed_months.month'))
+    expect(await h.failure('close_month', { month, stateHash })).toEqual([409, { error: { code: 'advisor.month_conflict' } }])
+    expect(closedCount(h)).toBe(before)
+    guard.mockRestore()
+  })
+
   it('close and reopen cannot revive the previous approval', async () => {
     const h = advisorHarness()
     const month = await fill(h)

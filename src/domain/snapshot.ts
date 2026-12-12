@@ -263,13 +263,13 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const endpoint = latest ? monthOf(latest.date) : null
   // every closing of an account through the endpoint, oldest first: a name reused after a closing may be closed again
   const closures = new Map<string, string[]>()
-  for (const c of (rows.closures ?? []).filter(c => endpoint && c.closedMonth <= endpoint && closedSet.has(c.closedMonth)).sort((a, b) => a.closedMonth.localeCompare(b.closedMonth))) {
+  for (const c of rows.closures.filter(c => endpoint && c.closedMonth <= endpoint && closedSet.has(c.closedMonth)).sort((a, b) => a.closedMonth.localeCompare(b.closedMonth))) {
     const key = accountKey(c.name, c.member)
     closures.set(key, [...(closures.get(key) ?? []), c.closedMonth])
   }
   const observations = groupBy(rows.assets.filter(a => a.class !== 'real_estate' && a.class !== 'loan'), a => monthOf(a.date))
   const seen = new Map<string, { evidence: AccountLifecycleEvidence; class: ReturnType<typeof normalizeClass>; currency: string; closings: string[] }>()
-  const capitalCoverage: NonNullable<FinanceSnapshot['capitalCoverage']> = []
+  const capitalCoverage: FinanceSnapshot['capitalCoverage'] = []
   for (const month of [...closedSet].sort()) {
     for (const a of latestPerAccount(observations.get(month) ?? [])) {
       const key = accountKey(a.name, a.member)
@@ -312,7 +312,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const inflation = inflationOf(rows, rateAt, latest, yearAgo, capitalKnownIn, schedules)
   const analysisMonths = [...closedSet].sort().map(month => {
     const capital = historyByMonth.get(month) ?? null
-    const missing = missingCashflowWarnings(month, accountRowsByMonth, rows.closures ?? [])
+    const missing = missingCashflowWarnings(month, accountRowsByMonth, rows.closures)
     const flows = cfByMonth.get(month) ?? []
     const capitalKnown = coverageByMonth.get(month)?.capitalKnown === true
     const cashflowKnown = flows.length > 0 && !missing.some(w => w.code === 'missing_cashflow')
@@ -334,13 +334,13 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
       month, start: historyByMonth.get(shiftMonth(month, -1)) ?? null, end,
       startComplete: capitalKnownIn(shiftMonth(month, -1)), endComplete: capitalKnownIn(month),
       rateAt, base, flows: flows.length ? flows : null, schedules,
-      transfers: (rows.accountTransfers ?? []).filter(t => monthOf(t.date) === month),
+      transfers: rows.accountTransfers.filter(t => monthOf(t.date) === month),
     })
   })
 
   const flowExtras = monthFlowExtras({
     months: [...closedSet].sort().filter(month => cfByMonth.has(month)), cashflow: cfRows, schedules, loans: rows.loans,
-    transfers: rows.accountTransfers ?? [], rateAt, base,
+    transfers: rows.accountTransfers, rateAt, base,
   })
 
   // The emergency fund month by month, as the health list counts it; the milestones also need flows in the month and 3 months of them
@@ -372,7 +372,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   if (trackFlows && !rows.cashflow.length) warn({ code: 'empty_data', params: { context: 'cashflow' } })
   if (outside.length) warn(openMonthWarning(outside))
   for (const a of (endpoint && coverageByMonth.get(endpoint)?.missingAccounts) || []) warn(missingBalanceWarning(a.name, a.member, endpoint!))
-  for (const w of missingCashflowWarnings(closed, accountRowsByMonth, rows.closures ?? [])) warn(w)
+  for (const w of missingCashflowWarnings(closed, accountRowsByMonth, rows.closures)) warn(w)
   if (latest && !yearAgo) warn({ code: 'short_history' })
   // the inflation currency without a rate at either end: real growth is unknown, said like any rateless amount (rule 1)
   if (inflation && latest && yearAgo && [latest, yearAgo].some(c => convert(1, 'USD', inflation.currency, rateAt(c.date)) === null)) {
@@ -425,7 +425,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     accountLifecycle,
     capitalCoverage,
     previousCapital: prev,
-    capitalBack: latest ? { quarter: back(3), year: yearAgo, all: history[0] !== latest ? history[0] : null } : undefined,
+    capitalBack: latest ? { quarter: back(3), year: yearAgo, all: history[0] !== latest ? history[0] : null } : {},
     capitalChange,
     flowExtras,
     fundHistory,
@@ -435,7 +435,6 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     cashflow: {
       closedMonth: closedTotals, rows: cfRows, avg3m, avg12m,
       savingsRatePct: rounded(closedTotals && savingsRate(closedTotals.income, closedTotals.expense)),
-      emergencyMonths: rounded(latest && fundExpense !== null && latestCoverage.liquidKnown ? emergencyMonths(latest.liquid, fundExpense) : null),
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },

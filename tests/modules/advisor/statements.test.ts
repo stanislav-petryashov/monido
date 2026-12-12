@@ -718,8 +718,8 @@ describe('commit_statement', () => {
     let reads = 0
     let afterOtherSave = ''
     const read = vi.spyOn(t.h.db, 'prepare').mockImplementation(sql => {
-      if (sql.startsWith('SELECT payload, updated_at FROM month_drafts') && ++reads === 3) {
-        // Initial monthView and its spending read are complete; buildSaveDraft now reads a newer revision.
+      if (sql.startsWith('SELECT payload, updated_at FROM month_drafts') && ++reads === 2) {
+        // The initial monthView read the draft once; buildSaveDraft now reads a newer revision.
         const stored = JSON.parse(payloadOf(t.h)[0]) as { rows: DraftRow[] }
         stored.rows = stored.rows.map(row => row.name === ANNIKA.name ? { ...row, balance: 777 } : row)
         t.h.db.sqlite.prepare('UPDATE month_drafts SET payload = ? WHERE month = ?').run(JSON.stringify(stored), t.month)

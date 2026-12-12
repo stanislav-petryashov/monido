@@ -72,11 +72,11 @@ export function Assets() {
   })
   // one total for the headline and the map's shares
   const total = changes ? changes.endTotal : capital?.assets ?? null
-  const coverage = capital ? snapshot.capitalCoverage?.find(c => c.month === monthOf(capital.date)) : undefined
+  const coverage = capital ? snapshot.capitalCoverage.find(c => c.month === monthOf(capital.date)) : undefined
   const scopeKnown = !!coverage
   const totalKnown = changes ? changes.endComplete : coverage?.assetsKnown === true
   const figure = total === null || !totalKnown ? '—' : fmt(total)
-  const changeScopeKnown = coverage?.assetsKnown === true && (!changes || snapshot.capitalCoverage?.find(c => c.month === changes.startMonth)?.assetsKnown === true)
+  const changeScopeKnown = coverage?.assetsKnown === true && (!changes || snapshot.capitalCoverage.find(c => c.month === changes.startMonth)?.assetsKnown === true)
   const historyView = assetHistoryView(snapshot)
   const holdings = capital ? changes?.holdings ?? currentHoldings(capital, snapshot) : []
   const overLabel = !changes ? '' : period === 'all' ? t('common.overAll', { month: fmtMonthYear(changes.startMonth) }) : t(OVER[period])

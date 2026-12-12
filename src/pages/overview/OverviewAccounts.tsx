@@ -75,7 +75,7 @@ export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: Financ
   const range = capitalPresetRange(snapshot.history, preset)
   const months: string[] = []
   if (range) for (let m = range.from; m <= range.to; m = shiftMonth(m, 1)) months.push(m)
-  const history = useMemo(() => new Map(snapshot.balanceHistory?.map(point => [point.month, {
+  const history = useMemo(() => new Map(snapshot.balanceHistory.map(point => [point.month, {
     accounts: new Map(point.accounts.map(r => [accountKey(r.name, r.member), r.valueBase])),
     loans: new Map(point.loans.map(r => [accountKey(r.name, r.member), r.balanceBase])),
   }])), [snapshot.balanceHistory])

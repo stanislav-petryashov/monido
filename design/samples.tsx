@@ -141,8 +141,8 @@ export function CloseOwnerGroupSample() {
 export function HistorySample({ window }: Pick<ComponentProps<typeof WindowChart>, 'window'>) {
   const compact = useMedia(PHONE)
   const { fmt, fmtCompact } = useDashboard()
-  return <WindowChart window={window} compact={compact} label="Net worth history"
-    fmtCompact={fmtCompact} value={fmt(window.points[window.index].netWorth)} />
+  return <WindowChart window={window} compact={compact} label="Assets history" field="assets"
+    fmtCompact={fmtCompact} value={fmt(window.points[window.index].assets)} />
 }
 
 export function NavigationSample() {

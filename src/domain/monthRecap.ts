@@ -18,10 +18,10 @@ export function monthRecap(s: FinanceSnapshot, month: string): MonthRecap {
   const partial = partialCapitalMonths(s)
   const capital = (m: string) => (partial.has(m) ? undefined : s.history.find(p => monthOf(p.date) === m))
   const change = (m: string) => {
-    const c = s.capitalChange?.find(x => x.month === m)
+    const c = s.capitalChange.find(x => x.month === m)
     return c && isMonthChange(c) && c.form === 'tracked' ? c : null
   }
-  const fund = (m: string) => s.fundHistory?.find(f => f.month === m)?.months ?? null
+  const fund = (m: string) => s.fundHistory.find(f => f.month === m)?.months ?? null
   const row = (key: RecapRowKey, of: (m: string) => number | null | undefined): RecapRow => {
     const now = of(month) ?? null
     const diff = (m: string) => { const then = of(m); return now === null || then == null ? null : round2(now - then) }
@@ -30,7 +30,7 @@ export function monthRecap(s: FinanceSnapshot, month: string): MonthRecap {
   const flowRows = s.trackFlows ? [row('added', m => { const c = change(m); return c && addedOf(c) }), row('markets', m => { const c = change(m); return c && marketsOf(c) })] : []
   const rows = [row('netWorth', m => capital(m)?.netWorth), ...flowRows, row('fund', fund), row('debt', m => capital(m)?.liabilities)]
 
-  const mark = s.milestones?.find(x => x.month === month && x.kind === 'netWorthMark') ?? s.markCrossings?.find(x => x.month === month)
+  const mark = s.milestones.find(x => x.month === month && x.kind === 'netWorthMark') ?? s.markCrossings.find(x => x.month === month)
   const now = capital(month)?.netWorth
   const earlier = s.history.filter(p => monthOf(p.date) < month && !partial.has(monthOf(p.date)))
   const highest = now !== undefined && earlier.length > 0 && earlier.every(p => p.netWorth <= now)
