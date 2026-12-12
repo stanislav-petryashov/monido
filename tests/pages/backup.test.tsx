@@ -117,8 +117,6 @@ describe('Backup page', () => {
     const link = screen.getByRole('link', { name: 'How to restore' })
     expect(link).toHaveAttribute('href', RESTORE_DOCS_URL)
     expect(RESTORE_DOCS_URL).toMatch(/^https:\/\/github\.com\/.+\/blob\/master\/docs\/deploy-docker\.md#backup-and-restore$/)
-    // a real repository, not the placeholder: users of the published image open this link (built from parts for set-repo's coverage check)
-    expect(RESTORE_DOCS_URL).not.toContain(['OWNER', 'REPO'].join('/'))
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
   })

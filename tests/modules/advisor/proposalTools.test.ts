@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { familyT } from '../../../src/server/bot/texts'
 import type { Evaluation } from '../../../src/domain/advisorImpact'
 import type { AuthMode } from '../../../src/domain/api'
@@ -11,6 +11,7 @@ import { ADVISOR_TOOLS, callTool, toolInfo, type ToolContext } from '../../../sr
 import { actorOfUser } from '../../../src/server/auth'
 import type { Actor } from '../../../src/server/http'
 import { type TestDb } from '../../helpers/db'
+import { fakeTelegram } from '../../helpers/telegram'
 import { CREDIT, councilFamily, type CouncilMember } from '../../helpers/council'
 import { ru } from '../../helpers/i18n'
 
@@ -25,26 +26,10 @@ type ProposalOut = { id: number; status: string; type: string; current: VersionO
 
 // every test's deliveries go to a fake Telegram, never the network
 let tg: ReturnType<typeof fakeTelegram>
-beforeEach(() => { tg = fakeTelegram() })
+beforeEach(() => { tg = fakeTelegram({ stub: true }) })
 afterEach(async () => {
   await deliveries.flush()
 })
-
-/** Telegram that answers every call with success and remembers the chats it was sent to and the texts sent there. */
-function fakeTelegram() {
-  const chats: string[] = []
-  const texts: { chat: string; text: string }[] = []
-  let nextId = 500
-  const fetchImpl = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = String(input)
-    const body = JSON.parse(String(init?.body)) as Record<string, unknown>
-    chats.push(String(body.chat_id))
-    if (typeof body.text === 'string') texts.push({ chat: String(body.chat_id), text: body.text })
-    return new Response(JSON.stringify({ ok: true, result: url.endsWith('/sendMessage') ? { message_id: nextId++ } : true }))
-  })
-  vi.stubGlobal('fetch', fetchImpl)
-  return { chats, texts }
-}
 
 /** The council family (helpers/council.ts): Ryan, Annika and Mila vote; the tools are called as one of them. */
 function setup() {
@@ -121,7 +106,7 @@ describe('preview_proposal and propose_to_family', () => {
 
     // the tool answers without waiting for Telegram; the delivery runs right after it
     await deliveries.flush()
-    expect(tg.chats.sort()).toEqual(['101', '102', '103'])
+    expect(tg.calls.map(c => c.chat).sort()).toEqual(['101', '102', '103'])
     // a draft is sent once
     await expect(t.call('Ryan', 'propose_to_family', { draftId })).rejects.toMatchObject({ status: 404, code: 'advisor.draft_not_found' })
     expect(count(t.db, 'proposals')).toBe(1)
@@ -150,12 +135,12 @@ describe('preview_proposal and propose_to_family', () => {
     for (const table of ['proposals', 'proposal_versions', 'proposal_votes', 'proposal_messages']) expect(count(t.db, table)).toBe(0)
     expect(count(t.db, 'change_log')).toBe(journalBefore)
     await deliveries.flush()
-    expect(tg.chats).toEqual([])
+    expect(tg.calls).toEqual([])
 
     // the card the voters get is the previewed one
     await t.call('Ryan', 'propose_to_family', { draftId: out.draftId })
     await deliveries.flush()
-    expect(tg.texts.filter(m => m.chat === '102').map(m => m.text)).toEqual([text])
+    expect(tg.to('102').map(c => c.body.text)).toEqual([text])
     expect((await familyT(t.db)).lang).toBe('ru-RU')
   })
 
@@ -448,7 +433,7 @@ describe('the preview: its figures, a new goal\'s card, a send after midnight, a
     expect(out.card.text).toMatch(/^Piano: (by |not reachable)/m)
     await t.call('Ryan', 'propose_to_family', { draftId: out.draftId })
     await deliveries.flush()
-    expect(tg.texts.filter(m => m.chat === '102').map(m => m.text)).toEqual([out.card.text])
+    expect(tg.to('102').map(c => c.body.text)).toEqual([out.card.text])
   })
 
   it('a new goal\'s name with a figure is invalid_param name in the preview; evaluate_goal still weighs it', async () => {
@@ -472,7 +457,7 @@ describe('the preview: its figures, a new goal\'s card, a send after midnight, a
     expect(proposal.current.evaluation).toEqual(evaluation)
     expect(proposal.deadlineAt).toBe(deadlineAfter(before, 14))
     await deliveries.flush()
-    expect(tg.texts.filter(m => m.chat === '102').map(m => m.text)).toEqual([out.card.text])
+    expect(tg.to('102').map(c => c.body.text)).toEqual([out.card.text])
   })
 
   it('a draft whose voters or language changed since the preview is stale: the card would not be the one shown', async () => {

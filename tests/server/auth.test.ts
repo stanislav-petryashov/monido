@@ -1,4 +1,4 @@
-import { loadTestAuthRuntime } from '../helpers/auth'
+import { loadTestAuthRuntime, signInTelegram as signIn } from '../helpers/auth'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -426,14 +426,6 @@ describe('telegram mode', () => {
     const res = await app.request('/api/auth/telegram', { method: 'POST' })
     const { link } = await res.json() as { link: string }
     return { res, link, login: setCookieNamed(res, 'login').split(';')[0], code: /login_(.+)$/.exec(link)![1] }
-  }
-
-  /** The whole flow: start, the bot confirms for the user, the browser takes the session; returns the session cookie */
-  async function signIn(app: Pick<Hono, 'request'>, logins: LoginAttempts, userId: number): Promise<string> {
-    const { login, code } = await start(app)
-    expect(logins.approve(code, userId)).toBe(true)
-    const done = await app.request('/api/auth/telegram', { headers: { Cookie: login } })
-    return setCookieNamed(done, 'session').split(';')[0]
   }
 
   it('one address cannot fill the attempts store: its sixth live start is refused, the first still completes', async () => {

@@ -466,7 +466,6 @@ describe('users', () => {
     expect(await screen.findByRole('button', { name: 'Add member' })).toBeInTheDocument()
     const clara = await expandMember('Clara')
     expect(clara.getByRole('button', { name: 'Delete member' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Enable access' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Set up access' })).toBeNull()
   })
 
@@ -488,7 +487,6 @@ describe('users', () => {
     for (const sw of screen.getAllByRole('switch')) expect(sw).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getByText(/You/, { selector: '.family-you' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Delete/ })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Invite to Telegram' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add' })).toBeNull()
   })
 

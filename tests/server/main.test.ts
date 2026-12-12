@@ -7,6 +7,7 @@ import { ConfigError } from '../../src/server/config'
 import { startServer } from '../../src/server/main'
 import { initializeSchema } from '../../src/server/schema'
 import { withTempDirs } from '../helpers/tmp'
+import { cookieNamed } from '../helpers/auth'
 
 // registered before the afterEach below, so it runs after it: the server stops before its folder goes
 const tempDir = withTempDirs('ffd-main-')
@@ -177,7 +178,7 @@ describe('main', () => {
     expect(lines).toContainEqual(expect.objectContaining({ event_name: 'monido.server.listening', attributes: { 'server.address': '127.0.0.1', 'server.port': server.port } }))
     const done = await fetch(`${base}/api/auth/bootstrap`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"mode":"password","password":"a long family password"}' })
     expect(done.status).toBe(200)
-    const cookie = done.headers.getSetCookie().find(line => line.startsWith('session='))!.split(';')[0]
+    const cookie = cookieNamed(done, 'session')
     expect((await fetch(`${base}/api/settings`, { headers: { Cookie: cookie } })).status).toBe(200)
   })
 
@@ -187,7 +188,7 @@ describe('main', () => {
     stop = server.stop
     const base = `http://127.0.0.1:${server.port}`
     const login = await fetch(`${base}/api/auth/bootstrap`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"mode":"password","password":"correct horse"}' })
-    const cookie = login.headers.getSetCookie().find(line => line.startsWith('session='))!.split(';')[0]
+    const cookie = cookieNamed(login, 'session')
     expect(tg.asked()).toEqual([])
     const saved = await fetch(`${base}/api/auth-settings/bot-token`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: '{"token":"123:saved\\n"}',
@@ -264,7 +265,7 @@ describe('main', () => {
       return res
     })
     const code = /login_(.+)$/.exec((await started.json() as { link: string }).link)![1]
-    const login = started.headers.getSetCookie().find(line => line.startsWith('login='))!.split(';')[0]
+    const login = cookieNamed(started, 'login')
     const poll = () => fetch(`${base}/api/auth/telegram`, { headers: { Cookie: login } })
 
     const anna = { id: 42, first_name: 'Anna' }
@@ -277,7 +278,7 @@ describe('main', () => {
     await vi.waitFor(() => expect(tg.calls.some(c => c.method === 'editMessageText')).toBe(true))
     const done = await poll()
     expect(await done.json()).toEqual({ status: 'done' })
-    const session = done.headers.getSetCookie().find(line => line.startsWith('session='))!.split(';')[0]
+    const session = cookieNamed(done, 'session')
     const auth = await (await fetch(`${base}/api/auth`, { headers: { Cookie: session } })).json() as { authenticated: boolean; me: { name: string } }
     expect(auth).toMatchObject({ authenticated: true, me: { name: 'Anna' } })
   })

@@ -9,7 +9,7 @@ import type { Actor } from '../../src/server/http'
 import { writeFamily } from '../../src/server/demo/writeFamily'
 import { createLoginAttempts } from '../../src/server/loginAttempts'
 import { getSnapshot } from '../../src/server/snapshot'
-import { createTestDb, testConfig, type TestDb } from '../helpers/db'
+import { createTestDb, setting, tables, testConfig, type TestDb } from '../helpers/db'
 import { heldBody } from '../helpers/heldBody'
 
 const PASSWORD = 'a long family password'
@@ -18,16 +18,10 @@ const TOKEN = '123456:AAbb_cc-DD'
 const FAMILY_ACTOR: Actor = { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
 
 /** The ordinary tables of the live database, SQLite's own left out. */
-const tables = (db: TestDb) => db.sqlite.prepare('PRAGMA main.table_list').all()
-  .filter(r => r.type === 'table' && !/^sqlite_/.test(String(r.name))).map(r => String(r.name)).sort()
-
 const rows = (db: TestDb, table: string) => db.sqlite.prepare(`SELECT rowid AS _rowid, * FROM "${table}" ORDER BY rowid`).all()
 
 /** Every table's rows, to compare before and after. */
 const everything = (db: TestDb) => Object.fromEntries(tables(db).map(t => [t, rows(db, t)]))
-
-const setting = (db: TestDb, key: string) =>
-  (db.sqlite.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as { value: string } | undefined)?.value
 
 const count = (db: TestDb, sql: string) => Number((db.sqlite.prepare(sql).get() as { n: number }).n)
 

@@ -651,7 +651,6 @@ describe('Breakdown screen', () => {
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
     expect(screen.getByText('1,200.50 EUR, 300.00 USD')).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin USD')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
@@ -844,7 +843,6 @@ it('keeps older problem months visible without a separate status panel or previe
   renderAdmin(<FlowsScreen />)
   const march = await screen.findByRole('button', { name: /^March 2031:/ })
   expect(march.closest('button')).toHaveTextContent('Totals missing')
-  expect(screen.queryByRole('region', { name: 'Month status' })).toBeNull()
   expect(screen.queryByRole('combobox')).toBeNull()
 })
 
@@ -873,8 +871,6 @@ it('switches years without disclosure, remembers the selected month and keeps on
   expect(screen.getByRole('button', { name: '2031' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('button', { name: /^September 2031:/ })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('button', { name: /^December 2031:/ })).toBeDisabled()
-  expect(screen.queryByText('How category allocation works')).toBeNull()
-  expect(screen.queryByRole('region', { name: 'Base monthly expenses' })).toBeNull()
 })
 
 

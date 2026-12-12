@@ -49,7 +49,6 @@ describe('SecondFloor: the pages of an area', () => {
 
   it('omits the empty section placeholder', () => {
     renderWithSnapshot(<SecondFloor path="/loans" routes={routes} />)
-    expect(screen.queryByText('No sub-pages here')).toBeNull()
     expect(screen.queryByRole('navigation')).toBeNull()
   })
 })

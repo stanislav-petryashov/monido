@@ -129,7 +129,7 @@ Translations are managed on [Weblate](https://hosted.weblate.org/engage/monido/)
 - [Finance rules](docs/finance-rules.md): how each metric is calculated and judged.
 - [Database schema](docs/schema.md): the current tables and compatibility rules.
 - [Design system](docs/design-system.md): tokens, components and rules for the interface.
-- [Maintaining](docs/maintaining.md): the first public release and cutting a release.
+- [Maintaining](docs/maintaining.md): cutting a release and the repository's settings.
 
 ## Contributing
 

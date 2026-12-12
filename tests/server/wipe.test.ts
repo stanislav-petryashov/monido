@@ -5,7 +5,7 @@ import type { Actor } from '../../src/server/http'
 import { writeFamily } from '../../src/server/demo/writeFamily'
 import { getSnapshot } from '../../src/server/snapshot'
 import { WIPE_KEEP, wipeFamilyData } from '../../src/server/wipe'
-import { createTestDb, testConfig, type TestDb } from '../helpers/db'
+import { createTestDb, tables, testConfig, type TestDb } from '../helpers/db'
 import { authFor } from '../helpers/auth'
 import { FAMILY_PASSWORD, familyCookie, withCookie } from '../helpers/session'
 
@@ -13,9 +13,6 @@ const NOW = new Date('2031-10-19T10:00:00Z')
 const ACTOR: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
 
 /** The ordinary tables of the live database, SQLite's own left out. */
-const tables = (db: TestDb) => db.sqlite.prepare('PRAGMA main.table_list').all()
-  .filter(r => r.type === 'table' && !/^sqlite_/.test(String(r.name))).map(r => String(r.name)).sort()
-
 const rows = (db: TestDb, table: string) => db.sqlite.prepare(`SELECT rowid AS _rowid, * FROM "${table}" ORDER BY rowid`).all()
 
 /** Every table's rows, to compare before and after. */

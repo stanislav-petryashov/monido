@@ -1,5 +1,4 @@
 // The published repository's slug: one place for the registry check (server) and the package link (client).
-// scripts/set-repo.mjs lists this file, so a fork rewrites it.
 const REPO_SLUG = 'stanislav-petryashov/monido'
 
 /** The image name on ghcr.io: always lowercase. */

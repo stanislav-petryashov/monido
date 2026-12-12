@@ -17,7 +17,6 @@ import { useBackupDownload } from '../admin/useBackupDownload'
 
 /**
  * The restore section of the deployment guide, in the published repository (the one the image is built from).
- * A fork runs scripts/set-repo.mjs, which lists this file, to point it at its own slug.
  * @public
  */
 export const RESTORE_DOCS_URL = 'https://github.com/stanislav-petryashov/monido/blob/master/docs/deploy-docker.md#backup-and-restore'

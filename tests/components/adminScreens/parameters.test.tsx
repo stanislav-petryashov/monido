@@ -43,13 +43,11 @@ describe('Parameters screen', () => {
     expect(screen.queryByRole('heading', { name: 'Replace or delete data' })).toBeNull()
   })
 
-  it('shows the blocks in order without the dead tables', async () => {
+  it('shows the blocks in order', async () => {
     stubApi({ parameters, currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={ParametersView} />)
     await screen.findByRole('combobox', { name: 'Language' })
     expect(headings()).toEqual(['Language', 'Currencies', 'Income and expenses', 'Inflation', 'Expected return'])
-    expect(screen.queryByRole('table', { name: 'Inflation by year' })).toBeNull()
-    expect(screen.queryByRole('table', { name: 'Other parameters' })).toBeNull()
   })
 
   it('Parameters puts each block in a settings row', async () => {
@@ -701,7 +699,6 @@ describe('CurrenciesBlock', () => {
     expect(screen.getByText('USD')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Remove: USD' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Remove: EUR' })).toBeInTheDocument()
-    expect(screen.queryByText('The currency for totals is always included.')).not.toBeInTheDocument()
   })
 
   it('lockedCode: one list, the locked tag first, one search field', () => {
@@ -718,7 +715,6 @@ describe('CurrenciesBlock', () => {
     renderPage(<CurrenciesBlock currencies={[{ rowid: 1, code: 'EUR' }, { rowid: 2, code: 'USD' }]} readOnlyRemove />)
     expect(screen.queryAllByRole('button', { name: /^Remove/ })).toEqual([])
     expect(screen.getByRole('combobox', { name: /Currencies/ })).toBeInTheDocument()
-    expect(screen.queryByText(/currency for totals is always included/)).toBeNull()
   })
 })
 

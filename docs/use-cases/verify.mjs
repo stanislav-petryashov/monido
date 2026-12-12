@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
-import { chromium } from 'playwright-core'
+import { chromium } from '@playwright/test'
 import { startServer } from '../../src/server/main.ts'
 import { openDatabase } from '../../src/server/db.ts'
 import { initializeSchema } from '../../src/server/schema.ts'
@@ -159,7 +159,7 @@ try {
         await page.getByRole('button',{name:'Available at once',exact:true}).click()
         await page.getByRole('textbox',{name:'Cushion (RUB)',exact:true}).fill('900000')
         await page.getByRole('button',{name:new RegExp('^Confirm '+new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(new Date(last+'-01'))+'$')}).click()
-        await page.getByText('6 mo of expenses · goal 6 mo',{exact:true}).waitFor()
+        await page.getByText('6 mo of expenses, goal 6 mo',{exact:true}).waitFor()
         result.checks.push({name:'Reserve confirmed through browser and shows six months',status:'PASS'})
         await shot('/available-money','confirmed')
         await check('Reserve confirmation persists on server',async()=>{const a=await api('/api/availability');assert.equal(a.assessments[0].reserve,900000)})

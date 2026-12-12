@@ -8,7 +8,7 @@ import { createApp } from '../../../src/server/app'
 import { createLoginAttempts, type LoginAttempts } from '../../../src/server/loginAttempts'
 import { testConfig, type TestDb } from '../../helpers/db'
 import { addMember, COUNCIL_CHATS, councilFamily, CREDIT } from '../../helpers/council'
-import { authFor } from '../../helpers/auth'
+import { authFor, cookieNamed, signInTelegram } from '../../helpers/auth'
 import { fakeTelegram as telegramRecorder } from '../../helpers/telegram'
 
 // The site's council routes through createApp with a signed-in Telegram session: the list, votes with a comment, a
@@ -52,12 +52,7 @@ function client(db: TestDb, app: Pick<Hono, 'request'>, logins: LoginAttempts) {
   async function session(member: Member): Promise<string> {
     const known = sessions.get(member)
     if (known) return known
-    const start = await app.request('/api/auth/telegram', { method: 'POST' })
-    const { link } = await start.json() as { link: string }
-    const login = start.headers.getSetCookie().find(l => l.startsWith('login='))!.split(';')[0]
-    expect(logins.approve(/login_(.+)$/.exec(link)![1], idOf(member))).toBe(true)
-    const done = await app.request('/api/auth/telegram', { headers: { Cookie: login } })
-    const cookie = done.headers.getSetCookie().find(l => l.startsWith('session='))!.split(';')[0]
+    const cookie = await signInTelegram(app, logins, idOf(member))
     sessions.set(member, cookie)
     return cookie
   }
@@ -123,7 +118,7 @@ describe('GET /api/advisor/proposals', () => {
     // the same database behind a family password: no council, so nothing is listed and nothing can be written
     const app = createApp({ db: t.db, config: testConfig({ password: PASSWORD }, 'test-secret'), auth: authFor(testConfig({ password: PASSWORD }, 'test-secret')), ratesOnline: false })
     const login = await app.request('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: PASSWORD }) })
-    const Cookie = login.headers.getSetCookie().find(l => l.startsWith('session='))!.split(';')[0]
+    const Cookie = cookieNamed(login, 'session')
     const list = await app.request('/api/advisor/proposals', { headers: { Cookie } })
     expect(list.status).toBe(200)
     expect(await list.json()).toEqual({ available: false, proposals: [], settings: { decideDays: 14, remindDays: 3 }, canCreateGoal: true })

@@ -95,10 +95,4 @@ describe('Proposal settings', () => {
     await waitFor(() => expect(vi.mocked(globalThis.fetch).mock.calls.some(([url]) => url === '/api/advisor/proposals')).toBe(true))
     await waitFor(() => expect(container).toBeEmptyDOMElement())
   })
-
-  it('leaves the base monthly expenses to Settings → General', async () => {
-    stubCouncil(pageOf([]), { spending: SPENDING })
-    renderAdmin(<CouncilSettings />)
-    await section()
-  })
 })

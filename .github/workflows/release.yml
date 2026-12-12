@@ -1,7 +1,7 @@
 name: release
 # A GitHub release for a vX.Y.Z tag, its text from scripts/release-notes.mjs (the CHANGELOG
 # section, else the commits since the previous tag). The docker workflow calls it after the tag's image is
-# published; run it by hand for an existing tag that has no release yet. 0.x versions are marked as pre-releases.
+# published; run it by hand for an existing tag that has no release yet.
 # An existing release gets its notes refreshed, so a re-run after editing CHANGELOG.md updates the text.
 # Then mcp-registry publishes server.json at the tag's version to the official MCP Registry.
 on:
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag, for example v0.9.0
+        description: Existing tag, for example v1.9.0
         type: string
         required: true
 permissions: {}
@@ -43,9 +43,7 @@ jobs:
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release edit "$TAG" --notes-file notes.md
           else
-            pre=""
-            case "$TAG" in v0.*) pre="--prerelease" ;; esac
-            gh release create "$TAG" --verify-tag --title "Monido ${TAG#v}" --notes-file notes.md $pre
+            gh release create "$TAG" --verify-tag --title "Monido ${TAG#v}" --notes-file notes.md
           fi
   mcp-registry:
     # Monido's card in the official MCP Registry (server.json), at the tag's version; GitHub OIDC proves the

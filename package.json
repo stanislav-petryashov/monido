@@ -93,7 +93,6 @@
     "jose": "^6.2.19",
     "jsdom": "^31.0.1",
     "knip": "^6.51.0",
-    "playwright-core": "^1.65.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.74.0",
