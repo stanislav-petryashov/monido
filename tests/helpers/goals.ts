@@ -1,6 +1,6 @@
 // The demo family's goals on 12.11.2026 (the mock-up's figures): the snapshot the Goals page tests draw, its plan and
 // forecast computed by the domain itself
-import { allocateGoals, unknownSavingsPlan } from '../../src/domain/goals'
+import { ANNUAL_RETURN, allocateGoals, unknownSavingsPlan } from '../../src/domain/goals'
 import { fireSummary } from '../../src/domain/snapshot'
 import type { CashflowRowBase, FinanceSnapshot, GoalRow } from '../../src/domain/types'
 import { makeSnapshot } from './snapshot'
@@ -26,7 +26,7 @@ const row = ([month, net]: [string, number]): CashflowRowBase =>
 export function goalsSnapshot({ track = true, goals = DEMO_GOALS, saving = DEMO_SAVING }: { track?: boolean; goals?: GoalRow[]; saving?: number } = {}): FinanceSnapshot {
   const base = makeSnapshot()
   const inUsd = goals.filter(g => g.currency === 'USD')
-  const plan = allocateGoals(goals, saving, GOALS_TODAY, {}, 'USD')
+  const plan = allocateGoals(goals, saving, GOALS_TODAY, {}, 'USD', undefined, ANNUAL_RETURN)
   const fire = fireSummary(inUsd, {}, 'USD', track ? saving : null, GOALS_TODAY, [])
   return makeSnapshot({
     trackFlows: track,

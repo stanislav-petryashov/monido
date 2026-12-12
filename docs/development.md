@@ -83,7 +83,7 @@ What the tests cover:
 
 Every test fails on an uncaught page error or a console error (the `errors` fixture in `tests/e2e/fixtures.ts`). The 401 of a refused sign-in is expected and removed by the test that provokes it (`dropUnauthorized`).
 
-The `e2e` workflow (`.github/workflows/e2e.yml`) runs them on every pull request and on demand; on failure it uploads the HTML report and the traces of the failed tests as the `e2e-report` artifact (open a trace with `npx playwright show-trace <trace.zip>`). Locally they land in `playwright-report/` and `test-results/`, both gitignored.
+The `e2e` workflow (`.github/workflows/e2e.yml`) runs them on every pull request, on every push to `master` (called by `docker.yml` before the image is published) and on demand; on failure it uploads the HTML report and the traces of the failed tests as the `e2e-report` artifact (open a trace with `npx playwright show-trace <trace.zip>`). Locally they land in `playwright-report/` and `test-results/`, both gitignored.
 
 ## The Telegram stand
 

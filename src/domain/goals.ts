@@ -61,7 +61,7 @@ const REACHED_TOLERANCE = 1e-9
  */
 export function allocateGoals(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn = ANNUAL_RETURN,
+  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn: number,
 ): GoalsPlan {
   const { plans, sim, pool } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn)
   const thisMonth = monthOf(isoDate(today))
@@ -138,7 +138,7 @@ const MEET_STEPS = 50
  * deadline: all it still needs), which always makes it. Null — it is on track or done already, it is not in the plan (no
  * rate), the savings are unknown, or even that bound does not make it (a goal past its deadline is late whatever is saved).
  */
-export function savingToMeet(goals: GoalRow[], goalId: string, saving: number | null, today: Date, rates: Rates, base: string, fireReturn = ANNUAL_RETURN): number | null {
+export function savingToMeet(goals: GoalRow[], goalId: string, saving: number | null, today: Date, rates: Rates, base: string, fireReturn: number): number | null {
   if (saving === null) return null
   const statusAt = (s: number) => allocateGoals(goals, s, today, rates, base, undefined, fireReturn).allocations.find(a => a.goal.id === goalId)?.status
   const plan = allocateGoals(goals, saving, today, rates, base, undefined, fireReturn)
@@ -182,7 +182,7 @@ const SHARE_CENT = 0.005
  */
 export function firstShare(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number }, goalId: string, fireReturn = ANNUAL_RETURN,
+  cut: { perMonthBase: number; months: number }, goalId: string, fireReturn: number,
 ): { month: string; perMonthBase: number } | null {
   const { sim } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn)
   const s = sim.find(x => x.b.g.id === goalId)
@@ -193,7 +193,7 @@ export function firstShare(
 /** The month-by-month run behind allocateGoals and firstShare: the goals in funding order and what each got. */
 function simulate(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number }, fireReturn = ANNUAL_RETURN,
+  cut: { perMonthBase: number; months: number }, fireReturn: number,
 ) {
   const fireId = goals.find(isFireGoal)?.id
   const growth = 1 + fireReturn / 12
@@ -345,21 +345,22 @@ export type PlanPreview = { noRate: true } | {
 /**
  * The plan with a draft goal (one being edited replaces its stored row by `draft.id`; a new one is added), run as the
  * advisor runs it: on base amounts with `{}` rates. `goals` are already in `base` (goalsInBase); the draft is converted
- * with `rates`. `saving` null — unknown: only the need and the place in the plan.
+ * with `rates`. `saving` null — unknown: only the need and the place in the plan. `fireReturn` is the family's expected
+ * return, as on the page.
  */
-export function planPreview(goals: GoalRow[], draft: GoalRow, saving: number | null, today: Date, rates: Rates, base: string): PlanPreview {
+export function planPreview(goals: GoalRow[], draft: GoalRow, saving: number | null, today: Date, rates: Rates, base: string, fireReturn: number): PlanPreview {
   const target = convert(draft.target, draft.currency, base, rates)
   const current = convert(draft.current, draft.currency, base, rates)
   if (target === null || current === null) return { noRate: true }
   const inBase: GoalRow = { ...draft, target, current, currency: base }
   const others = goals.filter(g => g.id !== draft.id)
   const withDraft = [...others, inBase]
-  const after = allocateGoals(withDraft, Math.max(0, saving ?? 0), today, {}, base)
+  const after = allocateGoals(withDraft, Math.max(0, saving ?? 0), today, {}, base, undefined, fireReturn)
   const at = after.allocations.findIndex(a => a.goal.id === draft.id)
   // allocateGoals drops only a goal without a rate, and the draft is already in base: the plan holds it
   const a = after.allocations[at]!
   if (saving === null) return { noRate: false, need: a.requiredMonthlyBase, order: at + 1, plan: null }
-  const before = allocateGoals(goals, Math.max(0, saving), today, {}, base)
+  const before = allocateGoals(goals, Math.max(0, saving), today, {}, base, undefined, fireReturn)
   const thisMonth = monthOf(isoDate(today))
   const shifted = new Set(goalShifts(before, after, null, draft.id).map(s => s.goalId))
   const moves = after.allocations.flatMap((x): PreviewMove[] => {

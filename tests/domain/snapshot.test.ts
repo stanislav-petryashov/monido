@@ -879,3 +879,15 @@ it('an inflation currency without a rate leaves real growth unknown and says so;
   expect(rated.inflation?.netWorthNow).not.toBeNull()
   expect(rated.warnings.filter(w => w.code === 'fx_unknown_currency')).toEqual([])
 })
+
+it('a loan whose last row keeps the cents of a rounded payment is repaid: no debt, no rate, the payoff milestone', () => {
+  const loan = loanRow({ name: 'Flat', principal: 1000000, rate: 12, term_months: 120, issue_date: '2021-01-15', payment_day: 15, currency: 'USD', member: 'Robin' })
+  const s = build(rows({
+    assets: ['2030-11-30', '2030-12-31', '2031-01-31', '2031-02-28'].map(d => bank(d, 'A', 50000)),
+    loans: [loan],
+    earlyPayments: [{ rowid: 1, id: 1, loan_name: 'Flat', payment_date: '2021-06-15', amount: 100000, strategy: 'reduce_payment', new_payment: 12901.34, principal_credit: null, notes: null }],
+  }))
+  expect(s.capital?.loans.map(l => l.balanceBase)).toEqual([0])
+  expect(s.health!.metrics.avg_debt_rate!.value).toBe(0)
+  expect((s.milestones ?? []).filter(m => m.kind === 'loanPaidOff')).toMatchObject([{ month: '2031-01', params: { name: 'Flat' } }])
+})

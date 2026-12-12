@@ -423,6 +423,15 @@ describe('a module table column with a limit', () => {
     await expect(updateRow(db, 'loans', Number(row.rowid), { term_months: 421 }, actor)).rejects.toMatchObject(tooLong)
     expect(db.sqlite.prepare('SELECT term_months FROM loans').all()).toEqual([{ term_months: 420 }])
   })
+
+  it('a loan rate over 100% a year is refused on insert and on update; 100 is accepted', async () => {
+    const db = createTestDb()
+    const tooHigh = { status: 400, code: 'invalid_value', params: { column: 'rate' } }
+    await expect(insertRow(db, 'loans', { ...loan, term_months: 12, rate: 1250 }, actor)).rejects.toMatchObject(tooHigh)
+    const row = await insertRow(db, 'loans', { ...loan, term_months: 12, rate: 100 }, actor)
+    await expect(updateRow(db, 'loans', Number(row.rowid), { rate: 100.5 }, actor)).rejects.toMatchObject(tooHigh)
+    expect(db.sqlite.prepare('SELECT rate FROM loans').all()).toEqual([{ rate: 100 }])
+  })
 })
 
 describe('the loans module checks its rows (ServerModule.checkRow)', () => {

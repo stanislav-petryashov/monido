@@ -41,6 +41,9 @@ export type LoanType = (typeof LOAN_TYPES)[number]
 /** The longest loan term, in months (35 years): the form, the server and the advisor refuse a longer one */
 export const MAX_TERM_MONTHS = 420
 
+/** The highest yearly rate of a loan, in percent: the server and the advisor refuse a higher one */
+export const MAX_RATE_PCT = 100
+
 /** The early-payment strategies computeSchedule applies; the server refuses any other */
 export const EARLY_PAYMENT_STRATEGIES: readonly string[] = ['reduce_term', 'reduce_payment']
 
@@ -278,7 +281,8 @@ const owingOn = (loan: LoanRow, day: string) => !(loan.status === 'closed' && lo
  * Outstanding principal at the end of `date` ('YYYY-MM-DD') by `schedule` (computeSchedule of this loan and its early
  * payments): the balance after the last event dated on or before it, an installment or an early payment (a row's
  * `events`). Not the row's closing balance: the first row also holds the early payments made in the months before it,
- * which already lower the balance at those months' ends.
+ * which already lower the balance at those months' ends. Past the last event, what is left within repaidWithin (the
+ * rounding of a payment entered to the cent) is 0: the loan is repaid, as isScheduleDone judges it.
  * Null when the loan is not issued yet or is closed by then (a closed loan without a close date is not).
  */
 export function balanceFromSchedule(loan: LoanRow, schedule: ScheduleRow[], date: string): number | null {
@@ -292,7 +296,7 @@ export function balanceFromSchedule(loan: LoanRow, schedule: ScheduleRow[], date
       balance = e.balance
     }
   }
-  return balance
+  return balance <= repaidWithin(schedule) ? 0 : balance
 }
 
 /** The bank's remaining balance of a loan set against the schedule's on one day, in the loan's currency; amounts round2. */

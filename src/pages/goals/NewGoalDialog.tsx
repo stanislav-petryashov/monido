@@ -47,7 +47,7 @@ function NewGoal({ currency, context, ask, onCreated, onClose }: NewGoalDialogPr
   const { confirmDiscard } = useUnsavedChanges(changed(data, empty))
   const fireGoal = rows?.find(isFireGoal)
   const { row: draft, error } = rowOf(data, data.fire === 'on' ? 'fire' : DRAFT_ID)
-  const preview = draft ? planPreview(context.goals, draft, context.saving, context.today, context.rates, context.base) : null
+  const preview = draft ? planPreview(context.goals, draft, context.saving, context.today, context.rates, context.base, context.expectedReturn) : null
 
   async function create(): Promise<boolean> {
     setSubmitted(true)

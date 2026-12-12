@@ -933,3 +933,17 @@ describe('repayOrInvest', () => {
     expect(repayOrInvest(makeLoan(), [], { payment_date: '2032-01-25', amount: 1000 }, 'reduce_term', 8)).toBeNull()
   })
 })
+
+describe('a payment the bank rounded to the cent', () => {
+  // 1,000,000 at 12% for 120 months; after 100,000 early the formula gives 12,901.3412 a month, the bank says 12,901.34
+  const loan = makeLoan({ principal: 1000000, rate: 12, term_months: 120, issue_date: '2021-01-15', payment_day: 15, currency: 'USD' })
+  const schedule = computeSchedule(loan, [makeEP({ payment_date: '2021-06-15', amount: 100000, strategy: 'reduce_payment', new_payment: 12901.34 })])
+
+  it('leaves cents on the last row, which are no debt once every payment is made', () => {
+    expect(schedule.at(-1)).toMatchObject({ date: '2031-01-15', closingBalance: expect.closeTo(0.25, 2) })
+    expect(isScheduleDone(schedule, new Date('2031-02-01T00:00:00Z'))).toBe(true)
+    expect(balanceFromSchedule(loan, schedule, '2031-01-14')).toBeGreaterThan(12000)
+    expect(balanceFromSchedule(loan, schedule, '2031-01-15')).toBe(0)
+    expect(balanceFromSchedule(loan, schedule, '2031-02-28')).toBe(0)
+  })
+})
