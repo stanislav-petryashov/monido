@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { availabilityParts, confirmationProgress } from '../../../domain/availability'
-import { fmtMonth, fmtMonths, fmtPct } from '../../../lib/formatters'
+import { fmtMonth, fmtMonths, fmtPct, fmtMonthName } from '../../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
 import { RecordKpis } from '../../cards/RecordKpis'
 import { FlowBar } from './FlowBar'
@@ -45,7 +45,7 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, perMont
         <div className="avail-wait__segs" aria-hidden="true">{progress.accounts.map(({ account, confirmed }) => <i key={`${account.name}\u0000${account.member}`} className={confirmed ? 'is-on' : undefined} />)}</div>
         <p className="avail-hero__lead">{t('availability.waitHow')}</p>
         {onConfirm && progress.waiting.length > 0 && <div><button type="button" className={`btn ${editing ? 'btn--ghost' : 'btn--primary'}`} onClick={onConfirm}>
-          {t('availability.confirmAll', { month: t(`dates.month.${Number(month.slice(5, 7))}`), count: progress.waiting.length })}
+          {t('availability.confirmAll', { month: fmtMonthName(month), count: progress.waiting.length })}
         </button></div>}
       </div>
     </section>

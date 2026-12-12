@@ -7,7 +7,6 @@ import type { RouteDef } from '../routes'
 import type { AssetRow } from '../lib/types'
 import { advisorClient } from './advisor/client'
 import { cashflowClient } from './cashflow/client'
-import { claudePromptsClient } from './claude-prompts/client'
 import { goalsClient } from './goals/client'
 import { healthClient } from './health/client'
 import { loansClient } from './loans/client'
@@ -47,7 +46,6 @@ export interface AccountDetailProps {
 
 export interface ClientModule {
   key: ModuleKey
-  icon: TablerIcon
   routes?: RouteDef[]
   /**
    * Overview blocks: todo — the module's rows under "To do" on the menu's second floor, pure over the snapshot (`fmt` writes
@@ -61,8 +59,6 @@ export interface ClientModule {
     todoHook?: () => TodoItem[]
     kpis?: KpiSlot[]
     cards?: CardSlot[]
-    /** Enables the spending view of the household report when the month has recorded flows. */
-    spendingBreakdown?: boolean
     /** A finished calendar year's page (the years comb's year, the December close card); null — this module has none for it */
     yearHref?: (s: FinanceSnapshot, year: number) => string | null
   }
@@ -80,9 +76,9 @@ export interface ClientModule {
   signInSwitchNotice?: ComponentType
 }
 
-/** In MODULE_KEYS order: the order of the blocks on Overview. */
+/** In MODULE_KEYS order (a module with no client part is absent): the order of the blocks on Overview. */
 export const CLIENT_MODULES: readonly ClientModule[] = [
-  cashflowClient, loansClient, realEstateClient, goalsClient, healthClient, claudePromptsClient, advisorClient, remindersClient,
+  cashflowClient, loansClient, realEstateClient, goalsClient, healthClient, advisorClient, remindersClient,
 ]
 
 /** Every module, but in the public demo those that are `notInDemo`. */

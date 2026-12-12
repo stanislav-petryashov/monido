@@ -27,7 +27,7 @@ import { ChangeWaterfall } from './assets/ChangeWaterfall'
 import { CompositionList } from './assets/CompositionList'
 import { HoldingsList } from './assets/HoldingsList'
 import { PHONE, useMedia } from '../lib/media'
-import { useOverviewMetrics, useSnapshot } from '../lib/useFinanceData'
+import { useSnapshot } from '../lib/useFinanceData'
 
 /** ECharts is heavy and the full history is a second look: it loads only when its disclosure is opened. */
 const CapitalHistoryPanel = lazyWithChunks(() => import('../components/charts/CapitalHistoryPanel').then(m => ({ default: m.CapitalHistoryPanel })), 'planning')
@@ -44,7 +44,6 @@ export function Assets() {
   const [picked, setPeriod] = useState<AssetPeriod>('month')
   const [by, setBy] = useState<GroupBy>('type')
   const compact = useMedia(PHONE)
-  const overview = useOverviewMetrics()
   const snapshotQuery = useSnapshot()
   const snapshot = snapshotQuery.data
   const [historyState, setHistoryState] = useState(initialCapitalHistoryState)
@@ -53,8 +52,8 @@ export function Assets() {
   // a link to the section (/assets#history) opens it and lands on it
   useHashFocus(snapshot !== undefined)
 
-  if (overview.isLoading) return <PageSkeleton />
-  if (overview.error || !snapshot) return <PageError onRetry={() => { void overview.refetch(); void snapshotQuery.refetch() }} retrying={overview.isFetching || snapshotQuery.isFetching} />
+  if (snapshotQuery.isLoading) return <PageSkeleton />
+  if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
 
   const capital = snapshot.capital
   const monthSuffix = periodSuffix(capital?.date)
@@ -73,11 +72,13 @@ export function Assets() {
   })
   // one total for the headline and the map's shares
   const total = changes ? changes.endTotal : capital?.assets ?? null
-  const scopeKnown = !!capital && !!snapshot.capitalCoverage?.find(c => c.month === monthOf(capital.date))
-  const totalKnown = changes ? changes.endComplete : !!capital && snapshot.capitalCoverage?.find(c => c.month === monthOf(capital.date))?.assetsKnown === true
+  const coverage = capital ? snapshot.capitalCoverage?.find(c => c.month === monthOf(capital.date)) : undefined
+  const scopeKnown = !!coverage
+  const totalKnown = changes ? changes.endComplete : coverage?.assetsKnown === true
   const figure = total === null || !totalKnown ? '—' : fmt(total)
-  const changeScopeKnown = !!capital && snapshot.capitalCoverage?.find(c => c.month === monthOf(capital.date))?.assetsKnown === true && (!changes || snapshot.capitalCoverage?.find(c => c.month === changes.startMonth)?.assetsKnown === true)
+  const changeScopeKnown = coverage?.assetsKnown === true && (!changes || snapshot.capitalCoverage?.find(c => c.month === changes.startMonth)?.assetsKnown === true)
   const historyView = assetHistoryView(snapshot)
+  const holdings = capital ? changes?.holdings ?? currentHoldings(capital, snapshot) : []
   const overLabel = !changes ? '' : period === 'all' ? t('common.overAll', { month: fmtMonthYear(changes.startMonth) }) : t(OVER[period])
   const recordPaths = assetRecordPaths()
   /** The row's record: an account by its key (name + member), any other asset by its name */
@@ -123,7 +124,7 @@ export function Assets() {
         </div>
         {capital && total !== null && (
           <div>
-          <AssetMap holdings={changes?.holdings ?? currentHoldings(capital, snapshot)} total={total} totalKnown={totalKnown} scopeKnown={scopeKnown} recordOf={recordOf} fmt={fmt} overLabel={changes ? overLabel : null} />
+          <AssetMap holdings={holdings} total={total} totalKnown={totalKnown} scopeKnown={scopeKnown} recordOf={recordOf} fmt={fmt} overLabel={changes ? overLabel : null} />
           </div>
         )}
       </section>
@@ -132,7 +133,7 @@ export function Assets() {
         <div className={changes ? 'assets-row' : 'mt-2'}>
           {changes && <ChangeWaterfall changes={changes} endMonth={monthOf(capital.date)} fmt={fmt} />}
           <CompositionList
-            groups={holdingGroups((changes?.holdings ?? currentHoldings(capital, snapshot)), scopeKnown, changeScopeKnown)}
+            groups={holdingGroups(holdings, scopeKnown, changeScopeKnown)}
             total={total}
             totalKnown={totalKnown}
             by={by}
@@ -149,7 +150,7 @@ export function Assets() {
         <>
           <AssetHistoryCard snapshot={snapshot} period={period} changes={changes} overLabel={overLabel} compact={compact} />
           <HoldingsList
-            holdings={changes?.holdings ?? currentHoldings(capital, snapshot)}
+            holdings={holdings}
             total={total}
             totalKnown={totalKnown}
             scopeKnown={scopeKnown}

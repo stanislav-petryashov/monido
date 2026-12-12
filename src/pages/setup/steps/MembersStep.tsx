@@ -9,8 +9,6 @@ import { AdminReadNotice } from '../../admin/ui/AdminReadNotice'
 import { SetupBar, type StepProps } from '../SetupBar'
 import { keepAddFieldEnter } from '../addFieldEnter'
 
-const noop = () => {}
-
 /**
  * Step 3: whose accounts are tracked. Each edit is written by MembersBlock; Next is enabled once a member exists.
  */
@@ -33,9 +31,8 @@ export function MembersStep({ wizard }: StepProps) {
     <form className="form-stack" onSubmit={submit} onKeyDown={keepAddFieldEnter}>
       <Heading className="setup-card__title" tabIndex={-1}>{t('data.setup.members.title')}</Heading>
       <p className="setup-card__intro">{t('data.setup.members.text')}</p>
-      {/* onAdded makes a duplicate (409) count as added, without an error toast */}
       <AdminReadNotice queries={[rows.query]} />
-      {rows.query.data !== undefined && <MembersBlock members={members} inputLabel={t('data.setup.members.name')} onAdded={noop} />}
+      {rows.query.data !== undefined && <MembersBlock members={members} inputLabel={t('data.setup.members.name')} />}
       {rows.query.isPending && <Loading className="reminder-state" />}
       {empty && rows.loaded && !failed && <p id={hintId} className="note setup-members-hint">{t('data.setup.members.needOne')}</p>}
       <SetupBar onBack={wizard.back} primary={t('data.setup.next')} disabled={empty || writes > 0} describedBy={empty && rows.loaded && !failed ? hintId : undefined} />

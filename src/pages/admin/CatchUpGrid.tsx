@@ -6,7 +6,7 @@ import { accountKey } from '../../domain/accounts'
 import { catchUpProblems, cellHint, cellKey, type CatchUpRow } from '../../domain/catchUp'
 import { shiftMonth } from '../../domain/dates'
 import { balanceCheck } from '../../domain/monthClose'
-import { classLabel, fmtInMonth, fmtMonth, fmtNum } from '../../lib/formatters'
+import { classLabel, fmtInMonth, fmtMonth, fmtMonthRange, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { parseAmount } from './amount'
 import { EntryTable } from './ui/EntryTable'
@@ -24,9 +24,6 @@ interface CatchUpGridProps {
   onBack: () => void
 }
 
-/** The months' span in words: "June 2031" or "June 2031 – August 2031" */
-const span = (months: readonly string[]) => (months.length === 1 ? fmtMonth(months[0]) : `${fmtMonth(months[0])} – ${fmtMonth(months[months.length - 1])}`)
-
 /**
  * After a pause: every missed month but the newest on one grid of month-end balances (accounts × months). Nothing is filled
  * in by itself: the last known balance is a grey hint under an empty cell. Closing writes them all; the newest month then
@@ -42,7 +39,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
   const rows: CatchUpRow[] = state.rows.map((r, ri) => ({ ...r, cells: texts[ri].map(text => parseAmount(text).value) }))
   const unreadable = texts.some(row => row.some(text => parseAmount(text).invalid))
   const problems = catchUpProblems(state.months, rows)
-  const months = span(state.months)
+  const months = fmtMonthRange(state.months)
   const type = (ri: number, ci: number, text: string) => onType(cellKey(state.rows[ri].name, state.rows[ri].member, state.months[ci]), text)
 
   return (

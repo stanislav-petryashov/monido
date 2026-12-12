@@ -30,19 +30,5 @@ export function statusLine(t: Translate, l: GoalLine): { text: string; tone: Ton
     : { text: t('goalsPage.status.late', { month, span: lateBy(l, a.projectedDate) }), tone: 'gl-late' }
 }
 
-/** 'YYYY-MM' → the month's name ("July") */
-export const monthName = (t: Translate, ym: string): string => t(`dates.month.${Number(ym.slice(5, 7))}`)
-
-/** Consecutive months as one range: "July–September 2026", across a new year "December 2025 – February 2026"; none → '—' */
-export function monthRange(t: Translate, months: string[]): string {
-  if (!months.length) return '—'
-  const first = months[0], last = months[months.length - 1]
-  const titled = (ym: string) => t('dates.monthYear', { month: monthName(t, ym), year: ym.slice(0, 4) })
-  if (first === last) return titled(first)
-  return first.slice(0, 4) === last.slice(0, 4)
-    ? t('dates.monthYear', { month: `${monthName(t, first)}–${monthName(t, last)}`, year: last.slice(0, 4) })
-    : `${titled(first)} – ${titled(last)}`
-}
-
 /** A yearly return as the page writes it: 8, 7.5 (no needless decimal) */
 export const returnPct = (fraction: number): string => fmtNum(Math.round(fraction * 1000) / 10, Number.isInteger(Math.round(fraction * 1000) / 10) ? 0 : 1)

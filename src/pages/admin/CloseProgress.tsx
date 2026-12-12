@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { accountKey, type AccountKey } from '../../domain/accounts'
 import { monthEnd } from '../../domain/dates'
 import type { DraftRow } from '../../domain/monthClose'
-import { fmtDayYear, fmtMonth } from '../../lib/formatters'
+import { fmtDayYear, fmtMonth, fmtMonthOf } from '../../lib/formatters'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { rowLabel } from './closeRows'
 
@@ -29,7 +29,7 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, first, late
   return (
     <header className="close-intro">
       <div className="close-intro__head">
-        <h2 className="close-intro__title">{t('data.close.periodTitle', { month: t(`dates.monthOf.${Number(month.slice(5, 7))}`) })}</h2>
+        <h2 className="close-intro__title">{t('data.close.periodTitle', { month: fmtMonthOf(month) })}</h2>
         {action}
       </div>
       <p className="close-intro__description">

@@ -45,8 +45,7 @@
       "earlier": "上一个月",
       "later": "下一个月",
       "notClosed": "{{month}}尚未结算",
-      "hint": "也可以在图表上选择月份",
-      "range": "{{from}} – {{to}}"
+      "hint": "也可以在图表上选择月份"
     },
     "finding": {
       "saved": "{{period}}：储蓄{{net}}，占收入的{{rate}}。",

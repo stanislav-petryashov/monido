@@ -93,7 +93,7 @@ describe('the chosen goal', () => {
     const s = goalsSnapshot()
     const earlier = ['2025-10', '2025-11', '2025-12'].map(month => ({ ...s.cashflow.rows[0], month }))
     renderWithSnapshot(<Goals />, { ...s, cashflow: { ...s.cashflow, rows: [...earlier, ...s.cashflow.rows], avg3m: { ...s.cashflow.avg3m, netPerMonth: 2140.76 } } })
-    expect(head()).toHaveTextContent('Savings are the average of the closed months: October 2025 – September 2026; over the last three of them, $2,141 a month.')
+    expect(head()).toHaveTextContent('Savings are the average of the closed months: October 2025–September 2026; over the last three of them, $2,141 a month.')
   })
 
   it('a goal on time first in the queue says it gets all it needs', () => {

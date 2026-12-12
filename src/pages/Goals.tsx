@@ -7,6 +7,7 @@ import { PageSkeleton } from '../components/ui/Skeleton'
 import { isoDate } from '../domain/dates'
 import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
 import { useDashboard } from '../lib/dashboardState'
+import { fmtMonthRange } from '../lib/formatters'
 import { PHONE, useMedia } from '../lib/media'
 import { useFamilyCurrency } from '../lib/familySettings'
 import { useCan } from '../lib/rights'
@@ -14,7 +15,7 @@ import { calculationWarnings } from '../lib/snapshotSelectors'
 import { useGoalMetrics, useSnapshot } from '../lib/useFinanceData'
 import { useClientModules } from '../modules/client'
 import { AccumulationChart } from './goals/AccumulationChart'
-import { setParam, useParam } from './goals/address'
+import { useParam } from './goals/address'
 import { ViewOnlyNote } from '../components/ui/ViewOnlyNote'
 import { setQueryParams } from '../lib/queryAddress'
 import { GoalActions } from './goals/GoalActions'
@@ -26,7 +27,6 @@ import { GoalList } from './goals/GoalList'
 import { EmptyGoals } from './goals/EmptyGoals'
 import { NewGoalDialog } from './goals/NewGoalDialog'
 import { SharesCard } from './goals/SharesCard'
-import { monthRange } from './goals/text'
 import { AVERAGE_MONTHS } from '../domain/cashflow'
 import { averageMonths, defaultGoal, goalLines, knownRates, planToday, thisMonth } from './goals/view'
 import { WhatIfSaving } from './goals/WhatIfSaving'
@@ -52,10 +52,10 @@ export function Goals() {
   const familyCurrency = useFamilyCurrency()
   // the advisor's page, where the family can weigh a goal with options: absent in the demo (a module, not a name check)
   const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor/ask'))
-  /** The chosen goal's editor: «Update saved» focuses the saved amount, «move the deadline» brings a month; null — closed */
   // addresses of the removed Records table: `?create=1` opened its new row, `?edit=<id>` its editor
   const oldCreate = useParam('create')
   const oldEdit = useParam('edit')
+  /** The chosen goal's editor: «Update saved» focuses the saved amount, «move the deadline» brings a month; null — closed */
   const [editing, setEditing] = useState<{ id: string; focusSaved?: boolean; month?: string } | null>(() => (oldEdit ? { id: oldEdit } : null))
   useEffect(() => {
     if (oldCreate !== null) setQueryParams({ create: null, new: '1' })
@@ -87,18 +87,18 @@ export function Goals() {
   }
   const dialog = canEdit && adding && (
     <NewGoalDialog currency={familyCurrency || snapshot.baseCurrency} context={context} ask={advisor}
-      onCreated={id => { setParam('new', null); setParam('goal', id) }} onClose={() => setParam('new', null)} />
+      onCreated={id => setQueryParams({ new: null, goal: id })} onClose={() => setQueryParams({ new: null })} />
   )
   if (lines.length === 0) return <>{dialog}<EmptyGoals canEdit={canEdit} ask={advisor} /></>
 
   const data = m.data
   const avg = averageMonths(snapshot)
-  const range = monthRange(t, avg.map(r => r.month))
+  const range = fmtMonthRange(avg.map(r => r.month))
   // a year's average beside its last three months, so a recent change shows
   const basis = avg.length > AVERAGE_MONTHS ? t('goalsPage.basisRecent', { months: range, recent: fmt(snapshot.cashflow.avg3m.netPerMonth) }) : range
   // another goal closes the editor, asking first when its draft has changes
   const guarded = (action: () => void) => (editorDiscard.current ? void editorDiscard.current(action) : action())
-  const select = (id: string, push = phone) => guarded(() => { setEditing(null); setParam('goal', id, push) })
+  const select = (id: string, push = phone) => guarded(() => { setEditing(null); setQueryParams({ goal: id }, push) })
   const edit = editing && line && editing.id === line.id ? editing : null
   // a phone shows the list until a goal is opened from it
   const showList = !phone || goalParam === null
@@ -122,7 +122,7 @@ export function Goals() {
         {showGoal && line && (
           <div className="gl-detail">
             {phone && (
-              <button type="button" className="btn btn--ghost gl-back" onClick={() => guarded(() => { setEditing(null); setParam('goal', null) })}>
+              <button type="button" className="btn btn--ghost gl-back" onClick={() => guarded(() => { setEditing(null); setQueryParams({ goal: null }) })}>
                 <IconArrowLeft size={16} aria-hidden="true" />{t('goalsPage.back')}
               </button>
             )}

@@ -2,7 +2,7 @@ import { useQuery, type QueryClient } from '@tanstack/react-query'
 import { apiFetch } from './api'
 import { useDisplayCurrency } from './currencyState'
 import type { FinanceSnapshot } from '../domain/types'
-import { goalMetrics, overviewMetrics } from './snapshotSelectors'
+import { goalMetrics } from './snapshotSelectors'
 
 // the signal lets refreshSnapshot abort a dropped load: Chrome queues a second GET for the same URL until the first answers
 // no view: no `currency` in the request, the server answers in the family currency
@@ -35,7 +35,6 @@ export function useSnapshot<T = FinanceSnapshot>(select?: (s: FinanceSnapshot) =
   return useQuery<FinanceSnapshot, Error, T>({ queryKey: snapshotQueryKey(view), queryFn: fetchSnapshot(view), select })
 }
 
-export const useOverviewMetrics = () => useSnapshot(overviewMetrics)
 export const useHealthScore = () => useSnapshot(s => s.health)
 export const useGoalMetrics = () => useSnapshot(goalMetrics)
 export const useWarnings = () => useSnapshot(s => s.warnings)

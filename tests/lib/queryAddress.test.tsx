@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { setQueryParams, useQuerySearch } from '../../src/lib/queryAddress'
 import { usePageState } from '../../src/pages/cashflow/period'
-import { setParam, useParam } from '../../src/pages/goals/address'
+import { useParam } from '../../src/pages/goals/address'
 
 afterEach(() => window.history.replaceState(null, '', '/'))
 
@@ -11,7 +11,7 @@ it('updates both page readers while retaining unrelated parameters, hash and his
   const { result } = renderHook(() => ({ period: usePageState(), goal: useParam('goal') }))
   const length = window.history.length
   act(() => result.current.period[1]({ kind: 'year', month: '2026-10', category: 7 }))
-  act(() => setParam('goal', 'Trip & home'))
+  act(() => setQueryParams({ goal: 'Trip & home' }))
   expect(result.current.period[0]).toEqual({ kind: 'year', month: '2026-10', category: 7 })
   expect(result.current.goal).toBe('Trip & home')
   expect(window.location.hash).toBe('#section')

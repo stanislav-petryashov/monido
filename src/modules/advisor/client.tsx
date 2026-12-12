@@ -8,7 +8,6 @@ import { useProposalsTodo } from './useProposalsTodo'
 // /advisor/connect is where Claude's sign-in lands (/oauth/authorize redirects to it); the menu does not list it.
 export const advisorClient: ClientModule = {
   key: 'advisor',
-  icon: IconMessageCircleQuestion,
   routes: [
     {
       section: 'dashboard', path: '/advisor', group: 'planning', bottomBar: 80, navigationTitle: 'modules.advisor.tabs.proposals', title: 'modules.advisor.title', icon: IconMessageCircleQuestion, order: 60,

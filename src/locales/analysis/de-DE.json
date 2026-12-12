@@ -45,8 +45,7 @@
       "earlier": "Vorheriger Monat",
       "later": "Nächster Monat",
       "notClosed": "{{month}} ist noch nicht abgeschlossen",
-      "hint": "ein Monat lässt sich auch im Diagramm wählen",
-      "range": "{{from}} – {{to}}"
+      "hint": "ein Monat lässt sich auch im Diagramm wählen"
     },
     "finding": {
       "saved": "{{period}}: {{net}} gespart, {{rate}} der Einnahmen.",

@@ -2,7 +2,7 @@ import { ProgressTrack } from '../../../../components/ui/ProgressTrack'
 import { RecordKpis } from '../../../../components/cards/RecordKpis'
 import { useTranslation } from 'react-i18next'
 import { repaidShare, type EarlyPaymentsEffect, type ScheduleSummary } from '../../../../domain/loans'
-import { fmtDayNumeric, fmtMonths, fmtPct } from '../../../../lib/formatters'
+import { fmtDayNumeric, fmtMonths, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
 import { useMoney } from '../../../../lib/privacy'
 import { useCents } from './money'
 
@@ -41,7 +41,7 @@ export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, re
   const masked = useMoney()
   const cents = useCents()
   const money = (v: number) => masked(v, currency)
-  const month = (ym: string) => t(`dates.monthOf.${Number(ym.slice(5, 7))}`)
+  const month = (ym: string) => fmtMonthOf(ym)
   const owed = repaid ? 0 : balance
   const share = repaidShare(owed, principal) ?? 0
   const cells = repaid ? [

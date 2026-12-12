@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type { AuthSettingsView, Rights, UsersView as UsersData } from '../../src/domain/api'
 import { resetAuth, setAuth } from '../../src/lib/authState'
-import { SignInSettings } from '../../src/pages/settings/SignInSettings'
+import { BotSettings, SignInSettings } from '../../src/pages/settings/SignInSettings'
 import { NotificationsPage } from '../../src/modules/reminders/NotificationsPage'
 import { UsersView } from '../../src/pages/settings/UsersView'
 import { fmtDayTime } from '../../src/lib/formatters'
@@ -135,7 +135,7 @@ describe('users', () => {
     signIn(MANAGER)
     // a fallback runs on the password while Telegram stays the stored sign-in
     stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password', stored: fallback ? 'telegram' : 'password', fallback }))
-    renderAdmin(<SignInSettings users={view({ mode: 'password' })} />)
+    renderAdmin(<BotSettings users={view({ mode: 'password' })} />)
     await screen.findByRole('button', { name: 'Replace token' })
     expect(!!screen.queryByRole('button', { name: 'Disconnect the bot' })).toBe(offered)
   })
@@ -253,7 +253,7 @@ describe('users', () => {
     const fetchMock = stubUsers(view({ mode: 'password', bot: { configured: false, username: null, problem: null } }), undefined,
       authView({ mode: 'password', bot: { source: null, username: null, problem: null } }),
       jsonResponse({ error: { code: 'telegram.bad_token' } }, 409))
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     expect(await screen.findByText(/Not connected\. The bot sends reminders/)).toBeInTheDocument()
     const field = screen.getByLabelText('Bot token')
     expect(field).toHaveValue('')
@@ -272,7 +272,7 @@ describe('users', () => {
     const fetchMock = stubUsers(view({ mode: 'password', bot: { configured: false, username: null, problem: null } }), undefined,
       authView({ mode: 'password', bot: { source: null, username: null, problem: null } }))
     fetchMock.answer({ 'POST /api/auth-settings/bot-token': () => gate.promise })
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     fireEvent.change(await screen.findByLabelText('Bot token'), { target: { value: '123456:secret-token' } })
     const check = screen.getByRole('button', { name: 'Check and save' })
     fireEvent.click(check)
@@ -285,7 +285,7 @@ describe('users', () => {
   it('a saved bot token is announced by its name; replace opens a dialog with the note', async () => {
     signIn(MANAGER, null)
     const fetchMock = stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password' }), jsonResponse({ username: 'new_bot' }))
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     expect(await screen.findByText('Telegram bot: @family_bot')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Replace token' }))
     const dialog = await screen.findByRole('dialog', { name: 'Telegram bot' })
@@ -307,7 +307,7 @@ describe('users', () => {
       const waiting = authView({ mode: 'password', bot: { source: 'app', username: null, problem: null }, switchToTelegram: { bot: false, linkedManager: true, proof: null } })
       const named = authView({ mode: 'password', bot: { source: 'app', username: 'new_bot', problem: null } })
       const fetchMock = stubUsers(view({ mode: 'password' }), undefined, () => (++reads <= 2 ? waiting : named))
-      renderAdmin(<SignInSettings users={view()} />)
+      renderAdmin(<><SignInSettings users={view()} /><BotSettings users={view()} /></>)
       expect(await screen.findByText('Telegram bot: connected')).toBeInTheDocument()
       fireEvent.change(await screen.findByRole('combobox', { name: 'Sign-in method' }), { target: { value: 'telegram' } })
       expect(await screen.findByRole('heading', { name: 'Connect the bot' })).toBeInTheDocument()
@@ -327,7 +327,7 @@ describe('users', () => {
   it('a bot problem is worded with the error assessment; an env token shows the note', async () => {
     signIn(MANAGER, null)
     stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password', bot: { source: 'env', username: null, problem: 'telegram.bad_token' } }))
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     const problem = await screen.findByText(/Telegram does not accept the bot token/)
     expect(problem).toHaveClass('note--error')
     expect(screen.getByText('TELEGRAM_BOT_TOKEN')).toBeInTheDocument()
@@ -337,7 +337,7 @@ describe('users', () => {
   it('disconnecting the bot asks first', async () => {
     signIn(MANAGER, null)
     const fetchMock = stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password' }))
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Disconnect the bot' }))
     const ask = await screen.findByRole('dialog', { name: 'Disconnect the Telegram bot?' })
     expect(ask).toHaveTextContent(/Reminders stop/)
@@ -349,7 +349,7 @@ describe('users', () => {
   it('no disconnecting the bot in telegram mode', async () => {
     signIn(MANAGER)
     stubUsers(view(), undefined, authView())
-    renderAdmin(<SignInSettings users={view()} />)
+    renderAdmin(<BotSettings users={view()} />)
     expect(await screen.findByText('Telegram bot: @family_bot')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Disconnect the bot' })).toBeNull()
   })
@@ -646,7 +646,7 @@ describe('users', () => {
   it('shows a bot problem in words', async () => {
     signIn(VIEWER)
     stubUsers(view({ bot: { configured: true, username: null, problem: 'telegram.bad_token' } }))
-    renderAdmin(<SignInSettings users={view({ bot: { configured: true, username: null, problem: 'telegram.bad_token' } })} />)
+    renderAdmin(<BotSettings users={view({ bot: { configured: true, username: null, problem: 'telegram.bad_token' } })} />)
     expect(await screen.findByRole('alert')).toHaveTextContent(/token/i)
   })
 })

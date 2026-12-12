@@ -110,7 +110,7 @@ function ReplaceTokenDialog({ write, onClose }: { write: AdminWrite; onClose: ()
 }
 
 /** The Telegram bot card (every mode): connect, replace or disconnect; with the token in .env only its state. */
-function BotCard({ view, write, hideHeading = false }: { view: AuthSettingsView; write: AdminWrite; hideHeading?: boolean }) {
+function BotCard({ view, write }: { view: AuthSettingsView; write: AdminWrite }) {
   const { t } = useTranslation()
   const confirm = useConfirm()
   const save = useSaveToken(write)
@@ -131,7 +131,6 @@ function BotCard({ view, write, hideHeading = false }: { view: AuthSettingsView;
 
   return (
     <Card plain className="mb-2">
-      {!hideHeading && <h3 className="card-hd">{t('users.signIn.bot.title')}</h3>}
       {bot.source === null ? (
         <form className="form-stack" onSubmit={e => void connect(e)}>
           <p className="note note--help">{t('users.signIn.bot.none')}</p>
@@ -246,14 +245,14 @@ export function BotSettings({ users }: { users: UsersView }) {
   const write = useAdminWrite([...AUTH_WRITES, ['admin', 'reminders']])
   if (users.mode === 'demo' || !canManage) return <BotLine bot={users.bot} />
   if (!query.data) return query.isError ? <BotLine bot={users.bot} /> : <Loading className="reminder-state" />
-  return <BotCard view={query.data} write={write} hideHeading />
+  return <BotCard view={query.data} write={write} />
 }
 
 /**
  * The Sign-in section of the Users page. A manager reads GET /api/auth-settings: the mode line, the family password
  * card (password mode), the bot card (every mode) and the way back to the password (telegram mode). Anyone else sees the mode and the bot from the users view and the view-only note.
  */
-export function SignInSettings({ users, hideBot = false }: { users: UsersView; hideBot?: boolean }) {
+export function SignInSettings({ users }: { users: UsersView }) {
   const canManage = useCan('manage')
   // the demo has no sign-in to manage (the server refuses /api/auth-settings there): everyone gets its sentence only
   const demo = users.mode === 'demo'
@@ -266,7 +265,6 @@ export function SignInSettings({ users, hideBot = false }: { users: UsersView; h
     return (
       <>
         <ModeLine mode={users.mode} />
-        {!hideBot && <BotLine bot={users.bot} />}
         <ViewOnlyNote right="manage" />
       </>
     )
@@ -280,7 +278,6 @@ export function SignInSettings({ users, hideBot = false }: { users: UsersView; h
       {view.fallback && !view.locked && <KeepPassword write={write} />}
       {view.mode === 'password' && <PasswordCard view={view} write={write} />}
       <ModePicker key={view.mode} view={view} write={write} />
-      {!hideBot && <BotCard view={view} write={write} />}
     </>
   )
 }

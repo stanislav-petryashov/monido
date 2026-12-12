@@ -29,7 +29,7 @@ const DEPOSITED: IncomeFlow = {
 
 function render(props: Partial<Parameters<typeof IncomeFlowCard>[0]> = {}) {
   const onOpenCategory = vi.fn()
-  renderWithSnapshot(<IncomeFlowCard flows={YEAR} periodName="October 2025 – September 2026" end="2026-09" fmt={fmt} compact={false}
+  renderWithSnapshot(<IncomeFlowCard flows={YEAR} periodName="October 2025–September 2026" end="2026-09" fmt={fmt} compact={false}
     splitTo={m => `/cashflow/categories?month=${m}`} onOpenCategory={onOpenCategory} {...props} />, snapshot)
   return { onOpenCategory, card: screen.getByRole('region', { name: 'Where the income went' }) }
 }
@@ -181,7 +181,7 @@ describe('IncomeFlowCard with nothing to show', () => {
   it('a period where nothing came in says so', () => {
     const empty: IncomeFlow = { left: [], right: [], total: 0, income: 0, net: 0, saved: 0, inflows: false, newLoans: [] }
     render({ flows: same(empty) })
-    expect(screen.getByText('Nothing came in during October 2025 – September 2026.')).toBeInTheDocument()
+    expect(screen.getByText('Nothing came in during October 2025–September 2026.')).toBeInTheDocument()
     expect(chart()).toBeNull()
   })
 })

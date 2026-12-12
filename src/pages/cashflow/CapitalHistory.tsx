@@ -5,7 +5,7 @@ import { monthEnd } from '../../domain/dates'
 import { round2 } from '../../domain/fx'
 import { fitAxisLabels } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
-import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort } from '../../lib/formatters'
+import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort, fmtMonthName } from '../../lib/formatters'
 import { niceTicks } from '../../lib/niceTicks'
 import { signed } from '../../lib/pageHelpers'
 import { COMPACT_LEFT, labelLane } from '../overview/chartFrame'
@@ -105,7 +105,7 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
     const i = points.findIndex(p => p.month === month)
     const p = points[i]
     if (!p || i === 0) return null
-    const monthName = t(`dates.month.${Number(month.slice(5, 7))}`)
+    const monthName = fmtMonthName(month)
     return <>
       <div className="ch-tip__head"><b>{fmtMonth(month)}</b><span>{t('capitalChange.history.since', { date: start })}</span></div>
       {p.netWorth === null ? <p>{t('capitalChange.history.columnGap', { month: fmtMonth(month) })}</p> : <dl>

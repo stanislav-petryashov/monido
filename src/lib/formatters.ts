@@ -2,7 +2,7 @@ import { formatDateParts } from '../domain/dateFormat'
 import { currentDateFormat } from './dateFormat'
 import { currentLanguage, t } from '../i18n/client'
 import { formatNumber, GROUPING } from '../i18n/core'
-import { dayOfMonth, inMonth, monthShort, monthTitle } from '../i18n/dates'
+import { dayOfMonth, inMonth, monthIndex, monthShort, monthTitle } from '../i18n/dates'
 import type { AccountClass } from '../domain/accounts'
 import { roundTo } from '../domain/fx'
 
@@ -115,10 +115,26 @@ export function fmtMonthYear(ym: string): string {
 export const fmtMonthShort = (ym: string): string => monthShort(t, Number(ym.slice(5, 7)))
 
 /** 'YYYY-MM-DD' → 'September 30, 2025' (Russian puts the day first and the month in the genitive, `dates.monthOf`) */
-export const fmtDayYear = (date: string): string => t('dates.dayOfYear', { day: Number(date.slice(8, 10)), month: t(`dates.monthOf.${Number(date.slice(5, 7))}`), year: date.slice(0, 4) })
+export const fmtDayYear = (date: string): string => t('dates.dayOfYear', { day: Number(date.slice(8, 10)), month: fmtMonthOf(date), year: date.slice(0, 4) })
 
 /** 'YYYY-MM' → 'May 2026' */
 export const fmtMonth = (ym: string): string => monthTitle(t, ym)
+
+/** 'YYYY-MM' or a date → the month's name, 'May' (the nominative, `dates.month`) */
+export const fmtMonthName = (ym: string): string => t(`dates.month.${monthIndex(ym)}`)
+
+/** 'YYYY-MM' or a date → the month after "of", 'May' (Russian: the genitive, `dates.monthOf`) */
+export const fmtMonthOf = (ym: string): string => t(`dates.monthOf.${monthIndex(ym)}`)
+
+/** Months in order as one range, by its ends: "July–September 2026", across a new year "December 2025–February 2026"; one month → "July 2026"; none → '—' */
+export function fmtMonthRange(months: readonly string[]): string {
+  if (!months.length) return '—'
+  const first = months[0], last = months[months.length - 1]
+  if (first === last) return fmtMonth(first)
+  return first.slice(0, 4) === last.slice(0, 4)
+    ? t('dates.monthYear', { month: `${fmtMonthName(first)}–${fmtMonthName(last)}`, year: last.slice(0, 4) })
+    : `${fmtMonth(first)}–${fmtMonth(last)}`
+}
 
 /** Numeric month in the family's date order; the locale is the fallback before settings load. */
 export const fmtMonthNumeric = (ym: string): string =>

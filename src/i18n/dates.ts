@@ -2,7 +2,7 @@ import type { Translate } from './core'
 
 // Month names come from the locale files, not Intl: Russian needs its own grammatical cases
 
-const monthIndex = (yearMonth: string) => Number(yearMonth.slice(5, 7))
+export const monthIndex = (yearMonth: string) => Number(yearMonth.slice(5, 7))
 
 /** 'YYYY-MM' → 'May 2026' (the order is the language's: `dates.monthYear`) */
 export function monthTitle(t: Translate, ym: string): string {

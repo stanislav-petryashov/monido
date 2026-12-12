@@ -45,8 +45,7 @@
       "earlier": "Mês anterior",
       "later": "Mês seguinte",
       "notClosed": "{{month}} ainda não está fechado",
-      "hint": "também dá para escolher um mês no gráfico",
-      "range": "{{from}} – {{to}}"
+      "hint": "também dá para escolher um mês no gráfico"
     },
     "finding": {
       "saved": "{{period}}: foram poupados {{net}}, {{rate}} das receitas.",

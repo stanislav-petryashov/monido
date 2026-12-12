@@ -45,8 +45,7 @@
       "earlier": "Month earlier",
       "later": "Month later",
       "notClosed": "{{month}} is not closed yet",
-      "hint": "a month can also be picked on the chart",
-      "range": "{{from}} – {{to}}"
+      "hint": "a month can also be picked on the chart"
     },
     "finding": {
       "saved": "{{period}}: saved {{net}}, {{rate}} of income.",

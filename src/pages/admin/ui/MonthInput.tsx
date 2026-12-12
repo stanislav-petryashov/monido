@@ -21,7 +21,6 @@ interface MonthInputProps {
   chips?: number[]
   /** The field takes finished months only (totals of a month that is over): a passed month needs no note, this month or a later one is the error */
   finished?: boolean
-  autoFocus?: boolean
   disabled?: boolean
   /** What Field clones in: the caption and the description of the control */
   'aria-labelledby'?: string
@@ -40,7 +39,7 @@ function span(months: number): string {
  * the pattern is the placeholder. Enter on an
  * unfinished month saves nothing and says how to finish it. `chips` set the month that many years ahead in one tap.
  */
-export function MonthInput({ label, invalid: externalInvalid = false, invalidMessage, value, onChange, chips = [], finished = false, autoFocus, disabled, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: MonthInputProps) {
+export function MonthInput({ label, invalid: externalInvalid = false, invalidMessage, value, onChange, chips = [], finished = false, disabled, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy }: MonthInputProps) {
   const { t } = useTranslation()
   // the day stored before the edit: retyping the same month keeps it
   const [stored] = useState(value)
@@ -63,7 +62,7 @@ export function MonthInput({ label, invalid: externalInvalid = false, invalidMes
   const description = [note ? noteId : undefined, field['aria-describedby'], describedBy].filter(Boolean).join(' ') || undefined
   return (
     <>
-      <DateTextInput inputRef={ref} label={label} labelledBy={labelledBy} text={text} onChange={onInput} autoFocus={autoFocus}
+      <DateTextInput inputRef={ref} label={label} labelledBy={labelledBy} text={text} onChange={onInput}
         invalid={field['aria-invalid'] || externalInvalid || refused || undefined} describedBy={description} leave={leave} unread={unread} disabled={disabled} placeholder={datePlaceholder('my', locale)} />
       {note && (wrong || refused ? <FieldError id={noteId}>{note}</FieldError> : <div id={noteId} className="field__hint">{note}</div>)}
       {error}

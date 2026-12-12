@@ -630,16 +630,14 @@ describe('Parameters screen: inflation', () => {
 })
 
 describe('MembersBlock', () => {
-  it('readOnlyRemove: no remove button, the add field works, onAdded gets the trimmed name', async () => {
+  it('adds the trimmed name and clears the field', async () => {
     const fetchMock = vi.fn(async () => jsonResponse({ ok: true }))
     vi.stubGlobal('fetch', fetchMock)
-    const onAdded = vi.fn()
-    renderPage(<MembersBlock members={[{ rowid: 1, name: 'Robin' }]} readOnlyRemove onAdded={onAdded} />)
-    expect(screen.getByText('Robin')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^Remove/ })).toBeNull()
-    fireEvent.change(screen.getByRole('textbox', { name: /Members/ }), { target: { value: ' Noa ' } })
+    renderPage(<MembersBlock members={[{ rowid: 1, name: 'Robin' }]} />)
+    const field = screen.getByRole('textbox', { name: /Members/ })
+    fireEvent.change(field, { target: { value: ' Noa ' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-    await waitFor(() => expect(onAdded).toHaveBeenCalledWith('Noa'))
+    await waitFor(() => expect(field).toHaveValue(''))
     expect(sent(fetchMock, 'POST')[0]?.body).toEqual({ name: 'Noa' })
   })
 
@@ -647,46 +645,34 @@ describe('MembersBlock', () => {
     const post = deferred<Response>()
     const fetchMock = vi.fn(() => post.promise)
     vi.stubGlobal('fetch', fetchMock)
-    const onAdded = vi.fn()
-    renderPage(<MembersBlock members={[]} readOnlyRemove onAdded={onAdded} />)
+    renderPage(<MembersBlock members={[]} />)
     const field = screen.getByRole('textbox', { name: /Members/ })
     fireEvent.change(field, { target: { value: 'Noa' } })
     fireEvent.keyDown(field, { key: 'Enter' })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalled())
     post.resolve(jsonResponse({ ok: true }))
-    await waitFor(() => expect(onAdded).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(field).toHaveValue(''))
     expect(sent(fetchMock, 'POST')).toHaveLength(1)
   })
 
-  it('readOnlyRemove: the names and the add field are one list, the only one named "Members"', () => {
-    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ ok: true })))
-    renderPage(<MembersBlock members={[{ rowid: 1, name: 'Robin' }, { rowid: 2, name: 'Noa' }]} readOnlyRemove onAdded={() => {}} />)
-    const field = screen.getByRole('textbox', { name: /Members/ })
-    expect(screen.getAllByRole('textbox')).toHaveLength(1)
-    expect(screen.getByText('Robin').parentElement).toBe(field.closest('.tag-list'))
-    expect(screen.getByText('Noa').parentElement).toBe(field.closest('.tag-list'))
-  })
-
-  it('a failure other than 409 with onAdded set shows the error toast and does not call onAdded', async () => {
+  it('a failure other than 409 shows the error toast and keeps the text', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { code: 'boom' } }, 500)))
-    const onAdded = vi.fn()
-    renderPage(<MembersBlock members={[]} readOnlyRemove onAdded={onAdded} />)
+    renderPage(<MembersBlock members={[]} />)
     const field = screen.getByRole('textbox', { name: /Members/ })
     fireEvent.change(field, { target: { value: 'Noa' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     expect(await screen.findByText(/Could not save/)).toBeInTheDocument()
-    expect(onAdded).not.toHaveBeenCalled()
     expect(field).toHaveValue('Noa')
   })
 
-  it('a 409 answer also calls onAdded and shows no error toast', async () => {
+  it('a 409 answer counts as added and shows no error toast', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { code: 'duplicate' } }, 409)))
-    const onAdded = vi.fn()
-    renderPage(<MembersBlock members={[{ rowid: 1, name: 'Noa' }]} readOnlyRemove onAdded={onAdded} />)
-    fireEvent.change(screen.getByRole('textbox', { name: /Members/ }), { target: { value: 'Noa' } })
+    renderPage(<MembersBlock members={[{ rowid: 1, name: 'Noa' }]} />)
+    const field = screen.getByRole('textbox', { name: /Members/ })
+    fireEvent.change(field, { target: { value: 'Noa' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-    await waitFor(() => expect(onAdded).toHaveBeenCalledWith('Noa'))
+    await waitFor(() => expect(field).toHaveValue(''))
     expect(screen.queryByText('Could not save')).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
   })
@@ -708,13 +694,6 @@ describe('CurrenciesBlock', () => {
     expect(screen.getAllByRole('combobox')).toHaveLength(1)
     const list = field.closest('.tag-list')!
     expect([...list.querySelectorAll('.tag')].map(tag => tag.textContent)).toEqual(['USD', 'EUR'])
-  })
-
-  it('readOnlyRemove: no tag has a remove button, the search stays, no locked-currency note', () => {
-    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ ok: true })))
-    renderPage(<CurrenciesBlock currencies={[{ rowid: 1, code: 'EUR' }, { rowid: 2, code: 'USD' }]} readOnlyRemove />)
-    expect(screen.queryAllByRole('button', { name: /^Remove/ })).toEqual([])
-    expect(screen.getByRole('combobox', { name: /Currencies/ })).toBeInTheDocument()
   })
 })
 

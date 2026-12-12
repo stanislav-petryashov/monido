@@ -45,7 +45,7 @@ describe('the finding under the title', () => {
   it('the quarter: per month, most of all travel', () => {
     window.history.replaceState({}, '', '/cashflow?p=quarter')
     const { container } = renderWithSnapshot(<CashflowFinding />, snapshot)
-    expect(container.textContent).toBe('July – September 2026: saved $6,422, 15.3% of income (usually 20.3%). Expenses are $720 a month above a usual month, most of all Travel +$1,103.')
+    expect(container.textContent).toBe('July–September 2026: saved $6,422, 15.3% of income (usually 20.3%). Expenses are $720 a month above a usual month, most of all Travel +$1,103.')
   })
 })
 
@@ -79,7 +79,7 @@ describe('the KPIs and the period', () => {
     expect(document.querySelector('.cf-period__range')!.textContent).toBe('June 2026')
     expect(kpis()[0]).toMatch(/^Came in\$14,090/)
     fireEvent.click(screen.getByRole('button', { name: 'Quarter' }))
-    expect(screen.getByText('April – June 2026')).toBeInTheDocument()
+    expect(screen.getByText('April–June 2026')).toBeInTheDocument()
   })
 
   it('a month with a row without a rate is a gap: no bar, no line through it, dashes in its name; the page still opens', () => {

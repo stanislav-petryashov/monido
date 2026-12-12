@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { fmtDayNumeric, fmtMonthYear, fmtPct } from '../../../../lib/formatters'
+import { fmtDayNumeric, fmtMonthYear, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
 import { useMoney } from '../../../../lib/privacy'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { EndsTimeline } from './EndsTimeline'
@@ -78,7 +78,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
         <div className="ln-total">
           <div className="ln-total__l">{t('modules.loans.owedOn', { date: fmtDayNumeric(totals.date) })}</div>
           <div className="ln-total__v num" tabIndex={0}>{money(totals.balance, totals.currency)}</div>
-          {totals.capital && <div className="ln-total__m">{t('modules.loans.inCapital', { month: t(`dates.monthOf.${Number(totals.capital.month.slice(5, 7))}`), amount: money(totals.capital.amount, totals.capital.currency) })}</div>}
+          {totals.capital && <div className="ln-total__m">{t('modules.loans.inCapital', { month: fmtMonthOf(totals.capital.month), amount: money(totals.capital.amount, totals.capital.currency) })}</div>}
         </div>
       )}
       {loans.map(l => (

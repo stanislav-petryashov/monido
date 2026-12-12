@@ -3,7 +3,7 @@ import { accountKey } from '../../src/domain/accounts'
 import type { CashflowRowBase, HistoryPoint } from '../../src/domain/types'
 import {
   beyondSavingsNotes, calculationWarnings, cashflowView, compareView, dataMonth, explanationFacts, goalMetrics, growthForHistory, isDistorting,
-  overviewFlow, overviewMetrics, warningText,
+  overviewFlow, warningText,
 } from '../../src/lib/snapshotSelectors'
 import { ru, withLanguage } from '../helpers/i18n'
 import { emptySnapshot, FIXTURE_MONTHLY_RATE, makeGrowthBeyondSavings, makeSnapshot } from '../helpers/snapshot'
@@ -54,14 +54,6 @@ describe('calculationWarnings source attribution', () => {
     snapshot.cashflow.rows[0].passiveBase = 0
     snapshot.cashflow.rows[0].expenseBase = 1
     expect(calculationWarnings(snapshot, ['cashflow'])).toEqual([])
-  })
-})
-
-describe('overviewMetrics', () => {
-
-  it('summarizes the overview and has no year delta without capital', () => {
-    expect(overviewMetrics(makeSnapshot())).toEqual({ nw: { assets_total: 184508, liabilities_total: 47835, net_worth: 136673 } })
-    expect(overviewMetrics(emptySnapshot())).toEqual({ nw: { assets_total: 0, liabilities_total: 0, net_worth: 0 } })
   })
 })
 

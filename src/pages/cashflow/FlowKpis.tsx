@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { RecordKpis } from '../../components/cards/RecordKpis'
 import type { PeriodFlows, UsualMonth } from '../../domain/cashflowPeriod'
-import { fmtPct } from '../../lib/formatters'
+import { fmtPct, fmtMonthOf } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 
 interface FlowKpisProps {
@@ -30,7 +30,7 @@ export function FlowKpis({ flows, usual, first, fmt }: FlowKpisProps) {
     { key: 'net', label: t(overspent ? 'cashflowPage.kpi.overspent' : 'cashflowPage.kpi.saved'), value: fmt(Math.abs(flows.net)), meta: meta(flows.perMonth.net, 'net'), bad: overspent },
     {
       key: 'rate', label: t('cashflowPage.kpi.rate'), value: fmtPct(flows.rate),
-      meta: usual ? t('cashflowPage.kpi.rateUsual', { rate: fmtPct(usual.rate), count: usual.months.length, month: t(`dates.monthOf.${Number(first.slice(5, 7))}`) }) : t('cashflowPage.kpi.rateNone'),
+      meta: usual ? t('cashflowPage.kpi.rateUsual', { rate: fmtPct(usual.rate), count: usual.months.length, month: fmtMonthOf(first) }) : t('cashflowPage.kpi.rateNone'),
     },
   ]
   return (

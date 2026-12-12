@@ -5,7 +5,7 @@ import { monthOf, monthsBetween } from '../../domain/dates'
 import { monthWindow } from '../../domain/overviewBlocks'
 import type { AssetPeriod, FinanceSnapshot } from '../../domain/types'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
+import { fmtMonth, fmtMonthOf } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { WindowChart } from '../overview/WindowChart'
 
@@ -57,7 +57,7 @@ export function AssetHistoryCard({ snapshot, period, changes, overLabel, compact
         <h2 className="card-hd" id="assets-history">
           {points.length === 24 ? t('pages.assets.historyTitleYears', { count: 2 }) : t('pages.assets.historyTitle', { count: points.length })}
         </h2>
-        <span className="assets-meta">{t('pages.assets.historySince', { month: t(`dates.monthOf.${Number(first.slice(5))}`), year: first.slice(0, 4) })}</span>
+        <span className="assets-meta">{t('pages.assets.historySince', { month: fmtMonthOf(first), year: first.slice(0, 4) })}</span>
       </div>
       <WindowChart
         window={months}

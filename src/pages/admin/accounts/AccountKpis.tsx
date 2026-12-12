@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { AccountReturn } from '../../../domain/accountReturn'
 import type { AccountStats } from '../../../domain/accountStats'
 import { shiftMonth } from '../../../domain/dates'
-import { fmtDayYear, fmtMonth, fmtPct } from '../../../lib/formatters'
+import { fmtDayYear, fmtMonth, fmtPct, fmtMonthOf } from '../../../lib/formatters'
 import { signed } from '../../../lib/pageHelpers'
 import { useMoney } from '../../../lib/privacy'
 
@@ -34,7 +34,7 @@ export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisPr
   const since = (pct: number | null, ago: number) => {
     if (pct === null) return null
     const then = shiftMonth(month, -ago)
-    return t('pages.accounts.kpi.since', { pct: fmtPct(pct, { sign: true }), month: t(`dates.monthOf.${Number(then.slice(5))}`), year: then.slice(0, 4) })
+    return t('pages.accounts.kpi.since', { pct: fmtPct(pct, { sign: true }), month: fmtMonthOf(then), year: then.slice(0, 4) })
   }
   const change = (v: number | null) => (v === null ? '—' : signed(v, money))
   const foreign = base !== null && base.valueBase !== null && base.currency !== currency
@@ -57,7 +57,7 @@ export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisPr
       key: 'return', label: t('pages.accounts.kpi.return'),
       value: ret?.annualRate != null ? fmtPct(ret.annualRate * 100, { sign: true }) : '—',
       meta: ret === null ? t('pages.accounts.kpi.returnUnknown')
-        : t(ret.annualRate === null ? 'pages.accounts.kpi.returnShort' : 'pages.accounts.kpi.returnSince', { gain: change(ret.gain), month: t(`dates.monthOf.${Number(ret.firstMonth.slice(5))}`), year: ret.firstMonth.slice(0, 4), count: ret.months }),
+        : t(ret.annualRate === null ? 'pages.accounts.kpi.returnShort' : 'pages.accounts.kpi.returnSince', { gain: change(ret.gain), month: fmtMonthOf(ret.firstMonth), year: ret.firstMonth.slice(0, 4), count: ret.months }),
     })
   }
   return (

@@ -1001,15 +1001,6 @@ summary:focus-visible {
 .notice__text { color: var(--text-2); font-size: var(--fs-sm); min-width: 0; }
 .notice__title { display: inline; margin-right: var(--sp-1); color: var(--text-1); font-size: inherit; font-weight: 600; }
 
-/* The segmented bar: a share as whole segments on --track, the remainder fills the next one partly (goals, the main number, the Overview cards) */
-.segbar { display: flex; gap: var(--sp-05); height: 10px; }
-.segbar__seg { flex: 1; min-width: 0; border-radius: 3px; background: var(--track); overflow: hidden; }
-.segbar__seg > b { display: block; height: 100%; background: var(--primary); }
-.segbar--member-1 .segbar__seg > b { background: var(--member-1); }
-.segbar--member-2 .segbar__seg > b { background: var(--member-2); }
-.segbar--member-3 .segbar__seg > b { background: var(--member-3); }
-.segbar--member-4 .segbar__seg > b { background: var(--member-4); }
-.segbar--ink .segbar__seg > b { background: var(--text-1); }
 
 /* The ring: arcs on --track, the filled ones in --primary (amber and red where a step is an assessment), the figure in the centre */
 .ring { display: block; flex-shrink: 0; }
@@ -1042,7 +1033,7 @@ summary:focus-visible {
   :root .switch[aria-checked='true']::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
   :root .ln-sched tr.is-current { outline: 2px solid Highlight; outline-offset: -2px; }
   .zones__seg--on::before { border-top-color: CanvasText; }
-  .zones__seg, .segbar, .ring { forced-color-adjust: none; }
+  .zones__seg, .ring { forced-color-adjust: none; }
   /* a text button in a hint ("Make it 12%", "Use the formula") would otherwise be drawn as plain button text */
   :root .link-button { color: LinkText; }
 }

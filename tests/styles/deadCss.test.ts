@@ -61,8 +61,8 @@ function declaredTokens(): string[] {
   return [...new Set([...readCss(CSS_FILES[0]).matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map(m => m[1]))]
 }
 
-/** Semantic colors substituted into the template `var(--${color}…)` (SemanticColor in ui/types.ts). */
-const SEMANTIC = ['primary', 'secondary', 'success', 'error', 'warning', 'info']
+/** Colors substituted into the template `var(--${color}…)`: SemanticColor in ui/types.ts and the member tones of ui/memberTint.ts. */
+const SEMANTIC = ['primary', 'secondary', 'success', 'error', 'warning', 'info', 'member-1', 'member-2', 'member-3', 'member-4']
 /** Tails of template tokens: `var(--${color}-16)` → `-16`, `var(--${color})` → ``. */
 const dynamicSuffixes = [...code.matchAll(/--\$\{\}(-[\w-]+)?/g)].map(m => m[1] ?? '')
 
