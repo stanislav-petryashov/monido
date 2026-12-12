@@ -26,7 +26,9 @@ export function useAdminRows<R = Row>(table: string, enabled = true) {
  */
 export async function optimisticRows<R>(rows: R[], setRows: (update: SetStateAction<R[]>) => void, update: (rows: R[]) => R[], write: () => Promise<boolean>): Promise<boolean> {
   let shown: R[] | null = null
-  setRows(current => (shown = update(current)))
+  setRows(update)
+  // the cache stores a structurally shared copy of a changed list, so remember the copy, not what update returned
+  setRows(current => (shown = current))
   const done = await write()
   if (!done) setRows(current => (current === shown ? rows : current))
   return done
