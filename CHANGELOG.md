@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- When saving or deleting an early payment or a property valuation fails, the screen shows the stored rows again. Before, the rejected change stayed on screen, and in the loan schedule, until the screen was opened again.
 - A spending source can no longer be named "account". Claude could save one, and the Categories screen could then delete it but not change it.
 - "Check" in "Settings → Data → Import history" no longer reloads the month-close state and the dashboard figures: it writes nothing.
 - A signal from monido-mcp no longer reopens the set-up window after it closed. Before, every proposal Claude wrote through `monido-mcp` gave anyone who could reach the site another 15 minutes to set the family password on an install that had none. `reset-password` still opens the window.
