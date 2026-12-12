@@ -11,8 +11,6 @@
 .category-catalog:not(.category-catalog--expanded) .category-catalog__item:not(.category-catalog__item--preview) { display: none; }
 .category-catalog__count { color: var(--text-2); font-size: var(--fs-sm); font-weight: 400; margin-inline-start: var(--sp-05); }
 .category-catalog__toggle { align-self: flex-start; }
-.category-catalog__tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
-.category-catalog__tools[hidden] { display: none; }
 .category-catalog__help { max-width: none; line-height: 1.6; }
 @media (max-width: 640px) {
   .category-catalog { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- "Add standard categories" on "Income and expenses → Categories" is shown while any standard category is missing, without unfolding the list first. A new family saw only "Loan payments" and had to press "Show all" to find it.
+
 ### Fixed
 
 - A signal from monido-mcp no longer reopens the set-up window after it closed. Before, every proposal Claude wrote through `monido-mcp` gave anyone who could reach the site another 15 minutes to set the family password on an install that had none. `reset-password` still opens the window.

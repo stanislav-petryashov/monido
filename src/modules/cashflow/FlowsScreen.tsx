@@ -112,13 +112,11 @@ export function FlowsScreen() {
           </div>
         )}
         {categories.length > 0 && <ShowAll className="category-catalog__toggle" expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
-        <div className="category-catalog__tools" hidden={!catalogExpanded && categories.length > 0}>
-        {canEdit && data && missing.length > 0 && (
+        {canEdit && missing.length > 0 && (
           <div className="form-actions form-actions--start">
             <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
           </div>
         )}
-        </div>
         <p className="note category-catalog__help">{t(`${P}.categories.text`)}</p>
       </SettingsSection>}
 
