@@ -70,7 +70,7 @@ Reading the report: open `reports/mutation/mutation.html` (or the downloaded art
 
 ## End-to-end tests
 
-`npm run e2e` builds the app and runs the Playwright tests of `tests/e2e/` in Chromium (`playwright.config.ts`, 2 workers). Playwright starts two servers through `tests/e2e/server.ts`, each the built `dist/server/main.js` on a fresh temporary `DATA_DIR` that is removed when it stops: the family app on port 41731, with the English demo family written by `scripts/seed.ts` and no password yet, and the demo server (`AUTH_MODE=demo`) on 41732. `./data-dev` and real data are never opened. The first time, install the browser with `npx playwright install chromium`, or run against the installed Chrome with `PW_CHANNEL=chrome npm run e2e`. A run takes about 30 seconds after the build.
+`npm run e2e` builds the app and runs the Playwright tests of `tests/e2e/` in Chromium and in WebKit, Safari's engine (`playwright.config.ts`, 2 workers). For each browser Playwright starts two servers through `tests/e2e/server.ts`, each the built `dist/server/main.js` on a fresh temporary `DATA_DIR` that is removed when it stops: the family app on port 41731 (WebKit: 41733), with the English demo family written by `scripts/seed.ts` and no password yet, and the demo server (`AUTH_MODE=demo`) on 41732 (WebKit: 41734). `./data-dev` and real data are never opened. The first time, install the browsers with `npx playwright install chromium webkit`; `PW_CHANNEL=chrome npm run e2e` uses the installed Chrome in place of Chromium. After a build, `npx playwright test --project='webkit-*'` runs one browser. A run takes about 45 seconds after the build.
 
 What the tests cover:
 
