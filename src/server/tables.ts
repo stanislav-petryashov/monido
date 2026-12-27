@@ -5,7 +5,7 @@ import type { DatabaseSync } from 'node:sqlite'
 export const quoteIdent = (name: string) => `"${name.replace(/"/g, '""')}"`
 
 /** The predicate of every row of `spending_categories` but the reserved loan_payment category (not family data: a fresh install has it). */
-export const NOT_RESERVED_CATEGORY = "kind <> 'loan_payment'"
+const NOT_RESERVED_CATEGORY = "kind <> 'loan_payment'"
 
 /** The ordinary tables of a `PRAGMA table_list` answer but SQLite's own and `skip`, sorted. */
 export function familyTables(listed: readonly Record<string, unknown>[], skip: ReadonlySet<string>): string[] {

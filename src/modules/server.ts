@@ -5,6 +5,7 @@ import type { AppConfig, ModuleEnv } from '../server/config'
 import type { AccountIdentity } from '../domain/api'
 import type { PreparedStatement, Database } from '../server/db'
 import type { Actor } from '../server/http'
+import type { Language } from '../i18n/languages'
 import { advisorServer } from './advisor/server'
 import { cashflowServer } from './cashflow/server'
 import { loansServer } from './loans/server'
@@ -29,6 +30,8 @@ export interface ServerModule {
   routes?: (ctx: { db: Database; config: AppConfig; auth: AuthRuntime; download: boolean }) => Hono
   /** The hourly run on the timer */
   scheduled?: (ctx: { db: Database; env: ModuleEnv; auth: AuthRuntime }) => Promise<void>
+  /** The rows the module gives a family whose first-run setup ends (after a wipe too), written with the setup flag; read only. */
+  planSetup?: (ctx: { db: Database; language: Language }) => Promise<PreparedStatement[]>
   /** Read/validate only: contribute account-dependent writes to the caller's guarded transaction. */
   planRenameAccount?: (ctx: { db: Database; actor: Actor }, from: AccountIdentity, to: AccountIdentity) => Promise<PreparedStatement[]>
 }

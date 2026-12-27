@@ -16,8 +16,12 @@ export const advisorClient: ClientModule = {
       section: 'settings', path: '/advisor/connect', title: 'modules.advisor.connect.title', icon: IconMessageCircleQuestion, order: 90, menu: false,
       page: lazyWithChunks(() => import('./ConnectPage').then(m => ({ default: m.ConnectPage })), 'advisor'),
     },
+    {
+      section: 'settings', path: '/settings/claude', area: '/settings/general', menu: false, title: 'modules.advisor.connect.title', icon: IconMessageCircleQuestion, order: 25,
+      page: lazyWithChunks(() => import('./ClaudeSettingsPage').then(m => ({ default: m.ClaudeSettingsPage })), 'advisor'),
+    },
   ],
-  statementsPath: '/advisor',
+  statementsPath: '/settings/claude',
   // a sign-in switch ends Claude's connections: the warning in Family and access, with the page texts' chunk
   signInSwitchNotice: lazyWithChunks(() => import('./SwitchNotice').then(m => ({ default: m.SwitchNotice })), 'advisor'),
 }

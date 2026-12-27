@@ -10,8 +10,8 @@ import type { SemanticColor } from '../../ui/types'
 import { MetaList } from '../../ui/MetaList'
 
 type Status = ReturnType<typeof aggregateAvailability>['accounts'][number]['status']
-type Shown = Status | 'unavailable'
-const CHIP: Record<Shown, SemanticColor> = { confirmed: 'success', unavailable: 'secondary', negative: 'secondary', unknown: 'warning', stale: 'warning', missingFx: 'warning', invalid: 'warning' }
+type Shown = Status | 'unavailable' | 'assumed'
+const CHIP: Record<Shown, SemanticColor> = { confirmed: 'success', assumed: 'success', unavailable: 'secondary', negative: 'secondary', unknown: 'warning', stale: 'warning', missingFx: 'warning', invalid: 'warning' }
 const EARMARKS = ['reserve', 'goals', 'commitments'] as const
 const PARTS = [...EARMARKS, 'free'] as const
 
@@ -19,6 +19,8 @@ interface AccountRowProps {
   account: AccountValue
   assessment?: AvailabilityAssessment
   status: Status
+  /** Counted as available without a confirmation (a bank account with nothing set aside) */
+  assumed: boolean
   month: string
   members: string[]
   money: (value: number, currency?: string) => string
@@ -34,12 +36,12 @@ interface AccountRowProps {
  * (hatched when not available at once, empty until confirmed) with the caption, the balance in its currency, the status
  * chip and the action.
  */
-export function AccountRow({ account, assessment, status, month, members, money, onAction, open, children }: AccountRowProps) {
+export function AccountRow({ account, assessment, status, assumed, month, members, money, onAction, open, children }: AccountRowProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const confirmed = status === 'confirmed' || status === 'missingFx'
   // last month's answer is not this month's: the row asks again; a balance changed after this month's answer says so
-  const shown: Shown = status === 'confirmed' && !assessment!.available ? 'unavailable' : status === 'stale' && assessment!.month !== month ? 'unknown' : status
+  const shown: Shown = status === 'confirmed' && !assessment!.available ? 'unavailable' : status === 'confirmed' && assumed ? 'assumed' : status === 'stale' && assessment!.month !== month ? 'unknown' : status
   const parts = confirmed ? accountParts(account, assessment) : null
   const unavailable = confirmed && !assessment!.available
   const caption = status === 'negative' ? t('availability.captionNegative')

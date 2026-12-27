@@ -2,7 +2,7 @@ import { historicalBudget } from './financialAnalysis'
 import { round2 } from './fx'
 import type { AccountValue, FinanceSnapshot } from './types'
 
-/** Monthly confirmation in the account's own currency; never carried forward implicitly. */
+/** Monthly confirmation in the account's own currency; earmarks and a "not available" are never carried forward implicitly. */
 export interface AvailabilityAssessment {
   month: string; name: string; member: string; currency: string; balance: number
   available: boolean; reserve: number; goals: number; commitments: number
@@ -15,16 +15,25 @@ export function validAssessment(a: AvailabilityAssessment): boolean {
     && (a.available || amounts.every(x => x === 0))
 }
 
+/** A bank account is money at hand until told otherwise: with no answer yet, or a last one that set nothing aside, it needs no monthly confirmation */
+const countsByDefault = (account: AccountValue, last: AvailabilityAssessment | undefined): boolean =>
+  account.class === 'bank' && account.value >= 0 && (!last || (last.available && last.currency === account.currency && last.reserve === 0 && last.goals === 0 && last.commitments === 0))
+
 export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete: boolean) {
   let unknown = 0, stale = 0, blocked = !complete || month === null || accounts.length === 0
   const totals = { available: 0, reserve: 0, goals: 0, commitments: 0, free: 0 }
   const rows = accounts.map(account => {
     const matching = assessments.filter(a => a.name === account.name && a.member === account.member)
-    const assessment = matching.find(a => a.month === month) ?? matching.toSorted((a, b) => b.month.localeCompare(a.month)).at(0)
+    const last = matching.find(a => a.month === month) ?? matching.toSorted((a, b) => b.month.localeCompare(a.month)).at(0)
+    const current = last?.month === month && last.currency === account.currency && last.balance === account.value
+    const assumed = month !== null && !current && countsByDefault(account, last)
+    const assessment = assumed
+      ? { month, name: account.name, member: account.member, currency: account.currency, balance: account.value, available: true, reserve: 0, goals: 0, commitments: 0 }
+      : last
     let status: 'confirmed' | 'unknown' | 'stale' | 'negative' | 'missingFx' | 'invalid' = 'confirmed'
     if (account.value < 0) status = 'negative'
     else if (!assessment) { status = 'unknown'; unknown++; blocked = true }
-    else if (assessment.month !== month || assessment.currency !== account.currency || assessment.balance !== account.value) { status = 'stale'; stale++; blocked = true }
+    else if (!assumed && !current) { status = 'stale'; stale++; blocked = true }
     else if (!validAssessment(assessment)) { status = 'invalid'; blocked = true }
     else if (account.valueBase === null) { status = 'missingFx'; blocked = true }
     else if (assessment.available) {
@@ -34,7 +43,7 @@ export function aggregateAvailability(month: string | null, accounts: readonly A
       totals.goals += assessment.goals * ratio
       totals.commitments += assessment.commitments * ratio
     }
-    return { account, assessment, status }
+    return { account, assessment, status, assumed }
   })
   for (const key of ['available', 'reserve', 'goals', 'commitments'] as const) totals[key] = round2(totals[key])
   totals.free = round2(totals.available - totals.reserve - totals.goals - totals.commitments)
@@ -83,7 +92,7 @@ export function availabilityParts(aggregate: Aggregate): { total: number; availa
   return { total, available: aggregate.available, availableShare: share(aggregate.available), parts: parts.map(p => ({ ...p, share: share(p.amount) })) }
 }
 
-/** The month's confirmation so far: accounts to confirm (non-negative), the ones confirmed, and those still waiting, in list order. */
+/** The month's confirmation so far: accounts to confirm (non-negative), the ones confirmed or counted without it (`assumed`), and those still waiting, in list order. */
 export function confirmationProgress(aggregate: Aggregate): { total: number; confirmed: number; accounts: { account: AccountValue; confirmed: boolean }[]; waiting: AccountValue[] } {
   const accounts = aggregate.accounts.filter(({ status }) => status !== 'negative').map(({ account, status }) => ({ account, confirmed: status === 'confirmed' || status === 'missingFx' }))
   return { total: accounts.length, confirmed: accounts.filter(a => a.confirmed).length, accounts, waiting: accounts.filter(a => !a.confirmed).map(a => a.account) }

@@ -421,7 +421,7 @@ Migration `0020`: the advisor connector's OAuth state, written only by `src/modu
 
 Migration `0021` adds `telegram_id`: the Telegram account the user was linked to when they approved the connection, copied to every token of the chain on refresh. A token is live only while `users.telegram_id` is still that account, so linking the member to another Telegram account ends the old account's connection (it is not counted as connected, `/mcp` answers 401, a refresh is `invalid_grant` and revokes the chain); linking the old account back does not revive it (migration 0022: a token older than `users.telegram_linked_at` is dead too). Tokens from before the migration get `''`, which no linked account has: they are dead on their next use and their owner connects once more (the rows stay until pruned, so a reused refresh token is still recognised). The column comes last in the real table.
 
-These are credentials, not family data and not module data (they are not among the `advisor` module's `tables`): a wipe empties both tables (Claude is disconnected for everyone), a restore keeps the live rows and never copies a backup file's, and the demo writer empties them with the users it replaces. They are not in the Records API, the journal or the CSV export.
+These are credentials, not family data and not module data (they are not among the `advisor` module's `tables`): a wipe keeps them, but for the tokens of the users it removes (Claude stays connected), a restore keeps the live rows and never copies a backup file's, and the demo writer empties them with the users it replaces. They are not in the Records API, the journal or the CSV export.
 
 ```sql
 CREATE TABLE oauth_clients (

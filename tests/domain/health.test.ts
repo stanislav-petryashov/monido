@@ -28,18 +28,17 @@ describe('computeHealth', () => {
       avg_debt_rate: { value: 16.5, zone: 'amber' },
       consumer_debt_months: { value: 3.75, zone: 'excellent' },
       debt_payment_ratio: { value: 12.5, zone: 'green' },
-      income_diversification: { value: 10.94, zone: 'amber' },
     })
     // The score follows the zone, boundaries included: emergency_months = 3 is amber (30), debt_to_asset = 20 is green (70)
-    // 20 + 4.5 + 12 + 3.5 + 4 + 3 + 4 + 2 + 7 (debt_payment_ratio 12.5 → green, 70 × .10)
-    expect(h.composite).toBe(60)
+    // 20 + 4.5 + 15 + 3.5 + 4 + 3 + 4 + 7 (debt_payment_ratio 12.5 → green, 70 × .10)
+    expect(h.composite).toBe(61)
   })
 
   it('scores a value exactly on a threshold in the zone the card shows', () => {
     // liquid 3600 / expense 3600 = 1 month → red → 0 points (not the amber tier)
     const h = computeHealth({ capital: { ...capital, liquid: 3600 }, month, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics.emergency_months).toEqual({ value: 1, zone: 'red' })
-    expect(h.composite).toBe(55.5)
+    expect(h.composite).toBe(56.5)
   })
 
   it('counts the emergency fund in months of the expenses it is given (the year’s average), not the month’s', () => {
@@ -52,7 +51,7 @@ describe('computeHealth', () => {
     // liquid 3614 / expense 3600 = 1.0039 months, shown as 1 → red (≤ 1), 0 points, as for exactly 1
     const h = computeHealth({ capital: { ...capital, liquid: 3614 }, month, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics.emergency_months).toEqual({ value: 1, zone: 'red' })
-    expect(h.composite).toBe(55.5)
+    expect(h.composite).toBe(56.5)
   })
 
   it('reports missing inputs as null and re-weights the composite', () => {
@@ -119,7 +118,7 @@ describe('every metric', () => {
   it('the report has all HEALTH_KEYS; without a closed month the flow metrics are no data, not zeros', () => {
     expect(Object.keys(computeHealth({ capital, month, realGrowthYoy, coverage: KNOWN }).metrics).sort()).toEqual([...HEALTH_KEYS].sort())
     const none = computeHealth({ capital, month: null, realGrowthYoy, coverage: KNOWN }).metrics
-    for (const key of ['savings_rate', 'emergency_months', 'fi_rate', 'income_diversification', 'consumer_debt_months', 'debt_payment_ratio'] as const) {
+    for (const key of ['savings_rate', 'emergency_months', 'fi_rate', 'consumer_debt_months', 'debt_payment_ratio'] as const) {
       expect(none[key], key).toEqual({ value: null, zone: null })
     }
   })
@@ -132,7 +131,6 @@ describe('zoneOf at every border', () => {
     ['savings_rate', [5, 15, 25], 'more is better'],
     ['fi_rate', [3, 10, 25], 'more is better'],
     ['real_growth_yoy', [0, 3, 7], 'more is better'],
-    ['income_diversification', [5, 15, 30], 'more is better'],
     ['debt_to_asset', [20, 40, 60], 'less is better'],
     ['avg_debt_rate', [10, 15, 20], 'less is better'],
     ['consumer_debt_months', [6, 12, 24], 'less is better'],

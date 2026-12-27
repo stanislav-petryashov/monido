@@ -405,12 +405,6 @@
       "formula": "Σ cuotas previstas del mes ÷ ingresos del mes cerrado.",
       "advice": "Las cuotas de préstamos se llevan demasiado de los ingresos: amortiza o refinancia el préstamo con la cuota más alta"
     },
-    "income_diversification": {
-      "title": "Peso de los ingresos pasivos",
-      "meaning": "La parte de los ingresos que no procede del trabajo. Cuanto mayor, mejor resiste la familia la pérdida de un empleo.",
-      "formula": "Ingresos pasivos ÷ ingresos totales del mes cerrado.",
-      "advice": "Aumenta el peso de los ingresos pasivos: reduce los riesgos"
-    },
     "fact": {
       "value": "Valor",
       "assets": "Activos",
@@ -1055,8 +1049,7 @@
         "real_growth_yoy": "Crecimiento real en el año",
         "avg_debt_rate": "Interés de la deuda",
         "consumer_debt_months": "Deuda de consumo",
-        "debt_payment_ratio": "Cuotas de préstamos sobre ingresos",
-        "income_diversification": "Ingresos más allá del salario"
+        "debt_payment_ratio": "Cuotas de préstamos sobre ingresos"
       },
       "noData": "No hay datos suficientes para una valoración",
       "noDataText": "Para calcular los indicadores se necesitan los saldos de las cuentas y los ingresos y gastos de al menos un mes. Introdúcelos en",

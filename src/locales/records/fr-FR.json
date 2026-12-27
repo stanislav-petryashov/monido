@@ -369,7 +369,6 @@
       },
       "backupFirst": "Téléchargez une sauvegarde avant de remplacer ou de supprimer des données.",
       "deleteTitle": "Supprimer les données de la famille",
-      "deleteNote": "Supprime les données financières et l’historique. Vous ne pourrez les récupérer qu’à partir d’une sauvegarde.",
       "details": "Ce qui est supprimé et ce qui est conservé"
     },
     "loans": {

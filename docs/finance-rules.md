@@ -34,7 +34,6 @@ The source data lives in the tables `assets`, `monthly_cashflow`, `loans`, `loan
 | Average debt rate | `avg_debt_rate` | the balance-weighted average rate across all debts |
 | Consumer debt (mo.) | `consumer_debt_months` | `consumer_balance / monthly_income` |
 | Loan payments to income | `debt_payment_ratio` | `Σ scheduled payments of the snapshot month / income of the closed month × 100`, all loans |
-| Income diversification | `income_diversification` | `passive_income / total_income × 100` |
 | Net worth growth per year | `capital_growth` | `(net_worth_latest / net_worth_first)^(12 / months) − 1` over all closed months with balances, the family's own savings included |
 | Growth beyond savings per year | `growth_beyond_savings` | per month `(NW_end − NW_start − saving) / (NW_start + saving / 2)`, chained over the used months and annualised: `growthBeyondSavings.annualRate` |
 
@@ -249,15 +248,6 @@ Each kind and level fires once (added this year: once a year); a month that pass
 | Investment portfolio | 30–50% | < 10% (money is not working) |
 | Real estate | 20–40% | > 70% (illiquid) |
 
-### Income diversification (`income_diversification`)
-
-| `income_diversification`, % | Zone | Meaning |
-|-----------------------|--------|--------|
-| ≤ 5 | 🔴 Critical | 100% dependence on salary, high risk |
-| 5 < x ≤ 15 | 🟠 Needs work | The start of diversification |
-| 15 < x ≤ 30 | 🟢 Good | |
-| > 30 | 🟢 Excellent | A serious financial cushion |
-
 **Source of passive income in the system:** the `passive_income` field in `monthly_cashflow` (dividends, coupons, rent)
 
 ---
@@ -284,7 +274,7 @@ Each kind and level fires once (added this year: once a year); a month that pass
 
 ## Question-led planning and analysis
 
-- Availability confirmations describe existing account money in its native currency, signed by account identity, month, currency and balance. They do not add money to capital or goal progress. Available money partitions into reserve, goal funds, known commitments and free remainder; totals are rounded in display currency. An unknown/stale confirmation, missing current account or unavailable FX prevents a confirmed aggregate. Negative account balances are excluded from spendable funds and retain existing signed capital accounting.
+- Availability confirmations describe existing account money in its native currency, signed by account identity, month, currency and balance. They do not add money to capital or goal progress. Available money partitions into reserve, goal funds, known commitments and free remainder; totals are rounded in display currency. A bank account counts as available without a confirmation while its last one, if any, said the money is available and set nothing aside, in the same currency. For the rest, an unknown/stale confirmation, missing current account or unavailable FX prevents a confirmed aggregate. Negative account balances are excluded from spendable funds and retain existing signed capital accounting.
 - Reserve coverage uses three consecutive complete closed months of all-in expenses, with actual loan payments counted once. It does not claim coverage of a verified essential-only budget. Incomplete historical account-months block the answer.
 - The capital bridge ("What changed our net worth", `capitalChange`) uses adjacent complete months and splits the change into saved from income, scheduled debt principal, investments, exchange rates, property revaluation, neutral moves and the unexplained rest, as above. It is not the Modified Dietz return. Historical completeness is checked before unknown FX amounts can be zero-omitted from totals.
 - Category changes compare the last closed month with the previous 3/6/12 months. Missing categories are zero only in fully allocated months. A recurring pattern means positive observations in at least three of the last four complete months, not guaranteed recurrence. The user creates categories explicitly through the existing income/expense allocation flow.

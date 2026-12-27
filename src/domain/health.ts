@@ -4,11 +4,11 @@ import type { CapitalSnapshot, FinanceSnapshot, HealthKey, HealthReport, LoanBal
 
 export const HEALTH_KEYS: readonly HealthKey[] = [
   'savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset',
-  'real_growth_yoy', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio', 'income_diversification',
+  'real_growth_yoy', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio',
 ]
 
 /** Passive-income progress is separate from current financial stability. */
-export const isIndependenceMetric = (key: HealthKey): boolean => key === 'fi_rate' || key === 'income_diversification'
+export const isIndependenceMetric = (key: HealthKey): boolean => key === 'fi_rate'
 
 // [a, b, c]: normal metrics — ≤a red, ≤b amber, ≤c green, above excellent;
 // inverse metrics — ≥c red, ≥b amber, ≥a green, below excellent.
@@ -21,7 +21,6 @@ const ZONES: Record<HealthKey, { thresholds: [number, number, number]; inverse?:
   avg_debt_rate:          { thresholds: [10, 15, 20], inverse: true },
   consumer_debt_months:   { thresholds: [6, 12, 24], inverse: true },
   debt_payment_ratio:     { thresholds: [10, 30, 50], inverse: true },
-  income_diversification: { thresholds: [5, 15, 30] },
 }
 
 /** A metric's zone thresholds — the norms are written from them. */
@@ -55,8 +54,8 @@ export function zoneOf(key: HealthKey, value: number): Zone {
 
 /** @public Composite weights; they add up to 1. */
 export const HEALTH_WEIGHTS: Record<HealthKey, number> = {
-  emergency_months: 0.15, savings_rate: 0.20, fi_rate: 0.20, debt_to_asset: 0.05,
-  real_growth_yoy: 0.10, avg_debt_rate: 0.10, consumer_debt_months: 0.05, debt_payment_ratio: 0.10, income_diversification: 0.05,
+  emergency_months: 0.15, savings_rate: 0.20, fi_rate: 0.25, debt_to_asset: 0.05,
+  real_growth_yoy: 0.10, avg_debt_rate: 0.10, consumer_debt_months: 0.05, debt_payment_ratio: 0.10,
 }
 
 /** Points per zone: red 0, excellent 100 (or the `top` step inside the zone). Zone borders are ZONES, via zoneOf. */
@@ -69,7 +68,6 @@ const SCORES: Record<HealthKey, { amber: number; green: number; top?: (v: number
   avg_debt_rate:          { amber: 30, green: 60, top: v => v > 5 ? 85 : 100 },
   consumer_debt_months:   { amber: 30, green: 60, top: v => v > 0 ? 80 : 100 },
   debt_payment_ratio:     { amber: 30, green: 70 },
-  income_diversification: { amber: 40, green: 70 },
 }
 
 /** 0–100 score of one metric; the same zone the card shows gives the same tier. */
@@ -130,7 +128,6 @@ export function computeHealth({ capital, month, fundExpense, coverage, realGrowt
     avg_debt_rate: ifKnown(known(capital.loans, l => l.balanceBase), debt > 0 ? weightedRate / debt : 0),
     consumer_debt_months: ifKnown(known(capital.loans.filter(isConsumer), l => l.balanceBase), income > 0 ? consumer / income : null),
     debt_payment_ratio: ifKnown(known(capital.loans.filter(l => l.payment > 0), l => l.paymentBase), income > 0 ? (loanPaymentsBase(capital.loans) / income) * 100 : null),
-    income_diversification: income > 0 ? (passive / income) * 100 : null,
   }
 
   let weighted = 0

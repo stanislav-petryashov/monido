@@ -369,7 +369,6 @@
       },
       "backupFirst": "Descarga una copia de seguridad antes de sustituir o eliminar datos.",
       "deleteTitle": "Eliminar los datos de la familia",
-      "deleteNote": "Elimina los datos financieros y el historial. Solo puedes recuperarlos desde una copia de seguridad.",
       "details": "Qué se elimina y qué se conserva"
     },
     "loans": {

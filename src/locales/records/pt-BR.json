@@ -369,7 +369,6 @@
       },
       "backupFirst": "Baixe um backup antes de substituir ou excluir dados.",
       "deleteTitle": "Excluir os dados da família",
-      "deleteNote": "Exclui os dados financeiros e o histórico. Só é possível recuperá-los a partir de um backup.",
       "details": "O que é excluído e o que é mantido"
     },
     "loans": {

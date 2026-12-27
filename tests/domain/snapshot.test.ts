@@ -453,7 +453,7 @@ describe('every module counts; income and expenses only while tracked', () => {
     expect(emergencyFundMonths(s)).toBeNull()
     expect(s.growthBeyondSavings).toBeNull()
     expect(s.analysisMonths?.every(m => !m.cashflow)).toBe(true)
-    for (const k of ['savings_rate', 'emergency_months', 'fi_rate', 'income_diversification', 'consumer_debt_months', 'debt_payment_ratio'] as const) {
+    for (const k of ['savings_rate', 'emergency_months', 'fi_rate', 'consumer_debt_months', 'debt_payment_ratio'] as const) {
       expect(s.health?.metrics[k], k).toEqual({ value: null, zone: null })
     }
     expect(s.health?.metrics.debt_to_asset?.value).not.toBeNull()

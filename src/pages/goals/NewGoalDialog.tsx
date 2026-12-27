@@ -11,7 +11,7 @@ import { useSnapshotWrite } from '../admin/adminQuery'
 import { FormDialog } from '../admin/ui/FormDialog'
 import { useReferenceLists } from '../admin/shared'
 import { GoalFieldInputs, WhatHappens, type GoalFields } from './GoalForm'
-import { GOAL_ROWS, rowOf, type PreviewContext } from './goalRows'
+import { GOAL_ROWS, rowOf, savedOffer, type PreviewContext } from './goalRows'
 
 /** The draft's key while it is typed: no stored goal has it */
 const DRAFT_ID = '__draft__'
@@ -66,7 +66,7 @@ function NewGoal({ currency, context, ask, onCreated, onClose }: NewGoalDialogPr
     <FormDialog title={t('goalsPage.form.newTitle')} submitLabel={t('goalsPage.form.create')} onSubmit={create} submitDisabled={!rows}
       beforeCancel={changed(data, empty) ? confirmDiscard : undefined} onCancel={onClose}>
       <div className="gl-form gl-form--dialog">
-        <GoalFieldInputs data={data} setData={setData} currencies={currencies} wasMonth={null} submitted={submitted}
+        <GoalFieldInputs data={data} setData={setData} currencies={currencies} wasMonth={null} submitted={submitted} offer={savedOffer(data, DRAFT_ID, context)}
           fire={fireGoal ? { offered: false, other: fireGoal.name } : { offered: true }} />
         <WhatHappens preview={preview} currency={data.currency} was={null} fmt={context.fmt} ask={ask} />
       </div>

@@ -249,12 +249,4 @@ export const METRICS: Catalog = {
     ],
     health: { unit: 'pct' },
   },
-  income_diversification: {
-    value: healthValue('income_diversification', 'pct'),
-    facts: s => [
-      money('monthPassive', s.cashflow.closedMonth?.passive),
-      money('monthActive', s.cashflow.closedMonth?.active),
-    ],
-    health: { unit: 'pct' },
-  },
 }

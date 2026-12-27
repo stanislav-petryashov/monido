@@ -9,11 +9,14 @@ import { openMonths, prevFinishedMonth } from '../../domain/monthClose'
 import { allocatedByFlow, allocationExcess } from '../../domain/spending'
 import type { CategoryFlow, CategoryKind, MsgParams, SpendingCategory } from '../../domain/types'
 import { categoryRow, loadClosedMonths } from '../../server/data'
+import { createI18n } from '../../i18n/core'
+import type { Language } from '../../i18n/languages'
 import type { Database, PreparedStatement } from '../../server/db'
 import { InputError, isConstraint, type Actor } from '../../server/http'
 import { getMonthCloseState } from '../../server/monthClose'
 import { commitMutation } from '../../server/mutations'
 import { linesOfMonth } from './allocation'
+import { STANDARD_CATEGORIES } from './standardCategories'
 import { insertStatement, logStatement, nextRowid, tableColumns } from '../../server/rows'
 
 /** Control and format characters (bidi overrides, zero-width): these texts reach Claude, so they stay plain */
@@ -204,6 +207,18 @@ async function assertNameFree(db: Database, name: string, exceptId: number | nul
   const rows = (await db.prepare('SELECT id, name FROM spending_categories').all()).results
   const folded = name.toLowerCase()
   if (rows.some(r => num(r.id) !== exceptId && str(r.name).toLowerCase() === folded)) throw new InputError('category_exists', 409)
+}
+
+/**
+ * The standard categories in the family language for a family without a category of its own, else nothing. Not journaled:
+ * like the reserved category, they come with a new install.
+ */
+export async function buildStandardCategories(db: Database, language: Language): Promise<PreparedStatement[]> {
+  const { t } = await createI18n(language)
+  if (await db.prepare("SELECT 1 AS n FROM spending_categories WHERE kind <> 'loan_payment' LIMIT 1").first()) return []
+  return STANDARD_CATEGORIES.map(({ key, flow, kind, oneOff }) =>
+    db.prepare('INSERT OR IGNORE INTO spending_categories (name, kind, flow, one_off) VALUES (?, ?, ?, ?)')
+      .bind(t(`modules.cashflow.spending.defaults.${key}`), kind ?? 'optional', flow, oneOff ? 1 : 0))
 }
 
 /**

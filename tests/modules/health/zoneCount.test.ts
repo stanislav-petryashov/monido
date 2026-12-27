@@ -24,7 +24,7 @@ describe('zoneCount', () => {
   })
 
   it('ignores the independence metrics whatever their zone', () => {
-    expect(zoneCount(report({ fi_rate: 'red', income_diversification: 'amber' }))).toMatchObject({ total: 7, good: 7, amber: [], red: [] })
+    expect(zoneCount(report({ fi_rate: 'red' }))).toMatchObject({ total: 7, good: 7, amber: [], red: [] })
   })
 
   it('indexes among the metrics the report shows', () => {

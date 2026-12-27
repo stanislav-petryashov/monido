@@ -267,7 +267,7 @@ export interface GrowthBeyondSavings {
 export type Zone = 'red' | 'amber' | 'green' | 'excellent'
 export type HealthKey =
   | 'savings_rate' | 'emergency_months' | 'fi_rate' | 'debt_to_asset'
-  | 'real_growth_yoy' | 'avg_debt_rate' | 'consumer_debt_months' | 'debt_payment_ratio' | 'income_diversification'
+  | 'real_growth_yoy' | 'avg_debt_rate' | 'consumer_debt_months' | 'debt_payment_ratio'
 export interface HealthReport {
   composite: number | null
   metrics: Partial<Record<HealthKey, { value: number | null; zone: Zone | null }>>

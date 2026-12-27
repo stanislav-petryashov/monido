@@ -14,7 +14,7 @@ import { onEscape } from '../admin/ui/onEscape'
 import { useSingleFlight } from '../admin/useSingleFlight'
 import { useReferenceLists } from '../admin/shared'
 import { GoalFieldInputs, WhatHappens, type GoalFields } from './GoalForm'
-import { fieldsOf, GOAL_ROWS, rowOf, type PreviewContext } from './goalRows'
+import { fieldsOf, GOAL_ROWS, rowOf, savedOffer, type PreviewContext } from './goalRows'
 
 interface GoalEditorProps {
   goal: GoalRow
@@ -85,7 +85,7 @@ function Editor({ goal: shown, was, focusSaved = false, month = null, context, o
     <form className="card gl-head gl-form" noValidate onSubmit={e => { e.preventDefault(); void runSave(save) }} onKeyDown={onEscape(() => void discard(onClose))}>
       <h2 className="gl-form__title">{t('goalsPage.form.editTitle')}</h2>
       <fieldset className="form-stack gl-form__set" disabled={saving}>
-        <GoalFieldInputs data={data} setData={setData} currencies={currencies} wasMonth={monthOf(goal.target_date)} focusSaved={focusSaved} submitted={submitted}
+        <GoalFieldInputs data={data} setData={setData} currencies={currencies} wasMonth={monthOf(goal.target_date)} focusSaved={focusSaved} submitted={submitted} offer={savedOffer(data, goal.id, context)}
           fire={isFireGoal(goal) || !otherFire ? { offered: true } : { offered: false, other: otherFire.name }} />
       </fieldset>
       <WhatHappens preview={preview} currency={data.currency} was={was} fmt={context.fmt} />

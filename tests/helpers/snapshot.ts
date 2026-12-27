@@ -91,7 +91,6 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
         avg_debt_rate: { value: 10.47, zone: 'green' },
         consumer_debt_months: { value: 0.58, zone: 'excellent' },
         debt_payment_ratio: { value: 13.4, zone: 'green' },
-        income_diversification: { value: 6.09, zone: 'amber' },
       },
     },
     goals: {

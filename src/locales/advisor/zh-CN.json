@@ -19,7 +19,6 @@
         "disconnectText": "Claude 将失去代表你的访问权限。你可以随时重新连接。",
         "disconnectConfirm": "断开",
         "disconnectFailed": "无法断开",
-        "lost": "如果 Claude 提示失去了访问权限，请重新连接：自定义 → 连接器，然后重新连接。",
         "check": "检查状态",
         "checkFailed": "无法检查连接",
         "checkFailedHint": "服务器没有响应。之前的状态可能已过时。请检查你的网络后重试。",

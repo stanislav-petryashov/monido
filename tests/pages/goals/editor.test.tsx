@@ -131,6 +131,28 @@ describe('the editor in place', () => {
 })
 
 describe('the new-goal dialog', () => {
+  it('offers the bank money no goal counts yet as already saved, and fills it in', async () => {
+    window.history.replaceState(null, '', '/goals?new=1')
+    const goals = DEMO_GOALS.map(g => ({ ...g, current: 0 }))
+    stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }], members: [] }, { answer: { '/api/snapshot': () => jsonResponse(goalsSnapshot({ goals })) } })
+    const snapshot = goalsSnapshot({ goals })
+    renderWithSnapshot(<Goals />, { ...snapshot, capital: { ...snapshot.capital!, date: '2026-10-31', liquid: 5000 }, capitalCoverage: [{ month: '2026-10', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }, { notify: true })
+    const dialog = await screen.findByRole('dialog')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Count the money on bank accounts: $5,000' }))
+    expect(within(dialog).getByRole('textbox', { name: /^Already saved/ })).toHaveValue('5,000')
+    expect(within(dialog).queryByRole('button', { name: /^Count the money/ })).toBeNull()
+  })
+
+  it('offers no bank money while another goal has no rate: what it holds is unknown', async () => {
+    window.history.replaceState(null, '', '/goals?new=1')
+    const goals = DEMO_GOALS.map((g, i) => ({ ...g, current: 0, ...(i === 0 ? { currency: 'EUR' } : {}) }))
+    const snapshot = goalsSnapshot({ goals })
+    stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }], members: [] }, { answer: { '/api/snapshot': () => jsonResponse(snapshot) } })
+    renderWithSnapshot(<Goals />, { ...snapshot, capital: { ...snapshot.capital!, date: '2026-10-31', liquid: 5000 }, capitalCoverage: [{ month: '2026-10', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }, { notify: true })
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).queryByRole('button', { name: /^Count the money/ })).toBeNull()
+  })
+
   it('25 000 $ by December 2029: third in the queue, $676 a month, on time; independence December 2046 instead of May 2046; Create posts it', async () => {
     window.history.replaceState(null, '', '/goals?new=1')
     const { api } = render()

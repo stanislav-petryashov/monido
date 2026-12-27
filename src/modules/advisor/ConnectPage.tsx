@@ -27,14 +27,14 @@ function isWebAddress(address: string): boolean {
   try { return ['http:', 'https:'].includes(new URL(address).protocol) } catch { return false }
 }
 
-/** A plain error and the way back to the Advisor page. */
+/** A plain error and the way back to Settings → Connect Claude. */
 function ConnectError({ message }: { message: string }) {
   const { t } = useTranslation()
   return (
     <div className="form-card consent">
       <div className="consent__symbol" aria-hidden="true"><IconPlugConnected size={36} stroke={1.4} /></div>
       <PageError className="consent__error">{message}</PageError>
-      <Link to="/advisor" className="btn btn--ghost">{t('modules.advisor.consent.back')}</Link>
+      <Link to="/settings/claude" className="btn btn--ghost">{t('modules.advisor.consent.back')}</Link>
     </div>
   )
 }

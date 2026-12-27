@@ -19,7 +19,6 @@
         "disconnectText": "Claude verliert den Zugriff in Ihrem Namen. Sie können jederzeit erneut verbinden.",
         "disconnectConfirm": "Trennen",
         "disconnectFailed": "Trennen fehlgeschlagen",
-        "lost": "Wenn Claude meldet, dass der Zugriff verloren ist, verbinden Sie erneut: Anpassen, Connectors, dann neu verbinden.",
         "check": "Status prüfen",
         "checkFailed": "Verbindung konnte nicht geprüft werden",
         "checkFailedHint": "Der Server antwortet nicht. Der vorherige Status ist womöglich veraltet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",

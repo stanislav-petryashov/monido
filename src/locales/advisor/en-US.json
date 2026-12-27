@@ -19,7 +19,7 @@
         "disconnectText": "Claude loses access on your behalf. You can connect again any time.",
         "disconnectConfirm": "Disconnect",
         "disconnectFailed": "Could not disconnect",
-        "lost": "If Claude says it lost access, connect again: Customize, Connectors, then reconnect. If that fails (it does after all data was deleted), delete the connector and add it anew with the address above.",
+        "lost": "If Claude says it lost access, connect again: Customize, Connectors, then reconnect. If that fails, delete the connector and add it anew with the address above.",
         "check": "Check status",
         "checkFailed": "Could not check the connection",
         "checkFailedHint": "The server is not responding. The previous status may be out of date. Check your connection and try again.",
@@ -103,20 +103,23 @@
         "unnamed": "Unnamed app",
         "sendsTo": "Sends the answer to",
         "check": "Continue only if you just started this in Claude. Any app can pick any name.",
-        "grants": "Claude will read the family’s numbers and, if you may edit data, save what you confirm as {{member}}: statements, new loans, spending by category and closing a month. You can disconnect under Advisor.",
+        "grants": "Claude will read the family’s numbers and, if you may edit data, save what you confirm as {{member}}: statements, new loans, spending by category and closing a month. You can disconnect in Settings → Connect Claude.",
         "allow": "Allow",
         "deny": "Deny",
-        "back": "Open Advisor",
+        "back": "Open Connect Claude",
         "failed": "Could not send your answer",
         "titleFamily": "Allow Claude to act as the family?",
-        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans, spending and closing a month. You can disconnect under Advisor."
+        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans, spending and closing a month. You can disconnect in Settings → Connect Claude."
       },
       "manual": {
         "title": "Copy a question with your data",
         "description": "No connector or Telegram sign-in needed. Preview the net worth question, then copy it for your own Claude account. Nothing is sent automatically; the preview includes real amounts even in privacy mode.",
         "preview": "Preview question"
       },
-      "switchNotice": "Switching the sign-in disconnects Claude for everyone: each person connects it again."
+      "switchNotice": "Switching the sign-in disconnects Claude for everyone: each person connects it again.",
+      "inSettings": {
+        "text": "Claude can read the family’s numbers itself and answer in your chat. Connecting it is in <settings>Settings → Connect Claude</settings>."
+      }
     }
   }
 }

@@ -405,12 +405,6 @@
       "formula": "Σ parcelas previstas do mês ÷ receitas do mês fechado.",
       "advice": "As parcelas de empréstimos consomem receitas demais: quite ou refinancie o empréstimo mais pesado"
     },
-    "income_diversification": {
-      "title": "Participação da renda passiva",
-      "meaning": "A parte das receitas que não vem do trabalho. Quanto maior, melhor a família resiste à perda de um emprego.",
-      "formula": "Renda passiva ÷ receitas totais do mês fechado.",
-      "advice": "Aumente a participação da renda passiva: isso reduz os riscos"
-    },
     "fact": {
       "value": "Valor",
       "assets": "Ativos",
@@ -1055,8 +1049,7 @@
         "real_growth_yoy": "Crescimento real no ano",
         "avg_debt_rate": "Taxa de juros da dívida",
         "consumer_debt_months": "Dívida de consumo",
-        "debt_payment_ratio": "Parcelas de empréstimos sobre as receitas",
-        "income_diversification": "Receitas além do salário"
+        "debt_payment_ratio": "Parcelas de empréstimos sobre as receitas"
       },
       "noData": "Dados insuficientes para uma avaliação",
       "noDataText": "Para calcular os indicadores, são necessários os saldos das contas e as receitas e despesas de pelo menos um mês. Informe-os em",
