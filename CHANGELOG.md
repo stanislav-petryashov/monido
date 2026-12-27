@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The "No member" button of the owner filter on Overview. What has no owner still counts in the family's figures.
 - "Income beyond salary" on Financial health: it said nearly the same as the share of expenses covered by passive income. Its weight in the health score goes to that share, so the score may change slightly.
 - Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies.
 
