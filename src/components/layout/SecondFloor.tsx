@@ -47,8 +47,8 @@ function TodoFloor({ path, onNavigate }: { path: string; onNavigate?: () => void
 }
 
 /**
- * The menu's second floor, under the tiles: on Overview what needs doing (`TodoFloor`); elsewhere the pages of the current
- * area, the parent first ("Summary"), the current one marked; an area without sub-pages adds no empty placeholder.
+ * The menu's second floor: on Overview what needs doing (`TodoFloor`), under the tiles; elsewhere the pages of the current
+ * area, opened under its tile, the parent first ("Summary"), the current one marked; an area without sub-pages adds no empty placeholder.
  */
 export function SecondFloor({ path, routes, onNavigate }: SecondFloorProps) {
   const { t } = useTranslation()

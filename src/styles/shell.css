@@ -82,6 +82,7 @@
   .sidebar--compact .tile > svg { margin-bottom: 0; }
   .sidebar--compact .tile__count { top: var(--sp-05); right: var(--sp-05); min-width: 16px; height: 16px; line-height: 16px; }
   .sidebar--compact .sidebar__row { justify-content: center; padding-inline: 0; }
+  .sidebar--compact .tile + .sidebar__floor { border-start-start-radius: 0; border-start-end-radius: 0; }
   /* the rail has no room for words: the rows keep their icons (and their titles for the mouse), the floor's texts go */
   .sidebar--compact .sidebar__floor-title { display: none; }
   .sidebar--compact .sidebar__foot { border-top: 1px solid var(--rule); }
@@ -399,13 +400,29 @@ html { scroll-padding-top: var(--sp-2); }
 .shell__content--general { max-width: 1168px; padding-inline: var(--sp-3); }
 @media (max-width: 760px) { .shell__content--general { padding-inline: var(--sp-2); } }
 
-/* Name the current area; only its current child needs a strong fill. */
-.sidebar__floor--area { margin-top: calc(var(--sp-3) + var(--sp-05)); }
-.sidebar__floor--area .sidebar__floor-title { margin: 0 0 var(--sp-1); padding: 0 var(--sp-15); font-size: var(--fs-help); font-weight: 600; color: var(--text-1); line-height: 1.5385; }
 .sidebar__floor--area .sidebar__row { min-height: 40px; align-items: center; line-height: 1.4286; }
-.sidebar:has(.sidebar__floor--area) .sidebar__foot .sidebar__row[aria-current="page"] { background: transparent; color: var(--text-2); font-weight: 400; }
-
-.sidebar:has(.sidebar__floor--area) .tile[aria-current="page"] { background: var(--paper); color: var(--text-2); font-weight: 400; }
+/* The pages of Settings stand under the tiles, with a title; its row at the foot takes the soft fill, the open page the strong one */
+.sidebar__scroll > .sidebar__floor--area { margin-top: calc(var(--sp-3) + var(--sp-05)); }
+.sidebar__scroll > .sidebar__floor--area .sidebar__floor-title { margin: 0 0 var(--sp-1); padding: 0 var(--sp-15); font-size: var(--fs-help); font-weight: 600; color: var(--text-1); line-height: 1.5385; }
+.sidebar:has(.sidebar__floor--area) .sidebar__foot .sidebar__row[aria-current="page"] { background: var(--primary-16); color: var(--primary-text); }
+/* The current area as a tab: its pages open in a full-width panel under the tile's row, one soft surface with the tile. The panel
+   follows its tile in the document; the dense grid fills the rest of the row with the next tiles */
+.sidebar__tiles { grid-auto-flow: row dense; }
+.sidebar__tiles .sidebar__floor { grid-column: 1 / -1; margin: 0; padding: var(--sp-05); border-radius: var(--r-tile); background: var(--primary-16); }
+.sidebar__tiles .sidebar__floor-title { display: none; }
+.sidebar__tiles .sidebar__row:not([aria-current="page"]) { color: var(--text-1); }
+.tile[aria-current="page"]:has(+ .sidebar__floor) { border-end-start-radius: 0; border-end-end-radius: 0; background: var(--primary-16); color: var(--primary-text); transform: none; }
+/* the grid's gap between the tile and its panel */
+.tile:has(+ .sidebar__floor)::after { content: ''; position: absolute; inset: 100% 0 auto; height: var(--sp-1); background: var(--primary-16); }
+/* the panel's corner under the tile is square: two tiles across, three on a phone (the rail's rule is in its own block) */
+@media (min-width: 641px) {
+  .tile:nth-of-type(odd) + .sidebar__floor { border-start-start-radius: 0; }
+  .tile:nth-of-type(even) + .sidebar__floor { border-start-end-radius: 0; }
+}
+@media (max-width: 640px) {
+  .tile:nth-of-type(3n + 1) + .sidebar__floor { border-start-start-radius: 0; }
+  .tile:nth-of-type(3n) + .sidebar__floor { border-start-end-radius: 0; }
+}
 .general-navigation { margin-bottom: var(--sp-3); max-width: 320px; }
 @media (max-width: 760px) { .general-navigation { max-width: none; margin-bottom: var(--sp-2); } }
 

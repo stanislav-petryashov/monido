@@ -153,15 +153,14 @@ describe('Sidebar', () => {
     expect(screen.getAllByRole('link').filter(link => link.hasAttribute('aria-current') && link.classList.contains('tile'))).toHaveLength(0)
   })
 
-  it('has the second floor under the tiles: the area pages, or what needs doing on Overview', () => {
+  it('opens the area pages right after its tile; Settings pages and the to-dos of Overview stand under the tiles', () => {
     const { unmount } = render(<Sidebar routes={routes} path="/accounts" open={false} onClose={() => {}} />)
     const section = screen.getByRole('navigation', { name: 'Assets' })
-    expect(section.closest('.sidebar__scroll')).not.toBeNull()
-    expect(section.compareDocumentPosition(screen.getByRole('navigation', { name: 'Places' })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
+    expect(section.previousElementSibling).toBe(screen.getByRole('link', { name: 'Assets' }))
     expect(section.compareDocumentPosition(screen.getByRole('navigation', { name: 'Settings' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     unmount()
     render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />, withOpen(['2031-07']))
-    expect(screen.getByRole('navigation', { name: 'To do' }).closest('.sidebar__scroll')).not.toBeNull()
+    expect(screen.getByRole('navigation', { name: 'To do' }).previousElementSibling).toBe(screen.getByRole('navigation', { name: 'Places' }))
     expect(screen.getByRole('link', { name: 'Close July 2031' })).toHaveClass('sidebar__row')
   })
 
