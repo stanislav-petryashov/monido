@@ -104,8 +104,9 @@ export function currentNumbers(ctx: AdvisorContext): KeyNumbers {
 
 /**
  * Stress test: if the largest earner's income stops, months = liquid after ÷ max(0, mandatory + loan payments (with the new
- * one) − the remaining income); the remaining income keeps passive income and the Shared member's. Without mandatory spending
- * the expenses stand in for mandatory + current payments (they already hold the payments). Null without cash flow or an earner.
+ * one) − the remaining income); the remaining income keeps passive income and the Shared member's. Expenses nobody sorted
+ * count too: they may be mandatory, so only the optional categories come off the total. Without mandatory spending all the
+ * expenses stand in for mandatory + current payments (they already hold the payments). Null without cash flow or an earner.
  */
 function stressTest(ctx: AdvisorContext, change: Change): { earner: string; months: number | null } | null {
   const { recent } = ctx
@@ -114,7 +115,9 @@ function stressTest(ctx: AdvisorContext, change: Change): { earner: string; mont
   if (!largest) return null
   // the earners are the last three months', so is the income they are taken from
   const remaining = recent.incomePerMonth - largest.activePerMonth
-  const outflow = (ctx.mandatory ? ctx.mandatory.perMonthBase + ctx.loanPaymentsPerMonth : recent.expensePerMonth) + change.newPayment
+  const outflow = (ctx.mandatory
+    ? Math.max(ctx.mandatory.perMonthBase + ctx.loanPaymentsPerMonth, recent.expensePerMonth - ctx.optionalPerMonth)
+    : recent.expensePerMonth) + change.newPayment
   const shortfall = Math.max(0, outflow - remaining)
   const months = shortfall > 0 ? Math.max(0, ctx.liquid - change.paidNow) / shortfall : null
   return { earner: largest.member, months: out(months) }

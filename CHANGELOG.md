@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The advisor's stress test (the largest earner's income stops) counts expenses not sorted into categories. It counted only the sorted mandatory ones, so a family that had sorted a small part of its expenses was told the test was passed.
+
 ## [1.26.0] - 2026-12-12
 
 ### Changed

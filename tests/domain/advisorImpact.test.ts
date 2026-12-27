@@ -8,12 +8,13 @@ import { makeSnapshot, SHARED } from '../helpers/snapshot'
 
 const TODAY = new Date('2031-07-03T09:00:00Z')
 
-/** Income 5000 (Robin 3500, Noa 1500), expenses 3500 incl. 600 of loan payments, mandatory 1800, liquid 12000, one goal. */
+/** Income 5000 (Robin 3500, Noa 1500), expenses 3500: 600 of loan payments, mandatory 1800, optional 1100; liquid 12000, one goal. */
 function ctxOf(over: Partial<AdvisorContext> = {}): AdvisorContext {
   return {
     base: 'USD', today: TODAY, annualReturn: 0.08, month: '2031-06', months: 3,
     incomePerMonth: 5000, expensePerMonth: 3500, closed: { income: 5000, expense: 3500 }, fundExpense: 3500, loanPaymentsPerMonth: 600,
     mandatory: { perMonthBase: 1800, months: 3 },
+    optionalPerMonth: 1100,
     coverage: [90, 85, 95],
     liquid: 12000,
     earners: [{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }],
@@ -228,6 +229,17 @@ describe('evaluateScenario: stress test', () => {
     expect(i.now.leftForLiving).toBeNull()
     expect(i.after.leftForLiving).toBeNull()
     expect(i.gaps).toContainEqual({ code: 'no_mandatory', affects: ['leftForLiving', 'stress'] })
+  })
+
+  it('expenses not sorted into categories count in the stress test: only the optional ones can be cut', () => {
+    // 300 of 3500 is known to be optional; the 800 nobody sorted may be rent
+    const i = evaluateScenario(ctxOf({ optionalPerMonth: 300 }), CREDIT, {})
+    expect(i.stress).toEqual({ earner: 'Robin', months: r2(10000 / (3500 - 300 + PAYMENT - 1500)) })
+
+    // sorted mandatory spending alone (100 + 600) would fit the remaining 1500 and pass as excellent
+    const partly = evaluateScenario(ctxOf({ mandatory: { perMonthBase: 100, months: 1 }, optionalPerMonth: 0, liquid: 1000 }), { kind: 'buy_now', amount: 100, currency: 'USD' }, {})
+    expect(partly.stress).toEqual({ earner: 'Robin', months: 0.45 })
+    expect(partly.zones.stress).toBe('red')
   })
 
   it('income that is all the Shared member’s has no earner to stop: no stress test, a no_earner gap', () => {
