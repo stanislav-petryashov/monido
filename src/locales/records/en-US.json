@@ -272,7 +272,8 @@
       "returnInUse": "In use: {{rate}}% a year.",
       "returnDefault": "Not set: the forecasts use {{rate}}% a year.",
       "returnInvalid": "From 0 to {{max}}%",
-      "returnSaved": "Expected return saved"
+      "returnSaved": "Expected return saved",
+      "backupPreparing": "Preparing the copy…"
     },
     "setup": {
       "intro": "Choose a language, add account owners and currencies.",
@@ -337,7 +338,8 @@
       },
       "welcomeTitle": "Set up your finances",
       "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
-      "complete": "Finish setup"
+      "complete": "Finish setup",
+      "categoriesHint": "Categories show where the money goes: food, home, transport. You can change them later."
     },
     "danger": {
       "title": "Replace or delete data",
@@ -667,7 +669,7 @@
       "operations": "Income and expenses",
       "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
       "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
-      "expenseHelp": "Money spent from this account during the month. Exclude transfers between your own accounts. Record loan payments in the loan section.",
+      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section.",
       "periodTitle": "Closing {{month}}",
       "periodIntro": "Enter balances as of {{date}}. Your family report will include these balances, income and expenses.",
       "periodIntroBalance": "Enter balances as of {{date}} for your family report.",
@@ -740,7 +742,9 @@
       "yearLink": "{{year}}: the year on Income and expenses",
       "hintEntry": "Enter the balance at the end of the month and the month’s flows for each account. The balance is required; once one income or expense is entered, an empty one counts as zero. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “By category” says what a total was made of; what is left unallocated is shown as “Unallocated” on the Income and expenses page.",
       "noFlows": "No income or expenses this month",
-      "overspent": "Overspent"
+      "overspent": "Overspent",
+      "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
+      "statement": "Have a bank statement? <ask>Load it through Claude</ask>, and the amounts fill in by themselves."
     },
     "goals": {
       "newTitle": "New goal"

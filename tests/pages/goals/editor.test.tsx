@@ -104,7 +104,7 @@ describe('the editor in place', () => {
   it('«move the deadline to May 2028»: the cushion needs $1,722 and makes it; independence starts in June 2027, still May 2046', async () => {
     render()
     fireEvent.click(screen.getByRole('button', { name: 'move the deadline to May 2028' }))
-    expect(await screen.findByRole('textbox', { name: 'Deadline' })).toHaveValue('05/2028')
+    expect(await screen.findByRole('textbox', { name: 'Deadline (month and year)' })).toHaveValue('05/2028')
     expect(preview()).toHaveTextContent('Needs $1,722 a month (was $2,385). Gets $1,207 now and $1,980 from June 2027. On time for May 2028.')
     expect(preview()).toHaveTextContent('Financial independence by 55: starts getting money in June 2027 instead of May 2028, reached in May 2046.')
   })
@@ -137,7 +137,7 @@ describe('the new-goal dialog', () => {
     const dialog = await screen.findByRole('dialog')
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'New car' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: /^Amount to save/ }), { target: { value: '25000' } })
-    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Deadline' }), { target: { value: '12/2029' } })
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Deadline (month and year)' }), { target: { value: '12/2029' } })
     const what = within(dialog).getByText('What happens').closest('.gl-preview')!
     expect(what).toHaveTextContent('#3 in the queue. Needs $676 a month.')
     expect(what).toHaveTextContent('On time for December 2029.')

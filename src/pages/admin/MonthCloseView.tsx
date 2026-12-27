@@ -33,6 +33,7 @@ import { useMonthCloseAnnouncement } from './useMonthCloseAnnouncement'
 import { CatchUpGrid } from './CatchUpGrid'
 import { PageError } from '../../components/PageError'
 import { ApiError } from '../../lib/api'
+import { useClientModules } from '../../modules/client'
 import { useCatchUp } from './useCatchUp'
 import { closeColumns, loanInputId, rowFilled, rowInputId, rowLabel } from './closeRows'
 
@@ -210,6 +211,8 @@ export function MonthCloseView() {
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
   const narrow = useMedia('(max-width: 1199px)')
+  // Claude's page, which loads statements: absent in the demo
+  const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor/ask'))
   const phone = useMedia(PHONE)
   // after a pause of two or more open months: one grid of month-end balances for all but the newest
   const [catchingUp, setCatchingUp] = useState(false)
@@ -476,6 +479,7 @@ export function MonthCloseView() {
               : r[field] === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrencyCents(r[field], r.currency)}
           </div>
         })}</div>
+        {canEdit && <p className="note note--help">{t('data.close.transfersNote')}</p>}
         <div className="close-ops__tools">
           {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--quiet" disabled={!actionsAvailable}
             onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.noFlows')}</button>}
@@ -562,6 +566,7 @@ export function MonthCloseView() {
       {month && (
         <>
           <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
+            statements={canEdit && !state.lastClosed && advisor}
             later={state.queue.slice(1)} action={reopenButton} onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">
@@ -705,7 +710,7 @@ export function MonthCloseView() {
             )}
             {canEdit && m.saveError && <p className="close-bar__status">{t('data.close.saveUncertain')}</p>}
             {/* why the close is off, said beside it: a greyed button alone does not tell where to go */}
-            {canEdit && blocked && <p id={whyId} className="close-bar__why">{t(notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
+            {canEdit && blocked && <p id={whyId} className="close-bar__why">{t(rows.length === 0 ? 'data.close.addFirst' : notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
           </div>
           {canEdit && (
             <div className="close-bar__actions">

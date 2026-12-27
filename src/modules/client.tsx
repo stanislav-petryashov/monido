@@ -74,6 +74,8 @@ export interface ClientModule {
    * confirmation: what the switch ends in this module. Lazy; draws nothing when there is nothing to say
    */
   signInSwitchNotice?: ComponentType
+  /** An offer in the last setup step, while income and expenses are tracked. Lazy; draws nothing when there is nothing to offer */
+  setupOffer?: ComponentType
 }
 
 /** In MODULE_KEYS order (a module with no client part is absent): the order of the blocks on Overview. */

@@ -1,6 +1,17 @@
 import { completeYear, datePattern, maskDate, readDate, readMonth, showDate } from '../../src/pages/admin/dateMask'
 
 describe('dateMask', () => {
+  it('takes the month of a whole date typed or pasted into a month field', () => {
+    const type = (digits: string, locale: string) => [...digits].reduce((text, ch) => maskDate(text + ch, locale, true, 'my'), '')
+    expect(type('31122028', 'ru-RU')).toBe('12.2028')
+    expect(type('05122028', 'ru-RU')).toBe('12.2028')
+    expect(type('31.12.2028', 'ru-RU')).toBe('12.2028')
+    expect(type('12312028', 'en-US')).toBe('12/2028')
+    expect(maskDate('5.12.2028', 'ru-RU', true, 'my')).toBe('12.2028')
+    // a finished month keeps dropping what is typed past its end
+    expect(type('1220301', 'ru-RU')).toBe('12.2030')
+  })
+
   it('orders the parts the way the UI language does', () => {
     expect(datePattern('ru-RU')).toEqual({ order: ['d', 'm', 'y'], sep: '.' })
     expect(datePattern('en-US')).toEqual({ order: ['m', 'd', 'y'], sep: '/' })
