@@ -30,7 +30,7 @@ afterEach(() => {
 
 describe('Advisor routes', () => {
   it('switching the family language after opening /advisor shows the page in the new language', async () => {
-    renderRoute('/advisor/ask')
+    renderRoute('/advisor')
     expect(await screen.findByText(advisorEn.modules.advisor.use.title)).toBeInTheDocument()
     await withLanguage('ru-RU', async () => {
       expect(await screen.findByText(advisorRu.modules.advisor.use.title)).toBeInTheDocument()

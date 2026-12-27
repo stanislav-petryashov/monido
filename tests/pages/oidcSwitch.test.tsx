@@ -8,8 +8,8 @@ import { browser } from '../../src/lib/browser'
 import { jsonResponse } from '../helpers/http'
 import { renderAdmin } from '../helpers/render'
 
-const anna: UserView = { id: 1, member: 'Anna', telegram: null, invitePending: false, rights: { manage: true, edit: true, vote: true }, identity: false }
-const ben: UserView = { id: 2, member: 'Ben', telegram: null, invitePending: false, rights: { manage: false, edit: true, vote: true }, identity: false }
+const anna: UserView = { id: 1, member: 'Anna', telegram: null, invitePending: false, rights: { manage: true, edit: true }, identity: false }
+const ben: UserView = { id: 2, member: 'Ben', telegram: null, invitePending: false, rights: { manage: false, edit: true }, identity: false }
 const READY: AuthSettingsView['switchToOidc'] = {
   configured: true, problem: null, provider: 'auth.example.org', redirectUri: 'https://money.test/api/auth/oidc/callback', linkedManager: false, proof: null,
 }

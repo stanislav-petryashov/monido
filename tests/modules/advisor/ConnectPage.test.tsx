@@ -43,7 +43,7 @@ describe('Connect page', () => {
     stub({ ...request, member: null })
     renderAdmin(<ConnectPage />)
     expect(await screen.findByRole('heading', { name: 'Allow Claude to act as the family?' })).toBeInTheDocument()
-    expect(screen.getByText(/enter data as the family: statements, loans and spending\. Proposals need Telegram sign-in/)).toBeInTheDocument()
+    expect(screen.getByText(/enter data as the family: statements, loans, spending and closing a month/)).toBeInTheDocument()
   })
 
   it('names the member, the client and the redirect host', async () => {
@@ -120,7 +120,7 @@ describe('Connect page', () => {
     stub({ status: 404, code: 'advisor.request_expired' })
     renderAdmin(<ConnectPage />)
     expect(await screen.findByRole('alert')).toHaveTextContent('expired or was already answered')
-    expect(screen.getByRole('link', { name: 'Open Advisor → Ask Claude' })).toHaveAttribute('href', '/advisor/ask')
+    expect(screen.getByRole('link', { name: 'Open Advisor' })).toHaveAttribute('href', '/advisor')
     expect(screen.queryByRole('button', { name: 'Allow' })).toBeNull()
   })
 
@@ -136,7 +136,7 @@ describe('Connect page', () => {
     open('?error=advisor.unknown_client')
     renderAdmin(<ConnectPage />)
     expect(await screen.findByRole('alert')).toHaveTextContent('does not know the app')
-    expect(screen.getByRole('link', { name: 'Open Advisor → Ask Claude' })).toHaveAttribute('href', '/advisor/ask')
+    expect(screen.getByRole('link', { name: 'Open Advisor' })).toHaveAttribute('href', '/advisor')
   })
 
   it('an unknown error code or no parameters at all reads as an incomplete request', async () => {

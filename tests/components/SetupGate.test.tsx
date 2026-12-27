@@ -13,7 +13,7 @@ import { calls, readyButton, stubSetupApi } from '../helpers/setup'
 
 const languageSelect = () => document.querySelector<HTMLOptionElement>('option[value="ru-RU"]')!.closest('select')!
 const pickRussian = () => fireEvent.change(languageSelect(), { target: { value: 'ru-RU' } })
-const person = (edit: boolean, manage: boolean): Me => ({ name: 'Robin', rights: { edit, vote: true, manage } })
+const person = (edit: boolean, manage: boolean): Me => ({ name: 'Robin', rights: { edit, manage } })
 const manageAndEdit = person(true, true)
 const manageOnly = person(false, true)
 const editOnly = person(true, false)

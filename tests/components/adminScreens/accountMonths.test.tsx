@@ -89,7 +89,7 @@ describe('Accounts: the monthly table', () => {
 
   it('a viewer sees the table without “Correct”', async () => {
     stubApi(tables())
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
     expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).not.toContain('Correct')

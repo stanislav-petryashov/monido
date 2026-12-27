@@ -65,7 +65,7 @@ describe('where the money went', () => {
   })
 
   it('a viewer sees no split links', () => {
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } } as never)
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } } as never)
     renderPage()
     expect(screen.queryByRole('link', { name: 'Split' })).toBeNull()
   })

@@ -8,8 +8,8 @@ const ROUTES = [
   '/settings/general', '/settings/family', '/settings/reminders', '/settings/history', '/settings/data',
 ]
 
-// where a page sends the visitor on purpose: Advisor opens on asking Claude without Telegram sign-in (AdvisorPage.tsx)
-const LANDS_ON: Record<string, string> = { '/advisor': '/advisor/ask' }
+// an address that moved lands on its new page
+const LANDS_ON: Record<string, string> = { '/advisor/ask': '/advisor' }
 
 test.beforeEach(async ({ signIn }) => { await signIn() })
 

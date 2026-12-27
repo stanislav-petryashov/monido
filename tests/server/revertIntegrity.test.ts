@@ -7,7 +7,7 @@ import { updateAccount } from '../../src/server/accountOperations'
 import { createTestDb, type TestDb } from '../helpers/db'
 import type { Actor } from '../../src/server/http'
 
-const actor: Actor = { name: 'a', source: 'admin', userId: null, rights: { edit: true, vote: true, manage: true } }
+const actor: Actor = { name: 'a', source: 'admin', userId: null, rights: { edit: true, manage: true } }
 const loan = { name: 'Car', issue_date: '2024-01-01', principal: 12000, rate: 5, term_months: 36, monthly_payment: 360, currency: 'USD', member: 'Robin' }
 
 const opened: TestDb[] = []

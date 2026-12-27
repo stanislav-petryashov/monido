@@ -90,11 +90,11 @@ describe('Backup page', () => {
     expect(screen.queryByRole('heading', { name: 'Replace or delete data' })).toBeNull()
     unmount()
     // a signed-in mode, so only the missing manage right hides it
-    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, manage: false } } })
     const editor = renderAdmin(<DataView />)
     expect(screen.queryByRole('heading', { name: 'Replace or delete data' })).toBeNull()
     editor.unmount()
-    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, manage: true } } })
     renderAdmin(<DataView />)
     expect(screen.getByRole('heading', { name: 'Replace or delete data' })).toBeInTheDocument()
   })
@@ -238,7 +238,7 @@ describe('Backup page without manage', () => {
 
   it('an editor can export to CSV but neither download the database copy nor restore, and is told why', () => {
     stubDemo()
-    setAuth({ me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: true, manage: false } } })
     renderAdmin(<BackupView />)
     expect(screen.queryByRole('button', { name: 'Download backup' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Export CSV' })).toBeInTheDocument()

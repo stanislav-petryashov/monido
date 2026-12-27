@@ -340,7 +340,6 @@
     },
     "danger": {
       "title": "Remplacer ou supprimer des données",
-      "text": "Supprime toutes les données de la famille : comptes et soldes, flux, crédits, immobilier, objectifs, membres, devises, paramètres, mois clôturés, propositions du Conseiller et historique des modifications. Conservés : la langue et la devise de la famille, les utilisateurs et leurs droits, la liaison Telegram, les jours de décision et de rappel du Conseiller et les taux de change téléchargés. Cette action est irréversible. Téléchargez d’abord une copie de la base de données. Ensuite, l’assistant de configuration se relance.",
       "delete": "Supprimer toutes les données de la famille",
       "confirmTitle": "Supprimer toutes les données de la famille ?",
       "confirmText": "Tout ce qui est listé sur la page est supprimé d’un coup ; seule une copie de la base de données peut le restaurer. Pour confirmer, saisissez <strong>{{word}}</strong>.",
@@ -754,9 +753,6 @@
         "then": "puis {{month}} dans l'assistant"
       }
     },
-    "goals": {
-      "newTitle": "Nouvel objectif"
-    },
     "general": {
       "trackFlows": "Suivre les revenus et dépenses à la clôture du mois",
       "languageHint": "Commune à la famille et à Telegram.",
@@ -1165,7 +1161,6 @@
     "preferences": {
       "signIn": "Se connecter avec Telegram",
       "reminders": "Rappels",
-      "proposals": "Propositions du conseil de famille",
       "conversation": "Commandes du bot"
     },
     "reconnect": "Reconnecter",
@@ -1174,7 +1169,6 @@
     "personalHint": "Notifications personnelles et connexion avec Telegram.",
     "connectBotFirst": "Connectez d’abord le bot Telegram ci-dessous",
     "personalMessages": "Messages personnels",
-    "conversationHint": "Les commandes du bot sont /help et /summary : l’aide et un résumé financier de la famille. Les votes du conseil, les commentaires et Retirer fonctionnent dans tous les cas.",
     "access": "Accès au site",
     "rename": "Changer le nom",
     "renamed": "Nom changé",
@@ -1244,9 +1238,6 @@
       },
       "options": {
         "oidc": "Fournisseur d’identité"
-      },
-      "back": {
-        "confirmTextOidc": "Tous les autres utilisateurs sont déconnectés et se connectent désormais avec le mot de passe familial. Les propositions et le connecteur de Claude sont mis en pause jusqu’à ce que la connexion via le fournisseur d’identité soit réactivée."
       }
     }
   }

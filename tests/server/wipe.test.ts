@@ -10,7 +10,7 @@ import { authFor } from '../helpers/auth'
 import { FAMILY_PASSWORD, familyCookie, withCookie } from '../helpers/session'
 
 const NOW = new Date('2031-10-19T10:00:00Z')
-const ACTOR: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const ACTOR: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 
 /** The ordinary tables of the live database, SQLite's own left out. */
 const rows = (db: TestDb, table: string) => db.sqlite.prepare(`SELECT rowid AS _rowid, * FROM "${table}" ORDER BY rowid`).all()
@@ -73,10 +73,6 @@ describe('wipeFamilyData', () => {
     for (const table of tables(db)) {
       // the wipe clears only the setup flag of app_settings (tested apart)
       if (table === 'app_settings') expect(after[table], table).toEqual(before[table].filter(r => r.key !== 'setup_state'))
-      else if (table === 'family_telegram_groups') {
-        const cursor = Number(db.sqlite.prepare('SELECT MAX(id) AS id FROM change_log').get()!.id)
-        expect(after[table]).toEqual(before[table].map(r => ({ ...r, proposal_cursor: cursor })))
-      }
       else if ((WIPE_KEEP as readonly string[]).includes(table)) expect(after[table], table).toEqual(before[table])
       else if (table === 'currencies' || table === 'change_log' || table === 'members') continue
       // the reserved loan-payments category is not family data: a fresh install has it

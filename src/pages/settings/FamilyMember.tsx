@@ -18,7 +18,6 @@ import { useSingleFlight } from '../admin/useSingleFlight'
 import { familyTelegramQuery } from './familyTelegramQuery'
 
 const WRITES = [...AUTH_WRITES, ...PARAMETER_WRITES, familyTelegramQuery.queryKey, ['admin']]
-const MESSAGE_PREFERENCES = ['proposals', 'conversation'] as const
 /** `provider`: the identity provider's host while sign-in through it is set up; `mode`: the family's sign-in mode */
 export function FamilyMember({ member, user, preferences, bot, provider = null, mode = 'password', current, onInvited }: {
   member: { rowid: number; name: string }; user?: UserView; preferences?: FamilyTelegramUser
@@ -43,7 +42,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
   async function account(): Promise<UserView | undefined> {
     if (user) return user
     let saved: UsersView | undefined
-    if (!await write(async () => { saved = await apiSend<UsersView>('/api/users', 'POST', { member: member.name, rights: { edit: true, vote: true, manage: false } }) }, null, t('data.common.saveFailed'))) return undefined
+    if (!await write(async () => { saved = await apiSend<UsersView>('/api/users', 'POST', { member: member.name, rights: { edit: true, manage: false } }) }, null, t('data.common.saveFailed'))) return undefined
     return saved?.users.find(u => u.member === member.name)
   }
   async function connect() {
@@ -107,7 +106,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
         <button type="button" className="btn btn--ghost" onClick={() => void copy(invite.link)}>{t('users.copy')}</button>
       </Notice>}
       {user && <>
-        {canManage && preferences && <div className="family-subgroup"><h3>{t('family.personalMessages')}</h3>{MESSAGE_PREFERENCES.map(preference)}<p className="note note--help">{t('family.conversationHint')}</p><a className="link-accent" href="/settings/reminders">{t('notifications.title')}</a></div>}
+        {canManage && preferences && <div className="family-subgroup"><h3>{t('family.personalMessages')}</h3>{preference('conversation')}<p className="note note--help">{t('family.conversationHint')}</p><a className="link-accent" href="/settings/reminders">{t('notifications.title')}</a></div>}
         <div className="family-subgroup"><h3>{t('family.access')}</h3>{canManage && preferences && mode !== 'oidc' && preference('signIn')}
           {RIGHTS.map(right => <div className="family-toggle" key={right}><span>{t(`rights.${right}`)}</span><Switch checked={user.rights[right]} label={t('users.rightLabel', { right: t(`rights.${right}`), member: member.name })} disabled={!canManage || pending} onChange={next => void run(() => write(() => apiSend(`/api/users/${user.id}`, 'PUT', { rights: { [right]: next } }), null, t('data.common.saveFailed')))} /></div>)}
         </div>

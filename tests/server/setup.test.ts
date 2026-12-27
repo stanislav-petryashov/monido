@@ -91,7 +91,7 @@ describe('setupView', () => {
     const db = createTestDb()
     db.sqlite.exec(`${FAMILY_ROWS.assets}; ${FAMILY_ROWS.goals}; INSERT INTO members (name) VALUES ('Noa'); INSERT INTO users (member, created_at, updated_at) VALUES ('Noa', 't', 't')`)
     expect(await setupView(db, NOW)).toMatchObject({ hasData: true })
-    await wipeFamilyData(db, { name: 'owner', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }, NOW)
+    await wipeFamilyData(db, { name: 'owner', source: 'admin', rights: { edit: true, manage: true }, userId: null }, NOW)
     expect(await setupView(db, NOW)).toMatchObject({ hasData: false })
   })
 

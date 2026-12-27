@@ -240,7 +240,7 @@ describe('createDemoApp', () => {
     clock.t = MINUTE
     expect(await (await send(app, who, '/api/auth')).json()).toEqual({
       mode: 'demo', authenticated: true, hint: PASSWORD, expiresAt: 15 * MINUTE, now: MINUTE, installUrl: 'https://example.com/install', language: 'en-US',
-      me: { name: null, rights: { edit: true, vote: true, manage: true } }, families: DEMO_FAMILY_CARDS, launches: 1,
+      me: { name: null, rights: { edit: true, manage: true } }, families: DEMO_FAMILY_CARDS, launches: 1,
     })
   })
 

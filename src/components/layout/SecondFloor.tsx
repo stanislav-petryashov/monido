@@ -1,12 +1,11 @@
-import { createElement, type ReactNode } from 'react'
+import { createElement } from 'react'
 import { IconCalendarCheck } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '../ui/Link'
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtMonth } from '../../lib/formatters'
 import { useSnapshot } from '../../lib/useFinanceData'
-import { useClientModules, type ClientModule, type TodoItem } from '../../modules/client'
-import type { ModuleKey } from '../../modules/types'
+import { useClientModules, type TodoItem } from '../../modules/client'
 import type { RouteDef } from '../../routes'
 
 interface SecondFloorProps {
@@ -27,42 +26,23 @@ function Row({ to, icon, label, current, onNavigate }: Pick<TodoItem, 'to' | 'ic
   )
 }
 
-/**
- * The rows the modules read from the server, gathered in module order: one child component per module, so each one calls
- * exactly one hook, whatever the modules do (the hooks rule: a component's hook count never varies).
- */
-function HookedTodos({ modules, collected, children }: { modules: ClientModule[]; collected: Partial<Record<ModuleKey, TodoItem[]>>; children: (rows: Partial<Record<ModuleKey, TodoItem[]>>) => ReactNode }) {
-  if (modules.length === 0) return children(collected)
-  const [m, ...rest] = modules
-  return <HookedTodo key={m.key} module={m}>{items => <HookedTodos modules={rest} collected={{ ...collected, [m.key]: items }}>{children}</HookedTodos>}</HookedTodo>
-}
-
-function HookedTodo({ module, children }: { module: ClientModule; children: (items: TodoItem[]) => ReactNode }) {
-  return children(module.overview!.todoHook!())
-}
-
 /** Under "To do": one row per open month (the core), then every module's rows in module order; nothing at all when there is nothing to do */
 function TodoFloor({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const snapshot = useSnapshot().data
-  const all = useClientModules()
-  const modules = snapshot ? all : []
-  const core: TodoItem[] = (snapshot?.asOf.openMonths ?? []).map(month => ({ key: `close-${month}`, to: '/close', icon: IconCalendarCheck, label: t('nav.todoClose', { month: fmtMonth(month) }) }))
-  const hooked = modules.filter(m => m.overview?.todoHook)
+  const modules = useClientModules()
+  if (!snapshot) return null
+  const items: TodoItem[] = [
+    ...snapshot.asOf.openMonths.map(month => ({ key: `close-${month}`, to: '/close', icon: IconCalendarCheck, label: t('nav.todoClose', { month: fmtMonth(month) }) })),
+    ...modules.flatMap(m => m.overview?.todo?.(snapshot, t, fmt) ?? []),
+  ]
+  if (items.length === 0) return null
   return (
-    <HookedTodos modules={hooked} collected={{}}>
-      {fromHooks => {
-        const items = [...core, ...modules.flatMap(m => [...(m.overview?.todo?.(snapshot!, t, fmt) ?? []), ...(fromHooks[m.key] ?? [])])]
-        if (items.length === 0) return null
-        return (
-          <nav className="sidebar__floor" aria-label={t('nav.todoTitle')}>
-            <p className="sidebar__floor-title" aria-hidden="true">{t('nav.todoTitle')}</p>
-            {items.map(item => <Row key={item.key} to={item.to} icon={item.icon} label={item.label} current={path === item.to} onNavigate={onNavigate} />)}
-          </nav>
-        )
-      }}
-    </HookedTodos>
+    <nav className="sidebar__floor" aria-label={t('nav.todoTitle')}>
+      <p className="sidebar__floor-title" aria-hidden="true">{t('nav.todoTitle')}</p>
+      {items.map(item => <Row key={item.key} to={item.to} icon={item.icon} label={item.label} current={path === item.to} onNavigate={onNavigate} />)}
+    </nav>
   )
 }
 

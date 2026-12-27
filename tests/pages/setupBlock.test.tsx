@@ -17,13 +17,13 @@ describe('SetupBlock', () => {
   })
 
   it('shows nothing without the manage right: the Data page says once that it is view only', () => {
-    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, manage: false } } })
     const { container } = renderAdmin(<SetupBlock />)
     expect(container).toBeEmptyDOMElement()
   })
 
   it('names the edit right for a manager who cannot edit', () => {
-    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, vote: true, manage: true } } })
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, manage: true } } })
     renderAdmin(<SetupBlock />)
     expect(screen.queryByRole('button', { name: 'Open wizard' })).toBeNull()
     expect(screen.getByRole('note')).toHaveTextContent('View only: editing is unavailable')

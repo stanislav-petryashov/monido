@@ -8,8 +8,8 @@ const NOW = new Date()
 
 function contextOf(db: ReturnType<typeof advisorHarness>['db']): ToolContext {
   return {
-    db, now: NOW, download: false, env: {}, authMode: 'password', signInLink: null,
-    actor: { name: 'Test', source: 'mcp', rights: { edit: true, vote: true, manage: true }, userId: null },
+    db, now: NOW, download: false,
+    actor: { name: 'Test', source: 'mcp', rights: { edit: true, manage: true }, userId: null },
   }
 }
 const view = async (db: ReturnType<typeof advisorHarness>['db']) => monthView(contextOf(db))
@@ -20,7 +20,6 @@ describe('get_month_draft', () => {
   it('is a read-only tool without a right', () => {
     expect(getMonthDraft.name).toBe('get_month_draft')
     expect(getMonthDraft.right).toBeNull()
-    expect(getMonthDraft.writes).toBeUndefined()
   })
 
   it('shows the first open month with a stable 64-hex state hash', async () => {
@@ -221,7 +220,7 @@ describe('close_month', () => {
     expect(res.nextStep).toEqual(expect.any(String))
     const row = h.db.sqlite.prepare('SELECT closed_by FROM closed_months WHERE month = ?').get(month) as { closed_by: string }
     expect(row.closed_by).toBe(ACTOR_NAME)
-    const actor = { name: row.closed_by, source: 'mcp', rights: { edit: true, vote: true, manage: true }, userId: null } as const
+    const actor = { name: row.closed_by, source: 'mcp', rights: { edit: true, manage: true }, userId: null } as const
     const state = await reopenMonth(h.db, month, actor, NOW)
     expect(state.queue[0]).toBe(month)
   })

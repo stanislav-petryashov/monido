@@ -44,8 +44,8 @@ export const oidcSwitchKey = (oidc: Pick<OidcConfig, 'issuer' | 'clientId'>) => 
 export const OIDC_TICKET = /^oidc\.(\d+)\.(\d+)\.([a-f0-9]+)\.([A-Za-z0-9_-]*)$/
 /** The anonymous family behind the shared password; also the author of the bootstrap's writes */
 const PASSWORD_ACTOR: Actor = { name: 'family', source: 'admin', rights: ALL_RIGHTS, userId: null }
-/** Claude acting for the family (a family token, or monido-mcp with no members yet): data entry only; proposals need a person */
-export const FAMILY_MCP_ACTOR: Actor = { name: 'family', source: 'mcp', rights: { edit: true, vote: false, manage: false }, userId: null }
+/** Claude acting for the family (a family token, or monido-mcp with no members yet): data entry only */
+export const FAMILY_MCP_ACTOR: Actor = { name: 'family', source: 'mcp', rights: { edit: true, manage: false }, userId: null }
 /** The author of edits inside a demo sandbox: the visitor is anonymous */
 const DEMO_ACTOR: Actor = { name: 'demo', source: 'admin', rights: ALL_RIGHTS, userId: null }
 

@@ -127,10 +127,10 @@ describe('locale chunk keys', () => {
     const rel = (paths: Iterable<string>) => [...paths].map(p => relative(ROOT, p))
     expect(rel(routePages().filter(r => r.section === 'dashboard').map(r => r.page))).toEqual(expect.arrayContaining([
       'src/pages/Overview.tsx', 'src/pages/Assets.tsx', 'src/pages/AvailableMoney.tsx', 'src/pages/CashFlow.tsx', 'src/pages/Goals.tsx', 'src/modules/health/HealthPage.tsx',
-      'src/modules/advisor/AdvisorPage.tsx',
+      'src/modules/advisor/AskClaudePage.tsx',
     ]))
     const pages = chunkPages()
-    expect(rel(pages.get('advisor')!).sort()).toEqual(['src/modules/advisor/AdvisorPage.tsx', 'src/modules/advisor/AskClaudePage.tsx', 'src/modules/advisor/ConnectPage.tsx', 'src/modules/advisor/SwitchNotice.tsx'])
+    expect(rel(pages.get('advisor')!).sort()).toEqual(['src/modules/advisor/AskClaudePage.tsx', 'src/modules/advisor/ConnectPage.tsx', 'src/modules/advisor/SwitchNotice.tsx'])
     expect(rel(pages.get('records')!)).toEqual(expect.arrayContaining([
       'src/pages/admin/DataPage.tsx', 'src/pages/admin/AccountsView.tsx', 'src/pages/admin/LoansView.tsx', 'src/modules/cashflow/FlowsScreen.tsx',
     ]))

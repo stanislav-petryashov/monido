@@ -3,7 +3,7 @@ import type { BotHandle, startBotReader } from '../../../src/server/bot/reader'
 import { startBotSupervisor } from '../../../src/server/bot/supervisor'
 import { createLoginAttempts } from '../../../src/server/loginAttempts'
 import { fakeAuthRuntime } from '../../helpers/auth'
-import { createTestDb, testConfig } from '../../helpers/db'
+import { createTestDb } from '../../helpers/db'
 
 /** A reader factory that records `start:<token>` / `stop:<token>`; stop takes a tick, so a missing await shows in the order. */
 function fakeReaders() {
@@ -25,7 +25,7 @@ function setup(botToken: string | null) {
   const db = createTestDb()
   const auth = fakeAuthRuntime({ botToken })
   const { calls, startReader } = fakeReaders()
-  const bot = startBotSupervisor({ auth, db, config: testConfig(), logins: createLoginAttempts(), startReader })
+  const bot = startBotSupervisor({ auth, db, logins: createLoginAttempts(), startReader })
   return { auth, bot, calls }
 }
 
@@ -92,7 +92,7 @@ describe('startBotSupervisor', () => {
       return { username: () => null, status: () => ({ configured: true, username: null, problem: null }), stop: async () => {} }
     }) as unknown as typeof startBotReader
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-    const bot = startBotSupervisor({ auth, db, config: testConfig(), logins: createLoginAttempts(), startReader })
+    const bot = startBotSupervisor({ auth, db, logins: createLoginAttempts(), startReader })
     expect(() => auth.set({ botToken: 'bad' })).not.toThrow()
     await flush()
     expect(JSON.parse(String(log.mock.calls[0]?.[0]))).toMatchObject({ event_name: 'monido.telegram.restart_failed', attributes: { 'error.type': 'Error' } })

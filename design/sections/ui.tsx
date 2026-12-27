@@ -26,7 +26,7 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'default', render: () => <Card><p>A block of content.</p></Card> },
     { label: 'plain', render: () => <Card plain><p>Without its padding.</p></Card> },
   ] },
-  { name: 'Chip', use: 'A status only (the state of a proposal, of sign-in, a journal operation); not a tag, a filter or a count. The assessment of a goal or a health metric is coloured text, not a chip.', kind: 'component', from: ui('Chip.tsx'), owner: 'src/styles/tokens.css', variants:
+  { name: 'Chip', use: 'A status only (the state of a reminder, of sign-in, a journal operation); not a tag, a filter or a count. The assessment of a goal or a health metric is coloured text, not a chip.', kind: 'component', from: ui('Chip.tsx'), owner: 'src/styles/tokens.css', variants:
     (['secondary', 'success', 'warning', 'error', 'info', 'primary'] as const).map(color => ({ label: color, render: () => <Chip color={color}>{color}</Chip> })) },
   { name: 'MetaList', use: 'Short facts about one thing (currency, type, status) parted by a gap; never join them with a middle dot.', kind: 'component', from: ui('MetaList.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'account', render: () => <MetaList items={['USD', 'Bank', 'new account']} /> },

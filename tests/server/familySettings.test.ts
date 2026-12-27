@@ -8,7 +8,7 @@ import { createTestDb, testConfig } from '../helpers/db'
 import { authFor } from '../helpers/auth'
 import { FAMILY_PASSWORD, familyCookie } from '../helpers/session'
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const currencyRow = (db: ReturnType<typeof createTestDb>, code: string) =>
   db.sqlite.prepare('SELECT rowid FROM currencies WHERE code = ?').get(code) as { rowid: number }
 
@@ -62,7 +62,7 @@ describe('family settings', () => {
     const db = createTestDb()
     await saveFamilySetting(db, { currency: 'EUR' }, actor)
     const { id } = db.sqlite.prepare('SELECT id FROM change_log').get() as { id: number }
-    const editor: Actor = { ...actor, rights: { edit: true, vote: true, manage: false } }
+    const editor: Actor = { ...actor, rights: { edit: true, manage: false } }
     await expect(revertChange(db, id, editor)).rejects.toMatchObject({ code: 'no_right_manage', status: 403 })
     expect((await readFamilySettings(db)).currency).toBe('EUR')
     await revertChange(db, id, actor)

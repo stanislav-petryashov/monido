@@ -223,7 +223,7 @@ describe('the close flow', () => {
 
 describe('a viewer', () => {
   it('sees no primary, menu, editors, close or reopen', async () => {
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     try {
       stub()
       render()

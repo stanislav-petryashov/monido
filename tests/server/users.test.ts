@@ -5,7 +5,7 @@ import {
 } from '../../src/server/users'
 import { createTestDb, type TestDb } from '../helpers/db'
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const telegram: UserRules = { mode: 'telegram' }
 const NOW = new Date('2031-10-03T10:00:00Z')
 
@@ -21,7 +21,7 @@ describe('createUser', () => {
   it('takes a member from members and the default rights', async () => {
     const db = setup()
     const user = await createUser(db, { member: 'Anna' }, actor)
-    expect(user.rights).toEqual({ edit: true, vote: true, manage: false })
+    expect(user.rights).toEqual({ edit: true, manage: false })
     expect(await readUsers(db)).toHaveLength(1)
   })
 
@@ -49,8 +49,8 @@ describe('the last manager', () => {
   it('under the family password, users added without the right to manage keep editable rights while no one manages', async () => {
     const db = setup()
     const ben = await createUser(db, { member: 'Ben', rights: { manage: false } }, actor)
-    const updated = await updateUser(db, ben.id, { rights: { vote: false } }, actor, { mode: 'password' })
-    expect(updated.rights.vote).toBe(false)
+    const updated = await updateUser(db, ben.id, { rights: { edit: false } }, actor, { mode: 'password' })
+    expect(updated.rights.edit).toBe(false)
     // once someone manages, removing the last one is refused again
     await updateUser(db, ben.id, { rights: { manage: true } }, actor, { mode: 'password' })
     expect(await refusal(updateUser(db, ben.id, { rights: { manage: false } }, actor, { mode: 'password' }))).toMatchObject({ code: 'last_manager' })
@@ -138,7 +138,7 @@ describe('the journal', () => {
     const db = setup()
     const user = await createUser(db, { member: 'Anna', rights: { manage: true } }, actor)
     await issueInvite(db, user.id, 'fcbot', NOW)
-    await updateUser(db, user.id, { rights: { vote: false } }, actor, { mode: 'password' })
+    await updateUser(db, user.id, { rights: { edit: false } }, actor, { mode: 'password' })
     await deleteUser(db, user.id, actor, { mode: 'password' })
     const rows = log(db)
     expect(rows.map(r => r.op)).toEqual(['insert', 'update', 'delete'])
@@ -147,7 +147,7 @@ describe('the journal', () => {
         if (json) expect(Object.keys(JSON.parse(json as string))).not.toContain('invite_hash')
       }
     }
-    expect(JSON.parse(String(rows[1].after_json))).toMatchObject({ can_vote: 0 })
+    expect(JSON.parse(String(rows[1].after_json))).toMatchObject({ can_edit: 0 })
   })
 })
 

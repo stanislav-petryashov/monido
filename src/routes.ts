@@ -79,6 +79,8 @@ export const CORE_ROUTES: RouteDef[] = [
 const MOVED: Record<string, string> = {
   // the Records screen of goals is gone: the Goals page adds, edits and deletes
   '/goals/edit': '/goals',
+  // it was the second page of Advisor beside the family's proposals, removed since
+  '/advisor/ask': '/advisor',
 }
 
 /** The menu, the router and the tab title: the core and the modules (in the demo, without those absent there), by section and order. */

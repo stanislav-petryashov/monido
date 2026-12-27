@@ -27,7 +27,7 @@ const TABLES: Record<keyof DemoFamily, string> = {
   flowLines: 'flow_lines',
 }
 
-/** What the load and the seed keep: legacy schema bookkeeping, every family setting (including auth_* rows), the reminder and council settings. */
+/** What the load and the seed keep: legacy schema bookkeeping, every family setting (including auth_* rows), the reminder settings and the unused row of advisor_settings. */
 export const LOAD_KEEP = ['schema_migrations', 'app_settings', 'reminder_settings', 'advisor_settings'] as const
 
 /**

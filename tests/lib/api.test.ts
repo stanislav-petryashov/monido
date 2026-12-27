@@ -44,7 +44,7 @@ describe('a network failure', () => {
 
 describe('401', () => {
   afterEach(() => resetAuth())
-  const signedIn = () => setAuth({ mode: 'password', authenticated: true, me: { name: null, rights: { edit: true, vote: true, manage: true } } })
+  const signedIn = () => setAuth({ mode: 'password', authenticated: true, me: { name: null, rights: { edit: true, manage: true } } })
 
   it('wrong_current_password is an ordinary error: the session stays', async () => {
     signedIn()

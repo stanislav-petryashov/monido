@@ -29,7 +29,7 @@ describe('Settings → Data', () => {
 
   it('tells someone without the manage right once that this is view only', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})))
-    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: true, manage: false } } })
     onTestFinished(resetAuth)
     renderAdmin(<DataView />)
     expect(screen.getAllByText('Only family members who manage users and settings can change this')).toHaveLength(1)

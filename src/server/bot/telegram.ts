@@ -170,28 +170,6 @@ export async function editMessage(token: string, chatId: string, messageId: numb
   await result(token, 'editMessageText', { chat_id: chatId, message_id: messageId, text, disable_web_page_preview: true }, fetchImpl)
 }
 
-/** An edit to what the message already shows: Telegram refuses it, but the message is as wanted. */
-const notModified = (err: unknown) =>
-  err instanceof TelegramError && err.code === 'telegram.external' && /message is not modified/i.test(String(err.params?.detail))
-
-async function edit(token: string, method: string, body: unknown, fetchImpl: typeof fetch): Promise<void> {
-  try {
-    await result(token, method, body, fetchImpl)
-  } catch (err) {
-    if (!notModified(err)) throw err
-  }
-}
-
-/**
- * Replaces a message's text and its buttons (none — the buttons are removed);
- * an unchanged message is not an error.
- */
-export async function editMessageWithButtons(
-  token: string, chatId: string, messageId: number, text: string, buttons: InlineButton[][], fetchImpl: typeof fetch = fetch,
-): Promise<void> {
-  await edit(token, 'editMessageText', { chat_id: chatId, message_id: messageId, text, disable_web_page_preview: true, reply_markup: keyboard(buttons) }, fetchImpl)
-}
-
 /** Stops the button's spinner in the person's Telegram; `text` is shown to them briefly. */
 export async function answerCallback(token: string, callbackId: string, fetchImpl: typeof fetch = fetch, text?: string): Promise<void> {
   await result(token, 'answerCallbackQuery', { callback_query_id: callbackId, ...(text ? { text } : {}) }, fetchImpl)

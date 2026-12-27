@@ -18,7 +18,7 @@ function renderBlock(settings: { language: string; currency: string } | null, cu
   return fetchMock
 }
 
-const VIEWER = { edit: true, vote: true, manage: false }
+const VIEWER = { edit: true, manage: false }
 const russian = languageName('ru-RU')
 
 describe('FamilySettings', () => {

@@ -34,7 +34,7 @@ function ConnectError({ message }: { message: string }) {
     <div className="form-card consent">
       <div className="consent__symbol" aria-hidden="true"><IconPlugConnected size={36} stroke={1.4} /></div>
       <PageError className="consent__error">{message}</PageError>
-      <Link to="/advisor/ask" className="btn btn--ghost">{t('modules.advisor.consent.back')}</Link>
+      <Link to="/advisor" className="btn btn--ghost">{t('modules.advisor.consent.back')}</Link>
     </div>
   )
 }

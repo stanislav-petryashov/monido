@@ -37,7 +37,7 @@ vi.mock('node:fs', async importOriginal => {
   }
 })
 
-const ALL = { edit: true, vote: true, manage: true }
+const ALL = { edit: true, manage: true }
 
 function build(overrides: Record<string, string> = {}, limiter = createLoginLimiter()) {
   return buildWith(testConfig({ password: PASSWORD, ...overrides }, 'test-secret'), { limiter })
@@ -107,7 +107,7 @@ describe('password mode', () => {
     expect(setCookie).toContain(`Max-Age=${30 * 24 * 3600}`)
     expect(setCookie).not.toContain('Secure')
     const me = await app.request('/api/whoami', { headers: { Cookie: cookieOf(login) } })
-    expect(await me.json()).toEqual({ actor: { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null } })
+    expect(await me.json()).toEqual({ actor: { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null } })
     expect(await (await app.request('/api/auth', { headers: { Cookie: cookieOf(login) } })).json()).toEqual({ mode: 'password', authenticated: true, language: 'en-US', me: { name: null, rights: ALL } })
   })
 
@@ -503,10 +503,10 @@ describe('telegram mode', () => {
     const anna = addUser(db, 'Anna', { telegramId: '100' })
     const cookie = await signIn(app, logins, anna)
     expect(await (await app.request('/api/auth', { headers: { Cookie: cookie } })).json()).toEqual({
-      mode: 'telegram', authenticated: true, language: 'en-US', me: { name: 'Anna', rights: { edit: true, vote: true, manage: false } },
+      mode: 'telegram', authenticated: true, language: 'en-US', me: { name: 'Anna', rights: { edit: true, manage: false } },
     })
     expect(await (await app.request('/api/whoami', { headers: { Cookie: cookie } })).json()).toEqual({
-      actor: { name: 'Anna', source: 'admin', rights: { edit: true, vote: true, manage: false }, userId: anna },
+      actor: { name: 'Anna', source: 'admin', rights: { edit: true, manage: false }, userId: anna },
     })
   })
 
@@ -855,7 +855,7 @@ describe('the live sign-in runtime', () => {
     const login = await app.request('/api/auth/login', jsonBody({ password: PASSWORD }))
     expect(login.status).toBe(200)
     // the reset-password command clears the password and signals the server
-    resetPasswordRows(db.sqlite, testConfig({}, 'test-secret'), { name: 'reset-password', source: 'config', rights: { edit: false, vote: false, manage: false }, userId: null })
+    resetPasswordRows(db.sqlite, testConfig({}, 'test-secret'), { name: 'reset-password', source: 'config', rights: { edit: false, manage: false }, userId: null })
     auth.reload()
     const res = await app.request('/api/auth', { headers: { Cookie: cookieOf(login) } })
     expect(res.status).toBe(200)
@@ -889,7 +889,7 @@ describe('demo mode', () => {
   it('lets every request through as the demo actor', async () => {
     const me = await (await demo()).request('/api/whoami')
     expect(me.status).toBe(200)
-    expect(await me.json()).toEqual({ actor: { name: 'demo', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null } })
+    expect(await me.json()).toEqual({ actor: { name: 'demo', source: 'admin', rights: { edit: true, manage: true }, userId: null } })
   })
 
   it('registers no /api/auth routes: the outer router owns them', async () => {
@@ -1119,7 +1119,7 @@ describe('actorOfMember', () => {
   it('acts as a named member without a linked Telegram account, with the current rights', async () => {
     const db = createTestDb()
     const id = addUser(db, 'Ryan', { manage: true })
-    expect(await actorOfMember(db, 'Ryan', 'mcp')).toEqual({ name: 'Ryan', source: 'mcp', rights: { edit: true, vote: true, manage: true }, userId: id })
+    expect(await actorOfMember(db, 'Ryan', 'mcp')).toEqual({ name: 'Ryan', source: 'mcp', rights: { edit: true, manage: true }, userId: id })
     db.sqlite.exec("UPDATE users SET can_edit = 0 WHERE member = 'Ryan'")
     expect((await actorOfMember(db, 'Ryan', 'mcp'))?.rights.edit).toBe(false)
     expect(await actorOfMember(db, 'Nobody', 'mcp')).toBeNull()

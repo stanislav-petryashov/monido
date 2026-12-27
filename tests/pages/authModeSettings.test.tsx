@@ -12,7 +12,7 @@ function render(mode: AuthSettingsView['mode'], locked = false) {
   return renderAdmin(<SignInSettings users={users} />)
 }
 
-beforeEach(() => setAuth({ mode: 'password', authenticated: true, me: { name: null, rights: { edit: true, vote: true, manage: true } } }))
+beforeEach(() => setAuth({ mode: 'password', authenticated: true, me: { name: null, rights: { edit: true, manage: true } } }))
 afterEach(() => resetAuth())
 
 it.each(['password', 'telegram'] as const)('offers the password, Telegram and the identity provider in %s mode', async mode => {

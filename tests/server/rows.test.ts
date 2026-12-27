@@ -4,7 +4,7 @@ import { buildDeleteRow, buildInsertRow, buildUpdateRow, deleteRow, insertRow, i
 import { commitMutation } from '../../src/server/mutations'
 import { createTestDb, type TestDb } from '../helpers/db'
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const log = (db: TestDb) => db.sqlite.prepare('SELECT * FROM change_log ORDER BY id').all() as Record<string, unknown>[]
 /** A database with the loans the early payments below belong to (an early payment of no loan is refused) */
 const withLoans = (db: TestDb) => {
@@ -15,9 +15,9 @@ const withLoans = (db: TestDb) => {
 
 describe('requireRight', () => {
   it('throws a 403 no_right_<right> for a right the actor lacks, passes for one they have', () => {
-    const limited: Actor = { ...actor, rights: { edit: false, vote: true, manage: false } }
+    const limited: Actor = { ...actor, rights: { edit: false, manage: true } }
     expect(() => requireRight(limited, 'edit')).toThrowError(expect.objectContaining({ status: 403, code: 'no_right_edit' }))
-    expect(() => requireRight(limited, 'vote')).not.toThrow()
+    expect(() => requireRight(limited, 'manage')).not.toThrow()
   })
 })
 

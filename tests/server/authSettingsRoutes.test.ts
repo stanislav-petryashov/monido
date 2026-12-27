@@ -248,7 +248,7 @@ describe('POST /api/auth-settings/password', () => {
     const verify = auth.verifyPassword.bind(auth)
     vi.spyOn(auth, 'verifyPassword').mockImplementationOnce(async given => {
       const ok = await verify(given)
-      await auth.setPassword('a third long password', { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+      await auth.setPassword('a third long password', { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null })
       return ok
     })
     const res = await app.request('/api/auth-settings/password', send('POST', { current: PASSWORD, password: NEW_PASSWORD }, headers))
@@ -465,7 +465,7 @@ describe('POST /api/auth-settings/mode', () => {
     } as RequestInit))
     // the owner sets the family password while the request waits for its body: Anna's session is revoked
     await held.reading
-    await auth.setPassword('the owner new password', { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+    await auth.setPassword('the owner new password', { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null })
     const settings = () => db.sqlite.prepare('SELECT key, value FROM app_settings ORDER BY key').all()
     const after = settings()
     const journal = db.sqlite.prepare('SELECT COUNT(*) AS n FROM change_log').get()
@@ -551,7 +551,7 @@ describe('POST /api/auth-settings/mode', () => {
     const verify = auth.verifyPassword.bind(auth)
     vi.spyOn(auth, 'verifyPassword').mockImplementationOnce(async given => {
       const ok = await verify(given)
-      await auth.setPassword(NEW_PASSWORD, { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+      await auth.setPassword(NEW_PASSWORD, { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null })
       return ok
     })
     const res = await switchToTelegram(app, family, ticket, { current: PASSWORD })
@@ -765,9 +765,9 @@ describe('targeted Telegram proof security', () => {
 
   it.each(['bot', 'mode', 'generation', 'deleted', 'relinked', 'disabled', 'cancelled'] as const)('expires before confirmation when %s changes', async change => {
     const ctx = await startTarget()
-    if (change === 'bot') await ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true, vote: true }, userId: null }, async () => ({ username: 'newbot' }))
-    if (change === 'mode') await ctx.auth.setMode('telegram', { name: 'test', source: 'admin', rights: { manage: true, edit: true, vote: true }, userId: null })
-    if (change === 'generation') await ctx.auth.setPassword(NEW_PASSWORD, { name: 'test', source: 'admin', rights: { manage: true, edit: true, vote: true }, userId: null })
+    if (change === 'bot') await ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true }, userId: null }, async () => ({ username: 'newbot' }))
+    if (change === 'mode') await ctx.auth.setMode('telegram', { name: 'test', source: 'admin', rights: { manage: true, edit: true }, userId: null })
+    if (change === 'generation') await ctx.auth.setPassword(NEW_PASSWORD, { name: 'test', source: 'admin', rights: { manage: true, edit: true }, userId: null })
     if (change === 'deleted') ctx.db.sqlite.prepare('DELETE FROM users WHERE id = ?').run(ctx.ids[0])
     if (change === 'relinked') ctx.db.sqlite.prepare("UPDATE users SET telegram_id = '300' WHERE id = ?").run(ctx.ids[0])
     if (change === 'disabled') ctx.db.sqlite.prepare('UPDATE users SET telegram_sign_in = 0 WHERE id = ?').run(ctx.ids[0])
@@ -798,7 +798,7 @@ describe('targeted Telegram proof security', () => {
     vi.spyOn(ctx.logins, 'take').mockImplementation((code, secret) => {
       const result = take(code, secret)
       expect(result.status).toBe('done')
-      replaced = ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true, vote: true }, userId: null }, async () => ({ username: 'newbot' }))
+      replaced = ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true }, userId: null }, async () => ({ username: 'newbot' }))
       return result
     })
     const done = await ctx.poll()
@@ -813,7 +813,7 @@ describe('targeted Telegram proof security', () => {
     await ctx.confirm()
     const done = await ctx.poll()
     expect(await done.json()).toEqual({ status: 'done', member: 'Anna', manage: true })
-    await ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true, vote: true }, userId: null }, async () => ({ username: 'newbot' }))
+    await ctx.auth.setBotToken('456:new', { name: 'test', source: 'admin', rights: { manage: true, edit: true }, userId: null }, async () => ({ username: 'newbot' }))
     const rejected = await switchToTelegram(ctx.app, ctx.family, cookieNamed(done, 'switch'), { current: PASSWORD })
     expect(rejected.status).toBe(409)
     expect(await rejected.json()).toMatchObject({ error: { code: 'no_proof' } })

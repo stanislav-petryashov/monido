@@ -163,7 +163,7 @@ describe('tracking off, no goals, viewers, privacy', () => {
   })
 
   it('viewers see no primary, no menu and no way to move the deadline', () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Reader', rights: { edit: false, vote: false, manage: false } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Reader', rights: { edit: false, manage: false } } })
     renderWithSnapshot(<Goals />, goalsSnapshot(), { notify: true })
     expect(screen.queryByRole('button', { name: 'Update saved' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Goal actions' })).toBeNull()

@@ -96,7 +96,7 @@ Monido reaches the provider over https only. Open Monido at its `APP_URL`: a sig
 
 The Advisor module can be connected to Claude (claude.ai, Claude Desktop, Claude Code) as a connector: Claude signs in through OAuth and calls the advisor's tools. The OAuth endpoints and the MCP endpoint `/mcp` (a bearer token only; stateless, JSON answers) are in place, and each member connects Claude from the app's Advisor page: it shows the address to paste into Claude, and Claude's sign-in lands on the consent screen `/advisor/connect` (no extra setup; the page is part of the app, and an unsigned visitor signs in first and returns to it). The connector works only when all of these hold:
 
-- a sign-in selected in the web UI: **Telegram**: each connection is a person's, who confirmed it while signed in through the bot, and Claude acts with that person's rights; or **the family password**: the connection is the family's, approved by anyone signed in with the password, and Claude enters data as the family (statements, loans, spending; proposals need Telegram). Not while Telegram sign-in has no linked manager (the password fallback): the Advisor page says so;
+- a sign-in selected in the web UI: **Telegram**: each connection is a person's, who confirmed it while signed in through the bot, and Claude acts with that person's rights; or **the family password**: the connection is the family's, approved by anyone signed in with the password, and Claude enters data as the family (statements, loans, spending). Not while Telegram sign-in has no linked manager (the password fallback): the Advisor page says so;
 - `APP_URL` is an `https://` address with no path (`https://finance.example.com`, not `https://example.com/finance`), **reachable from the internet**. Claude's servers fetch `/.well-known/oauth-*`, call `/oauth/register`, `/oauth/token` and `/mcp` themselves; every address the connector announces is built from `APP_URL`, not from the request, so it must be the exact public address. A home server without a public address can use your own reverse proxy with a certificate ([Reverse proxy and HTTPS](#reverse-proxy-and-https)) or Tailscale Funnel (`tailscale funnel 8080`);
 - the public demo never offers the Advisor.
 
@@ -117,7 +117,6 @@ Claude Desktop, in `claude_desktop_config.json`:
 Claude Code: `claude mcp add monido -- docker compose -f /path/to/docker-compose.yml exec -T app monido-mcp`.
 
 - **Who acts.** A family member, with that member's current rights; changes appear in Change history as "<member> via Claude". Without `--member` it is the only member who manages the family; with several, add `--member <name>` after `monido-mcp`. A fresh installation with no members yet acts as the family and can only enter data.
-- **Proposals.** With Telegram sign-in, Claude can also put forward a proposal; the server sends its cards to the family at once. In the other modes proposals are unavailable, as on the site.
 - **Runs as the server's user.** The command drops to the server's own user by itself, so its database files are never root-owned, whichever user the container runs as.
 - It runs beside the server on the same database and changes nothing about the connector above.
 

@@ -160,7 +160,7 @@ describe('Real estate: the head and the KPIs', () => {
   })
 
   it('a viewer sees the figures but no primary, menu or row menus', async () => {
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     try {
       stub()
       render()

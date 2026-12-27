@@ -9,7 +9,7 @@ Seven practical stories, with fictional households, reproducible checks and expl
 | UC-02 | P0 | [How much can we regularly save after expenses and obligations?](monthly-savings.md) |
 | UC-03 | P0 | [How long would our available reserve last without income?](emergency-reserve.md) |
 | UC-05 | P0 | [When will we reach our savings goal, and what changes that date?](savings-goal.md) |
-| UC-07 | P1 | [How can we make a major financial decision together and see its consequences first?](family-decision.md) |
+| UC-07 | P1 | [How can we see the consequences of a major financial decision first?](family-decision.md) |
 | UC-08 | P1 | [How can we close the month from bank statements without typing them in?](statements-through-claude.md) |
 
 The IDs retain the original agreed list. UC-06, early repayment, was removed as a standalone public story, not as an application feature. P1 means a later verification priority, not low value for the families who need it. Audience demand and retention have not been measured.

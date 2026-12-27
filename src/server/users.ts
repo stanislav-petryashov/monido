@@ -27,8 +27,8 @@ export interface UserRow {
 /** `link`: what lets a person sign in in `mode`; unset means the Telegram link in the telegram mode and none otherwise */
 export interface UserRules { mode: AuthMode; link?: SignInLink | null }
 
-export const ALL_RIGHTS: Rights = { edit: true, vote: true, manage: true }
-const DEFAULT_RIGHTS: Rights = { edit: true, vote: true, manage: false }
+export const ALL_RIGHTS: Rights = { edit: true, manage: true }
+const DEFAULT_RIGHTS: Rights = { edit: true, manage: false }
 
 export const INVITE_TTL_MS = 7 * 24 * 3600_000
 /**
@@ -40,7 +40,7 @@ const inviteHash = sha256Hex
 
 interface Raw {
   id: number; member: string; telegram_id: string | null; telegram_name: string | null
-  can_edit: number; can_vote: number; can_manage: number; invite_hash: string | null; invite_expires_at: string | null
+  can_edit: number; can_manage: number; invite_hash: string | null; invite_expires_at: string | null
   telegram_sign_in: number
   created_at: string; telegram_linked_at: string | null
   identity_id: number | null; identity_issuer: string | null; identity_linked_at: string | null
@@ -52,7 +52,7 @@ const toRow = (r: Raw, now: Date): UserRow => ({
   telegramId: r.telegram_id,
   telegramSignIn: !!r.telegram_sign_in,
   telegramName: r.telegram_name,
-  rights: { edit: !!r.can_edit, vote: !!r.can_vote, manage: !!r.can_manage },
+  rights: { edit: !!r.can_edit, manage: !!r.can_manage },
   invitePending: !!r.invite_hash && !!r.invite_expires_at && r.invite_expires_at > now.toISOString(),
   telegramLinkedAt: r.telegram_linked_at,
   createdAt: r.created_at,
@@ -133,8 +133,8 @@ export async function createUser(db: Database, body: unknown, actor: Actor): Pro
   // AUTOINCREMENT numbers the row, so a deleted user's id is never given again; the journal reads the new id in the same batch
   const after = `(SELECT ${rowJson(columns)} FROM users WHERE id = last_insert_rowid())`
   const [inserted] = await db.batch([
-    db.prepare('INSERT INTO users (member, can_edit, can_vote, can_manage, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(data.member, +rights.edit, +rights.vote, +rights.manage, ts, ts),
+    db.prepare('INSERT INTO users (member, can_edit, can_manage, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(data.member, +rights.edit, +rights.manage, ts, ts),
     db.prepare(`${CHANGE_LOG_INSERT} VALUES (?, ?, ?, 'users', last_insert_rowid(), 'insert', NULL, ${after}, NULL)`).bind(ts, actor.name, actor.source),
   ])
   const id = inserted.meta.last_row_id
@@ -155,8 +155,8 @@ export async function updateUser(db: Database, id: number, body: unknown, actor:
     const ts = new Date().toISOString()
     return {
       statements: [
-        db.prepare('UPDATE users SET can_edit = ?, can_vote = ?, can_manage = ?, updated_at = ? WHERE id = ?')
-          .bind(+rights.edit, +rights.vote, +rights.manage, ts, id),
+        db.prepare('UPDATE users SET can_edit = ?, can_manage = ?, updated_at = ? WHERE id = ?')
+          .bind(+rights.edit, +rights.manage, ts, id),
         logStatement(db, actor, { table: 'users', rowid: id, op: 'update', before, afterColumns: columns, ts }),
       ],
       result: undefined,

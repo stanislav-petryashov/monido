@@ -31,7 +31,7 @@ export async function handleFamilyTelegram(update: BotUpdate, { db, token, usern
       // Re-read the sender under the mutation's optimistic guard; rights may have changed during the reads.
       if (!valid || !(await findUser(db, { telegramId: update.from.id }))?.rights.manage) return { statements: [], result: false }
       return { statements: [
-        db.prepare('INSERT INTO family_telegram_groups (chat_id, title, proposal_cursor) VALUES (?, ?, (SELECT COALESCE(MAX(id), 0) FROM change_log)) ON CONFLICT(chat_id) DO UPDATE SET title = excluded.title').bind(update.chatId, update.chatTitle ?? update.chatId),
+        db.prepare('INSERT INTO family_telegram_groups (chat_id, title) VALUES (?, ?) ON CONFLICT(chat_id) DO UPDATE SET title = excluded.title').bind(update.chatId, update.chatTitle ?? update.chatId),
         db.prepare('DELETE FROM family_telegram_pairing WHERE id = 1'),
       ], result: true }
     })

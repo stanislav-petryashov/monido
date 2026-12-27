@@ -1,5 +1,5 @@
 // Delete all family data: Settings → Data → "Danger zone" (POST /api/wipe). The app opens afterwards as a fresh install
-// that runs the first-run wizard again (the setup flag is cleared), still speaks the family language, keeps its currency, its Telegram link, the advisor's council settings, the downloaded rates and the users (with the members they point to).
+// that runs the first-run wizard again (the setup flag is cleared), still speaks the family language, keeps its currency, its Telegram link, the downloaded rates and the users (with the members they point to).
 // The fictional users of "Load test data" go, unless the family made one its own (renamed it or gave it a sign-in).
 // The advisor connector's OAuth clients and tokens are not kept: a wipe disconnects Claude for everyone.
 import { transaction, type SqliteDatabase } from './db'
@@ -10,7 +10,7 @@ import { clearFamilyTables } from './tables'
 
 /**
  * The tables a wipe leaves as they are: the migration bookkeeping, the family settings (language, currency; the setup flag is deleted from them, so the wizard runs again), the reminder
- * settings (the Telegram link), the advisor's council settings (a fresh install has that row; the proposals go), the cache of downloaded market rates and the users with their rights
+ * settings (the Telegram link), the unused settings row of the removed family voting (a fresh install has it too), the cache of downloaded market rates and the users with their rights
  * (the members they point to stay too). The setup view leaves them out of its hasData too (setup.ts).
  */
 export const WIPE_KEEP = ['schema_migrations', 'app_settings', 'reminder_settings', 'advisor_settings', 'fx_rates', 'users', 'family_telegram_groups', 'user_identities'] as const
@@ -33,6 +33,5 @@ export async function wipeFamilyData(db: SqliteDatabase, actor: Actor, now: Date
     // the wizard runs again on the empty install; the other family settings stay
     sqlite.exec("DELETE FROM main.app_settings WHERE key = 'setup_state'")
     sqlite.prepare(`${CHANGE_LOG_INSERT} VALUES (?, ?, ?, '*', 0, 'wipe', NULL, NULL, NULL)`).run(now.toISOString(), actor.name, actor.source)
-    sqlite.exec('UPDATE main.family_telegram_groups SET proposal_cursor = (SELECT COALESCE(MAX(id), 0) FROM main.change_log)')
   })
 }

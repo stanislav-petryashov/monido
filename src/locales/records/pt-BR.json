@@ -340,7 +340,6 @@
     },
     "danger": {
       "title": "Substituir ou excluir dados",
-      "text": "Exclui todos os dados da família: contas e saldos, receitas e despesas, empréstimos, imóveis, metas, membros, moedas, parâmetros, meses fechados, as propostas do Consultor e o histórico de alterações. Ficam mantidos: o idioma e a moeda da família, os usuários e seus direitos, o vínculo com o Telegram, os prazos de decisão e de lembrete do Consultor e as taxas de câmbio baixadas. Isso não pode ser desfeito. Baixe uma cópia do banco de dados primeiro. Depois, o assistente de configuração roda de novo.",
       "delete": "Excluir todos os dados da família",
       "confirmTitle": "Excluir todos os dados da família?",
       "confirmText": "Tudo o que está listado na página é excluído de uma vez; só uma cópia do banco de dados pode trazer tudo de volta. Para confirmar, digite <strong>{{word}}</strong>.",
@@ -754,9 +753,6 @@
         "then": "em seguida, {{month}} no assistente"
       }
     },
-    "goals": {
-      "newTitle": "Nova meta"
-    },
     "general": {
       "trackFlows": "Acompanhar receitas e despesas ao fechar o mês",
       "languageHint": "Compartilhado pela família e pelo Telegram.",
@@ -1165,7 +1161,6 @@
     "preferences": {
       "signIn": "Entrar com o Telegram",
       "reminders": "Lembretes",
-      "proposals": "Propostas do conselho da família",
       "conversation": "Comandos do bot"
     },
     "reconnect": "Reconectar",
@@ -1174,7 +1169,6 @@
     "personalHint": "Notificações pessoais e login com o Telegram.",
     "connectBotFirst": "Conecte primeiro o bot do Telegram abaixo",
     "personalMessages": "Mensagens pessoais",
-    "conversationHint": "Os comandos do bot são /help e /summary: ajuda e um resumo financeiro da família. Votos do conselho, comentários e Retirar funcionam de qualquer forma.",
     "access": "Acesso ao site",
     "rename": "Alterar nome",
     "renamed": "Nome alterado",
@@ -1235,9 +1229,6 @@
       },
       "options": {
         "oidc": "Provedor de identidade"
-      },
-      "back": {
-        "confirmTextOidc": "Todos os outros são desconectados e passam a entrar com a senha. As propostas e o conector do Claude ficam pausados até o login pelo provedor de identidade ser reativado."
       }
     }
   },

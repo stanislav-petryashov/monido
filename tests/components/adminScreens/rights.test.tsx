@@ -12,7 +12,7 @@ import { resetAuth, setAuth } from '../../../src/lib/authState'
 afterEach(() => { window.history.replaceState(null, '', '/') })
 
 describe('Rights in the screens', () => {
-  const me = (edit: boolean, manage: boolean) => ({ name: 'Robin', rights: { edit, vote: true, manage } })
+  const me = (edit: boolean, manage: boolean) => ({ name: 'Robin', rights: { edit, manage } })
   afterEach(() => resetAuth())
   const assets = [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Brisaluna Bank', value: 5800, currency: 'EUR', member: 'Robin' }]
 

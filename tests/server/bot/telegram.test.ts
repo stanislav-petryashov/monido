@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  TelegramError, answerCallback, editMessage, editMessageWithButtons, getMe, getUpdates, isBlocked, sendButtons, sendMessage,
+  TelegramError, answerCallback, editMessage, getMe, getUpdates, isBlocked, sendButtons, sendMessage,
 } from '../../../src/server/bot/telegram'
 
 const TOKEN = 'T0KEN'
@@ -59,7 +59,6 @@ describe('deadlines', () => {
     ['sendMessage', f => sendMessage(TOKEN, '42', 'x', f)],
     ['sendButtons', f => sendButtons(TOKEN, '42', 'x', [[{ text: 'Yes', data: 'y' }]], f)],
     ['editMessage', f => editMessage(TOKEN, '42', 1, 'x', f)],
-    ['editMessageWithButtons', f => editMessageWithButtons(TOKEN, '42', 1, 'x', [], f)],
     ['answerCallback', f => answerCallback(TOKEN, 'cb', f)],
     ['getMe', f => getMe(TOKEN, f)],
   ])('%s gives up after 15 s', async (_, send) => {
@@ -184,16 +183,6 @@ describe('buttons', () => {
     // no buttons: a plain message, without an empty keyboard
     await sendButtons(TOKEN, '42', 'Notice', [], f)
     expect(sent(f, 1).body).toEqual({ chat_id: '42', text: 'Notice', disable_web_page_preview: true })
-  })
-
-  it('editMessageWithButtons resolves on "message is not modified"; other refusals throw with the status kept', async () => {
-    const same = fake({ ok: false, error_code: 400, description: 'Bad Request: message is not modified: specified new message content and reply markup are exactly the same' }, 400)
-    await expect(editMessageWithButtons(TOKEN, '42', 77, 'Card', [], same)).resolves.toBeUndefined()
-    expect(sent(same)).toMatchObject({ method: 'editMessageText', body: { chat_id: '42', message_id: 77, text: 'Card', reply_markup: { inline_keyboard: [] } } })
-
-    const gone = fake({ ok: false, error_code: 400, description: 'Bad Request: message to edit not found' }, 400)
-    await expect(editMessageWithButtons(TOKEN, '42', 77, 'Card', [], gone))
-      .rejects.toMatchObject({ code: 'telegram.external', params: { status: 400, detail: 'Bad Request: message to edit not found' } })
   })
 
   it('answerCallback passes the text; isBlocked is true for 403 and for "chat not found"', async () => {

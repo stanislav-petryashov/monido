@@ -20,7 +20,7 @@ Acompanhe seu patrimônio líquido, suas receitas e despesas, sozinho ou em fam�
 - **Ficamos mais ricos este ano, ou foram os preços e o câmbio que mudaram?** O patrimônio líquido ao longo do tempo e seu crescimento real, descontada a inflação, na moeda em que você gasta. [Exemplo](docs/use-cases/wealth-change.md), [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **Quanto nós mesmos poupamos e quanto cresceu sozinho?** O valor poupado e a taxa de poupança de cada mês, e o crescimento além deles. [Exemplo](docs/use-cases/monthly-savings.md), [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **Por quanto tempo aguentaríamos sem renda?** A reserva de emergência em meses de despesas. [Exemplo](docs/use-cases/emergency-reserve.md), [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Quando alcançamos nossas metas, e podemos pagar por isto?** Datas das metas a partir do que vocês realmente poupam; com o Consultor opcional do Claude, uma compra ou um empréstimo avaliado com os seus próprios números e enviado à família para votação. [Metas](docs/use-cases/savings-goal.md), [Uma decisão em família](docs/use-cases/family-decision.md)
+- **Quando alcançamos nossas metas, e podemos pagar por isto?** Datas das metas a partir do que vocês realmente poupam; com o Consultor opcional do Claude, uma compra ou um empréstimo avaliado com os seus próprios números. [Metas](docs/use-cases/savings-goal.md), [Uma decisão em família](docs/use-cases/family-decision.md)
 
 ## Início rápido
 
@@ -54,11 +54,6 @@ Os dados ficam em um volume do Docker com o nome da pasta (`monido_data`); `dock
 
 ![Os mesmos números no celular. Todas as páginas funcionam em telas pequenas, no tema claro e escuro.][Screens/pt-BR/phone]
 
-**Consultor** (opcional): uma decisão com suas consequências, votada pela família
-
-![Consultor: uma proposta para a família com suas consequências e os votos](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## Como funciona e o que ele não é
 
 Uma vez por mês, a família informa o saldo de cada conta no fim do mês e, se quiser os números de receitas e despesas, as receitas e despesas do mês; Fechar o mês confere se todas as contas foram preenchidas e então inclui o mês no painel. Só os meses fechados contam, todo número é calculado pelo app a partir do que foi informado, e cada fórmula está descrita em [Regras financeiras](docs/finance-rules.md).
@@ -80,7 +75,7 @@ Como o Monido se compara ao Kubera, o rastreador de patrimônio líquido hospeda
 | Empréstimos e pagamento antecipado            | ✓ cronogramas, comparação de pagamentos antecipados                                                                                         | Parcial: dívidas, cenários do Fast Forward          | Parcial: saldos                                                     | Parcial: passivos                                                   |
 | Imóveis                                       | ✓ avaliações, patrimônio líquido                                                                                                            | ✓ avaliado por endereço                             | Parcial: uma conta fora do orçamento                                | Parcial: um ativo manual                                            |
 | Indicadores de saúde financeira               | ✓ com limites e fórmulas                                                                                                                    | ?                                                   | ✗                                                                   | Parcial: regras de risco da carteira, fundo de emergência           |
-| Assistente de IA                              | Opcional: seu próprio Claude, votação da família no Telegram                                                                                | ✓ Claude, ChatGPT, Grok                             | ✗ apenas servidores MCP da comunidade                               | ✓ MCP, experimental                                                 |
+| Assistente de IA                              | Opcional: seu próprio Claude                                                                                                                | ✓ Claude, ChatGPT, Grok                             | ✗ apenas servidores MCP da comunidade                               | ✓ MCP, experimental                                                 |
 | Importação e exportação                       | ✓ Exportação para CSV, importação de histórico, extratos por meio do Claude                                                                 | ✓ importação de arquivos, exportação para planilhas | ✓ QIF, OFX, QFX, CAMT.053, CSV; exportar                            | ✓ atividades                                                        |
 | Celular                                       | Installable web app (PWA)                                                                                                                   | Installable web app (PWA)                           | Aplicativo web instalável (PWA); aplicativo para iOS em versão beta | Installable web app (PWA)                                           |
 
@@ -92,7 +87,7 @@ Recursos dos concorrentes em novembro de 2026, extraídos de seus próprios site
 - **Empréstimos e imóveis:** cronogramas de empréstimos, comparação de pagamentos antecipados e avaliações de imóveis.
 - **Metas e independência financeira:** progresso, previsões, alternativas e o cálculo por trás de cada data.
 - **Saúde financeira:** indicadores com seus limites e dados de entrada; dados ausentes aparecem como ausentes, nunca são lidos como zero.
-- **Para a família:** registros compartilhados, login com a senha da família ou individual pelo Telegram, direitos por membro, lembretes e propostas no Telegram.
+- **Para a família:** registros compartilhados, login com a senha da família ou individual pelo Telegram, direitos por membro, lembretes no Telegram.
 - **Auto-hospedagem:** backup e restauração, todos os dados exportáveis em CSV, histórico de alterações com desfazer, várias moedas, sete idiomas, temas claro e escuro.
 
 ## Privacidade e IA

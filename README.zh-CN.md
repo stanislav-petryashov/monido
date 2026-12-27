@@ -20,7 +20,7 @@
 - **今年我们是真的变富了，还是只是价格和汇率变了？** 净资产随时间的变化，以及按你日常花钱的货币扣除通胀后的实际增长。[示例](docs/use-cases/wealth-change.md)，[公式](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **我们自己存了多少，又有多少是自然增长的？** 每月的储蓄和储蓄率，以及超出储蓄的那部分增长。[示例](docs/use-cases/monthly-savings.md)，[公式](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **没有收入的话，我们能撑多久？** 以几个月的支出来衡量的应急资金。[示例](docs/use-cases/emergency-reserve.md)，[公式](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **我们什么时候能达成目标，这笔开销负担得起吗？** 根据你实际的储蓄算出目标日期；借助可选的 Claude 顾问，用你自己的数字衡量一次购买或一笔贷款，并交给家人投票。[目标](docs/use-cases/savings-goal.md)，[家庭决定](docs/use-cases/family-decision.md)
+- **我们什么时候能达成目标，这笔开销负担得起吗？** 根据你实际的储蓄算出目标日期；借助可选的 Claude 顾问，用你自己的数字衡量一次购买或一笔贷款。[目标](docs/use-cases/savings-goal.md)，[家庭决定](docs/use-cases/family-decision.md)
 
 ## 快速开始
 
@@ -54,11 +54,6 @@ docker compose up -d
 
 ![手机上也是同样的数字。 每个页面都适配小屏幕，支持浅色和深色主题。][Screens/zh-CN/phone]
 
-**顾问**（可选）：一项决定及其后果，由家人投票
-
-![顾问：一项家庭提案，附有其后果和投票](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## 工作方式，以及它不是什么
 
 每月一次，家人录入每个账户的月末余额；如果你想看收入和支出的数字，再录入当月的收入和支出。月度结算会检查每个账户是否都已填写，然后把这个月加入仪表盘。只有已结算的月份才会计入，每个数字都由应用根据录入的数据计算，每个公式都写在[财务规则](docs/finance-rules.md)中。
@@ -80,7 +75,7 @@ Monido 与最接近的托管净资产追踪工具 Kubera，以及 Actual Budget 
 | 贷款与提前还款     | ✓ 还款计划、提前还款对比                                   | 部分内容：债务、快进情景                                | 部分：余额                                                 | 部分：负债                        |
 | 房地产         | ✓ 估值、股权                                         | ✓ 按地址估值                                     | 部分：预算外账户                                              | 部分：手动资产                      |
 | 财务健康指标      | ✓ 包含阈值和计算公式                                     | ?                                           | ✗                                                     | 部分内容：投资组合风险规则、应急基金           |
-| AI 助手       | 可选：您自己的克劳德（Claude），以及在Telegram上的家庭投票            | ✓ Claude、ChatGPT、Grok                       | ✗ 仅限社区 MCP 服务器                                        | ✓ MCP，实验性                    |
+| AI 助手       | 可选：您自己的克劳德（Claude）                              | ✓ Claude、ChatGPT、Grok                       | ✗ 仅限社区 MCP 服务器                                        | ✓ MCP，实验性                    |
 | 导入和导出       | ✓ CSV导出、历史数据导入、通过Claude生成对账单                    | ✓ 文件导入、电子表格导出                               | ✓ QIF、OFX、QFX、CAMT.053、CSV；导出                         | ✓ 活动                         |
 | 移动端         | Installable web app (PWA)                       | Installable web app (PWA)                   | 可安装的网页应用（PWA）；iOS 应用处于测试阶段                            | Installable web app (PWA)    |
 
@@ -92,7 +87,7 @@ Monido 与最接近的托管净资产追踪工具 Kubera，以及 Actual Budget 
 - **贷款和房产：** 贷款还款计划、提前还款方案的对比和房产估值。
 - **目标和财务自由：** 进度、预测、备选方案，以及每个日期背后的计算过程。
 - **财务健康：** 各项指标及其阈值和输入数据；缺失的数据会明确显示，从不当作零。
-- **为家庭设计：** 共享的记录，使用家庭密码登录或每人通过 Telegram 登录，每位成员各自的权限，Telegram 中的提醒和提案。
+- **为家庭设计：** 共享的记录，使用家庭密码登录或每人通过 Telegram 登录，每位成员各自的权限，Telegram 中的提醒。
 - **自托管：** 备份和恢复，所有数据可导出为 CSV，可撤销的变更历史，多币种，七种语言，浅色和深色主题。
 
 ## 隐私和 AI

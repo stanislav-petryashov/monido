@@ -7,9 +7,6 @@ import type { CatchUpRow } from './catchUp'
 import type { ReminderSettings } from '../modules/reminders/domain'
 import type { Language } from '../i18n/languages'
 import type { SpendingCategory } from './types'
-import type { Scenario } from './advisor'
-import type { Evaluation } from './advisorImpact'
-import type { NumberChange, ProposalStatus, ScenarioChange, Verdict, VoteValue } from './proposals'
 
 // --- Data section: the generic tables (/api/admin/:table) -------------------------------------------------------
 
@@ -219,53 +216,9 @@ export interface ConnectorView {
   connected: { member: string | null; you: boolean; clients: number; lastIssuedAt: string }[]
 }
 
-// --- Advisor: proposals and approval --------------------------------------------------------------------------------
-
-/** The council settings: days to decide, and how many days before the deadline the reminder goes (null — none). */
-export interface AdvisorSettings { decideDays: number; remindDays: number | null }
-
-/** A voter of a version and their vote; `settled` false — still provisional (the comment window is open) or none yet. */
-export interface ProposalVoteView { userId: number; member: string; vote: VoteValue | null; settled: boolean; comment: string | null; votedAt: string | null }
-
-/** One version of a proposal as it was sent: the numbers are the server's, stored at sending, in its `baseCurrency`. */
-export interface ProposalVersionView {
-  id: number; number: number; title: string; question: string; scenario: Scenario; evaluation: Evaluation; verdict: Verdict
-  baseCurrency: string
-  createdAt: string; votes: ProposalVoteView[]
-  /** against the previous version; empty for version 1 */
-  changes: { scenario: ScenarioChange[]; numbers: NumberChange[] }
-}
-
-/** A proposal: its current version, the earlier ones newest first, and what the person asking may do with it. */
-export interface ProposalView {
-  id: number; type: Scenario['kind']; status: ProposalStatus; author: { userId: number; member: string }
-  createdAt: string; deadlineAt: string; decidedAt: string | null; baseCurrency: string
-  /** the goal made with "Create goal"; `deleted` — it is gone (a goals purge) */
-  goal: { id: string; deleted: boolean } | null
-  current: ProposalVersionView; previous: ProposalVersionView[]
-  /** `vote` — the user's vote on the current version, `settled` — and it is counted (false while the bot's comment window is open) */
-  you: { voter: boolean; vote: VoteValue | null; settled: boolean; author: boolean }
-}
-
-/** GET /api/advisor/proposals; `available` false — no council here (Telegram sign-in is not enabled, or no user): no proposals. */
-export interface ProposalsView { available: boolean; proposals: ProposalView[]; settings: AdvisorSettings; canCreateGoal: boolean }
-
-/**
- * POST /api/advisor/proposals/:id/votes: a vote from the site, settled at once; the comment is the person's own text.
- * `versionId` — the version the person read; another one is current now → 409 advisor.version_changed.
- */
-export interface VoteRequest { vote: VoteValue; comment?: string; versionId: number }
-
-/** POST /api/advisor/proposals/:id/comment: a comment added to one's own settled agree on the current version. */
-export interface CommentRequest { comment: string; versionId: number }
-
-/** PUT /api/advisor/proposals/:id/goal: links an accepted proposal to the goal made from it. */
-export interface LinkGoalRequest { goalId: string }
-
-
 // --- Users and rights --------------------------------------------------------------------------------------------
 
-export type Right = 'edit' | 'vote' | 'manage'
+export type Right = 'edit' | 'manage'
 export type Rights = Record<Right, boolean>
 export type AuthMode = 'password' | 'telegram' | 'oidc' | 'demo' | 'bootstrap' | 'none'
 

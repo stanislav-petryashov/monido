@@ -7,7 +7,6 @@ import type { SqliteDatabase } from '../../src/server/db'
 import type { BotHandle } from '../../src/server/bot/reader'
 import { createTestDb, testConfig } from '../helpers/db'
 import { remindersServer } from '../../src/modules/reminders/server'
-import { advisorServer } from '../../src/modules/advisor/server'
 import { authFor, cookieNamed } from '../helpers/auth'
 import { familyCookie, userCookie } from '../helpers/session'
 import { withTempDirs } from '../helpers/tmp'
@@ -216,7 +215,7 @@ describe('a demo sandbox app', () => {
 
   it('has no advisor or reminders: their API, the connector and its OAuth answer 404', async () => {
     const { app } = demoApp(false)
-    for (const path of ['/api/reminders', '/api/advisor/proposals']) {
+    for (const path of ['/api/reminders', '/api/advisor/connector']) {
       const res = await app.fetch(request(path, 'GET', undefined, {}, false))
       expect(res.status, path).toBe(404)
       expect(await res.json()).toEqual({ error: { code: 'not_found' } })
@@ -393,13 +392,11 @@ describe('reminder routes', () => {
 })
 
 describe('the hourly run', () => {
-  it('isolates a synchronous task failure and still runs the following module', async () => {
+  it('isolates a synchronous task failure', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-    vi.spyOn(advisorServer, 'scheduled').mockImplementation(() => { throw new Error('SECRET') })
-    const next = vi.spyOn(remindersServer, 'scheduled').mockResolvedValue(undefined)
+    vi.spyOn(remindersServer, 'scheduled').mockImplementation(() => { throw new Error('SECRET') })
     await expect(runScheduledModules({ db: localEnv().DB, config: config(), auth: authFor(config()) })).resolves.toBeUndefined()
-    expect(next).toHaveBeenCalledOnce()
-    expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({ event_name: 'monido.module.scheduled_failed', attributes: { 'monido.module': 'advisor' } })
+    expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({ event_name: 'monido.module.scheduled_failed', attributes: { 'monido.module': 'reminders' } })
     expect(JSON.stringify(log.mock.calls)).not.toContain('SECRET')
   })
 
@@ -558,7 +555,7 @@ describe('rights', () => {
     expect(created.status).toBe(200)
     const view = await created.json()
     const added = view.users.find((u: { member: string }) => u.member === 'Newcomer')
-    expect(added.rights).toEqual({ edit: true, vote: true, manage: false })
+    expect(added.rights).toEqual({ edit: true, manage: false })
     const updated = await (await manager(`/api/users/${added.id}`, 'PUT', { rights: { edit: false } })).json()
     expect(updated.users.find((u: { id: number }) => u.id === added.id).rights.edit).toBe(false)
     const after = await (await manager(`/api/users/${added.id}`, 'DELETE')).json()

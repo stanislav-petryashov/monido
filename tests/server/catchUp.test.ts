@@ -6,7 +6,7 @@ import { createTestDb, type TestDb } from '../helpers/db'
 
 // Back on 10 November after closing June: July to October are open, the grid takes July to September
 const NOW = new Date('2031-11-10T09:00:00Z')
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const all = (db: TestDb, sql: string) => db.sqlite.prepare(sql).all().map(r => ({ ...(r as Record<string, unknown>) }))
 const MONTHS = ['2031-07', '2031-08', '2031-09']
 let db: TestDb

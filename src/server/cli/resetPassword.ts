@@ -8,7 +8,7 @@ import { ConfigError, loadConfig } from '../config'
 import { openDatabase, type SqliteDatabase } from '../db'
 import type { Actor } from '../http'
 
-const ACTOR: Actor = { name: 'reset-password', source: 'config', rights: { edit: false, vote: false, manage: false }, userId: null }
+const ACTOR: Actor = { name: 'reset-password', source: 'config', rights: { edit: false, manage: false }, userId: null }
 
 interface ResetDeps {
   env: Record<string, string | undefined>

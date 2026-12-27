@@ -16,7 +16,7 @@ import { withTempDirs } from '../helpers/tmp'
 
 const NOW = new Date('2031-10-19T10:00:00Z')
 const KEPT = 'before-restore-20311019-100000.sqlite'
-const ACTOR: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const ACTOR: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 
 const freshDir = withTempDirs('restore-test-')
 
@@ -86,47 +86,6 @@ async function expectRefused(promise: Promise<unknown>, code: string, status: nu
 const opts = (dataDir: string) => ({ schemaFile: SCHEMA_FILE, dataDir, actor: ACTOR, now: NOW })
 
 describe('restoreBackup', () => {
-  it('the council follows the members, not the file\'s user ids: authorship, votes and voters land on the same people', async () => {
-    const user = (db: SqliteDatabase, id: number, member: string) => {
-      db.sqlite.prepare('INSERT OR IGNORE INTO members (name) VALUES (?)').run(member)
-      db.sqlite.prepare("INSERT INTO users (id, member, can_edit, can_vote, can_manage, created_at, updated_at) VALUES (?, ?, 1, 1, 1, 't', 't')").run(id, member)
-    }
-    const bytes = currentBackup(b => {
-      user(b, 1, 'Anna'); user(b, 2, 'Boris'); user(b, 3, 'Gone')
-      b.sqlite.exec(`INSERT INTO proposals (id, type, author_id, status, created_at, deadline_at) VALUES (1, 'goal', 2, 'open', 't', 't');
-        INSERT INTO proposal_versions (id, proposal_id, number, title, question, scenario_json, evaluation_json, base_currency, verdict_json, voters_json, created_at)
-          VALUES (1, 1, 1, 'Car', 'q', '{}', '{}', 'USD', '{}', '[1,2,3]', 't');
-        INSERT INTO proposal_votes (version_id, user_id, vote, voted_at) VALUES (1, 1, 'agree', 't'), (1, 2, 'against', 't')`)
-    })
-    const { db, dataDir } = liveDb()
-    // the live users were made in another order: Boris first
-    user(db, 1, 'Boris'); user(db, 2, 'Anna')
-    await restoreBackup(db, bytes, opts(dataDir))
-    expect(db.sqlite.prepare('SELECT author_id FROM proposals').get()).toEqual({ author_id: 1 })
-    expect(db.sqlite.prepare('SELECT user_id, vote FROM proposal_votes ORDER BY user_id').all()).toEqual([{ user_id: 1, vote: 'against' }, { user_id: 2, vote: 'agree' }])
-    // a user of the file with no live member gets an id that names no one, below any already there
-    const voters = JSON.parse(String(db.sqlite.prepare('SELECT voters_json FROM proposal_versions').get()!.voters_json)) as number[]
-    expect(voters.slice(0, 2)).toEqual([2, 1])
-    expect(voters[2]).toBeLessThan(0)
-  })
-
-  it('two different people with no live member never end on one id (an earlier restore\'s "no one" kept)', async () => {
-    const bytes = currentBackup(b => {
-      b.sqlite.exec(`INSERT INTO members (name) VALUES ('Gone'); INSERT INTO users (id, member, can_edit, can_vote, can_manage, created_at, updated_at) VALUES (7, 'Gone', 1, 1, 1, 't', 't');
-        INSERT INTO proposals (id, type, author_id, status, created_at, deadline_at) VALUES (1, 'goal', 7, 'open', 't', 't');
-        INSERT INTO proposal_versions (id, proposal_id, number, title, question, scenario_json, evaluation_json, base_currency, verdict_json, voters_json, created_at)
-          VALUES (1, 1, 1, 'Car', 'q', '{}', '{}', 'USD', '{}', '[-7,7]', 't');
-        INSERT INTO proposal_votes (version_id, user_id, vote, voted_at) VALUES (1, -7, 'agree', 't'), (1, 7, 'against', 't')`)
-    })
-    const { db, dataDir } = liveDb()
-    db.sqlite.exec("INSERT INTO members (name) VALUES ('Live'); INSERT INTO users (id, member, can_edit, can_vote, can_manage, created_at, updated_at) VALUES (1, 'Live', 1, 1, 1, 't', 't')")
-    await restoreBackup(db, bytes, opts(dataDir))
-    const vote = (v: string) => (db.sqlite.prepare('SELECT user_id FROM proposal_votes WHERE vote = ?').get(v) as { user_id: number }).user_id
-    expect(vote('agree')).toBe(-7)
-    expect(vote('against')).toBeLessThan(0)
-    expect(vote('against')).not.toBe(-7)
-  })
-
   it('restores a backup and keeps the old database', async () => {
     const leftovers = ownTmp()
     const { db, dataDir } = liveDb()
@@ -232,29 +191,6 @@ describe('restoreBackup', () => {
     const live = db.sqlite.prepare('SELECT * FROM reminder_settings').all()
     await restoreBackup(db, currentBackup(b => b.sqlite.exec("UPDATE reminder_settings SET enabled = 1, chat_id = '42' WHERE id = 1")), opts(dataDir))
     expect(db.sqlite.prepare('SELECT * FROM reminder_settings').all()).toEqual(live)
-  })
-
-  it.each([0, 999999])('resets the retained group cursor %s to restored history without replaying old notifications', async cursor => {
-    const { db, dataDir } = liveDb()
-    db.sqlite.prepare("INSERT INTO family_telegram_groups (chat_id, title, proposals, proposal_cursor) VALUES ('-100', 'Live group', 1, ?)").run(cursor)
-    const bytes = currentBackup(b => b.sqlite.exec(`
-      INSERT INTO family_telegram_groups (chat_id, title, proposals) VALUES ('-200', 'Disconnected group', 1);
-      INSERT INTO proposals (type, author_id, status, created_at, deadline_at) VALUES ('goal', 1, 'open', 't', 't');
-      INSERT INTO proposal_versions (proposal_id, number, title, question, scenario_json, evaluation_json, base_currency, verdict_json, voters_json, created_at)
-        VALUES (1, 1, 'Historic proposal', 'Q', '{}', '{}', 'USD', '{}', '[]', 't');
-      INSERT INTO change_log (id, ts, actor, source, table_name, row_id, op) VALUES (100, 't', 'a', 'admin', 'proposals', 1, 'insert');
-    `))
-    await restoreBackup(db, bytes, opts(dataDir))
-    const baseline = Number(db.sqlite.prepare('SELECT MAX(id) AS id FROM change_log').get()!.id)
-    expect(db.sqlite.prepare('SELECT chat_id, proposal_cursor FROM family_telegram_groups').all()).toEqual([{ chat_id: '-100', proposal_cursor: baseline }])
-    const { deliverGroupProposals } = await import('../../src/server/familyTelegramDelivery')
-    const { fakeTelegram } = await import('../helpers/telegram')
-    const tg = fakeTelegram()
-    await deliverGroupProposals(db, { TELEGRAM_BOT_TOKEN: 'token' }, tg.fetchImpl)
-    expect(tg.calls).toHaveLength(0)
-    db.sqlite.exec("INSERT INTO change_log (ts, actor, source, table_name, row_id, op) VALUES ('t', 'a', 'admin', 'proposals', 1, 'update')")
-    await deliverGroupProposals(db, { TELEGRAM_BOT_TOKEN: 'token' }, tg.fetchImpl)
-    expect(tg.calls.map(c => c.chat)).toEqual(['-100'])
   })
 
   it('restores a current legacy backup without migration files', async () => {

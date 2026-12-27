@@ -5,7 +5,7 @@ import { getSnapshot } from '../../src/server/snapshot'
 import type { Actor } from '../../src/server/http'
 import { createTestDb, type TestDb } from '../helpers/db'
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const NOW = new Date('2031-08-10T09:00:00Z')
 const all = (db: TestDb, sql: string) => db.sqlite.prepare(sql).all().map(r => ({ ...(r as Record<string, unknown>) }))
 const bank = { name: 'Quillmark Bank', member: 'Robin', class: 'bank', currency: 'RUB' }

@@ -212,8 +212,8 @@ export async function loadAuthRuntime(db: SqliteDatabase, config: AppConfig, opt
   }
   /**
    * At start and on reload: the manager check, a fresh window in bootstrap state, the log line. A reload that finds the
-   * same bootstrap state (no new auth_generation: reset-password always bumps it) keeps the window it had, so a signal
-   * sent for another reason (monido-mcp after a proposal) never reopens a closed one.
+   * same bootstrap state (no new auth_generation: reset-password always bumps it) keeps the window it had, so a
+   * repeated signal never reopens a closed one.
    */
   const settle = () => {
     const unchanged = mode === 'bootstrap' && windowOpenedAt !== null ? rows.generation : null

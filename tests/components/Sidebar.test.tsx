@@ -49,7 +49,7 @@ describe('Sidebar', () => {
     expect(screen.getByRole('button', { name: 'Compact menu' }).closest('.sidebar__logo')).not.toBeNull()
   })
   it.each([['0.10.0', 'v0.10.0'], ['0.10.0-3-gabc1234', 'v0.10.0'], ['dev', 'dev'], ['1a2b3c4', '1a2b3c4']])('shows version %s at the bottom, shortened to %s, with the full label as its title', async (version, shown) => {
-    // only the version answers; the snapshot and the advisor's proposals stay pending
+    // only the version answers; the snapshot stays pending
     vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => (String(input) === '/api/version'
       ? Promise.resolve(new Response(JSON.stringify({ version, latest: null, behind: false }), { status: 200, headers: { 'Content-Type': 'application/json' } }))
       : new Promise<Response>(() => {}))))

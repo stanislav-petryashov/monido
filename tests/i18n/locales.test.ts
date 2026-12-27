@@ -163,7 +163,7 @@ for (const [name, entries] of Object.entries(SETS)) {
       const text = sourceText()
       // dynamic keys: a string literal prefix followed by `${` or `+`, e.g. `dates.month.${n}`
       const prefixes = [...text.matchAll(/['"`]([\w.]*\.)(?:\$\{|['"`]\s*\+)/g)].map(m => m[1])
-      // and a constant prefix used in a template: `const P = 'modules.advisor.proposals'` … `${P}.title`
+      // and a constant prefix used in a template: `const P = 'modules.advisor.consent'` … `${P}.title`
       for (const [, name, value] of text.matchAll(/\bconst (\w+) = ['"]([\w.]+)['"]/g)) if (text.includes(`\${${name}}.`)) prefixes.push(`${value}.`)
       // a one-segment prefix (`metrics.`) would excuse a whole namespace: only a deeper one counts as a prefix. A template
       // stands for the keys of its shape instead, each `${…}` one segment: `metrics.${key}.title` is every metrics.X.title
@@ -184,7 +184,7 @@ for (const [name, entries] of Object.entries(SETS)) {
 }
 
 /** What the Modules card and the menu render of the Advisor: the page's own texts are in its chunk (src/locales/advisor/). */
-const ADVISOR_IN_MAIN = /^modules\.advisor\.(?:title|summary|tabs\.\w+|appears\.\d+|connect\.title|units\.proposals_(?:one|few|many|other)|todoProposal)$/
+const ADVISOR_IN_MAIN = /^modules\.advisor\.(?:title|connect\.title)$/
 
 describe('locale chunks', () => {
   it('the advisor chunk exists', () => {
