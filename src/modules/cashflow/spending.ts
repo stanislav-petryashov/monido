@@ -214,8 +214,8 @@ async function assertNameFree(db: Database, name: string, exceptId: number | nul
  * like the reserved category, they come with a new install.
  */
 export async function buildStandardCategories(db: Database, language: Language): Promise<PreparedStatement[]> {
-  if (await db.prepare("SELECT 1 AS n FROM spending_categories WHERE kind <> 'loan_payment' LIMIT 1").first()) return []
   const { t } = await createI18n(language)
+  if (await db.prepare("SELECT 1 AS n FROM spending_categories WHERE kind <> 'loan_payment' LIMIT 1").first()) return []
   return STANDARD_CATEGORIES.map(({ key, flow, kind, oneOff }) =>
     db.prepare('INSERT OR IGNORE INTO spending_categories (name, kind, flow, one_off) VALUES (?, ?, ?, ?)')
       .bind(t(`modules.cashflow.spending.defaults.${key}`), kind ?? 'optional', flow, oneOff ? 1 : 0))
