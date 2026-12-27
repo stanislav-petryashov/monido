@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- "Advisor" opens the page about asking Claude directly; it no longer has two tabs.
+
+### Removed
+
+- Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies.
+
 ## [1.27.0] - 2026-12-27
 
 ### Added

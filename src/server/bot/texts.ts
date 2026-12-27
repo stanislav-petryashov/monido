@@ -9,7 +9,7 @@ import { readFamilySettings } from '../familySettings'
 /** The bot's `t` of each language, built once: the locale files are fixed while the server runs */
 const translators = new Map<Language, Promise<Translate>>()
 
-/** A fresh instance in `language` with every locale chunk merged in (the advisor's cards are in the advisor chunk). */
+/** A fresh instance in `language` with every locale chunk merged in. */
 async function build(language: Language): Promise<Translate> {
   const instance = await createI18n(language)
   // the bot's own formatter, kept out of the browser's bundle: `{{month, year}}` — 'YYYY-MM' → 'YYYY'
@@ -39,7 +39,7 @@ export async function familyT(db: Database): Promise<{ t: Translate; lang: Langu
   return { t: await t, lang: language }
 }
 
-const RIGHTS: readonly Right[] = ['edit', 'vote', 'manage']
+const RIGHTS: readonly Right[] = ['edit', 'manage']
 
 /** "You can: view, enter data…" and, when something is missing, "You cannot: …" on the next line. */
 export function rightsLines(t: Translate, rights: Rights): string {

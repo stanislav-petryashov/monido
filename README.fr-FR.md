@@ -20,7 +20,7 @@ Suivez votre patrimoine net, vos revenus et vos dépenses, seul ou en famille. A
 - **Nous sommes-nous enrichis cette année, ou ce sont les prix et les taux de change qui ont bougé ?** Le patrimoine net dans le temps, et sa croissance réelle après inflation dans la devise où vous dépensez. [Exemple](docs/use-cases/wealth-change.md), [formule](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **Combien avons-nous épargné nous-mêmes, et combien a augmenté tout seul ?** L’épargne et le taux d’épargne de chaque mois, et la croissance au-delà de l’épargne. [Exemple](docs/use-cases/monthly-savings.md), [formule](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **Combien de temps tiendrions-nous sans revenus ?** L’épargne de précaution en mois de dépenses. [Exemple](docs/use-cases/emergency-reserve.md), [formule](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Quand atteindrons-nous nos objectifs, et pouvons-nous nous permettre cet achat ?** Les dates des objectifs d’après ce que vous épargnez réellement ; avec le Conseiller Claude (facultatif), un achat ou un crédit est évalué à partir de vos propres chiffres puis soumis au vote de la famille. [Objectifs](docs/use-cases/savings-goal.md), [Une décision familiale](docs/use-cases/family-decision.md)
+- **Quand atteindrons-nous nos objectifs, et pouvons-nous nous permettre cet achat ?** Les dates des objectifs d’après ce que vous épargnez réellement ; avec le Conseiller Claude (facultatif), un achat ou un crédit est évalué à partir de vos propres chiffres. [Objectifs](docs/use-cases/savings-goal.md), [Une décision familiale](docs/use-cases/family-decision.md)
 
 ## Démarrage rapide
 
@@ -54,11 +54,6 @@ Les données sont conservées dans un volume Docker nommé d’après le dossier
 
 ![Les mêmes chiffres sur votre téléphone. Chaque page fonctionne sur petit écran, en thème clair et sombre.][Screens/fr-FR/phone]
 
-**Conseiller** (facultatif) : une décision avec ses conséquences, soumise au vote de la famille
-
-![Conseiller : une proposition à la famille, avec ses conséquences et les votes](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## Fonctionnement et limites
 
 Une fois par mois, la famille saisit le solde de fin de mois de chaque compte et, si vous voulez les chiffres de revenus et de dépenses, les revenus et les dépenses du mois ; Clôturer le mois vérifie que chaque compte est rempli, puis ajoute le mois au tableau de bord. Seuls les mois clôturés comptent, chaque chiffre est calculé par l’application à partir de ce qui a été saisi, et chaque formule est décrite dans les [règles financières](docs/finance-rules.md).
@@ -80,7 +75,7 @@ Comparaison entre Monido et Kubera, l’outil hébergé le plus proche pour le s
 | Prêts et remboursement anticipé     | ✓ échéanciers, paiements anticipés comparés                                                                                                                                   | Partiel : dettes, scénarios « Fast Forward »           | Partiel : soldes                                                    | Partiel : passif                                                         |
 | Immobilier                          | ✓ évaluations, fonds propres                                                                                                                                                  | ✓ évalué par adresse                                   | Partiel : un compte hors budget                                     | Partiel : un actif manuel                                                |
 | Indicateurs de santé financière     | ✓ avec des seuils et des formules                                                                                                                                             | ?                                                      | ✗                                                                   | Partiel : règles de gestion des risques du portefeuille, fonds d'urgence |
-| Assistant IA                        | Facultatif : votre propre Claude, vote familial sur Telegram                                                                                                                  | ✓ Claude, ChatGPT, Grok                                | ✗ serveurs MCP communautaires uniquement                            | ✓ MCP, expérimental                                                      |
+| Assistant IA                        | Facultatif : votre propre Claude                                                                                                                                              | ✓ Claude, ChatGPT, Grok                                | ✗ serveurs MCP communautaires uniquement                            | ✓ MCP, expérimental                                                      |
 | Importation et exportation          | ✓ Exportation au format CSV, importation de l’historique, relevés via Claude                                                                                                  | ✓ importation de fichiers, exportation vers un tableur | ✓ QIF, OFX, QFX, CAMT.053, CSV ; exportation                        | ✓ activités                                                              |
 | Mobile                              | Installable web app (PWA)                                                                                                                                                     | Installable web app (PWA)                              | Application web installable (PWA) ; application iOS en version bêta | Installable web app (PWA)                                                |
 
@@ -92,7 +87,7 @@ Fonctionnalités des concurrents en novembre 2026, issues de leurs propres sites
 - **Crédits et immobilier :** tableaux d’amortissement, comparaison des remboursements anticipés et estimations des biens.
 - **Objectifs et indépendance financière :** progression, prévisions, alternatives et le calcul derrière chaque date.
 - **Santé financière :** des indicateurs avec leurs seuils et leurs données d’entrée ; les données manquantes sont signalées, jamais comptées comme zéro.
-- **Pour la famille :** écritures partagées, connexion avec le mot de passe familial ou individuellement via Telegram, droits par membre, rappels et propositions dans Telegram.
+- **Pour la famille :** écritures partagées, connexion avec le mot de passe familial ou individuellement via Telegram, droits par membre, rappels dans Telegram.
 - **Auto-hébergement :** sauvegarde et restauration, export de toutes les données en CSV, historique des modifications avec annulation, plusieurs devises, sept langues, thèmes clair et sombre.
 
 ## Confidentialité et IA

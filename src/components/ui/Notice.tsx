@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 /**
- * A notice strip above the page's cards (Overview: setup skipped, open months; the proposals waiting for a vote). It
+ * A notice strip above the page's cards (Overview: setup skipped, open months). It
  * is its own --paper card rather than `Card`, which adds its padding; the strip has its own (`.notice`, with `.notice__text`
  * and `.notice__title` inside).
  */

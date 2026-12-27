@@ -118,14 +118,12 @@
       "cannot": "You cannot: {{list}}.",
       "view": "view",
       "edit": "enter data",
-      "vote": "vote",
       "manage": "manage users and settings"
     }
   },
   "rights": {
     "view": "view",
     "edit": "enter data",
-    "vote": "vote",
     "manage": "manage users and settings"
   },
   "demo": {
@@ -588,7 +586,6 @@
     "proof_not_manager": "{{member}} cannot manage users and settings",
     "no_right_edit": "You cannot enter data: ask a family member who manages users to give you this right",
     "no_right_manage": "You cannot manage the family's settings and users: ask a family member who manages users to give you this right",
-    "no_right_vote": "You cannot vote: ask a family member who manages users to give you this right",
     "bot_not_configured": "The Telegram bot is not ready yet. Try again in a minute",
     "demo_expired": "Your demo session has ended",
     "demo_full": "The demo database is full. Start over to reset it",
@@ -674,24 +671,11 @@
     "advisor": {
       "request_expired": "This connection request has expired or was already answered. Start connecting again in Claude",
       "request_elsewhere": "This connection was started in another browser. Start connecting again in Claude, in this browser",
-      "connector_unavailable": "Claude cannot connect to this server yet: see Advisor → Ask Claude for what is missing",
+      "connector_unavailable": "Claude cannot connect to this server yet: see Advisor for what is missing",
       "invalid_request": "The connection request from Claude is incomplete. Start connecting again in Claude",
       "unknown_client": "This server does not know the app asking to connect. Start connecting again in Claude",
       "invalid_redirect_uri": "The app asking to connect wants its answer sent to an address it did not register. Nothing was sent",
-      "council_unavailable": "Proposals work only when the family signs in with Telegram",
-      "not_a_voter": "Only members with the vote right and a linked Telegram account vote on proposals",
-      "not_author": "Only the author of the proposal can do this",
-      "not_revising": "The proposal is not waiting for a new version",
-      "proposal_closed": "The proposal is already decided or closed",
-      "too_many_open": "You already have {{max}} proposals waiting for the family. Wait for a decision or withdraw one first",
-      "proposal_not_found": "The proposal was not found",
-      "cannot_link_goal": "Only an accepted proposal to save up or to set a goal can be linked to a goal",
-      "goal_linked": "The proposal is already linked to a goal",
-      "remind_after_deadline": "The reminder must come before the deadline",
-      "proposal_replaced": "The proposal was replaced by version {{number}}",
-      "version_changed": "The proposal changed while you were reading: version {{number}} is current now. Read it and answer again",
-      "nothing_to_comment": "Only your counted agree vote can take a comment",
-      "draft_not_found": "The prepared proposal was not found: it expired, was already sent or is of the other kind. Prepare the preview again",
+      "draft_not_found": "The preview was not found: it expired or was already saved. Prepare the preview again",
       "draft_stale": "The family's numbers changed since the preview. Prepare the preview again",
       "month_conflict": "A month cannot be closed twice: it was closed meanwhile. Read the draft again",
       "unknown_account": "The account is not in the month's draft. Check its name and owner, or add it as a new account",
@@ -704,7 +688,6 @@
       "no_previous_balance": "There is no balance from last month to carry over, or the account is already filled for this month",
       "invalid_name": "The text in {{field}} must be 1 to 60 characters, without control or format characters",
       "use_statement_tools": "Month {{month}} is still open: file its statement with preview_statement and commit_statement, not the category tools",
-      "preview_required": "Prepare the proposal with a preview first, then send it",
       "repay_nothing_ahead": "“{{name}}” has nothing to repay early by that date: it is repaid by then or has under two payments left"
     },
     "telegram": {
@@ -1146,13 +1129,8 @@
     },
     "advisor": {
       "title": "Advisor",
-      "todoProposal": "Vote: {{title}}",
       "connect": {
         "title": "Connect Claude"
-      },
-      "tabs": {
-        "proposals": "Proposals",
-        "ask": "Ask Claude"
       }
     },
     "reminders": {
@@ -1222,7 +1200,7 @@
       },
       "bot": {
         "title": "Telegram bot",
-        "none": "Not connected. The bot sends reminders, delivers the family's proposals and signs people in with Telegram.",
+        "none": "Not connected. The bot sends reminders and signs people in with Telegram.",
         "token": "Bot token",
         "tokenHint": "In Telegram open @BotFather, send /newbot and copy the token it gives you. It is stored on the server and never shown again.",
         "check": "Check and save",
@@ -1231,7 +1209,7 @@
         "replace": "Replace token",
         "disconnect": "Disconnect the bot",
         "disconnectTitle": "Disconnect the Telegram bot?",
-        "disconnectText": "Reminders stop, proposals are not delivered and nobody can be invited to Telegram until a bot is connected again.",
+        "disconnectText": "Reminders stop and nobody can be invited to Telegram until a bot is connected again.",
         "envNote": "The token is set by <code>TELEGRAM_BOT_TOKEN</code> in the server's <code>.env</code>. Remove that line and restart the server to manage it here.",
         "saved": "Bot connected: {{username}}",
         "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them.",
@@ -1276,7 +1254,7 @@
         "title": "Switch to the family password",
         "keep": "Keep the saved password",
         "set": "Set a new password",
-        "confirmText": "Everyone else is signed out and signs in with the password from now on. Proposals and Claude's connector pause until Telegram sign-in is on again.",
+        "confirmText": "Everyone else is signed out and signs in with the password from now on. Claude is disconnected for everyone: connect it again after the switch.",
         "done": "Everyone signs in with the family password now"
       }
     },
@@ -1329,17 +1307,9 @@
     "bot": {
       "paired": "This group is connected. Enable its notifications or commands in Family and access settings.",
       "invalidPairing": "This pairing code is invalid or expired. Create a new one in Family and access settings.",
-      "help": "/summary: latest recorded assets, liabilities and net worth. In groups, address commands to this bot using @ its username. Council voting and comments are available in personal messages when enabled.",
+      "help": "/summary: latest recorded assets, liabilities and net worth. In groups, address commands to this bot using @ its username.",
       "noData": "No recorded capital snapshot yet.",
-      "summary": "Recorded balances as of {{date}} ({{currency}})\nAssets: {{assets}}\nLiabilities: {{liabilities}}\nNet worth: {{netWorth}}",
-      "proposal": "Family proposal: {{title}}\nStatus: {{status}}\n{{link}}",
-      "status": {
-        "open": "Voting open",
-        "revising": "Being revised",
-        "accepted": "Accepted",
-        "withdrawn": "Withdrawn",
-        "expired": "Expired"
-      }
+      "summary": "Recorded balances as of {{date}} ({{currency}})\nAssets: {{assets}}\nLiabilities: {{liabilities}}\nNet worth: {{netWorth}}"
     }
   },
   "notifications": {

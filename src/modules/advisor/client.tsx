@@ -1,7 +1,6 @@
 import { IconMessageCircleQuestion } from '@tabler/icons-react'
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import type { ClientModule } from '../client'
-import { useProposalsTodo } from './useProposalsTodo'
 
 // The pages sit right in the routes: this file exports no component, and a named lazy here breaks fast refresh.
 // Their texts are a locale chunk (src/locales/advisor/), loaded together with the page: the page never renders raw keys.
@@ -10,12 +9,7 @@ export const advisorClient: ClientModule = {
   key: 'advisor',
   routes: [
     {
-      section: 'dashboard', path: '/advisor', group: 'planning', bottomBar: 80, navigationTitle: 'modules.advisor.tabs.proposals', title: 'modules.advisor.title', icon: IconMessageCircleQuestion, order: 60,
-      // 'records' too: the proposal settings and the goal dialog are built from its form parts, which speak its keys
-      page: lazyWithChunks(() => import('./AdvisorPage').then(m => ({ default: m.AdvisorPage })), 'advisor', 'records'),
-    },
-    {
-      section: 'dashboard', path: '/advisor/ask', area: '/advisor', menu: false, title: 'modules.advisor.tabs.ask', icon: IconMessageCircleQuestion, order: 65,
+      section: 'dashboard', path: '/advisor', group: 'planning', bottomBar: 80, title: 'modules.advisor.title', icon: IconMessageCircleQuestion, order: 60,
       page: lazyWithChunks(() => import('./AskClaudePage').then(m => ({ default: m.AskClaudePage })), 'advisor', 'records'),
     },
     {
@@ -23,9 +17,7 @@ export const advisorClient: ClientModule = {
       page: lazyWithChunks(() => import('./ConnectPage').then(m => ({ default: m.ConnectPage })), 'advisor'),
     },
   ],
-  // "Vote: <title>" rows on the menu's second floor, read from the server: in the initial bundle, so it holds one query and one key
-  overview: { todoHook: useProposalsTodo },
-  statementsPath: '/advisor/ask',
+  statementsPath: '/advisor',
   // a sign-in switch ends Claude's connections: the warning in Family and access, with the page texts' chunk
   signInSwitchNotice: lazyWithChunks(() => import('./SwitchNotice').then(m => ({ default: m.SwitchNotice })), 'advisor'),
 }

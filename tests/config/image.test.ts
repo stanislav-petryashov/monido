@@ -22,7 +22,7 @@ describe('the image and the server build', () => {
   it('the image installs monido-mcp, which runs the built command and may signal the server', () => {
     expect(read('.dockerignore')).toContain('!deploy/docker/monido-mcp')
     expect(read('Dockerfile')).toContain('COPY --chmod=755 deploy/docker/monido-mcp /usr/local/bin/monido-mcp')
-    expect(read('deploy/docker/monido-mcp')).toContain('MONIDO_NUDGE_PID=1 exec as-server node /app/dist/server/mcp-stdio.js "$@"')
+    expect(read('deploy/docker/monido-mcp')).toContain('exec as-server node /app/dist/server/mcp-stdio.js "$@"')
     expect(JSON.parse(read('package.json')).scripts['mcp:stdio']).toBe(
       'node --env-file-if-exists=.env --env-file=dev.env --import tsx src/server/cli/mcpStdio.ts',
     )

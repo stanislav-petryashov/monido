@@ -4,7 +4,7 @@ import { revertChange } from '../../src/server/rows'
 import type { Actor } from '../../src/server/http'
 import { createTestDb } from '../helpers/db'
 
-const actor: Actor = { name: 'family', source: 'admin', rights: { edit: true, manage: true, vote: true }, userId: null }
+const actor: Actor = { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const setup = () => {
   const db = createTestDb()
   db.sqlite.exec(`INSERT INTO members (rowid, name) VALUES (1, 'Robin');

@@ -60,7 +60,7 @@ describe('Overview in privacy mode', () => {
 })
 
 describe('Overview setup notices', () => {
-  const rights = (canRun: boolean) => ({ name: 'Noa', rights: { edit: true, vote: true, manage: canRun } })
+  const rights = (canRun: boolean) => ({ name: 'Noa', rights: { edit: true, manage: canRun } })
   const TEXT = {
     setupPending: /The family's setup has not been finished yet/,
     setupSkipped: 'Finish setting up the app',
@@ -100,23 +100,23 @@ describe('Overview', () => {
   })
 
   it('offers the history import while the history is short, to someone who may edit, never in the demo', async () => {
-    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } } })
     renderPage(<Overview />, emptySnapshot())
     expect(await screen.findByRole('link', { name: 'Import your history' })).toHaveAttribute('href', '/settings/data')
   })
 
   it('no history import hint on a long history or in the demo', () => {
-    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } } })
     const { unmount } = renderPage(<Overview />, makeSnapshot({ history: LONG_HIST }))
     expect(screen.queryByRole('link', { name: 'Import your history' })).toBeNull()
     unmount()
-    setAuth({ mode: 'demo', authenticated: true, me: { name: 'demo', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'demo', authenticated: true, me: { name: 'demo', rights: { edit: true, manage: true } } })
     renderPage(<Overview />, emptySnapshot())
     expect(screen.queryByRole('link', { name: 'Import your history' })).toBeNull()
   })
 
   describe('the first accounts offer on an empty history', () => {
-    const editor = (edit: boolean) => setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit, vote: true, manage: false } }, setup: 'done' })
+    const editor = (edit: boolean) => setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit, manage: false } }, setup: 'done' })
     const title = () => screen.queryByRole('heading', { name: 'Add your accounts to see your net worth' })
     const sentence = () => screen.queryByText('Enter account balances in Close month')
 
@@ -163,13 +163,13 @@ describe('Overview', () => {
     })
 
     it('a skipped setup the person cannot run does not take the offer away', () => {
-      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: false } }, setup: 'skipped' })
+      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } }, setup: 'skipped' })
       renderPage(<Overview />, emptySnapshot())
       expect(title()).toBeInTheDocument()
     })
 
     it('a skipped setup comes first: its notice, not the offer', () => {
-      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, vote: true, manage: true } }, setup: 'skipped' })
+      setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: true } }, setup: 'skipped' })
       renderPage(<Overview />, emptySnapshot())
       expect(title()).toBeNull()
       expect(screen.getByRole('link', { name: 'Open the setup' })).toBeInTheDocument()
@@ -177,7 +177,7 @@ describe('Overview', () => {
   })
 
   it('explains what to do on an empty database', () => {
-    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, manage: false } } })
     const { container } = renderPage(<Overview />, emptySnapshot())
     expect(screen.getByText('Enter account balances in Close month')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).toBeNull()

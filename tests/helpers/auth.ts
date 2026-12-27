@@ -74,7 +74,7 @@ export async function loadTestAuthRuntime(db: TestDb, config: TestConfig, opts: 
   const runtime = await loadAuthRuntime(db, config, opts)
   const wanted = config.testAuth?.mode
   if (config.authMode !== 'none' && (wanted === 'telegram' || wanted === 'oidc') && runtime.mode() !== wanted) {
-    await runtime.setMode(wanted, { name: 'fixture', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+    await runtime.setMode(wanted, { name: 'fixture', source: 'admin', rights: { edit: true, manage: true }, userId: null })
   }
   return runtime
 }

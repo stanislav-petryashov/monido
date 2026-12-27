@@ -98,72 +98,50 @@ describe('standEnv', () => {
 
 describe('prepareStand', () => {
   const NOW = new Date()
-  const prepare = (dir: string, sent: StandSent[] = []) => prepareStand(dir, SCHEMA_FILE, NOW, bot(sent))
+  const prepare = (dir: string) => prepareStand(dir, SCHEMA_FILE, NOW)
 
-  it('starts from an empty directory: what an earlier run left is gone', async () => {
+  it('starts from an empty directory: what an earlier run left is gone', () => {
     const dir = scratch()
-    await prepare(dir)
+    prepare(dir)
     writeFileSync(join(dir, 'left-over'), 'x')
-    await prepare(dir)
+    prepare(dir)
     expect(existsSync(join(dir, 'left-over'))).toBe(false)
   })
 
-  it('links the three voters and leaves one proposal in each state', async () => {
+  it('links the three members', () => {
     const dir = scratch()
-    const { scenarios } = await prepare(dir)
+    prepare(dir)
     const db = openDatabase(join(dir, 'finance.sqlite'))
     try {
-      const users = db.sqlite.prepare('SELECT member, telegram_id, can_vote, can_edit, can_manage FROM users ORDER BY id').all()
+      const users = db.sqlite.prepare('SELECT member, telegram_id, can_edit, can_manage FROM users ORDER BY id').all()
       expect(users).toEqual([
-        { member: STAND_MEMBERS[0].member, telegram_id: STAND_MEMBERS[0].telegramId, can_vote: 1, can_edit: 1, can_manage: 1 },
-        { member: STAND_MEMBERS[1].member, telegram_id: STAND_MEMBERS[1].telegramId, can_vote: 1, can_edit: 1, can_manage: 0 },
-        { member: STAND_MEMBERS[2].member, telegram_id: STAND_MEMBERS[2].telegramId, can_vote: 1, can_edit: 0, can_manage: 0 },
+        { member: STAND_MEMBERS[0].member, telegram_id: STAND_MEMBERS[0].telegramId, can_edit: 1, can_manage: 1 },
+        { member: STAND_MEMBERS[1].member, telegram_id: STAND_MEMBERS[1].telegramId, can_edit: 1, can_manage: 0 },
+        { member: STAND_MEMBERS[2].member, telegram_id: STAND_MEMBERS[2].telegramId, can_edit: 0, can_manage: 0 },
       ])
-      const rows = db.sqlite.prepare('SELECT id, status, version FROM proposals').all() as { id: number; status: string; version: number }[]
-      const row = (key: string) => rows.find(r => r.id === scenarios.find(s => s.key === key)?.id)
-      expect(row('open')).toMatchObject({ status: 'open', version: 1 })
-      expect(row('partly')).toMatchObject({ status: 'open', version: 1 })
-      expect(row('revising')).toMatchObject({ status: 'revising', version: 1 })
-      expect(row('second')).toMatchObject({ status: 'open', version: 2 })
-      expect(row('accepted')).toMatchObject({ status: 'accepted' })
-      expect(row('withdrawn')).toMatchObject({ status: 'withdrawn' })
-      expect(row('expired')).toMatchObject({ status: 'expired' })
-      expect(rows).toHaveLength(scenarios.length)
     } finally {
       db.close()
     }
   })
 
-  it('delivers the cards to every voter through the given fetch', async () => {
-    const sent: StandSent[] = []
-    const dir = scratch()
-    await prepare(dir, sent)
-    for (const { telegramId } of STAND_MEMBERS) expect(sent.filter(m => m.chatId === telegramId).length).toBeGreaterThan(0)
-    const db = openDatabase(join(dir, 'finance.sqlite'))
-    try {
-      expect(db.sqlite.prepare("SELECT count(*) AS n FROM proposal_messages WHERE state = 'failed'").get()).toEqual({ n: 0 })
-    } finally {
-      db.close()
-    }
-  })
 })
 
 describe('the stand server', () => {
-  it('signs a member in with standCookie and shows them the proposals', async () => {
+  it('signs a member in with standCookie and shows them their data', async () => {
     const dir = scratch()
     const toServer = globalThis.fetch
     // stays in place while the server runs: its bot must never find the real Telegram
     vi.stubGlobal('fetch', bot())
-    const { userIds } = await prepareStand(dir, SCHEMA_FILE, new Date(), fetch)
+    const userIds = prepareStand(dir, SCHEMA_FILE, new Date())
     let auth: AuthRuntime | undefined
     server = await startServer({ ...standEnv(dir), PORT: '0', SCHEMA_FILE }, a => { auth = a })
     const url = `http://127.0.0.1:${server.port}`
-    expect((await toServer(`${url}/api/advisor/proposals`)).status).toBe(401)
+    expect((await toServer(`${url}/api/snapshot`)).status).toBe(401)
     const cookie = await standCookie(auth as AuthRuntime, userIds[1])
     const headers = { Cookie: cookie.split(';')[0] }
     const me = await toServer(`${url}/api/auth`, { headers })
     expect(await me.json()).toMatchObject({ mode: 'telegram', authenticated: true, me: { name: STAND_MEMBERS[1].member } })
-    expect((await toServer(`${url}/api/advisor/proposals`, { headers })).status).toBe(200)
+    expect((await toServer(`${url}/api/snapshot`, { headers })).status).toBe(200)
     expect(cookie).toContain('HttpOnly')
     expect(cookie).not.toContain('Secure')
   }, 60_000)

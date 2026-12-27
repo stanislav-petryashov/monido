@@ -86,17 +86,17 @@ The `e2e` workflow (`.github/workflows/e2e.yml`) runs them on every pull request
 
 ## The Telegram stand
 
-`npm run dev:telegram` runs the app in Telegram mode on a throwaway database, so the Telegram screens and the bot's messages can be seen without a real bot. Open `http://localhost:8081` and sign in as Ryan (manages), Annika (enters data and votes) or Mila (only votes).
+`npm run dev:telegram` runs the app in Telegram mode on a throwaway database, so the Telegram screens and the bot's messages can be seen without a real bot. Open `http://localhost:8081` and sign in as Ryan (manages), Annika (enters data) or Mila (only looks).
 
-- The database is `./data-telegram`, deleted and rebuilt at every start: the demo family, three voters with linked Telegram and one proposal in each state (open, partly voted, sent back, second version, accepted, withdrawn, expired), made through the council's own store.
+- The database is `./data-telegram`, deleted and rebuilt at every start: the demo family with Telegram linked for three members.
 - `.env` is not read, so the real bot token stays out, and calls to `api.telegram.org` never leave the machine.
 - Stop `npm run dev` first: the stand takes the same ports (8080 and 5173), plus 8081. It also shares the session cookie of `localhost`, so you sign in again when you go back.
 
-The bot's messages are printed in the terminal, and nobody can answer them: vote on the site. The **Sign in with Telegram** button opens the real Telegram in a new tab, with a code that means nothing there, so sign in through the control page instead. The bot's conversations (its buttons, comments and sign-in) are covered by the tests in `tests/modules/advisor/` and `tests/server/`; how they look in Telegram itself takes a real bot.
+The bot's messages are printed in the terminal, and nobody can answer them. The **Sign in with Telegram** button opens the real Telegram in a new tab, with a code that means nothing there, so sign in through the control page instead. The bot's conversations (commands and sign-in) are covered by the tests in `tests/server/`; how they look in Telegram itself takes a real bot.
 
 ## Screenshots and the social preview
 
-The README images of every language, `docs/assets/screens/<lang>/` (`hero`, `close`, `goals`, `cashflow`, `assets`, `health` and `phone`, WebP at 2160×1350), and `docs/assets/social-preview.png` (1280×640, English) are generated, not drawn by hand. The gallery's Advisor shot is `docs/use-cases/assets/UC-07-voter.png`, made by the use-case runner:
+The README images of every language, `docs/assets/screens/<lang>/` (`hero`, `close`, `goals`, `cashflow`, `assets`, `health` and `phone`, WebP at 2160×1350), and `docs/assets/social-preview.png` (1280×640, English) are generated, not drawn by hand. Run:
 
 ```bash
 npm run screenshots

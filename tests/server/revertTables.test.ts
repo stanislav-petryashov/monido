@@ -3,7 +3,7 @@ import { DATA_TABLES, isRevertibleTable } from '../../src/domain/journal'
 import { createTestDb } from '../helpers/db'
 
 // The journal page offers "Revert" by isRevertibleTable; the server puts back by the same predicate: the two cannot drift.
-const actor = { name: 'owner@example.com', source: 'admin' as const, rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor = { name: 'owner@example.com', source: 'admin' as const, rights: { edit: true, manage: true }, userId: null }
 
 function logEntry(db: ReturnType<typeof createTestDb>, table: string): number {
   const { id } = db.sqlite.prepare(`INSERT INTO change_log (ts, actor, source, table_name, row_id, op, before_json, after_json)

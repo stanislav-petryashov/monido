@@ -40,7 +40,7 @@ The source data lives in the tables `assets`, `monthly_cashflow`, `loans`, `loan
 
 The monthly figures are those of the last closed month. The overall score 0–100 is `health.composite` in the snapshot (not a reference metric): each metric's zone gives it points (`SCORES` in `src/domain/health.ts`: red 0, excellent up to 100), and the score is the average of those points weighted by `HEALTH_WEIGHTS`, over the metrics that have a value. A metric without a value is left out, not counted as zero.
 
-Amounts are rounded with `roundTo` (`src/domain/fx.ts`; `round2` is `roundTo(v, 2)`): half away from zero on both sides, never −0. The few figures shown to one decimal (the score, the compared shares and months of a proposal) go through the same helper; percentages are otherwise rounded only for display.
+Amounts are rounded with `roundTo` (`src/domain/fx.ts`; `round2` is `roundTo(v, 2)`): half away from zero on both sides, never −0. The few figures shown to one decimal (the score, the compared shares and months of an evaluation) go through the same helper; percentages are otherwise rounded only for display.
 
 ### Zones
 

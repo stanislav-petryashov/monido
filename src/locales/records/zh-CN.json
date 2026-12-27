@@ -336,7 +336,6 @@
     },
     "danger": {
       "title": "替换或删除数据",
-      "text": "删除家庭的所有数据：账户和余额、收支、贷款、房产、目标、成员、货币、参数、已结算月份、顾问的提案和变更历史。保留：家庭语言和货币、用户及其权限、Telegram 关联、顾问的决定和提醒天数，以及已下载的汇率。此操作无法撤销。请先下载数据库副本。之后会重新运行设置向导。",
       "delete": "删除所有家庭数据",
       "confirmTitle": "删除所有家庭数据？",
       "confirmText": "页面上列出的所有内容将立即删除；只有数据库副本才能恢复。要确认，请输入<strong>{{word}}</strong>。",
@@ -713,9 +712,6 @@
         "offerButton_other": "补录{{count}}个月",
         "leftOut": "{{month}}已有表格不接收的记录（收入、支出或转账）：请在向导中结算该月。"
       }
-    },
-    "goals": {
-      "newTitle": "新目标"
     },
     "general": {
       "trackFlows": "结算月份时跟踪收入和支出",
@@ -1113,7 +1109,6 @@
     "preferences": {
       "signIn": "通过 Telegram 登录",
       "reminders": "提醒",
-      "proposals": "家庭议事提案",
       "conversation": "机器人命令"
     },
     "reconnect": "重新连接",
@@ -1122,7 +1117,6 @@
     "personalHint": "个人通知和通过 Telegram 登录。",
     "connectBotFirst": "请先在下方连接 Telegram 机器人",
     "personalMessages": "个人消息",
-    "conversationHint": "机器人命令为 /help 和 /summary：帮助和家庭财务摘要。议事投票、评论和撤回在任何情况下都可用。",
     "access": "网站访问",
     "rename": "更改名称",
     "renamed": "名称已更改",
@@ -1192,9 +1186,6 @@
       },
       "options": {
         "oidc": "身份提供商"
-      },
-      "back": {
-        "confirmTextOidc": "其他所有人将被退出登录，此后用密码登录。在重新开启通过身份提供商登录之前，提案和 Claude 连接器将暂停。"
       }
     }
   }

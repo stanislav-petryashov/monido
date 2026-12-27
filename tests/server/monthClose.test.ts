@@ -11,7 +11,7 @@ const saveDraft = async (db: TestDb, month: string, body: object, now = NOW) =>
 const closeMonth = async (db: TestDb, month: string, actor: Actor, now = NOW) =>
   closeDraft(db, month, { expectedRevision: (await getMonthCloseState(db, now)).draftRevision! }, actor, now)
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const NOW = new Date('2031-08-10T09:00:00Z')
 const all = (db: TestDb, sql: string) => db.sqlite.prepare(sql).all().map(r => ({ ...(r as Record<string, unknown>) }))
 const account = (name: string, balance: number) => ({

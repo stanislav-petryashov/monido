@@ -403,19 +403,11 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   return app
 }
 
-type ModuleRun = { db: Database; config: AppConfig; auth: AuthRuntime }
-
-/** One hook of every module (the family server only); one failing is logged and does not stop the others. */
-async function runModuleHook(hook: 'onNudge' | 'scheduled', { db, config, auth }: ModuleRun, event: `monido.${string}`, message: string): Promise<void> {
+/** Hourly: the modules' tasks (the demo has no timer); one failing is logged and does not stop the others. */
+export async function runScheduledModules({ db, config, auth }: { db: Database; config: AppConfig; auth: AuthRuntime }): Promise<void> {
   const modules = serverModules({ demo: false })
-  const results = await Promise.allSettled(modules.map(async m => m[hook]?.({ db, env: moduleEnv(config, auth), auth })))
+  const results = await Promise.allSettled(modules.map(async m => m.scheduled?.({ db, env: moduleEnv(config, auth), auth })))
   results.forEach((r, i) => {
-    if (r.status === 'rejected') logEvent('ERROR', event, message, { 'monido.module': modules[i].key, 'error.type': errorType(r.reason) })
+    if (r.status === 'rejected') logEvent('ERROR', 'monido.module.scheduled_failed', 'Scheduled module task failed', { 'monido.module': modules[i].key, 'error.type': errorType(r.reason) })
   })
 }
-
-/** SIGHUP: every module's onNudge. */
-export const nudgeModules = (run: ModuleRun): Promise<void> => runModuleHook('onNudge', run, 'monido.module.nudge_failed', 'Module nudge failed')
-
-/** Hourly: the modules' tasks (the demo has no timer). */
-export const runScheduledModules = (run: ModuleRun): Promise<void> => runModuleHook('scheduled', run, 'monido.module.scheduled_failed', 'Scheduled module task failed')

@@ -340,7 +340,6 @@
     },
     "danger": {
       "title": "Sustituir o eliminar datos",
-      "text": "Elimina todos los datos de la familia: cuentas y saldos, flujos, préstamos, inmuebles, objetivos, miembros, monedas, parámetros, meses cerrados, las propuestas del Asesor y el historial de cambios. Se conservan: el idioma y la moneda de la familia, los usuarios y sus derechos, el vínculo con Telegram, los días del Asesor para decidir y recordar y los tipos de cambio descargados. No se puede deshacer. Descarga antes una copia de la base de datos. Después se vuelve a ejecutar el asistente de configuración.",
       "delete": "Eliminar todos los datos de la familia",
       "confirmTitle": "¿Eliminar todos los datos de la familia?",
       "confirmText": "Todo lo enumerado en la página se elimina de una vez; solo una copia de la base de datos puede recuperarlo. Para confirmar, escribe <strong>{{word}}</strong>.",
@@ -754,9 +753,6 @@
         "then": "luego {{month}} en el asistente"
       }
     },
-    "goals": {
-      "newTitle": "Nuevo objetivo"
-    },
     "general": {
       "trackFlows": "Registrar ingresos y gastos al cerrar el mes",
       "languageHint": "Compartido por la familia y Telegram.",
@@ -1165,7 +1161,6 @@
     "preferences": {
       "signIn": "Iniciar sesión con Telegram",
       "reminders": "Recordatorios",
-      "proposals": "Propuestas del consejo familiar",
       "conversation": "Comandos del bot"
     },
     "reconnect": "Reconectar",
@@ -1174,7 +1169,6 @@
     "personalHint": "Notificaciones personales e inicio de sesión con Telegram.",
     "connectBotFirst": "Conecta primero el bot de Telegram abajo",
     "personalMessages": "Mensajes personales",
-    "conversationHint": "Los comandos del bot son /help y /summary: ayuda y un resumen financiero de la familia. Los votos del consejo, los comentarios y Retirar funcionan en cualquier caso.",
     "access": "Acceso a la web",
     "rename": "Cambiar nombre",
     "renamed": "Nombre cambiado",
@@ -1235,9 +1229,6 @@
       },
       "options": {
         "oidc": "Proveedor de identidad"
-      },
-      "back": {
-        "confirmTextOidc": "Se cierra la sesión de todos los demás, que a partir de ahora inician sesión con la contraseña. Las propuestas y el conector de Claude se pausan hasta que se vuelva a activar el inicio de sesión a través del proveedor de identidad."
       }
     }
   },

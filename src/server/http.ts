@@ -26,22 +26,16 @@ export class InputError extends Error {
 /**
  * Who writes: the journal's name for them, their rights, their user id (null: family password, demo);
  * `source` is the way in, journaled with the change: 'admin' — the app itself, 'mcp' — Claude's connector acting as the user,
- * 'bot' — the Telegram bot acting for the user who pressed a button or wrote a comment, 'scheduler' — the hourly module run
- * (SCHEDULER_ACTOR), no person.
+ * 'bot' — the Telegram bot acting for the user who pressed a button or wrote a comment, 'config' — the server
+ * itself (CONFIG_ACTOR), no person. Old journals also hold 'scheduler', the removed voting's hourly run.
  */
-export interface Actor { name: string; source: 'admin' | 'mcp' | 'bot' | 'scheduler' | 'config'; rights: Rights; userId: number | null }
-
-/**
- * The hourly module run as a journal actor (an expired proposal): no user and no rights — what it writes is the
- * store's own transition, never a rights-checked edit. The journal page labels it by the source, "Scheduled run".
- */
-export const SCHEDULER_ACTOR: Actor = { name: 'scheduler', source: 'scheduler', rights: { edit: false, vote: false, manage: false }, userId: null }
+export interface Actor { name: string; source: 'admin' | 'mcp' | 'bot' | 'config'; rights: Rights; userId: number | null }
 
 /**
  * The server's own writes to the sign-in settings (mirroring .env, the reset command): no user and no rights. The journal
  * page labels it by the source, "Server configuration".
  */
-export const CONFIG_ACTOR: Actor = { name: 'config', source: 'config', rights: { edit: false, vote: false, manage: false }, userId: null }
+export const CONFIG_ACTOR: Actor = { name: 'config', source: 'config', rights: { edit: false, manage: false }, userId: null }
 
 /** 403 `no_right_<right>` unless the actor has the right. */
 export function requireRight(actor: Actor, right: Right): void {

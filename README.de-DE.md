@@ -20,7 +20,7 @@ Behalten Sie Ihr Nettovermögen und Ihre Einnahmen und Ausgaben im Blick, allein
 - **Sind wir dieses Jahr reicher geworden, oder haben sich nur Preise und Wechselkurse bewegt?** Das Nettovermögen im Zeitverlauf und sein reales Wachstum nach Inflation in der Währung, in der Sie ausgeben. [Beispiel](docs/use-cases/wealth-change.md), [Formel](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **Wie viel haben wir selbst gespart, und wie viel ist von allein gewachsen?** Ersparnisse und Sparquote pro Monat und das Wachstum darüber hinaus. [Beispiel](docs/use-cases/monthly-savings.md), [Formel](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **Wie lange kämen wir ohne Einkommen aus?** Der Notgroschen in Monaten an Ausgaben. [Beispiel](docs/use-cases/emergency-reserve.md), [Formel](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **Wann erreichen wir unsere Ziele, und können wir uns das leisten?** Zieltermine aus dem, was Sie tatsächlich sparen; mit dem optionalen Claude-Berater wird ein Kauf oder ein Kredit an Ihren eigenen Zahlen gemessen und der Familie zur Abstimmung vorgelegt. [Ziele](docs/use-cases/savings-goal.md), [Eine Familienentscheidung](docs/use-cases/family-decision.md)
+- **Wann erreichen wir unsere Ziele, und können wir uns das leisten?** Zieltermine aus dem, was Sie tatsächlich sparen; mit dem optionalen Claude-Berater wird ein Kauf oder ein Kredit an Ihren eigenen Zahlen gemessen. [Ziele](docs/use-cases/savings-goal.md), [Eine Familienentscheidung](docs/use-cases/family-decision.md)
 
 ## Schnellstart
 
@@ -54,11 +54,6 @@ Die Daten liegen in einem Docker-Volume, das nach dem Ordner benannt ist (`monid
 
 ![Dieselben Zahlen auf dem Handy. Jede Seite funktioniert auf kleinen Bildschirmen, hell und dunkel.][Screens/de-DE/phone]
 
-**Berater** (optional): eine Entscheidung mit ihren Folgen, über die die Familie abstimmt
-
-![Berater: ein Vorschlag an die Familie mit seinen Folgen und den Stimmen](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## Wie es funktioniert und was es nicht ist
 
 Einmal im Monat trägt die Familie den Saldo jedes Kontos zum Monatsende ein und, wenn Sie die Zahlen zu Einnahmen und Ausgaben möchten, die Einnahmen und Ausgaben des Monats; „Monat abschließen“ prüft, ob jedes Konto ausgefüllt ist, und nimmt den Monat dann ins Dashboard auf. Nur abgeschlossene Monate zählen, jede Zahl berechnet die App aus dem Eingetragenen, und jede Formel ist in den [Finanzregeln](docs/finance-rules.md) aufgeschrieben.
@@ -80,7 +75,7 @@ Wie Monido im Vergleich zu Kubera, dem ähnlichsten gehosteten Vermögensverwalt
 | Kredite und vorzeitige Rückzahlung         | ✓ Zeitpläne, Vergleich von vorzeitigen Rückzahlungen                                                                                                                           | Teilweise: Schulden, Fast-Forward-Szenarien    | Teilweise: Kontostände                                    | Teilweise: Verbindlichkeiten                                    |
 | Immobilien                                 | ✓ Bewertungen, Eigenkapital                                                                                                                                                    | ✓ nach Adresse bewertet                        | Teilbilanz: ein außerbilanzielles Konto                   | Teilweise: ein manuelles Vermögen                               |
 | Indikatoren für die finanzielle Gesundheit | ✓ mit Schwellenwerten und Formeln                                                                                                                                              | ?                                              | ✗                                                         | Teilweise: Regeln zum Portfoliorisiko, Notfallfonds             |
-| KI-Assistent                               | Optional: Ihr eigener Claude, Familienabstimmung in Telegram                                                                                                                   | ✓ Claude, ChatGPT, Grok                        | ✗ Nur MCP-Server der Community                            | ✓ MCP, experimentell                                            |
+| KI-Assistent                               | Optional: Ihr eigener Claude                                                                                                                                                   | ✓ Claude, ChatGPT, Grok                        | ✗ Nur MCP-Server der Community                            | ✓ MCP, experimentell                                            |
 | Import und Export                          | ✓ CSV-Export, Import des Verlaufs, Kontoauszüge über Claude                                                                                                                    | ✓ Dateiimport, Export in Tabellenkalkulation   | ✓ QIF, OFX, QFX, CAMT.053, CSV; Export                    | ✓ Aktivitäten                                                   |
 | Mobil                                      | Installable web app (PWA)                                                                                                                                                      | Installable web app (PWA)                      | Installierbare Web-App (PWA); iOS-App in der Beta-Phase   | Installable web app (PWA)                                       |
 
@@ -92,7 +87,7 @@ Funktionen der Wettbewerber Stand November 2026, entnommen aus deren eigenen Web
 - **Kredite und Immobilien:** Tilgungspläne, Vergleiche von Sondertilgungen und Immobilienbewertungen.
 - **Ziele und finanzielle Unabhängigkeit:** Fortschritt, Prognosen, Alternativen und die Rechnung hinter jedem Termin.
 - **Finanzielle Gesundheit:** Kennzahlen mit ihren Schwellenwerten und Eingangsdaten; fehlende Daten werden angezeigt und nie als null gewertet.
-- **Für die Familie:** gemeinsame Einträge, Anmeldung mit einem Familienpasswort oder einzeln über Telegram, Rechte pro Mitglied, Erinnerungen und Vorschläge in Telegram.
+- **Für die Familie:** gemeinsame Einträge, Anmeldung mit einem Familienpasswort oder einzeln über Telegram, Rechte pro Mitglied, Erinnerungen in Telegram.
 - **Selbst hosten:** Sicherung und Wiederherstellung, alle Daten als CSV exportierbar, Änderungsverlauf mit Rückgängig, mehrere Währungen, sieben Sprachen, helles und dunkles Design.
 
 ## Datenschutz und KI

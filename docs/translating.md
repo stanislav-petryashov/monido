@@ -112,8 +112,6 @@ One term, one rendering, everywhere. The English column is the app's own wording
 | Owner (of an account) | `data.field.owner` | Inhaber | Titular | Titulaire | Titular | 持有人 |
 | manage users and settings | `rights.manage` | Benutzer und Einstellungen verwalten | gestionar usuarios y ajustes | gérer les utilisateurs et les paramètres | gerenciar usuários e configurações | 管理用户和设置 |
 | Advisor | `modules.advisor.title` | Berater | Asesor | Conseiller | Consultor | 顾问 |
-| Proposals | `modules.advisor.tabs.proposals` | Vorschläge | Propuestas | Propositions | Propostas | 提案 |
-| Votes | `modules.advisor.proposals.votes` | Stimmen | Votos | Votes | Votos | 投票 |
 | Exchange rate | `pages.assets.noRate` | Wechselkurs | Tipo de cambio | Taux de change | Taxa de câmbio | 汇率 |
 | Family currency | `errors.family_currency_in_use` | Familienwährung | moneda de la familia | devise de la famille | moeda da família | 家庭货币 |
 | Hide amounts | `common.hideAmounts` | Beträge ausblenden | Ocultar importes | Masquer les montants | Ocultar valores | 隐藏金额 |
@@ -142,7 +140,7 @@ Notes:
 - **Records** are the rows a family enters (accounts, loans, valuations, categories). fr "Écritures" is the bookkeeping word and stays short; do not use "Enregistrements" (it reads as recordings).
 - **Owner** is the family member an account, loan or property belongs to, not a system role: a bank-style word ("Inhaber", "Titular", "Titulaire", "持有人"), not "Besitzer" or "propriétaire". There is no "manager" role either: it is a right, "manage users and settings".
 - **Mandatory and optional** label kinds of spending and agree with the word for expenses (fr "Dépenses obligatoires", pt-BR "Despesas obrigatórias"). de "Optional" equals the English value: use "Freiwillig".
-- **Advisor** is the Claude-based consultant, a feature name: capitalise it where English does. **Proposals** go from a member to the family for a vote: the plain word, not "Antrag" or "moción".
+- **Advisor** is the Claude-based consultant, a feature name: capitalise it where English does.
 - **Same as English on purpose.** de "Dashboard" inside a sentence is fine; pt-BR "Backup" alone as a value must be reported for `tests/i18n/sameAsEnglish.ts`.
 
 ## 5. Adding or changing a string in code

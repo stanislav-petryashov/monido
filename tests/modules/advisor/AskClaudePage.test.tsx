@@ -7,7 +7,6 @@ import { renderAdmin, expandDisclosures, snapshotClient } from '../../helpers/re
 import { loadLocaleChunk } from '../../../src/i18n/client'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { makeSnapshot } from '../../helpers/snapshot'
-import { pageOf } from './proposalViews'
 
 const MCP_URL = 'https://family.example.org/mcp'
 const GUIDE = 'You are the Monido advisor (test guide).'
@@ -18,7 +17,7 @@ const available: ConnectorView = {
 }
 
 /** The connector answers `view`; DELETE …/mine drops the caller; the guide tool answers GUIDE. Returns the requests seen. */
-function stub(view: ConnectorView | (() => ConnectorView | Response), proposals = pageOf([], { available: false })) {
+function stub(view: ConnectorView | (() => ConnectorView | Response)) {
   let current = view
   const calls: { url: string; method: string; contentType: string | null; body: unknown }[] = []
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -30,7 +29,6 @@ function stub(view: ConnectorView | (() => ConnectorView | Response), proposals 
       const answer = typeof current === 'function' ? current() : current
       return answer instanceof Response ? answer : json(answer)
     }
-    if (url === '/api/advisor/proposals') return json(proposals)
     if (url === '/api/spending') return json({ categories: [], sources: [] })
     if (url === '/api/advisor/connector/mine' && method === 'DELETE') {
       const value = typeof current === 'function' ? current() as ConnectorView : current
@@ -62,7 +60,7 @@ afterEach(() => {
 
 describe('Ask Claude: the family\'s connection (family password)', () => {
   const family: ConnectorView = { available: true, reason: null, mcpUrl: MCP_URL, connected: [{ member: null, you: true, clients: 2, lastIssuedAt: '2026-11-16T08:00:00.000Z' }] }
-  beforeEach(() => setAuth({ mode: 'password', me: { name: null, rights: { edit: true, vote: true, manage: true } } }))
+  beforeEach(() => setAuth({ mode: 'password', me: { name: null, rights: { edit: true, manage: true } } }))
   afterEach(() => resetAuth())
 
   it('shows the family connection with its apps and date, keeps the address for another app, and explains the disconnect', async () => {
@@ -313,14 +311,13 @@ describe('Ask Claude: how to use', () => {
     expect(screen.getByText(/Anthropic through your own Claude account/)).toBeInTheDocument()
   })
 
-  it('How to use lists sending to the family among what Claude can do', async () => {
+  it('How to use says what Claude can change', async () => {
     stub(available)
     renderAdmin(<AskClaudePage />); expandDisclosures()
     const can = await screen.findByRole('list', { name: 'What Claude can do' })
-    expect(within(can).getAllByRole('listitem')).toHaveLength(4)
-    expect(within(can).getByText(/Send one chosen scenario to the family for approval in Telegram/)).toBeInTheDocument()
+    expect(within(can).getAllByRole('listitem')).toHaveLength(3)
     const cannot = screen.getByRole('list', { name: 'What it cannot do' })
-    expect(within(cannot).getByText('Change anything except spending by category and the proposals it sends.')).toBeInTheDocument()
+    expect(within(cannot).getByText('Change anything except what you confirm: statements, new loans, spending by category and closing a month.')).toBeInTheDocument()
   })
 
   it('still shows how to use when the connector is unavailable', async () => {
@@ -372,7 +369,7 @@ it('offers deliberate manual preview and copy with password authentication, with
 })
 
 describe('Ask Claude: the family connects', () => {
-  beforeEach(() => setAuth({ mode: 'password', me: { name: null, rights: { edit: true, vote: true, manage: true } } }))
+  beforeEach(() => setAuth({ mode: 'password', me: { name: null, rights: { edit: true, manage: true } } }))
   afterEach(() => resetAuth())
 
   it('leaves the waiting step once the family connection appears', async () => {

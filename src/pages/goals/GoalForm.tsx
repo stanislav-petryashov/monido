@@ -123,7 +123,7 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
           ))}
         </ul>
       ))}
-      {ask && <p className="gl-preview__o"><Trans i18nKey="goalsPage.preview.ask" components={{ ask: <Link to="/advisor/ask" className="link-accent" /> }} /></p>}
+      {ask && <p className="gl-preview__o"><Trans i18nKey="goalsPage.preview.ask" components={{ ask: <Link to="/advisor" className="link-accent" /> }} /></p>}
     </div>
   )
 }

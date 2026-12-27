@@ -47,7 +47,7 @@ it('keeps test errors actionable and reloads the stored delivery status', async 
   expect(screen.getByRole('button', { name: 'Send test' })).toBeEnabled()
 })
 it('does not offer delivery management without manage rights', async () => {
-  setAuth({ me: { name: 'Viewer', rights: { edit: true, vote: true, manage: false } } })
+  setAuth({ me: { name: 'Viewer', rights: { edit: true, manage: false } } })
   const fetchMock = stub()
   renderAdmin(<NotificationsPage />)
   await screen.findByRole('region', { name: 'Schedule' })

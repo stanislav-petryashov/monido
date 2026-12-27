@@ -111,7 +111,7 @@ describe('AuthGate', () => {
 
 describe('AuthGate and the identity provider', () => {
   const signedIn = (name: string) => vi.stubGlobal('fetch', vi.fn(async () =>
-    json({ mode: 'oidc', authenticated: true, me: { name, rights: { edit: true, vote: true, manage: false } }, provider: 'auth.example.org' })))
+    json({ mode: 'oidc', authenticated: true, me: { name, rights: { edit: true, manage: false } }, provider: 'auth.example.org' })))
 
   it('after an invitation, says who is signed in now and takes the code out of the address', async () => {
     window.history.replaceState(null, '', '/?oidc_invite=bound')

@@ -105,9 +105,9 @@ Behind a proxy without `CLIENT_IP_HEADER` every client has the proxy's address a
 
 ### Personal messages and shared chats
 
-Expand a member in Settings → Family and access to invite them to Telegram, choose personal reminders, council proposals, bot commands and sign-in, or change their rights. **Bot commands** turns `/help` and `/summary` on or off for that member; votes on a council card, the comment after a vote and Withdraw work either way. Turning off personal access keeps the member and their financial records. Renaming a member updates their ownership references and open month drafts together; rename again to undo it (the compound journal entry cannot be reverted).
+Expand a member in Settings → Family and access to invite them to Telegram, choose personal reminders, bot commands and sign-in, or change their rights. **Bot commands** turns `/help` and `/summary` on or off for that member. Turning off personal access keeps the member and their financial records. Renaming a member updates their ownership references and open month drafts together; rename again to undo it (the compound journal entry cannot be reverted).
 
-Shared chats follow the Telegram bot block. Add the bot to the group and send the generated `/pair@bot_name` command from a linked manager’s Telegram account within ten minutes. Each code works once. New groups start with all messages off; enable reminders, read-only council notices or commands separately. Group commands require an explicit bot mention and a linked sender with commands enabled. `/help` explains the commands; `/summary` shows recorded family financial data to everyone in that chat. Voting, comments and sign-in stay in private messages. No language-model conversation is connected by this setting.
+Shared chats follow the Telegram bot block. Add the bot to the group and send the generated `/pair@bot_name` command from a linked manager’s Telegram account within ten minutes. Each code works once. New groups start with all messages off; enable reminders or commands separately. Group commands require an explicit bot mention and a linked sender with commands enabled. `/help` explains the commands; `/summary` shows recorded family financial data to everyone in that chat. Sign-in stays in private messages. No language-model conversation is connected by this setting.
 
 ## Database schema
 

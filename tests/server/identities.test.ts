@@ -8,7 +8,7 @@ import { createTestDb, type TestDb } from '../helpers/db'
 
 const ISSUER = 'https://idp.test/'
 const NOW = new Date('2031-10-03T10:00:00.000Z')
-const MANAGER: Actor = { name: 'Anna', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: 1 }
+const MANAGER: Actor = { name: 'Anna', source: 'admin', rights: { edit: true, manage: true }, userId: 1 }
 const always = () => true
 
 /** Anna (1, manager) and Ben (2) */

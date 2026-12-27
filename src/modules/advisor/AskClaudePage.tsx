@@ -13,10 +13,9 @@ import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { useGuide } from './useConnector'
 import { ClaudeConnection } from './ClaudeConnection'
 import { useAuth } from '../../lib/authState'
-import { useProposals } from './useProposals'
 
 const EXAMPLES = [1, 2, 3, 4]
-const CAN = [1, 2, 3, 4]
+const CAN = [1, 2, 3]
 const CANNOT = [1, 2, 3]
 const RULES = [1, 2, 3, 4]
 
@@ -94,14 +93,12 @@ function UseBlock() {
   )
 }
 
-/** The second tab of Advisor: a question to copy, connecting one's own Claude to this server, and how to use it. */
+/** Advisor: a question to copy, connecting one's own Claude to this server, and how to use it. */
 export function AskClaudePage() {
   const { t } = useTranslation()
   const { mode, me } = useAuth()
-  const unavailable = useProposals().data?.available === false
   return (
     <div className="ask-page">
-      {unavailable && <p className="note mb-2">{t('modules.advisor.proposals.unavailable')}</p>}
       <ManualQuestion />
       <SettingsSection title={t('modules.advisor.connect.title')}>
         <ClaudeConnection key={`${mode}:${me?.name}`} />

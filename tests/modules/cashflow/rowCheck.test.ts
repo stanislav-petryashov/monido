@@ -3,7 +3,7 @@ import type { Actor } from '../../../src/server/http'
 import { insertRow, updateRow } from '../../../src/server/rows'
 import { createTestDb } from '../../helpers/db'
 
-const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 
 /** May's cash-flow row of Bank A (rowid 1) with 800 of its 1000 active income and 50 of its 200 expenses allocated. */
 function withLines() {

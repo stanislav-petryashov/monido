@@ -323,16 +323,15 @@ describe('main', () => {
 })
 
 describe('onReloadSignal', () => {
-  it('SIGHUP reloads sign-in and nudges the modules', async () => {
+  it('SIGHUP reloads sign-in', async () => {
     const { onReloadSignal } = await import('../../src/server/main')
     const order: string[] = []
     const reload = vi.fn(() => { order.push('reload') })
-    const nudge = vi.fn(() => { order.push('nudge') })
     const on = vi.fn()
-    onReloadSignal({ reload } as never, nudge, on as never)
+    onReloadSignal({ reload } as never, on as never)
     expect(on).toHaveBeenCalledWith('SIGHUP', expect.any(Function))
     expect(order).toEqual([])
     on.mock.calls[0][1]()
-    expect(order).toEqual(['reload', 'nudge'])
+    expect(order).toEqual(['reload'])
   })
 })

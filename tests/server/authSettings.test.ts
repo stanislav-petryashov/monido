@@ -7,8 +7,8 @@ import { InputError, type Actor } from '../../src/server/http'
 import { fakeAuthRuntime } from '../helpers/auth'
 import { createTestDb, setting, tables, testConfig, type TestDb } from '../helpers/db'
 
-const NONE = { edit: false, vote: false, manage: false }
-const FAMILY: Actor = { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const NONE = { edit: false, manage: false }
+const FAMILY: Actor = { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 const RESET: Actor = { name: 'reset-password', source: 'config', rights: NONE, userId: null }
 const PASSWORD = 'correct horse battery'
 const TOKEN = '123456:secret-token'
@@ -505,7 +505,7 @@ describe('resetPasswordRows and reload', () => {
     expect(auth.bootstrapOpen()).toBe(true)
     clock += 1
     expect(auth.bootstrapOpen()).toBe(false)
-    // the signal monido-mcp sends after a proposal
+    // a stray signal
     auth.reload()
     expect(auth.mode()).toBe('bootstrap')
     expect(auth.bootstrapOpen()).toBe(false)

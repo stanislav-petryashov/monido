@@ -9,8 +9,7 @@ import type { AdvisorTool, ToolContext } from './registry'
 
 /**
  * Weighs the scenario against the family with today's rates: the parsed scenario, the family currency and the evaluation;
- * a bad or incomplete scenario is 400 `missing_param` / `invalid_param` naming the parameter. The evaluate tools answer it,
- * and a proposal stores it (./proposals.ts).
+ * a bad or incomplete scenario is 400 `missing_param` / `invalid_param` naming the parameter.
  */
 export async function weighScenario(ctx: ToolContext, parse: (today: Date) => Scenario) {
   let scenario: Scenario
@@ -48,20 +47,6 @@ const GOAL_PROPERTIES = {
   amount: { type: 'number', exclusiveMinimum: 0, maximum: 1e9, description: 'The target sum, in `currency`' },
   currency: CURRENCY,
   targetDate: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'The day the money is needed, YYYY-MM-DD, not in the past' },
-}
-
-/** A scenario as either evaluate tool takes it, `kind` telling which: what a proposal sends (./proposals.ts). */
-export const SCENARIO_SCHEMA = {
-  type: 'object',
-  properties: {
-    ...PURCHASE_PROPERTIES,
-    kind: { type: 'string', enum: ['buy_now', 'credit', 'save_up', 'goal'], description: 'goal: a new savings goal, as evaluate_goal weighs it' },
-    amount: { type: 'number', exclusiveMinimum: 0, maximum: 1e9, description: 'The price or the goal\'s target sum, in `currency`' },
-    name: { ...GOAL_PROPERTIES.name, description: 'goal: the goal\'s name' },
-    targetDate: { ...GOAL_PROPERTIES.targetDate, description: 'goal: the day the money is needed, YYYY-MM-DD, not in the past' },
-  },
-  required: ['kind', 'amount', 'currency'],
-  additionalProperties: false,
 }
 
 export const evaluatePurchase: AdvisorTool = {

@@ -147,7 +147,7 @@ describe('the primary "Split <amount> <month>"', () => {
     const off = renderWithSnapshot(<SplitAction />, { ...snapshot, trackFlows: false })
     expect(screen.queryByRole('link')).toBeNull()
     off.unmount()
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } } as never)
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } } as never)
     renderWithSnapshot(<SplitAction />, snapshot)
     expect(screen.queryByRole('link')).toBeNull()
   })

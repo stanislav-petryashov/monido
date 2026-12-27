@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { createTestDb, type TestDb } from '../helpers/db'
 import { saveAvailability, readAvailability, removeAvailability } from '../../src/server/availability'
 import type { Actor } from '../../src/server/http'
-const editor: Actor = { name: 'Editor', source: 'admin', userId: null, rights: { edit: true, manage: true, vote: true } }
+const editor: Actor = { name: 'Editor', source: 'admin', userId: null, rights: { edit: true, manage: true } }
 const assessment = { month: '2024-03', name: 'Cash', member: '', currency: 'USD', balance: 100, available: true, reserve: 20, goals: 30, commitments: 10 }
 const opened: TestDb[] = []
 afterEach(() => opened.splice(0).forEach(db => db.close()))
@@ -20,7 +20,7 @@ describe('availability persistence', () => {
   })
   it('rejects read-only writes, stale balances, wrong currencies, open months and overallocations atomically', async () => {
     const db = setup()
-    await expect(saveAvailability(db, { ...editor, rights: { edit: false, manage: false, vote: false } }, assessment)).rejects.toMatchObject({ status: 403 })
+    await expect(saveAvailability(db, { ...editor, rights: { edit: false, manage: false } }, assessment)).rejects.toMatchObject({ status: 403 })
     for (const change of [{ balance: 101 }, { currency: 'EUR' }, { month: '2024-04' }, { reserve: 101 }, { available: false }, { reserve: -1 }]) await expect(saveAvailability(db, editor, { ...assessment, ...change })).rejects.toBeDefined()
     expect(await readAvailability(db)).toEqual([])
     expect(db.sqlite.prepare('SELECT * FROM change_log').all()).toEqual([])

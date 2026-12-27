@@ -20,7 +20,7 @@ Track your net worth and cash flow, on your own or as a family. Self-hosted, ent
 - **Did we get richer this year, or did prices and exchange rates move?** Net worth over time, and its real growth after inflation in the currency you spend in. [Example](docs/use-cases/wealth-change.md), [formula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **How much did we save ourselves, and how much grew on its own?** Savings and the savings rate per month, and the growth beyond them. [Example](docs/use-cases/monthly-savings.md), [formula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **How long would we last without income?** The emergency fund in months of spending. [Example](docs/use-cases/emergency-reserve.md), [formula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers and sent to the family for a vote. [Goals](docs/use-cases/savings-goal.md), [A family decision](docs/use-cases/family-decision.md)
+- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers. [Goals](docs/use-cases/savings-goal.md), [A family decision](docs/use-cases/family-decision.md)
 
 ## Quick start
 
@@ -54,11 +54,6 @@ The data is kept in a Docker volume named after the folder (`monido_data`); `doc
 
 ![The same numbers on your phone. Every page works on a small screen, in light and dark.][Screens/en-US/phone]
 
-**Advisor** (optional): a decision with its consequences, voted on by the family
-
-![Advisor: a family proposal with its consequences and the votes](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## How it works, and what it is not
 
 Once a month the family enters each account's month-end balance and, if you want the cash-flow figures, the month's income and expenses; Close month checks that every account is filled in and then adds the month to the dashboard. Only closed months count, every figure is computed by the app from what was entered, and every formula is written down in [Finance rules](docs/finance-rules.md).
@@ -80,7 +75,7 @@ How Monido compares with Kubera, the closest hosted net worth tracker, and with 
 | Loans and early repayment | ✓ schedules, early payments compared | Partial: debts, Fast Forward scenarios | Partial: balances | Partial: liabilities |
 | Real estate | ✓ valuations, equity | ✓ valued by address | Partial: an off-budget account | Partial: a manual asset |
 | Financial-health indicators | ✓ with thresholds and formulas | ✗ trends (Recap), projections (Fast Forward) | ✗ | Partial: portfolio risk rules, emergency fund |
-| AI assistant | Optional: your own Claude, family vote in Telegram | ✓ Claude, ChatGPT, Grok | ✗ community MCP servers only | ✓ MCP, experimental |
+| AI assistant | Optional: your own Claude | ✓ Claude, ChatGPT, Grok | ✗ community MCP servers only | ✓ MCP, experimental |
 | Import and export | ✓ CSV export, history import, statements through Claude | ✓ file import, spreadsheet export | ✓ QIF, OFX, QFX, CAMT.053, CSV; export | ✓ activities |
 | Mobile | Installable web app (PWA) | Installable web app (PWA) | Installable web app (PWA); iOS app in beta | Installable web app (PWA) |
 
@@ -92,7 +87,7 @@ Competitor features as of November 2026, from their own websites and documentati
 - **Loans and property:** loan schedules, early-payment comparisons and property valuations.
 - **Goals and financial independence:** progress, forecasts, alternatives and the calculation behind each date.
 - **Financial health:** indicators with their thresholds and inputs; missing data is shown, never read as zero.
-- **For the family:** shared records, sign-in with a family password or per person through Telegram, rights per member, reminders and proposals in Telegram.
+- **For the family:** shared records, sign-in with a family password or per person through Telegram, rights per member, reminders in Telegram.
 - **Self-hosting:** backups and restore, all data exportable to CSV, change history with undo, multiple currencies, seven languages, light and dark themes.
 
 ## Privacy and AI

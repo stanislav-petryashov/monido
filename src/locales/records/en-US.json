@@ -343,7 +343,7 @@
     },
     "danger": {
       "title": "Replace or delete data",
-      "text": "Deletes all the family’s data: accounts and balances, flows, loans, real estate, goals, members, currencies, parameters, closed months, the advisor’s proposals and the change history. Claude is disconnected too: to connect it again, delete the Monido connector in Claude and add it anew. Kept: the family language and currency, the users and their rights, the Telegram link, the advisor’s days to decide and to remind and the downloaded exchange rates. This cannot be undone. Download a database copy first. Afterwards the setup wizard runs again.",
+      "text": "Deletes all the family’s data: accounts and balances, flows, loans, real estate, goals, members, currencies, parameters, closed months and the change history. Claude is disconnected too: to connect it again, delete the Monido connector in Claude and add it anew. Kept: the family language and currency, the users and their rights, the Telegram link and the downloaded exchange rates. This cannot be undone. Download a database copy first. Afterwards the setup wizard runs again.",
       "delete": "Delete all family data",
       "confirmTitle": "Delete all family data?",
       "confirmText": "Everything listed on the page is deleted at once; only a database copy can bring it back. To confirm, type <strong>{{word}}</strong>.",
@@ -745,9 +745,6 @@
       "overspent": "Overspent",
       "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
       "statement": "Have a bank statement? <ask>Load it through Claude</ask>, and the amounts fill in by themselves."
-    },
-    "goals": {
-      "newTitle": "New goal"
     },
     "general": {
       "trackFlows": "Track income and expenses when closing the month",
@@ -1152,7 +1149,6 @@
     "preferences": {
       "signIn": "Sign in with Telegram",
       "reminders": "Reminders",
-      "proposals": "Family council proposals",
       "conversation": "Bot commands"
     },
     "reconnect": "Reconnect",
@@ -1161,7 +1157,7 @@
     "personalHint": "Personal notifications and sign-in with Telegram.",
     "connectBotFirst": "Connect the Telegram bot below first",
     "personalMessages": "Personal messages",
-    "conversationHint": "Bot commands are /help and /summary: help and a family financial summary. Council votes, comments and Withdraw work either way.",
+    "conversationHint": "Bot commands are /help and /summary: help and a family financial summary.",
     "access": "Website access",
     "rename": "Change name",
     "renamed": "Name changed",
@@ -1224,7 +1220,7 @@
         "oidc": "Identity provider"
       },
       "back": {
-        "confirmTextOidc": "Everyone else is signed out and signs in with the password from now on. Proposals and Claude’s connector pause until sign-in through the identity provider is on again."
+        "confirmTextOidc": "Everyone else is signed out and signs in with the password from now on. Claude is disconnected for everyone: connect it again after the switch."
       }
     }
   },

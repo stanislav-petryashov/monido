@@ -5,7 +5,7 @@ import { renderAdmin } from '../../helpers/render'
 import { stubSetupApi } from '../../helpers/setup'
 
 const signedIn = (rights: { edit: boolean; manage: boolean }) =>
-  setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { ...rights, vote: true } } })
+  setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { ...rights } } })
 
 describe('SetupPage', () => {
   beforeEach(() => { stubSetupApi(); sessionStorage.clear(); window.history.replaceState(null, '', '/setup') })

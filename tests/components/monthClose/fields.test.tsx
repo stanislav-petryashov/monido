@@ -25,7 +25,7 @@ describe('Month-close wizard', () => {
   it('the first close offers to load a statement, a later one does not', async () => {
     stubState({ ...base, lastClosed: null })
     const first = renderScreen()
-    expect(await screen.findByRole('link', { name: 'Load it through Claude' })).toHaveAttribute('href', '/advisor/ask')
+    expect(await screen.findByRole('link', { name: 'Load it through Claude' })).toHaveAttribute('href', '/advisor')
     first.unmount()
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
@@ -35,7 +35,7 @@ describe('Month-close wizard', () => {
 
   it('a viewer sees the month and the note, but no inputs, close, reopen or draft save', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderScreen()
     expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
     expect(screen.getByText('View only: editing is unavailable')).toBeInTheDocument()
@@ -76,7 +76,7 @@ describe('Month-close wizard', () => {
     stubPrivacyOn()
     const row = { ...account('Deposit'), balance: 12345.67 }
     stubState({ ...base, rows: [row], problems: [] })
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     const cell = (await screen.findByText('Deposit', { selector: '.close-table__account' })).closest('tr')!
     expect(cell).toHaveTextContent('•••')

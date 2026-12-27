@@ -142,7 +142,7 @@ describe('the new-goal dialog', () => {
     expect(what).toHaveTextContent('#3 in the queue. Needs $676 a month.')
     expect(what).toHaveTextContent('On time for December 2029.')
     expect(what).toHaveTextContent('Financial independence by 55: December 2046 instead of May 2046.')
-    expect(within(dialog).getByRole('link', { name: 'ask the Advisor' })).toHaveAttribute('href', '/advisor/ask')
+    expect(within(dialog).getByRole('link', { name: 'ask the Advisor' })).toHaveAttribute('href', '/advisor')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(sent(api, WRITES)).toEqual([{
       method: 'POST', url: '/api/admin/goals',
@@ -160,7 +160,7 @@ describe('the new-goal dialog', () => {
   })
 
   it('a viewer gets no dialog', () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Reader', rights: { edit: false, vote: false, manage: false } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Reader', rights: { edit: false, manage: false } } })
     window.history.replaceState(null, '', '/goals?new=1')
     render()
     expect(screen.queryByRole('dialog')).toBeNull()

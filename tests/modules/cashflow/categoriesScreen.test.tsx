@@ -161,7 +161,7 @@ describe('the categories screen on the demo family', () => {
 
   it('a viewer sees the split, no "Break down" and no editor', async () => {
     stub()
-    setAuth({ me: { name: 'Ryan', rights: { edit: false, vote: true, manage: false } } } as never)
+    setAuth({ me: { name: 'Ryan', rights: { edit: false, manage: false } } } as never)
     render()
     expect(within(await table()).getByText('Harborline Checking')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Break down:/ })).toBeNull()

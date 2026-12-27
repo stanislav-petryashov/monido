@@ -117,14 +117,12 @@
       "cannot": "Sie können nicht: {{list}}.",
       "view": "ansehen",
       "edit": "Daten eingeben",
-      "vote": "abstimmen",
       "manage": "Benutzer und Einstellungen verwalten"
     }
   },
   "rights": {
     "view": "ansehen",
     "edit": "Daten eingeben",
-    "vote": "abstimmen",
     "manage": "Benutzer und Einstellungen verwalten"
   },
   "demo": {
@@ -566,7 +564,6 @@
     "proof_not_manager": "{{member}} kann Benutzer und Einstellungen nicht verwalten",
     "no_right_edit": "Sie können keine Daten eingeben: Bitten Sie ein Familienmitglied, das Benutzer verwaltet, Ihnen dieses Recht zu geben",
     "no_right_manage": "Sie können die Einstellungen und Benutzer der Familie nicht verwalten: Bitten Sie ein Familienmitglied, das Benutzer verwaltet, Ihnen dieses Recht zu geben",
-    "no_right_vote": "Sie können nicht abstimmen: Bitten Sie ein Familienmitglied, das Benutzer verwaltet, Ihnen dieses Recht zu geben",
     "bot_not_configured": "Der Telegram-Bot ist noch nicht bereit. Versuchen Sie es in einer Minute erneut",
     "demo_expired": "Ihre Demo-Sitzung ist beendet",
     "demo_full": "Die Demo-Datenbank ist voll. Beginnen Sie neu, um sie zurückzusetzen",
@@ -644,24 +641,9 @@
     "advisor": {
       "request_expired": "Diese Verbindungsanfrage ist abgelaufen oder wurde bereits beantwortet. Beginnen Sie die Verbindung in Claude erneut",
       "request_elsewhere": "Diese Verbindung wurde in einem anderen Browser begonnen. Beginnen Sie die Verbindung in Claude erneut, in diesem Browser",
-      "connector_unavailable": "Claude kann sich noch nicht mit diesem Server verbinden: Was fehlt, steht unter Berater → Claude fragen",
       "invalid_request": "Die Verbindungsanfrage von Claude ist unvollständig. Beginnen Sie die Verbindung in Claude erneut",
       "unknown_client": "Dieser Server kennt die App nicht, die sich verbinden möchte. Beginnen Sie die Verbindung in Claude erneut",
       "invalid_redirect_uri": "Die App, die sich verbinden möchte, will ihre Antwort an eine Adresse senden, die sie nicht registriert hat. Es wurde nichts gesendet",
-      "council_unavailable": "Vorschläge funktionieren nur, wenn sich die Familie mit Telegram anmeldet",
-      "not_a_voter": "Über Vorschläge stimmen nur Mitglieder mit Stimmrecht und verknüpftem Telegram-Konto ab",
-      "not_author": "Nur der Autor des Vorschlags kann dies tun",
-      "not_revising": "Der Vorschlag wartet nicht auf eine neue Version",
-      "proposal_closed": "Über den Vorschlag wurde bereits entschieden, oder er ist geschlossen",
-      "too_many_open": "Sie haben bereits {{max}} Vorschläge, die auf die Familie warten. Warten Sie auf eine Entscheidung oder ziehen Sie zuerst einen zurück",
-      "proposal_not_found": "Der Vorschlag wurde nicht gefunden",
-      "cannot_link_goal": "Nur ein angenommener Vorschlag zum Ansparen oder zum Festlegen eines Ziels kann mit einem Ziel verknüpft werden",
-      "goal_linked": "Der Vorschlag ist bereits mit einem Ziel verknüpft",
-      "remind_after_deadline": "Die Erinnerung muss vor dem Fristende liegen",
-      "proposal_replaced": "Der Vorschlag wurde durch Version {{number}} ersetzt",
-      "version_changed": "Der Vorschlag hat sich während des Lesens geändert: Jetzt gilt Version {{number}}. Lesen Sie sie und antworten Sie erneut",
-      "nothing_to_comment": "Nur Ihre gezählte Stimme „Dafür“ kann einen Kommentar erhalten",
-      "draft_not_found": "Der vorbereitete Vorschlag wurde nicht gefunden: Er ist abgelaufen, wurde bereits gesendet oder ist von der anderen Art. Bereiten Sie die Vorschau erneut vor",
       "draft_stale": "Die Zahlen der Familie haben sich seit der Vorschau geändert. Bereiten Sie die Vorschau erneut vor",
       "month_conflict": "Ein Monat kann nicht zweimal abgeschlossen werden: Er wurde inzwischen abgeschlossen. Lesen Sie den Entwurf erneut",
       "unknown_account": "Das Konto ist nicht im Entwurf des Monats. Prüfen Sie Name und Inhaber oder fügen Sie es als neues Konto hinzu",
@@ -674,7 +656,6 @@
       "no_previous_balance": "Es gibt keinen Saldo aus dem Vormonat zum Übernehmen, oder das Konto ist für diesen Monat bereits ausgefüllt",
       "invalid_name": "Der Text in {{field}} muss 1 bis 60 Zeichen lang sein, ohne Steuer- oder Formatzeichen",
       "use_statement_tools": "Der Monat {{month}} ist noch offen: Erfassen Sie seinen Kontoauszug mit preview_statement und commit_statement, nicht mit den Kategorie-Werkzeugen",
-      "preview_required": "Bereiten Sie den Vorschlag zuerst mit einer Vorschau vor und senden Sie ihn dann",
       "repay_nothing_ahead": "„{{name}}“ hat zu diesem Datum nichts mehr vorzeitig zu tilgen: Er ist bis dahin getilgt oder hat weniger als zwei Raten offen"
     },
     "telegram": {
@@ -1121,13 +1102,8 @@
     },
     "advisor": {
       "title": "Berater",
-      "todoProposal": "Abstimmen: {{title}}",
       "connect": {
         "title": "Claude verbinden"
-      },
-      "tabs": {
-        "proposals": "Vorschläge",
-        "ask": "Claude fragen"
       }
     },
     "reminders": {
@@ -1196,7 +1172,6 @@
       },
       "bot": {
         "title": "Telegram-Bot",
-        "none": "Nicht verbunden. Der Bot sendet Erinnerungen, stellt die Vorschläge der Familie zu und meldet Personen über Telegram an.",
         "token": "Bot-Token",
         "tokenHint": "Öffnen Sie in Telegram @BotFather, senden Sie /newbot und kopieren Sie das Token, das Sie erhalten. Es wird auf dem Server gespeichert und nie wieder angezeigt.",
         "check": "Prüfen und speichern",
@@ -1205,7 +1180,6 @@
         "replace": "Token ersetzen",
         "disconnect": "Bot trennen",
         "disconnectTitle": "Den Telegram-Bot trennen?",
-        "disconnectText": "Erinnerungen enden, Vorschläge werden nicht zugestellt, und niemand kann zu Telegram eingeladen werden, bis wieder ein Bot verbunden ist.",
         "envNote": "Das Token ist über <code>TELEGRAM_BOT_TOKEN</code> in der <code>.env</code> des Servers gesetzt. Entfernen Sie diese Zeile und starten Sie den Server neu, um es hier zu verwalten.",
         "saved": "Bot verbunden: {{username}}",
         "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben.",
@@ -1250,7 +1224,6 @@
         "title": "Zum Familienpasswort wechseln",
         "keep": "Gespeichertes Passwort behalten",
         "set": "Neues Passwort festlegen",
-        "confirmText": "Alle anderen werden abgemeldet und melden sich ab jetzt mit dem Passwort an. Vorschläge und der Claude-Connector pausieren, bis die Telegram-Anmeldung wieder aktiv ist.",
         "done": "Alle melden sich jetzt mit dem Familienpasswort an"
       },
       "keepPassword": "Bleiben Sie beim Familienpasswort"
@@ -1304,17 +1277,8 @@
     "bot": {
       "paired": "Diese Gruppe ist verbunden. Aktivieren Sie ihre Benachrichtigungen oder Befehle in den Einstellungen unter Familie und Zugriff.",
       "invalidPairing": "Dieser Kopplungscode ist ungültig oder abgelaufen. Erstellen Sie einen neuen in den Einstellungen unter Familie und Zugriff.",
-      "help": "/summary: zuletzt erfasste Vermögenswerte, Kredite und Nettovermögen. In Gruppen richten Sie Befehle mit @ und dem Benutzernamen an diesen Bot. Abstimmungen und Kommentare zu Vorschlägen sind, sofern aktiviert, in persönlichen Nachrichten verfügbar.",
       "noData": "Noch kein erfasster Stand des Nettovermögens.",
-      "summary": "Erfasste Salden zum {{date}} ({{currency}})\nVermögenswerte: {{assets}}\nKredite: {{liabilities}}\nNettovermögen: {{netWorth}}",
-      "proposal": "Vorschlag an die Familie: {{title}}\nStatus: {{status}}\n{{link}}",
-      "status": {
-        "open": "Abstimmung offen",
-        "revising": "Wird überarbeitet",
-        "accepted": "Angenommen",
-        "withdrawn": "Zurückgezogen",
-        "expired": "Abgelaufen"
-      }
+      "summary": "Erfasste Salden zum {{date}} ({{currency}})\nVermögenswerte: {{assets}}\nKredite: {{liabilities}}\nNettovermögen: {{netWorth}}"
     }
   },
   "notifications": {

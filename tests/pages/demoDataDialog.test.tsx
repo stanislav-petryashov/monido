@@ -58,7 +58,7 @@ describe('DemoDataDialog', () => {
 
   it('the Telegram paragraph appears only in telegram mode', async () => {
     stubDemo({ view: authSettingsView({ mode: 'telegram' }) })
-    setAuth({ mode: 'telegram', me: { name: 'Artyom', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', me: { name: 'Artyom', rights: { edit: true, manage: true } } })
     renderDialog()
     expect(within(await findDialog()).getByText(/Sign-in through Telegram ends/)).toBeInTheDocument()
   })

@@ -6,14 +6,14 @@ import { buildTemplate, resetTelegramForDemo } from '../../../src/server/demo/te
 import { SCHEMA_FILE, createTestDb } from '../../helpers/db'
 import { withTempDirs } from '../../helpers/tmp'
 
-// the writer leaves a linked chat and custom council days behind, as a database with Telegram set up would: only the reset clears them
+// the writer leaves a linked chat behind, as a database with Telegram set up would: only the reset clears it
 vi.mock('../../../src/server/demo/writeFamily', async importOriginal => {
   const original = await importOriginal<typeof import('../../../src/server/demo/writeFamily')>()
   return {
     ...original,
     writeFamily: (db: DatabaseSync, family: Parameters<typeof original.writeFamily>[1]) => {
       original.writeFamily(db, family)
-      db.exec("UPDATE reminder_settings SET enabled = 1, chat_id = '42'; UPDATE advisor_settings SET decide_days = 7, remind_days = NULL")
+      db.exec("UPDATE reminder_settings SET enabled = 1, chat_id = '42'")
     },
   }
 })
@@ -67,23 +67,21 @@ describe('buildTemplate', () => {
 })
 
 describe('demo reset', () => {
-  it('unlinks the reminder chat and resets the council days in a fresh template', () => {
+  it('unlinks the reminder chat in a fresh template', () => {
     const file = buildTemplate({ dir: tempDir(), schemaFile: SCHEMA_FILE, today: '2031-10-19' })
     const db = new DatabaseSync(file, { readOnly: true })
     try {
       expect(db.prepare('SELECT enabled, chat_id FROM reminder_settings').get()).toEqual({ enabled: 0, chat_id: null })
-      expect(db.prepare('SELECT decide_days, remind_days FROM advisor_settings').get()).toEqual({ decide_days: 14, remind_days: 3 })
     } finally {
       db.close()
     }
   })
 
-  it('resetTelegramForDemo drops a linked chat and puts the council days back', () => {
+  it('resetTelegramForDemo drops a linked chat', () => {
     const db = createTestDb()
-    db.sqlite.exec("UPDATE reminder_settings SET enabled = 1, chat_id = '42', chat_title = 'Family chat', pairing_hash = 'h'; UPDATE advisor_settings SET decide_days = 7, remind_days = NULL")
+    db.sqlite.exec("UPDATE reminder_settings SET enabled = 1, chat_id = '42', chat_title = 'Family chat', pairing_hash = 'h'")
     resetTelegramForDemo(db.sqlite)
     expect(db.sqlite.prepare('SELECT enabled, chat_id, chat_title, pairing_hash FROM reminder_settings').get())
       .toEqual({ enabled: 0, chat_id: null, chat_title: null, pairing_hash: null })
-    expect(db.sqlite.prepare('SELECT decide_days, remind_days FROM advisor_settings').get()).toEqual({ decide_days: 14, remind_days: 3 })
   })
 })

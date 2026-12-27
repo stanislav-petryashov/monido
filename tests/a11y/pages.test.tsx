@@ -68,7 +68,7 @@ describe('dashboard pages in the shell', () => {
   })
 
   it('the account menu open', async () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, manage: true } } })
     await shell('/', 'Family goals and stability')
     const trigger = screen.getByRole('button', { name: /, account menu$/ })
     fireEvent.click(trigger)
@@ -144,7 +144,7 @@ describe('Records and Settings screens', () => {
   })
 
   it('Settings, Family and access', async () => {
-    const rights = { edit: true, vote: true, manage: true }
+    const rights = { edit: true, manage: true }
     setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights } })
     const users = {
       mode: 'telegram', bot: { configured: true, username: 'family_bot', problem: null }, meId: 1, provider: null,
@@ -155,7 +155,7 @@ describe('Records and Settings screens', () => {
     }
     stubApi({ members: [{ rowid: 1, name: 'Anna' }, { rowid: 2, name: 'Boris' }] }).answer({
       'GET /api/users': () => jsonResponse(users),
-      'GET /api/family-telegram': () => jsonResponse({ users: users.users.map(u => ({ userId: u.id, signIn: true, reminders: false, proposals: true, conversation: true })), groups: [] }),
+      'GET /api/family-telegram': () => jsonResponse({ users: users.users.map(u => ({ userId: u.id, signIn: true, reminders: false, conversation: true })), groups: [] }),
       'GET /api/auth-settings': () => jsonResponse(authSettingsView({ ...BOT_READY, mode: 'telegram', stored: 'telegram' })),
       'GET /api/reminders': () => jsonResponse(REMINDERS),
     })

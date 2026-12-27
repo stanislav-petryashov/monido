@@ -30,7 +30,7 @@ afterEach(() => {
 describe('Advisor routes', () => {
   it('Ask Claude waits for its texts: no raw key is ever rendered', async () => {
     expect(i18n.exists('modules.advisor.use.title')).toBe(false)
-    renderRoute('/advisor/ask')
+    renderRoute('/advisor')
     expect(await screen.findByText(advisorEn.modules.advisor.use.title)).toBeInTheDocument()
     expect(document.body.textContent).not.toMatch(/modules\.advisor\./)
   })

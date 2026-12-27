@@ -17,7 +17,7 @@ export function EmptyGoals({ canEdit, ask }: { canEdit: boolean; ask: boolean })
               {t('goalsPage.add')}
             </button>
           )}
-          {ask && <Link to="/advisor/ask" className="btn btn--quiet">{t('goalsPage.askAdvisor')}</Link>}
+          {ask && <Link to="/advisor" className="btn btn--quiet">{t('goalsPage.askAdvisor')}</Link>}
         </div>
       )}
     </section>

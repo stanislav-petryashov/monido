@@ -117,14 +117,12 @@
       "cannot": "你不能：{{list}}。",
       "view": "查看",
       "edit": "录入数据",
-      "vote": "投票",
       "manage": "管理用户和设置"
     }
   },
   "rights": {
     "view": "查看",
     "edit": "录入数据",
-    "vote": "投票",
     "manage": "管理用户和设置"
   },
   "demo": {
@@ -557,7 +555,6 @@
     "proof_not_manager": "{{member}}不能管理用户和设置",
     "no_right_edit": "你不能录入数据：请让管理用户的家庭成员授予你此权限",
     "no_right_manage": "你不能管理家庭的设置和用户：请让管理用户的家庭成员授予你此权限",
-    "no_right_vote": "你不能投票：请让管理用户的家庭成员授予你此权限",
     "bot_not_configured": "Telegram 机器人尚未就绪。请一分钟后重试",
     "demo_expired": "你的演示会话已结束",
     "demo_full": "演示数据库已满。请重新开始以重置",
@@ -635,24 +632,9 @@
     "advisor": {
       "request_expired": "此连接请求已过期或已得到答复。请在 Claude 中重新开始连接",
       "request_elsewhere": "此连接是在另一个浏览器中发起的。请在此浏览器中，从 Claude 重新开始连接",
-      "connector_unavailable": "Claude 暂时无法连接到此服务器：缺少的内容请查看“顾问 → 询问 Claude”",
       "invalid_request": "来自 Claude 的连接请求不完整。请在 Claude 中重新开始连接",
       "unknown_client": "此服务器不认识请求连接的应用。请在 Claude 中重新开始连接",
       "invalid_redirect_uri": "请求连接的应用要求将应答发送到它未注册的地址。未发送任何内容",
-      "council_unavailable": "只有家庭通过 Telegram 登录时，提案功能才可用",
-      "not_a_voter": "只有拥有投票权并关联了 Telegram 账号的成员才能对提案投票",
-      "not_author": "只有提案作者才能执行此操作",
-      "not_revising": "该提案没有在等待新版本",
-      "proposal_closed": "该提案已有结果或已关闭",
-      "too_many_open": "你已有{{max}}个提案在等待家庭决定。请等待决定或先撤回一个",
-      "proposal_not_found": "未找到该提案",
-      "cannot_link_goal": "只有已通过的攒钱或设定目标的提案才能关联到目标",
-      "goal_linked": "该提案已关联到目标",
-      "remind_after_deadline": "提醒必须在截止日期之前",
-      "proposal_replaced": "该提案已被第{{number}}版取代",
-      "version_changed": "你阅读期间提案发生了变化：当前为第{{number}}版。请阅读后重新答复",
-      "nothing_to_comment": "只有你已计入的同意票才能附加评论",
-      "draft_not_found": "未找到准备好的提案：它已过期、已发送或属于另一类型。请重新准备预览",
       "draft_stale": "预览之后家庭的数字已发生变化。请重新准备预览",
       "month_conflict": "一个月份不能结算两次：它在此期间已被结算。请重新读取草稿",
       "unknown_account": "该账户不在本月草稿中。请检查其名称和持有人，或将其作为新账户添加",
@@ -665,7 +647,6 @@
       "no_previous_balance": "没有上月余额可以沿用，或该账户本月已填写",
       "invalid_name": "{{field}}中的文本必须为 1 到 60 个字符，且不含控制字符或格式字符",
       "use_statement_tools": "{{month}}仍未结算：请用 preview_statement 和 commit_statement 录入其账单，而不是分类工具",
-      "preview_required": "请先用预览准备提案，然后再发送",
       "repay_nothing_ahead": "“{{name}}”在该日期已无可提前偿还：届时已还清或剩余不足两期"
     },
     "telegram": {
@@ -1098,13 +1079,8 @@
     },
     "advisor": {
       "title": "顾问",
-      "todoProposal": "投票：{{title}}",
       "connect": {
         "title": "连接 Claude"
-      },
-      "tabs": {
-        "proposals": "提案",
-        "ask": "询问 Claude"
       }
     },
     "reminders": {
@@ -1172,7 +1148,6 @@
       },
       "bot": {
         "title": "Telegram 机器人",
-        "none": "未连接。机器人会发送提醒、传达家庭提案，并通过 Telegram 为成员登录。",
         "token": "机器人令牌",
         "tokenHint": "在 Telegram 中打开 @BotFather，发送 /newbot，然后复制它给你的令牌。令牌保存在服务器上，不会再次显示。",
         "check": "检查并保存",
@@ -1181,7 +1156,6 @@
         "replace": "替换令牌",
         "disconnect": "断开机器人",
         "disconnectTitle": "断开 Telegram 机器人？",
-        "disconnectText": "在重新连接机器人之前，提醒将停止，提案不会送达，也无法邀请任何人使用 Telegram。",
         "envNote": "令牌由服务器 <code>.env</code> 中的 <code>TELEGRAM_BOT_TOKEN</code> 设置。删除该行并重启服务器后才能在这里管理。",
         "saved": "机器人已连接：{{username}}",
         "replacedNote": "替换机器人后，每位成员都需要在 Telegram 中打开新机器人并点击“开始”，否则它无法给他们发消息。",
@@ -1226,7 +1200,6 @@
         "title": "切换到家庭密码",
         "keep": "保留已保存的密码",
         "set": "设置新密码",
-        "confirmText": "其他所有人将被退出登录，此后用密码登录。在重新开启 Telegram 登录之前，提案和 Claude 连接器将暂停。",
         "done": "现在所有人都用家庭密码登录"
       },
       "keepPassword": "请使用家庭密码"
@@ -1279,17 +1252,8 @@
     "bot": {
       "paired": "此群组已连接。请在“家庭和访问”设置中启用其通知或命令。",
       "invalidPairing": "此配对码无效或已过期。请在“家庭和访问”设置中创建新的配对码。",
-      "help": "/summary：最新记录的资产、负债和净资产。在群组中，请用 @ 加机器人用户名向此机器人发送命令。启用后，可在私信中对提案投票和评论。",
       "noData": "还没有记录的净资产快照。",
-      "summary": "截至{{date}}的记录余额（{{currency}}）\n资产：{{assets}}\n负债：{{liabilities}}\n净资产：{{netWorth}}",
-      "proposal": "家庭提案：{{title}}\n状态：{{status}}\n{{link}}",
-      "status": {
-        "open": "投票中",
-        "revising": "修改中",
-        "accepted": "已通过",
-        "withdrawn": "已撤回",
-        "expired": "已过期"
-      }
+      "summary": "截至{{date}}的记录余额（{{currency}}）\n资产：{{assets}}\n负债：{{liabilities}}\n净资产：{{netWorth}}"
     }
   },
   "notifications": {

@@ -28,12 +28,11 @@ const last = month(-1)
 const report = { started: now.toISOString(), head: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(), runnerSha256: createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex'), untrackedSourceSha256: Object.fromEntries(execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], {encoding:'utf8'}).split('\0').filter(p => /\.(?:[cm]?[jt]sx?|json|sql)$/.test(p)).sort().map(p => [p, createHash('sha256').update(readFileSync(p)).digest('hex')])), diffSha256: createHash('sha256').update(execFileSync('git', ['diff', 'HEAD'])).digest('hex'), cases: [] }
 const save = (name, data) => writeFileSync(join(out, name), JSON.stringify(data, null, 2))
 const realFetch = globalThis.fetch
-const sent = []
 globalThis.fetch = standFetch(async (input, init) => {
   const url = new URL(input instanceof Request ? input.url : String(input))
   if (!['127.0.0.1','localhost'].includes(url.hostname)) throw new Error(`External network disabled in verification: ${url.hostname}`)
   return realFetch(input, init)
-}, {onSend: m => sent.push(m)})
+}, {onSend: () => {}})
 
 function seed(db, id) {
   const sql = db
@@ -212,27 +211,7 @@ try {
         await check('Credit monthly payment agrees with independent annuity calculation',()=>{const r=.09/12;closeTo(evaluated.evaluation.impact.credit.payment,25000*r/(1-(1+r)**-36))})
         const invalid=await context.request.post(base+'/api/advisor/tools/evaluate_purchase',{headers:{Origin:base},data:{kind:'credit',amount:25000,currency:'USD'}})
         await check('Incomplete credit request rejected',()=>assert.equal(invalid.status(),400))
-        const before=await api('/api/advisor/proposals');assert.equal(before.proposals.length,0)
-        const preview=await tool('preview_proposal',{scenario,title:'A family car',question:'Shall we buy the family car?',verdict:{risk:evaluated.evaluation.impact.risk,recommended:null,reason:'Compare the payment with our savings and reserve'}})
-        save(`${id}-preview.json`,preview)
-        await check('Preview creates no proposal',async()=>assert.equal((await api('/api/advisor/proposals')).proposals.length,0))
-        // Scripted consent for this fictional fixture only, not a claim that an LLM obtained consent.
-        const proposal=await tool('propose_to_family',{draftId:preview.draftId});save(`${id}-proposal.json`,proposal)
-        await shot('/advisor','author')
-        const cookie=await standCookie(auth,ids[1]);await context.clearCookies();await context.addCookies([{name:'session',value:cookie.split(';')[0].slice(8),url:base}])
-        await shot('/advisor','voter')
-        result.proposalId=proposal.proposal.id
-        result.versionId=proposal.proposal.current.id
-        await page.getByRole('button',{name:'Agree',exact:true}).click()
-        await Promise.all([page.waitForResponse(r=>r.url().includes('/votes') && r.request().method()==='POST'),page.getByRole('dialog').getByRole('button',{name:'Agree',exact:true}).click()])
-        const voted=await api('/api/advisor/proposals')
-        save(`${id}-voted.json`,voted)
-        await check('Both family members agree, proposal accepted',()=>assert.equal(voted.proposals.find(p=>p.id===result.proposalId).status,'accepted'))
-        await shot('/advisor','accepted')
-        save(`${id}-mock-delivery.json`,sent)
-        const authorCookie=await standCookie(auth,ids[0]);await context.clearCookies();await context.addCookies([{name:'session',value:authorCookie.split(';')[0].slice(8),url:base}])
-        const duplicate=await context.request.post(base+'/api/advisor/tools/propose_to_family',{headers:{Origin:base},data:{draftId:preview.draftId}})
-        await check('Used proposal draft cannot be sent twice',()=>assert.equal(duplicate.status(),404))
+        await shot('/advisor','advisor')
       }
       if (id === 'UC-08') {
         const tool=async(name,body={})=>(await api('/api/advisor/tools/'+name,'POST',body)).result

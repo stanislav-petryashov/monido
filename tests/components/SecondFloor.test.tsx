@@ -3,9 +3,7 @@ import { SecondFloor } from '../../src/components/layout/SecondFloor'
 import { routesFor } from '../../src/routes'
 import type { FinanceSnapshot } from '../../src/domain/types'
 import { makeSnapshot } from '../helpers/snapshot'
-import { jsonResponse as json } from '../helpers/http'
 import { renderWithClient, renderWithSnapshot } from '../helpers/render'
-import { pageOf, viewOf } from '../modules/advisor/proposalViews'
 
 const routes = routesFor({ demo: false })
 const withOpen = (openMonths: string[]) => {
@@ -19,7 +17,6 @@ const allGreen = (s: FinanceSnapshot): FinanceSnapshot => {
 }
 const links = (nav: HTMLElement) => within(nav).getAllByRole('link').map(a => a.getAttribute('href'))
 
-// the advisor's proposals read stays pending unless a test answers it
 beforeEach(() => vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {}))))
 afterEach(() => vi.unstubAllGlobals())
 
@@ -80,17 +77,6 @@ describe('SecondFloor: what needs doing on Overview', () => {
     unmount()
     renderWithSnapshot(<SecondFloor path="/" routes={routes} />, makeSnapshot({ goals: plan(500) }))
     expect(screen.queryByRole('link', { name: /Goals are short/ })).toBeNull()
-  })
-
-  it('lists a proposal waiting for the vote, read from the council', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) =>
-      String(input) === '/api/advisor/proposals' ? json(pageOf([viewOf()])) : json({ error: { code: 'not_found' } }, 404)))
-    renderWithSnapshot(<SecondFloor path="/" routes={routes} />, withOpen([]))
-    const row = await screen.findByRole('link', { name: 'Vote: A car on credit' })
-    expect(row).toHaveAttribute('href', '/advisor')
-    // the modules keep their order: the health row before the advisor's
-    const nav = screen.getByRole('navigation', { name: 'To do' })
-    expect(links(nav)).toEqual(['/health', '/advisor'])
   })
 
   it('shows no list at all when there is nothing to do', () => {

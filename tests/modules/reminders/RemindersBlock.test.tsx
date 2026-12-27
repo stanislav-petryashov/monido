@@ -33,7 +33,7 @@ describe('Reminders block without manage', () => {
 
   it('shows the state line only, no settings form', async () => {
     stub({ ...base, linked: true })
-    setAuth({ me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: true, manage: false } } })
     renderBlock()
     expect(await screen.findByText(/reminders/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()

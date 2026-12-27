@@ -15,14 +15,14 @@ const openMenu = () => fireEvent.click(screen.getByRole('button', { name: /, acc
 
 describe('UserMenu', () => {
   it.each([['  Anna   Smith  ', 'AS'], ['Anna Jones', 'AJ'], ['Élodie', 'É'], ['𝔘ser Name', '𝔘N']])('identifies a named account %s with initials', (name, initials) => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name, rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name, rights: { edit: true, manage: true } } })
     const { container } = render(<UserMenu />)
     expect(container.querySelector('.user-menu__avatar')).toHaveTextContent(initials)
     expect(container.querySelector('.user-menu__avatar')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('uses a safe icon for empty names and closes without stealing outside focus', () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: '   ', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: '   ', rights: { edit: true, manage: true } } })
     const { container } = render(<><UserMenu /><button>Outside</button></>)
     expect(container.querySelector('.user-menu__avatar svg')).not.toBeNull()
     openMenu()
@@ -42,19 +42,19 @@ describe('UserMenu', () => {
     expect(container).toBeEmptyDOMElement()
   })
   it('lists what the person can and cannot do', () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, manage: false } } })
     render(<UserMenu />)
     // the visible name is in the accessible name, first (label in name)
     expect(screen.getByRole('button', { name: 'Anna, account menu' })).toHaveTextContent('Anna')
     openMenu()
-    expect(screen.getByText('You can: view, enter data, vote.')).toBeInTheDocument()
+    expect(screen.getByText('You can: view, enter data.')).toBeInTheDocument()
     expect(screen.getByText('You cannot: manage users and settings.')).toBeInTheDocument()
     expect(screen.queryByText('Full access')).toBeNull()
     expect(screen.getByText(/ask a family member who manages users/)).toBeInTheDocument()
   })
 
   it('shows no ask-a-manager hint and no cannot-line to a manager with every right', () => {
-    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Boris', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Boris', rights: { edit: true, manage: true } } })
     render(<UserMenu />)
     openMenu()
     expect(screen.getByText('Full access')).toBeInTheDocument()

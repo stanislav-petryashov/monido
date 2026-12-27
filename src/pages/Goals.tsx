@@ -51,7 +51,7 @@ export function Goals() {
   const adding = useParam('new') !== null
   const familyCurrency = useFamilyCurrency()
   // the advisor's page, where the family can weigh a goal with options: absent in the demo (a module, not a name check)
-  const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor/ask'))
+  const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor'))
   // addresses of the removed Records table: `?create=1` opened its new row, `?edit=<id>` its editor
   const oldCreate = useParam('create')
   const oldEdit = useParam('edit')

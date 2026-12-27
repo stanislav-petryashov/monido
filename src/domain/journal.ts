@@ -10,7 +10,7 @@ export const isDataTable = (t: string): boolean => (DATA_TABLES as readonly stri
 
 /**
  * A table whose journal entries can be reverted at all: a Data-section table or app_settings (the family settings). Any
- * other — the users, the advisor's council, an old module switch (`modules`, a table dropped by migration 0030), a
+ * other — the users, the tables of the removed family voting, an old module switch (`modules`, a table dropped by migration 0030), a
  * module's own settings such as `reminder_settings` — the server refuses (409 `not_revertible`), so the journal page
  * offers no "Revert" for it.
  */

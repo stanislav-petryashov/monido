@@ -1,5 +1,7 @@
 # Verification results: 2026-11-14
 
+This run predates the removal of family voting (after version 1.27.0): the UC-07 rows about a proposal, its votes and their delivery describe that version. The current runner checks only the evaluation of both ways to pay.
+
 **Six isolated installations completed the automated scenarios: 44/44 named assertions passed.** Three broader user promises remain partial. This is a technical verification, not a study of customer satisfaction, financial outcomes or retention.
 
 | Case | Automated assertions | User-outcome scope | Observed result |

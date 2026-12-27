@@ -6,9 +6,8 @@ import { actorOfUser } from '../../src/server/auth'
 import { deleteUser, updateUser } from '../../src/server/users'
 import type { BotUpdate } from '../../src/server/bot/updates'
 import { runScheduled } from '../../src/modules/reminders/reminders'
-import { deliverGroupProposals } from '../../src/server/familyTelegramDelivery'
 
-const actor = { name: 'family', source: 'admin' as const, userId: null, rights: { manage: true, edit: true, vote: true } }
+const actor = { name: 'family', source: 'admin' as const, userId: null, rights: { manage: true, edit: true } }
 const now = new Date('2031-10-03T11:00:00Z')
 function setup() {
   const db = createTestDb()
@@ -25,7 +24,7 @@ describe('family Telegram', () => {
     expect(await actorOfUser(db, 1, now.getTime(), { method: 'telegram' })).not.toBeNull()
     await saveTelegramPreferences(db, 1, { signIn: false }, 'telegram')
     expect(await actorOfUser(db, 1, now.getTime(), { method: 'telegram' })).toBeNull()
-    expect((await familyTelegramView(db)).users[0]).toMatchObject({ signIn: false, conversation: true, proposals: true })
+    expect((await familyTelegramView(db)).users[0]).toMatchObject({ signIn: false, conversation: true })
     await expect(saveTelegramPreferences(db, 2, { signIn: false }, 'telegram')).rejects.toMatchObject({ code: 'last_manager' })
     await expect(deleteUser(db, 2, actor, { mode: 'telegram' })).rejects.toMatchObject({ code: 'last_manager' })
     await expect(updateUser(db, 2, { rights: { manage: false } }, actor, { mode: 'telegram' })).rejects.toMatchObject({ code: 'last_manager' })
@@ -36,9 +35,9 @@ describe('family Telegram', () => {
     db.sqlite.exec("INSERT INTO family_telegram_groups (chat_id, title) VALUES ('-100', 'Family')")
     await Promise.all([
       saveTelegramGroup(db, '-100', { reminders: true }),
-      saveTelegramGroup(db, '-100', { proposals: true }),
+      saveTelegramGroup(db, '-100', { conversation: true }),
     ])
-    expect((await familyTelegramView(db)).groups[0]).toMatchObject({ reminders: true, proposals: true, conversation: false })
+    expect((await familyTelegramView(db)).groups[0]).toMatchObject({ reminders: true, conversation: true })
   })
   it('pairs only an addressed group command from a linked manager, with a single-use unexpired code', async () => {
     const db = setup(), fetchImpl = transport()
@@ -148,12 +147,6 @@ describe('family Telegram', () => {
     expect(chats).toEqual(['-100', '11'])
     await runScheduled(db, { TELEGRAM_BOT_TOKEN: 'token' }, now, fetchImpl)
     expect(fetchImpl).toHaveBeenCalledTimes(2)
-  })
-  it('does not send group proposal events to an opted-out or disconnected chat', async () => {
-    const db = setup(), fetchImpl = transport()
-    db.sqlite.exec("INSERT INTO family_telegram_groups (chat_id,title) VALUES ('-100', 'Family')")
-    await deliverGroupProposals(db, { TELEGRAM_BOT_TOKEN: 'token' }, fetchImpl)
-    expect(fetchImpl).not.toHaveBeenCalled()
   })
 })
 

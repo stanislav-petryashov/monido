@@ -6,8 +6,8 @@ import { jsonResponse } from '../helpers/http'
 import { expandDisclosures, renderAdmin } from '../helpers/render'
 import { setAuth, resetAuth } from '../../src/lib/authState'
 
-const MANAGER = { edit: true, vote: true, manage: true }
-const ben: UserView = { id: 2, member: 'Ben', telegram: null, invitePending: false, rights: { edit: true, vote: true, manage: false }, identity: false }
+const MANAGER = { edit: true, manage: true }
+const ben: UserView = { id: 2, member: 'Ben', telegram: null, invitePending: false, rights: { edit: true, manage: false }, identity: false }
 const BOT = { configured: false, username: null, problem: null }
 
 function stub() {

@@ -32,19 +32,6 @@ describe('advisor tools over /api/advisor', () => {
     expect(((await noBody.json()) as { result: { guide: string } }).result.guide).toBe(ADVISOR_GUIDE)
   })
 
-  it('the site route gates the council writes too: in password mode propose_to_family answers 409 council_unavailable and stores nothing', async () => {
-    const db = createTestDb()
-    writeFamily(db.sqlite, buildFamily({ today: isoDate(new Date()) }))
-    const { call } = setup(db)
-    const res = await call('POST', '/api/advisor/tools/propose_to_family', {
-      scenario: { kind: 'buy_now', amount: 1000, currency: 'USD' }, title: 'A sofa', question: 'Shall we?',
-      verdict: { risk: 'ok', recommended: null, reason: 'It fits' },
-    })
-    expect(res.status).toBe(409)
-    expect(await res.json()).toEqual({ error: { code: 'advisor.council_unavailable' } })
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM proposals').get()).toEqual({ n: 0 })
-  })
-
   it('an unknown tool answers 404 unknown_tool', async () => {
     const res = await setup().call('POST', '/api/advisor/tools/nope', {})
     expect(res.status).toBe(404)
@@ -72,8 +59,8 @@ describe('advisor tools over /api/advisor', () => {
 
 describe('the tool registry', () => {
   const ctx = (rights: { edit: boolean }) => ({
-    db: createTestDb(), download: false, now: new Date('2026-10-24T00:00:00Z'), env: {}, authMode: 'password' as const, signInLink: null,
-    actor: { name: 'o', source: 'admin' as const, rights: { edit: rights.edit, manage: false, vote: true }, userId: null },
+    db: createTestDb(), download: false, now: new Date('2026-10-24T00:00:00Z'),
+    actor: { name: 'o', source: 'admin' as const, rights: { edit: rights.edit, manage: false }, userId: null },
   })
 
   it('describes a tool as info: readOnly follows the right it needs', () => {

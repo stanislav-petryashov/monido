@@ -1,4 +1,4 @@
-// Previews staged by a preview tool and applied once by its write tool (a statement, a loan, a council proposal): in this server's
+// Previews staged by a preview tool and applied once by its write tool (a statement, a loan): in this server's
 // memory, per database, user and kind, for STAGED_TTL_MS, at most STAGED_PER_KIND[kind] per user and kind (a new one drops that
 // user's oldest of the kind). Nothing is written to the database: a restart loses them, and Claude prepares the preview again.
 import { InputError } from '../../../server/http'
@@ -9,10 +9,10 @@ const STAGED_TTL_MS = 30 * 60_000
 
 /** A staged item no longer fits what it was prepared against: prepare a new preview */
 export const stale = () => new InputError('advisor.draft_stale', 409)
-type StagedKind = 'statement' | 'loan' | 'proposal'
+type StagedKind = 'statement' | 'loan'
 
 /** a month's statements are previewed one account and currency at a time, so they get more room */
-export const STAGED_PER_KIND: Record<StagedKind, number> = { statement: 20, loan: 5, proposal: 5 }
+export const STAGED_PER_KIND: Record<StagedKind, number> = { statement: 20, loan: 5 }
 
 interface Staged<T> {
   id: string

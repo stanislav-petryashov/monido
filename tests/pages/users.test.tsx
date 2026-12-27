@@ -10,8 +10,8 @@ import { deferred, jsonResponse, sent, stubApi } from '../helpers/http'
 import { renderAdmin, testClient } from '../helpers/render'
 import { errorToasts, inlineAlerts } from '../helpers/toasts'
 
-const MANAGER: Rights = { edit: true, vote: true, manage: true }
-const VIEWER: Rights = { edit: true, vote: true, manage: false }
+const MANAGER: Rights = { edit: true, manage: true }
+const VIEWER: Rights = { edit: true, manage: false }
 
 function view(over: Partial<UsersData> = {}): UsersData {
   return {
@@ -37,7 +37,7 @@ function stubUsers(data: UsersData, write?: Response, auth: AuthSettingsView | (
   return stubApi({ members: [{ rowid: 1, name: 'Anna' }, { rowid: 2, name: 'Boris' }, { rowid: 3, name: 'Clara' }] }).answer({
     'GET /api/reminders': () => jsonResponse({ configured: true, linked: false, recipients: [], openMonths: [], next: null, settings: { enabled: false, startDay: 3, hour: 10, timezone: 'UTC', chatTitle: null, lastSentAt: null, lastError: null } }),
     'GET /api/users': () => jsonResponse(data),
-    'GET /api/family-telegram': () => jsonResponse({ users: data.users.map(user => ({ userId: user.id, signIn: true, reminders: false, proposals: true, conversation: true })), groups: [] }),
+    'GET /api/family-telegram': () => jsonResponse({ users: data.users.map(user => ({ userId: user.id, signIn: true, reminders: false, conversation: true })), groups: [] }),
     'POST /api/users': usersWrite,
     'PUT /api/users/1': usersWrite,
     'PUT /api/users/2': usersWrite,
@@ -88,9 +88,9 @@ describe('users', () => {
     expect(await screen.findByText(/Everyone signs in with the family password/)).toBeInTheDocument()
     const anna = screen.getByText('Anna', { selector: '.family-name' }).closest('details')
     expect(anna).not.toHaveAttribute('open')
-    expect(screen.queryByRole('switch', { name: /vote: Anna/ })).toBeNull()
+    expect(screen.queryByRole('switch', { name: /enter data: Anna/ })).toBeNull()
     await expandMember('Anna')
-    expect(screen.getByRole('switch', { name: /vote: Anna/ })).toBeInTheDocument()
+    expect(screen.getByRole('switch', { name: /enter data: Anna/ })).toBeInTheDocument()
   })
   it.each([
     ['telegram', /signs in with their own Telegram account/],
@@ -425,7 +425,7 @@ describe('users', () => {
     const fetchMock = stubUsers(view(), undefined, authView())
     renderAdmin(<UsersView />)
     await expandMember('Boris')
-    fireEvent.click(await screen.findByRole('switch', { name: /vote: Boris/ }))
+    fireEvent.click(await screen.findByRole('switch', { name: /enter data: Boris/ }))
     await waitFor(() => expect(calls(fetchMock, '/api/users/2', 'PUT')).toHaveLength(1))
     await waitFor(() => expect(calls(fetchMock, '/api/auth-settings').length).toBeGreaterThan(1))
   })
@@ -454,13 +454,13 @@ describe('users', () => {
     const enable = clara.getByRole('button', { name: 'Connect' })
     fireEvent.click(enable)
     await waitFor(() => expect(calls(fetchMock, '/api/users', 'POST')).toHaveLength(1))
-    expect(bodyOf(fetchMock, '/api/users')).toEqual({ member: 'Clara', rights: { edit: true, vote: true, manage: false } })
+    expect(bodyOf(fetchMock, '/api/users')).toEqual({ member: 'Clara', rights: { edit: true, manage: false } })
     expect(calls(fetchMock, '/api/admin/members', 'POST')).toHaveLength(0)
     expect(await screen.findByText('https://t.me/family_bot?start=link_clara')).toBeInTheDocument()
   })
 
   it('keeps member editing separate from access management', async () => {
-    signIn({ edit: true, vote: false, manage: false })
+    signIn({ edit: true, manage: false })
     stubUsers(view())
     renderAdmin(<UsersView />)
     expect(await screen.findByRole('button', { name: 'Add member' })).toBeInTheDocument()
@@ -490,10 +490,9 @@ describe('users', () => {
     expect(screen.queryByRole('button', { name: 'Add' })).toBeNull()
   })
 
-  // Boris has { edit: true, vote: true, manage: false }: each switch sends only its own right, flipped
+  // Boris has { edit: true, manage: false }: each switch sends only its own right, flipped
   it.each([
     ['enter data', { edit: false }],
-    ['vote', { vote: false }],
     ['manage users and settings', { manage: true }],
   ] as const)('a manager toggles another person\'s right "%s": PUT sends only that right', async (right, rights) => {
     signIn(MANAGER)
@@ -511,11 +510,11 @@ describe('users', () => {
     renderAdmin(<UsersView />)
     await expandMember('Anna')
     await expandMember('Boris')
-    for (const name of ['vote: Anna', 'manage users and settings: Boris']) fireEvent.click(await screen.findByRole('switch', { name }))
+    for (const name of ['enter data: Anna', 'manage users and settings: Boris']) fireEvent.click(await screen.findByRole('switch', { name }))
     // a write starts in the click's own task: let its promise chain run before looking
     await act(async () => { await Promise.resolve() })
     expect(fetchMock.mock.calls.filter(c => c[1]?.method && c[1].method !== 'GET')).toEqual([])
-    expect(screen.getByRole('switch', { name: 'vote: Anna' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('switch', { name: 'enter data: Anna' })).toHaveAttribute('aria-checked', 'true')
   })
 
   it('deleting an account asks first; Cancel sends nothing, the confirmation sends DELETE and says so', async () => {
@@ -568,7 +567,7 @@ describe('users', () => {
     const fetchMock = stubUsers(view(), jsonResponse({ error: { code: 'last_manager' } }, 409))
     renderAdmin(<UsersView />)
     await expandMember('Boris')
-    fireEvent.click(await screen.findByRole('switch', { name: /vote: Boris/ }))
+    fireEvent.click(await screen.findByRole('switch', { name: /enter data: Boris/ }))
     expect(await screen.findByText(/At least one account that can sign in must keep the right to manage/)).toBeInTheDocument()
     expect(fetchMock.mock.calls.some(c => String(c[0]) === '/api/auth')).toBe(false)
   })
@@ -630,7 +629,7 @@ describe('users', () => {
   it('changes a shared chat preference and displays the pairing command', async () => {
     signIn(MANAGER)
     const fetchMock = stubUsers(view()).answer({
-      'GET /api/family-telegram': () => jsonResponse({ users: [], groups: [{ chatId: '-100', title: 'Family room', reminders: false, proposals: true, conversation: true }] }),
+      'GET /api/family-telegram': () => jsonResponse({ users: [], groups: [{ chatId: '-100', title: 'Family room', reminders: false, conversation: true }] }),
       'PUT /api/family-telegram/groups/-100': () => jsonResponse({ ok: true }),
       'POST /api/family-telegram/pairing': () => jsonResponse({ command: '/pair@family_bot abc', expiresAt: '2030-01-01T12:00:00Z' }),
     })

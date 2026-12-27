@@ -338,7 +338,6 @@
     },
     "danger": {
       "title": "Daten ersetzen oder löschen",
-      "text": "Löscht alle Daten der Familie: Konten und Salden, Einnahmen und Ausgaben, Kredite, Immobilien, Ziele, Mitglieder, Währungen, Parameter, abgeschlossene Monate, die Vorschläge des Beraters und den Änderungsverlauf. Erhalten bleiben: Sprache und Währung der Familie, die Benutzer und ihre Rechte, die Telegram-Verknüpfung, die Tage zur Entscheidung und Erinnerung des Beraters und die heruntergeladenen Wechselkurse. Dies lässt sich nicht rückgängig machen. Laden Sie zuerst eine Datenbankkopie herunter. Danach startet der Einrichtungsassistent erneut.",
       "delete": "Alle Familiendaten löschen",
       "confirmTitle": "Alle Familiendaten löschen?",
       "confirmText": "Alles, was auf der Seite aufgeführt ist, wird sofort gelöscht; nur eine Datenbankkopie kann es zurückbringen. Geben Sie zur Bestätigung <strong>{{word}}</strong> ein.",
@@ -733,9 +732,6 @@
         "close": "{{months}} abschließen",
         "then": "dann {{month}} im Assistenten"
       }
-    },
-    "goals": {
-      "newTitle": "Neues Ziel"
     },
     "general": {
       "trackFlows": "Einnahmen und Ausgaben beim Monatsabschluss erfassen",
@@ -1139,7 +1135,6 @@
     "preferences": {
       "signIn": "Mit Telegram anmelden",
       "reminders": "Erinnerungen",
-      "proposals": "Vorschläge an den Familienrat",
       "conversation": "Bot-Befehle"
     },
     "reconnect": "Neu verbinden",
@@ -1148,7 +1143,6 @@
     "personalHint": "Persönliche Benachrichtigungen und Anmeldung mit Telegram.",
     "connectBotFirst": "Verbinden Sie zuerst unten den Telegram-Bot",
     "personalMessages": "Persönliche Nachrichten",
-    "conversationHint": "Die Bot-Befehle sind /help und /summary: Hilfe und eine finanzielle Übersicht der Familie. Abstimmungen des Rats, Kommentare und Zurückziehen funktionieren in jedem Fall.",
     "access": "Zugang zur Website",
     "rename": "Namen ändern",
     "renamed": "Name geändert",
@@ -1209,9 +1203,6 @@
       },
       "options": {
         "oidc": "Identitätsanbieter"
-      },
-      "back": {
-        "confirmTextOidc": "Alle anderen werden abgemeldet und melden sich ab jetzt mit dem Passwort an. Vorschläge und der Claude-Connector pausieren, bis die Anmeldung über den Identitätsanbieter wieder aktiv ist."
       }
     }
   },

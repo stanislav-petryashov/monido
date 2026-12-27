@@ -12,7 +12,6 @@ const ALLOWED = [
   'src/lib/DashboardContext.tsx',
   'src/lib/metricText.ts',
   'src/lib/pageHelpers.ts',
-  'src/modules/advisor/ProposalCard.tsx',
   'src/modules/cashflow/BreakdownBlock.tsx',
   'src/modules/cashflow/spendingWrites.ts',
   'src/modules/real-estate/view/EquityWaterfall.tsx',

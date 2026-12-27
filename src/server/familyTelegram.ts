@@ -8,12 +8,12 @@ import { randomId, sha256Hex } from './secrets'
 import { migratedTo, sendMessage } from './bot/telegram'
 
 export async function telegramPreferences(db: Database, userId: number): Promise<TelegramPreferences | null> {
-  const r = await db.prepare('SELECT telegram_sign_in, telegram_reminders, telegram_proposals, telegram_conversation FROM users WHERE id = ?').bind(userId).first()
-  return r ? { signIn: !!r.telegram_sign_in, reminders: !!r.telegram_reminders, proposals: !!r.telegram_proposals, conversation: !!r.telegram_conversation } : null
+  const r = await db.prepare('SELECT telegram_sign_in, telegram_reminders, telegram_conversation FROM users WHERE id = ?').bind(userId).first()
+  return r ? { signIn: !!r.telegram_sign_in, reminders: !!r.telegram_reminders, conversation: !!r.telegram_conversation } : null
 }
 export async function telegramGroups(db: Database): Promise<FamilyTelegramGroup[]> {
   const { results } = await db.prepare('SELECT * FROM family_telegram_groups ORDER BY title, chat_id').all()
-  return results.map(r => ({ chatId: String(r.chat_id), title: String(r.title), reminders: !!r.reminders, proposals: !!r.proposals, conversation: !!r.conversation }))
+  return results.map(r => ({ chatId: String(r.chat_id), title: String(r.title), reminders: !!r.reminders, conversation: !!r.conversation }))
 }
 export async function familyTelegramView(db: Database): Promise<FamilyTelegramView> {
   const { results } = await db.prepare('SELECT id FROM users ORDER BY id').all<{ id: number }>()
@@ -34,18 +34,18 @@ export async function saveTelegramPreferences(db: Database, id: number, body: un
     // only the Telegram mode signs in through Telegram: in the provider mode this switch takes nobody's way in
     if (mode === 'telegram' && !next.signIn && !await db.prepare('SELECT 1 FROM users WHERE id != ? AND can_manage = 1 AND telegram_id IS NOT NULL AND telegram_sign_in = 1').bind(id).first()) throw new InputError('last_manager', 409)
     const ts = new Date().toISOString()
-    const columns = (await tableColumns(db, 'users')).filter(c => ['telegram_sign_in', 'telegram_reminders', 'telegram_proposals', 'telegram_conversation'].includes(c.name))
-    const previous = { telegram_sign_in: +before.signIn, telegram_reminders: +before.reminders, telegram_proposals: +before.proposals, telegram_conversation: +before.conversation }
-    return { statements: [db.prepare('UPDATE users SET telegram_linked_at = CASE WHEN telegram_sign_in != ? THEN ? ELSE telegram_linked_at END, telegram_sign_in = ?, telegram_reminders = ?, telegram_proposals = ?, telegram_conversation = ? WHERE id = ?').bind(+next.signIn, ts, +next.signIn, +next.reminders, +next.proposals, +next.conversation, id), logStatement(db, actor, { table: 'users', rowid: id, op: 'update', before: previous, afterColumns: columns, ts })], result: next }
+    const columns = (await tableColumns(db, 'users')).filter(c => ['telegram_sign_in', 'telegram_reminders', 'telegram_conversation'].includes(c.name))
+    const previous = { telegram_sign_in: +before.signIn, telegram_reminders: +before.reminders, telegram_conversation: +before.conversation }
+    return { statements: [db.prepare('UPDATE users SET telegram_linked_at = CASE WHEN telegram_sign_in != ? THEN ? ELSE telegram_linked_at END, telegram_sign_in = ?, telegram_reminders = ?, telegram_conversation = ? WHERE id = ?').bind(+next.signIn, ts, +next.signIn, +next.reminders, +next.conversation, id), logStatement(db, actor, { table: 'users', rowid: id, op: 'update', before: previous, afterColumns: columns, ts })], result: next }
   })
 }
 export async function saveTelegramGroup(db: Database, chatId: string, body: unknown): Promise<FamilyTelegramGroup> {
   return commitMutation(db, async () => {
     const group = (await telegramGroups(db)).find(g => g.chatId === chatId)
     if (!group) throw new InputError('not_found', 404)
-    const next = preferences({ reminders: group.reminders, proposals: group.proposals, conversation: group.conversation }, body)
+    const next = preferences({ reminders: group.reminders, conversation: group.conversation }, body)
     return {
-      statements: [db.prepare('UPDATE family_telegram_groups SET reminders = ?, proposal_cursor = CASE WHEN proposals = 0 AND ? = 1 THEN (SELECT COALESCE(MAX(id), 0) FROM change_log) ELSE proposal_cursor END, proposals = ?, conversation = ? WHERE chat_id = ?').bind(+next.reminders, +next.proposals, +next.proposals, +next.conversation, chatId)],
+      statements: [db.prepare('UPDATE family_telegram_groups SET reminders = ?, conversation = ? WHERE chat_id = ?').bind(+next.reminders, +next.conversation, chatId)],
       result: { ...group, ...next },
     }
   })

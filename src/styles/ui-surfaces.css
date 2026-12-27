@@ -6,7 +6,6 @@
 
 .card.card--plain { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 
-.btn.btn--muted { background: var(--track); color: var(--text-1); border-color: var(--rule); }
 
 .notice--subtle { background: var(--track); color: var(--text-2); }
 

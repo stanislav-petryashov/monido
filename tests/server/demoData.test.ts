@@ -15,7 +15,7 @@ import { heldBody } from '../helpers/heldBody'
 const PASSWORD = 'a long family password'
 const NEW_PASSWORD = 'another long password'
 const TOKEN = '123456:AAbb_cc-DD'
-const FAMILY_ACTOR: Actor = { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null }
+const FAMILY_ACTOR: Actor = { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null }
 
 /** The ordinary tables of the live database, SQLite's own left out. */
 const rows = (db: TestDb, table: string) => db.sqlite.prepare(`SELECT rowid AS _rowid, * FROM "${table}" ORDER BY rowid`).all()

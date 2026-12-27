@@ -287,7 +287,7 @@ describe('DangerZone: Load test data', () => {
 
   it('none mode remains available when the auth mode is locked', async () => {
     stubDemo({ view: authSettingsView({ mode: 'none', locked: true }) })
-    setAuth({ mode: 'none', me: { name: 'Artyom', rights: { edit: true, vote: true, manage: true } } })
+    setAuth({ mode: 'none', me: { name: 'Artyom', rights: { edit: true, manage: true } } })
     renderAdmin(<DangerZone />)
     openZone()
     await waitFor(() => expect(loadButton()).toBeEnabled())
@@ -300,7 +300,7 @@ describe('DangerZone without manage', () => {
 
   it('is not shown to an editor', () => {
     const fetchMock = stubApi()
-    setAuth({ me: { name: 'Robin', rights: { edit: true, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: true, manage: false } } })
     renderAdmin(<DangerZone />)
     openZone()
     expect(screen.queryByRole('button', { name: 'Delete all family data' })).not.toBeInTheDocument()

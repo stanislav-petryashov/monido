@@ -537,7 +537,7 @@ describe('writeFamily', () => {
     expect(db.sqlite.prepare("SELECT value FROM app_settings WHERE key = 'setup_state'").get()).toEqual({ value: 'done' })
   })
 
-  it('clears the advisor council and keeps its settings', () => {
+  it('clears the stored proposals of the removed family voting', () => {
     const { db } = migratedFile()
     db.sqlite.exec(`UPDATE advisor_settings SET decide_days = 7, remind_days = NULL;
       INSERT INTO proposals (type, author_id, status, created_at, deadline_at) VALUES ('credit', 1, 'open', 't', 't');

@@ -629,7 +629,7 @@ describe('the family as the connection (family-password sign-in)', () => {
     return { db, app, auth }
   }
   const view = async (app: Pick<Hono, 'request'>, cookie: string) => (await app.request('/api/advisor/connector', { headers: { Cookie: cookie } })).json() as Promise<ConnectorView>
-  const FAMILY_ACTOR = { name: 'family', source: 'admin' as const, rights: { edit: true, vote: true, manage: true }, userId: null }
+  const FAMILY_ACTOR = { name: 'family', source: 'admin' as const, rights: { edit: true, manage: true }, userId: null }
 
   it('the family signs in with the password and approves; the screen names no member', async () => {
     const { app, auth } = familySetup()
@@ -691,7 +691,7 @@ describe('the family as the connection (family-password sign-in)', () => {
 })
 
 describe('a sign-in switch ends the Telegram connections', () => {
-  const MANAGER = { name: 'Anna', source: 'admin' as const, rights: { edit: true, vote: true, manage: true }, userId: null }
+  const MANAGER = { name: 'Anna', source: 'admin' as const, rights: { edit: true, manage: true }, userId: null }
   function telegramSetup() {
     const db = createTestDb()
     const config = testConfig(TELEGRAM, 'test-secret')
@@ -727,7 +727,7 @@ describe('a sign-in switch ends the Telegram connections', () => {
 })
 
 describe('the switch listener on the real sign-in runtime', () => {
-  const ADMIN = { name: 'admin', source: 'config' as const, rights: { edit: false, vote: false, manage: false }, userId: null }
+  const ADMIN = { name: 'admin', source: 'config' as const, rights: { edit: false, manage: false }, userId: null }
   const settle = () => new Promise(resolve => setTimeout(resolve, 20))
   const liveOf = (db: ReturnType<typeof createTestDb>, userId: number) => (db.sqlite.prepare('SELECT COUNT(*) AS n FROM oauth_tokens WHERE user_id = ? AND revoked_at IS NULL').get(userId) as { n: number }).n
   async function personToken(db: ReturnType<typeof createTestDb>, userId: number, telegramId: string) {
@@ -758,7 +758,7 @@ describe('the switch listener on the real sign-in runtime', () => {
     expect(auth.mode()).toBe('password')
     createApp({ db, config, auth, bot: BOT, ratesOnline: false })
     await personToken(db, ivan, '300')
-    await auth.setPassword('a new fallback password', { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+    await auth.setPassword('a new fallback password', { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null })
     await settle()
     expect(liveOf(db, ivan)).toBe(2)
   })
@@ -767,7 +767,7 @@ describe('the switch listener on the real sign-in runtime', () => {
 describe('the provider mode', () => {
   const OIDC_ENV = { APP_URL, OIDC_ISSUER: 'https://idp.test/', OIDC_CLIENT_ID: 'monido', OIDC_CLIENT_SECRET: 's' }
   const settle = () => new Promise(resolve => setTimeout(resolve, 20))
-  const MANAGER = { name: 'Anna', source: 'admin' as const, rights: { edit: true, vote: true, manage: true }, userId: null }
+  const MANAGER = { name: 'Anna', source: 'admin' as const, rights: { edit: true, manage: true }, userId: null }
   /** Anna, a manager bound to the provider long ago */
   const bindAnna = (db: ReturnType<typeof createTestDb>) => {
     const anna = addUser(db, 'Anna', { manage: true })

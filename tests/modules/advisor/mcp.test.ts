@@ -17,7 +17,6 @@ import { getMonthCloseState, saveDraft } from '../../../src/server/monthClose'
 import { writeFamily } from '../../../src/server/demo/writeFamily'
 import { createTestDb, testConfig, type TestDb } from '../../helpers/db'
 import { authFor, fakeAuthRuntime } from '../../helpers/auth'
-import { FAMILY_PASSWORD, familyCookie, userCookie } from '../../helpers/session'
 
 const APP_URL = 'https://family.test'
 const MCP_URL = `${APP_URL}/mcp`
@@ -86,23 +85,19 @@ describe('the MCP endpoint', () => {
     expect(client.getServerVersion()).toMatchObject({ name: 'monido' })
   })
 
-  it('tools/list lists the twenty-one advisor tools with their schemas and readOnlyHint', async () => {
+  it('tools/list lists the fifteen advisor tools with their schemas and readOnlyHint', async () => {
     const { db, app } = setup()
     const client = await connect(app, await tokenFor(db, 'Ryan'))
     const { tools } = await client.listTools()
     expect(tools.map(t => t.name)).toEqual(ADVISOR_TOOLS.map(t => t.name))
-    expect(tools).toHaveLength(21)
+    expect(tools).toHaveLength(15)
     for (const tool of ADVISOR_TOOLS) {
       const listed = tools.find(t => t.name === tool.name)!
       expect(listed.description).toBe(tool.description)
       expect(listed.inputSchema).toEqual(tool.inputSchema)
       expect(listed.annotations?.readOnlyHint).toBe(toolInfo(tool).readOnly)
     }
-    // the proposal writes ask before they run; the proposal reads do not
     const hint = (name: string) => tools.find(t => t.name === name)?.annotations?.readOnlyHint
-    expect(['propose_to_family', 'revise_proposal', 'withdraw_proposal'].map(hint)).toEqual([false, false, false])
-    // the preview writes nothing: it runs without asking
-    expect(['get_proposal', 'list_proposals', 'preview_proposal'].map(hint)).toEqual([true, true, true])
     // the month-draft read and the statement preview write nothing; the statement commit asks first
     expect(['get_month_draft', 'preview_statement', 'commit_statement', 'close_month'].map(hint)).toEqual([true, true, false, false])
   })
@@ -306,26 +301,9 @@ describe('the sign-in mode switched at runtime', () => {
     }
     expect(await call('add_spending_category', { name: 'Gym', kind: 'optional' })).toMatchObject({ category: { name: 'Gym' } })
     expect(db.sqlite.prepare('SELECT actor, source FROM change_log ORDER BY id DESC LIMIT 1').get()).toEqual({ actor: 'family', source: 'mcp' })
-    // proposals need a person: the family has no vote right
-    expect(await call('propose_to_family', { draftId: 'x' })).toMatchObject({ error: { code: expect.any(String) } })
     // a password change (a new generation) ends it
-    await auth.setPassword('another password 123', { name: 'family', source: 'admin', rights: { edit: true, vote: true, manage: true }, userId: null })
+    await auth.setPassword('another password 123', { name: 'family', source: 'admin', rights: { edit: true, manage: true }, userId: null })
     expect((await app.request('/mcp', initialize({ Authorization: `Bearer ${access_token}` }))).status).toBe(401)
-  })
-
-  it('councilAvailable reads the live mode through the api context', async () => {
-    const db = createTestDb()
-    writeFamily(db.sqlite, buildFamily({ today: isoDate(new Date()) }))
-    db.sqlite.exec(`UPDATE users SET telegram_id = '101' WHERE member = 'Ryan'`)
-    const auth = fakeAuthRuntime({ mode: 'password', botToken: '123:token', sessionSecret: 'test-secret', password: FAMILY_PASSWORD })
-    const app = createApp({ db, config: testConfig({ password: FAMILY_PASSWORD }, 'test-secret'), auth, ratesOnline: false })
-    const available = async (Cookie: string) => ((await (await app.request('/api/advisor/proposals', { headers: { Cookie } })).json()) as { available: boolean }).available
-    const ryan = (db.sqlite.prepare("SELECT id FROM users WHERE member = 'Ryan'").get() as { id: number }).id
-    expect(await available(await familyCookie(auth))).toBe(false)
-    auth.set({ mode: 'telegram' })
-    expect(await available(await userCookie(auth, ryan))).toBe(true)
-    auth.set({ mode: 'password' })
-    expect(await available(await familyCookie(auth))).toBe(false)
   })
 })
 
@@ -385,12 +363,12 @@ describe('the statement and loan tools through MCP', () => {
 })
 
 describe('advisorMcpServer', () => {
-  const RYAN = { name: 'Ryan', source: 'mcp' as const, rights: { edit: true, vote: true, manage: true }, userId: 1 }
-  async function connect(onWrite?: (tool: string) => void) {
+  const RYAN = { name: 'Ryan', source: 'mcp' as const, rights: { edit: true, manage: true }, userId: 1 }
+  async function connect() {
     const { db } = setup()
-    const factory = vi.fn(async (): Promise<ToolContext> => ({ db, actor: RYAN, download: false, now: new Date(), env: {}, authMode: 'none', signInLink: null }))
+    const factory = vi.fn(async (): Promise<ToolContext> => ({ db, actor: RYAN, download: false, now: new Date() }))
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
-    await advisorMcpServer(factory, 'test', onWrite).connect(serverSide)
+    await advisorMcpServer(factory, 'test').connect(serverSide)
     const client = new Client({ name: 'test', version: '0' })
     await client.connect(clientSide)
     clients.push(client)
@@ -402,17 +380,5 @@ describe('advisorMcpServer', () => {
     await client.callTool({ name: 'get_family_overview', arguments: {} })
     await client.callTool({ name: 'get_family_overview', arguments: {} })
     expect(factory).toHaveBeenCalledTimes(2)
-  })
-
-  it('reports successful writes only', async () => {
-    const onWrite = vi.fn()
-    const { client } = await connect(onWrite)
-    await client.callTool({ name: 'get_family_overview', arguments: {} })
-    const refused = await client.callTool({ name: 'add_spending_category', arguments: {} }) as ToolAnswer
-    expect(refused.isError).toBe(true)
-    expect(onWrite).not.toHaveBeenCalled()
-    const added = await client.callTool({ name: 'add_spending_category', arguments: { name: 'Gym', kind: 'optional' } }) as ToolAnswer
-    expect(added.isError).toBeUndefined()
-    expect(onWrite).toHaveBeenCalledExactlyOnceWith('add_spending_category')
   })
 })

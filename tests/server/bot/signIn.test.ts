@@ -203,11 +203,11 @@ describe('signing in through the bot', () => {
 describe('the bot texts', () => {
   it('rightsLines says what the person can and cannot do', async () => {
     const { t } = await familyT(createTestDb())
-    expect(rightsLines(t, { edit: true, vote: false, manage: false })).toBe(
+    expect(rightsLines(t, { edit: true, manage: false })).toBe(
       `${t('bot.rights.can', { list: [t('bot.rights.view'), t('bot.rights.edit')].join(', ') })}\n` +
-      t('bot.rights.cannot', { list: [t('bot.rights.vote'), t('bot.rights.manage')].join(', ') }),
+      t('bot.rights.cannot', { list: t('bot.rights.manage') }),
     )
-    expect(rightsLines(t, { edit: true, vote: true, manage: true }))
-      .toBe(t('bot.rights.can', { list: ['view', 'edit', 'vote', 'manage'].map(r => t(`bot.rights.${r}`)).join(', ') }))
+    expect(rightsLines(t, { edit: true, manage: true }))
+      .toBe(t('bot.rights.can', { list: ['view', 'edit', 'manage'].map(r => t(`bot.rights.${r}`)).join(', ') }))
   })
 })

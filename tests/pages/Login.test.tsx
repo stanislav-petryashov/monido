@@ -300,7 +300,7 @@ describe('Login outside the demo', () => {
 })
 
 describe('Login in telegram mode', () => {
-  const me = { name: 'Anna', rights: { edit: true, vote: true, manage: false } }
+  const me = { name: 'Anna', rights: { edit: true, manage: false } }
   const LINK = 'https://t.me/family_bot?start=login_abc'
   let status: string
   let open: ReturnType<typeof vi.fn>

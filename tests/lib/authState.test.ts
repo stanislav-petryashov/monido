@@ -145,7 +145,7 @@ describe('the family language', () => {
 
 describe('authState with users', () => {
   it('/api/auth fills me', async () => {
-    const me = { name: 'Anna', rights: { edit: true, vote: true, manage: false } }
+    const me = { name: 'Anna', rights: { edit: true, manage: false } }
     vi.stubGlobal('fetch', vi.fn(async () => json({ mode: 'telegram', authenticated: true, me })))
     const { result } = renderHook(() => useAuth())
     await act(() => loadAuth())
@@ -164,7 +164,7 @@ describe('authState with users', () => {
   })
 
   it('polling reports waiting and expired, and on done signs in with the person', async () => {
-    const me = { name: 'Anna', rights: { edit: true, vote: true, manage: false } }
+    const me = { name: 'Anna', rights: { edit: true, manage: false } }
     let status = 'waiting'
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (url === '/api/auth'
       ? json(status === 'done' ? { mode: 'telegram', authenticated: true, me } : { mode: 'telegram', authenticated: false })
@@ -180,7 +180,7 @@ describe('authState with users', () => {
   })
 
   it('a done whose follow-up read failed is still done on the next look, which the server calls expired', async () => {
-    const me = { name: 'Anna', rights: { edit: true, vote: true, manage: false } }
+    const me = { name: 'Anna', rights: { edit: true, manage: false } }
     let status = 'done'
     let authUp = false
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
@@ -199,8 +199,8 @@ describe('authState with users', () => {
   })
 
   it('a 403 for a missing right reads the person\'s rights again', async () => {
-    const before = { name: 'Anna', rights: { edit: true, vote: true, manage: true } }
-    const after = { name: 'Anna', rights: { edit: true, vote: true, manage: false } }
+    const before = { name: 'Anna', rights: { edit: true, manage: true } }
+    const after = { name: 'Anna', rights: { edit: true, manage: false } }
     setAuth({ mode: 'telegram', authenticated: true, me: before })
     const fetchMock = vi.fn(async (url: string) => (url === '/api/auth'
       ? json({ mode: 'telegram', authenticated: true, me: after })
@@ -229,7 +229,7 @@ describe('a sign-in takes the setup state', () => {
   })
 
   it('a Telegram sign-in keeps setup pending', async () => {
-    const me = { name: 'Anna', rights: { edit: true, vote: true, manage: true } }
+    const me = { name: 'Anna', rights: { edit: true, manage: true } }
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (url === '/api/auth'
       ? json({ mode: 'telegram', authenticated: true, me, setup: 'pending' })
       : json({ status: 'done' }))))

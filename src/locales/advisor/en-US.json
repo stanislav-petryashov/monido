@@ -54,7 +54,7 @@
         "teamHelp": "For Team and Enterprise, the workspace owner adds the connector first. Each member then grants access separately.",
         "helpLink": "Claude connection guide",
         "successFamily": "Claude is connected for the family",
-        "successFamilyHint": "Claude enters data as the family: statements, loans and spending. Proposals need Telegram sign-in. Enable Monido in the connectors for your chat and ask your first question.",
+        "successFamilyHint": "Claude enters data as the family: statements, loans and spending. Enable Monido in the connectors for your chat and ask your first question.",
         "grantedFamily_one": "Connected for the family, {{count}} app, last approved {{date}}",
         "grantedFamily_other": "Connected for the family, {{count}} apps, last approved {{date}}",
         "anotherApp": "Connect another app",
@@ -76,13 +76,12 @@
         "can": {
           "1": "Read the family’s key numbers: net worth, savings, loans, goals.",
           "2": "Weigh a purchase, a loan or a goal and suggest alternatives.",
-          "3": "Sort a bank statement into spending categories, if you may edit data.",
-          "4": "Send one chosen scenario to the family for approval in Telegram, if you have the vote right; the results are under Proposals on this page."
+          "3": "Sort a bank statement into spending categories, if you may edit data."
         },
         "cannotTitle": "What it cannot do",
         "cannot": {
           "1": "Move money or see your bank accounts.",
-          "2": "Change anything except spending by category and the proposals it sends.",
+          "2": "Change anything except what you confirm: statements, new loans, spending by category and closing a month.",
           "3": "Do more than your rights allow."
         },
         "rulesTitle": "The rules it follows",
@@ -104,280 +103,13 @@
         "unnamed": "Unnamed app",
         "sendsTo": "Sends the answer to",
         "check": "Continue only if you just started this in Claude. Any app can pick any name.",
-        "grants": "Claude will read the family’s numbers and, if you may edit data, save spending by category as {{member}}. You can disconnect under Advisor → Ask Claude.",
+        "grants": "Claude will read the family’s numbers and, if you may edit data, save spending by category as {{member}}. You can disconnect under Advisor.",
         "allow": "Allow",
         "deny": "Deny",
-        "back": "Open Advisor → Ask Claude",
+        "back": "Open Advisor",
         "failed": "Could not send your answer",
         "titleFamily": "Allow Claude to act as the family?",
-        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans and spending. Proposals need Telegram sign-in. You can disconnect under Advisor → Ask Claude."
-      },
-      "bot": {
-        "card": {
-          "title": "{{author}} proposes: {{title}}",
-          "updated": "{{author}} updated the proposal (version {{number}}): {{title}}",
-          "changedSince": "Compared with version {{number}}:",
-          "commentPrompt": "You answered {{vote}}. Add a comment for {{author}}: write one message.",
-          "was": "{{field}}: {{before}} → {{after}}",
-          "assessment": "Claude’s assessment: {{risk}}. {{reason}}",
-          "recommends": "Suggests: {{alternative}}",
-          "decideBy": "decide by {{date}}",
-          "revising": "Back with {{author}} for revision",
-          "replaced": "Replaced by version {{number}}",
-          "final": {
-            "accepted": "Decided ✓",
-            "withdrawn": "Withdrawn by the author",
-            "expired": "Expired with no decision"
-          },
-          "someone": "Someone"
-        },
-        "vote": {
-          "agree": "Agree",
-          "against": "Against"
-        },
-        "button": {
-          "agree": "Agree",
-          "against": "Against",
-          "details": "Details on the site",
-          "noComment": "No comment",
-          "cancel": "Cancel vote",
-          "change": "Change vote to Against",
-          "withdraw": "Withdraw"
-        },
-        "numbers": {
-          "payment": "Monthly payment: {{amount}}",
-          "debtShare": "Loan payments of income: {{now}} → {{after}} (norm under {{norm}}%)",
-          "left": "Left for living after mandatory spending and loans: {{now}} → {{after}} a month",
-          "fund": "Emergency fund: {{now}} → {{after}} months",
-          "goals": "Goals that move: {{list}}",
-          "noGoalMoves": "No goal moves",
-          "goalLater_one": "{{name}} +{{months}} mo",
-          "goalLater_other": "{{name}} +{{months}} mo",
-          "goalEarlier_one": "{{name}} −{{months}} mo",
-          "goalEarlier_other": "{{name}} −{{months}} mo",
-          "goalOut": "{{name}} out of reach",
-          "goalBy": "{{name}} by {{month, month}}"
-        },
-        "goal": {
-          "onTrack": "{{name}}: {{by}}",
-          "late": "{{name}}: {{by}} instead of {{asked}}",
-          "unreachable": "{{name}}: not reachable with today’s savings",
-          "amount": "{{text}}, {{amount}} a month",
-          "from": "{{text}}; the money goes to it from {{from}}, {{amount}} a month",
-          "purchase": "The purchase"
-        },
-        "risk": {
-          "ok": "low risk",
-          "caution": "moderate risk",
-          "risky": "high risk"
-        },
-        "alternative": {
-          "smaller": "borrow less, {{amount}}",
-          "save_up": "save up {{by}}",
-          "longer_term": "a longer term, {{term}}",
-          "bigger_down_payment": "a bigger down payment, {{down}}",
-          "later_date": "a later date, {{month}}",
-          "earlier_date": "an earlier date, {{month}}",
-          "withNumbers": "{{alternative}} ({{numbers}})",
-          "share": "loan payments {{share}} of income",
-          "fund": "emergency fund {{fund}} months",
-          "monthly": "{{amount}} a month",
-          "from": "the money goes to it from {{from}}, {{amount}} a month"
-        },
-        "field": {
-          "kind": "Plan",
-          "amount": "Amount",
-          "currency": "Currency",
-          "termMonths": "Term",
-          "ratePct": "Rate",
-          "downPayment": "Down payment",
-          "loanType": "Loan type",
-          "targetMonth": "Save by",
-          "targetDate": "Goal date",
-          "name": "Name",
-          "goalId": "Money from a goal",
-          "payment": "Monthly payment",
-          "debtPaymentPct": "Loan payments of income",
-          "leftForLiving": "Left for living",
-          "emergencyMonths": "Emergency fund",
-          "savingsPerMonth": "Savings a month"
-        },
-        "value": {
-          "months_one": "{{n}} mo",
-          "months_other": "{{n}} mo",
-          "date": "{{day}}, {{year}}",
-          "byMonth": {
-            "1": "by January",
-            "2": "by February",
-            "3": "by March",
-            "4": "by April",
-            "5": "by May",
-            "6": "by June",
-            "7": "by July",
-            "8": "by August",
-            "9": "by September",
-            "10": "by October",
-            "11": "by November",
-            "12": "by December"
-          },
-          "yes": "yes",
-          "kind": {
-            "buy_now": "own money",
-            "credit": "on credit",
-            "save_up": "save up",
-            "goal": "a new goal"
-          },
-          "loanType": {
-            "consumer": "consumer",
-            "mortgage": "mortgage"
-          }
-        },
-        "status": {
-          "title": "Your proposal: {{title}}",
-          "sent": "Your proposal: {{title}}, sent to {{list}}, decide by {{date}}",
-          "revising": "The proposal is back with you. To recalculate, tell Claude: “revise the proposal about {{title}}”; it will see the comment.",
-          "final": {
-            "accepted": "Your proposal “{{title}}” is accepted",
-            "withdrawn": "You withdrew the proposal “{{title}}”",
-            "expired": "Your proposal “{{title}}” expired with no decision"
-          }
-        },
-        "notice": {
-          "against": "{{member}} is against: “{{comment}}”",
-          "againstNoComment": "{{member}} is against, without a comment.",
-          "accepted": "Decided ✓ {{title}}, agreed: {{list}}",
-          "comment": "{{member}}: “{{comment}}”",
-          "withdrawn": "{{author}} withdrew the proposal “{{title}}”",
-          "expired": "The proposal “{{title}}” expired with no decision",
-          "reminder": "{{author}}’s proposal “{{title}}” waits for your vote until {{date}}",
-          "reminderAuthor": "Your proposal “{{title}}” waits for your revision until {{date}}; after that it expires."
-        },
-        "answer": {
-          "commentAsk": "Add a comment in one message, or press No comment",
-          "recorded": "Your vote is counted",
-          "unchanged": "Nothing changed: your vote stays as it was",
-          "replaced": "Replaced by version {{number}}",
-          "closed": {
-            "revising": "Voting has stopped: the proposal is back with its author",
-            "accepted": "The proposal is already decided",
-            "withdrawn": "The author withdrew the proposal",
-            "expired": "The proposal expired with no decision"
-          },
-          "notVoter": "You do not vote on this proposal",
-          "cancelled": "Vote cancelled",
-          "nothingToCancel": "There is no vote to cancel",
-          "withdrawn": "Proposal withdrawn",
-          "notAuthor": "Only the author can withdraw the proposal",
-          "gone": "This proposal no longer exists",
-          "failed": "Could not do that. Try again in a minute"
-        },
-        "commentSaved": "Comment on “{{title}}” saved for {{author}}",
-        "lateComment": "Your vote was recorded without a comment (the {{minutes}} minutes passed). Add it on the site: {{url}}",
-        "lateCommentNoLink": "Your vote was recorded without a comment (the {{minutes}} minutes passed). Add it on the site, on the Advisor page.",
-        "lateCommentRevising": "Your vote was recorded without a comment (the {{minutes}} minutes passed); the proposal is back with {{author}} for revision",
-        "lateCommentClosed": "Your vote was recorded without a comment (the {{minutes}} minutes passed); the proposal is already {{status}}",
-        "lateStatus": {
-          "accepted": "accepted",
-          "withdrawn": "withdrawn",
-          "expired": "expired",
-          "replaced": "replaced by version {{number}}",
-          "gone": "deleted"
-        }
-      },
-      "proposals": {
-        "details": "Reasoning and details",
-        "title": "Proposals",
-        "text": "Family proposals from chats with Claude. Vote here or in Telegram.",
-        "unavailable": "Proposals to the family work with sign-in through Telegram.",
-        "none": "No open proposals. A family member sends one from their Claude chat.",
-        "status": {
-          "open": "Waiting for votes",
-          "revising": "Back for revision",
-          "accepted": "Accepted",
-          "withdrawn": "Withdrawn",
-          "expired": "Expired"
-        },
-        "version": "Version {{number}}",
-        "from": "From {{author}}, {{date}}",
-        "numbers": "Consequences of the decision",
-        "indicator": "Indicator",
-        "now": "Now",
-        "after": "After",
-        "responded": "Answered {{answered}} of {{total}}",
-        "norm": "norm under {{norm}}",
-        "goals": "Goals that move",
-        "goalBy": "{{name}} reached {{inMonth}} {{year}}",
-        "votes": "Votes",
-        "quote": "“{{comment}}”",
-        "mark": {
-          "agree": "agrees",
-          "against": "is against",
-          "waiting": "has not voted",
-          "pending": "not counted yet"
-        },
-        "when": {
-          "open": "Decide by {{date}}",
-          "revising": "Waiting for a new version until {{date}}, then it expires",
-          "accepted": "Accepted {{date}}",
-          "withdrawn": "Withdrawn {{date}}",
-          "expired": "Expired {{date}}"
-        },
-        "addComment": "Add a comment",
-        "agreeTitle": "Agree with “{{title}}”",
-        "againstTitle": "Vote against “{{title}}”",
-        "agreeText": "Your vote counts at once. {{author}} and the family see your comment.",
-        "againstText": "The proposal goes back to {{author}} for revision, and nobody can vote on this version any more. Say why in a comment.",
-        "comment": "Comment (optional)",
-        "commentTitle": "Comment on “{{title}}”",
-        "commentText": "{{author}} and the whole family will see the comment alongside your “Support” vote.",
-        "commentField": "Comment",
-        "saveComment": "Save comment",
-        "needComment": "Write the comment first",
-        "withdrawTitle": "Withdraw “{{title}}”?",
-        "withdrawText": "Voting stops and everyone who votes on it is told. This cannot be undone.",
-        "voteFailed": "Could not record the vote",
-        "commentFailed": "Could not save the comment",
-        "withdrawFailed": "Could not withdraw the proposal",
-        "linkFailed": "The goal is created, but could not be linked to the proposal",
-        "settingsSaved": "Proposal settings saved",
-        "settingsFailed": "Could not save the proposal settings",
-        "createGoal": "Create goal",
-        "goalLink": "Open the goal",
-        "goalPending": "The goal is not created yet",
-        "goalDeleted": "The goal made from this proposal was deleted",
-        "earlierShow": "Show earlier versions",
-        "earlierHide": "Hide earlier versions"
-      },
-      "history": {
-        "title": "History",
-        "text": "Accepted, withdrawn and expired proposals. Newest first.",
-        "none": "No decided proposals yet.",
-        "by": "{{author}}, {{when}}",
-        "agreed": "agreed: {{list}}"
-      },
-      "goal": {
-        "title": "Create a goal",
-        "text": "Filled from the accepted proposal. Choose “Create” to save the goal.",
-        "name": "Name",
-        "target": "Amount",
-        "month": "Target month",
-        "create": "Create",
-        "created": "Goal created",
-        "failed": "Could not create the goal",
-        "needName": "Give the goal a name",
-        "needAmount": "Enter an amount above zero",
-        "needMonth": "Enter the target month"
-      },
-      "settings": {
-        "title": "Proposal settings",
-        "text": "How long the family has to decide, and when the bot reminds those who have not voted.",
-        "summary": "Decision window: {{days}} days; reminder: {{remind}} days before",
-        "summaryOff": "Decision window: {{days}} days; no reminder",
-        "decideDays": "Days to decide",
-        "decideHint": "From 1 to 60; each new version starts the count again",
-        "remind": "Remind before the deadline",
-        "remindDays": "Days before the deadline",
-        "remindHint": "Fewer than the days to decide"
+        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans and spending. You can disconnect under Advisor."
       },
       "manual": {
         "title": "Copy a question with your data",

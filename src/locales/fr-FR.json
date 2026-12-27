@@ -117,14 +117,12 @@
       "cannot": "Vous ne pouvez pas : {{list}}.",
       "view": "consulter",
       "edit": "saisir des données",
-      "vote": "voter",
       "manage": "gérer les utilisateurs et les paramètres"
     }
   },
   "rights": {
     "view": "consulter",
     "edit": "saisir des données",
-    "vote": "voter",
     "manage": "gérer les utilisateurs et les paramètres"
   },
   "demo": {
@@ -575,7 +573,6 @@
     "proof_not_manager": "{{member}} ne peut pas gérer les utilisateurs et les paramètres",
     "no_right_edit": "Vous ne pouvez pas saisir de données : demandez ce droit à un membre de la famille qui gère les utilisateurs",
     "no_right_manage": "Vous ne pouvez pas gérer les paramètres et les utilisateurs de la famille : demandez ce droit à un membre de la famille qui gère les utilisateurs",
-    "no_right_vote": "Vous ne pouvez pas voter : demandez ce droit à un membre de la famille qui gère les utilisateurs",
     "bot_not_configured": "Le bot Telegram n’est pas encore prêt. Réessayez dans une minute",
     "demo_expired": "Votre session de démo est terminée",
     "demo_full": "La base de données de la démo est pleine. Recommencez pour la réinitialiser",
@@ -653,24 +650,9 @@
     "advisor": {
       "request_expired": "Cette demande de connexion a expiré ou a déjà reçu une réponse. Recommencez la connexion dans Claude",
       "request_elsewhere": "Cette connexion a été lancée dans un autre navigateur. Recommencez la connexion dans Claude, dans ce navigateur",
-      "connector_unavailable": "Claude ne peut pas encore se connecter à ce serveur : voyez ce qui manque dans Conseiller → Demander à Claude",
       "invalid_request": "La demande de connexion de Claude est incomplète. Recommencez la connexion dans Claude",
       "unknown_client": "Ce serveur ne connaît pas l’application qui demande à se connecter. Recommencez la connexion dans Claude",
       "invalid_redirect_uri": "L’application qui demande à se connecter veut recevoir sa réponse à une adresse qu’elle n’a pas enregistrée. Rien n’a été envoyé",
-      "council_unavailable": "Les propositions ne fonctionnent que si la famille se connecte avec Telegram",
-      "not_a_voter": "Seuls les membres ayant le droit de vote et un compte Telegram lié votent sur les propositions",
-      "not_author": "Seul l’auteur de la proposition peut faire cela",
-      "not_revising": "La proposition n’attend pas de nouvelle version",
-      "proposal_closed": "La proposition est déjà décidée ou close",
-      "too_many_open": "Vous avez déjà {{max}} propositions en attente de la famille. Attendez une décision ou retirez-en une d’abord",
-      "proposal_not_found": "La proposition est introuvable",
-      "cannot_link_goal": "Seule une proposition acceptée d’épargne ou de nouvel objectif peut être liée à un objectif",
-      "goal_linked": "La proposition est déjà liée à un objectif",
-      "remind_after_deadline": "Le rappel doit précéder l’échéance",
-      "proposal_replaced": "La proposition a été remplacée par la version {{number}}",
-      "version_changed": "La proposition a changé pendant votre lecture : la version {{number}} est désormais en vigueur. Lisez-la et répondez à nouveau",
-      "nothing_to_comment": "Seul votre vote « Pour » comptabilisé peut recevoir un commentaire",
-      "draft_not_found": "La proposition préparée est introuvable : elle a expiré, a déjà été envoyée ou est de l’autre type. Préparez à nouveau l’aperçu",
       "draft_stale": "Les chiffres de la famille ont changé depuis l’aperçu. Préparez à nouveau l’aperçu",
       "month_conflict": "Un mois ne peut pas être clôturé deux fois : il a été clôturé entre-temps. Relisez le brouillon",
       "unknown_account": "Le compte ne figure pas dans le brouillon du mois. Vérifiez son nom et son titulaire, ou ajoutez-le comme nouveau compte",
@@ -683,7 +665,6 @@
       "no_previous_balance": "Il n’y a pas de solde du mois précédent à reporter, ou le compte est déjà rempli pour ce mois",
       "invalid_name": "Le texte de {{field}} doit comporter de 1 à 60 caractères, sans caractères de contrôle ni de mise en forme",
       "use_statement_tools": "Le mois {{month}} est encore ouvert : enregistrez son relevé avec preview_statement et commit_statement, pas avec les outils de catégories",
-      "preview_required": "Préparez d’abord la proposition avec un aperçu, puis envoyez-la",
       "repay_nothing_ahead": "« {{name}} » n’a plus rien à rembourser par anticipation à cette date : il sera remboursé ou il reste moins de deux mensualités"
     },
     "telegram": {
@@ -1144,13 +1125,8 @@
     },
     "advisor": {
       "title": "Conseiller",
-      "todoProposal": "Voter : {{title}}",
       "connect": {
         "title": "Connecter Claude"
-      },
-      "tabs": {
-        "proposals": "Propositions",
-        "ask": "Demander à Claude"
       }
     },
     "reminders": {
@@ -1220,7 +1196,6 @@
       },
       "bot": {
         "title": "Bot Telegram",
-        "none": "Non connecté. Le bot envoie les rappels, transmet les propositions de la famille et permet de se connecter avec Telegram.",
         "token": "Jeton du bot",
         "tokenHint": "Dans Telegram, ouvrez @BotFather, envoyez /newbot et copiez le jeton qu’il vous donne. Il est stocké sur le serveur et ne sera plus jamais affiché.",
         "check": "Vérifier et enregistrer",
@@ -1229,7 +1204,6 @@
         "replace": "Remplacer le jeton",
         "disconnect": "Déconnecter le bot",
         "disconnectTitle": "Déconnecter le bot Telegram ?",
-        "disconnectText": "Les rappels s’arrêtent, les propositions ne sont plus transmises et personne ne peut être invité dans Telegram tant qu’un bot n’est pas reconnecté.",
         "envNote": "Le jeton est défini par <code>TELEGRAM_BOT_TOKEN</code> dans le fichier <code>.env</code> du serveur. Supprimez cette ligne et redémarrez le serveur pour le gérer ici.",
         "saved": "Bot connecté : {{username}}",
         "replacedNote": "Après le remplacement du bot, chaque membre ouvre le nouveau bot dans Telegram et appuie sur Démarrer, sinon il ne peut pas lui écrire.",
@@ -1274,7 +1248,6 @@
         "title": "Revenir au mot de passe familial",
         "keep": "Garder le mot de passe enregistré",
         "set": "Définir un nouveau mot de passe",
-        "confirmText": "Tous les autres sont déconnectés et se connectent désormais avec le mot de passe. Les propositions et le connecteur de Claude sont suspendus jusqu’à la réactivation de la connexion via Telegram.",
         "done": "Tout le monde se connecte désormais avec le mot de passe familial"
       },
       "keepPassword": "Conservez le mot de passe familial"
@@ -1329,17 +1302,8 @@
     "bot": {
       "paired": "Ce groupe est connecté. Activez ses notifications ou ses commandes dans les paramètres Famille et accès.",
       "invalidPairing": "Ce code d’association est invalide ou expiré. Créez-en un nouveau dans les paramètres Famille et accès.",
-      "help": "/summary : derniers actifs, crédits et patrimoine net enregistrés. Dans les groupes, adressez les commandes à ce bot avec @ suivi de son nom d’utilisateur. Le vote et les commentaires sur les propositions sont disponibles en discussion privée lorsqu’ils sont activés.",
       "noData": "Aucun instantané du patrimoine enregistré pour l’instant.",
-      "summary": "Soldes enregistrés au {{date}} ({{currency}})\nActifs : {{assets}}\nCrédits : {{liabilities}}\nPatrimoine net : {{netWorth}}",
-      "proposal": "Proposition familiale : {{title}}\nStatut : {{status}}\n{{link}}",
-      "status": {
-        "open": "Vote ouvert",
-        "revising": "En révision",
-        "accepted": "Acceptée",
-        "withdrawn": "Retirée",
-        "expired": "Expirée"
-      }
+      "summary": "Soldes enregistrés au {{date}} ({{currency}})\nActifs : {{assets}}\nCrédits : {{liabilities}}\nPatrimoine net : {{netWorth}}"
     }
   },
   "notifications": {

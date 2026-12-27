@@ -1,7 +1,7 @@
 import type { Right } from '../domain/api'
 import { useAuth } from './authState'
 
-export const RIGHTS: readonly Right[] = ['edit', 'vote', 'manage']
+export const RIGHTS: readonly Right[] = ['edit', 'manage']
 
 /** Whether the signed-in person has the right. The family password and the demo have all of them. */
 export function useCan(right: Right): boolean {

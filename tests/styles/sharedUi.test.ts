@@ -44,7 +44,6 @@ describe('shared UI ownership', () => {
   const TABLE_FILES = [
     'src/components/finance/MonthRecapTable.tsx',
     'src/components/finance/availability/FlowBar.tsx',
-    'src/modules/advisor/ProposalCard.tsx',
     'src/modules/cashflow/BreakdownBlock.tsx',
     'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',

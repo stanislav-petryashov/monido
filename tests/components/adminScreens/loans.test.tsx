@@ -1153,7 +1153,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     })
 
     it('shows the note but no button without the edit right', async () => {
-      setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+      setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
       try {
         stubApi({ loans: [wrong], loan_early_payments: [] })
         renderPage(<DataPage screen={LoansView} />)
@@ -1164,7 +1164,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
   })
 
   it('writes nothing for a user without the edit right', async () => {
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     try {
       const fetchMock = stubApi({ loans: [done], loan_early_payments: [] })
       const client = renderLoans()
@@ -1325,7 +1325,7 @@ describe('the collateral field of the loan form', () => {
   })
 
   it('is not shown to a viewer, who has no loan form', async () => {
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     try {
       stubApi({ loans: [{ ...mortgage, secured_by: 'House' }], loan_early_payments: [], real_estate: estate })
       renderPage(<DataPage screen={LoansView} />)

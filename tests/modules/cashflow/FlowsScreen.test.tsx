@@ -646,7 +646,7 @@ describe('Breakdown screen', () => {
 
   it('a view-only user sees the data and the view-only note, without actions', async () => {
     stub()
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
@@ -666,7 +666,7 @@ describe('Breakdown screen', () => {
       items: [{ categoryId: 10, amount: 100 }], allocated: { active: 100, passive: 0, expense: 0 }, orphaned: false,
     }))
     stub({ ...base, accounts, sources: [] })
-    setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })
+    setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderAdmin(<FlowsScreen />); expandDisclosures()
     await screen.findByRole('table', { name: 'Breakdown by month' })
     expect(document.querySelectorAll('.month-ledger__entry:not(:disabled)')).toHaveLength(7)

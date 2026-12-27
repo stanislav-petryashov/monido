@@ -11,7 +11,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js'
 import { actorOfUser, FAMILY_MCP_ACTOR } from '../../server/auth'
 import type { AuthRuntime } from '../../server/authSettings'
-import { moduleEnv, type AppConfig } from '../../server/config'
+import type { AppConfig } from '../../server/config'
 import type { Database } from '../../server/db'
 import { errorJson, InputError, isFull, noteRequestError, type Actor } from '../../server/http'
 import { errorType, logEvent } from '../../server/log'
@@ -74,10 +74,9 @@ async function runTool(context: () => Promise<ToolContext>, name: string, input:
 
 /**
  * The advisor as an MCP server: its tools, the guide as instructions, one prompt. `context` is read on every tool call (a
- * stdio session lives for days: the time, the rights and the sign-in mode are the current ones); `onWrite` hears each
- * successful call of a tool that writes.
+ * stdio session lives for days: the time and the rights are the current ones).
  */
-export function advisorMcpServer(context: () => Promise<ToolContext>, version: string, onWrite?: (tool: string) => void, httpRequest?: Request): Server {
+export function advisorMcpServer(context: () => Promise<ToolContext>, version: string, httpRequest?: Request): Server {
   const server = new Server(
     { name: 'monido', version },
     { capabilities: { tools: {}, prompts: {} }, instructions: ADVISOR_GUIDE },
@@ -90,13 +89,7 @@ export function advisorMcpServer(context: () => Promise<ToolContext>, version: s
       annotations: { readOnlyHint: toolInfo(tool).readOnly },
     })),
   }))
-  server.setRequestHandler(CallToolRequestSchema, async request => {
-    const { name } = request.params
-    const result = await runTool(context, name, request.params.arguments, httpRequest)
-    const tool = findTool(name)
-    if (!result.isError && tool !== undefined && !toolInfo(tool).readOnly) onWrite?.(name)
-    return result
-  })
+  server.setRequestHandler(CallToolRequestSchema, request => runTool(context, request.params.name, request.params.arguments, httpRequest))
   server.setRequestHandler(ListPromptsRequestSchema, () => ({
     prompts: [{ name: BIG_PURCHASE_PROMPT.name, description: BIG_PURCHASE_PROMPT.description }],
   }))
@@ -123,8 +116,8 @@ export async function handleMcp(request: Request, { db, config, auth, download, 
   try {
     const actor = await bearerActor(request, db, auth, now)
     if (!actor) return noStore(unauthorized(urls.resourceMetadata))
-    const ctx: ToolContext = { db, actor, download, now, env: moduleEnv(config, auth), authMode: auth.mode(), signInLink: auth.signInLink() }
-    server = advisorMcpServer(async () => ctx, config.appVersion, undefined, request)
+    const ctx: ToolContext = { db, actor, download, now }
+    server = advisorMcpServer(async () => ctx, config.appVersion, request)
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_BODY_BYTES,
     })

@@ -3,15 +3,14 @@
 import { errorType, logEvent } from '../log'
 import type { BotStatus } from '../../domain/api'
 import type { AuthRuntime } from '../authSettings'
-import type { AppConfig } from '../config'
 import type { Database } from '../db'
 import type { LoginAttempts } from '../loginAttempts'
 import { createBotDispatcher } from './dispatch'
 import { startBotReader, type BotHandle } from './reader'
 import { handleSignIn } from './signIn'
 
-export function startBotSupervisor({ auth, db, config, logins, startReader = startBotReader, fetchImpl }: {
-  auth: AuthRuntime; db: Database; config: AppConfig; logins: LoginAttempts
+export function startBotSupervisor({ auth, db, logins, startReader = startBotReader, fetchImpl }: {
+  auth: AuthRuntime; db: Database; logins: LoginAttempts
   startReader?: typeof startBotReader
   fetchImpl?: typeof fetch
 }): BotHandle {
@@ -23,7 +22,7 @@ export function startBotSupervisor({ auth, db, config, logins, startReader = sta
   const start = (token: string) => {
     reader = startReader({
       token,
-      handle: createBotDispatcher({ db, config, auth, token, botUsername: () => reader?.username() ?? null, core: [u => handleSignIn(u, { db, token, logins, fetchImpl })], fetchImpl }),
+      handle: createBotDispatcher({ db, token, botUsername: () => reader?.username() ?? null, core: [u => handleSignIn(u, { db, token, logins, fetchImpl })], fetchImpl }),
       fetchImpl,
     })
     running = token

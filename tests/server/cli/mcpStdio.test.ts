@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
@@ -11,7 +11,7 @@ import { ADVISOR_GUIDE } from '../../../src/modules/advisor/guide'
 import { advisorMcpServer } from '../../../src/modules/advisor/mcp'
 import { ADVISOR_TOOLS } from '../../../src/modules/advisor/tools/registry'
 import { loadAuthRuntime } from '../../../src/server/authSettings'
-import { nudgeFor, run, stdioContext } from '../../../src/server/cli/mcpStdio'
+import { run, stdioContext } from '../../../src/server/cli/mcpStdio'
 import { loadConfig } from '../../../src/server/config'
 import { openDatabase } from '../../../src/server/db'
 import { writeFamily } from '../../../src/server/demo/writeFamily'
@@ -131,14 +131,14 @@ describe('stdioContext', () => {
     const db = openDatabase(join(dir, 'finance.sqlite'))
     try {
       const auth = await loadAuthRuntime(db, config, { log: () => {} })
-      expect((await stdioContext(db, auth, 'Ryan', config)).actor).toMatchObject({ name: 'Ryan', source: 'mcp', rights: { edit: true } })
+      expect((await stdioContext(db, auth, 'Ryan')).actor).toMatchObject({ name: 'Ryan', source: 'mcp', rights: { edit: true } })
       db.sqlite.exec("UPDATE users SET can_edit = 0 WHERE member = 'Ryan'")
-      const ctx = await stdioContext(db, auth, 'Ryan', config)
+      const ctx = await stdioContext(db, auth, 'Ryan')
       expect(ctx.actor.rights.edit).toBe(false)
-      expect(ctx).toMatchObject({ download: false, env: {} })
+      expect(ctx).toMatchObject({ download: false })
 
       const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
-      await advisorMcpServer(() => stdioContext(db, auth, 'Ryan', config), 'test').connect(serverSide)
+      await advisorMcpServer(() => stdioContext(db, auth, 'Ryan'), 'test').connect(serverSide)
       const client = new Client({ name: 'test', version: '0' })
       await client.connect(clientSide)
       clients.push(client)
@@ -156,34 +156,10 @@ describe('stdioContext', () => {
     try {
       initializeSchema(db, 'schema.sql')
       const auth = await loadAuthRuntime(db, config, { log: () => {} })
-      expect((await stdioContext(db, auth, null, config)).actor).toEqual({ name: 'family', source: 'mcp', rights: { edit: true, vote: false, manage: false }, userId: null })
+      expect((await stdioContext(db, auth, null)).actor).toEqual({ name: 'family', source: 'mcp', rights: { edit: true, manage: false }, userId: null })
       db.sqlite.exec("INSERT INTO users (member, created_at, updated_at) VALUES ('Ryan', '2020-01-01T00:00:00.000Z', '2020-01-01T00:00:00.000Z')")
-      await expect(stdioContext(db, auth, null, config)).rejects.toMatchObject({ code: 'unauthorized' })
+      await expect(stdioContext(db, auth, null)).rejects.toMatchObject({ code: 'unauthorized' })
     } finally { db.close() }
-  })
-})
-
-describe('nudgeFor', () => {
-  it('signals the server only inside the image and only after a proposal write', () => {
-    const kill = vi.fn()
-    nudgeFor({}, kill)('propose_to_family')
-    expect(kill).not.toHaveBeenCalled()
-
-    const inImage = nudgeFor({ MONIDO_NUDGE_PID: '1' }, kill, 42)
-    inImage('add_spending_category')
-    expect(kill).not.toHaveBeenCalled()
-    inImage('propose_to_family')
-    expect(kill).toHaveBeenCalledExactlyOnceWith(1, 'SIGHUP')
-
-    // under `docker run … monido-mcp` the command is pid 1 itself
-    kill.mockClear()
-    nudgeFor({ MONIDO_NUDGE_PID: '1' }, kill, 1)('withdraw_proposal')
-    expect(kill).not.toHaveBeenCalled()
-  })
-
-  it('never fails the tool when the signal cannot be sent', () => {
-    const kill = vi.fn(() => { throw new Error('ESRCH') })
-    expect(() => nudgeFor({ MONIDO_NUDGE_PID: '1' }, kill, 42)('revise_proposal')).not.toThrow()
   })
 })
 

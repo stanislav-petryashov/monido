@@ -14,7 +14,6 @@ import { useAdminWrite } from '../admin/adminQuery'
 import { useSingleFlight } from '../admin/useSingleFlight'
 import { familyTelegramQuery } from './familyTelegramQuery'
 
-const MESSAGE_PREFERENCES = ['proposals', 'conversation'] as const
 /** How long a group pairing is watched for: the server's pairing lives 10 minutes */
 const PAIRING_POLL_MS = 10 * 60_000
 export function FamilyChats({ bot, actions }: { bot: UsersView['bot']; actions?: ReactNode }) {
@@ -33,9 +32,9 @@ export function FamilyChats({ bot, actions }: { bot: UsersView['bot']; actions?:
   const groups = query.data?.groups ?? []
   return <>
     <DisclosureGroup>{groups.map(group => <div key={group.chatId}><div className="notification-recipient"><div><strong>{group.title}</strong><span className="note note--help">{t('notifications.sharedChat')}</span></div><Switch label={t('notifications.forMember', { name: group.title })} checked={group.reminders} disabled={pending} onChange={reminders => void run(() => write(() => apiSend(`/api/family-telegram/groups/${group.chatId}`, 'PUT', { reminders }), null, t('data.common.saveFailed')))} /></div><Disclosure title={t('notifications.chatSettings')} variant="inline" className="family-chat">
-      {MESSAGE_PREFERENCES.map(key => <div className="family-toggle" key={key}>
-        <span>{t(`family.preferences.${key}`)}</span><Switch label={`${t(`family.preferences.${key}`)}: ${group.title}`} checked={group[key]} disabled={pending} onChange={value => void run(() => write(() => apiSend(`/api/family-telegram/groups/${group.chatId}`, 'PUT', { [key]: value }), null, t('data.common.saveFailed')))} />
-      </div>)}
+      <div className="family-toggle">
+        <span>{t('family.preferences.conversation')}</span><Switch label={`${t('family.preferences.conversation')}: ${group.title}`} checked={group.conversation} disabled={pending} onChange={conversation => void run(() => write(() => apiSend(`/api/family-telegram/groups/${group.chatId}`, 'PUT', { conversation }), null, t('data.common.saveFailed')))} />
+      </div>
       <p className="note note--help">{t('family.groupConversationHint')}</p>
       <div className="family-actions"><button className="btn btn--quiet" type="button" disabled={pending} onClick={async () => {
         if (await confirm({ title: t('family.disconnectChat'), text: t('family.disconnectChatHint', { name: group.title }), confirmLabel: t('family.disconnectChat'), tone: 'danger' })) {

@@ -200,7 +200,7 @@ describe('spending months and sources', () => {
     expect(await failure('PUT', `/api/spending/months/${MONTH}/${encodeURIComponent(typed)}`, { items })).toEqual([400, 'invalid_source'])
     expect(await failure('PUT', `/api/spending/months/${MONTH}/${encodeURIComponent(`  ${typed}`)}`, { items })).toEqual([400, 'invalid_source'])
     expect((await records('PUT', `/api/spending/months/${MONTH}/Statements`, { items })).sources.map(s => s.source)).toEqual(['Statements'])
-    const actor: Actor = { name: 'tester', source: 'mcp', rights: { edit: true, vote: false, manage: false }, userId: null }
+    const actor: Actor = { name: 'tester', source: 'mcp', rights: { edit: true, manage: false }, userId: null }
     const now = new Date('2024-06-15T00:00:00Z')
     await expect(saveSourceMonth(db, actor, MONTH, typed, { items }, now)).rejects.toMatchObject({ code: 'invalid_source' })
     // a source the statement import wrote before account lines existed stays a free source the screen can remove
@@ -214,7 +214,7 @@ describe('spending months and sources', () => {
     const food = await category('Food')
     const items = [{ categoryId: food, amount: 1, currency: 'USD' }]
     expect(await failure('PUT', `/api/spending/months/${MONTH}/Account`, { items })).toEqual([400, 'invalid_source'])
-    const actor: Actor = { name: 'tester', source: 'mcp', rights: { edit: true, vote: false, manage: false }, userId: null }
+    const actor: Actor = { name: 'tester', source: 'mcp', rights: { edit: true, manage: false }, userId: null }
     await expect(saveSourceMonth(db, actor, MONTH, ' account ', { items }, new Date('2024-06-15T00:00:00Z'))).rejects.toMatchObject({ code: 'invalid_source' })
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM category_spending').get()).toEqual({ n: 0 })
   })
@@ -516,7 +516,7 @@ describe('an account rename', () => {
   it('plans account-line moves without writing before the caller commits', async () => {
     const db = createTestDb()
     try {
-      const actor: Actor = { name: 'editor', source: 'admin', rights: { edit: true, vote: false, manage: false }, userId: null }
+      const actor: Actor = { name: 'editor', source: 'admin', rights: { edit: true, manage: false }, userId: null }
       db.sqlite.exec("INSERT INTO spending_categories (name, kind) VALUES ('Food', 'mandatory'); INSERT INTO flow_lines SELECT '2024-03-01', 'Old', '', id, 3 FROM spending_categories WHERE name = 'Food'")
       const before = db.sqlite.prepare('SELECT * FROM flow_lines').all()
       const token = db.readToken()
