@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A new family gets the standard categories by itself when the first setup is finished or skipped, also after "Delete all family data". The last setup step no longer has a button for it.
-- Five more standard categories: phone and internet, home and repairs, beauty, education, other income. An existing family adds them with "Add standard categories".
+- Eighteen more standard categories. Expenses: phone and internet, car, pets, taxes and fines, subscriptions, clothes and shoes, electronics, home and repairs, beauty, sport, education, gifts, charity, bank fees. Income: side job, tax refund, cashback, other income. An existing family adds them with "Add standard categories".
 - Connecting Claude is in Settings → Connect Claude. The Advisor page keeps the question to copy and how to use Claude, with a link there.
 - "Delete all family data" keeps Claude connected. "Load test data" still disconnects it, as it replaces the users.
 - "Available money": a bank account with nothing set aside counts as available without a monthly confirmation. Accounts with money set aside, or last said to be not available, and the other kinds still need an answer each month.

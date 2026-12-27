@@ -265,18 +265,18 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(calls).toHaveLength(21))
+    await waitFor(() => expect(calls).toHaveLength(34))
     const sent = calls.map(c => (c.body as { name: string; kind?: string; flow?: string; oneOff?: boolean }))
     expect(calls.every(c => c.url === '/api/spending/categories' && c.method === 'POST')).toBe(true)
     expect(sent.map(b => b.name)).toEqual([
-      'Housing', 'Utilities', 'Phone and internet', 'Transport', 'Health', 'Children', 'Insurance', 'Cafes', 'Entertainment', 'Shopping', 'Home and repairs', 'Beauty', 'Education', 'Other',
-      'Business', 'Bonus', 'Other income', 'Dividends', 'Interest', 'Rent', 'Benefits',
+      'Housing', 'Utilities', 'Phone and internet', 'Transport', 'Car', 'Health', 'Children', 'Pets', 'Insurance', 'Taxes and fines', 'Cafes', 'Entertainment', 'Subscriptions', 'Shopping', 'Clothes and shoes', 'Electronics', 'Home and repairs', 'Beauty', 'Sport', 'Education', 'Gifts', 'Charity', 'Bank fees', 'Other',
+      'Business', 'Side job', 'Bonus', 'Tax refund', 'Cashback', 'Other income', 'Dividends', 'Interest', 'Rent', 'Benefits',
     ])
-    expect(sent.filter(b => b.kind === 'mandatory')).toHaveLength(7)
-    expect(sent.filter(b => b.kind === 'optional')).toHaveLength(7)
-    // income: a flow, no kind; only the bonus is one-off
-    expect(sent.slice(14)).toEqual([
-      { name: 'Business', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true }, { name: 'Other income', flow: 'active' },
+    expect(sent.filter(b => b.kind === 'mandatory')).toHaveLength(10)
+    expect(sent.filter(b => b.kind === 'optional')).toHaveLength(14)
+    // income: a flow, no kind; only the bonus and the tax refund are one-off
+    expect(sent.slice(24)).toEqual([
+      { name: 'Business', flow: 'active' }, { name: 'Side job', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true }, { name: 'Tax refund', flow: 'active', oneOff: true }, { name: 'Cashback', flow: 'active' }, { name: 'Other income', flow: 'active' },
       { name: 'Dividends', flow: 'passive' }, { name: 'Interest', flow: 'passive' }, { name: 'Rent', flow: 'passive' }, { name: 'Benefits', flow: 'passive' },
     ])
   })
@@ -301,7 +301,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(calls).toHaveLength(22))
+    await waitFor(() => expect(calls).toHaveLength(35))
     expect(calls.map(c => (c.body as { name: string }).name)).not.toContain('Housing')
   })
 
