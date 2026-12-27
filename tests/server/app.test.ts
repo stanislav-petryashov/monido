@@ -280,7 +280,7 @@ describe('unexpected failures', () => {
 
 it('accepts an integer property valuation year when all required fields are valid', async () => {
   const env = localEnv()
-  const body = { name: 'House', purchase_date: '2020-01-01', purchase_price: 100, purchase_currency: 'USD', valuation_year: 2024, value: 200, currency: 'USD' }
+  const body = { name: 'House', purchase_date: '2020-01-01', purchase_price: 100, purchase_currency: 'USD', valuation_year: 2024, value: 200, currency: 'USD', member: 'Robin' }
   const response = await env.app.fetch(request('/api/admin/real_estate', 'POST', JSON.stringify(body), { 'Content-Type': 'application/json' }))
   expect(response.status).toBe(200)
 })

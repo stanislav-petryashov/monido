@@ -12,7 +12,7 @@ afterEach(() => { window.history.replaceState(null, '', '/') })
 
 describe('Real estate screen', () => {
   const valuation = (rowid: number, valuation_year: number, member: string | null = null) => ({ rowid, name: 'City apartment', valuation_year, value: 84300, currency: 'USD', purchase_date: '2025-01-01', purchase_price: 61000, purchase_currency: 'USD', notes: null, member })
-  const stubProperty = () => stubApi({ real_estate: [valuation(1, 2031)] })
+  const stubProperty = () => stubApi({ real_estate: [valuation(1, 2031, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
   /** The bodies of the writes that went out, by method and path. */
   const writes = (fetchMock: ReturnType<typeof stubApi>) => sent<Record<string, unknown>>(fetchMock, WRITES)
 
@@ -60,7 +60,7 @@ describe('Real estate screen', () => {
   })
 
   it('the new-property form uses the form system: grouped amounts, a date picker, the family currencies', async () => {
-    const fetchMock = stubApi({ real_estate: [valuation(1, 2031)], currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }] })
+    const fetchMock = stubApi({ real_estate: [valuation(1, 2031)], currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await headerAction('Add property'))
     const dialog = screen.getByRole('dialog', { name: 'New property' })
@@ -107,8 +107,8 @@ describe('Real estate screen', () => {
   })
 
   it('a stored three-decimal value saves unchanged in the valuation row and the property form', async () => {
-    const stored = { ...valuation(1, 2031), value: 1234.125, purchase_price: 4321.125 }
-    const fetchMock = stubApi({ real_estate: [stored] })
+    const stored = { ...valuation(1, 2031, 'Robin'), value: 1234.125, purchase_price: 4321.125 }
+    const fetchMock = stubApi({ real_estate: [stored], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Actions: 2031' }))
@@ -164,40 +164,46 @@ describe('Real estate screen', () => {
     expect(within(screen.getByRole('list', { name: 'About the property' })).queryByText(/Robin|Noa/)).toBeNull()
     await propertyMenu('Edit property')
     const owner = await screen.findByRole('radiogroup', { name: 'Owner' })
-    expect(within(owner).getByRole('radio', { name: 'No owner' })).toBeChecked()
-    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin', 'No owner']))
+    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin']))
+    // recorded without an owner before one was required: the form asks for it
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(owner).toHaveAccessibleDescription('Select an owner'))
+    expect(writes(fetchMock)).toHaveLength(0)
     fireEvent.click(within(owner).getByRole('radio', { name: 'Noa' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
     expect(writes(fetchMock)[0]).toMatchObject({ method: 'POST', url: '/api/real-estate/update', body: { name: 'City apartment', values: { member: 'Noa' } } })
   })
 
-  it('shows the owner and saves the empty choice as no owner', async () => {
-    const fetchMock = stubApi({ real_estate: [valuation(1, 2031, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
+  it('with several members a new property asks whose it is', async () => {
+    const fetchMock = stubApi({ real_estate: [valuation(1, 2031, 'Robin')], members: [{ rowid: 1, name: 'Robin' }, { rowid: 2, name: 'Noa' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
-    fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
-    expect(within(screen.getByRole('list', { name: 'About the property' })).getByText('Robin')).toBeInTheDocument()
-    await propertyMenu('Edit property')
+    fireEvent.click(await headerAction('Add property'))
     const owner = screen.getByRole('radiogroup', { name: 'Owner' })
-    expect(within(owner).getByRole('radio', { name: 'Robin' })).toBeChecked()
-    fireEvent.click(within(owner).getByRole('radio', { name: 'No owner' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
-    expect(writes(fetchMock)[0].body).toMatchObject({ name: 'City apartment', values: { member: null } })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Lake cabin' } })
+    typeText(screen.getByRole('textbox', { name: 'Purchase date' }), '01012020')
+    typeText(screen.getByRole('textbox', { name: /^Purchase price/ }), '100')
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+    await waitFor(() => expect(owner).toHaveFocus())
+    expect(owner).toHaveAccessibleDescription('Select an owner')
+    expect(writes(fetchMock)).toHaveLength(0)
+    fireEvent.click(within(owner).getByRole('radio', { name: 'Noa' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+    await waitFor(() => expect(writes(fetchMock)[0]?.body).toMatchObject({ name: 'Lake cabin', member: 'Noa' }))
   })
 
-  it('a new property takes an optional owner, and a new valuation keeps it', async () => {
+  it('a new property has the only member as its owner, and a new valuation keeps it', async () => {
     const fetchMock = stubApi({ real_estate: [valuation(1, 2020, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await headerAction('Add property'))
     const owner = screen.getByRole('radiogroup', { name: 'Owner' })
-    expect(within(owner).getByRole('radio', { name: 'No owner' })).toBeChecked()
+    expect(within(owner).getByRole('radio', { name: 'Robin' })).toBeChecked()
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Lake cabin' } })
     typeText(screen.getByRole('textbox', { name: 'Purchase date' }), '01012020')
     typeText(screen.getByRole('textbox', { name: /^Purchase price/ }), '100')
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(writes(fetchMock)).toHaveLength(1))
-    expect(writes(fetchMock)[0]).toMatchObject({ method: 'POST', url: '/api/admin/real_estate', body: { name: 'Lake cabin', member: null } })
+    expect(writes(fetchMock)[0]).toMatchObject({ method: 'POST', url: '/api/admin/real_estate', body: { name: 'Lake cabin', member: 'Robin' } })
 
     fireEvent.click(screen.getByRole('button', { name: /^City apartment/ }))
     await enterValuation()

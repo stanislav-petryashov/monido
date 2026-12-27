@@ -372,7 +372,8 @@ primary button through an ancestor selector.
 | Chart legends | `record-charts.css`; common samples, series colors and dashes owned by the chart |
 | Dialogs and floating panels | `Dialog`, `ui-surfaces.css`; separate widths, placement and interaction behavior |
 | Entity list rows | `record-list.css`; explicit account/property layouts, domain calculations in callers |
-| Owner and capital history filters | `SegmentedPills appearance="owners"` for member avatars and `appearance="history"` for chart periods. Both expose the active choice through `aria-pressed`. |
+| Owner filters | `SegmentedPills appearance="owners"` for member avatars. The active choice is exposed through `aria-pressed`. |
+| Periods and views | `SegmentedPills`, the same look on every page. A period without data at its start is left out, not shown disabled. |
 | Scrollable choices | `SegmentedPills overflow="scroll"`, shared `pills--scroll` style |
 | Surfaces and actions | Shared paper surface, `Card plain`, muted button, subtle Notice, square/compact control scopes |
 

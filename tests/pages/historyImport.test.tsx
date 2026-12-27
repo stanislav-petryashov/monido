@@ -32,10 +32,10 @@ describe('Settings → Data → Import history', () => {
     renderAdmin(<HistoryImport />)
     expect(await screen.findByText('The sheet must end at April 2031, the month before your first closed one.')).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Paste the sheet or choose a file'), { target: { value: SHEET } })
-    // the recorded account keeps its owner and currency; the new one starts without an owner, as a bank account
+    // the recorded account keeps its owner and currency; the new one is the only member's, a bank account
     const names = screen.getAllByRole('textbox', { name: 'Name' }) as HTMLInputElement[]
     expect(names.map(n => n.value)).toEqual(['Quillmark Bank', 'New Broker'])
-    expect((screen.getAllByRole('combobox', { name: 'Owner' }) as HTMLSelectElement[]).map(s => s.value)).toEqual(['Robin', ''])
+    expect((screen.getAllByRole('combobox', { name: 'Owner' }) as HTMLSelectElement[]).map(s => s.value)).toEqual(['Robin', 'Robin'])
     expect(screen.getByRole('button', { name: 'Import' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Check' }))
     expect(await screen.findByText('Ready: months March 2031 – April 2031 (2), balances: 3, new accounts: 1, accounts that end: 1.')).toBeInTheDocument()
@@ -45,7 +45,7 @@ describe('Settings → Data → Import history', () => {
     await waitFor(() => expect(calls.some(c => c.method === 'POST' && c.url === '/api/month-close/history')).toBe(true))
     const sent = calls.find(c => c.method === 'POST' && c.url === '/api/month-close/history')!.body
     expect(sent).toEqual({
-      accounts: [{ name: 'Quillmark Bank', member: 'Robin', class: 'bank', currency: 'RUB' }, { name: 'New Broker', member: '', class: 'bank', currency: 'RUB' }],
+      accounts: [{ name: 'Quillmark Bank', member: 'Robin', class: 'bank', currency: 'RUB' }, { name: 'New Broker', member: 'Robin', class: 'bank', currency: 'RUB' }],
       months: [{ month: '2031-03', values: [100, null] }, { month: '2031-04', values: [200, 50] }],
     })
   })

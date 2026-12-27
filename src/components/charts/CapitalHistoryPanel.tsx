@@ -33,7 +33,7 @@ export function CapitalHistoryPanel({ history, state, onChange, unavailableMonth
       {unavailableMonths && model.selected.some(m => !m.point) && <p className="note">{t('pages.assets.incompleteHistory')}</p>}
       <div className="capital-history__top">
         <p className="note">{model.range && t(label('dates'), { from: fmtMonth(model.range.from), to: fmtMonth(model.range.to) })}</p>
-        <SegmentedPills appearance="history" ariaLabel={t(label('period'))} items={PRESETS}
+        <SegmentedPills ariaLabel={t(label('period'))} items={PRESETS}
           active={state.preset} label={p => t(label(p))}
           onSelect={p => onChange({ ...state, preset: p, customRange: null, selectedMonth: null })} />
       </div>
@@ -49,7 +49,7 @@ export function CapitalHistoryPanel({ history, state, onChange, unavailableMonth
             {s.unavailableReason && <span id={`capital-reason-${s.key}`} className="capital-history__reason">{t(label(s.unavailableReason), { currency: real && 'currency' in real ? real.currency : '' })}</span>}
           </div>
         })}</div>
-        <div className="capital-history__switch" role="group" aria-label={t(label('units'))}>{UNITS.map(unit => <button type="button" key={unit} aria-pressed={state.unit === unit} onClick={() => onChange({ ...state, unit })}>{t(label(unit))}</button>)}</div>
+        <SegmentedPills ariaLabel={t(label('units'))} items={UNITS} active={state.unit} label={u => t(label(u))} onSelect={unit => onChange({ ...state, unit })} />
       </div>
       {noPlot && state.unit === 'percent' && <p className="note">{t(label('noPercent'))} <button type="button" className="link-button" onClick={() => onChange({ ...state, unit: 'amount' })}>{t(label('showAmounts'))}</button></p>}
       {realShown && <p className="note">{t(label('realCaption'), { rate: fmtPct(realShown.ratePct, { digits: Number.isInteger(realShown.ratePct) ? 0 : 1 }) })}</p>}

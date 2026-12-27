@@ -62,7 +62,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
         label={m => m === null ? t(key('family')) : <>
           <OwnerAvatar member={m} members={snapshot.members} />{m}
         </>} />
-      <SegmentedPills appearance="history" ariaLabel={t('pages.netWorth.historyPanel.period')}
+      <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
         items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />
     </div>
     <div className="overview-capital__columns">

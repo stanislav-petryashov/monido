@@ -58,12 +58,13 @@ describe('AccountForm', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  it('allows a draft account without an owner', () => {
+  it('asks a family without members to add one: an account has an owner', () => {
     const onAdd = vi.fn(() => null)
     renderAdmin(<AccountForm members={[]} currencies={['USD']} suggestions={[]} onAdd={onAdd} onCancel={() => {}} />)
     fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'Cash' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ name: 'Cash', member: '', currency: 'USD' }))
+    expect(screen.getByRole('radiogroup', { name: 'Owner' })).toHaveAccessibleDescription('Add a family member in “Settings”')
+    expect(onAdd).not.toHaveBeenCalled()
   })
 
   it('Escape cancels', () => {

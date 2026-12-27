@@ -16,9 +16,7 @@
 
 .capital-history__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); flex-wrap: wrap; }
 .capital-history__top > .note { margin: 0; }
-.capital-history__switch { display: flex; padding: var(--sp-05); gap: var(--sp-05); border-radius: var(--r-control); background: var(--bg); }
-.capital-history__switch button, .capital-history__legend button { min-height: 44px; border: 0; font: inherit; font-size: var(--fs-sm); color: var(--text-2); background: transparent; cursor: pointer; border-radius: var(--r-control); padding: var(--sp-1) var(--sp-15); }
-.capital-history__switch button[aria-pressed="true"] { background: var(--paper); color: var(--text-1); outline: 1px solid var(--rule); }
+.capital-history__legend button { min-height: 44px; border: 0; font: inherit; font-size: var(--fs-sm); color: var(--text-2); background: transparent; cursor: pointer; border-radius: var(--r-control); padding: var(--sp-1) var(--sp-15); }
 .capital-history__legend { display: flex; gap: var(--sp-15); align-items: flex-start; flex-wrap: wrap; }
 .capital-history__legend > div { max-width: 16rem; }
 .capital-history__legend button { display: inline-flex; gap: var(--sp-1); align-items: center; padding-inline: 0; color: var(--text-1); }
@@ -39,7 +37,6 @@
 .capital-chart__tooltip .note { margin-bottom: 0; }
 .capital-history__growth { border-top: 1px solid var(--rule); padding-top: var(--sp-1); }
 @media (max-width: 640px) {
-  .capital-history__switch button { padding-inline: var(--sp-1); }
   .capital-history__legend { gap: var(--sp-15); }
   .capital-history__legend > div { max-width: 10rem; }
   .capital-chart__values { grid-template-columns: 1fr; gap: var(--sp-1); }
@@ -47,7 +44,7 @@
   .capital-chart__values dd { margin: 0; text-align: right; }
 }
 @media (forced-colors: active) {
-  .capital-history__switch button[aria-pressed="true"], .capital-history__legend button[aria-pressed="true"] { outline: 1px solid Highlight; }
+  .capital-history__legend button[aria-pressed="true"] { outline: 1px solid Highlight; }
   .capital-chart__tooltip { border: 1px solid CanvasText; }
 }
 

@@ -261,7 +261,7 @@ describe('one balance per account a month', () => {
     await insertRow(db, 'assets', balance, actor)
     await expect(insertRow(db, 'assets', { ...balance, value: 0 }, actor)).rejects.toMatchObject({ status: 409, code: 'account_exists' })
     // no member and an empty one are the same owner
-    await insertRow(db, 'assets', { ...balance, member: null }, actor)
+    db.sqlite.exec("INSERT INTO assets (date, class, name, value, currency) VALUES ('2031-06-30', 'bank', 'Quillmark Bank', 100, 'RUB')")
     await expect(insertRow(db, 'assets', { ...balance, member: '' }, actor)).rejects.toMatchObject({ code: 'account_exists' })
 
     const may = await insertRow(db, 'assets', { ...balance, date: '2031-05-31' }, actor)
@@ -272,6 +272,18 @@ describe('one balance per account a month', () => {
     const del = Number(log(db).at(-1)!.id)
     await insertRow(db, 'assets', balance, actor)
     await expect(revertChange(db, del, actor)).rejects.toMatchObject({ code: 'account_exists' })
+    expect(count(db)).toEqual({ n: 3 })
+  })
+
+  it('a new account or loan names its owner; an owner is not cleared; an account recorded without one still takes months', async () => {
+    const db = createTestDb()
+    const missing = { status: 400, code: 'required_field' }
+    await expect(insertRow(db, 'assets', { ...balance, member: null }, actor)).rejects.toMatchObject(missing)
+    await expect(insertRow(db, 'loans', { name: 'Car', issue_date: '2031-01-01', principal: 1, rate: 1, term_months: 1, monthly_payment: 1, currency: 'RUB', member: '', type: 'consumer' }, actor)).rejects.toMatchObject(missing)
+    const row = await insertRow(db, 'assets', balance, actor)
+    await expect(updateRow(db, 'assets', Number(row.rowid), { member: '' }, actor)).rejects.toMatchObject(missing)
+    db.sqlite.exec("INSERT INTO assets (date, class, name, value, currency) VALUES ('2031-05-31', 'bank', 'Old', 1, 'RUB')")
+    await insertRow(db, 'assets', { ...balance, name: 'Old', member: null }, actor)
     expect(count(db)).toEqual({ n: 3 })
   })
 
@@ -756,7 +768,7 @@ describe('retained row editor target identity', () => {
   })
 
   const cases = [
-    { table: 'real_estate', original: { name: 'Home', valuation_year: 2024, value: 100, currency: 'USD', purchase_date: '2020-01-01', purchase_price: 90, purchase_currency: 'USD' }, replacement: { name: 'New home', valuation_year: 2025, value: 200, currency: 'USD', purchase_date: '2020-01-01', purchase_price: 90, purchase_currency: 'USD' }, expectedIdentity: { name: 'Home', valuation_year: 2024 }, change: { value: 123 } },
+    { table: 'real_estate', original: { name: 'Home', valuation_year: 2024, value: 100, currency: 'USD', purchase_date: '2020-01-01', purchase_price: 90, purchase_currency: 'USD', member: 'Robin' }, replacement: { name: 'New home', valuation_year: 2025, value: 200, currency: 'USD', purchase_date: '2020-01-01', purchase_price: 90, purchase_currency: 'USD', member: 'Robin' }, expectedIdentity: { name: 'Home', valuation_year: 2024 }, change: { value: 123 } },
     { table: 'loan_early_payments', original: { loan_name: 'Old loan', payment_date: '2024-03-01', amount: 10, strategy: 'reduce_term' }, replacement: { loan_name: 'New loan', payment_date: '2024-04-01', amount: 20, strategy: 'reduce_term' }, expectedIdentity: { loan_name: 'Old loan', payment_date: '2024-03-01' }, change: { amount: 12 } },
   ]
   it.each(cases)('rejects a reused $table rowid before build and during guarded retry without journaling the edit', async ({ table, original, replacement, expectedIdentity, change }) => {

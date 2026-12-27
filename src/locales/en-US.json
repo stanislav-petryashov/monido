@@ -862,7 +862,7 @@
       "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "periodLabel": "Period",
-      "periodUnavailable": "No balances at the start of this period",
+      "firstMonth": "The change over a month, a quarter and a year appears here once you close a second month.",
       "period": {
         "month": "Month",
         "quarter": "Quarter",

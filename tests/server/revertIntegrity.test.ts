@@ -66,7 +66,7 @@ describe('revert runs the modules\' checks', () => {
 
   it('undoing the insert of a property\'s only valuation is refused like its delete: a loan it secures would dangle', async () => {
     const { db, all, lastId, refusal } = setup()
-    await insertRow(db, 'real_estate', { name: 'House', purchase_date: '2022-09-15', purchase_price: 520000, purchase_currency: 'USD', valuation_year: 2022, value: 520000, currency: 'USD' }, actor)
+    await insertRow(db, 'real_estate', { name: 'House', purchase_date: '2022-09-15', purchase_price: 520000, purchase_currency: 'USD', valuation_year: 2022, value: 520000, currency: 'USD', member: 'Robin' }, actor)
     await insertRow(db, 'loans', { ...loan, secured_by: 'House' }, actor)
     expect(await refusal(lastId("table_name = 'real_estate' AND op = 'insert'"))).toBe('last_valuation')
     expect(all('SELECT name, secured_by FROM loans')).toEqual([{ name: 'Car', secured_by: 'House' }])
@@ -83,13 +83,13 @@ describe('revert runs the modules\' checks', () => {
 })
 
 describe('revert after later changes', () => {
-  const property = { purchase_date: '2022-09-15', purchase_price: 520000, purchase_currency: 'USD', valuation_year: 2024, value: 520000, currency: 'USD' }
+  const property = { purchase_date: '2022-09-15', purchase_price: 520000, purchase_currency: 'USD', valuation_year: 2024, value: 520000, currency: 'USD', member: 'Robin' }
 
   it('a property rename is not undone onto a name another property took since', async () => {
     const { db, all, lastId, refusal } = setup()
     const { updateProperty } = await import('../../src/modules/real-estate/operations')
     await insertRow(db, 'real_estate', { ...property, name: 'Cedar' }, actor)
-    await updateProperty(db, actor, { name: 'Cedar', values: { name: 'Birch', purchase_date: property.purchase_date, purchase_price: property.purchase_price, purchase_currency: 'USD', member: null } })
+    await updateProperty(db, actor, { name: 'Cedar', values: { name: 'Birch', purchase_date: property.purchase_date, purchase_price: property.purchase_price, purchase_currency: 'USD', member: 'Robin' } })
     await insertRow(db, 'real_estate', { ...property, name: 'Cedar', valuation_year: 2025, purchase_price: 100 }, actor)
     expect(await refusal(lastId("table_name = 'real_estate' AND op = 'update'"))).toBe('property_exists')
     expect(all('SELECT name FROM real_estate ORDER BY rowid')).toEqual([{ name: 'Birch' }, { name: 'Cedar' }])
@@ -99,7 +99,7 @@ describe('revert after later changes', () => {
     const { db, all, lastId, refusal } = setup()
     const { updateProperty } = await import('../../src/modules/real-estate/operations')
     await insertRow(db, 'real_estate', { ...property, name: 'Cedar' }, actor)
-    await updateProperty(db, actor, { name: 'Cedar', values: { name: 'Birch', purchase_date: property.purchase_date, purchase_price: property.purchase_price, purchase_currency: 'USD', member: null } })
+    await updateProperty(db, actor, { name: 'Cedar', values: { name: 'Birch', purchase_date: property.purchase_date, purchase_price: property.purchase_price, purchase_currency: 'USD', member: 'Robin' } })
     await insertRow(db, 'loans', { ...loan, secured_by: 'Birch' }, actor)
     expect(await refusal(lastId("table_name = 'real_estate' AND op = 'update'"))).toBe('property_by_route')
     expect(all('SELECT secured_by FROM loans')).toEqual([{ secured_by: 'Birch' }])

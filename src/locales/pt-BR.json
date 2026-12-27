@@ -853,7 +853,6 @@
       "findingFx": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "findingLossOnlyFx": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "periodLabel": "Período",
-      "periodUnavailable": "Sem saldos no início deste período",
       "period": {
         "month": "Mês",
         "quarter": "Trimestre",

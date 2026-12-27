@@ -5,8 +5,8 @@ import { deferred, jsonResponse, sent, stubApi } from '../../helpers/http'
 import { renderAdmin, testClient } from '../../helpers/render'
 import { enterValuation, propertyMenu, typeText } from '../../helpers/adminScreens'
 
-const property = { rowid: 1, name: 'Home', purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: null, valuation_year: 2023, value: 120000, currency: 'USD', notes: 'First' }
-const fixtures = () => ({ real_estate: [property, { ...property, rowid: 2, valuation_year: 2024, value: 130000, notes: 'Second' }], currencies: [{ rowid: 1, code: 'USD' }] })
+const property = { rowid: 1, name: 'Home', purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: 'Robin', valuation_year: 2023, value: 120000, currency: 'USD', notes: 'First' }
+const fixtures = () => ({ real_estate: [property, { ...property, rowid: 2, valuation_year: 2024, value: 130000, notes: 'Second' }], currencies: [{ rowid: 1, code: 'USD' }], members: [{ rowid: 1, name: 'Robin' }] })
 
 describe('atomic property changes', () => {
   it('associates an empty property name with an error and keeps the draft', async () => {
@@ -179,8 +179,8 @@ describe('atomic property changes', () => {
     await waitFor(() => expect(sent(fetchMock, ['POST', 'PUT'])).toHaveLength(1))
     expect(screen.getByRole('textbox', { name: 'Name' })).toBeDisabled()
     expect(sent(fetchMock, ['POST', 'PUT'])).toEqual([{ method: 'POST', url: '/api/real-estate/update', body: {
-      name: 'Home', values: { name: 'Renamed', purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: null },
-      expected: { purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: null },
+      name: 'Home', values: { name: 'Renamed', purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: 'Robin' },
+      expected: { purchase_date: '2019-01-01', purchase_price: 100000, purchase_currency: 'USD', member: 'Robin' },
     } }])
     expect(screen.getByRole('button', { name: /Home/ })).toHaveAttribute('aria-current', 'true')
     gate.resolve()

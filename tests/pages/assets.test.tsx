@@ -95,14 +95,11 @@ describe('Assets page', () => {
     expect(container.querySelector('.hl__chart, .trend')).toBeNull()
   })
 
-  it('offers four periods, the one without a start disabled with its reason', () => {
+  it('offers the periods that have a start', () => {
     renderPage(<Assets />, withStarts())
     const pills = screen.getByRole('group', { name: 'Period of the changes' })
-    expect(within(pills).getAllByRole('button').map(b => b.textContent)).toEqual(['Month', 'Quarter', 'Year', 'All time'])
+    expect(within(pills).getAllByRole('button').map(b => b.textContent)).toEqual(['Month', 'Year', 'All time'])
     expect(within(pills).getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
-    const quarter = within(pills).getByRole('button', { name: 'Quarter' })
-    expect(quarter).toBeDisabled()
-    expect(quarter).toHaveAttribute('title', 'No balances at the start of this period')
   })
 
   it('turns the delta and the finding to the picked period', () => {
@@ -114,10 +111,9 @@ describe('Assets page', () => {
     expect(top).toHaveTextContent('City apartment added the most, $14,000; Brisaluna Bank lost the most, $1,480, on the exchange rate alone.')
   })
 
-  it('without any period shows the total and the map alone, no pill pressed', () => {
+  it('without any period shows the total and the map alone, no switch', () => {
     const { container } = renderPage(<Assets />, makeSnapshot({ capitalCoverage: [{ month: '2031-06', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }))
-    const pills = screen.getByRole('group', { name: 'Period of the changes' })
-    expect(within(pills).getAllByRole('button').filter(b => b.getAttribute('aria-pressed') === 'true')).toEqual([])
+    expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
     expect(container.querySelector('.assets-top .hl__value')).toHaveTextContent('$184,508')
     expect(container.querySelector('.assets-top .hl__deltas, .assets-top__finding')).toBeNull()
     expect(container.querySelectorAll('.asset-tile')).toHaveLength(3)
@@ -140,9 +136,15 @@ describe('Assets page', () => {
     expect(container.querySelector('.assets-top__finding')).toHaveTextContent(`Lumiora Bank (${DEMO_FAMILIES['en-US'].members[0]}) lost the most`)
   })
 
+  it('with one closed month says when the change appears', () => {
+    const whole = makeSnapshot()
+    renderPage(<Assets />, makeSnapshot({ history: whole.history.slice(-1) }))
+    expect(screen.getByText('The change over a month, a quarter and a year appears here once you close a second month.')).toBeInTheDocument()
+  })
+
   it('falls back to the first period with a start', () => {
     const { container } = renderPage(<Assets />, withStarts({ previousCapital: null }))
-    expect(screen.getByRole('button', { name: 'Month' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Month' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute('aria-pressed', 'true')
     expect(container.querySelector('.assets-top .hl__deltas')).toHaveTextContent('over the year')
   })

@@ -40,6 +40,7 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
   const submit = () => {
     setSubmitted(true)
     if (!(data['name'] ?? '').trim()) { nameRef.current?.focus(); return false }
+    if (!data['member']) { requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()); return false }
     const price = parseAmount(data['purchase_price'] ?? '')
     if (!data['purchase_date'] || data['purchase_date'] === UNREAD_DATE) {
       const date = [...(root.current?.querySelectorAll<HTMLInputElement>('input') ?? [])].find(input => input.getAttribute('aria-label') === t('modules.real_estate.field.purchase_date'))
@@ -61,7 +62,7 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
     <FormDialog title={t('modules.real_estate.newTitle')} submitLabel={t('data.common.addTag')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
       <div ref={root} className="form-stack">
       <Field label={t('data.field.name')} error={nameMissing ? t('modules.real_estate.nameRequired') : undefined}><input ref={nameRef} className="admin-input" maxLength={NAME_MAX} value={data[name] ?? ''} onChange={e => set(name)(e.target.value)} aria-invalid={nameMissing || undefined} /></Field>
-      <OwnerField value={data['member'] ?? ''} members={members} onChange={set('member')} />
+      <OwnerField value={data['member'] ?? ''} members={members} submitted={submitted} onChange={set('member')} />
       <div className="re-form__pair">
         <Field label={t('modules.real_estate.field.purchase_date')}><DateInput submitted={submitted} requiredMessage={t('modules.real_estate.dateRequired')} label={t('modules.real_estate.field.purchase_date')} value={data['purchase_date'] ?? ''} onChange={set('purchase_date')} /></Field>
         <Field label={t('modules.real_estate.field.purchase_price')}>

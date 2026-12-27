@@ -853,7 +853,6 @@
       "findingFx": "{{gainer}} a le plus progressé, {{gain}} ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
       "findingLossOnlyFx": "Rien n’a progressé ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
       "periodLabel": "Période",
-      "periodUnavailable": "Aucun solde au début de cette période",
       "period": {
         "month": "Mois",
         "quarter": "Trimestre",

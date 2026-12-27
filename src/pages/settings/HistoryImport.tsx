@@ -60,7 +60,7 @@ export function HistoryImport() {
     setAccounts((r?.sheet?.accounts ?? []).map((name, i) => {
       const known = history.accounts.find(a => labelOf(a) === name.trim()) ?? history.accounts.find(a => a.name === name.trim())
       const currency = r?.sheet?.currencies[i] ?? (currencies.includes(familyCurrency) ? familyCurrency : currencies[0] ?? '')
-      return known ? { ...known } : { name: name.trim(), member: '', class: 'bank', currency }
+      return known ? { ...known } : { name: name.trim(), member: members.length === 1 ? members[0] : '', class: 'bank', currency }
     }))
   }
   async function pick(e: ChangeEvent<HTMLInputElement>) {
@@ -160,7 +160,7 @@ export function HistoryImport() {
                     <td>{result.sheet!.accounts[i]}</td>
                     <td><input className="admin-input" aria-label={t('data.field.name')} value={a.name} onChange={e => edit(i, { name: e.target.value })} /></td>
                     <td><Select aria-label={t('data.field.member')} value={a.member} onChange={e => edit(i, { member: e.target.value })}>
-                      <option value="">{t('data.history.noMember')}</option>
+                      {!a.member && <option value="">{t(history.accounts.some(h => h.name === a.name.trim() && !h.member) ? 'data.history.noMember' : 'data.accounts.memberRequired')}</option>}
                       {members.map(m => <option key={m} value={m}>{m}</option>)}
                     </Select></td>
                     <td><Select aria-label={t('data.field.type')} value={a.class} onChange={e => edit(i, { class: e.target.value })}>

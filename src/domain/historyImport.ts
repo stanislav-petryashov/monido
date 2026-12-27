@@ -23,7 +23,7 @@ export interface HistoryContext {
 export type HistoryProblemCode =
   | 'no_months' | 'too_many_months' | 'too_many_accounts' | 'bad_month' | 'duplicate_month' | 'month_missing' | 'future_month'
   | 'not_before_closed' | 'not_adjacent' | 'bad_row'
-  | 'bad_account' | 'duplicate_account' | 'unknown_currency' | 'unknown_member' | 'account_mismatch'
+  | 'bad_account' | 'duplicate_account' | 'unknown_currency' | 'owner_required' | 'unknown_member' | 'account_mismatch'
   | 'bad_value' | 'no_values' | 'blank_inside'
 /** A reason the sheet cannot be imported, as a code and its params for the text */
 export interface HistoryProblem { code: HistoryProblemCode; params?: Record<string, string | number> }
@@ -94,6 +94,8 @@ export function planHistoryImport(input: HistoryInput, ctx: HistoryContext): His
     if (keys.has(key)) add('duplicate_account', { name })
     keys.add(key)
     if (!ctx.currencies.includes(a.currency)) add('unknown_currency', { name, currency: a.currency })
+    // an account recorded without an owner is still continued as it is
+    if (!a.member && !existing.has(key)) add('owner_required', { name })
     if (a.member && !ctx.members.includes(a.member)) add('unknown_member', { name, member: a.member })
     const known = existing.get(key)
     if (!known) newAccounts++

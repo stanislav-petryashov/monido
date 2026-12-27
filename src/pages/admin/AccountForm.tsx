@@ -50,7 +50,7 @@ export function AccountFields({ values, onChange, members, currencies, nameHint,
       <Field label={t('data.field.name')} hint={<>{error || nameHint}</>}>
         <input aria-invalid={field['aria-invalid']} onBlur={field.onBlur} className="admin-input" maxLength={NAME_MAX} list={namesId} value={values.name} autoFocus={autoFocusName} onChange={e => onChange({ name: e.target.value })} />
       </Field>
-      <ListField invalid={invalidFields.includes('member')} message={t('data.accounts.memberRequired')} submitted={validationAttempt > 0} label={t('data.field.member')} items={members} value={values.member} onChange={member => onChange({ member })} />
+      <ListField invalid={invalidFields.includes('member')} message={t(members.length ? 'data.accounts.memberRequired' : 'data.accounts.memberMissing')} submitted={validationAttempt > 0} label={t('data.field.member')} items={members} value={values.member} onChange={member => onChange({ member })} />
       <ListField invalid={invalidFields.includes('currency')} message={t('data.close.currencyRequired')} submitted={validationAttempt > 0} label={t('common.currency')} items={currencies} value={values.currency} onChange={currency => onChange({ currency })} />
       <ListField label={t('data.field.type')} items={ACCOUNT_CLASSES} labelOf={c => classLabel(c as AccountClass)} value={values.class}
         onChange={c => onChange({ class: c as AccountClass })} />
@@ -63,7 +63,7 @@ export interface AccountFormProps {
   currencies: string[]
   /** names for the <datalist> */
   suggestions: string[]
-  /** returns the error text to show (nameRequired / currencyRequired / duplicate: draftAccountOrError of useMonthClose), or null when added */
+  /** returns the error text to show (nameRequired / memberRequired / currencyRequired / duplicate: draftAccountOrError of useMonthClose), or null when added */
   onAdd(values: AccountFormValues): string | null
   onCancel(): void
   onDirtyChange?: (dirty: boolean) => void

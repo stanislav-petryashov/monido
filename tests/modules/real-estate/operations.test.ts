@@ -53,7 +53,9 @@ describe('a property through the rows API', () => {
     expect(await code(await admin('POST', '/api/admin/real_estate', { ...home, member: 'Robin', ...valuation }))).toEqual([409, 'property_mismatch'])
     expect(rows('real_estate')).toHaveLength(3)
     expect((await admin('POST', '/api/admin/real_estate', { ...home, ...valuation })).status).toBe(200)
-    expect((await admin('POST', '/api/admin/real_estate', { ...home, name: 'New', valuation_year: 2025, value: 1, currency: 'USD' })).status).toBe(200)
+    // a new property names its owner
+    expect(await code(await admin('POST', '/api/admin/real_estate', { ...home, name: 'New', ...valuation }))).toEqual([400, 'required_field'])
+    expect((await admin('POST', '/api/admin/real_estate', { ...home, name: 'New', member: 'Robin', ...valuation })).status).toBe(200)
   })
 
   it.each([1899, 2101, 20255])('refuses valuation year %i', async year => {

@@ -197,6 +197,18 @@ async function assertAccountNotSplit(db: Database, table: string, rowid: number,
     if (left) throw new InputError('account_by_route', 409)
   }
 }
+/** What a family member owns: a new row names its owner */
+const OWNED_TABLES = new Set(['assets', 'loans', 'real_estate'])
+
+/**
+ * A new account, loan or property has an owner, and one set is not cleared (400 required_field). One recorded without an
+ * owner before this rule still takes new months and valuations. `before`: the row updated, null on an insert.
+ */
+async function assertOwned(db: Database, table: string, data: Values, before: Record<string, unknown> | null): Promise<void> {
+  if (!OWNED_TABLES.has(table) || data.member || (before && (!('member' in data) || !before.member))) return
+  if (!before && await db.prepare(`SELECT 1 FROM ${table} WHERE name = ? AND COALESCE(member, '') = '' LIMIT 1`).bind(data.name ?? null).first()) return
+  throw new InputError('required_field', 400, { column: 'member' })
+}
 const ACCOUNT_MONTH_KEY = ['date', 'name', 'member']
 const ACCOUNT_KEY = ['name', 'member', 'currency']
 const differs = (keys: string[], a: Record<string, unknown> | null, b: Record<string, unknown> | null) => keys.some(k => (a?.[k] ?? null) !== (b?.[k] ?? null))
@@ -243,6 +255,7 @@ export async function buildInsertRow(db: Database, table: string, body: unknown,
   if (table === 'members' && data.name === MIGRATION_CLOSER) throw new InputError('reserved_name', 409)
   assertWithinLimits(table, data)
   assertNameFits(data)
+  await assertOwned(db, table, data, null)
   await checkModuleRow(table, { data, row: data }, { db, rowid: null })
   if (table === 'assets') await assertAccountMonthFree(db, data)
   const replace = REPLACE_TABLES.has(table)
@@ -287,6 +300,7 @@ export async function buildUpdateRow(db: Database, table: string, rowid: number,
   if (!before) throw new InputError('row_not_found', 404)
   if (expected && !sameRow(before, expected)) throw new InputError('row_changed', 409)
   assertNameFits(data, before)
+  await assertOwned(db, table, data, before)
   await checkModuleRow(table, { data, row: { ...before, ...data } }, { db, rowid })
   if (table === 'assets' && differs(ACCOUNT_MONTH_KEY, before, { ...before, ...data })) await assertAccountMonthFree(db, { ...before, ...data }, rowid)
   if (table === 'currencies' && 'code' in data && data.code !== before.code) { await assertNotFamilyCurrency(db, before.code); await assertAvailabilityCleared(db, 'currency', before.code) }

@@ -330,7 +330,7 @@ describe('Accounts screen', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     const owner = within(dialog).getByRole('radiogroup', { name: 'Owner' })
     expect(owner).toHaveAttribute('aria-invalid', 'true')
-    expect(owner).toHaveAccessibleDescription('Select an owner')
+    expect(owner).toHaveAccessibleDescription('Add a family member in “Settings”')
     expect(owner).toHaveFocus()
     expect(sent(api, 'POST')).toHaveLength(0)
   })

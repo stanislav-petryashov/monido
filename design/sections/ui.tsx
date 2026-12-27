@@ -60,9 +60,7 @@ export const UI_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'SegmentedPills', use: 'A choice of one view among a few (a period); not navigation between pages.', kind: 'component', from: ui('SegmentedPills.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'default', render: () => <PillsSample /> },
-    { label: 'history', render: () => <PillsSample appearance="history" /> },
     { label: 'owners', render: () => <OwnerPillsSample /> },
-    { label: 'with a disabled pill', render: () => <PillsSample withDisabled /> },
   ] },
   { name: 'ShowAll', use: 'Under a truncated list: "Show all N <things>" / "Show fewer"; a section that folds is a Disclosure.', kind: 'component', from: ui('ShowAll.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'collapsed', render: () => <ShowAll expanded={false} onToggle={() => {}} controls="sample-list" label="Show all 24 months" /> },

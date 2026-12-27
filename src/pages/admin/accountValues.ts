@@ -13,10 +13,10 @@ export function withListDefaults(values: AccountFormValues, members: string[], c
 
 export type AccountFieldName = 'name' | 'member' | 'currency'
 
-export function requiredAccountFields(values: AccountFormValues, policy: { memberRequired: boolean } = { memberRequired: false }): AccountFieldName[] {
+export function requiredAccountFields(values: AccountFormValues): AccountFieldName[] {
   const missing: AccountFieldName[] = []
   if (!values.name.trim()) missing.push('name')
-  if (policy.memberRequired && !values.member) missing.push('member')
+  if (!values.member) missing.push('member')
   if (!values.currency) missing.push('currency')
   return missing
 }
