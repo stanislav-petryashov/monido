@@ -1013,7 +1013,7 @@
       "valuationOf": "оценка {{year}}",
       "changeFor": "{{change}} за {{year}}",
       "equityLine": "своя доля {{equity}}, кредит {{ltv}}",
-      "notInSnapshot": "Объект отсутствует в закрытом снимке",
+      "notInSnapshot": "Объекта пока нет в капитале: он появится, когда вы закроете месяц.",
       "shareOfAssets": "Доля в активах",
       "shareOf": "{{share}} из {{total}}",
       "shareTrack": "Доля каждого объекта в активах",

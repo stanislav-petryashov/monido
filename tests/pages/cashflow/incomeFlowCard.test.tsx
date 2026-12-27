@@ -39,14 +39,14 @@ const chart = () => document.querySelector('svg.cf-flow__svg')
 describe('IncomeFlowCard', () => {
   it('the finding names what was saved and its three parts; "Why not" explains the difference', () => {
     render()
-    expect(screen.getByText('Of $175,050 earned, you saved $41,945 (24%): $26,661 stayed on accounts, $11,084 paid down loans, $4,200 invested.')).toBeInTheDocument()
+    expect(screen.getByText('Of $175,050 earned, you kept $41,945 (24%): $26,661 stayed on accounts, $11,084 paid down loans, $4,200 invested.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Why not $30,861?' }))
     expect(screen.getByText(/Income minus expenses is \$30,861\. Those expenses include \$11,084 of loan principal/)).toBeInTheDocument()
   })
 
   it('money taken from accounts uses the "came in" finding; an overspent period says so and what was paid down', () => {
     render({ flows: same(DEPOSITED) })
-    expect(screen.getByText(/^Of the \$10,500 that came in, \$10,000 of it earned, you saved \$1,500/)).toBeInTheDocument()
+    expect(screen.getByText(/^Of the \$10,500 that came in, \$10,000 of it earned, you kept \$1,500/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Why not/ })).toBeNull()
   })
 
@@ -55,7 +55,7 @@ describe('IncomeFlowCard', () => {
     expect(screen.getByText('You spent $5,000 more than you earned: the difference was taken from your money. The loan payments still paid down $300 of debt.')).toBeInTheDocument()
   })
 
-  it('only the groups are buttons, with aria-expanded; Saved and the sources are focusable with their amounts', () => {
+  it('only the groups are buttons, with aria-expanded; Kept and the sources are focusable with their amounts', () => {
     render()
     const buttons = within(chart() as unknown as HTMLElement).getAllByRole('button')
     expect(buttons.map(b => b.getAttribute('aria-label')!.split(':')[0])).toEqual(['Mandatory', 'Loan interest', 'Optional'])
@@ -63,7 +63,7 @@ describe('IncomeFlowCard', () => {
     const saved = chart()!.querySelector('[data-key="saved"]')!
     expect(saved).toHaveAttribute('tabindex', '0')
     expect(saved).not.toHaveAttribute('role', 'button')
-    expect(saved.getAttribute('aria-label')).toBe('Saved: $41,945, 24% of income')
+    expect(saved.getAttribute('aria-label')).toBe('Kept: $41,945, 24% of income')
     expect(chart()!.querySelector('[data-key^="source:"]')).toHaveAttribute('aria-label', 'Salary: $150,320, 85.9% of income')
   })
 
@@ -124,7 +124,7 @@ describe('IncomeFlowCard', () => {
     expect(table).toHaveClass('page-table')
     const rows = within(table).getAllByRole('row').map(r => [...r.querySelectorAll('th, td')].map(c => c.textContent))
     expect(rows).toContainEqual(['Salary', '$150,320', '85.9%'])
-    expect(rows).toContainEqual(['Saved', '$41,945', '24%'])
+    expect(rows).toContainEqual(['Kept', '$41,945', '24%'])
     expect(rows).toContainEqual(['Paid down debt', '$11,084', '6.3%'])
     expect(rows).toContainEqual(['Groceries', '$13,100', '7.5%'])
     expect(rows).toContainEqual(['Maple Street mortgage', '$24,586', '14%'])
@@ -141,7 +141,7 @@ describe('IncomeFlowCard', () => {
     render({ fmt: () => '•••' })
     expect(screen.queryByText(/\$\d/)).toBeNull()
     expect(document.body.textContent).not.toMatch(/\$\d/)
-    expect(chart()!.querySelector('[data-key="saved"]')!.getAttribute('aria-label')).toBe('Saved: •••, 24% of income')
+    expect(chart()!.querySelector('[data-key="saved"]')!.getAttribute('aria-label')).toBe('Kept: •••, 24% of income')
   })
 
   it('on a phone: the list, no chart; a tap opens a group', () => {
@@ -248,7 +248,7 @@ describe('IncomeFlowCard tooltip and stale group', () => {
     expect(screen.getByRole('tooltip')).toHaveTextContent('Loan interest')
     fireEvent.mouseLeave(interest)
     act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Saved')
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Kept')
   })
 
   it('a group open in a period that no longer has it does not take the next Escape', () => {

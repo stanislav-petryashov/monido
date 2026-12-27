@@ -187,7 +187,7 @@ describe('Real estate screen', () => {
   })
 
   it('a new property takes an optional owner, and a new valuation keeps it', async () => {
-    const fetchMock = stubApi({ real_estate: [valuation(1, 2031, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
+    const fetchMock = stubApi({ real_estate: [valuation(1, 2020, 'Robin')], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await headerAction('Add property'))
     const owner = screen.getByRole('radiogroup', { name: 'Owner' })

@@ -816,12 +816,12 @@
         "goals": "Family goals",
         "amount": "{{current}} of {{target}}",
         "deadline": "Due {{target}}. At the current pace, {{projected}}.",
-        "reserve": "{{value}} months of expenses in reserve",
+        "reserve": "Emergency fund: {{value}} months",
         "payments": "Loan payments use {{value}} of income"
       },
       "toMonth": "{{amount}} to {{month}}",
       "savingsRate": "savings rate {{rate}}",
-      "cushionOf": "of {{target}} by the goal",
+      "cushionOf": "goal {{target}}",
       "netTwelve": "Left after expenses (12 months)",
       "netWorthIncomplete": "Some balances or exchange rates of this month are missing, so its net worth is not shown.",
       "changeLane": "per month",
@@ -1068,7 +1068,7 @@
       "moreOn": "More on the {{page}} page",
       "label": {
         "savings_rate": "Savings rate",
-        "emergency_months": "All liquid assets / spending",
+        "emergency_months": "Emergency fund",
         "fi_rate": "Covered by passive income",
         "debt_to_asset": "Debt to assets",
         "real_growth_yoy": "Real growth over the year",
@@ -1083,7 +1083,9 @@
       "todoMetric": "{{name}} needs work",
       "stability": "Current stability",
       "independence": "Passive-income independence",
-      "short": "Health"
+      "short": "Health",
+      "inOrder": "{{good}} of {{total}} in good shape",
+      "worst": "{{zone}}: {{names}}"
     },
     "claude_prompts": {
       "show": "Show the question for Claude: {{title}}",
@@ -1304,7 +1306,7 @@
     "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and undistributed amounts are not zero.",
     "healthNote": "The indicators use general application guidelines. Reserve needs depend on essential costs, dependants and income stability.",
     "goalsNote": "Goal progress uses the amounts entered for each goal. Money earmarked on accounts is shown separately and is not added again.",
-    "reserveLink": "Available money and reserve",
+    "reserveLink": "Available money and emergency fund",
     "forecastLink": "Try a scenario",
     "categoriesLink": "Break down income and expenses",
     "goalsAnswer": "Goals requiring attention: {{count}}",

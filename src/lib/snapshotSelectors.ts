@@ -174,6 +174,12 @@ export function isDistorting(w: Warning): boolean {
   return w.code === 'fx_unknown_currency' || w.code === 'fx_fallback' || w.code === 'empty_data'
 }
 
+/** The warnings above a page: the distorting ones; an app without a single balance is new, not faulty, and its pages say what to add. */
+export function bannerWarnings(warnings: Warning[]): Warning[] {
+  const fresh = warnings.some(w => w.code === 'empty_data' && w.params?.context === 'balances')
+  return warnings.filter(w => isDistorting(w) && !(fresh && w.code === 'empty_data'))
+}
+
 /** Existing warnings for a section's inputs; unknown rates require an unavailable conversion and matching opaque ref/currency. */
 export function calculationWarnings(s: FinanceSnapshot, sources: readonly ('capital' | 'cashflow' | 'goals')[]): Warning[] {
   const unavailableRefs = new Set<string>()

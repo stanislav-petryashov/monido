@@ -289,6 +289,10 @@ describe('savingToMeet and shareSteps (the demo, 12.11.2026)', () => {
     expect(of('emergency')).toMatchObject({ now: expect.closeTo(1207.43, 2), later: { month: '2027-06', perMonthBase: expect.closeTo(2140.76, 2) } })
     expect(of('fire')).toMatchObject({ now: 0, later: { month: '2028-05', perMonthBase: expect.closeTo(1933.68, 2), next: expect.closeTo(2140.76, 2) } })
   })
+  it('the last, partial share is not a later step; a lasting smaller share is', () => {
+    expect(shareSteps([100, 100, 40], '2026-11').later).toBeNull()
+    expect(shareSteps([100, 40, 40], '2026-11').later).toMatchObject({ month: '2027-01', perMonthBase: 40 })
+  })
   it('goalsInBase takes the base amounts and leaves out a goal without a rate', () => {
     const items = [
       { ...goal({ id: 'a', currency: 'EUR', target: 900, current: 90 }), targetBase: 1000, currentBase: 100 },

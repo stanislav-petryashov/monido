@@ -364,7 +364,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             ) : (
               <>
                 <PropertyHead name={propInfo.name} member={propInfo.member} members={familyOrder} currency={latest?.currency ?? propInfo.purchase_currency} purchaseDate={propInfo.purchase_date}
-                  enter={canEdit ? { label: t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
+                  enter={canEdit && enterYear <= Math.max(currentYear, new Date().getUTCFullYear()) ? { label: t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
                   menu={menu} />
                 {stale && latest && month && <StaleNotice year={currentYear} month={month} valued={latest.year} />}
                 {latest && (

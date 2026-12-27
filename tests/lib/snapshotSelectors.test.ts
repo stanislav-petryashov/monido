@@ -2,7 +2,7 @@ import { shiftMonth } from '../../src/domain/dates'
 import { accountKey } from '../../src/domain/accounts'
 import type { CashflowRowBase, HistoryPoint } from '../../src/domain/types'
 import {
-  beyondSavingsNotes, calculationWarnings, cashflowView, compareView, dataMonth, explanationFacts, goalMetrics, growthForHistory, isDistorting,
+  bannerWarnings, beyondSavingsNotes, calculationWarnings, cashflowView, compareView, dataMonth, explanationFacts, goalMetrics, growthForHistory, isDistorting,
   overviewFlow, warningText,
 } from '../../src/lib/snapshotSelectors'
 import { ru, withLanguage } from '../helpers/i18n'
@@ -245,6 +245,16 @@ describe('compareView', () => {
     const shown = compareView(s, 'savings_rate', v => String(v)).value.replace('%', '')
     expect(shown).not.toBe('−0')
   }))
+})
+
+describe('bannerWarnings', () => {
+  it('a new app without balances has nothing to warn about; missing flows alone and a missing rate do', () => {
+    const balances = { code: 'empty_data' as const, params: { context: 'balances' } }
+    const flows = { code: 'empty_data' as const, params: { context: 'cashflow' } }
+    expect(bannerWarnings([balances, flows])).toEqual([])
+    expect(bannerWarnings([balances, { code: 'fx_fallback' }])).toEqual([{ code: 'fx_fallback' }])
+    expect(bannerWarnings([flows])).toEqual([flows])
+  })
 })
 
 describe('isDistorting', () => {

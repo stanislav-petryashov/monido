@@ -973,7 +973,7 @@
       "valuationOf": "valuation {{year}}",
       "changeFor": "{{change}} for {{year}}",
       "equityLine": "equity {{equity}}, loan {{ltv}}",
-      "notInSnapshot": "A property is not in the closed snapshot",
+      "notInSnapshot": "A property is not in net worth yet: it appears once you close a month.",
       "shareOfAssets": "Share of assets",
       "shareOf": "{{share}} of {{total}}",
       "shareTrack": "Each property's share of the assets",

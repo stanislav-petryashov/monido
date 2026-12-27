@@ -252,10 +252,10 @@ describe('language switch on Financial health', () => {
     expect(queryClient.getQueryData(snapshotQueryKey(null))).toBeDefined()
   })
 })
-it('labels emergency coverage as all liquid assets and links to the separately designated reserve', () => {
+it('names the emergency fund, its liquid assets and links to the separately designated reserve', () => {
   renderWithSnapshot(<HealthPage />, makeSnapshot())
   const emergency = within(card('emergency_months')!)
-  expect(emergency.getByText('All liquid assets / spending')).toBeInTheDocument()
+  expect(emergency.getByText('Emergency fund')).toBeInTheDocument()
   expect(emergency.getByText('All liquid assets')).toBeInTheDocument()
-  expect(emergency.getByRole('link', { name: 'Compare designated reserve' })).toHaveAttribute('href', '/available-money')
+  expect(emergency.getByRole('link', { name: 'Money set aside for the fund' })).toHaveAttribute('href', '/available-money')
 })

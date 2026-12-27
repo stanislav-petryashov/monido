@@ -9,7 +9,7 @@ import { matchRoute, redirectFor, routesFor } from '../../routes'
 import { useAuth } from '../../lib/authState'
 import { requestPageFocus } from '../../lib/pageFocus'
 import { PHONE, onMediaChange, useMedia } from '../../lib/media'
-import { isDistorting } from '../../lib/snapshotSelectors'
+import { bannerWarnings } from '../../lib/snapshotSelectors'
 import { useWarnings } from '../../lib/useFinanceData'
 import { AreaNavigation } from './AreaNavigation'
 import { BottomBar } from './BottomBar'
@@ -26,7 +26,7 @@ const DataPage = lazyWithChunks(() => import('../../pages/admin/DataPage').then(
 /** Under the title row of a dashboard page: the remarks that distort the totals; the rest are behind the row's icon. */
 function DistortingWarnings() {
   const warnings = useWarnings()
-  return <WarningsBanner warnings={(warnings.data ?? []).filter(isDistorting)} />
+  return <WarningsBanner warnings={bannerWarnings(warnings.data ?? [])} />
 }
 
 /** The shell: menu + title row + the page of the current route. */

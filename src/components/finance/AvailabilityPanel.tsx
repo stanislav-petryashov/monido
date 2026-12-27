@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue, FinanceSnapshot } from '../../domain/types'
 import { availabilityParts, confirmationProgress, reserveSpendingBaseline } from '../../domain/availability'
-import { zoneThresholds } from '../../domain/health'
+import { CUSHION_GOAL_MONTHS } from '../../domain/health'
 import { Link } from '../ui/Link'
 import { Card } from '../ui/Card'
 import { Disclosure } from '../ui/Disclosure'
@@ -59,7 +59,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
 
   return <>
     <AvailabilityHero month={month} baseCurrency={snapshot.baseCurrency} parts={parts} progress={progress} perMonth={reserveSpendingBaseline(snapshot)?.perMonth ?? null}
-      goalMonths={zoneThresholds('emergency_months')[2]} blockedNote={blockedNote} links={links} money={money}
+      goalMonths={CUSHION_GOAL_MONTHS} blockedNote={blockedNote} links={links} money={money}
       editing={open !== null} onConfirm={editable && progress.waiting.length > 0 ? () => show(keyOf(progress.waiting[0])) : undefined} />
     <section className="card card--p avail-accounts" aria-labelledby="avail-accounts-title">
       <div className="avail-accounts__head">

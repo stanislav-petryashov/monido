@@ -232,24 +232,24 @@ describe('Stability card', () => {
     expect(screen.getByRole('img', { name: 'Current stability: 6 / 7' })).toBeInTheDocument()
     expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
     expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(0)
-    expect(screen.getByText('Needs work')).toBeInTheDocument()
+    expect(screen.getByText('Needs work: Emergency fund')).toBeInTheDocument()
     expect(screen.queryByText(/Below the norm/)).toBeNull()
-    expect(screen.queryByText('Critical')).toBeNull()
+    expect(screen.queryByText(/^Critical/)).toBeNull()
     // a chip per stability metric, in the ring's order, toned by its zone
     const chips = [...document.querySelectorAll('.stability__chips .chip')]
     expect(chips).toHaveLength(7)
-    expect(chips.filter(c => c.getAttribute('data-color') === 'warning').map(c => c.textContent)).toEqual([expect.stringContaining('months of expenses in reserve')])
+    expect(chips.filter(c => c.getAttribute('data-color') === 'warning').map(c => c.textContent)).toEqual([expect.stringContaining('Emergency fund: ')])
     expect(chips.filter(c => c.getAttribute('data-color') === 'success')).toHaveLength(6)
     expect(chips.filter(c => c.getAttribute('data-color') === 'error')).toHaveLength(0)
     expect(chips[0]).toHaveTextContent('Savings rate')
   })
 
-  it('a red stability metric colours its arc and gives the critical word', () => {
+  it('a red stability metric colours its arc and names the metric as critical', () => {
     renderPage(<Overview />, demo())
     expect(screen.getByRole('img', { name: 'Current stability: 5 / 7' })).toBeInTheDocument()
     expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(1)
     expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
-    expect(screen.getByText('Critical')).toBeInTheDocument()
+    expect(screen.getByText(/^Critical: /)).toBeInTheDocument()
     expect(screen.queryByText(/Below the norm/)).toBeNull()
   })
 

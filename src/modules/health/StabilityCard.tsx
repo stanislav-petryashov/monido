@@ -14,7 +14,7 @@ const ZONE_TONE: Record<Zone, SemanticColor> = { excellent: 'success', green: 's
 
 /**
  * The health module's card on Overview, in the goals card's rhythm: a ring with an arc per stability metric (amber and red
- * where it is) and how many are in a good zone at its centre, the worst zone as the word under it, then a chip per metric
+ * where it is) and how many are in a good zone at its centre and in words under it, the metrics of the worst zone by name, then a chip per metric
  * toned by its zone.
  */
 export function StabilityCard() {
@@ -38,7 +38,8 @@ export function StabilityCard() {
       <h3 className="overview__title">{title}</h3>
       <div className="stability__body">
         <Ring size={104} segments={count.total} pct={100} amberAt={count.amber} redAt={count.red} label={title} center={`${count.good} / ${count.total}`} />
-        <strong className="stability__word">{t(`zones.${worst}`)}</strong>
+        <strong className="stability__word">{t('modules.health.inOrder', { good: count.good, total: count.total })}</strong>
+        {count.good < count.total && <span>{t('modules.health.worst', { zone: t(`zones.${worst}`), names: count.zoned.filter(m => m.zone === worst).map(m => t(`modules.health.label.${m.key}`)).join(', ') })}</span>}
         <div className="stability__chips">
           {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: reserveLabel })
             : m.key === 'debt_payment_ratio' ? t('pages.overview.family.payments', { value: fmtPct(health.metrics[m.key]?.value, { digits: 2, preserveNonzero: true }) })

@@ -93,12 +93,12 @@ describe('Real estate: the head and the KPIs', () => {
     expect(screen.getByRole('button', { name: 'Enter the 2026 valuation' })).toHaveClass('btn--primary')
   })
 
-  it('a valuation of the closed month\'s year: no notice, no band, a quiet button for the next year', async () => {
+  it('a valuation of the closed month\'s year: no notice, no band, no button for a year that has not begun', async () => {
     stub({ rows: [...ROWS, house(7, 2026, 580000)] })
     render()
     await ready()
     expect(screen.queryByText(/No 2026 valuation/)).toBeNull()
-    expect(screen.getByRole('button', { name: 'Enter the 2027 valuation' })).toHaveClass('btn--ghost')
+    expect(screen.queryByRole('button', { name: 'Enter the 2027 valuation' })).toBeNull()
     expect(document.querySelector('.re-chart__band')).toBeNull()
   })
 
@@ -296,7 +296,7 @@ describe('Real estate: incomplete totals', () => {
   it('explains a property absent from the closed snapshot without claiming a missing rate', async () => {
     stub({ extra: { realEstate: [{ name: HOUSE, member: 'Robin', currency: 'USD', value: 568000, valueBase: 568000 }] } })
     render()
-    expect(await screen.findByText(/not in the closed snapshot/i)).toBeInTheDocument()
+    expect(await screen.findByText(/not in net worth yet/i)).toBeInTheDocument()
     expect(screen.queryByText(/no exchange rate to convert/i)).toBeNull()
     expect(rowOf(FLAT)).toHaveTextContent('€299,500')
   })
@@ -349,7 +349,7 @@ describe('Real estate: coverage and privacy', () => {
     const data = { ...snapshot(), capital: null, capitalCoverage: [] }
     stubApi({ real_estate: ROWS, members: [], currencies: [] }, { answer: { '/api/snapshot': () => jsonResponse(data) } })
     render()
-    expect(await screen.findByText(/not in the closed snapshot/i)).toBeInTheDocument()
+    expect(await screen.findByText(/not in net worth yet/i)).toBeInTheDocument()
     expect(screen.queryByText(/no exchange rate to convert/i)).toBeNull()
     expect(rowOf(FLAT)).toHaveTextContent('€299,500')
   })

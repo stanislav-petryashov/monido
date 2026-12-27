@@ -15,13 +15,14 @@ it('does not turn absent passive income into a critical stability verdict or pri
   const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([key, metric]) => [key, { ...metric, zone: key === 'fi_rate' || key === 'income_diversification' ? 'red' : 'green' }]))
   const snapshot = makeSnapshot({ health: { composite: 70, metrics } })
   renderWithSnapshot(<StabilityCard />, snapshot)
-  expect(screen.queryAllByText('Critical')).toHaveLength(0)
+  expect(screen.queryAllByText(/^Critical/)).toHaveLength(0)
   expect(todo(snapshot)).toEqual([])
 })
 it.each(['emergency_months', 'debt_payment_ratio'] as const)('keeps actual %s risk visible', key => {
   const base = makeSnapshot()
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { ...base.health!, metrics: { [key]: { value: key === 'emergency_months' ? 0 : 60, zone: 'red' } } } }))
-  expect(screen.getByText('Critical')).toBeInTheDocument()
+  expect(screen.getByText(/^Critical: /)).toBeInTheDocument()
+  expect(screen.getByText('0 of 1 in good shape')).toBeInTheDocument()
 })
 
 it('does not announce unavailable stability metrics when only independence metrics are null', () => {
@@ -35,6 +36,6 @@ it.each([[0, '0'], [0.001, '<0.01'], [0.01, '0.01']] as const)('formats a reserv
     emergency_months: { value, zone: 'red' },
     debt_payment_ratio: { value, zone: 'green' },
   } } }))
-  expect(screen.getByText(`${display} months of expenses in reserve`)).toBeVisible()
+  expect(screen.getByText(`Emergency fund: ${display} months`)).toBeVisible()
   expect(screen.getByText(`Loan payments use ${display}% of income`)).toBeVisible()
 })
