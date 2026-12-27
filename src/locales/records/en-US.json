@@ -338,8 +338,7 @@
       },
       "welcomeTitle": "Set up your finances",
       "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
-      "complete": "Finish setup",
-      "categoriesHint": "Categories show where the money goes: food, home, transport. You can change them later."
+      "complete": "Finish setup"
     },
     "danger": {
       "title": "Replace or delete data",

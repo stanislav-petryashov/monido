@@ -3,7 +3,9 @@ import { createApp } from '../../src/server/app'
 import type { Database } from '../../src/server/db'
 import { readSetupState, setupView } from '../../src/server/setup'
 import { WIPE_KEEP, wipeFamilyData } from '../../src/server/wipe'
+import { STANDARD_CATEGORIES } from '../../src/modules/cashflow/standardCategories'
 import { createTestDb, testConfig } from '../helpers/db'
+import { ru } from '../helpers/i18n'
 import { authFor } from '../helpers/auth'
 import { FAMILY_PASSWORD, familyCookie, userCookie, withCookie } from '../helpers/session'
 
@@ -42,11 +44,10 @@ const FAMILY_ROWS: Record<string, string> = {
   proposal_votes: "INSERT INTO proposal_votes (version_id, user_id, vote, voted_at) VALUES (99, 1, 'agree', 't')",
   proposals: "INSERT INTO proposals (type, author_id, status, created_at, deadline_at) VALUES ('goal', 1, 'open', 't', 't')",
   real_estate: "INSERT INTO real_estate (name, valuation_year, purchase_date, purchase_price, purchase_currency, value, currency) VALUES ('Flat', 2031, '2030-01-01', 1, 'USD', 1, 'USD')",
-  spending_categories: "INSERT INTO spending_categories (name) VALUES ('Food')",
 }
 
 /** What hasData leaves out: the tables the wipe keeps, and the reference lists, the journal and the connector's sign-ins. */
-const NOT_FAMILY_DATA = [...WIPE_KEEP, 'currencies', 'members', 'parameters', 'change_log', 'month_draft_revisions', 'family_telegram_pairing', 'family_telegram_reminder_delivery', 'identity_invites']
+const NOT_FAMILY_DATA = [...WIPE_KEEP, 'currencies', 'members', 'parameters', 'spending_categories', 'change_log', 'month_draft_revisions', 'family_telegram_pairing', 'family_telegram_reminder_delivery', 'identity_invites']
 
 describe('setupView', () => {
   it('internal revision metadata alone is not family data', async () => {
@@ -73,7 +74,7 @@ describe('setupView', () => {
     expect(await setupView(db, NOW)).toMatchObject({ hasData: true })
   })
 
-  it('the reserved loan_payment category, the reference lists, the rates, the users and the journal are no data', async () => {
+  it('the categories, the other reference lists, the rates, the users and the journal are no data', async () => {
     const db = createTestDb()
     db.sqlite.exec(`
       INSERT INTO currencies (code) VALUES ('GEL');
@@ -83,7 +84,7 @@ describe('setupView', () => {
       INSERT INTO fx_rates (date, currency, per_usd, source_date) VALUES ('2031-01-31', 'EUR', 1, '2031-01-31');
       INSERT INTO change_log (ts, actor, source, table_name, row_id, op) VALUES ('t', 'x', 'site', 'members', 1, 'insert');
     `)
-    expect(db.sqlite.prepare("SELECT kind FROM spending_categories").all()).toEqual([{ kind: 'loan_payment' }])
+    db.sqlite.exec("INSERT INTO spending_categories (name) VALUES ('Food')")
     expect(await setupView(db, NOW)).toMatchObject({ hasData: false })
   })
 
@@ -133,6 +134,32 @@ describe('/api/setup', () => {
     expect(log).toHaveLength(2)
     expect(log[1].op).toBe('update')
     expect(JSON.parse(log[1].after_json)).toEqual({ key: 'setup_state', value: 'skipped' })
+  })
+
+  it('ending the first setup creates the standard categories in the family language, once; after a wipe again', async () => {
+    const { db, app } = server()
+    const names = () => (db.sqlite.prepare("SELECT name FROM spending_categories WHERE kind <> 'loan_payment'").all() as { name: string }[]).map(r => r.name)
+    db.sqlite.exec("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('language', 'ru-RU')")
+    await put(app, { state: 'skipped' })
+    const created = names()
+    expect(created).toEqual(STANDARD_CATEGORIES.map(c => ru(`modules.cashflow.spending.defaults.${c.key}`)))
+    expect(db.sqlite.prepare("SELECT kind, flow, one_off FROM spending_categories WHERE name = ?").get(ru('modules.cashflow.spending.defaults.bonus'))).toMatchObject({ flow: 'active', one_off: 1 })
+    expect(await setupView(db, NOW)).toMatchObject({ hasData: false })
+    // a category the family deleted does not come back when the wizard runs again
+    db.sqlite.prepare('DELETE FROM spending_categories WHERE name = ?').run(created[0]!)
+    await put(app, { state: 'done' })
+    expect(names()).toEqual(created.slice(1))
+    await wipeFamilyData(db, { name: 'owner', source: 'admin', rights: { edit: true, manage: true }, userId: null }, NOW)
+    expect(names()).toEqual([])
+    await put(app, { state: 'done' })
+    expect(names()).toEqual(created)
+  })
+
+  it('keeps a family\'s own categories as they are', async () => {
+    const { db, app } = server()
+    db.sqlite.exec("INSERT INTO spending_categories (name) VALUES ('Food')")
+    await put(app, { state: 'done' })
+    expect(db.sqlite.prepare("SELECT name FROM spending_categories WHERE kind <> 'loan_payment'").all()).toEqual([{ name: 'Food' }])
   })
 
   it('PUT refuses other values and non-managers, with no journal entry', async () => {

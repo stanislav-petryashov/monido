@@ -265,18 +265,18 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(calls).toHaveLength(16))
+    await waitFor(() => expect(calls).toHaveLength(21))
     const sent = calls.map(c => (c.body as { name: string; kind?: string; flow?: string; oneOff?: boolean }))
     expect(calls.every(c => c.url === '/api/spending/categories' && c.method === 'POST')).toBe(true)
     expect(sent.map(b => b.name)).toEqual([
-      'Housing', 'Utilities', 'Transport', 'Health', 'Children', 'Insurance', 'Cafes', 'Entertainment', 'Shopping', 'Other',
-      'Business', 'Bonus', 'Dividends', 'Interest', 'Rent', 'Benefits',
+      'Housing', 'Utilities', 'Phone and internet', 'Transport', 'Health', 'Children', 'Insurance', 'Cafes', 'Entertainment', 'Shopping', 'Home and repairs', 'Beauty', 'Education', 'Other',
+      'Business', 'Bonus', 'Other income', 'Dividends', 'Interest', 'Rent', 'Benefits',
     ])
-    expect(sent.filter(b => b.kind === 'mandatory')).toHaveLength(6)
-    expect(sent.filter(b => b.kind === 'optional')).toHaveLength(4)
+    expect(sent.filter(b => b.kind === 'mandatory')).toHaveLength(7)
+    expect(sent.filter(b => b.kind === 'optional')).toHaveLength(7)
     // income: a flow, no kind; only the bonus is one-off
-    expect(sent.slice(10)).toEqual([
-      { name: 'Business', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true },
+    expect(sent.slice(14)).toEqual([
+      { name: 'Business', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true }, { name: 'Other income', flow: 'active' },
       { name: 'Dividends', flow: 'passive' }, { name: 'Interest', flow: 'passive' }, { name: 'Rent', flow: 'passive' }, { name: 'Benefits', flow: 'passive' },
     ])
   })
@@ -301,7 +301,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(calls).toHaveLength(17))
+    await waitFor(() => expect(calls).toHaveLength(22))
     expect(calls.map(c => (c.body as { name: string }).name)).not.toContain('Housing')
   })
 
@@ -597,7 +597,7 @@ describe('Breakdown screen', () => {
     fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await screen.findByRole('list', { name: 'Categories: Expenses' })
-    await waitFor(() => expect(calls.map(c => (c.body as { name: string }).name)).toEqual(['Housing', 'Utilities', 'Groceries', 'Transport']))
+    await waitFor(() => expect(calls.map(c => (c.body as { name: string }).name)).toEqual(['Housing', 'Utilities', 'Phone and internet', 'Groceries', 'Transport']))
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
     await waitFor(() => expect(calls.reads()).toBeGreaterThanOrEqual(2))
     calls.length = 0

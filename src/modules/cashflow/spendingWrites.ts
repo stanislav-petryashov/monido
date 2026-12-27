@@ -2,7 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { SpendingRecords } from '../../domain/api'
-import type { CategoryFlow, SpendingCategory } from '../../domain/types'
+import type { SpendingCategory } from '../../domain/types'
 import { textInEveryLanguage } from '../../i18n/client'
 import { apiFetch, apiSend } from '../../lib/api'
 import { useFamilySettings } from '../../lib/familySettings'
@@ -12,6 +12,7 @@ import { refreshSnapshot } from '../../lib/useFinanceData'
 import { useSingleFlight } from '../../pages/admin/useSingleFlight'
 import { ADMIN_QUERY, useAdminWrite } from '../../pages/admin/adminQuery'
 import { useAdminRows } from '../../pages/admin/useAdminRows'
+import { STANDARD_CATEGORIES } from './standardCategories'
 
 const P = 'modules.cashflow.spending'
 
@@ -39,20 +40,10 @@ export function useCategoryTitle() {
   return (c: SpendingCategory) => (c.kind === 'loan_payment' ? t(`${P}.loanPayments`) : c.name)
 }
 
-/** The standard categories (the names are the locale keys `spending.defaults.<key>`), in the order they are added */
-interface Standard { key: string; flow: CategoryFlow; kind?: 'mandatory' | 'optional'; oneOff?: boolean }
-const DEFAULTS: Standard[] = [
-  ...['housing', 'utilities', 'groceries', 'transport', 'health', 'children', 'insurance'].map(key => ({ key, flow: 'expense' as const, kind: 'mandatory' as const })),
-  ...['cafes', 'entertainment', 'shopping', 'travel', 'other'].map(key => ({ key, flow: 'expense' as const, kind: 'optional' as const })),
-  // income: a salary and a business are active, a bonus is active and does not repeat; dividends, interest, rent and benefits (a pension too) are passive
-  ...['salary', 'business'].map(key => ({ key, flow: 'active' as const })),
-  { key: 'bonus', flow: 'active' as const, oneOff: true },
-  ...['dividends', 'interest', 'rent', 'benefits'].map(key => ({ key, flow: 'passive' as const })),
-]
-/** The standard names in every language, in the order of DEFAULTS: a family may have added them in either */
+/** The standard names in every language, in the order of STANDARD_CATEGORIES: a family may have added them in either */
 const standardNamesQuery = queryOptions({
   queryKey: ['i18n', 'spendingDefaults'],
-  queryFn: () => Promise.all(DEFAULTS.map(d => textInEveryLanguage(`${P}.defaults.${d.key}`))),
+  queryFn: () => Promise.all(STANDARD_CATEGORIES.map(d => textInEveryLanguage(`${P}.defaults.${d.key}`))),
   staleTime: Infinity,
 })
 
@@ -68,7 +59,7 @@ export function useStandardCategories(categories: SpendingCategory[]) {
   const standardNames = useQuery(standardNamesQuery).data
   const taken = new Set(categories.map(c => title(c).toLocaleLowerCase()))
   // a standard category is there when its name in any language is (until the other locales load, the UI language's name)
-  const missing = DEFAULTS.map((d, i) => ({ ...d, name: t(`${P}.defaults.${d.key}`), names: standardNames?.[i] }))
+  const missing = STANDARD_CATEGORIES.map((d, i) => ({ ...d, name: t(`${P}.defaults.${d.key}`), names: standardNames?.[i] }))
     .filter(d => !(d.names ?? [d.name]).some(n => taken.has(n.toLocaleLowerCase())))
   // one run at a time: a double click started two loops over the same list, the second failing on names the first added
   const [once, adding] = useSingleFlight()

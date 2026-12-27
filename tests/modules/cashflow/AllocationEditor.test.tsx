@@ -116,11 +116,11 @@ describe('AllocationEditor', () => {
     expect(screen.getByText('No categories yet.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Categories' })).toHaveAttribute('href', '/cashflow/categories')
     fireEvent.click(screen.getByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(posts).toHaveLength(19))
+    await waitFor(() => expect(posts).toHaveLength(24))
     expect(posts[0]).toEqual({ name: 'Housing', kind: 'mandatory' })
     // income categories carry their flow, not a kind; a bonus does not repeat
-    expect(posts.slice(12)).toEqual([
-      { name: 'Salary', flow: 'active' }, { name: 'Business', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true },
+    expect(posts.slice(16)).toEqual([
+      { name: 'Salary', flow: 'active' }, { name: 'Business', flow: 'active' }, { name: 'Bonus', flow: 'active', oneOff: true }, { name: 'Other income', flow: 'active' },
       { name: 'Dividends', flow: 'passive' }, { name: 'Interest', flow: 'passive' }, { name: 'Rent', flow: 'passive' }, { name: 'Benefits', flow: 'passive' },
     ])
   })

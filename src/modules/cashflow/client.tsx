@@ -18,7 +18,6 @@ export const cashflowClient: ClientModule = {
   },
   // where an account's money comes from and goes, by category
   accountDetail: lazyWithChunks(() => import('./AccountCategories').then(m => ({ default: m.AccountCategories })), 'records'),
-  setupOffer: lazyWithChunks(() => import('./SetupCategories').then(m => ({ default: m.SetupCategories })), 'records'),
   routes: [
     {
       section: 'dashboard', path: '/cashflow', group: 'money', bottomBar: 40, bottomBarTitle: 'modules.cashflow.short', title: 'modules.cashflow.route', icon: IconArrowsExchange, order: 30,

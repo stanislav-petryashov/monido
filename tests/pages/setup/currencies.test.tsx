@@ -112,14 +112,3 @@ it('a repeat run shows a stored "off"', async () => {
   renderWizard({ again: true, step: 'currencies' })
   expect(await tracking()).not.toBeChecked()
 })
-
-it('offers the standard categories and adds them, while income and expenses are tracked', async () => {
-  const mock = stubSetupApi({ answer: {
-    '/api/spending': () => jsonResponse({ categories: [], accounts: [], sources: [] }),
-    'POST /api/spending/categories': () => jsonResponse({ id: 1 }, 201),
-  } })
-  renderWizard({ step: 'currencies' })
-  fireEvent.click(await readyButton('Add standard categories'))
-  await waitFor(() => expect(calls(mock, 'POST').some(([, url]) => url === '/api/spending/categories')).toBe(true))
-  expect(calls(mock, 'POST')[0][2]).toEqual({ name: 'Housing', kind: 'mandatory' })
-})

@@ -1,4 +1,4 @@
-import { Suspense, type FormEvent } from 'react'
+import type { FormEvent } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Loading } from '../../../components/ui/Loading'
@@ -16,7 +16,6 @@ import { SetupBar, type StepProps } from '../SetupBar'
 import { keepAddFieldEnter } from '../addFieldEnter'
 import { Notice } from '../../../components/ui/Notice'
 import { Switch } from '../../../components/ui/Switch'
-import { useClientModules } from '../../../modules/client'
 
 /** Every currency edit saves immediately; the last action only finishes setup. */
 export function CurrenciesStep({ wizard }: StepProps) {
@@ -27,7 +26,6 @@ export function CurrenciesStep({ wizard }: StepProps) {
   const save = useSaveFamilySetting()
   const stored = useFamilyCurrency()
   const writes = useIsMutating()
-  const offers = useClientModules().flatMap(m => (m.setupOffer ? [{ key: m.key, Offer: m.setupOffer }] : []))
   const [runFinish, finishing] = useSingleFlight()
   const ready = settings.data !== undefined && rows.loaded
   const failed = (settings.isError && !settings.data) || (rows.query.isError && !rows.query.data)
@@ -66,7 +64,6 @@ export function CurrenciesStep({ wizard }: StepProps) {
             </label>
             <p className="note note--help">{t('data.setup.flowsHint')}</p>
           </div>
-          {settings.data.trackFlows && <Suspense fallback={null}>{offers.map(({ key, Offer }) => <Offer key={key} />)}</Suspense>}
           <Disclosure variant="inline" className="setup-rates" title={t('data.setup.currencies.ratesTitle')}>
             <Notice as="p" tone="info">{t('data.setup.currencies.ratesHint')}</Notice>
           </Disclosure>

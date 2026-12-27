@@ -2,31 +2,31 @@
 import type { Database } from './db'
 import { InputError, type Actor } from './http'
 import { readSetting } from './familyCurrency'
-import { upsertSetting } from './familySettings'
+import { readFamilySettings, upsertSetting } from './familySettings'
 import { openMonths, parseDraft } from '../domain/monthClose'
 import type { SetupState, SetupView } from '../domain/api'
-import { familyTables, NOT_RESERVED_CATEGORY, quoteIdent } from './tables'
+import { familyTables, quoteIdent } from './tables'
 import { WIPE_KEEP } from './wipe'
+import { serverModules } from '../modules/server'
 
 const KEY = 'setup_state'
 
 /**
  * The tables the wipe and the test-data load both empty that are still not the family's records: the reference lists a fresh
- * install or the wizard's own steps fill (currencies, members, parameters), and the journal of those writes.
+ * install or the wizard's own steps fill (currencies, members, parameters, spending categories), and the journal of those writes.
  * With WIPE_KEEP (the settings, downloaded rates, users and the advisor connector's sign-ins) they are left out of hasData.
  */
-const NOT_DATA = ['currencies', 'members', 'parameters', 'change_log', 'month_draft_revisions', 'family_telegram_pairing', 'family_telegram_reminder_delivery', 'identity_invites'] as const
+const NOT_DATA = ['currencies', 'members', 'parameters', 'spending_categories', 'change_log', 'month_draft_revisions', 'family_telegram_pairing', 'family_telegram_reminder_delivery', 'identity_invites'] as const
 
 /**
  * Whether any table the test-data load would empty holds a family record: every ordinary table of the schema (as the load
- * and the wipe list them) but SQLite's own, WIPE_KEEP and NOT_DATA; the reserved loan_payment category does not count, as a
- * fresh install has it. The names come from the schema, never from a request.
+ * and the wipe list them) but SQLite's own, WIPE_KEEP and NOT_DATA. The names come from the schema, never from a request.
  */
 async function anyFamilyData(db: Database): Promise<boolean> {
   const skip = new Set<string>([...WIPE_KEEP, ...NOT_DATA])
   const tables = familyTables((await db.prepare('PRAGMA main.table_list').all<{ name: string; type: string }>()).results, skip)
   if (tables.length === 0) return false
-  const probes = tables.map(t => `EXISTS (SELECT 1 FROM main.${quoteIdent(t)}${t === 'spending_categories' ? ` WHERE ${NOT_RESERVED_CATEGORY}` : ''})`)
+  const probes = tables.map(t => `EXISTS (SELECT 1 FROM main.${quoteIdent(t)})`)
   const row = await db.prepare(`SELECT (${probes.join(' OR ')}) AS n`).first<{ n: number }>()
   return Number(row?.n ?? 0) === 1
 }
@@ -37,11 +37,16 @@ export async function readSetupState(db: Database): Promise<SetupState> {
   return value === 'done' || value === 'skipped' ? value : 'pending'
 }
 
-/** Writes 'done' or 'skipped' (anything else is 400 invalid_value) with one change_log entry, only when it differs. */
+/** Writes 'done' or 'skipped' (anything else is 400 invalid_value) with one change_log entry, only when it differs. The first of them after a fresh install or a wipe also writes what the modules give a new family (`planSetup`). */
 export async function saveSetupState(db: Database, state: unknown, actor: Actor): Promise<SetupView> {
   if (state !== 'done' && state !== 'skipped') throw new InputError('invalid_value', 400, { column: 'state' })
   const write = await upsertSetting(db, actor, KEY, state)
-  if (write) await db.batch(write.statements)
+  if (write) {
+    const plans = await readSetupState(db) === 'pending' ? serverModules({ demo: false }).flatMap(m => m.planSetup ?? []) : []
+    const { language } = await readFamilySettings(db)
+    const given = await Promise.all(plans.map(plan => plan({ db, language })))
+    await db.batch([...write.statements, ...given.flat()])
+  }
   return setupView(db, new Date())
 }
 

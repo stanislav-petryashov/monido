@@ -578,7 +578,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(await breakDown('Quillmark Bank'))
     expect(within(panel('Quillmark Bank')).getByText('No categories yet.')).toBeInTheDocument()
     fireEvent.click(within(panel('Quillmark Bank')).getByRole('button', { name: 'Add standard categories' }))
-    await waitFor(() => expect(calls.filter(c => c.url === '/api/spending/categories')).toHaveLength(19))
+    await waitFor(() => expect(calls.filter(c => c.url === '/api/spending/categories')).toHaveLength(24))
   })
 
   it('offers the usual lines (the same in May and in April or March) and adds them as editable lines', async () => {

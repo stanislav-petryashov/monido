@@ -1,7 +1,7 @@
 // The server side of the Cash flow module: /api/spending* (the only write path of the spending tables).
 import { errorJson, guard, InputError, readJson, requireRight } from '../../server/http'
 import type { ServerModule } from '../server'
-import { addCategory, deleteCategory, deleteSourceMonth, getSpending, isObject, buildMoveAccountLines, saveAccountLines, saveSourceMonth, updateCategory } from './spending'
+import { addCategory, buildStandardCategories, deleteCategory, deleteSourceMonth, getSpending, isObject, buildMoveAccountLines, saveAccountLines, saveSourceMonth, updateCategory } from './spending'
 
 const BASE = '/api/spending'
 const CATEGORY = new RegExp(`^${BASE}/categories/([^/]+)$`)
@@ -22,6 +22,7 @@ function categoryIdOf(segment: string): number {
 
 export const cashflowServer: ServerModule = {
   key: 'cashflow',
+  planSetup: ({ db, language }) => buildStandardCategories(db, language),
   planRenameAccount: ({ db, actor }, from, to) => buildMoveAccountLines(db, actor, from, to),
   async api(request, { db, url, actor }) {
     const path = url.pathname
