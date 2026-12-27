@@ -137,8 +137,9 @@ export function categorisedMonths(
       const pool = remainder.expense === null || loans === null ? null : remainder.expense + loans
       if (pool === null || free === null || total === null || unlinedLoans === null) unallocated = null
       else {
-        if (free - pool > TOLERANCE) warn({ code: 'lines_exceed_total', params: { context: 'sources', month, lines: round2(free), total: round2(pool) } })
-        unallocated = round2(Math.max(0, pool - free - unlinedLoans))
+        const room = pool - unlinedLoans
+        if (free - room > TOLERANCE) warn({ code: 'lines_exceed_total', params: { context: 'sources', month, lines: round2(free), total: round2(room) } })
+        unallocated = round2(Math.max(0, room - free))
       }
     } else {
       unallocated = total === null || remainder.active === null || remainder.passive === null ? null : round2(remainder.active + remainder.passive)

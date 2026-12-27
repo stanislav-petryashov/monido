@@ -76,6 +76,8 @@ export interface ClientModule {
   signInSwitchNotice?: ComponentType
   /** An offer in the last setup step, while income and expenses are tracked. Lazy; draws nothing when there is nothing to offer */
   setupOffer?: ComponentType
+  /** The page where a bank statement is loaded instead of typing the month's amounts: the first month close links to it */
+  statementsPath?: string
 }
 
 /** In MODULE_KEYS order (a module with no client part is absent): the order of the blocks on Overview. */

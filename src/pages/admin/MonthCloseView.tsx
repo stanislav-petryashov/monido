@@ -211,8 +211,7 @@ export function MonthCloseView() {
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
   const narrow = useMedia('(max-width: 1199px)')
-  // Claude's page, which loads statements: absent in the demo
-  const advisor = useClientModules().some(mod => mod.routes?.some(r => r.path === '/advisor/ask'))
+  const statementsPath = useClientModules().find(mod => mod.statementsPath)?.statementsPath
   const phone = useMedia(PHONE)
   // after a pause of two or more open months: one grid of month-end balances for all but the newest
   const [catchingUp, setCatchingUp] = useState(false)
@@ -566,7 +565,7 @@ export function MonthCloseView() {
       {month && (
         <>
           <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
-            statements={canEdit && !state.lastClosed && advisor}
+            statementsPath={canEdit && !state.lastClosed ? statementsPath : undefined}
             later={state.queue.slice(1)} action={reopenButton} onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">

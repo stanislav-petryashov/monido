@@ -6,7 +6,8 @@ describe('dateMask', () => {
     expect(type('31122028', 'ru-RU')).toBe('12.2028')
     expect(type('05122028', 'ru-RU')).toBe('12.2028')
     expect(type('31.12.2028', 'ru-RU')).toBe('12.2028')
-    expect(type('12312028', 'en-US')).toBe('12/2028')
+    for (const day of ['05', '19', '20', '31']) expect(type(`12${day}2028`, 'en-US')).toBe('12/2028')
+    expect(type('122020', 'en-US')).toBe('12/2020')
     expect(maskDate('5.12.2028', 'ru-RU', true, 'my')).toBe('12.2028')
     // a finished month keeps dropping what is typed past its end
     expect(type('1220301', 'ru-RU')).toBe('12.2030')
