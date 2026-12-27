@@ -100,6 +100,7 @@ describe('advisorContext', () => {
     ]
     const goal: GoalItem = { id: 'car', name: 'Car', target: 10000, current: 2000, target_date: '2033-01-31', emoji: null, currency: 'EUR', targetBase: 11000, currentBase: 2200 }
     const noRate: GoalItem = { ...goal, id: 'boat', currency: 'XYZ', targetBase: null, currentBase: null }
+    const optional = { categoryId: 3, name: 'Cafés', kind: 'optional' as const, flow: 'expense' as const, oneOff: false }
     const s = makeSnapshot()
     const [mortgage, car] = s.capital!.loans
     const ctx = advisorContext(makeSnapshot({
@@ -107,9 +108,9 @@ describe('advisorContext', () => {
       cashflow: { ...s.cashflow, rows, avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
       spending: {
         months: [
-          { month: '2031-02', categories: [], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 10 },
-          { month: '2031-05', categories: [], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 85 },
-          { month: '2031-06', categories: [], allocatedBase: 0, totalBase: 0, unallocatedBase: null, coveragePct: null },
+          { month: '2031-02', categories: [{ ...optional, amountBase: 9000 }], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 10 },
+          { month: '2031-05', categories: [{ ...optional, amountBase: 600 }, { ...optional, categoryId: 4, kind: 'mandatory', amountBase: 1800 }], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 85 },
+          { month: '2031-06', categories: [{ ...optional, amountBase: 300 }, { ...optional, categoryId: 5, amountBase: null }], allocatedBase: 0, totalBase: 0, unallocatedBase: null, coveragePct: null },
         ],
         mandatory: { perMonthBase: 1800, months: 2 },
       },
@@ -129,6 +130,8 @@ describe('advisorContext', () => {
     // a loan without a rate is left out of the payments but named; one with no payment this month changes nothing
     expect(ctx.rateless).toEqual({ loans: [{ name: 'Car loan', currency: 'XYZ' }], goals: [{ id: 'boat', name: 'Car', currency: 'XYZ' }] })
     expect(ctx.mandatory).toEqual({ perMonthBase: 1800, months: 2 })
+    // 600 + 300 over the three averaged months; an amount without a rate is not taken off the expenses
+    expect(ctx.optionalPerMonth).toBe(300)
     expect(ctx.coverage).toEqual([85, null])
     expect(ctx.liquid).toBe(19268)
     expect(ctx.earners).toEqual([{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }])

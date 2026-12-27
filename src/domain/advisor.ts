@@ -131,6 +131,8 @@ export interface AdvisorContext {
   /** Σ capital.loans[].paymentBase — the current scheduled payments (a loan without a rate left out) */
   loanPaymentsPerMonth: number
   mandatory: MandatorySpending | null
+  /** 3-month average of the optional categories (the recent trend's window): what the stress test may take off the expenses */
+  optionalPerMonth: number
   /** coveragePct of the window's months with category data, oldest first */
   coverage: (number | null)[]
   /** The bank accounts' money at the latest balances; null — no balances, or one is missing or without a rate (gap `liquid_unknown`) */
@@ -161,12 +163,16 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
   // the rows avg3m averages (a month with a rateless row left out): summed over the same months it is divided by
   const byMember = new Map<string, number>()
   let shared = 0
-  for (const r of averagedRows(s.cashflow.rows, month, AVERAGE_MONTHS).filter(r => !r.loan)) {
+  const averaged = averagedRows(s.cashflow.rows, month, AVERAGE_MONTHS)
+  for (const r of averaged.filter(r => !r.loan)) {
     if (!r.activeBase) continue
     if (r.member === SHARED_MEMBER) shared += r.activeBase
     else byMember.set(r.member, (byMember.get(r.member) ?? 0) + r.activeBase)
   }
   const divisor = Math.max(1, avg.months)
+  const averagedMonths = new Set(averaged.map(r => r.month))
+  const optional = s.spending.months.filter(m => averagedMonths.has(m.month))
+    .flatMap(m => m.categories).filter(c => c.kind === 'optional').reduce((sum, c) => sum + (c.amountBase ?? 0), 0)
   const earners = [...byMember]
     .map(([member, total]) => ({ member, activePerMonth: round2(total / divisor) }))
     .filter(e => e.activePerMonth > 0)
@@ -185,6 +191,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     fundExpense: s.cashflow.avg12m.months > 0 ? s.cashflow.avg12m.expensePerMonth : null,
     loanPaymentsPerMonth: round2(loanPaymentsBase(s.capital?.loans ?? [])),
     mandatory: s.spending.mandatory,
+    optionalPerMonth: round2(optional / divisor),
     coverage: s.spending.months.filter(m => inWindow(m.month)).map(m => m.coveragePct),
     liquid: s.capital && liquidKnown(s) ? s.capital.liquid : null,
     earners,
