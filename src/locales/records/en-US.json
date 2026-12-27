@@ -744,7 +744,7 @@
       "noFlows": "No income or expenses this month",
       "overspent": "Overspent",
       "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
-      "statement": "Have a bank statement? <ask>Load it through Claude</ask>, and the amounts fill in by themselves."
+      "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>."
     },
     "general": {
       "trackFlows": "Track income and expenses when closing the month",
@@ -823,6 +823,61 @@
       "exampleBroker": "Broker",
       "hidden": "Amounts are hidden. Show them to paste a sheet.",
       "hiddenPasted": "The sheet is pasted; its amounts are hidden."
+    },
+    "statement": {
+      "open": "Load a bank statement",
+      "title": "Bank statement: {{account}}",
+      "text": "Choose the CSV file of {{month}} from your bank's site or app. It is read on this device and is not sent anywhere.",
+      "otherFile": "Choose another file",
+      "unreadable": "No operations found in this file: it needs a date and an amount in every row. If the bank gives an Excel file, open it and save it as CSV.",
+      "columns": "Columns of the file",
+      "column": {
+        "date": "Date",
+        "amount": "Amount",
+        "expense": "Expenses, if in a column of their own",
+        "type": "Income or expense",
+        "text": "Description",
+        "category": "The bank's category"
+      },
+      "choose": "Choose…",
+      "noColumn": "Not in the file",
+      "typeExpense": "An expense is marked as",
+      "sign": "Which amounts are expenses",
+      "minusExpense": "With a minus",
+      "minusIncome": "Without a minus",
+      "allIncome": "None: all are income",
+      "allExpense": "All",
+      "check": "Open a group to see its operations. Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
+      "groupCategory": "Category in Monido",
+      "noCategory": "Without a category",
+      "skip": "Do not count",
+      "totals": "Income: {{income}}, expenses: {{expense}}",
+      "none": "The file has no operations of {{month}} in this account's currency.",
+      "replaces": "The income, expenses and categories entered for this account will be replaced. The balance stays as it is.",
+      "balance": "The balance at the end of the month is still to be typed by hand.",
+      "apply": "Fill in the amounts",
+      "leftOut": {
+        "otherMonths_one": "{{count}} operation of other months is left out.",
+        "otherMonths_other": "{{count}} operations of other months are left out.",
+        "otherCurrency_one": "{{count}} operation is not in {{currency}} and is left out. If the file has a column with amounts in {{currency}}, choose it.",
+        "otherCurrency_other": "{{count}} operations are not in {{currency}} and are left out. If the file has a column with amounts in {{currency}}, choose it.",
+        "unread_one": "The amount of {{count}} operation could not be read: add it by hand.",
+        "unread_other": "The amounts of {{count}} operations could not be read: add them by hand.",
+        "ownTransfer_one": "{{count}} transfer between own accounts is not counted.",
+        "ownTransfer_other": "{{count}} transfers between own accounts are not counted.",
+        "loan_one": "{{count}} operation equals a loan payment of this month and is not counted: Monido adds loan payments itself.",
+        "loan_other": "{{count}} operations equal loan payments of this month and are not counted: Monido adds loan payments itself.",
+        "failed_one": "{{count}} declined operation is not counted.",
+        "failed_other": "{{count}} declined operations are not counted."
+      },
+      "words": {
+        "amount": "amount, sum",
+        "expense": "debit, withdrawal, paid out, money out, expense",
+        "text": "description, merchant, details, payee, purpose",
+        "category": "category",
+        "ownTransfer": "own account, internal transfer, between accounts",
+        "failed": "failed, declined, cancelled, canceled, rejected"
+      }
     }
   },
   "modules": {

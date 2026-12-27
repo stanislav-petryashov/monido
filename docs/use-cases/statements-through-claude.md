@@ -1,6 +1,6 @@
 # How can we close the month from bank statements without typing them in?
 
-**Send Claude a statement or a loan agreement; the app checks what Claude read and shows a draft. Nothing is written until you say yes, and the month closes only when you say so.** Claude reads the documents; the app never parses files, moves money or connects to a bank.
+**Send Claude a statement or a loan agreement; the app checks what Claude read and shows a draft. Nothing is written until you say yes, and the month closes only when you say so.** Claude reads the documents; the app never moves money or connects to a bank.
 
 ## The situation
 

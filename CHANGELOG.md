@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Close month" loads a bank's CSV statement into an account's income and expenses, without Claude: the operations are read on your device, grouped by the bank's category, and only the totals and categories you confirm are filled in. Transfers between own accounts, declined operations and loan payments come marked as not counted.
+
 ### Changed
 
 - "Advisor" opens the page about asking Claude directly; it no longer has two tabs.
+- The screen that connects Claude names everything it may write: statements, new loans, spending by category and closing a month.
 
 ### Removed
 
