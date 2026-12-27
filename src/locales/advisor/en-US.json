@@ -103,13 +103,13 @@
         "unnamed": "Unnamed app",
         "sendsTo": "Sends the answer to",
         "check": "Continue only if you just started this in Claude. Any app can pick any name.",
-        "grants": "Claude will read the family’s numbers and, if you may edit data, save spending by category as {{member}}. You can disconnect under Advisor.",
+        "grants": "Claude will read the family’s numbers and, if you may edit data, save what you confirm as {{member}}: statements, new loans, spending by category and closing a month. You can disconnect under Advisor.",
         "allow": "Allow",
         "deny": "Deny",
         "back": "Open Advisor",
         "failed": "Could not send your answer",
         "titleFamily": "Allow Claude to act as the family?",
-        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans and spending. You can disconnect under Advisor."
+        "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans, spending and closing a month. You can disconnect under Advisor."
       },
       "manual": {
         "title": "Copy a question with your data",
