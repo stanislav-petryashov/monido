@@ -271,6 +271,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const steps = equity && purchase && held ? equitySteps(purchase, { value: held.value, currency: held.currency }, equity.loans) : null
   /** The year a new valuation is for: the closed month's, or the next after a valuation of it or later */
   const enterYear = latest && latest.year >= currentYear ? latest.year + 1 : currentYear
+  /** That year has not begun: the button names no year, and the form leaves it to be typed (a missed earlier one) */
+  const yearAhead = enterYear > Math.max(currentYear, new Date().getUTCFullYear())
   const stale = latest !== null && month !== null && latest.year < currentYear
   const editorOpen = addingValuation || editingProperty || editingRowid !== null
 
@@ -279,7 +281,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
     void discard(() => {
       cancelEditors()
       setPropertyTarget(propInfo)
-      const data = { valuation_year: String(enterYear), currency: latest?.currency || propInfo.purchase_currency || currencies[0] || '' }
+      const data = { valuation_year: yearAhead ? '' : String(enterYear), currency: latest?.currency || propInfo.purchase_currency || currencies[0] || '' }
       setNewValuationBaseline(data)
       setNewValuation(data)
       setAddingValuation(true)
@@ -364,7 +366,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             ) : (
               <>
                 <PropertyHead name={propInfo.name} member={propInfo.member} members={familyOrder} currency={latest?.currency ?? propInfo.purchase_currency} purchaseDate={propInfo.purchase_date}
-                  enter={canEdit ? { label: t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
+                  enter={canEdit ? { label: yearAhead ? t('modules.real_estate.enterAny') : t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
                   menu={menu} />
                 {stale && latest && month && <StaleNotice year={currentYear} month={month} valued={latest.year} />}
                 {latest && (

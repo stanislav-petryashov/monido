@@ -3,6 +3,7 @@ import { usePrivacy } from '../../lib/privacy'
 import { WarningsBanner } from '../WarningsBanner'
 import { isDistorting } from '../../lib/snapshotSelectors'
 import { useTranslation } from 'react-i18next'
+import { HEALTH_KEYS } from '../../domain/health'
 import type { FinanceSnapshot } from '../../domain/types'
 import { fmtMonth } from '../../lib/formatters'
 import { QuestionPanel } from './QuestionPanel'
@@ -35,7 +36,10 @@ export function FinancialAnswers({ snapshot, page }: { snapshot: FinanceSnapshot
     answer={page === 'goals' ? (!snapshot.trackFlows || !month ? t('financialQuestions.goalsUnknown') : t('financialQuestions.goalsAnswer', { count: snapshot.goals.plan.allocations.filter(a => a.status === 'at_risk' || a.status === 'unreachable').length })) : undefined}>
     {page === 'goals' && <p className="note note--help">{t('financialQuestions.goalsNote')} <Link className="link-accent" to="/available-money">{t('financialQuestions.reserveLink')}</Link></p>}
     <Disclosure variant="inline" title={t('ux.calculationDetails')}>
-      {page === 'health' && <p className="note note--help">{t('financialQuestions.healthNote')}</p>}
+      {page === 'health' && <>
+        <dl className="metric-meanings">{HEALTH_KEYS.map(key => <div key={key}><dt>{t(`metrics.${key}.title`)}</dt><dd>{t(`metrics.${key}.meaning`)}</dd></div>)}</dl>
+        <p className="note note--help">{t('financialQuestions.healthNote')}</p>
+      </>}
       <p className="note note--help">{t('financialQuestions.qualityNote', { capital: snapshot.asOf.capitalDate ? fmtMonth(snapshot.asOf.capitalDate.slice(0, 7)) : '—', flow: month ? fmtMonth(month) : '—' })}</p>
       <div className="financial-links">
         <Link className="link-accent" to="/available-money">{t('financialQuestions.reserveLink')}</Link>

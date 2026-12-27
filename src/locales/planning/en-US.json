@@ -69,11 +69,12 @@
     "clear": "Clear confirmation",
     "invalid": "Earmarks must be nonnegative and together cannot exceed this balance.",
     "allLiquid": "All liquid assets",
-    "reserveLink": "Compare designated reserve",
+    "reserveLink": "Money set aside for the fund",
     "enterAmount": "Enter an amount or 0",
     "useValues": "Use {{month}}'s values",
     "captionInvalid": "this month's amounts do not fit the balance: confirm again",
-    "noCoverage": "Months of usual expenses need three consecutive closed months of known, positive spending ending at the balance month."
+    "noCoverage": "Months of usual expenses need three consecutive closed months of known, positive spending ending at the balance month.",
+    "freeShort": "All your money at hand is less than an emergency fund of {{months}} of expenses ({{goal}}). Treat it as that fund for now, not as spare money."
   },
   "pages": {
     "netWorth": {

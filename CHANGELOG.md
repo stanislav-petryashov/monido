@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Available money": a bank account starts as "Available at once". Other kinds of accounts still start as not available.
 - A goal's deadline is labelled "Deadline (month and year)" and takes a whole date too: 31.12.2028 gives December 2028.
 - While a database copy is being prepared, its button says so.
+- The emergency fund has one name and one goal, three months of expenses, on every page. Overview and "Available money" named six months, Financial health three.
+- "Available money" says when all the money at hand is less than the emergency fund's goal, instead of calling it free to spend.
+- "Where the income went" calls its total "Kept": it includes the loan principal paid, so it is not the "Saved" figure above.
+- "Current stability" says how many metrics are in good shape and names the worst ones.
+- "About these figures" on Financial health explains each metric.
 
 ### Fixed
 
@@ -29,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The month draft Claude reads has its totals rounded to cents.
 - "Available money": a second click right after confirming an account no longer confirms the next one, which opens in the same place.
 - A month close without accounts asks to add one instead of fixing invalid values.
+- An app without data no longer shows "Data warnings" on every page.
+- A goal no longer shows its last, partial contribution as a new monthly amount.
+- Real estate no longer suggests a valuation for a year that has not begun ("Add a valuation" leaves the year to you), and says when a new property appears in net worth.
+- The Russian advice on Financial health addresses the reader formally, as the rest of the app does.
 - The deletion of all data says that Claude is disconnected and how to connect it again.
 
 ## [1.26.0] - 2026-12-12

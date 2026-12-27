@@ -54,6 +54,13 @@ const row = (name: string) => screen.getByRole('listitem', { name })
 beforeEach(() => { state.canEdit = true; state.baseline = { perMonth: 2000, months: ['2031-04', '2031-05', '2031-06'] }; stored = confirmed(); failPut = null; writes.length = 0; serve() })
 
 describe('the hero, confirmed', () => {
+  it('calls the money the emergency fund, not free money, while all of it is less than the goal of three months', async () => {
+    state.baseline = { perMonth: 6000, months: ['2031-04', '2031-05', '2031-06'] }
+    await draw()
+    expect(within(hero()).getByText(/less than an emergency fund of 3 mo of expenses \(\$18,000\)/)).toBeInTheDocument()
+    expect(within(hero()).queryByText(/What you can spend/)).toBeNull()
+  })
+
   it('shows the free amount, its months of usual expenses and the two minis', async () => {
     await draw()
     const h = within(hero())
@@ -61,7 +68,7 @@ describe('the hero, confirmed', () => {
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$8,000')
     expect(h.getByText(/committed payments: 4 mo of usual expenses/)).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Cushion$4,400')
-    expect(h.getByText('2.2 mo of expenses, goal 6 mo')).toBeInTheDocument()
+    expect(h.getByText('2.2 mo of expenses, goal 3 mo')).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Available at once$15,500')
     expect(h.getByText('43.7% of the money on the accounts')).toBeInTheDocument()
   })

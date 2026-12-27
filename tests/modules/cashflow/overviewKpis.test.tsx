@@ -51,7 +51,7 @@ describe('the cash-flow KPI cells', () => {
     expect(left.querySelector('.kpi__meta')).toHaveTextContent('+$34 to August 2026, savings rate 20.1%')
     expect(cushion.querySelector('.figure-label')).toHaveTextContent('Emergency fund')
     expect(cushion.querySelector('.kpi__value')).toHaveTextContent('1.8 mo')
-    expect(cushion.querySelector('.kpi__meta')).toHaveTextContent('of 6 mo by the goal')
+    expect(cushion.querySelector('.kpi__meta')).toHaveTextContent('goal 3 mo')
   })
 
   it('without the month before there is no change: just the value, and the rate on its own', () => {

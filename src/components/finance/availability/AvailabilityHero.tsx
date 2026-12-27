@@ -52,12 +52,15 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, perMont
   }
   const reserve = parts.parts.find(p => p.key === 'reserve')!.amount
   const free = parts.parts.find(p => p.key === 'free')!.amount
+  // all the money at once is less than the cushion's goal: it is the cushion, not spare money
+  const goal = perMonth === null ? null : perMonth * goalMonths
+  const short = goal !== null && parts.available < goal
   const reserveMeta = [perMonth !== null && t('availability.reserveMonths', { months: masked(fmtMonths(reserve / perMonth)) }), t('availability.reserveGoal', { months: fmtMonths(goalMonths) })].filter(Boolean).join(', ')
   return <section className="card card--p avail-hero" aria-label={t('availability.heroLabel')}>
     <div>
       {label}
       <div className="avail-hero__big num">{money(free, baseCurrency)}</div>
-      <p className="avail-hero__lead">{perMonth === null || hidden ? t('availability.freeLead') : t('availability.freeLeadMonths', { months: fmtMonths(free / perMonth) })}</p>
+      <p className="avail-hero__lead">{short && !hidden ? t('availability.freeShort', { months: fmtMonths(goalMonths), goal: money(goal, baseCurrency) }) : perMonth === null || hidden ? t('availability.freeLead') : t('availability.freeLeadMonths', { months: fmtMonths(free / perMonth) })}</p>
       {perMonth === null && <p className="note">{t('availability.noCoverage')}</p>}
       <RecordKpis className="avail-mini" cells={[
         { key: 'reserve', label: t('availability.reserve'), value: money(reserve, baseCurrency), meta: reserveMeta || null },

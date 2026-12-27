@@ -29,6 +29,8 @@ export function zoneThresholds(key: HealthKey): readonly [number, number, number
   return ZONES[key].thresholds
 }
 
+/** The emergency fund's goal, months of expenses: where its zone turns green; the one goal every page names */
+export const CUSHION_GOAL_MONTHS = zoneThresholds('emergency_months')[1]
 /** The payment share's norm, %: where the debt_payment_ratio zone stops being green (the "smaller" alternative stays under it; both advisor cards print it) */
 export const DEBT_NORM_PCT = zoneThresholds('debt_payment_ratio')[1]
 

@@ -1,17 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { KpiCell } from '../../components/cards/KpiCell'
-import { emergencyFundMonths, zoneThresholds } from '../../domain/health'
+import { CUSHION_GOAL_MONTHS, emergencyFundMonths } from '../../domain/health'
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtMonth, fmtMonths, fmtPct } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { overviewFlow, type OverviewFlow } from '../../lib/snapshotSelectors'
 import { useSnapshot } from '../../lib/useFinanceData'
-
-/**
- * The cushion the cell measures against: no parameter holds a target of its own, so it is where the emergency-fund
- * zone stops being green and turns excellent (`zoneThresholds` in src/domain/health.ts: 6 months).
- */
-const CUSHION_TARGET = zoneThresholds('emergency_months')[2]
 
 /** The closed month's flows with the change of one figure against the month before, worded; null — no month before */
 function useFlowKpi() {
@@ -52,6 +46,6 @@ export function LeftCell() {
 export function CushionCell() {
   const { t, s } = useFlowKpi()
   return (
-    <KpiCell label={t('metrics.emergency_months.title')} value={fmtMonths(s ? emergencyFundMonths(s) : null)} delta={t('pages.overview.cushionOf', { target: fmtMonths(CUSHION_TARGET) })} current />
+    <KpiCell label={t('metrics.emergency_months.title')} value={fmtMonths(s ? emergencyFundMonths(s) : null)} delta={t('pages.overview.cushionOf', { target: fmtMonths(CUSHION_GOAL_MONTHS) })} current />
   )
 }

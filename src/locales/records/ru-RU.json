@@ -1013,7 +1013,7 @@
       "valuationOf": "оценка {{year}}",
       "changeFor": "{{change}} за {{year}}",
       "equityLine": "своя доля {{equity}}, кредит {{ltv}}",
-      "notInSnapshot": "Объект отсутствует в закрытом снимке",
+      "notInSnapshot": "Объекта пока нет в капитале: он появится, когда вы закроете месяц.",
       "shareOfAssets": "Доля в активах",
       "shareOf": "{{share}} из {{total}}",
       "shareTrack": "Доля каждого объекта в активах",
@@ -1104,7 +1104,8 @@
       "changesAll_many": "Меняется во всех {{count}} оценках объекта сразу",
       "changesAll_other": "Меняется во всех {{count}} оценках объекта сразу",
       "firstValuation": "Первая оценка: с неё объект попадёт в активы. Валюта та же, что у покупки.",
-      "equityLine_mortgage": "своя доля {{equity}}, ипотека {{ltv}}"
+      "equityLine_mortgage": "своя доля {{equity}}, ипотека {{ltv}}",
+      "enterAny": "Добавить оценку"
     }
   },
   "ux": {

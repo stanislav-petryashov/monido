@@ -6,7 +6,7 @@ import { emergencyMonths } from './cashflow'
 import { isoDate, monthEnd, monthOf, monthsBetween, shiftMonth } from './dates'
 import { convert, round2 } from './fx'
 import { allocateGoals, firstShare, goalShifts, PROJECTION_HORIZON_MONTHS, type GoalShift } from './goals'
-import { DEBT_NORM_PCT, zoneOf, zoneThresholds } from './health'
+import { CUSHION_GOAL_MONTHS, DEBT_NORM_PCT, zoneOf } from './health'
 import { calcMonthlyPayment } from './loans'
 import type { GoalRow, GoalStatus, MsgParams, Rates, Zone } from './types'
 
@@ -327,7 +327,7 @@ export interface Evaluation { impact: Impact; alternatives: Alternative[] }
 
 const MAX_ALTERNATIVES = 3
 /** Months of expenses the liquid money keeps after a purchase or a down payment: where the emergency zone turns green */
-const FUND_MONTHS = zoneThresholds('emergency_months')[1]
+const FUND_MONTHS = CUSHION_GOAL_MONTHS
 /** Alternative amounts are rounded down to this many units of the scenario currency */
 const AMOUNT_STEP = 1000
 const LONGER_TERM_STEP_MONTHS = 12

@@ -177,7 +177,7 @@ describe('where the income went', () => {
     renderWithSnapshot(<CashFlow />, snapshot)
     const card = screen.getByRole('region', { name: 'Where the income went' })
     expect(card.previousElementSibling).toHaveAccessibleName('Income and expenses')
-    expect(within(card).getByText(/^Of \$175,050 earned, you saved \$41,945 \(24%\)/)).toBeInTheDocument()
+    expect(within(card).getByText(/^Of \$175,050 earned, you kept \$41,945 \(24%\)/)).toBeInTheDocument()
     fireEvent.click(within(card).getByRole('button', { name: /^Optional/ }))
     fireEvent.click(within(within(card).getByRole('list', { name: 'Optional' })).getAllByRole('button', { name: 'Open history' })[1]!)
     expect(window.location.search).toBe('?p=year&category=11')

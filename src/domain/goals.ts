@@ -169,7 +169,9 @@ export function savingToMeet(goals: GoalRow[], goalId: string, saving: number | 
  */
 export function shareSteps(shares: number[], thisMonth: string): { now: number; later: { month: string; perMonthBase: number; next: number | null } | null } {
   const now = shares[0] ?? 0
-  const i = shares.findIndex((v, k) => k > 0 && v > SHARE_CENT && Math.abs(v - now) > SHARE_CENT)
+  // the last share is only what the target still lacked, not a new pace
+  const last = shares.findLastIndex(v => v > SHARE_CENT)
+  const i = shares.findIndex((v, k) => k > 0 && !(k === last && v < (shares[k - 1] ?? 0)) && v > SHARE_CENT && Math.abs(v - now) > SHARE_CENT)
   const changed = shares[i]
   return { now, later: changed === undefined ? null : { month: shiftMonth(thisMonth, i + 1), perMonthBase: changed, next: shares[i + 1] ?? null } }
 }
