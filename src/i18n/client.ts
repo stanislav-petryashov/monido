@@ -1,4 +1,5 @@
 import { bootstrapLanguage } from '../lib/bootstrapLanguage'
+import { writeItem } from '../lib/storage'
 import type { i18n as I18n } from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { loadChunkMessages, type LocaleChunk } from './chunks'
@@ -13,7 +14,10 @@ function browserLanguage(): Language | null {
 }
 
 function markDocument(lang: Language) {
-  if (typeof document !== 'undefined') document.documentElement.lang = lang
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = lang
+  // public/theme-init.js says it when a later visit cannot load the app itself
+  writeItem('local', 'fc.slow', JSON.stringify([i18n.t('common.slow'), i18n.t('common.pageRetry')]))
 }
 
 /** What is merged into a language's `translation` namespace: its main file or a locale chunk (src/i18n/chunks.ts). */

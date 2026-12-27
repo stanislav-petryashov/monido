@@ -172,6 +172,24 @@ describe('categorisedMonths: account lines', () => {
     expect(m).toMatchObject({ totalBase: 1200, allocatedBase: 1200, unallocatedBase: 0, coveragePct: 100 })
   })
 
+  it('a loan payment is in its category by itself: never unallocated, and counted in the coverage', () => {
+    const loanRow: CashflowRowBase = { ...cf('2031-05', 200, true) }
+    const { months: [m] } = run([line('A', 2, 300)], [account('A', { expense: 1000 }), loanRow], 'expense')
+    expect(m.categories.map(c => [c.kind, c.amountBase])).toEqual([['loan_payment', 200], ['mandatory', 300]])
+    expect(m).toMatchObject({ allocatedBase: 500, totalBase: 1200, unallocatedBase: 700 })
+    // an older hand-entered line covers a part of the payment: the rest is added, not the whole
+    const partly = run([line('A', 2, 300)], [account('A', { expense: 1000 }), loanRow], 'expense', [spend('2031-05-01', 1, 150, 'Card')]).months[0]
+    expect(partly).toMatchObject({ allocatedBase: 500, unallocatedBase: 700 })
+    // loans alone do not make a month a sorted one
+    expect(run([], [account('A', { expense: 1000 }), loanRow], 'expense').months).toEqual([])
+  })
+
+  it('a loan payment without a rate leaves the month unknown', () => {
+    const loanRow: CashflowRowBase = { ...cf('2031-05', 200, true), expenseBase: null }
+    const { months: [m] } = run([line('A', 2, 300)], [account('A', { expense: 1000 }), loanRow], 'expense')
+    expect(m).toMatchObject({ totalBase: null, unallocatedBase: null, coveragePct: null })
+  })
+
   it('free-source lines over the pool are clamped to 0 and warned (the soft cap)', () => {
     const { months: [m], warnings } = run([line('A', 2, 900)], [account('A', { expense: 1000 })], 'expense', [spend('2031-05-01', 3, 300, 'Card')])
     expect(m.unallocatedBase).toBe(0)

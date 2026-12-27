@@ -240,6 +240,8 @@ describe('evaluateScenario: stress test', () => {
     const partly = evaluateScenario(ctxOf({ mandatory: { perMonthBase: 100, months: 1 }, optionalPerMonth: 0, liquid: 1000 }), { kind: 'buy_now', amount: 100, currency: 'USD' }, {})
     expect(partly.stress).toEqual({ earner: 'Robin', months: 0.45 })
     expect(partly.zones.stress).toBe('red')
+    // and is not left for living either: 5000 − 3500
+    expect(partly.now.leftForLiving).toBe(1500)
   })
 
   it('income that is all the Shared member’s has no earner to stop: no stress test, a no_earner gap', () => {
@@ -577,6 +579,13 @@ describe('evaluate: alternatives', () => {
     expect(bigger?.impact.after.emergencyMonths).toBe(3.78)
     // 30 000 needs D > 21 000, above the cap: no down payment keeps the fund
     expect(alt(evaluate(withFund(30000), short, {}), 'bigger_down_payment')).toBeUndefined()
+  })
+
+  it('buy_now: no “save_up” when refilling the fund takes more than five years', () => {
+    const slow = (saved: number) => evaluate(ctxOf({ liquid: 1000, goals: [], incomePerMonth: 3500 + saved }), { kind: 'buy_now', amount: 500, currency: 'USD' }, {})
+    // 500 − (1000 − 3 × 3500) = 10 000 to save
+    expect(alt(slow(200), 'save_up')?.scenario).toMatchObject({ amount: 10000 })
+    expect(slow(100).alternatives).toEqual([])
   })
 
   it('buy_now: “save_up” for the months that keep the emergency fund at 3 months after paying, only when it would drop below', () => {

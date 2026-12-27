@@ -65,7 +65,8 @@ describe('LanguageMenu', () => {
     fireEvent.click(await screen.findByRole('menuitemradio', { name: russian }))
     await waitFor(() => expect(currentLanguage()).toBe('ru-RU'))
     expect(document.documentElement.lang).toBe('ru-RU')
-    expect(stored.size).toBe(0)
+    // the words of the slow-load notice, never the choice
+    expect([...stored.keys()]).toEqual(['fc.slow'])
     expect(screen.queryByRole('menu')).toBeNull()
   })
 

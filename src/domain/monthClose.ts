@@ -375,6 +375,7 @@ export function draftTotals(rows: DraftRow[], hints: Record<AccountKey, number>,
     }
   }
   return [...totals.values()].sort((a, b) => compareText(a.currency, b.currency))
+    .map(t => ({ ...t, income: round2(t.income), expense: round2(t.expense), balanceChange: round2(t.balanceChange) }))
 }
 
 /** Old months closed before the wizard where an account of the previous month has no balance or flows. */

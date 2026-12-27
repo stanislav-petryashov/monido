@@ -27,6 +27,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   const money = useMoney()
   const { query, aggregate, save, remove } = useAvailability(snapshot)
   const [open, setOpen] = useState<string | null>(null)
+  const [chained, setChained] = useState(false)
   const [dirty, setDirty] = useState(false)
   // the stored answer the open editor started from while the person types: a refetch then leaves their input alone
   const [typedOver, setTypedOver] = useState<string | null>(null)
@@ -44,7 +45,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
     goals: <Link to="/goals" className="link-accent">{t('availability.goalsLink')}</Link>,
   }
   const blockedNote = progress.waiting.length > 0 ? null : aggregate.incomplete ? t('availability.missingBalances') : progress.confirmed > 0 && aggregate.accounts.some(r => r.status === 'missingFx') ? t('availability.missingRate') : null
-  const show = (key: string | null) => discard(() => { setOpen(key); setDirty(false); setTypedOver(null); save.reset() })
+  const show = (key: string | null) => discard(() => { setOpen(key); setChained(false); setDirty(false); setTypedOver(null); save.reset() })
   const saved = (account: AccountValue) => {
     // the next unconfirmed account opens: after this one in the list, else from the top
     const at = progress.waiting.findIndex(a => keyOf(a) === keyOf(account))
@@ -53,6 +54,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
     setDirty(false)
     setTypedOver(null)
     setOpen(next ? keyOf(next) : null)
+    setChained(true)
   }
 
   return <>
@@ -72,7 +74,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
           const stored = assessment ? [assessment.month, assessment.currency, assessment.balance, assessment.available, assessment.reserve, assessment.goals, assessment.commitments].join('|') : ''
           return <AccountRow key={key} account={account} assessment={assessment} status={status} month={month} members={snapshot.members} money={money} open={isOpen}
             onAction={editable && account.value >= 0 ? () => show(isOpen ? null : key) : undefined}>
-            {isOpen && <AssessmentEditor key={typedOver ?? stored} account={account} prior={assessment} month={month} balanceDate={snapshot.asOf.capitalDate!} pending={save.isPending} error={save.error} money={money}
+            {isOpen && <AssessmentEditor key={typedOver ?? stored} account={account} prior={assessment} chained={chained} month={month} balanceDate={snapshot.asOf.capitalDate!} pending={save.isPending} error={save.error} money={money}
               onDirty={d => { setDirty(d); setTypedOver(was => d ? was ?? stored : null) }} onCancel={() => show(null)} onSave={value => save.mutate(value, { onSuccess: () => saved(account) })} />}
           </AccountRow>
         })}

@@ -817,6 +817,8 @@ summary:focus-visible {
 }
 
 /* ── Dashboard pages: what repeats goes in classes; inline only for computed values ── */
+/* A page that loads for too long (Loading, public/theme-init.js): the words and another try */
+.slow-load { display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-2); color: var(--text-2); text-align: center; }
 .page-error { padding: var(--sp-6); color: var(--error-text); }
 .link-accent { color: var(--primary-text); }
 /* An action that reads as a link ("Make it 12%", "move the deadline"): a text button in the link color, never a submit */

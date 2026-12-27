@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue } from '../../../domain/types'
 import { accountParts, validAssessment, type AvailabilityAssessment } from '../../../domain/availability'
@@ -10,6 +10,8 @@ import { SegmentedPills } from '../../ui/SegmentedPills'
 import '../../../styles/admin.css'
 
 const FIELDS = ['reserve', 'goals', 'commitments'] as const
+/** How long a form that opened by itself takes no answer */
+const SETTLE_MS = 600
 type Amounts = Record<typeof FIELDS[number], string>
 
 interface AssessmentEditorProps {
@@ -24,6 +26,8 @@ interface AssessmentEditorProps {
   money: (value: number, currency?: string) => string
   onSave: (assessment: AvailabilityAssessment) => void
   onCancel: () => void
+  /** Opened by the previous account's save, under the pointer that has just confirmed it */
+  chained?: boolean
   /** Whether the input differs from what the editor opened with */
   onDirty: (dirty: boolean) => void
 }
@@ -33,17 +37,22 @@ interface AssessmentEditorProps {
  * earmarks and the free rest, live. An empty field is zero; the same balance as last time prefills last time's values,
  * a changed one only shows them as placeholders. Takes the focus when it opens.
  */
-export function AssessmentEditor({ account, prior, month, balanceDate, pending, error, money, onSave, onCancel, onDirty }: AssessmentEditorProps) {
+export function AssessmentEditor({ account, prior, month, balanceDate, pending, error, money, onSave, onCancel, onDirty, chained = false }: AssessmentEditorProps) {
   const { t } = useTranslation()
   const ref = useRef<HTMLFormElement>(null)
+  const settled = useRef(!chained)
   const prefill = prior && prior.currency === account.currency && prior.balance === account.value ? prior : undefined
   const textOf = (a: AvailabilityAssessment | undefined) => Object.fromEntries(FIELDS.map(f => [f, a?.[f] ? amountText(a[f]) : ''])) as Amounts
-  // a new account starts as not available: a bare confirm then counts nothing as free
-  const [initial] = useState(() => ({ available: prior?.available ?? false, amounts: textOf(prefill) }))
+  // a bank account is money at hand until told otherwise; the other kinds start as not available
+  const [initial] = useState(() => ({ available: prior?.available ?? account.class === 'bank', amounts: textOf(prefill) }))
   const [available, setAvailable] = useState(initial.available)
   const [amounts, setAmounts] = useState(initial.amounts)
   const dirty = available !== initial.available || FIELDS.some(f => amounts[f] !== initial.amounts[f])
   useEffect(() => { onDirty(dirty) }, [dirty, onDirty])
+  useEffect(() => {
+    const timer = setTimeout(() => { settled.current = true }, SETTLE_MS)
+    return () => clearTimeout(timer)
+  }, [])
   useEffect(() => {
     ref.current?.scrollIntoView?.({ block: 'nearest' })
     ref.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus()
@@ -61,8 +70,13 @@ export function AssessmentEditor({ account, prior, month, balanceDate, pending, 
     ? prior.balance === account.value && prior.currency === account.currency ? t('availability.sameAs', { month: fmtInMonth(prior.month) }) : t('availability.wasIn', { month: fmtInMonth(prior.month), amount: money(prior.balance, prior.currency) })
     : null
   const monthName = fmtMonthName(month)
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    // a double click on the previous account's button must not confirm this one
+    if (valid && !pending && settled.current) onSave(assessment)
+  }
 
-  return <form ref={ref} className="avail-ed" aria-label={t('availability.confirmName', { name: account.name })} onSubmit={event => { event.preventDefault(); if (valid && !pending) onSave(assessment) }}>
+  return <form ref={ref} className="avail-ed" aria-label={t('availability.confirmName', { name: account.name })} onSubmit={submit}>
     <SegmentedPills items={['available', 'unavailable'] as const} active={available ? 'available' : 'unavailable'} ariaLabel={t('availability.switchLabel')}
       label={item => t(item === 'available' ? 'availability.availableNow' : 'availability.notAvailable')} onSelect={item => setAvailable(item === 'available')} />
     {prior && !prefill && <button type="button" className="btn btn--quiet avail-ed__reuse" onClick={() => { setAvailable(prior.available); setAmounts(textOf(prior)) }}>

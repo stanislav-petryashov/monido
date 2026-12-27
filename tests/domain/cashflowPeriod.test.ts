@@ -219,7 +219,7 @@ describe('cashflowPeriodView and unsplitTotals', () => {
     // a remainder without a rate is unknown, not split
     const unknown = (m: (typeof snapshot.spending.months)[number]) => (m.month === '2026-09' ? { ...m, unallocatedBase: null } : split(m))
     expect(unsplitTotals({ ...done, spending: { ...snapshot.spending, months: snapshot.spending.months.map(unknown) } })).toEqual({ month: '2026-09', expense: null, income: 0 })
-    // a month without a single line: all of it is without a category
-    expect(unsplitTotals({ ...snapshot, spending: { ...snapshot.spending, months: [] } })!.expense).toBe(10508.93)
+    // a month without a single line: all of it but the loan payments is without a category
+    expect(unsplitTotals({ ...snapshot, spending: { ...snapshot.spending, months: [] } })!.expense).toBe(7444.15)
   })
 })

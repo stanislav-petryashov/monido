@@ -149,6 +149,24 @@ describe('anti-flash script public/theme-init.js', () => {
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
+  it('says the app is slow only while nothing is drawn, in the language of the last visit', () => {
+    vi.useFakeTimers()
+    const root = document.createElement('div')
+    root.id = 'root'
+    document.body.append(root)
+    try {
+      stubStorage('local', { 'fc.slow': JSON.stringify(['Lento', 'Otra vez']) })
+      run()
+      vi.advanceTimersByTime(10_000)
+      expect(root.querySelector('[role="alert"]')).toHaveTextContent('Lento')
+      expect(root.querySelector('button')).toHaveTextContent('Otra vez')
+      root.innerHTML = '<p>app</p>'
+      run()
+      vi.advanceTimersByTime(10_000)
+      expect(root.innerHTML).toBe('<p>app</p>')
+    } finally { root.remove(); vi.useRealTimers() }
+  })
+
   it('is light without matchMedia', () => {
     vi.stubGlobal('matchMedia', undefined)
     run()

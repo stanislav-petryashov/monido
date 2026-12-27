@@ -254,6 +254,10 @@ describe('closingWrites', () => {
 })
 
 describe('draftTotals', () => {
+  it('rounds the sums to cents', () => {
+    const row = (name: string, expense: number) => ({ name, member: 'Robin', currency: 'USD', class: 'bank' as const, balance: 0, active: 0, passive: 0, expense, closing: false, added: false })
+    expect(draftTotals([row('A', 0.1), row('B', 0.2)], {})[0].expense).toBe(0.3)
+  })
   it('sums by currency and compares balances with last month, counting every flow typed so far', () => {
     const rows = [row({ balance: 310, active: 30, passive: 4, expense: 14 }), row({ name: 'Pinecrown Wallet', balance: null, active: null, passive: 5, expense: 3 }), row({ name: 'Euro', currency: 'EUR', balance: 9, active: 0, passive: 0, expense: 0 })]
     expect(draftTotals(rows, { '["Quillmark Bank","Robin"]': 240, '["Pinecrown Wallet","Robin"]': 730 })).toEqual([

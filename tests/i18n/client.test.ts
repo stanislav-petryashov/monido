@@ -43,12 +43,13 @@ describe('initClientI18n', () => {
 })
 
 describe('applyFamilyLanguage', () => {
-  it('switches the language and sets <html lang>, storing nothing', async () => {
+  it('switches the language and sets <html lang>, storing no choice, only the words of the slow-load notice', async () => {
     const stored = stubStorage('local')
     await applyFamilyLanguage('ru-RU')
     expect(currentLanguage()).toBe('ru-RU')
     expect(document.documentElement.lang).toBe('ru-RU')
-    expect(stored.size).toBe(0)
+    expect([...stored.keys()]).toEqual(['fc.slow'])
+    expect(JSON.parse(stored.get('fc.slow')!)).toEqual([t('common.slow'), t('common.pageRetry')])
     expect(t('language.label')).not.toBe(t('language.label', { lng: 'en-US' }))
   })
 })

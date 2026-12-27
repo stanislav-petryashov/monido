@@ -235,12 +235,27 @@ describe('the editor in the row', () => {
     await waitFor(() => expect(row('Savings').querySelector('.chip')).toHaveTextContent('Confirmed'))
     expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €1,000; set aside €4,000: cushion')
   })
-  it('a new account starts as not available: a bare confirm counts nothing as free', async () => {
+  it('a new bank account starts as available at once, another kind as not available', async () => {
+    await draw()
+    open('Pension')
+    expect(within(row('Pension')).queryByRole('textbox')).toBeNull()
+    open('Savings')
+    expect(field('Savings', 'Cushion (EUR)')).toHaveValue('')
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
+    await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(savings) }]))
+  })
+  it('a second click right after a save does not confirm the account that opened by itself', async () => {
     await draw()
     open('Savings')
-    expect(within(row('Savings')).queryByRole('textbox')).toBeNull()
     fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
-    await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(savings, { available: false }) }]))
+    const next = await within(row('Pension')).findByRole('button', { name: 'Confirm June' })
+    await waitFor(() => expect(next).toBeEnabled())
+    fireEvent.click(next)
+    await act(async () => {})
+    expect(writes).toHaveLength(1)
+    await act(async () => { await new Promise(done => setTimeout(done, 650)) })
+    fireEvent.click(next)
+    await waitFor(() => expect(writes).toHaveLength(2))
   })
   it('a changed balance never confirms last month\'s earmarks away by a bare confirm; "Use May 2031\'s values" fills them', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 33000, reserve: 29639, goals: 3400 })]

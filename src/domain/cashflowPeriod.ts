@@ -241,13 +241,14 @@ export function unsplitTotals(s: FinanceSnapshot): { month: string; expense: num
   const month = s.asOf.closedMonth
   const flow = s.cashflow.closedMonth
   if (!month || !s.trackFlows) return null
-  // a month with no line at all is not in the categorised months: all of it is without a category
+  // a month with no line at all is not in the categorised months: all of it is without a category, but the loan payments
+  const loans = s.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
   const left = (source: CategorisedMonth[], total: number | null) => {
     const m = source.find(x => x.month === month)
     const v = m ? m.unallocatedBase : total
     return v === null ? null : Math.max(0, round2(v))
   }
-  const expense = left(s.spending.months, flow?.expense ?? null), income = left(s.income.months, flow?.income ?? null)
+  const expense = left(s.spending.months, flow ? flow.expense - loans : null), income = left(s.income.months, flow?.income ?? null)
   const open = (v: number | null) => v === null || v > 0.005
   return open(expense) || open(income) ? { month, expense, income } : null
 }
