@@ -1304,7 +1304,7 @@
     "months_other": "{{count}} months",
     "goalsQuestion": "Are our goals on schedule?",
     "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and undistributed amounts are not zero.",
-    "healthNote": "The indicators use general application guidelines. Reserve needs depend on essential costs, dependants and income stability.",
+    "healthNote": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
     "goalsNote": "Goal progress uses the amounts entered for each goal. Money earmarked on accounts is shown separately and is not added again.",
     "reserveLink": "Available money and emergency fund",
     "forecastLink": "Try a scenario",

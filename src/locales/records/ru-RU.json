@@ -1104,7 +1104,8 @@
       "changesAll_many": "Меняется во всех {{count}} оценках объекта сразу",
       "changesAll_other": "Меняется во всех {{count}} оценках объекта сразу",
       "firstValuation": "Первая оценка: с неё объект попадёт в активы. Валюта та же, что у покупки.",
-      "equityLine_mortgage": "своя доля {{equity}}, ипотека {{ltv}}"
+      "equityLine_mortgage": "своя доля {{equity}}, ипотека {{ltv}}",
+      "enterAny": "Добавить оценку"
     }
   },
   "ux": {

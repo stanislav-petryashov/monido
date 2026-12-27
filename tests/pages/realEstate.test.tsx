@@ -93,13 +93,20 @@ describe('Real estate: the head and the KPIs', () => {
     expect(screen.getByRole('button', { name: 'Enter the 2026 valuation' })).toHaveClass('btn--primary')
   })
 
-  it('a valuation of the closed month\'s year: no notice, no band, no button for a year that has not begun', async () => {
+  it('a valuation of the closed month\'s year: no notice, no band, a quiet button that names no year before the next one begins', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-27T12:00:00Z'))
+    onTestFinished(() => { vi.useRealTimers() })
     stub({ rows: [...ROWS, house(7, 2026, 580000)] })
     render()
     await ready()
     expect(screen.queryByText(/No 2026 valuation/)).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Enter the 2027 valuation' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Enter the/ })).toBeNull()
     expect(document.querySelector('.re-chart__band')).toBeNull()
+    const add = screen.getByRole('button', { name: 'Add a valuation' })
+    expect(add).toHaveClass('btn--ghost')
+    fireEvent.click(add)
+    expect(screen.getByRole('textbox', { name: 'Year' })).toHaveValue('')
   })
 
   it('the four KPIs; a foreign property gives its value in the base currency at the rate', async () => {

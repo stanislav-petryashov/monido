@@ -10,7 +10,7 @@ export function SetupCategories() {
   if (!data || missing.length === 0) return null
   return (
     <div>
-      <p className="note note--help">{t('data.setup.categoriesHint')}</p>
+      <p className="note note--help mb-2">{t('data.setup.categoriesHint')}</p>
       <button type="button" className="btn btn--ghost" disabled={adding} onClick={() => void addStandard()}>{t('modules.cashflow.spending.categories.addStandard')}</button>
     </div>
   )

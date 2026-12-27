@@ -60,7 +60,7 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, perMont
     <div>
       {label}
       <div className="avail-hero__big num">{money(free, baseCurrency)}</div>
-      <p className="avail-hero__lead">{short ? t('availability.freeShort', { months: fmtMonths(goalMonths), goal: money(goal, baseCurrency) }) : perMonth === null || hidden ? t('availability.freeLead') : t('availability.freeLeadMonths', { months: fmtMonths(free / perMonth) })}</p>
+      <p className="avail-hero__lead">{short && !hidden ? t('availability.freeShort', { months: fmtMonths(goalMonths), goal: money(goal, baseCurrency) }) : perMonth === null || hidden ? t('availability.freeLead') : t('availability.freeLeadMonths', { months: fmtMonths(free / perMonth) })}</p>
       {perMonth === null && <p className="note">{t('availability.noCoverage')}</p>}
       <RecordKpis className="avail-mini" cells={[
         { key: 'reserve', label: t('availability.reserve'), value: money(reserve, baseCurrency), meta: reserveMeta || null },

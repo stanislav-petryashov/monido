@@ -1058,7 +1058,8 @@
       "changesAll_one": "Changes the property’s {{count}} valuation",
       "changesAll_other": "Changes all {{count}} valuations of the property at once",
       "firstValuation": "First valuation: from it the property enters the assets. It is in the purchase currency.",
-      "equityLine_mortgage": "equity {{equity}}, mortgage {{ltv}}"
+      "equityLine_mortgage": "equity {{equity}}, mortgage {{ltv}}",
+      "enterAny": "Add a valuation"
     }
   },
   "ux": {

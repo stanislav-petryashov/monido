@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A month close without accounts asks to add one instead of fixing invalid values.
 - An app without data no longer shows "Data warnings" on every page.
 - A goal no longer shows its last, partial contribution as a new monthly amount.
-- Real estate no longer offers a valuation for a year that has not begun, and says when a new property appears in net worth.
+- Real estate no longer suggests a valuation for a year that has not begun ("Add a valuation" leaves the year to you), and says when a new property appears in net worth.
 - The Russian advice on Financial health addresses the reader formally, as the rest of the app does.
 - The deletion of all data says that Claude is disconnected and how to connect it again.
 
