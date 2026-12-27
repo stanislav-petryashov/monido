@@ -63,7 +63,7 @@ CREATE TABLE real_estate (
 );
 ```
 
-One row per valuation; the property-level fields (`purchase_*`, `member`) repeat on every row of the property, and editing the property rewrites all of them. Migration `0011` adds `member` (the column comes last in the real table): properties entered before it have no owner and count under "No member" until one is set; a new row names its owner (checked in `rows.ts`, not by the table).
+One row per valuation; the property-level fields (`purchase_*`, `member`) repeat on every row of the property, and editing the property rewrites all of them. Migration `0011` adds `member` (the column comes last in the real table): properties entered before it have no owner and count under "No member" until one is set; a new property names its owner (checked in `rows.ts`, not by the table), while a further valuation of a property that has none is still accepted.
 
 ## `loans`
 
