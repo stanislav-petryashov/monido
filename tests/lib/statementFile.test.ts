@@ -72,6 +72,16 @@ it('reads month-first dates, keeps a row it cannot read, and takes no payment ki
   expect(r).toMatchObject({ otherMonths: 0, otherCurrency: 0, unread: 1 })
 })
 
+it.each(['06/20/31', '06-20-2031', '20-06-31'])('reads %s as June', date => {
+  expect(read(`Date,Amount,Description\n${date},-10.00,Grocer`).operations).toHaveLength(1)
+})
+
+it('keeps the currency column when one of its codes is unknown', () => {
+  const r = read('Date,Amount,Currency,Description\n2031-06-05,-10.00,USD,Grocer\n2031-06-06,-20.00,CNH,Tea\n2031-06-07,-30.00,EUR,Hotel')
+  expect(r.operations).toHaveLength(1)
+  expect(r.otherCurrency).toBe(2)
+})
+
 it('is null for a file without operations, and falls back to the old encoding', () => {
   expect(readStatementTable('hello\nworld')).toBeNull()
   expect(decodeStatement(new Uint8Array([0xe9]).buffer, 'windows-1252')).toBe('é')

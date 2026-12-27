@@ -48,8 +48,10 @@ export interface StatementOperations {
   decimal: DecimalMark | 'ambiguous'
 }
 
-/** A two-digit year is this century's; everything else as in the history import */
-const monthOfCell = (cell: string, dayFirst: boolean) => monthOfText(cell.replace(/^(\d{1,2}([./-])\d{1,2}\2)(\d{2})(?!\d)/, '$120$3'), dayFirst)
+/** One shape for dates the history import does not know: a two-digit year is this century's, a dash between day and month is a slash */
+const fullDate = (cell: string) => cell.replace(/^(\d{1,2})([./-])(\d{1,2})\2(\d{4}|\d{2})(?!\d)/, (_, a: string, mark: string, b: string, year: string) =>
+  [a, b, year.length === 2 ? `20${year}` : year].join(mark === '.' ? '.' : '/'))
+const monthOfCell = (cell: string, dayFirst: boolean) => monthOfText(fullDate(cell), dayFirst)
 /** In either order: 10/20/2026 is a date too, and the order is settled by the whole column */
 const isDate = (cell: string) => /\d.*[./-].*[./-]\d/.test(cell) && (monthOfCell(cell, true) ?? monthOfCell(cell, false)) !== null
 const numberOf = (cell: string) => cleanNumber(cell.replace(/^\s*\+/, ''))
@@ -87,7 +89,7 @@ export const hasMinus = (table: StatementTable, column: number) => cellsOf(table
 function currencyColumn(table: StatementTable, amount: number): number {
   return [amount + 1, amount - 1].find(i => {
     const cells = cellsOf(table, i)
-    return cells.length > 0 && cells.every(c => CURRENCIES.has(c))
+    return cells.every(c => /^[A-Z]{3}$/.test(c)) && cells.some(c => CURRENCIES.has(c))
   }) ?? -1
 }
 
@@ -139,7 +141,7 @@ export function readOperations(table: StatementTable, columns: StatementColumns,
   const cell = (row: string[], i: number) => (i < 0 ? '' : row[i] ?? '')
   const amounts = [columns.amount, columns.expense].flatMap(i => cellsOf(table, i)).flatMap(c => numberOf(c) ?? [])
   const decimal = options.decimal ?? detectDecimal(amounts) ?? '.'
-  const dayFirst = dayFirstOf(cellsOf(table, columns.date))
+  const dayFirst = dayFirstOf(cellsOf(table, columns.date).map(fullDate))
   const beside = currencyColumn(table, columns.amount)
   const result: StatementOperations = { operations: [], otherMonths: 0, otherCurrency: 0, unread: 0, decimal }
   if (decimal === 'ambiguous') return result
