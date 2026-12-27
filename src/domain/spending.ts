@@ -38,7 +38,7 @@ export interface CategorisedMonth {
   totalBase: number | null
   /**
    * What the categories leave unallocated (shown as “Unallocated”): per account and flow max(0, total − its lines); for expenses
-   * plus the loan rows' expense (they have no account lines) less the free-source lines, at least 0. Null — a rate is missing
+   * less the free-source lines, at least 0. Loan payments are never in it: they are the loan category's. Null — a rate is missing
    */
   unallocatedBase: number | null
   /** allocatedBase ÷ totalBase, %; null without a total */
@@ -67,6 +67,7 @@ const accountOf = (month: string, bank: string, member: string) => JSON.stringif
  * line in its account row's currency. A group of lines whose account row is missing is left out (`orphan_lines`); an
  * account's lines over its total are clamped per account, so they cannot hide under another account's remainder, and
  * warned (`lines_exceed_total`), as are free-source lines over the month's pooled expense remainder (the soft cap).
+ * The month's loan rows fall into the reserved loan category by themselves, less what its own (older) lines already hold.
  */
 export function categorisedMonths(
   rows: LineRows, categories: SpendingCategory[], cfRows: CashflowRowBase[], direction: CategoryDirection,
@@ -95,16 +96,23 @@ export function categorisedMonths(
     })
     const sources = (sourcesByMonth.get(month) ?? []).map(r => ({ category: byId.get(r.category_id)!, base: convert(r.amount, r.currency, base, rates) }))
 
+    const monthRows = (cfByMonth.get(month) ?? []).filter(r => direction === 'expense' || !r.loan)
+    const loanRows = monthRows.filter(r => r.loan)
+    const loans = sumOrNull(loanRows.map(r => r.expenseBase))
+    const loanCategory = own.find(c => c.kind === 'loan_payment')
+    const loanLines = sumOrNull(sources.filter(r => r.category === loanCategory).map(r => r.base))
+    const unlinedLoans = !loanCategory ? 0 : loans === null || loanLines === null ? null : Math.max(0, loans - loanLines)
+
     const totals: CategoryTotal[] = []
     for (const c of own) {
       const amounts = [...lines.filter(l => l.category.id === c.id), ...sources.filter(r => r.category.id === c.id)].map(l => l.base)
+      if (c === loanCategory && loanRows.length && (lines.length || sources.length) && unlinedLoans !== 0) amounts.push(unlinedLoans)
       if (!amounts.length) continue
       const sum = sumOrNull(amounts)
       totals.push({ categoryId: c.id, name: c.name, kind: c.kind, flow: c.flow, oneOff: c.oneOff, amountBase: sum === null ? null : round2(sum) })
     }
     const allocated = round2(totals.reduce((sum, c) => sum + (c.amountBase ?? 0), 0))
 
-    const monthRows = (cfByMonth.get(month) ?? []).filter(r => direction === 'expense' || !r.loan)
     const linesByRow = groupBy(lines, l => l.row)
     const total = monthRows.length ? sumOrNull(monthRows.flatMap(r => flows.map(f => totalOf(r, f)))) : null
 
@@ -125,13 +133,12 @@ export function categorisedMonths(
     let unallocated: number | null
     if (direction === 'expense') {
       // the pool: the account remainders and the loan rows' whole expense, less the free-source lines (a soft cap)
-      const loans = sumOrNull(monthRows.filter(r => r.loan).map(r => r.expenseBase))
       const free = sumOrNull(sources.map(r => r.base))
       const pool = remainder.expense === null || loans === null ? null : remainder.expense + loans
-      if (pool === null || free === null || total === null) unallocated = null
+      if (pool === null || free === null || total === null || unlinedLoans === null) unallocated = null
       else {
         if (free - pool > TOLERANCE) warn({ code: 'lines_exceed_total', params: { context: 'sources', month, lines: round2(free), total: round2(pool) } })
-        unallocated = round2(Math.max(0, pool - free))
+        unallocated = round2(Math.max(0, pool - free - unlinedLoans))
       }
     } else {
       unallocated = total === null || remainder.active === null || remainder.passive === null ? null : round2(remainder.active + remainder.passive)

@@ -7,9 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When the app loads for longer than ten seconds, it says so and offers another try instead of an empty screen.
+
+### Changed
+
+- "Available money": a bank account starts as "Available at once". Other kinds of accounts still start as not available.
+
 ### Fixed
 
 - The advisor's stress test (the largest earner's income stops) counts expenses not sorted into categories. It counted only the sorted mandatory ones, so a family that had sorted a small part of its expenses was told the test was passed.
+- "Left for living" in the advisor's answers no longer includes expenses that are not sorted into categories: they may be mandatory.
+- A loan payment is in "Loan payments" by itself on "Income and expenses" and Overview. It counted as not split, so "Split <amount>" asked for money the app already knew about.
+- The advisor no longer suggests saving for decades before a purchase: refilling the emergency fund first is offered up to five years ahead.
+- The month draft Claude reads has its totals rounded to cents.
+- "Available money": a second click right after confirming an account no longer confirms the next one, which opens in the same place.
+- The deletion of all data says that Claude is disconnected and how to connect it again.
 
 ## [1.26.0] - 2026-12-12
 

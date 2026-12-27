@@ -45,7 +45,8 @@
     },
     "overQuarter": "over the quarter",
     "overAll": "since {{month}}",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "slow": "This is taking longer than usual. Check the internet connection or try again."
   },
   "auth": {
     "serverDown": "The server is unavailable. Please refresh the page later.",

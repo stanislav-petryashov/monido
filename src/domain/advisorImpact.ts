@@ -73,6 +73,15 @@ const mul100 = (v: number | null) => (v === null ? null : v * 100)
 /** The family's money after a change: what is paid out of the liquid money now, the new monthly payment and the months it is paid. */
 interface Change { paidNow: number; newPayment: number; paymentMonths: number }
 
+/**
+ * What the family cannot cut: mandatory spending + the loan payments, or the expenses less the optional categories when that
+ * is more, as expenses nobody sorted may be mandatory. Without mandatory spending all the expenses (they hold the payments).
+ */
+function essentialPerMonth({ mandatory, recent, loanPaymentsPerMonth, optionalPerMonth }: AdvisorContext): number {
+  if (!mandatory) return recent.expensePerMonth
+  return Math.max(mandatory.perMonthBase + loanPaymentsPerMonth, recent.expensePerMonth - optionalPerMonth)
+}
+
 /** The raw (unrounded) key numbers after a change; null where the data are missing. */
 function keyNumbers(ctx: AdvisorContext, change: Change): KeyNumbers {
   const flows = ctx.months > 0
@@ -81,10 +90,9 @@ function keyNumbers(ctx: AdvisorContext, change: Change): KeyNumbers {
   const liquid = ctx.liquid === null ? null : Math.max(0, ctx.liquid - change.paidNow)
   // the closed month's totals unknown (a row without a rate) or a loan's payment without a rate: no share, no fund — not one built on a zero
   const closed = flows ? ctx.closed : null
-  const mandatory = ctx.mandatory?.perMonthBase ?? null
   return {
     savingsPerMonth: flows ? income - ctx.expensePerMonth - change.newPayment : null,
-    leftForLiving: flows && mandatory !== null ? income - mandatory - ctx.loanPaymentsPerMonth - change.newPayment : null,
+    leftForLiving: flows && ctx.mandatory ? income - essentialPerMonth(ctx) - change.newPayment : null,
     // as on the Financial health cards: the share is the closed month's, the fund is months of the year's average expenses
     debtPaymentPct: closed && !ctx.rateless.loans.length ? mul100(ratio(ctx.loanPaymentsPerMonth + change.newPayment, closed.income)) : null,
     emergencyMonths: flows && ctx.fundExpense !== null && liquid !== null ? emergencyMonths(liquid, ctx.fundExpense + change.newPayment) : null,
@@ -104,9 +112,8 @@ export function currentNumbers(ctx: AdvisorContext): KeyNumbers {
 
 /**
  * Stress test: if the largest earner's income stops, months = liquid after ÷ max(0, mandatory + loan payments (with the new
- * one) − the remaining income); the remaining income keeps passive income and the Shared member's. Expenses nobody sorted
- * count too: they may be mandatory, so only the optional categories come off the total. Without mandatory spending all the
- * expenses stand in for mandatory + current payments (they already hold the payments). Null without cash flow or an earner.
+ * one) − the remaining income), as `essentialPerMonth` counts them; the remaining income keeps passive income and the Shared
+ * member's. Null without cash flow or an earner.
  */
 function stressTest(ctx: AdvisorContext, change: Change): { earner: string; months: number | null } | null {
   const { recent } = ctx
@@ -115,9 +122,7 @@ function stressTest(ctx: AdvisorContext, change: Change): { earner: string; mont
   if (!largest) return null
   // the earners are the last three months', so is the income they are taken from
   const remaining = recent.incomePerMonth - largest.activePerMonth
-  const outflow = (ctx.mandatory
-    ? Math.max(ctx.mandatory.perMonthBase + ctx.loanPaymentsPerMonth, recent.expensePerMonth - ctx.optionalPerMonth)
-    : recent.expensePerMonth) + change.newPayment
+  const outflow = essentialPerMonth(ctx) + change.newPayment
   const shortfall = Math.max(0, outflow - remaining)
   const months = shortfall > 0 ? Math.max(0, ctx.liquid - change.paidNow) / shortfall : null
   return { earner: largest.member, months: out(months) }
@@ -239,7 +244,7 @@ function riskOf(zones: Impact['zones'], beyondLiquid: boolean, weighable: boolea
  * @public Evaluates one scenario against the family's context. `rates` (today's) convert the scenario's amounts to the base
  * currency; a currency without one gives null "after" numbers and a `no_rate` gap — never a throw, NaN or Infinity. Formulas
  * (spec "Precise rules → Formulas"): savings after = savings − new payment; payment share = (current + new payments) ÷ income;
- * left for living = income − mandatory − current payments − new payment; emergency after = (liquid − paid now) ÷ (expenses +
+ * left for living = income − what cannot be cut (`essentialPerMonth`) − new payment; emergency after = (liquid − paid now) ÷ (expenses +
  * new payment); the stress test in `stressTest`. A credit's payment comes out of the goals' savings for its term only. An
  * own-money purchase does not change the monthly savings, so no goal moves unless the money was put aside for one (`goalId`).
  */
@@ -332,6 +337,9 @@ const MAX_DOWN_SHARE = 0.9
 const MIN_DOWN_STEP_SHARE = 0.1
 
 const floorToStep = (v: number) => Math.floor(v / AMOUNT_STEP) * AMOUNT_STEP
+/** Refilling the fund before a purchase is offered up to five years ahead: a later month is not a plan for a price of today */
+const BUY_AFTER_SAVING_MONTHS = 60
+
 /** Saving up and the date alternatives name a month at most this many months from today: thirty years */
 const ALTERNATIVE_WINDOW_MONTHS = 360
 
@@ -382,9 +390,9 @@ function fittingMonth(ctx: AdvisorContext, amountBase: number, months: Iterable<
 }
 
 /** Saving `amount` (scenario currency; `amountBase` in the base): the earliest month `fittingMonth` finds, none without one. */
-function saveUp(ctx: AdvisorContext, currency: string, amount: number, amountBase: number): Candidate[] {
+function saveUp(ctx: AdvisorContext, currency: string, amount: number, amountBase: number, within = ALTERNATIVE_WINDOW_MONTHS): Candidate[] {
   const at = (targetMonth: string): Scenario & { kind: 'save_up' } => ({ kind: 'save_up', amount, currency, targetMonth })
-  const targetMonth = amount > 0 && amount <= MAX_AMOUNT ? fittingMonth(ctx, amountBase, span(1, ALTERNATIVE_WINDOW_MONTHS), at) : null
+  const targetMonth = amount > 0 && amount <= MAX_AMOUNT ? fittingMonth(ctx, amountBase, span(1, within), at) : null
   return targetMonth ? [{ kind: 'save_up', scenario: at(targetMonth) }] : []
 }
 
@@ -486,7 +494,7 @@ function otherDate(ctx: AdvisorContext, scenario: Extract<Scenario, { kind: 'goa
  * later date: after its own; an earlier date: the latest month before its own) at which the purchase fits next to the
  * existing goals (`fittingMonth`, `fitsNextToGoals`): it is on track, every goal on track stays on track and no status gets
  * worse — a goal already late may be reached later, and its impact shows that move; none when no month within thirty years
- * (ALTERNATIVE_WINDOW_MONTHS) fits, and any whose own impact does not show it fitting is dropped. The bigger down payment
+ * (ALTERNATIVE_WINDOW_MONTHS; five for the shortfall of buy_now) fits, and any whose own impact does not show it fitting is dropped. The bigger down payment
  * keeps the emergency fund above 3 months of expenses with the new payment. None without the numbers to build them on: the
  * amount without a rate, no cash flow, no income. Credit amounts are in the scenario currency, rounded down to 1000.
  */
@@ -512,7 +520,7 @@ export function evaluate(ctx: AdvisorContext, scenario: Scenario, rates: Rates):
       const roundedBase = rounded === null ? null : convert(rounded, scenario.currency, ctx.base, rates)
       if (rounded !== null && roundedBase !== null) {
         const retained = liquid + roundedBase - amountBase
-        candidates = saveUp(ctx, scenario.currency, rounded, roundedBase).map(candidate => ({
+        candidates = saveUp(ctx, scenario.currency, rounded, roundedBase, BUY_AFTER_SAVING_MONTHS).map(candidate => ({
           ...candidate,
           purchaseAfterSaving: {
             price: round2(amountBase), additionalSavings: round2(roundedBase),
