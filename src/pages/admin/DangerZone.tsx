@@ -78,7 +78,7 @@ export function DangerZone() {
           text={<Trans i18nKey="data.danger.confirmText" values={{ word: t('data.danger.word') }} components={{ strong: <strong /> }} />}
           confirmLabel={t('data.danger.confirm')}
           requireWord
-          onBackup={backup.download}
+          onBackup={backup.download} backupLabel={backup.label}
           busy={busy}
           onAnswer={answer}
         />

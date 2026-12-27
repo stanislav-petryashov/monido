@@ -196,6 +196,11 @@ describe('categorisedMonths: account lines', () => {
     expect(warnings).toEqual([{ code: 'lines_exceed_total', params: { context: 'sources', month: '2031-05', lines: 300, total: 100 } }])
   })
 
+  it('free-source lines cannot use the money of a loan payment: over the rest they are warned', () => {
+    const { warnings } = run([], [account('A', { expense: 100 }), cf('2031-05', 100, true)], 'expense', [spend('2031-05-01', 3, 150, 'Card')])
+    expect(warnings).toEqual([{ code: 'lines_exceed_total', params: { context: 'sources', month: '2031-05', lines: 150, total: 100 } }])
+  })
+
   it('income lines never reach the expense months or the mandatory average', () => {
     const { months } = run([line('A', 10, 1000)], [account('A', { active: 1000, expense: 500 })], 'expense')
     expect(months).toEqual([])

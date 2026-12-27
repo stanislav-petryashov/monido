@@ -10,10 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - When the app loads for longer than ten seconds, it says so and offers another try instead of an empty screen.
+- The last step of the setup wizard offers the standard categories.
+- The first month close offers to load a bank statement through Claude instead of typing the amounts.
+- The income and expense fields of a month close remind that transfers between family members are neither.
 
 ### Changed
 
 - "Available money": a bank account starts as "Available at once". Other kinds of accounts still start as not available.
+- A goal's deadline is labelled "Deadline (month and year)" and takes a whole date too: 31.12.2028 gives December 2028.
+- While a database copy is being prepared, its button says so.
 
 ### Fixed
 
@@ -23,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The advisor no longer suggests saving for decades before a purchase: refilling the emergency fund first is offered up to five years ahead.
 - The month draft Claude reads has its totals rounded to cents.
 - "Available money": a second click right after confirming an account no longer confirms the next one, which opens in the same place.
+- A month close without accounts asks to add one instead of fixing invalid values.
 - The deletion of all data says that Claude is disconnected and how to connect it again.
 
 ## [1.26.0] - 2026-12-12

@@ -35,7 +35,8 @@ function fieldOrder(locale: string, parts: 'dmy' | 'my'): { order: Part[]; sep: 
 /**
  * Typed or pasted text as a date display: digits only, the locale's separators inserted, a one-digit day or month
  * zero-padded once a separator follows it. `forward` (text was inserted, not deleted) also appends the separator after a
- * complete day or month. An ISO paste ("2014-03-15") becomes the locale's order. `parts` 'my' is a month field.
+ * complete day or month. An ISO paste ("2014-03-15") becomes the locale's order. `parts` 'my' is a month field; a whole
+ * date typed or pasted there (31.12.2028) gives its month.
  */
 export function maskDate(typed: string, locale: string, forward: boolean, parts: 'dmy' | 'my'): string {
   const { order, sep } = fieldOrder(locale, parts)
@@ -43,6 +44,18 @@ export function maskDate(typed: string, locale: string, forward: boolean, parts:
   if (iso && (parts === 'my' || iso[3] !== undefined)) {
     const values: Record<Part, string> = { y: iso[1], m: iso[2].padStart(2, '0'), d: (iso[3] ?? '').padStart(2, '0') }
     return order.map(p => values[p]).join(sep)
+  }
+  if (parts === 'my' && order[1] === 'y') {
+    const digits = typed.replace(/\D/g, '')
+    const whole = typed.split(/\D+/).filter(Boolean).length === 3
+    // the digits after the month are no year ("31.1220" and one more digit): the first pair was a day
+    const full = datePattern(locale).order
+    // month first, days 19 and 20 of a year 20xx also look like the years 1920 and 2020
+    const likeYear = full[0] === 'm' && /^\d\d(19|20)20/.test(digits)
+    if (whole || (digits.length > 6 && (likeYear || yearOutside(Number(digits.slice(2, 6)))))) {
+      const date = maskDate(whole ? typed : digits, locale, false, 'dmy').split(/\D+/)
+      return order.map(p => date[full.indexOf(p)]).join(sep)
+    }
   }
   const groups: string[] = []
   let current = ''

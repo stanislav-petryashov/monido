@@ -22,6 +22,17 @@ describe('Month-close wizard', () => {
     expect(screen.getByRole('button', { name: 'Save draft' })).toBeInTheDocument()
   })
 
+  it('the first close offers to load a statement, a later one does not', async () => {
+    stubState({ ...base, lastClosed: null })
+    const first = renderScreen()
+    expect(await screen.findByRole('link', { name: 'Load it through Claude' })).toHaveAttribute('href', '/advisor/ask')
+    first.unmount()
+    stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
+    renderScreen()
+    await screen.findByRole('button', { name: 'Save draft' })
+    expect(screen.queryByRole('link', { name: 'Load it through Claude' })).toBeNull()
+  })
+
   it('a viewer sees the month and the note, but no inputs, close, reopen or draft save', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     setAuth({ me: { name: 'Robin', rights: { edit: false, vote: true, manage: false } } })

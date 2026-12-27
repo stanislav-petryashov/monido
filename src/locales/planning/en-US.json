@@ -273,7 +273,7 @@
       "current": "Already saved",
       "currentHint": "as of {{date}}",
       "currency": "Currency",
-      "month": "Deadline",
+      "month": "Deadline (month and year)",
       "monthWas": "was {{month}}",
       "fire": "Financial independence goal",
       "fireTaken": "The financial independence goal is already set: “{{name}}”",

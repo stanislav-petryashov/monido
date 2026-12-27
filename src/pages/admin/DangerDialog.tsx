@@ -15,6 +15,8 @@ export interface DangerDialogProps {
   requireWord?: boolean
   /** "Download database copy" first; the handler is the caller's (its own toast and busy state) */
   onBackup?: () => void
+  /** The backup button's text (useBackupDownload) */
+  backupLabel?: string
   /** A write or a download is running: Cancel, Escape and the backdrop wait for it */
   busy: boolean
   onAnswer: (ok: boolean) => void
@@ -30,7 +32,7 @@ export interface DangerDialogProps {
  * required) matches, `canSubmit` is not false and nothing is running; while something runs the dialog cannot be cancelled
  * either. The focus starts in the word field, else on the first input of the children, else on the action.
  */
-export function DangerDialog({ icon, title, text, confirmLabel, requireWord, onBackup, busy, onAnswer, children, canSubmit }: DangerDialogProps) {
+export function DangerDialog({ icon, title, text, confirmLabel, requireWord, onBackup, backupLabel, busy, onAnswer, children, canSubmit }: DangerDialogProps) {
   const { t } = useTranslation()
   const wordRef = useRef<HTMLInputElement>(null)
   const submitRef = useRef<HTMLButtonElement>(null)
@@ -60,7 +62,7 @@ export function DangerDialog({ icon, title, text, confirmLabel, requireWord, onB
         <Avatar icon={icon} color="error" size="lg" />
         <h2 id={titleId} className="confirm-dialog__title">{title}</h2>
         <p id={textId} className="confirm-dialog__text">{text}</p>
-        {onBackup && <button type="button" className="btn btn--ghost" disabled={busy} onClick={onBackup}>{t('data.params.backupDownload')}</button>}
+        {onBackup && <button type="button" className="btn btn--ghost" disabled={busy} onClick={onBackup}>{backupLabel}</button>}
         {children}
         {requireWord && (
           <Field label={t('data.danger.wordLabel')}>

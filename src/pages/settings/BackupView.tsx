@@ -31,6 +31,7 @@ interface RestoreResult { kept: string; restoredAt: string }
 interface RestoreDialogProps {
   /** Downloads a database copy (the page's own handler: the same toast and busy state) */
   onBackup: () => void
+  backupLabel: string
   /** A download is running */
   busy: boolean
   /** Restores the exact file shown in this preview */
@@ -41,7 +42,7 @@ interface RestoreDialogProps {
 }
 
 /** A verified file preview; only the explicit confirmation authorizes replacement. */
-function RestoreDialog({ onBackup, busy, onConfirm, onClose, file, preview }: RestoreDialogProps) {
+function RestoreDialog({ onBackup, backupLabel, busy, onConfirm, onClose, file, preview }: RestoreDialogProps) {
   const { t } = useTranslation()
   const cancelRef = useRef<HTMLButtonElement>(null)
   // the focus starts on Cancel: an accidental Enter replaces nothing
@@ -63,7 +64,7 @@ function RestoreDialog({ onBackup, busy, onConfirm, onClose, file, preview }: Re
           <dt>{t('data.params.previewAccounts')}</dt><dd>{preview.accounts}</dd>
           <dt>{t('data.params.previewGoals')}</dt><dd>{preview.goals}</dd>
         </dl>
-        <button type="button" className="btn btn--ghost" disabled={busy} onClick={onBackup}>{t('data.params.backupDownload')}</button>
+        <button type="button" className="btn btn--ghost" disabled={busy} onClick={onBackup}>{backupLabel}</button>
         <div className="confirm-dialog__actions">
           <button ref={cancelRef} disabled={busy} type="button" className="btn btn--ghost" onClick={() => close()}>{t('common.cancel')}</button>
           <button type="button" className="btn btn--danger-solid" disabled={busy} onClick={onConfirm}>{t('data.params.restoreConfirm')}</button>
@@ -139,7 +140,7 @@ export function BackupView() {
       <SettingsSection title={t('data.params.backupSection')}>
         {canManage && !demo && <div className="data-task">
           <div><h3>{t('data.params.backupTitle')}</h3><p className="note note--help">{t('data.params.backupNote')}</p></div>
-          <button className="btn btn--primary" disabled={busy} onClick={backup.download}>{t('data.params.backupDownload')}</button>
+          <button className="btn btn--primary" disabled={busy} onClick={backup.download}>{backup.label}</button>
         </div>}
         {!demo && <div className="data-task">
           <div><h3>{t('data.params.csvTitle')}</h3><p className="note note--help">{t('data.params.csvNote')}</p></div>
@@ -157,7 +158,7 @@ export function BackupView() {
               <a className="link-accent" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>
             </div>
             <Notice tone="warning">{t('data.params.restoreWarning')}</Notice>
-            {selected && <RestoreDialog onBackup={backup.download} busy={busy} file={selected.file} preview={selected.preview} onConfirm={restore} onClose={() => { if (!busy) setSelected(null) }} />}
+            {selected && <RestoreDialog onBackup={backup.download} backupLabel={backup.label} busy={busy} file={selected.file} preview={selected.preview} onConfirm={restore} onClose={() => { if (!busy) setSelected(null) }} />}
             {result && <div className="data-restore-result" role="status">
               <h3>{t('data.params.restored')}</h3>
               <p className="note note--help">{t('data.params.restoreResultDate', { date: fmtDayTime(result.restoredAt) })}</p>

@@ -84,7 +84,7 @@ function DemoDataQuestion({ confirmation, language, onDone, onClose }: Omit<Demo
       )}
       confirmLabel={t(word ? 'data.danger.demo.confirm' : 'data.danger.demo.confirmPlain')}
       requireWord={word}
-      onBackup={word ? backup.download : undefined}
+      onBackup={word ? backup.download : undefined} backupLabel={backup.label}
       busy={busy}
       onAnswer={answer}
       canSubmit={available && problem === null}
