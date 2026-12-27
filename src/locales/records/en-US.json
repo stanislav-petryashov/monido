@@ -343,7 +343,7 @@
     },
     "danger": {
       "title": "Replace or delete data",
-      "text": "Deletes all the family’s data: accounts and balances, flows, loans, real estate, goals, members, currencies, parameters, closed months and the change history. Claude is disconnected too: to connect it again, delete the Monido connector in Claude and add it anew. Kept: the family language and currency, the users and their rights, the Telegram link and the downloaded exchange rates. This cannot be undone. Download a database copy first. Afterwards the setup wizard runs again.",
+      "text": "Deletes all the family’s data: accounts and balances, flows, loans, real estate, goals, members, currencies, parameters, closed months and the change history. Kept: the family language and currency, the users and their rights, the Telegram link, Claude’s connection and the downloaded exchange rates. This cannot be undone. Download a database copy first. Afterwards the setup wizard runs again.",
       "delete": "Delete all family data",
       "confirmTitle": "Delete all family data?",
       "confirmText": "Everything listed on the page is deleted at once; only a database copy can bring it back. To confirm, type <strong>{{word}}</strong>.",
@@ -373,7 +373,7 @@
       },
       "backupFirst": "Download a backup before replacing or deleting data.",
       "deleteTitle": "Delete family data",
-      "deleteNote": "Deletes financial data and history and disconnects Claude. You can only recover the data from a backup.",
+      "deleteNote": "Deletes financial data and history; Claude stays connected. You can only recover the data from a backup.",
       "details": "What is deleted and what is kept"
     },
     "loans": {

@@ -79,7 +79,7 @@ describe('wipeFamilyData', () => {
       else if (table === 'spending_categories') expect(after[table].map(r => r.name), table).toEqual(['loan_payments'])
       else expect(after[table], table).toEqual([])
     }
-    expect(WIPE_KEEP).toEqual(['schema_migrations', 'app_settings', 'reminder_settings', 'advisor_settings', 'fx_rates', 'users', 'family_telegram_groups', 'user_identities'])
+    expect(WIPE_KEEP).toEqual(['schema_migrations', 'app_settings', 'reminder_settings', 'advisor_settings', 'fx_rates', 'users', 'family_telegram_groups', 'user_identities', 'oauth_clients', 'oauth_tokens'])
     // the journal starts again with the wipe
     expect(db.sqlite.prepare('SELECT ts, actor, source, table_name, row_id, op, before_json, after_json, reverts_id FROM change_log').all())
       .toEqual([{ ts: NOW.toISOString(), actor: ACTOR.name, source: 'admin', table_name: '*', row_id: 0, op: 'wipe', before_json: null, after_json: null, reverts_id: null }])
@@ -95,11 +95,16 @@ describe('wipeFamilyData', () => {
     expect(others.map(r => r.key)).toEqual(expect.arrayContaining(['language', 'currency', 'auth_generation']))
   })
 
-  it('disconnects Claude: the OAuth clients and tokens are credentials, not kept', async () => {
-    const db = familyDb()
+  it('keeps Claude connected, for a person and for the family, but not for a user it removes', async () => {
+    const db = createTestDb()
+    writeFamily(db.sqlite, buildFamily({ today: '2031-10-19' }))
+    const [mine, fictional] = rows(db, 'users')
+    db.sqlite.prepare("UPDATE users SET telegram_id = '7' WHERE id = ?").run(mine!.id)
+    db.sqlite.exec("INSERT INTO oauth_clients (client_id, client_name, redirect_uris, created_at) VALUES ('c1', 'Claude', '[]', 't')")
+    for (const id of [0, mine!.id, fictional!.id]) db.sqlite.prepare("INSERT INTO oauth_tokens (token_hash, kind, client_id, user_id, chain_id, expires_at, created_at) VALUES (?, 'refresh', 'c1', ?, 'ch', '2099-01-01T00:00:00.000Z', 't')").run(`h${id}`, id)
     await wipeFamilyData(db, ACTOR, NOW)
-    expect(rows(db, 'oauth_clients')).toEqual([])
-    expect(rows(db, 'oauth_tokens')).toEqual([])
+    expect(rows(db, 'oauth_clients')).toHaveLength(1)
+    expect(rows(db, 'oauth_tokens').map(r => r.user_id)).toEqual([0, mine!.id])
   })
 
   it('users and the members they point to survive', async () => {

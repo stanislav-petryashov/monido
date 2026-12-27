@@ -6,10 +6,12 @@ import { WarningsBanner } from '../components/WarningsBanner'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { isoDate } from '../domain/dates'
 import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
+import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtMonthRange } from '../lib/formatters'
 import { PHONE, useMedia } from '../lib/media'
 import { useFamilyCurrency } from '../lib/familySettings'
+import { usePrivacy } from '../lib/privacy'
 import { useCan } from '../lib/rights'
 import { calculationWarnings } from '../lib/snapshotSelectors'
 import { useGoalMetrics, useSnapshot } from '../lib/useFinanceData'
@@ -43,6 +45,7 @@ export function Goals() {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const canEdit = useCan('edit')
+  const { hidden } = usePrivacy()
   const phone = useMedia(PHONE)
   const m = useGoalMetrics()
   const snapshotQuery = useSnapshot()
@@ -84,6 +87,7 @@ export function Goals() {
   if (m.error || !m.data || !snapshot) return <PageError onRetry={() => { void m.refetch(); void snapshotQuery.refetch() }} retrying={m.isFetching || snapshotQuery.isFetching} />
   const context: PreviewContext = {
     goals: goalsInBase(snapshot.goals.items, snapshot.baseCurrency), saving, rates: knownRates(snapshot), base: snapshot.baseCurrency, today: planToday(snapshot), expectedReturn: snapshot.expectedReturn, fmt,
+    liquid: snapshot.capital && !hidden && liquidKnown(snapshot) ? snapshot.capital.liquid : null,
   }
   const dialog = canEdit && adding && (
     <NewGoalDialog currency={familyCurrency || snapshot.baseCurrency} context={context} ask={advisor}

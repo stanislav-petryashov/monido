@@ -367,7 +367,6 @@
       },
       "backupFirst": "Laden Sie eine Sicherung herunter, bevor Sie Daten ersetzen oder löschen.",
       "deleteTitle": "Familiendaten löschen",
-      "deleteNote": "Löscht Finanzdaten und Verlauf. Wiederherstellen können Sie sie nur aus einer Sicherung.",
       "details": "Was gelöscht wird und was erhalten bleibt"
     },
     "loans": {

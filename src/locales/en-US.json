@@ -417,12 +417,6 @@
       "formula": "Σ scheduled payments of the month ÷ income of the closed month.",
       "advice": "Loan payments take too much of the income: repay or refinance the heaviest loan"
     },
-    "income_diversification": {
-      "title": "Passive income share",
-      "meaning": "The share of income that does not come from work. The more, the better the family withstands a job loss.",
-      "formula": "Passive income ÷ total income of the closed month.",
-      "advice": "Grow the share of passive income: it lowers the risks"
-    },
     "fact": {
       "value": "Value",
       "assets": "Assets",
@@ -671,7 +665,7 @@
     "advisor": {
       "request_expired": "This connection request has expired or was already answered. Start connecting again in Claude",
       "request_elsewhere": "This connection was started in another browser. Start connecting again in Claude, in this browser",
-      "connector_unavailable": "Claude cannot connect to this server yet: see Advisor for what is missing",
+      "connector_unavailable": "Claude cannot connect to this server yet: Settings → Connect Claude says what is missing",
       "invalid_request": "The connection request from Claude is incomplete. Start connecting again in Claude",
       "unknown_client": "This server does not know the app asking to connect. Start connecting again in Claude",
       "invalid_redirect_uri": "The app asking to connect wants its answer sent to an address it did not register. Nothing was sent",
@@ -1057,8 +1051,7 @@
         "real_growth_yoy": "Real growth over the year",
         "avg_debt_rate": "Debt interest rate",
         "consumer_debt_months": "Consumer debt",
-        "debt_payment_ratio": "Loan payments to income",
-        "income_diversification": "Income beyond salary"
+        "debt_payment_ratio": "Loan payments to income"
       },
       "noData": "Not enough data for an assessment",
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",

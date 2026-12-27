@@ -20,15 +20,15 @@
     "whyHolders": "on {{accounts}}",
     "healthLink": "compare in Financial health",
     "goalsLink": "goal progress is entered separately",
-    "waitLead_one": "Confirm all accounts to calculate the total. {{confirmed}} of {{count}} confirmed.",
-    "waitLead_other": "Confirm all accounts to calculate the total. {{confirmed}} of {{count}} confirmed.",
-    "waitTitle": "Which accounts wait for confirmation",
-    "waitHow": "Each month, confirm access to your money and amounts set aside for reserves, goals and commitments. Suggestions come from last month.",
+    "waitLead_one": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
+    "waitLead_other": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
+    "waitTitle": "Which accounts wait for an answer",
+    "waitHow": "Bank accounts count as available by themselves. An account with money set aside, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
     "confirmAll_one": "Confirm {{month}} ({{count}} account)",
     "confirmAll_other": "Confirm {{month}} ({{count}} accounts)",
     "accountsTitle": "Accounts for {{month}}",
-    "accountsMeta": "confirmed {{confirmed}} of {{total}}; amounts in the account's currency",
+    "accountsMeta": "counted {{confirmed}} of {{total}}; amounts in the account's currency",
     "captionFree": "free {{free}}",
     "captionSetAside": "free {{free}}; set aside {{amount}}: {{why}}",
     "captionUnavailable": "not available at once",
@@ -44,7 +44,8 @@
       "stale": "Balance changed",
       "negative": "Negative balance",
       "missingFx": "No exchange rate",
-      "invalid": "Earmarks need reconciliation"
+      "invalid": "Earmarks need reconciliation",
+      "assumed": "Available"
     },
     "confirm": "Confirm",
     "change": "Change",
@@ -284,7 +285,8 @@
       "needAmount": "Enter the goal's amount",
       "needMonth": "Enter the month",
       "saved": "Goal saved",
-      "added": "Goal added"
+      "added": "Goal added",
+      "useLiquid": "Count the money on bank accounts: {{amount}}"
     },
     "preview": {
       "title": "What happens",

@@ -4,15 +4,14 @@ import { CopyPromptButton } from '../claude-prompts/CopyPromptButton'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
 import { useId, useState, type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import '../../styles/admin.css'
 import './advisor.css'
 import { useToast } from '../../lib/notifyState'
 import { copyText } from '../../lib/clipboard'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { useGuide } from './useConnector'
-import { ClaudeConnection } from './ClaudeConnection'
-import { useAuth } from '../../lib/authState'
+import { Link } from '../../components/ui/Link'
 
 const EXAMPLES = [1, 2, 3, 4]
 const CAN = [1, 2, 3]
@@ -93,15 +92,14 @@ function UseBlock() {
   )
 }
 
-/** Advisor: a question to copy, connecting one's own Claude to this server, and how to use it. */
+/** Advisor: a question to copy, the way to connecting one's own Claude (in Settings), and how to use it. */
 export function AskClaudePage() {
   const { t } = useTranslation()
-  const { mode, me } = useAuth()
   return (
     <div className="ask-page">
       <ManualQuestion />
       <SettingsSection title={t('modules.advisor.connect.title')}>
-        <ClaudeConnection key={`${mode}:${me?.name}`} />
+        <p><Trans i18nKey="modules.advisor.inSettings.text" components={{ settings: <Link to="/settings/claude" className="link-accent" /> }} /></p>
       </SettingsSection>
       <DisclosureGroup>
         <Disclosure title={t('modules.advisor.use.title')}>

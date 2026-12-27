@@ -9,15 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A goal's form offers to count the money on the bank accounts as already saved, less what the other goals hold.
 - "Close month" loads a bank's CSV statement into an account's income and expenses, without Claude: the operations are read on your device, grouped by the bank's category, and only the totals and categories you confirm are filled in. Transfers between own accounts, declined operations and loan payments come marked as not counted.
 
 ### Changed
 
+- Connecting Claude is in Settings → Connect Claude. The Advisor page keeps the question to copy and how to use Claude, with a link there.
+- "Delete all family data" keeps Claude connected. "Load test data" still disconnects it, as it replaces the users.
+- "Available money": a bank account with nothing set aside counts as available without a monthly confirmation. Accounts with money set aside, or last said to be not available, and the other kinds still need an answer each month.
+- The Russian name of the "Close month" page says "enter the month".
 - "Advisor" opens the page about asking Claude directly; it no longer has two tabs.
 - The screen that connects Claude names everything it may write: statements, new loans, spending by category and closing a month.
 
 ### Removed
 
+- "Income beyond salary" on Financial health: it said nearly the same as the share of expenses covered by passive income. Its weight in the health score goes to that share, so the score may change slightly.
 - Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies.
 
 ## [1.27.0] - 2026-12-27

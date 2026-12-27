@@ -101,19 +101,19 @@ describe('the hero, confirmed', () => {
 })
 
 describe('the hero, waiting', () => {
-  beforeEach(() => { stored = confirmed().filter(a => a.name !== 'Savings') })
+  beforeEach(() => { stored = confirmed().filter(a => a.name !== 'Pension') })
   it('shows a dash, how many are confirmed and a segment per account', async () => {
     await draw()
     const h = within(hero())
     expect(h.getByText('—')).toBeInTheDocument()
-    expect(h.getByText(/Confirm all accounts to calculate the total\. 2 of 3 confirmed\./)).toBeInTheDocument()
+    expect(h.getByText(/Answer for the accounts that wait to calculate the total\. 2 of 3 counted\./)).toBeInTheDocument()
     expect([...hero().querySelectorAll('.avail-wait__segs > i')].map(i => i.classList.contains('is-on'))).toEqual([true, true, false])
     expect(h.getByRole('button', { name: 'Confirm June (1 account)' })).toHaveClass('btn--primary')
   })
   it('the button opens the first unconfirmed account, focuses its editor and steps back from primary', async () => {
     await draw()
     fireEvent.click(within(hero()).getByRole('button', { name: /Confirm June \(/ }))
-    const editor = within(row('Savings')).getByRole('form', { name: 'Confirm Savings' })
+    const editor = within(row('Pension')).getByRole('form', { name: 'Confirm Pension' })
     expect(editor.contains(document.activeElement)).toBe(true)
     expect(within(hero()).getByRole('button', { name: /Confirm June \(/ })).toHaveClass('btn--ghost')
   })
@@ -142,7 +142,7 @@ describe('the account rows', () => {
     expect(caption('Pension')).toBe('not available at once')
     expect(chip('Pension')).toHaveTextContent('Not available')
     expect(chip('Pension')).toHaveAttribute('data-color', 'secondary')
-    expect(screen.getByText('confirmed 3 of 3; amounts in the account\'s currency')).toBeInTheDocument()
+    expect(screen.getByText('counted 3 of 3; amounts in the account\'s currency')).toBeInTheDocument()
     expect(within(row('Pension')).getByRole('button', { name: 'Change Pension' })).toHaveClass('btn--quiet')
   })
   it('a negative account is left out of the total and says why; a confirmed one without a rate blocks the totals', async () => {
@@ -200,9 +200,20 @@ describe('the account rows', () => {
   })
 })
 
+describe('a bank account without an answer', () => {
+  it('counts as available, says so and can still be changed', async () => {
+    stored = confirmed().filter(a => a.name === 'Pension')
+    await draw()
+    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$15,500')
+    expect(row('Savings').querySelector('.chip')).toHaveTextContent('Available')
+    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €5,000')
+    expect(within(row('Savings')).getByRole('button', { name: 'Change Savings' })).toBeInTheDocument()
+  })
+})
+
 describe('the editor in the row', () => {
   beforeEach(() => { stored = confirmed().filter(a => a.name === 'Checking') })
-  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: `Confirm ${name}` }))
+  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: new RegExp(`^(Confirm|Change) ${name}$`) }))
   const field = (name: string, label: string) => within(row(name)).getByRole('textbox', { name: label })
   const availableNow = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: 'Available at once' }))
   it('hides the fields when the money is not available at once', async () => {

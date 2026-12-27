@@ -28,7 +28,7 @@ it('does not add navigation to Overview', () => {
 })
 it('offers the settings selector on the Data page', () => {
   renderWithClient(<AreaNavigation path="/settings/data" routes={routesFor({ demo: false })} />)
-  expect(screen.getAllByRole('option').map(a => a.textContent)).toEqual(['General', 'Family and access', 'Notifications', 'Change history', 'Data'])
+  expect(screen.getAllByRole('option').map(a => a.textContent)).toEqual(['General', 'Family and access', 'Notifications', 'Connect Claude', 'Change history', 'Data'])
   expect(screen.getByRole('combobox')).toHaveValue('/settings/data')
 })
 it('renders only below the drawer breakpoint', () => {

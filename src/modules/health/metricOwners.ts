@@ -8,7 +8,6 @@ import type { HealthKey } from '../../domain/types'
 export const METRIC_OWNER: Record<HealthKey, string | null> = {
   savings_rate: '/cashflow',
   fi_rate: '/cashflow#income',
-  income_diversification: '/cashflow#income',
   debt_to_asset: '/loans',
   avg_debt_rate: '/loans',
   consumer_debt_months: '/loans',

@@ -7,8 +7,8 @@ import { emptySnapshot, makeSnapshot } from '../helpers/snapshot'
 const METRIC_KEYS = Object.keys(METRICS) as MetricKey[]
 
 describe('metric catalog', () => {
-  it('describes 17 metrics', () => {
-    expect(METRIC_KEYS).toHaveLength(17)
+  it('describes 16 metrics', () => {
+    expect(METRIC_KEYS).toHaveLength(16)
   })
 
   it('gives growth beyond savings its annual rate and the inputs it used', () => {

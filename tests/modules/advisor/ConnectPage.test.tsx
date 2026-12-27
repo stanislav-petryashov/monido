@@ -120,7 +120,7 @@ describe('Connect page', () => {
     stub({ status: 404, code: 'advisor.request_expired' })
     renderAdmin(<ConnectPage />)
     expect(await screen.findByRole('alert')).toHaveTextContent('expired or was already answered')
-    expect(screen.getByRole('link', { name: 'Open Advisor' })).toHaveAttribute('href', '/advisor')
+    expect(screen.getByRole('link', { name: 'Open Connect Claude' })).toHaveAttribute('href', '/settings/claude')
     expect(screen.queryByRole('button', { name: 'Allow' })).toBeNull()
   })
 
@@ -136,7 +136,7 @@ describe('Connect page', () => {
     open('?error=advisor.unknown_client')
     renderAdmin(<ConnectPage />)
     expect(await screen.findByRole('alert')).toHaveTextContent('does not know the app')
-    expect(screen.getByRole('link', { name: 'Open Advisor' })).toHaveAttribute('href', '/advisor')
+    expect(screen.getByRole('link', { name: 'Open Connect Claude' })).toHaveAttribute('href', '/settings/claude')
   })
 
   it('an unknown error code or no parameters at all reads as an incomplete request', async () => {

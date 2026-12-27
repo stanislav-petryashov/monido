@@ -25,7 +25,7 @@ describe('Month-close wizard', () => {
   it('the first close offers to load a statement, a later one does not', async () => {
     stubState({ ...base, lastClosed: null })
     const first = renderScreen()
-    expect(await screen.findByRole('link', { name: 'load it through Claude' })).toHaveAttribute('href', '/advisor')
+    expect(await screen.findByRole('link', { name: 'load it through Claude' })).toHaveAttribute('href', '/settings/claude')
     first.unmount()
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()

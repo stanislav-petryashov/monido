@@ -391,12 +391,6 @@
       "formula": "Σ 当月计划还款 ÷ 已结算月份的收入。",
       "advice": "贷款还款占收入过多：偿还或转贷负担最重的贷款"
     },
-    "income_diversification": {
-      "title": "被动收入占比",
-      "meaning": "收入中不来自工作的比例。比例越高，家庭越能承受失业。",
-      "formula": "被动收入 ÷ 已结算月份的总收入。",
-      "advice": "提高被动收入的占比：它能降低风险"
-    },
     "fact": {
       "value": "数值",
       "assets": "资产",
@@ -1009,8 +1003,7 @@
         "real_growth_yoy": "年实际增长",
         "avg_debt_rate": "负债利率",
         "consumer_debt_months": "消费负债",
-        "debt_payment_ratio": "贷款还款与收入之比",
-        "income_diversification": "工资以外的收入"
+        "debt_payment_ratio": "贷款还款与收入之比"
       },
       "noData": "数据不足，无法评估",
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",

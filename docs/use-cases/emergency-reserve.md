@@ -6,12 +6,12 @@
 
 The family owns an apartment worth RUB 5 million and holds RUB 900,000 in its shared bank account. It wants to understand its cushion without assuming it could immediately sell its home.
 
-August through October each contain RUB 150,000 of spending. The account is initially unconfirmed: the app must not silently decide that all of it is free to spend.
+August through October each contain RUB 150,000 of spending. A bank account with nothing set aside counts as available, so the app first shows the whole amount as free: the family has to say that it is the cushion.
 
 ## Follow the case
 
-1. Open Assets → Available money. Before confirmation, the free amount is unknown.
-2. Confirm the shared account as available at once.
+1. Open Assets → Available money. Before anything is set aside, all RUB 900,000 is free.
+2. Choose Change on the shared account; it is already "Available at once".
 3. Set Cushion to RUB 900,000, with zero earmarked for other goals or commitments.
 4. Save the monthly confirmation and reload the page.
 

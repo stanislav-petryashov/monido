@@ -4,7 +4,7 @@ import { expect, expectPageShown, test } from './fixtures'
 // out: it is the setup wizard, which a seeded family has finished
 const ROUTES = [
   '/', '/assets', '/available-money', '/cashflow', '/cashflow/categories', '/goals', '/health',
-  '/advisor', '/advisor/ask', '/advisor/connect', '/close', '/accounts', '/real-estate', '/loans',
+  '/advisor', '/advisor/ask', '/advisor/connect', '/settings/claude', '/close', '/accounts', '/real-estate', '/loans',
   '/settings/general', '/settings/family', '/settings/reminders', '/settings/history', '/settings/data',
 ]
 

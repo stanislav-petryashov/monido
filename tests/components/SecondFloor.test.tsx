@@ -32,7 +32,7 @@ describe('SecondFloor: the pages of an area', () => {
   it('on the parent page marks the parent', () => {
     renderWithSnapshot(<SecondFloor path="/settings/general" routes={routes} />)
     const nav = screen.getByRole('navigation', { name: 'Settings' })
-    expect(within(nav).getAllByRole('link').map(a => a.textContent)).toEqual(['General', 'Family and access', 'Notifications', 'Change history', 'Data'])
+    expect(within(nav).getAllByRole('link').map(a => a.textContent)).toEqual(['General', 'Family and access', 'Notifications', 'Connect Claude', 'Change history', 'Data'])
     expect(within(nav).getByRole('link', { name: 'General' })).toHaveAttribute('aria-current', 'page')
   })
 

@@ -12,7 +12,7 @@ const todo = (s: FinanceSnapshot) => healthClient.overview!.todo!(s, i18n.t, Str
 beforeEach(stubSnapshotFetch)
 it('does not turn absent passive income into a critical stability verdict or priority warning', () => {
   const base = makeSnapshot()
-  const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([key, metric]) => [key, { ...metric, zone: key === 'fi_rate' || key === 'income_diversification' ? 'red' : 'green' }]))
+  const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([key, metric]) => [key, { ...metric, zone: key === 'fi_rate' ? 'red' : 'green' }]))
   const snapshot = makeSnapshot({ health: { composite: 70, metrics } })
   renderWithSnapshot(<StabilityCard />, snapshot)
   expect(screen.queryAllByText(/^Critical/)).toHaveLength(0)
@@ -27,7 +27,7 @@ it.each(['emergency_months', 'debt_payment_ratio'] as const)('keeps actual %s ri
 
 it('does not announce unavailable stability metrics when only independence metrics are null', () => {
   const base = makeSnapshot()
-  const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([key, metric]) => [key, { ...metric, zone: key === 'fi_rate' || key === 'income_diversification' ? null : 'green' }]))
+  const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([key, metric]) => [key, { ...metric, zone: key === 'fi_rate' ? null : 'green' }]))
   expect(todo(makeSnapshot({ health: { composite: 70, metrics } }))).toEqual([])
 })
 

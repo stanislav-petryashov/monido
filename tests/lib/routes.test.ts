@@ -12,10 +12,10 @@ describe('routes from modules', () => {
 
   it('every module page is routed; the demo has no advisor or reminders pages', () => {
     const paths = all.map(r => r.path)
-    expect(paths).toEqual(expect.arrayContaining(['/cashflow', '/loans', '/real-estate', '/goals', '/health', '/advisor', '/advisor/connect', '/settings/reminders']))
+    expect(paths).toEqual(expect.arrayContaining(['/cashflow', '/loans', '/real-estate', '/goals', '/health', '/advisor', '/advisor/connect', '/settings/reminders', '/settings/claude']))
     expect(paths).not.toContain('/settings/modules')
     const demoPaths = demo.map(r => r.path)
-    expect(demoPaths.filter(p => p.startsWith('/advisor') || p === '/settings/reminders')).toEqual([])
+    expect(demoPaths.filter(p => p.startsWith('/advisor') || p === '/settings/reminders' || p === '/settings/claude')).toEqual([])
     expect(demoPaths).toEqual(expect.arrayContaining(['/cashflow', '/loans', '/real-estate', '/goals', '/health']))
   })
 

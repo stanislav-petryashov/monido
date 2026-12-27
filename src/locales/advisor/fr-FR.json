@@ -19,7 +19,6 @@
         "disconnectText": "Claude perd l’accès en votre nom. Vous pouvez le reconnecter à tout moment.",
         "disconnectConfirm": "Déconnecter",
         "disconnectFailed": "Impossible de déconnecter",
-        "lost": "Si Claude indique avoir perdu l’accès, reconnectez-le : Personnaliser, Connecteurs, puis reconnecter.",
         "check": "Vérifier l’état",
         "checkFailed": "Impossible de vérifier la connexion",
         "checkFailedHint": "Le serveur ne répond pas. L’état précédent n’est peut-être plus à jour. Vérifiez votre connexion et réessayez.",

@@ -19,7 +19,6 @@
         "disconnectText": "O Claude perde o acesso em seu nome. Você pode conectar de novo a qualquer momento.",
         "disconnectConfirm": "Desconectar",
         "disconnectFailed": "Não foi possível desconectar",
-        "lost": "Se o Claude disser que perdeu o acesso, conecte de novo: Customize, Connectors e depois reconecte.",
         "check": "Verificar status",
         "checkFailed": "Não foi possível verificar a conexão",
         "checkFailedHint": "O servidor não está respondendo. O status anterior pode estar desatualizado. Verifique sua conexão e tente de novo.",

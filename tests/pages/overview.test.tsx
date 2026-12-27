@@ -227,7 +227,7 @@ describe('Stability card', () => {
     const base = demo()
     // one amber stability metric; the independence metrics are red, and not stability
     const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([k, m]) =>
-      [k, { ...m, zone: k === 'emergency_months' ? 'amber' : k === 'fi_rate' || k === 'income_diversification' ? 'red' : 'green' }])) as NonNullable<typeof base.health>['metrics']
+      [k, { ...m, zone: k === 'emergency_months' ? 'amber' : k === 'fi_rate' ? 'red' : 'green' }])) as NonNullable<typeof base.health>['metrics']
     renderPage(<Overview />, demo({ health: { ...base.health!, metrics } }))
     expect(screen.getByRole('img', { name: 'Current stability: 6 / 7' })).toBeInTheDocument()
     expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)

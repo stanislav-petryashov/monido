@@ -398,12 +398,6 @@
       "formula": "Σ planmäßige Raten des Monats ÷ Einnahmen des abgeschlossenen Monats.",
       "advice": "Die Kreditraten beanspruchen zu viel der Einnahmen: Tilgen oder refinanzieren Sie den Kredit mit der höchsten Rate"
     },
-    "income_diversification": {
-      "title": "Anteil passiven Einkommens",
-      "meaning": "Der Anteil der Einnahmen, der nicht aus Arbeit stammt. Je höher, desto besser übersteht die Familie einen Jobverlust.",
-      "formula": "Passives Einkommen ÷ gesamte Einnahmen des abgeschlossenen Monats.",
-      "advice": "Steigern Sie den Anteil passiven Einkommens: Er senkt die Risiken"
-    },
     "fact": {
       "value": "Wert",
       "assets": "Vermögenswerte",
@@ -1032,8 +1026,7 @@
         "real_growth_yoy": "Reales Wachstum im Jahr",
         "avg_debt_rate": "Zinssatz der Schulden",
         "consumer_debt_months": "Konsumschulden",
-        "debt_payment_ratio": "Kreditraten zu Einnahmen",
-        "income_diversification": "Einnahmen außer Gehalt"
+        "debt_payment_ratio": "Kreditraten zu Einnahmen"
       },
       "noData": "Nicht genug Daten für eine Einschätzung",
       "noDataText": "Für die Kennzahlen braucht es Kontosalden sowie Einnahmen und Ausgaben für mindestens einen Monat. Geben Sie sie ein unter",

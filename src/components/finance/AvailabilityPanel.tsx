@@ -67,12 +67,12 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
         <span className="avail-accounts__meta">{t('availability.accountsMeta', { confirmed: progress.confirmed, total: progress.total })}</span>
       </div>
       <ul className="avail-rows">
-        {aggregate.accounts.map(({ account, assessment, status }) => {
+        {aggregate.accounts.map(({ account, assessment, status, assumed }) => {
           const key = keyOf(account)
           const isOpen = editable && open === key
           // an untouched editor starts again from what the server holds now (another device saved meanwhile)
           const stored = assessment ? [assessment.month, assessment.currency, assessment.balance, assessment.available, assessment.reserve, assessment.goals, assessment.commitments].join('|') : ''
-          return <AccountRow key={key} account={account} assessment={assessment} status={status} month={month} members={snapshot.members} money={money} open={isOpen}
+          return <AccountRow key={key} account={account} assessment={assessment} status={status} assumed={assumed} month={month} members={snapshot.members} money={money} open={isOpen}
             onAction={editable && account.value >= 0 ? () => show(isOpen ? null : key) : undefined}>
             {isOpen && <AssessmentEditor key={typedOver ?? stored} account={account} prior={assessment} chained={chained} month={month} balanceDate={snapshot.asOf.capitalDate!} pending={save.isPending} error={save.error} money={money}
               onDirty={d => { setDirty(d); setTypedOver(was => d ? was ?? stored : null) }} onCancel={() => show(null)} onSave={value => save.mutate(value, { onSuccess: () => saved(account) })} />}

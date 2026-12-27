@@ -70,7 +70,7 @@ describe('Financial health page', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect([...cardIds()].sort()).toEqual([
       'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio', 'debt_to_asset', 'emergency_months',
-      'fi_rate', 'income_diversification', 'real_growth_yoy', 'savings_rate',
+      'fi_rate', 'real_growth_yoy', 'savings_rate',
     ])
     expect(screen.queryByText(/Turn on/)).toBeNull()
   })
@@ -95,15 +95,15 @@ describe('Financial health page', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(container.querySelectorAll('.insight')).toHaveLength(0)
     expect(container.querySelectorAll('.status__advice').length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('button', { name: /^Show the question for Claude/ })).toHaveLength(9)
+    expect(screen.getAllByRole('button', { name: /^Show the question for Claude/ })).toHaveLength(8)
   })
 
   it('orders the cards worst zone first, the catalog order within a zone', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     const rank = { red: 0, amber: 1, green: 2, excellent: 3 }
-    const catalog = ['savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset', 'real_growth_yoy', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio', 'income_diversification']
+    const catalog = ['savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset', 'real_growth_yoy', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio']
     const metrics = makeSnapshot().health!.metrics
-    const expected = [...catalog].sort((x, y) => Number(['fi_rate', 'income_diversification'].includes(x)) - Number(['fi_rate', 'income_diversification'].includes(y)) || rank[metrics[x as HealthKey]!.zone!] - rank[metrics[y as HealthKey]!.zone!])
+    const expected = [...catalog].sort((x, y) => Number(['fi_rate'].includes(x)) - Number(['fi_rate'].includes(y)) || rank[metrics[x as HealthKey]!.zone!] - rank[metrics[y as HealthKey]!.zone!])
     expect(cardIds()).toEqual(expected)
     expect(cardIds()).not.toEqual(catalog)
   })
@@ -112,8 +112,8 @@ describe('Financial health page', () => {
     const base = makeSnapshot()
     const metrics = { ...base.health!.metrics, savings_rate: { ...base.health!.metrics.savings_rate!, value: null, zone: null } }
     renderWithSnapshot(<HealthPage />, makeSnapshot({ health: { ...base.health!, metrics } }))
-    expect(cardIds().filter(key => !['fi_rate', 'income_diversification'].includes(key)).at(-1)).toBe('savings_rate')
-    expect(cardIds()).toHaveLength(9)
+    expect(cardIds().filter(key => !['fi_rate'].includes(key)).at(-1)).toBe('savings_rate')
+    expect(cardIds()).toHaveLength(8)
   })
 
   it('consumer debt is months of income: the value carries «of income» as unit text, and the zone scale names it', () => {
@@ -132,7 +132,7 @@ describe('Financial health page', () => {
     expect(screen.getByRole('link', { name: 'Close month' })).toHaveAttribute('href', '/close')
   })
 
-  it('shows all nine metric cards and no "turn on" note', () => {
+  it('shows all eight metric cards and no "turn on" note', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(cardIds().sort()).toEqual([...HEALTH_KEYS].sort())
     expect(pageText(container)).not.toContain('Turn on')
@@ -142,7 +142,6 @@ describe('Financial health page', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(within(card('savings_rate')!).getByRole('link', { name: 'More on the Income and expenses page' })).toHaveAttribute('href', '/cashflow')
     expect(within(card('fi_rate')!).getByRole('link')).toHaveAttribute('href', '/cashflow#income')
-    expect(within(card('income_diversification')!).getByRole('link')).toHaveAttribute('href', '/cashflow#income')
     // the debts to the Loans page, plain: a hash there selects a record; the growth to History
     expect(within(card('debt_to_asset')!).getByRole('link', { name: 'More on the Loans page' })).toHaveAttribute('href', '/loans')
     expect(within(card('avg_debt_rate')!).getByRole('link')).toHaveAttribute('href', '/loans')
@@ -163,13 +162,6 @@ describe('Financial health page', () => {
   it('the loan payment card says it is a share of income', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(within(card('debt_payment_ratio')!).getByText('Loan payments to income')).toBeInTheDocument()
-  })
-
-  it('keeps the short income label and names its detail as a passive-income share', () => {
-    renderWithSnapshot(<HealthPage />, makeSnapshot())
-    const income = within(card('income_diversification')!)
-    expect(income.getByText('Income beyond salary')).toBeInTheDocument()
-    expect(income.getByRole('button', { name: /question for Claude: Passive income share/ })).toBeInTheDocument()
   })
 
   it('puts incomplete balance and cash-flow warnings beside the metrics without unrelated goal warnings', () => {

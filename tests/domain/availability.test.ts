@@ -23,8 +23,20 @@ describe('availability', () => {
     expect(aggregateAvailability('2024-03', [account], [{ ...assessment, ...change }])).toMatchObject({ free: null, stale: 1 })
   })
   it('blocks unknown and missing FX rather than treating them as zero', () => {
-    expect(aggregateAvailability('2024-03', [account], [])).toMatchObject({ free: null, unknown: 1 })
+    expect(aggregateAvailability('2024-03', [{ ...account, class: 'broker' }], [])).toMatchObject({ free: null, unknown: 1 })
     expect(aggregateAvailability('2024-03', [{ ...account, valueBase: null }], [assessment]).free).toBeNull()
+  })
+  it('counts a bank account as available without an answer, until something is set aside or it is said to be locked', () => {
+    const clean = { ...assessment, month: '2024-02', balance: 70, reserve: 0, goals: 0, commitments: 0 }
+    for (const last of [[], [clean], [{ ...clean, month: '2024-03' }]]) {
+      const counted = aggregateAvailability('2024-03', [account], last)
+      expect(counted).toMatchObject({ free: 200, unknown: 0, stale: 0 })
+      expect(counted.accounts[0]).toMatchObject({ assumed: true, status: 'confirmed' })
+    }
+    expect(aggregateAvailability('2024-03', [account], [{ ...clean, available: false }])).toMatchObject({ free: null, stale: 1 })
+    expect(aggregateAvailability('2024-03', [account], [{ ...clean, goals: 5 }])).toMatchObject({ free: null, stale: 1 })
+    expect(aggregateAvailability('2024-03', [account], [assessment]).accounts[0].assumed).toBe(false)
+    expect(aggregateAvailability('2024-03', [{ ...account, valueBase: null }], []).free).toBeNull()
   })
   it('validates mutually exclusive nonnegative earmarks', () => {
     expect(validAssessment(assessment)).toBe(true)
@@ -98,7 +110,7 @@ describe('what the page draws', () => {
     expect(names).toEqual({ unavailable: ['401k'], reserve: ['Checking'], goals: ['Euro'], commitments: ['Checking'], free: ['Checking', 'Euro'] })
   })
   it('is null while the totals are blocked', () => {
-    expect(availabilityParts(aggregateAvailability('2024-03', accounts, assessments.slice(1)))).toBeNull()
+    expect(availabilityParts(aggregateAvailability('2024-03', accounts, assessments.slice(0, 2)))).toBeNull()
     expect(availabilityParts(aggregateAvailability('2024-03', [{ ...usd, valueBase: null }], [of(usd)]))).toBeNull()
   })
   it('gives an account its own-currency parts, none when unavailable or unassessed', () => {
@@ -112,7 +124,7 @@ describe('what the page draws', () => {
     expect(progress.accounts.map(a => a.confirmed)).toEqual([true, true, false])
   })
   it('orders the card: available at once, then not available, then the rest, keeping the order inside each', () => {
-    const extra: AccountValue = { ...usd, name: 'New' }
+    const extra: AccountValue = { ...pension, name: 'New' }
     const ordered = cardOrder(aggregateAvailability('2024-03', [pension, extra, debt, usd, eur], assessments)).accounts.map(r => r.account.name)
     expect(ordered).toEqual(['Checking', 'Euro', '401k', 'New', 'Overdraft'])
   })

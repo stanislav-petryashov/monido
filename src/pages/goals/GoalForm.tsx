@@ -3,8 +3,9 @@ import { Trans, useTranslation } from 'react-i18next'
 import type { PlanPreview } from '../../domain/goals'
 import { Link } from '../../components/ui/Link'
 import { Switch } from '../../components/ui/Switch'
-import { fmtDayNumeric, fmtMonthNumeric } from '../../lib/formatters'
+import { fmtCurrency, fmtDayNumeric, fmtMonthNumeric } from '../../lib/formatters'
 import type { ComponentProps } from 'react'
+import { amountText } from '../admin/amount'
 import { AmountInput } from '../admin/ui/AmountInput'
 import { Field } from '../admin/ui/Field'
 import { MonthInput } from '../admin/ui/MonthInput'
@@ -36,10 +37,12 @@ interface GoalFieldInputsProps {
   /** Focus «Already saved» first («Update saved») */
   focusSaved?: boolean
   submitted: boolean
+  /** The bank money to count as saved (`savedOffer`); null — no offer */
+  offer: number | null
 }
 
 /** The goal's fields: name, target with its currency in the same box, saved, the month with «In 1 / 5 / 10 years», and the independence switch. */
-export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, focusSaved = false, submitted }: GoalFieldInputsProps) {
+export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, focusSaved = false, submitted, offer }: GoalFieldInputsProps) {
   const { t } = useTranslation()
   const unit = data.currency || undefined
   const options = currencies.includes(data.currency) || !data.currency ? currencies : [...currencies, data.currency]
@@ -58,6 +61,11 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
         <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(new Date().toISOString().slice(0, 10)) })}>
           <GoalInput field="current" label={t('goalsPage.form.current')} value={data.current} onChange={v => setData({ current: v })} autoFocus={focusSaved} submitted={submitted} />
         </Field>
+        {offer !== null && (
+          <div className="gl-form__wide">
+            <button type="button" className="btn btn--ghost" onClick={() => setData({ current: amountText(offer) })}>{t('goalsPage.form.useLiquid', { amount: fmtCurrency(offer, data.currency) })}</button>
+          </div>
+        )}
         <div className="gl-form__wide">
           <Field label={t('goalsPage.form.month')} hint={wasMonth ? t('goalsPage.form.monthWas', { month: fmtMonthNumeric(wasMonth) }) : undefined}>
             <GoalInput field="target_date" label={t('goalsPage.form.month')} value={data.target_date} onChange={v => setData({ target_date: v })} invalidMessage={submitted && !data.target_date ? t('goalsPage.form.needMonth') : undefined} />

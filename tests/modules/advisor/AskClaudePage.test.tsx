@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { focusManager, onlineManager } from '@tanstack/react-query'
 import { AskClaudePage } from '../../../src/modules/advisor/AskClaudePage'
+import { ClaudeSettingsPage } from '../../../src/modules/advisor/ClaudeSettingsPage'
 import type { ConnectorView } from '../../../src/domain/api'
 import { jsonResponse as json } from '../../helpers/http'
 import { renderAdmin, expandDisclosures, snapshotClient } from '../../helpers/render'
@@ -65,7 +66,7 @@ describe('Ask Claude: the family\'s connection (family password)', () => {
 
   it('shows the family connection with its apps and date, keeps the address for another app, and explains the disconnect', async () => {
     stub(family)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByText('Claude is connected for the family')).toBeInTheDocument()
     expect(screen.getByText(/2 apps, last approved November 16, 2026/)).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: 'Server address for Claude' })).toHaveValue(MCP_URL)
@@ -77,7 +78,7 @@ describe('Ask Claude: the family\'s connection (family password)', () => {
 
   it('names the fallback when Telegram has no linked manager', async () => {
     stub({ available: false, reason: 'fallback', mcpUrl: null, connected: [] })
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByText(/Telegram sign-in has no linked manager/)).toBeInTheDocument()
   })
 })
@@ -85,7 +86,7 @@ describe('Ask Claude: the family\'s connection (family password)', () => {
 describe('Ask Claude: connect', () => {
   it('shows the missing condition instead of the steps when the connector is unavailable', async () => {
     stub({ available: false, reason: 'auth_mode', mcpUrl: null, connected: [] })
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByText('Choose the family password or Telegram sign-in to use the connector.')).toBeInTheDocument()
     expect(screen.queryByText(/Add custom connector/)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Disconnect me' })).toBeNull()
@@ -93,13 +94,13 @@ describe('Ask Claude: connect', () => {
 
   it('names the https address when APP_URL is the missing condition', async () => {
     stub({ available: false, reason: 'app_url', mcpUrl: null, connected: [] })
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByText(/reachable at an https address/)).toBeInTheDocument()
   })
 
   it('starts setup for my profile even if another member connected, and copies the server address', async () => {
     stub({ ...available, connected: [available.connected[0]] })
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByRole('textbox', { name: 'Server address for Claude' })).toHaveValue(MCP_URL)
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
     fireEvent.click(screen.getByRole('button', { name: 'Copy address' }))
@@ -109,7 +110,7 @@ describe('Ask Claude: connect', () => {
 
   it('skips setup when my profile already has access', async () => {
     stub(available)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     expect(await screen.findByText('Claude is connected to your profile')).toBeInTheDocument()
     expect(screen.queryByRole('progressbar')).toBeNull()
     expect(screen.queryByRole('textbox', { name: 'Server address for Claude' })).toBeNull()
@@ -125,7 +126,7 @@ describe('Ask Claude: connect', () => {
     const reads = () => calls.filter(c => c.url === '/api/advisor/connector').length
     vi.spyOn(window, 'open').mockReturnValue(null)
     vi.useFakeTimers()
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await act(() => vi.advanceTimersByTimeAsync(100))
     // not waiting: read once, then nothing behind the person's back
     const idle = reads()
@@ -153,7 +154,7 @@ describe('Ask Claude: connect', () => {
     let current: ConnectorView | Response = available
     stub(() => current)
     vi.useFakeTimers()
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await act(() => vi.advanceTimersByTimeAsync(100))
     current = json({ error: { code: 'unavailable' } }, 503)
     act(() => focusManager.setFocused(false))
@@ -171,7 +172,7 @@ describe('Ask Claude: connect', () => {
   it('stops active waiting after five minutes without claiming the OAuth request expired', async () => {
     const calls = stub({ ...available, connected: [] })
     vi.spyOn(window, 'open').mockReturnValue(null)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     fireEvent.click(await screen.findByRole('button', { name: 'Open Claude connectors' }))
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50')
     vi.useFakeTimers()
@@ -193,7 +194,7 @@ describe('Ask Claude: connect', () => {
   it('refreshes when returning to the tab or restoring the network', async () => {
     let current = { ...available, connected: [] as ConnectorView['connected'] }
     stub(() => current)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await screen.findByRole('progressbar')
     act(() => focusManager.setFocused(false))
     current = available
@@ -218,7 +219,7 @@ describe('Ask Claude: connect', () => {
       }
       return original(input, init)
     })
-    const { unmount } = renderAdmin(<AskClaudePage />)
+    const { unmount } = renderAdmin(<ClaudeSettingsPage />)
     await waitFor(() => expect(signal).toBeDefined())
     expect(signal?.aborted).toBe(false)
     unmount()
@@ -237,7 +238,7 @@ describe('Ask Claude: connect', () => {
       return original(input, init)
     })
     vi.useFakeTimers()
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await act(() => vi.advanceTimersByTimeAsync(100))
     act(() => focusManager.setFocused(false))
     act(() => focusManager.setFocused(true))
@@ -256,7 +257,7 @@ describe('Ask Claude: connect', () => {
 
   it('says so when nobody is connected, and offers no disconnect', async () => {
     stub({ ...available, connected: [] })
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await screen.findByRole('progressbar')
     expandDisclosures()
     expect(await screen.findByText('Nobody has connected Claude yet')).toBeInTheDocument()
@@ -265,7 +266,7 @@ describe('Ask Claude: connect', () => {
 
   it('"Disconnect me" asks first and then calls DELETE /api/advisor/connector/mine', async () => {
     const calls = stub(available)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await screen.findByText('Claude is connected to your profile')
     expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Disconnect me' }))
@@ -279,7 +280,7 @@ describe('Ask Claude: connect', () => {
 
   it('Cancel in the question calls nothing', async () => {
     const calls = stub(available)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await screen.findByText('Claude is connected to your profile')
     expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Disconnect me' }))
@@ -291,7 +292,7 @@ describe('Ask Claude: connect', () => {
 
   it('tells what to do when Claude says it lost access', async () => {
     stub(available)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     await screen.findByText('Claude is connected to your profile')
     expandDisclosures()
     expect(await screen.findByText(/lost access/)).toBeInTheDocument()
@@ -346,10 +347,10 @@ describe('Ask Claude: how to use', () => {
   })
 })
 
-it('keeps its blocks in order: a question to copy, connecting, then how to use folded', async () => {
+it('keeps its blocks in order: a question to copy, the way to connecting in Settings, then how to use folded', async () => {
   stub(available)
   renderAdmin(<AskClaudePage />)
-  await screen.findByText('Claude is connected to your profile')
+  expect(await screen.findByRole('link', { name: 'Settings → Connect Claude' })).toHaveAttribute('href', '/settings/claude')
   expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Copy a question with your data', 'Connect Claude', 'How to use'])
   expect(screen.getByText('How to use').closest('details')).not.toHaveAttribute('open')
 })
@@ -376,7 +377,7 @@ describe('Ask Claude: the family connects', () => {
     let view: ConnectorView = { available: true, reason: null, mcpUrl: MCP_URL, connected: [] }
     stub(() => view)
     const open = vi.spyOn(window, 'open').mockReturnValue(null)
-    renderAdmin(<AskClaudePage />)
+    renderAdmin(<ClaudeSettingsPage />)
     fireEvent.click(await screen.findByRole('button', { name: 'Open Claude connectors' }))
     expect(await screen.findByText('Step 2 of 2: Confirm access')).toBeInTheDocument()
     view = { ...view, connected: [{ member: null, you: true, clients: 1, lastIssuedAt: '2026-11-16T08:00:00.000Z' }] }

@@ -29,14 +29,14 @@ afterEach(() => {
 })
 
 describe('Advisor routes', () => {
-  it('switching the family language after opening /advisor shows the page in the new language', async () => {
-    renderRoute('/advisor')
-    expect(await screen.findByText(advisorEn.modules.advisor.use.title)).toBeInTheDocument()
+  it('switching the family language after opening the connection page shows the page in the new language', async () => {
+    renderRoute('/settings/claude')
+    expect(await screen.findByText(advisorEn.modules.advisor.connect.addHint)).toBeInTheDocument()
     await withLanguage('ru-RU', async () => {
-      expect(await screen.findByText(advisorRu.modules.advisor.use.title)).toBeInTheDocument()
+      expect(await screen.findByText(advisorRu.modules.advisor.connect.addHint)).toBeInTheDocument()
       expect(screen.getByRole('textbox', { name: advisorRu.modules.advisor.connect.address })).toBeInTheDocument()
     })
     await act(async () => {})
-    expect(await screen.findByText(advisorEn.modules.advisor.use.title)).toBeInTheDocument()
+    expect(await screen.findByText(advisorEn.modules.advisor.connect.addHint)).toBeInTheDocument()
   })
 })

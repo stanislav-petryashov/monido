@@ -405,12 +405,6 @@
       "formula": "Σ mensualités prévues du mois ÷ revenus du mois clôturé.",
       "advice": "Les mensualités de crédit absorbent trop de revenus : remboursez ou renégociez le crédit le plus lourd"
     },
-    "income_diversification": {
-      "title": "Part des revenus passifs",
-      "meaning": "La part des revenus qui ne vient pas du travail. Plus elle est grande, mieux la famille résiste à une perte d’emploi.",
-      "formula": "Revenus passifs ÷ revenus totaux du mois clôturé.",
-      "advice": "Augmentez la part des revenus passifs : elle réduit les risques"
-    },
     "fact": {
       "value": "Valeur",
       "assets": "Actifs",
@@ -1055,8 +1049,7 @@
         "real_growth_yoy": "Croissance réelle sur l’année",
         "avg_debt_rate": "Taux d’intérêt des dettes",
         "consumer_debt_months": "Crédits à la consommation",
-        "debt_payment_ratio": "Mensualités de crédit sur revenus",
-        "income_diversification": "Revenus hors salaire"
+        "debt_payment_ratio": "Mensualités de crédit sur revenus"
       },
       "noData": "Pas assez de données pour une évaluation",
       "noDataText": "Pour calculer les indicateurs, il faut les soldes des comptes ainsi que les revenus et dépenses d’au moins un mois. Saisissez-les dans",
