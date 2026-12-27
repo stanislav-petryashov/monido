@@ -29,6 +29,7 @@ import { DisclosureChevron } from '../../components/ui/DisclosureChevron'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { CloseOwnerGroup } from './CloseOwnerGroup'
 import { CloseProgress } from './CloseProgress'
+import { StatementDialog } from './StatementDialog'
 import { useMonthCloseAnnouncement } from './useMonthCloseAnnouncement'
 import { CatchUpGrid } from './CatchUpGrid'
 import { PageError } from '../../components/PageError'
@@ -192,6 +193,8 @@ export function MonthCloseView() {
   /** The account whose breakdown is open: one at a time */
   const [open, setOpen] = useState<AccountKey | null>(null)
   const [flowPanel, setFlowPanel] = useState<string | null>(null)
+  /** The account a bank statement is being loaded for */
+  const [statement, setStatement] = useState<AccountKey | null>(null)
   const flowEditor = useRef<HTMLTableRowElement>(null)
   useEffect(() => {
     if (flowPanel) flowEditor.current?.querySelector<HTMLInputElement>('input')?.focus()
@@ -480,6 +483,8 @@ export function MonthCloseView() {
         })}</div>
         {canEdit && <p className="note note--help">{t('data.close.transfersNote')}</p>}
         <div className="close-ops__tools">
+          {canEdit && alloc.loaded && <button type="button" className="btn btn--ghost" disabled={!actionsAvailable}
+            onClick={() => setStatement(key)}>{t('data.statement.open')}</button>}
           {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--quiet" disabled={!actionsAvailable}
             onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.noFlows')}</button>}
           <button type="button" className="btn btn--quiet" onClick={foldFlows}>{t('data.close.foldOperations')}</button>
@@ -503,6 +508,28 @@ export function MonthCloseView() {
     )
   }
 
+  const statementRow = month && rows.find(r => accountKey(r.name, r.member) === statement)
+  const statementDialog = statementRow && (
+    <StatementDialog key={statement} account={label(statementRow)} currency={statementRow.currency} month={month} categories={alloc.categories}
+      loanPayments={loans.filter(l => l.currency === statementRow.currency).map(l => l.amount ?? l.scheduled)}
+      replaces={hasFlow(statementRow) || alloc.hasLines(statementRow.name, statementRow.member)}
+      onCancel={() => setStatement(null)}
+      onApply={({ active, passive, expense, items }) => {
+        const { name, member } = statementRow
+        const key = accountKey(name, member)
+        // the open breakdown would keep the lines it was opened with
+        setOpen(null)
+        m.edit(key, 'active', active)
+        m.edit(key, 'passive', passive)
+        m.edit(key, 'expense', expense)
+        if (items.length > 0 || alloc.hasLines(name, member)) {
+          alloc.edit(name, member, items, false, items.map(i => ({ categoryId: i.categoryId, amount: amountText(i.amount) })))
+          void alloc.commit(name, member)
+        }
+        setStatement(null)
+      }} />
+  )
+
   // one table per member, in the rows' order; the tint is the member's place in the family, as on Overview
   const owners = [...new Set(rows.map(r => r.member))]
   const order = familyOrder ?? state.members
@@ -525,6 +552,7 @@ export function MonthCloseView() {
   return (
     <>
     <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
+    {statementDialog}
     <fieldset key={reloadVersion} className="close-view" disabled={terminalBusy} onBlur={onBlur}>
       <ViewOnlyNote right="edit" />
       {/* the month just closed, or nothing left to close: one card with the figures, what comes next and the undo */}

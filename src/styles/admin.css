@@ -84,6 +84,14 @@
 /* A form in a window (FormDialog): creating an account, a loan, a property, an early payment */
 .form-dialog { width: min(35rem, calc(100vw - 2 * var(--sp-2))); }
 
+/* A bank statement: what is left out, and a group's operations */
+.statement-skipped { margin: 0; padding: 0; display: grid; gap: var(--sp-05); list-style: none; }
+.statement-operations { margin: var(--sp-2) 0 0; padding: 0; display: grid; gap: var(--sp-15); list-style: none; }
+.statement-operations > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-05) var(--sp-2); }
+.statement-operations > li > .select { grid-column: 1 / -1; }
+.statement-operations__text { overflow-wrap: anywhere; }
+.statement-operations__text > .note { display: block; }
+
 .form-dialog__panel { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3); }
 .form-dialog__head { display: flex; flex-direction: column; gap: var(--sp-05); }
 .form-dialog .form-actions { margin-top: 0; }

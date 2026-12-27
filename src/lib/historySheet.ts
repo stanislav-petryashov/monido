@@ -31,7 +31,7 @@ const BLANK = new Set(['', '-', '–', '—'])
 const CURRENCY_RE = /^[A-Z]{3}$/
 
 /** Rows of cells: quoted cells may hold the delimiter, a doubled quote is a quote */
-function splitRows(text: string, delimiter: string): string[][] {
+export function splitRows(text: string, delimiter: string): string[][] {
   const rows: string[][] = []
   let row: string[] = [], cell = '', quoted = false
   for (let i = 0; i < text.length; i++) {
@@ -63,7 +63,7 @@ function detectDelimiter(text: string): string {
  * A month as YYYY-MM from a date or a month: 2024-01, 2024-01-31, 2024/01, 31.01.2024, 01.2024, 01/2024, and a/b/2024
  * read day-first or month-first as `dayFirst` says. Null — not a date.
  */
-function monthOfText(text: string, dayFirst: boolean): string | null {
+export function monthOfText(text: string, dayFirst: boolean): string | null {
   const ym = (y: string, m: string) => {
     const n = Number(m)
     return n >= 1 && n <= 12 && y.length === 4 ? `${y}-${String(n).padStart(2, '0')}` : null
@@ -78,7 +78,7 @@ function monthOfText(text: string, dayFirst: boolean): string | null {
 }
 
 /** a/b/YYYY is day-first when some first part is over 12, month-first when some second part is; else day-first (the month-end day is over 12 almost always) */
-function dayFirstOf(cells: string[]): boolean {
+export function dayFirstOf(cells: string[]): boolean {
   const pairs = cells.flatMap(c => {
     const m = /^(\d{1,2})\/(\d{1,2})\/\d{4}/.exec(c)
     return m ? [[Number(m[1]), Number(m[2])]] : []
@@ -89,7 +89,7 @@ function dayFirstOf(cells: string[]): boolean {
 }
 
 /** The number's characters only: spaces, currency signs and apostrophe groups gone; (x) is −x */
-function cleanNumber(text: string): string | null {
+export function cleanNumber(text: string): string | null {
   let s = text.replace(/[\s\u00a0\u202f'’]/g, '').replace(/[$€£¥₽₸₴₺₹]/g, '').replace(/^[A-Z]{3}|[A-Z]{3}$/g, '')
   const negative = /^\(.*\)$/.test(s) || s.startsWith('-') || s.startsWith('−')
   s = s.replace(/^[(\-−]|\)$/g, '')
@@ -97,7 +97,7 @@ function cleanNumber(text: string): string | null {
 }
 
 /** The decimal mark the cells show: the later of two marks in a cell; a mark not followed by exactly three digits; else ambiguous */
-function detectDecimal(cells: string[]): DecimalMark | 'ambiguous' | null {
+export function detectDecimal(cells: string[]): DecimalMark | 'ambiguous' | null {
   let found: DecimalMark | null = null
   let grouped = false
   for (const c of cells) {
@@ -115,7 +115,7 @@ function detectDecimal(cells: string[]): DecimalMark | 'ambiguous' | null {
 }
 
 /** The number, or null when the cell does not fit the mark: groups of three digits only, one decimal mark at most (56,78 under a dot is refused, not read as 5678) */
-function toNumber(clean: string, decimal: DecimalMark): number | null {
+export function toNumber(clean: string, decimal: DecimalMark): number | null {
   const group = decimal === ',' ? '\\.' : ','
   const mark = decimal === ',' ? ',' : '\\.'
   const shape = new RegExp(`^-?(\\d+|\\d{1,3}(${group}\\d{3})+)(${mark}\\d+)?$`)
