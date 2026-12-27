@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-27
+
 ### Added
 
 - When the app loads for longer than ten seconds, it says so and offers another try instead of an empty screen.
@@ -553,7 +555,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.26.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.27.0...HEAD
+[1.27.0]: https://github.com/stanislav-petryashov/monido/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/stanislav-petryashov/monido/compare/v1.25.0...v1.26.0
 [1.25.0]: https://github.com/stanislav-petryashov/monido/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/stanislav-petryashov/monido/compare/v1.23.0...v1.24.0
