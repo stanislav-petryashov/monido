@@ -85,9 +85,11 @@ export function Goals() {
 
   if (m.isLoading || snapshotQuery.isLoading) return <PageSkeleton />
   if (m.error || !m.data || !snapshot) return <PageError onRetry={() => { void m.refetch(); void snapshotQuery.refetch() }} retrying={m.isFetching || snapshotQuery.isFetching} />
+  const inBase = goalsInBase(snapshot.goals.items, snapshot.baseCurrency)
   const context: PreviewContext = {
-    goals: goalsInBase(snapshot.goals.items, snapshot.baseCurrency), saving, rates: knownRates(snapshot), base: snapshot.baseCurrency, today: planToday(snapshot), expectedReturn: snapshot.expectedReturn, fmt,
-    liquid: snapshot.capital && !hidden && liquidKnown(snapshot) ? snapshot.capital.liquid : null,
+    goals: inBase, saving, rates: knownRates(snapshot), base: snapshot.baseCurrency, today: planToday(snapshot), expectedReturn: snapshot.expectedReturn, fmt,
+    // a goal without a rate is missing from `inBase`: what it holds is unknown, so is what is left for another goal
+    liquid: snapshot.capital && !hidden && liquidKnown(snapshot) && inBase.length === snapshot.goals.items.length ? snapshot.capital.liquid : null,
   }
   const dialog = canEdit && adding && (
     <NewGoalDialog currency={familyCurrency || snapshot.baseCurrency} context={context} ask={advisor}

@@ -23,7 +23,7 @@
     "waitLead_one": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
     "waitLead_other": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
     "waitTitle": "Which accounts wait for an answer",
-    "waitHow": "Bank accounts count as available by themselves. An account with money set aside, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
+    "waitHow": "Bank accounts count as available by themselves. An account with money set aside or not available last time, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
     "confirmAll_one": "Confirm {{month}} ({{count}} account)",
     "confirmAll_other": "Confirm {{month}} ({{count}} accounts)",
