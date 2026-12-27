@@ -65,6 +65,13 @@ it('marks one operation per loan payment, and counts an amount it cannot read', 
   expect(r.unread).toBe(1)
 })
 
+it('reads month-first dates, keeps a row it cannot read, and takes no payment kind for a currency', () => {
+  const r = read('Date,Amount,Type,Description\n06/05/2031,-10.00,POS,Grocer\n06/20/2031,-20.00,ATM,Cash\n06/21/2031,unreadable,POS,Grocer')
+  expect(r.columns).toMatchObject({ date: 0, amount: 1 })
+  expect(r.operations.map(o => o.amount)).toEqual([-10, -20])
+  expect(r).toMatchObject({ otherMonths: 0, otherCurrency: 0, unread: 1 })
+})
+
 it('is null for a file without operations, and falls back to the old encoding', () => {
   expect(readStatementTable('hello\nworld')).toBeNull()
   expect(decodeStatement(new Uint8Array([0xe9]).buffer, 'windows-1252')).toBe('é')

@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
 import { Notice } from '../../components/ui/Notice'
@@ -56,12 +56,21 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
   const [groupChoice, setGroupChoice] = useState<Record<string, Choice>>({})
   const [ownChoice, setOwnChoice] = useState<Record<number, Choice>>({})
   const table = file?.table ?? null
+  /** The latest choice of a file: an older read that ends later is dropped */
+  const picks = useRef(0)
 
   async function pick(e: ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files?.[0]
     e.target.value = ''
     if (!picked) return
-    const read = readStatementTable(decodeStatement(await picked.arrayBuffer(), currentLanguage() === 'ru-RU' ? 'windows-1251' : 'windows-1252'))
+    const current = ++picks.current
+    // the file before is gone at once: its amounts must not be filled in while the new one is read
+    setFile(null)
+    setColumns(null)
+    // a file that cannot be opened says the same as one without operations
+    const bytes = await picked.arrayBuffer().catch(() => new ArrayBuffer(0))
+    if (current !== picks.current) return
+    const read = readStatementTable(decodeStatement(bytes, currentLanguage() === 'ru-RU' ? 'windows-1251' : 'windows-1252'))
     setFile({ name: picked.name, table: read })
     setColumns(read && guessColumns(read, currency, words))
     setDecimal(undefined)
@@ -77,6 +86,8 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
       if ('type' in change) next.typeExpense = ''
       return next
     })
+    // the mark was chosen for the amounts of the column before
+    if ('amount' in change || 'expense' in change) setDecimal(undefined)
     setGroupChoice({})
     setOwnChoice({})
   }
@@ -180,10 +191,10 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
           </div>
         </Disclosure>
       )}
-      {read?.decimal === 'ambiguous' && (
+      {(read?.decimal === 'ambiguous' || decimal) && (
         <Field label={t('data.history.decimalAsk')}>
-          <Select value="" onChange={e => setDecimal(e.target.value as DecimalMark)}>
-            <option value="">{t('data.statement.choose')}</option>
+          <Select value={decimal ?? ''} onChange={e => setDecimal(e.target.value as DecimalMark)}>
+            {!decimal && <option value="">{t('data.statement.choose')}</option>}
             <option value=",">{t('data.history.decimalComma')}</option>
             <option value=".">{t('data.history.decimalDot')}</option>
           </Select>

@@ -43,22 +43,24 @@ export interface StatementOperations {
   otherMonths: number
   /** Operations in another currency: their amounts cannot be added up with the account's */
   otherCurrency: number
-  /** Rows of the month whose amount could not be read */
+  /** Rows whose date or amount could not be read */
   unread: number
   decimal: DecimalMark | 'ambiguous'
 }
 
 /** A two-digit year is this century's; everything else as in the history import */
 const monthOfCell = (cell: string, dayFirst: boolean) => monthOfText(cell.replace(/^(\d{1,2}([./-])\d{1,2}\2)(\d{2})(?!\d)/, '$120$3'), dayFirst)
-const isDate = (cell: string) => /\d.*[./-].*[./-]\d/.test(cell) && monthOfCell(cell, true) !== null
+/** In either order: 10/20/2026 is a date too, and the order is settled by the whole column */
+const isDate = (cell: string) => /\d.*[./-].*[./-]\d/.test(cell) && (monthOfCell(cell, true) ?? monthOfCell(cell, false)) !== null
 const numberOf = (cell: string) => cleanNumber(cell.replace(/^\s*\+/, ''))
 const isNumber = (cell: string) => numberOf(cell) !== null
+const CURRENCIES = new Set([...Intl.supportedValuesOf('currency'), 'RUR'])
 const currencyOf = (cell: string) => (cell === 'RUR' ? 'RUB' : cell)
 const has = (cell: string, words: string) => words.split(',').some(w => w.trim() !== '' && cell.toLowerCase().includes(w.trim().toLowerCase()))
 
 /**
- * The operations of the file: the rows with a date and a number, under the row right before the first of them. What a bank
- * writes above (the account, the period) and below (totals) is left out. Null: no such rows, so this is no statement.
+ * The operations of the file: from the first row with a date and a number on, every row with a date, so one whose amount cannot
+ * be read is still counted as such. The row before the first is the header; what a bank writes above it and the totals below are left out. Null: no such rows, so this is no statement.
  */
 export function readStatementTable(text: string): StatementTable | null {
   const operation = (r: string[]) => r.some(isDate) && r.some(c => !isDate(c) && isNumber(c))
@@ -70,7 +72,7 @@ export function readStatementTable(text: string): StatementTable | null {
   })
   const first = all.findIndex(operation)
   if (first < 0) return null
-  const rows = all.filter(operation)
+  const rows = all.slice(first).filter(r => r.some(isDate) && r.filter(c => c !== '').length > 1)
   const above = first > 0 ? all[first - 1] : []
   return { header: rows[0].map((_, i) => above[i] || `${i + 1}`), rows }
 }
@@ -85,7 +87,7 @@ export const hasMinus = (table: StatementTable, column: number) => cellsOf(table
 function currencyColumn(table: StatementTable, amount: number): number {
   return [amount + 1, amount - 1].find(i => {
     const cells = cellsOf(table, i)
-    return cells.length > 0 && cells.every(c => /^[A-Z]{3}$/.test(c))
+    return cells.length > 0 && cells.every(c => CURRENCIES.has(c))
   }) ?? -1
 }
 
@@ -94,8 +96,10 @@ export function guessColumns(table: StatementTable, currency: string, words: Sta
   const { header } = table
   const all = header.map((_, i) => i)
   const cells = all.map(i => cellsOf(table, i))
-  const dates = all.filter(i => cells[i].length > 0 && cells[i].every(isDate))
-  const numbers = all.filter(i => !dates.includes(i) && cells[i].length > 0 && cells[i].every(isNumber))
+  // most cells, not all: one unreadable cell does not hide its column
+  const mostly = (i: number, test: (cell: string) => boolean) => cells[i].length > 0 && cells[i].filter(test).length * 2 >= cells[i].length
+  const dates = all.filter(i => mostly(i, isDate))
+  const numbers = all.filter(i => !dates.includes(i) && mostly(i, isNumber))
   // money in and money out side by side: every row fills one of the two
   const filled = (row: string[], i: number) => (row[i] ?? '') !== '' && !/^-?0*[.,]?0*$/.test(row[i])
   const pair = numbers.flatMap(a => numbers.filter(b => b > a && filled(table.rows[0], a) !== filled(table.rows[0], b) &&
@@ -145,7 +149,9 @@ export function readOperations(table: StatementTable, columns: StatementColumns,
   }
   const loans = [...options.loanPayments]
   table.rows.forEach((row, id) => {
-    if (monthOfCell(cell(row, columns.date), dayFirst) !== month) { result.otherMonths++; return }
+    const rowMonth = monthOfCell(cell(row, columns.date), dayFirst)
+    if (rowMonth === null) { result.unread++; return }
+    if (rowMonth !== month) { result.otherMonths++; return }
     const [main, out] = [cell(row, columns.amount), cell(row, columns.expense)]
     const [value, outValue] = [main === '' ? 0 : number(main), out === '' ? 0 : number(out)]
     if (value === null || outValue === null || (main === '' && out === '')) { result.unread++; return }

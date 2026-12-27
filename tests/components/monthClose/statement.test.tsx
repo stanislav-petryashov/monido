@@ -1,7 +1,7 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type { DraftRequest, MonthCloseState, SpendingRecords } from '../../../src/domain/api'
 import type { SpendingCategory } from '../../../src/domain/types'
-import { jsonResponse } from '../../helpers/http'
+import { deferred, jsonResponse } from '../../helpers/http'
 import { account, base, noSpending, renderScreen } from '../../helpers/monthClose'
 
 // Loading a bank statement (CSV) into an account's income and expenses of the month being closed.
@@ -90,4 +90,21 @@ it('asks what unsigned amounts are, and says when a file holds no operations', a
   expect(within(dialog).getByRole('button', { name: 'Fill in the amounts' })).toBeDisabled()
   fireEvent.change(sign, { target: { value: 'income' } })
   expect(plain(await within(dialog).findByText(/^Income: /))).toMatch(/expenses: .*20\.50/)
+})
+
+it('drops the file before as soon as another is chosen, and an older read that ends later', async () => {
+  stub(base)
+  renderScreen()
+  const dialog = await openDialog()
+  const slow = deferred<ArrayBuffer>()
+  const file = new File([''], 'slow.csv')
+  Object.assign(file, { arrayBuffer: () => slow.promise })
+  choose(dialog, CSV)
+  await within(dialog).findByText(/^Income: /)
+  fireEvent.change(dialog.querySelector('input[type="file"]')!, { target: { files: [file] } })
+  expect(within(dialog).getByRole('button', { name: 'Fill in the amounts' })).toBeDisabled()
+  choose(dialog, CSV)
+  await within(dialog).findByText(/^Income: /)
+  await act(async () => { slow.resolve(new TextEncoder().encode('nothing here').buffer) })
+  expect(within(dialog).getByText('june.csv')).toBeInTheDocument()
 })
