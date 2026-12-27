@@ -1,4 +1,4 @@
-import { createElement, useEffect, useRef } from 'react'
+import { createElement, Fragment, useEffect, useRef } from 'react'
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconX } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '../ui/Link'
@@ -63,6 +63,9 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
     .sort((a, b) => groupRank(a) - groupRank(b) || a.order - b.order)
     .concat(phone ? settings : [])
   const settingsRows = phone ? [] : settings
+  // Overview's to-dos and, on a wide screen, the pages of Settings belong to no tile that opens: they stay under the grid
+  const openTile = tiles.find(r => r.path !== '/' && isCurrent(r))
+  const floor = <SecondFloor path={path} routes={routes} onNavigate={onClose} />
 
   /** The line under "Close month": the one open month by name, or how many are waiting; nothing when all is closed */
   const subLine = (r: RouteDef) => {
@@ -98,7 +101,7 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
         <div className="sidebar__scroll">
           <nav aria-label={t('nav.places')} className="sidebar__tiles">
             {tiles.map(r => (
-              <Link key={r.path} to={r.path} className="tile"
+              <Fragment key={r.path}><Link to={r.path} className="tile"
                 aria-current={isCurrent(r) ? 'page' : undefined}
                 title={compact ? t(r.title) : undefined} onClick={onClose}>
                 {createElement(r.icon, { size: 20, stroke: 1.75, 'aria-hidden': true })}
@@ -109,10 +112,10 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
                   <span className="tile__count" aria-hidden="true">{fmtNum(badges[r.badge], 0)}</span>
                   {' '}<span className="sr-only">{t(`nav.badge.${r.badge}`, { count: badges[r.badge] })}</span>
                 </>}
-              </Link>
+              </Link>{r === openTile && floor}</Fragment>
             ))}
           </nav>
-          <SecondFloor path={path} routes={routes} onNavigate={onClose} />
+          {!openTile && floor}
         </div>
         <div className="sidebar__foot">
           {/* who is signed in, above Settings; empty in the demo and before sign-in (UserMenu renders nothing) */}

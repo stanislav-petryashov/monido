@@ -90,6 +90,8 @@ describe('Overview', () => {
     renderPage(<Overview />, snapshot)
     const owner = snapshot.members[0]
     const filter = screen.getByRole('group', { name: 'Whose accounts' })
+    // the apartment has no owner: it is in the family's figures, with no button of its own
+    expect(within(filter).queryByRole('button', { name: 'No member' })).toBeNull()
     fireEvent.click(within(filter).getByRole('button', { name: new RegExp(owner) }))
     expect(screen.getByRole('heading', { name: 'Personal net worth' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family goals' })).toBeInTheDocument()

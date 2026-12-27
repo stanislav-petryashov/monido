@@ -52,14 +52,15 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const { assets, debts } = composition
   const activeMonth = model.selected.find(m => m.month === selected)?.month ?? model.selected.at(-1)?.month ?? null
   const owners = new Set(snapshot.members)
-  for (const item of [...c.accounts, ...c.realEstate, ...c.loans]) owners.add(item.member)
+  // what has no owner is in the family's figures only
+  for (const item of [...c.accounts, ...c.realEstate, ...c.loans]) if (item.member) owners.add(item.member)
   return <div className="overview-capital">
     <p className="note overview-capital__date">{t(key('asOf'), { date: fmtDayYear(c.date) })}</p>
     <div className="overview-capital__filters">
       <SegmentedPills appearance="owners" ariaLabel={t('data.accounts.ownerFilter')}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
         label={m => m === null ? t(key('family')) : <>
-          {m && <OwnerAvatar member={m} members={snapshot.members} />}{m || t('pages.netWorth.noMember')}
+          <OwnerAvatar member={m} members={snapshot.members} />{m}
         </>} />
       <SegmentedPills appearance="history" ariaLabel={t('pages.netWorth.historyPanel.period')}
         items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />

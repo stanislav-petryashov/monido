@@ -84,7 +84,7 @@ export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: Financ
   return <section className="card card--p overview-ledger" aria-labelledby="overview-ledger-title">
     <header>
       <h2 className="overview__title" id="overview-ledger-title">{t('pages.overview.ledger.title')}</h2>
-      <span className="overview-ledger__scope"><span>{owner === null ? t('pages.overview.balances.family') : owner || t('pages.netWorth.noMember')}</span><span>{t(`pages.overview.balances.${preset}`)}</span></span>
+      <span className="overview-ledger__scope"><span>{owner === null ? t('pages.overview.balances.family') : owner}</span><span>{t(`pages.overview.balances.${preset}`)}</span></span>
     </header>
     <div className="overview-ledger__books">{GROUPS.map(group => {
       const list = rows[group].filter(r => owner === null || r.member === owner)
