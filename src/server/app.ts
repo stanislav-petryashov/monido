@@ -27,6 +27,7 @@ import { createUser, deleteUser, issueInvite, readUsers, updateUser, type UserRo
 import { updateAccount, deleteAccount, updateAccountMonth } from './accountOperations'
 import { closeMonth, getMonthCloseState, reopenMonth, saveDraft } from './monthClose'
 import { closeCatchUp, getCatchUpState } from './catchUp'
+import { getStatementContext } from './statementLinks'
 import { importHistory, previewHistoryImport, removeImportedHistory } from './historyImport'
 import type { AdminRows, DraftRevisionRequest, FamilySettings, InviteLink, SetupRequest, UsersView } from '../domain/api'
 import { serverModules, type ServerModule } from '../modules/server'
@@ -362,6 +363,8 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
     refuseInDemo()
     return removeImportedHistory(db, c.get('actor'), new Date())
   }))
+  app.get('/api/month-close/statements', c => monthClose(c, () => getStatementContext(db, new Date())))
+  app.all('/api/month-close/statements', notAllowed)
   app.all('/api/month-close/history/preview', notAllowed)
   app.all('/api/month-close/history', notAllowed)
   app.post('/api/month-close/:month/reopen', c => monthClose(c, () => reopenMonth(db, c.req.param('month'), c.get('actor'), new Date())))

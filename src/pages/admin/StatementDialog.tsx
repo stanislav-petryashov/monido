@@ -4,14 +4,14 @@ import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
 import { Notice } from '../../components/ui/Notice'
 import { round2 } from '../../domain/fx'
 import { directionOf, type SpendingCategory } from '../../domain/types'
-import { currentLanguage } from '../../i18n/client'
 import { fmtMonth } from '../../lib/formatters'
 import type { DecimalMark } from '../../lib/historySheet'
 import { useMoney } from '../../lib/privacy'
 import {
-  columnsReady, decodeStatement, guessColumns, hasMinus, readOperations, readStatementTable, valuesOf,
-  type Operation, type StatementColumns, type StatementTable, type StatementWords,
+  columnsReady, guessColumns, readOperations, readStatementTable, type Operation, type StatementColumns, type StatementTable,
 } from '../../lib/statementFile'
+import { StatementFormat } from './StatementFormat'
+import { statementText, useStatementWords } from './statementWords'
 import { Field } from './ui/Field'
 import { FormDialog } from './ui/FormDialog'
 import { Select } from './ui/Select'
@@ -48,8 +48,7 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
   const { t } = useTranslation()
   const masked = useMoney()
   const money = (v: number) => masked(v, currency)
-  const word = (key: keyof StatementWords) => t(`data.statement.words.${key}`)
-  const words: StatementWords = { amount: word('amount'), expense: word('expense'), text: word('text'), category: word('category'), ownTransfer: word('ownTransfer'), failed: word('failed') }
+  const words = useStatementWords()
   const [file, setFile] = useState<{ name: string; table: StatementTable | null } | null>(null)
   const [columns, setColumns] = useState<StatementColumns | null>(null)
   const [decimal, setDecimal] = useState<DecimalMark | undefined>()
@@ -67,27 +66,18 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
     // the file before is gone at once: its amounts must not be filled in while the new one is read
     setFile(null)
     setColumns(null)
-    // a file that cannot be opened says the same as one without operations
-    const bytes = await picked.arrayBuffer().catch(() => new ArrayBuffer(0))
+    const text = await statementText(picked)
     if (current !== picks.current) return
-    const read = readStatementTable(decodeStatement(bytes, currentLanguage() === 'ru-RU' ? 'windows-1251' : 'windows-1252'))
+    const read = readStatementTable(text)
     setFile({ name: picked.name, table: read })
     setColumns(read && guessColumns(read, currency, words))
     setDecimal(undefined)
     setGroupChoice({})
     setOwnChoice({})
   }
-  const patch = (change: Partial<StatementColumns>) => {
-    setColumns(c => {
-      if (!c || !table) return c
-      const next = { ...c, ...change }
-      // another amount column has its own signs, another column of kinds its own words
-      if ('amount' in change) next.minus = hasMinus(table, next.amount) ? 'expense' : null
-      if ('type' in change) next.typeExpense = ''
-      return next
-    })
-    // the mark was chosen for the amounts of the column before
-    if ('amount' in change || 'expense' in change) setDecimal(undefined)
+  const changeColumns = (next: StatementColumns, amounts: boolean) => {
+    setColumns(next)
+    if (amounts) setDecimal(undefined)
     setGroupChoice({})
     setOwnChoice({})
   }
@@ -140,15 +130,6 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
       <option value={SKIP}>{t('data.statement.skip')}</option>
     </Select>
   )
-  const columnField = (key: 'date' | 'amount' | 'expense' | 'type' | 'text' | 'category', required = false) => table && columns && (
-    <Field label={t(`data.statement.column.${key}`)}>
-      <Select value={columns[key]} onChange={e => patch({ [key]: Number(e.target.value) })}>
-        {(!required || columns[key] < 0) && <option value={-1}>{t(required ? 'data.statement.choose' : 'data.statement.noColumn')}</option>}
-        {table.header.map((name, i) => <option key={i} value={i}>{name}</option>)}
-      </Select>
-    </Field>
-  )
-
   return (
     <FormDialog title={t('data.statement.title', { account })} description={t('data.statement.text', { month: fmtMonth(month) })}
       submitLabel={t('data.statement.apply')} submitDisabled={!read || read.operations.length === 0} onCancel={onCancel}
@@ -162,44 +143,7 @@ export function StatementDialog({ account, currency, month, categories, loanPaym
       </div>
       {file && !table && <Notice tone="warning">{t('data.statement.unreadable')}</Notice>}
 
-      {table && columns && (
-        <Disclosure key={file!.name} variant="inline" title={t('data.statement.columns')} initiallyOpen={!ready}>
-          <div className="form-grid">
-            {columnField('date', true)}
-            {columnField('amount', true)}
-            {columnField('expense')}
-            {columns.expense < 0 && columnField('type')}
-            {columns.expense < 0 && columns.type >= 0 && (
-              <Field label={t('data.statement.typeExpense')}>
-                <Select value={columns.typeExpense} onChange={e => patch({ typeExpense: e.target.value })}>
-                  <option value="">{t('data.statement.choose')}</option>
-                  {valuesOf(table, columns.type).map(v => <option key={v} value={v}>{v}</option>)}
-                </Select>
-              </Field>
-            )}
-            {columns.expense < 0 && columns.type < 0 && columns.amount >= 0 && (
-              <Field label={t('data.statement.sign')}>
-                <Select value={columns.minus ?? ''} onChange={e => patch({ minus: e.target.value as 'expense' | 'income' })}>
-                  {columns.minus === null && <option value="">{t('data.statement.choose')}</option>}
-                  <option value="expense">{t(hasMinus(table, columns.amount) ? 'data.statement.minusExpense' : 'data.statement.allIncome')}</option>
-                  <option value="income">{t(hasMinus(table, columns.amount) ? 'data.statement.minusIncome' : 'data.statement.allExpense')}</option>
-                </Select>
-              </Field>
-            )}
-            {columnField('text')}
-            {columnField('category')}
-          </div>
-        </Disclosure>
-      )}
-      {(read?.decimal === 'ambiguous' || decimal) && (
-        <Field label={t('data.history.decimalAsk')}>
-          <Select value={decimal ?? ''} onChange={e => setDecimal(e.target.value as DecimalMark)}>
-            {!decimal && <option value="">{t('data.statement.choose')}</option>}
-            <option value=",">{t('data.history.decimalComma')}</option>
-            <option value=".">{t('data.history.decimalDot')}</option>
-          </Select>
-        </Field>
-      )}
+      {table && columns && <StatementFormat key={file!.name} table={table} columns={columns} ambiguous={read?.decimal === 'ambiguous'} decimal={decimal} onColumns={changeColumns} onDecimal={setDecimal} />}
 
       {read && read.decimal !== 'ambiguous' && (
         <>

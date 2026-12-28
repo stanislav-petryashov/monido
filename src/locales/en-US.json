@@ -762,7 +762,7 @@
         "chartAfter": "The chart appears after {{month}}",
         "chartNeeds": "A line needs two closed months. {{month}} can be closed from {{day}}.",
         "chartNeedsOpen": "A line needs two closed months. {{month}} can be closed now.",
-        "chartImport": "Kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once."
+        "chartImport": "Have bank statements or kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once."
       },
       "ledger": {
         "title": "Accounts and debts",
@@ -803,7 +803,7 @@
       "setupCta": "Open the setup",
       "firstAccounts": "Add your accounts to see your net worth",
       "firstAccountsCta": "Add accounts",
-      "importOld": "Have an old spreadsheet? <import>Import it</import>",
+      "importOld": "Have bank statements or an old spreadsheet? <import>Import them</import>",
       "family": {
         "goals": "Family goals",
         "amount": "{{current}} of {{target}}",

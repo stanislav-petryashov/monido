@@ -85,11 +85,12 @@ describe('wipeFamilyData', () => {
       .toEqual([{ ts: NOW.toISOString(), actor: ACTOR.name, source: 'admin', table_name: '*', row_id: 0, op: 'wipe', before_json: null, after_json: null, reverts_id: null }])
   })
 
-  it('clears the setup flag so the wizard runs again', async () => {
+  it('clears the setup flag so the wizard runs again, and the answers about payees', async () => {
     const db = familyDb()
     const settings = () => db.sqlite.prepare('SELECT key, value FROM app_settings ORDER BY key').all() as { key: string; value: string }[]
     expect(settings().find(r => r.key === 'setup_state')).toEqual({ key: 'setup_state', value: 'done' })
     const others = settings().filter(r => r.key !== 'setup_state')
+    db.sqlite.exec(`INSERT INTO app_settings (key, value) VALUES ('statement_links', '{"USD|out|p|robin q.":1}')`)
     await wipeFamilyData(db, ACTOR, NOW)
     expect(settings()).toEqual(others)
     expect(others.map(r => r.key)).toEqual(expect.arrayContaining(['language', 'currency', 'auth_generation']))

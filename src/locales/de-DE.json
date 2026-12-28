@@ -762,7 +762,7 @@
         "chartAfter": "Das Diagramm erscheint nach {{month}}",
         "chartNeeds": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann ab {{day}} abgeschlossen werden.",
         "chartNeedsOpen": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann jetzt abgeschlossen werden.",
-        "chartImport": "Salden bisher in einer Tabelle geführt? <import>Importieren Sie Ihren Verlauf</import>, und das Diagramm ist sofort da."
+        "chartImport": "Haben Sie Kontoauszüge oder Salden in einer Tabelle? <import>Importieren Sie Ihren Verlauf</import>, und das Diagramm ist sofort da."
       },
       "ledger": {
         "title": "Konten und Schulden",
@@ -803,7 +803,7 @@
       "setupCta": "Einrichtung öffnen",
       "firstAccounts": "Fügen Sie Ihre Konten hinzu, um Ihr Nettovermögen zu sehen",
       "firstAccountsCta": "Konten hinzufügen",
-      "importOld": "Haben Sie eine alte Tabelle? <import>Importieren Sie sie</import>",
+      "importOld": "Haben Sie Kontoauszüge oder eine alte Tabelle? <import>Importieren Sie sie</import>",
       "family": {
         "goals": "Familienziele",
         "amount": "{{current}} von {{target}}",

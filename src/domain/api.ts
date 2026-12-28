@@ -103,6 +103,20 @@ export interface MonthCloseState {
   }
 }
 
+/** Earlier answers about a bank's operations: a category's id, or a word for money that is no category (src/lib/statementImport.ts writes the keys) */
+export type StatementLinks = Record<string, number | string>
+
+/** GET /api/month-close/statements */
+export interface StatementContext {
+  links: StatementLinks
+  /** What the loans' schedules ask for, by month */
+  loans: { month: string; name: string; currency: string; amount: number }[]
+  /** The accounts' balances at the end of the first closed month: what a statement reaching it must agree with */
+  balances: { name: string; member: string; month: string; value: number }[]
+  /** What a unit of each project currency is worth in the family's */
+  rates: Record<string, number>
+}
+
 /** PUT /api/month-close/:month/draft */
 export interface DraftRevisionRequest { expectedRevision: string }
 

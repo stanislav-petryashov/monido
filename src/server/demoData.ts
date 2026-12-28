@@ -22,6 +22,8 @@ export function loadDemoData(db: SqliteDatabase, { language, actor, now, plan }:
   transaction(sqlite, () => {
     clearFamilyTables(sqlite, LOAD_KEEP)
     insertFamily(sqlite, family)
+    // the answers about payees name real people and point at the replaced categories
+    sqlite.exec("DELETE FROM app_settings WHERE key = 'statement_links'")
     const put = sqlite.prepare('INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)')
     put.run('language', language)
     put.run('currency', currency)

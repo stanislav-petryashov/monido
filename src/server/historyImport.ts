@@ -1,17 +1,20 @@
 // A history import on SQLite: a dry run that writes nothing, the import in one batch (balances, closures, the closed
 // months, one journal entry), and removing every imported month together. The plan itself is pure (src/domain/historyImport.ts).
 import type { Database, PreparedStatement } from './db'
-import { allRows, IMPORT_CLOSER, loadAssets, loadClosedMonths } from './data'
+import { allRows, categoryRow, IMPORT_CLOSER, loadAssets, loadCashflow, loadClosedMonths, loadLoanPayments, loadLoans } from './data'
 import { InputError, type Actor } from './http'
 import { commitMutation } from './mutations'
 import { advanceDraftRevision } from './draftRevision'
 import { CHANGE_LOG_INSERT, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 import { planHistoryImport, type HistoryAccount, type HistoryInput, type HistoryPlan } from '../domain/historyImport'
 import { monthOf } from '../domain/dates'
+import { buildMonthLines } from '../modules/monthLines'
+import { removalStatements } from './monthClose'
+import { linksStatement } from './statementLinks'
 
 /** The body as the client sends it, checked for shape only: the plan says what is wrong with the values */
 function parseInput(body: unknown): HistoryInput {
-  const b = body as { accounts?: unknown; months?: unknown } | null
+  const b = body as { accounts?: unknown; months?: unknown; flows?: unknown; loans?: unknown } | null
   if (!b || !Array.isArray(b.accounts) || !Array.isArray(b.months)) throw new InputError('invalid_json', 400)
   const text = (v: unknown) => (typeof v === 'string' ? v : '')
   const accounts: HistoryAccount[] = b.accounts.map(a => {
@@ -23,13 +26,24 @@ function parseInput(body: unknown): HistoryInput {
     const values = Array.isArray(x.values) ? x.values.map(v => (v === null ? null : typeof v === 'number' ? v : Number.NaN)) : []
     return { month: text(x.month), values }
   })
-  return { accounts, months }
+  if (b.flows === undefined) return { accounts, months }
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(x => (x ?? {}) as Record<string, unknown>) : [])
+  const number = (v: unknown) => (typeof v === 'number' ? v : Number.NaN)
+  return {
+    accounts, months,
+    flows: list(b.flows).map(f => ({
+      account: number(f.account), month: text(f.month), active: number(f.active), passive: number(f.passive), expense: number(f.expense),
+      items: list(f.items).map(i => ({ categoryId: number(i.categoryId), amount: number(i.amount) })),
+    })),
+    loans: list(b.loans).map(l => ({ month: text(l.month), name: text(l.name), amount: number(l.amount) })),
+  }
 }
 
 async function planFor(db: Database, body: unknown, now: Date): Promise<HistoryPlan> {
   const input = parseInput(body)
-  const [closed, assets, currencies, members] = await Promise.all([
-    loadClosedMonths(db), loadAssets(db), allRows(db, 'SELECT code FROM currencies'), allRows(db, 'SELECT name FROM members'),
+  const [closed, assets, loans, currencies, members, categories] = await Promise.all([
+    loadClosedMonths(db), loadAssets(db), loadLoans(db), allRows(db, 'SELECT code FROM currencies'), allRows(db, 'SELECT name FROM members'),
+    allRows(db, 'SELECT id, name, kind, flow, one_off FROM spending_categories'),
   ])
   // the latest balance names an account's class and currency
   assets.sort((a, b) => a.date.localeCompare(b.date))
@@ -38,6 +52,8 @@ async function planFor(db: Database, body: unknown, now: Date): Promise<HistoryP
     accounts: assets.map(a => ({ name: a.name, member: a.member ?? '', class: a.class, currency: a.currency })),
     currencies: currencies.map(r => String(r.code)),
     members: members.map(r => String(r.name)),
+    categories: categories.map(categoryRow),
+    loans: loans.map(l => ({ name: l.name, currency: l.currency })),
     today: now,
   })
 }
@@ -58,7 +74,19 @@ export async function importHistory(db: Database, body: unknown, actor: Actor, n
     const [columns, firstRowid] = await Promise.all([tableColumns(db, 'assets'), nextRowid(db, 'assets')])
     const ts = now.toISOString()
     const first = plan.months[0], last = plan.months[plan.months.length - 1]
+    // balances alone leave income and expenses already kept for these months as they are; statements replace them
+    const withFlows = plan.cashflow.length > 0
+    const [flowColumns, loanColumns, flowId, loanId] = await Promise.all([
+      tableColumns(db, 'monthly_cashflow'), tableColumns(db, 'loan_payments'), nextRowid(db, 'monthly_cashflow'), nextRowid(db, 'loan_payments'),
+    ])
     const statements: PreparedStatement[] = [
+      ...(withFlows ? [
+        ...await buildFlowRemoval(db, actor, months, ts),
+        ...plan.cashflow.map((r, i) => insertStatement(db, 'monthly_cashflow', flowColumns, { ...r }, flowId + i)),
+        ...plan.loanPayments.map((r, i) => insertStatement(db, 'loan_payments', loanColumns, { ...r }, loanId + i)),
+        ...await buildMonthLines(db, actor, months, plan.lines, ts),
+      ] : []),
+      ...await linksStatement(db, (body as { links?: unknown }).links),
       ...stray.flatMap(({ rowid, ...before }) => [
         db.prepare('DELETE FROM assets WHERE rowid = ?').bind(rowid),
         logStatement(db, actor, { table: 'assets', rowid, op: 'delete', before, afterColumns: null, ts }),
@@ -76,7 +104,16 @@ export async function importHistory(db: Database, body: unknown, actor: Actor, n
   }, 'data_conflict')
 }
 
-/** Removes every month the imports closed: their balances, their closures and the closed marks, with one journal entry */
+/** Deletes the income, expenses and loan payments of the months, each row journaled */
+async function buildFlowRemoval(db: Database, actor: Actor, months: ReadonlySet<string>, ts: string): Promise<PreparedStatement[]> {
+  const [flows, loans] = await Promise.all([loadCashflow(db), loadLoanPayments(db)])
+  return [
+    ...removalStatements(db, actor, 'monthly_cashflow', flows.filter(r => months.has(monthOf(r.date))), ts),
+    ...removalStatements(db, actor, 'loan_payments', loans.filter(r => months.has(monthOf(r.date))), ts),
+  ]
+}
+
+/** Removes every month the imports closed: balances, income, expenses, loan payments, closures and the closed marks */
 export async function removeImportedHistory(db: Database, actor: Actor, now = new Date()) {
   return commitMutation(db, async () => {
     const months = (await loadClosedMonths(db)).filter(c => c.source === 'import').map(c => c.month).sort()
@@ -85,6 +122,8 @@ export async function removeImportedHistory(db: Database, actor: Actor, now = ne
     const removed = (await loadAssets(db)).filter(a => monthOf(a.date) >= first && monthOf(a.date) <= last).length
     const ts = now.toISOString()
     const statements: PreparedStatement[] = [
+      ...await buildFlowRemoval(db, actor, new Set(months), ts),
+      ...await buildMonthLines(db, actor, new Set(months), [], ts),
       db.prepare("DELETE FROM assets WHERE substr(date, 1, 7) BETWEEN ? AND ?").bind(first, last),
       db.prepare('DELETE FROM account_closings WHERE closed_month BETWEEN ? AND ?').bind(first, last),
       db.prepare('DELETE FROM closed_months WHERE closed_by = ?').bind(IMPORT_CLOSER),
