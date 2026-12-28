@@ -32,7 +32,7 @@ describe('what changed our net worth', () => {
     unmount()
     open('', untracked, '')
     expect(document.getElementById('capital-change')).toHaveAttribute('open')
-    expect(card().getByText('Compare with what you saved yourselves').closest('details')).not.toHaveAttribute('open')
+    expect(card().getByText('Who added: you or prices').closest('details')).not.toHaveAttribute('open')
   })
 
   it('a month picked in the history moves the page and the bridge to it, and brings the bridge into view', () => {

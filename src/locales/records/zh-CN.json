@@ -500,21 +500,7 @@
         "earlier": "提前还清",
         "scheduledUntil": "原计划至{{date}}",
         "progress": "已还{{repaid}}/{{principal}}",
-        "progressLabel": "已还贷款的{{share}}",
-        "effect_other": "{{count}}笔提前还款共{{total}}，期限缩短{{months}}，利息减少{{interest}}。",
-        "months_other": "{{count}}个月",
-        "without": "如果没有它们，最后一笔还款将在{{date}}。"
-      },
-      "chart": {
-        "title": "余额",
-        "meta": "从发放到最后一笔还款，{{currency}}",
-        "label": "{{name}}：按还款计划的余额，从发放到最后一笔还款",
-        "today": "今天",
-        "keyBalance": "按还款计划的余额",
-        "keyAhead": "未来",
-        "keyEarly": "提前还款",
-        "keyWithout": "无提前还款：至{{date}}",
-        "keyToday": "今天，{{date}}"
+        "progressLabel": "已还贷款的{{share}}"
       },
       "form": {
         "renames_other": "新名称也会应用到该贷款的{{count}}笔提前还款"

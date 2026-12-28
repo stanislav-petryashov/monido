@@ -138,72 +138,19 @@
       "findingOverspent": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero.",
       "findingOverspentPaid": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero. Aun así, las cuotas de los préstamos redujeron la deuda en {{paidDown}}.",
       "node": {
-        "notSplitSource": "Sin repartir por fuente",
-        "takenFromAccounts": "Extraído de las cuentas",
-        "takenFromSavings": "Procedente de los ahorros",
-        "takenFromInvestments": "Procedente de inversiones",
-        "saved": "Ahorrado",
         "stayed": "Quedó en las cuentas",
         "paidDown": "Deuda amortizada",
         "invested": "Invertido",
         "mandatory": "Obligatorios",
         "optional": "Opcionales",
         "interest": "Intereses de los préstamos",
-        "notSplit": "Sin repartir por categorías",
-        "otherMandatory": "Otros obligatorios",
-        "otherOptional": "Otros opcionales",
-        "shared": "Compartido"
+        "notSplit": "Sin repartir por categorías"
       },
-      "meaning": {
-        "source": "Ingresos registrados en esta categoría.",
-        "person": "Ingresos registrados en las cuentas de esta persona.",
-        "notSplitSource": "Ingresos que las categorías aún no cubren.",
-        "takenFromAccounts": "Se invirtió más de lo que sobró en el periodo: la diferencia salió de las cuentas.",
-        "takenFromSavings": "Los gastos superaban los ingresos: la diferencia procedía del dinero de la familia.",
-        "takenFromInvestments": "Se retiró más dinero de las cuentas de inversión del que se depositó.",
-        "saved": "Lo que la familia conservó: lo que quedó en las cuentas, el capital del préstamo pagado y lo que se destinó a inversiones.",
-        "stayed": "Ingresos menos gastos, menos lo destinado a inversiones.",
-        "paidDown": "El capital incluido en los pagos del préstamo: la deuda se redujo en esta cantidad.",
-        "invested": "Aportaciones a cuentas de inversión, menos retiradas.",
-        "mandatory": "Gastos en las categorías obligatorias.",
-        "optional": "Gastos en las categorías opcionales.",
-        "interest": "Los pagos de los préstamos menos su capital: lo que cuestan los préstamos.",
-        "loan": "Los intereses pagados por este préstamo.",
-        "category": "Gastos en esta categoría.",
-        "other": "Agrupa las categorías pequeñas de este grupo.",
-        "notSplit": "Gastos aún sin repartir por categorías."
-      },
-      "share": "{{share}} de los ingresos",
-      "shareIn": "{{share}} de lo que entró",
-      "label": "{{name}}: {{amount}}, {{share}}",
-      "group": "{{name}}: {{amount}}, {{share}}. Abre sus categorías.",
       "newLoans": "Préstamos contratados en este periodo: {{names}}.",
-      "openHistory": "Abrir historial",
-      "openHistoryOf": "Abrir el historial de {{name}}",
       "noRate": "Algunas cantidades no tienen tipo de cambio, por lo que no se muestra el gráfico.",
       "negativeIncome": "Algunos ingresos de este periodo son negativos, por lo que no se muestra el gráfico.",
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
       "linesExceedFix": "Corregir el reparto de {{month}}",
-      "side": {
-        "label": "Parte izquierda",
-        "source": "Por fuente",
-        "person": "Por persona"
-      },
-      "view": {
-        "label": "Vista",
-        "chart": "Gráfico",
-        "table": "Tabla"
-      },
-      "opened": "{{name}}: desplegado",
-      "closed": "{{name}}: contraído",
-      "chart": "A dónde se destinaron los ingresos: de dónde procedían a la izquierda, a dónde se destinaron a la derecha",
-      "table": {
-        "where": "Dónde",
-        "amount": "Importe",
-        "share": "Proporción"
-      },
-      "cameIn": "De dónde vino",
-      "wentTo": "Adónde fue",
       "empty": "No se recibió nada durante {{period}}."
     }
   },
@@ -298,21 +245,15 @@
       "month": "Mes",
       "netWorth": "Patrimonio neto",
       "added": "Has añadido",
-      "netEnd": "Patrimonio neto {{amount}}",
-      "addedEnd": "Has añadido {{amount}}",
       "largest": "Diferencia más notable: {{amount}}, {{month}}",
       "columnGap": "{{month}}: no se puede dividir",
       "grew": "El patrimonio neto varió en",
       "alone": "Solo {{month}}",
       "show": "Mostrar {{month}} en el puente",
       "previous": "Mes anterior",
-      "next": "El mes que viene",
-      "netEndWithout": "Patrimonio neto {{amount}} sin {{months}}"
+      "next": "El mes que viene"
     },
     "balancesHint": "Los resultados de ahorro e inversión se muestran una vez que se registran los ingresos y los gastos.",
-    "takeaway": {
-      "balancesOnly": "Solo se muestra el patrimonio neto: lo que has añadido aparecerá una vez que realices un seguimiento de los ingresos y los gastos."
-    },
     "milestones": {
       "title": "Hitos",
       "item": "{{month}}: {{text}}",

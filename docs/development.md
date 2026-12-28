@@ -75,7 +75,7 @@ Reading the report: open `reports/mutation/mutation.html` (or the downloaded art
 What the tests cover:
 
 - the first run: the password is set in the first-run window, the family signs out and back in, a wrong password is refused (`firstRun.spec.ts`, which the others wait for: they sign in with that password through `/api/auth/login`);
-- every dashboard, Records and Settings page opens at its own address with its title, no error screen and no failed load; Income and expenses for a year shows Where the income went and opens a group (`routes.spec.ts`);
+- every dashboard, Records and Settings page opens at its own address with its title, no error screen and no failed load; Income and expenses for a year shows Where the income went, for the family and one person (`routes.spec.ts`);
 - Close month: one account of the open month filled from last month's figure moves the progress (`monthClose.spec.ts`);
 - the privacy toggle masks amounts (`privacy.spec.ts`); the family language switched to Russian shows Russian pages (`language.spec.ts`, run last, as the other tests read English);
 - the demo starts a sandbox from its sign-in page and shows the Overview (`demo.spec.ts`).

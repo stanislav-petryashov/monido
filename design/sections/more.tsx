@@ -10,7 +10,8 @@ import { KpiCell } from '../../src/components/cards/KpiCell'
 import { MetricExplainer } from '../../src/components/cards/MetricExplainer'
 import { RecordKpis } from '../../src/components/cards/RecordKpis'
 import { StatRow } from '../../src/components/cards/StatRow'
-import { StatusCard, ZoneChip } from '../../src/components/cards/StatusCard'
+import { StatusCard } from '../../src/components/cards/StatusCard'
+import { ZoneChip } from '../../src/components/cards/ZoneChip'
 import { ZoneBar } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
@@ -99,7 +100,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'green', render: () => <StatusCard label="Emergency fund" value="10 mo" zone="green" thresholds={[1, 3, 6]} inverse={false} unit="mo" advice="Enough for a lost income." /> },
     { label: 'unknown', render: () => <StatusCard label="Savings rate" value="—" zone={null} thresholds={[5, 10, 20]} inverse={false} unit="%" /> },
   ] },
-  { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('StatusCard.tsx'), owner: T, variants:
+  { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('ZoneChip.tsx'), owner: T, variants:
     (['red', 'amber', 'green', 'excellent'] as const).map(zone => ({ label: zone, render: () => <ZoneChip zone={zone} /> })) },
   { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the value placed on it.', kind: 'component', from: cards('ZoneBar.tsx'), owner: T, variants: [
     { label: 'amber', render: () => <ZoneBar zone="amber" thresholds={[1, 3, 6]} inverse={false} unit="mo" /> },

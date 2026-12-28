@@ -41,7 +41,7 @@ describe('StatusCard', () => {
       <StatusCard label="Emergency fund" value="1.6 mo" zone="amber" thresholds={[1, 3, 6]} inverse={false} unit=" mo" advice="Grow the emergency fund to 3+ months of expenses" />
     )
     expect(screen.getByText('1.6 mo')).toBeInTheDocument()
-    expect(screen.getByText('Needs work')).toHaveAttribute('data-color', 'warning')
+    expect(screen.getAllByText('Needs work')[0]).toHaveAttribute('data-color', 'warning')
     expect(screen.getByText('Grow the emergency fund to 3+ months of expenses')).toBeInTheDocument()
     expect(container.querySelectorAll('.zones__seg')).toHaveLength(4)
     expect(container.querySelectorAll('.zones__seg--on')).toHaveLength(1)
@@ -49,7 +49,7 @@ describe('StatusCard', () => {
 
   it('«Excellent» is a shade of good', () => {
     render(<StatusCard label="Debt rate" value="4.2%" zone="excellent" thresholds={[10, 15, 20]} inverse unit="%" />)
-    expect(screen.getByText('Excellent')).toHaveAttribute('data-color', 'success')
+    expect(screen.getAllByText('Excellent')[0]).toHaveAttribute('data-color', 'success')
   })
 
   it('can carry an anchor, comparison rows and a link to the page that owns the metric', () => {

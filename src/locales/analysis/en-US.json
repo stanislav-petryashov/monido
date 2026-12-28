@@ -139,76 +139,27 @@
       "findingOverspent": "You spent {{amount}} more than you earned: the difference was taken from your money.",
       "findingOverspentPaid": "You spent {{amount}} more than you earned: the difference was taken from your money. The loan payments still paid down {{paidDown}} of debt.",
       "node": {
-        "notSplitSource": "Not split by source",
-        "takenFromAccounts": "Taken from accounts",
-        "takenFromSavings": "Taken from savings",
-        "takenFromInvestments": "Taken from investments",
-        "saved": "Kept",
         "stayed": "Stayed on accounts",
         "paidDown": "Paid down debt",
         "invested": "Invested",
         "mandatory": "Mandatory",
         "optional": "Optional",
         "interest": "Loan interest",
-        "notSplit": "Not split by category",
-        "otherMandatory": "Other mandatory",
-        "otherOptional": "Other optional",
-        "shared": "Shared"
+        "notSplit": "Not split by category"
       },
-      "meaning": {
-        "source": "Income recorded under this category.",
-        "person": "Income recorded on this person's accounts.",
-        "notSplitSource": "Income the categories do not cover yet.",
-        "takenFromAccounts": "More went to investments than the period left over: the difference came from the accounts.",
-        "takenFromSavings": "Spending was above income: the difference came from the family's money.",
-        "takenFromInvestments": "More was withdrawn from investment accounts than deposited.",
-        "saved": "What the family kept: what stayed on accounts, the loan principal paid and what went to investments.",
-        "stayed": "Income minus expenses, less what went to investments.",
-        "paidDown": "The principal inside the loan payments: the debt went down by this much.",
-        "invested": "Deposits into investment accounts, less withdrawals.",
-        "mandatory": "Spending on the mandatory categories.",
-        "optional": "Spending on the categories by choice.",
-        "interest": "The loan payments minus their principal: what the loans cost.",
-        "loan": "The interest paid on this loan.",
-        "category": "Spending on this category.",
-        "other": "The small categories of this group together.",
-        "notSplit": "Spending not split by category yet."
-      },
-      "share": "{{share}} of income",
-      "shareIn": "{{share}} of what came in",
-      "label": "{{name}}: {{amount}}, {{share}}",
-      "group": "{{name}}: {{amount}}, {{share}}. Opens its categories.",
       "newLoans": "Loans opened in this period: {{names}}.",
-      "openHistory": "Open history",
-      "openHistoryOf": "Open the history of {{name}}",
       "noRate": "Some amounts have no exchange rate, so the picture is not drawn.",
       "negativeIncome": "Some income in this period is negative, so the picture is not drawn.",
       "linesExceed": "For {{month}} the categories add up to more than the month's amounts, so the picture would not balance.",
       "linesExceedFix": "Fix the categories of {{month}}",
-      "side": {
-        "label": "Left side",
-        "source": "By source",
-        "person": "By person"
-      },
-      "view": {
-        "label": "View",
-        "chart": "Chart",
-        "table": "Table"
-      },
-      "opened": "{{name}} opened",
-      "closed": "{{name}} closed",
-      "chart": "Where the income went: where it came from on the left, where it went on the right",
-      "table": {
-        "where": "Where",
-        "amount": "Amount",
-        "share": "Share"
-      },
-      "cameIn": "Came in",
-      "wentTo": "Went to",
       "empty": "Nothing came in during {{period}}.",
-      "kept": "Saved {{net}}, that is {{share}} of income.",
-      "keptDebt": "Saved {{net}} and paid off another {{paidDown}} of loans. Kept {{saved}} in all, that is {{share}} of income.",
-      "keptMoved": "“Kept” in the picture is {{amount}} more: that money came from your accounts or investments and is still yours."
+      "keptMoved": "“Kept” in the picture is {{amount}} more: that money came from your accounts or investments and is still yours.",
+      "who": "Whose income",
+      "finding": "Out of {{income}} of income you kept {{saved}} and spent {{spent}}.",
+      "why": "Why not {{net}}?",
+      "whyText": "Income minus expenses is {{net}}. Loan payments count as expenses in full, but {{paidDown}} of them paid off your debt: that money is still yours, so it is kept, not spent.",
+      "keptTotal": "Kept",
+      "spentTotal": "Spent"
     }
   },
   "capitalChange": {
@@ -301,8 +252,6 @@
       "month": "Month",
       "netWorth": "Net worth",
       "added": "You saved yourselves",
-      "netEnd": "Net worth {{amount}}",
-      "addedEnd": "You saved yourselves {{amount}}",
       "largest": "largest difference: {{amount}}, {{month}}",
       "columnGap": "{{month}}: cannot be broken down",
       "grew": "Net worth changed by",
@@ -310,26 +259,13 @@
       "show": "Show {{month}} above",
       "previous": "Previous month",
       "next": "Next month",
-      "netEndWithout": "Net worth {{amount}} without {{months}}",
       "marketsRest": "Prices, rates and unexplained",
       "figures": "{{month}}. Net worth: {{netWorth}}. You saved yourselves: {{added}}. {{rest}}: {{difference}}",
-      "compare": "Compare with what you saved yourselves"
-    },
-    "takeaway": {
-      "balancesOnly": "Only net worth is drawn: what you saved yourselves shows once you track income and expenses.",
-      "saved": "Over {{span}} you saved {{amount}}.",
-      "savedPaid": "Over {{span}} you saved and paid off debt: {{amount}} in all.",
-      "paidMore": "Over {{span}} you paid off {{amount}} more debt than you spent beyond income.",
-      "spent": "Over {{span}} you spent {{amount}} more than came in, not counting paid-off debt.",
-      "pricesUp": "On top of that, {{what}} added {{amount}} in all.",
-      "pricesDown": "On top of that, {{what}} took away {{amount}} in all.",
-      "pricesFlat": "Prices and exchange rates changed almost nothing in all.",
-      "unexplained": "The records do not explain another {{amount}}.",
-      "what": {
-        "investments": "investment prices",
-        "fx": "exchange rates",
-        "property": "property valuations"
-      }
+      "title": "Who added: you or prices",
+      "ownChart": "You: saved and paid off debt",
+      "pricesChart": "Prices and exchange rates",
+      "note": "The lower chart is enlarged, so its swings look bigger than they are. It also includes property valuations and what the records do not explain.",
+      "balancesOnly": "What you added yourselves shows once you track income and expenses."
     },
     "milestones": {
       "title": "Milestones",

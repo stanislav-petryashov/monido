@@ -40,3 +40,32 @@ it('masks amounts and graph descriptions in privacy mode', () => {
   expect(container).not.toHaveTextContent('$')
   expect(screen.queryByRole('img')).toBeNull()
 })
+
+describe('the loans', () => {
+  const openLoans = [
+    { name: 'Car loan', member: members[1]!, currency: 'EUR', next: { date: '2031-07-20', payment: 300 }, ends: '2032-03-20' },
+    { name: 'Mortgage', member: members[0]!, currency: 'USD', next: { date: '2031-07-15', payment: 1200.4 }, ends: '2040-05-15' },
+  ]
+  const loans = (owner: string | null, list = openLoans) => {
+    const s = { ...withHistory, openLoans: list }
+    renderWithSnapshot(<OverviewAccounts snapshot={s} owner={owner} preset="3m" />, s)
+  }
+
+  it('names the nearest payment and the month each loan ends', () => {
+    loans(null)
+    expect(screen.getByText('Next payment').closest('p')).toHaveTextContent('$1,200July 15, Mortgage')
+    const rows = within(screen.getByRole('table', { name: 'Loans' })).getAllByRole('row').slice(1).map(r => r.textContent)
+    expect(rows).toEqual([`Car loan${members[1]}March 2032`, `Mortgage${members[0]}May 2040`])
+  })
+
+  it('follows the owner filter, in the loan’s own currency', () => {
+    loans(members[1]!)
+    expect(screen.getByText('Next payment').closest('p')).toHaveTextContent('€300July 20, Car loan')
+    expect(screen.queryByText('Mortgage')).toBeNull()
+  })
+
+  it('says when there are none', () => {
+    loans(null, [])
+    expect(screen.getByText('No loans')).toBeInTheDocument()
+  })
+})

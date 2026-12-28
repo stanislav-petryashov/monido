@@ -500,6 +500,24 @@ describe('every module counts; income and expenses only while tracked', () => {
   })
 })
 
+describe('the open loans', () => {
+  const car = loanRow({ name: 'Car', principal: 1200, rate: 0, term_months: 12, monthly_payment: 100, issue_date: '2031-01-10', payment_day: 10, currency: 'EUR', member: 'Robin' })
+
+  it('names the next payment after today and the last one', () => {
+    expect(build(rows({ loans: [car] })).openLoans).toEqual([{ name: 'Car', member: 'Robin', currency: 'EUR', next: { date: '2031-06-10', payment: 100 }, ends: '2032-01-10' }])
+  })
+
+  it('leaves out a loan an early payment has already repaid', () => {
+    const early = { rowid: 1, id: 1, loan_name: 'Car', payment_date: '2031-05-12', amount: 5000, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }
+    expect(build(rows({ loans: [car], earlyPayments: [early] })).openLoans).toEqual([])
+  })
+
+  it('leaves out a closed loan and one whose schedule is over', () => {
+    const closed = { ...car, status: 'closed', closed_date: '2031-03-01' }, over = { ...car, name: 'Old', issue_date: '2029-01-10' }
+    expect(build(rows({ loans: [closed, over] })).openLoans).toEqual([])
+  })
+})
+
 describe('loan payments in month expenses', () => {
   const pay = (date: string, loan_name: string, amount: number, currency = 'USD'): LoanPaymentInput => ({ date, loan_name, amount, currency })
   const base = {

@@ -32,7 +32,6 @@
   color: var(--text-2);
   font-size: var(--fs-sm);
 }
-.overview-deadline strong { display: block; color: var(--text-1); }
 @media (min-width: 641px) {
   .overview-family-cards .rings__item {
     display: grid;
@@ -50,10 +49,16 @@
 .rings__name { display: block; max-width: 100%; overflow-wrap: anywhere; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
 .rings__meta { color: var(--text-3); font-size: var(--fs-meta); }
 
-/* Stability, in the goals card's rhythm: the ring centred, the worst zone as a word under it, a chip per metric, the note */
-.stability__body { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); text-align: center; }
-.stability__word { display: block; color: var(--text-1); font-size: var(--fs-xl); font-weight: 400; line-height: 1.2; }
-.stability__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-05); margin-top: var(--sp-05); }
+/* Financial health as three questions: side by side where the card is wide enough, else one under another */
+.stability { container-type: inline-size; }
+.stability__questions { display: grid; gap: var(--sp-15); }
+.stability__question { padding: var(--sp-15); border-radius: var(--r-control); background: var(--hover); }
+.stability__question h4 { margin: 0 0 var(--sp-1); font-size: var(--fs-sm); font-weight: 600; }
+.stability__question p { margin: var(--sp-1) 0 0; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.45; }
+.stability__months { display: block; color: var(--text-1); font-size: var(--fs-xl); font-weight: 400; line-height: 1.25; }
+.stability__all { display: inline-block; margin-top: var(--sp-15); font-size: var(--fs-sm); }
+@media (pointer: coarse) { .stability__all { display: inline-flex; align-items: center; min-height: 44px; } }
+@container (min-width: 34rem) { .stability__questions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Phone: in a list the note moves under the label — the name is not broken up */
 @media (max-width: 640px) {

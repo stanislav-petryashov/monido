@@ -18,11 +18,28 @@ it('does not turn absent passive income into a critical stability verdict or pri
   expect(screen.queryAllByText(/^Critical/)).toHaveLength(0)
   expect(todo(snapshot)).toEqual([])
 })
-it.each(['emergency_months', 'debt_payment_ratio'] as const)('keeps actual %s risk visible', key => {
+/** A question's card */
+const question = (name: string) => screen.getByRole('heading', { name }).closest('section')!
+
+it.each([['emergency_months', 'Is there a reserve?'], ['debt_payment_ratio', 'Do debts weigh on you?']] as const)('keeps actual %s risk visible', (key, name) => {
   const base = makeSnapshot()
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { ...base.health!, metrics: { [key]: { value: key === 'emergency_months' ? 0 : 60, zone: 'red' } } } }))
-  expect(screen.getByText(/^Critical: /)).toBeInTheDocument()
-  expect(screen.getByText('0 of 1 in good shape')).toBeInTheDocument()
+  expect(question(name)).toHaveTextContent('Critical')
+  expect(question('Is the money growing?')).toHaveTextContent('No data')
+})
+
+it('a question takes the worst zone of its metrics', () => {
+  renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 50, metrics: {
+    debt_payment_ratio: { value: 20, zone: 'excellent' }, debt_to_asset: { value: 30, zone: 'green' }, avg_debt_rate: { value: 14, zone: 'amber' }, consumer_debt_months: { value: 1, zone: 'green' },
+    savings_rate: { value: -5, zone: 'red' }, real_growth_yoy: { value: -2, zone: 'red' },
+  } } }))
+  expect(question('Do debts weigh on you?')).toHaveTextContent('Needs workLoan payments take 20% of income. Debts are 30% of all you own. Banks charge 14% a year.')
+  expect(question('Is the money growing?')).toHaveTextContent('CriticalYou spend more than you earn. Over the year net worth fell 2% behind prices.')
+})
+
+it('says there are no debts instead of zeros', () => {
+  renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_payment_ratio: { value: 0, zone: 'excellent' }, debt_to_asset: { value: 0, zone: 'excellent' } } } }))
+  expect(question('Do debts weigh on you?')).toHaveTextContent('ExcellentNo debts.')
 })
 
 it('does not announce unavailable stability metrics when only independence metrics are null', () => {
@@ -31,11 +48,11 @@ it('does not announce unavailable stability metrics when only independence metri
   expect(todo(makeSnapshot({ health: { composite: 70, metrics } }))).toEqual([])
 })
 
-it.each([[0, '0', '0'], [0.01, '<0.1', '0.01'], [13.59, '13.6', '13.59']] as const)('formats a reserve and payment share of %s', (value, months, display) => {
+it.each([[0, '0', '0'], [0.01, '<0.1', '<0.1'], [13.59, '13.6', '13.6']] as const)('formats a reserve and payment share of %s', (value, months, display) => {
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 50, metrics: {
     emergency_months: { value, zone: 'red' },
     debt_payment_ratio: { value, zone: 'green' },
   } } }))
-  expect(screen.getByText(`Emergency fund: ${months} months`)).toBeVisible()
-  expect(screen.getByText(`Loan payments use ${display}% of income`)).toBeVisible()
+  expect(screen.getByText(`${months} mo`)).toBeVisible()
+  expect(screen.getByText(`Loan payments take ${display}% of income.`)).toBeVisible()
 })

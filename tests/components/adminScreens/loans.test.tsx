@@ -173,7 +173,7 @@ describe('Loans screen', () => {
     await loaded()
     expect(screen.queryByText('Active')).toBeNull()
     expect(document.querySelector('.chip')).toBeNull()
-    const terms = screen.getAllByRole('term').map(t => t.textContent)
+    const terms = within(document.querySelector<HTMLElement>('.kpis--facts')!).getAllByRole('term').map(t => t.textContent)
     expect(terms).toEqual([expect.stringMatching(/^Balance on \d\d\/\d\d\/\d{4}$/), 'Monthly payment', 'Last payment', 'Interest still to pay'])
   })
 
@@ -903,32 +903,25 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     expect(screen.getByText(/^Loan balances, interest and payoff amounts are calculated/)).toBeInTheDocument()
   })
 
-  it('says what the early payments did, only when there are some', async () => {
+  it('draws the term as a bar: a dot per early payment and the part they cut off, with the same parts in rows', async () => {
     stubApi({ loans: [loan], loan_early_payments: [ep] })
-    const first = renderPage(<DataPage screen={LoansView} />)
-    expect(await screen.findByText(/^Early payments of \$3,000, 1 of them, cut the term by \d+ months? and the interest by \$[\d,]+\.$/)).toBeInTheDocument()
-    expect(screen.getByText(/^Without them the last payment would be 06\/01\/2034\.$/)).toBeInTheDocument()
-    first.unmount()
-    stubApi({ loans: [loan], loan_early_payments: [] })
-    renderPage(<DataPage screen={LoansView} />)
-    await loaded()
-    expect(screen.queryByText(/^Early payments of/)).toBeNull()
-  })
-
-  it('draws the balance chart: today in violet, a dot per early payment and the loan without them dashed, with the months saved', async () => {
-    stubApi({ loans: [loan], loan_early_payments: [ep] })
-    const { container, unmount } = renderPage(<DataPage screen={LoansView} />)
-    const chart = await screen.findByRole('img', { name: 'Car loan: the balance by the schedule, from issue to the last payment' })
-    expect(chart.querySelectorAll('.ln-chart__dot')).toHaveLength(1)
-    expect(chart.querySelector('.ln-chart__without')).not.toBeNull()
-    expect(chart.querySelector('.ln-chart__gap text')).toHaveTextContent(/^−\d+ mo$/)
-    expect(container.querySelector('.ln-key')).toHaveTextContent(/without early payments: until 06\/01\/2034/)
+    const { unmount } = renderPage(<DataPage screen={LoansView} />)
+    const term = await screen.findByRole('region', { name: 'Loan term' })
+    expect(term.querySelectorAll('.ln-time__dot')).toHaveLength(1)
+    expect(term.querySelector('.ln-time__cut')).not.toBeNull()
+    expect(term).toHaveTextContent('without early payments06/01/2034')
+    const rows = [...term.querySelectorAll('.ln-time__rows > div')].map(r => r.textContent)
+    expect(rows).toEqual([
+      expect.stringMatching(/ left\$[\d,]+ of debt$/),
+      expect.stringMatching(/^Early payments cut off \d+ mo−\$[\d,]+ of interest$/), '1 early payment$3,000',
+    ])
     unmount()
     stubApi({ loans: [loan], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    const plain = await screen.findByRole('img', { name: /^Car loan: the balance/ })
-    expect(plain.querySelector('.ln-chart__without')).toBeNull()
-    expect(plain.querySelector('.ln-chart__dot')).toBeNull()
+    const plain = await screen.findByRole('region', { name: 'Loan term' })
+    expect(plain.querySelector('.ln-time__cut, .ln-time__dot')).toBeNull()
+    expect(plain.querySelectorAll('.ln-time__rows > div')).toHaveLength(1)
+    expect(plain).toHaveTextContent('last payment06/01/2034')
   })
 
   it('says how an early payment would help when there are none, outside any table', async () => {
@@ -1213,11 +1206,10 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     expect(screen.getByRole('button', { name: 'Close loan' })).not.toBeDisabled()
   })
 
-  it('draws a one-payment loan: the line starts at the balance at issuance', async () => {
+  it('a one-payment loan has a term too', async () => {
     stubApi({ loans: [{ ...loan, term_months: 1 }], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    const chart = await screen.findByRole('img', { name: /^Car loan: the balance/ })
-    expect(chart.querySelector('.ln-chart__ahead')!.getAttribute('d')!.split('L')).toHaveLength(2)
+    expect(await screen.findByRole('region', { name: 'Loan term' })).toHaveTextContent('$24,000 of debt')
   })
 })
 

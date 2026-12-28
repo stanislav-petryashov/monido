@@ -766,10 +766,7 @@
       "family": {
         "title": "Objectifs et stabilité du foyer",
         "goals": "Objectifs du foyer",
-        "amount": "{{current}} sur {{target}}",
-        "deadline": "Échéance en {{target}}. Au rythme actuel, en {{projected}}.",
-        "reserve": "Réserve de {{value}} mois de dépenses",
-        "payments": "{{value}} des revenus consacrés aux crédits"
+        "amount": "{{current}} sur {{target}}"
       },
       "toMonth": "{{amount}} par rapport à {{month}}",
       "savingsRate": "taux d’épargne {{rate}}",

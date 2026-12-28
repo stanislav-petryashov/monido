@@ -130,72 +130,19 @@
       "findingOverspent": "你的支出比收入多{{amount}}：差额取自你的资金。",
       "findingOverspentPaid": "你的支出比收入多{{amount}}：差额取自你的资金。贷款还款仍偿还了{{paidDown}}的债务。",
       "node": {
-        "notSplitSource": "未按来源拆分",
-        "takenFromAccounts": "取自账户",
-        "takenFromSavings": "取自储蓄",
-        "takenFromInvestments": "取自投资",
-        "saved": "储蓄",
         "stayed": "留在账户中",
         "paidDown": "已偿还债务",
         "invested": "投资",
         "mandatory": "必要支出",
         "optional": "可选支出",
         "interest": "贷款利息",
-        "notSplit": "未按分类拆分",
-        "otherMandatory": "其他必要支出",
-        "otherOptional": "其他可选支出",
-        "shared": "共享"
+        "notSplit": "未按分类拆分"
       },
-      "meaning": {
-        "source": "记在此分类下的收入。",
-        "person": "该人员账户中记录的收入。",
-        "notSplitSource": "目前各分类中尚未涵盖的收入。",
-        "takenFromAccounts": "投入投资的金额超过了本期间的结余：差额来自账户。",
-        "takenFromSavings": "支出超过了收入：差额来自该家庭的积蓄。",
-        "takenFromInvestments": "从投资账户中提取的金额多于存入的金额。",
-        "saved": "家庭保留的资产：账户中剩余的资金、已偿还的贷款本金以及用于投资的资金。",
-        "stayed": "收入减去支出，再扣除用于投资的部分。",
-        "paidDown": "贷款还款中的本金：债务减少了这么多。",
-        "invested": "投资账户的存款减去取款。",
-        "mandatory": "必要支出分类中的支出。",
-        "optional": "可选支出分类中的支出。",
-        "interest": "贷款还款额减去本金：即贷款的实际成本。",
-        "loan": "这笔贷款已支付的利息。",
-        "category": "该分类的支出。",
-        "other": "该组中较小分类的合计。",
-        "notSplit": "尚未按分类拆分的支出。"
-      },
-      "share": "占收入的{{share}}",
-      "shareIn": "占进账的{{share}}",
-      "label": "{{name}}：{{amount}}，{{share}}",
-      "group": "{{name}}：{{amount}}，{{share}}。点击展开其分类。",
       "newLoans": "本期间新增的贷款：{{names}}。",
-      "openHistory": "打开历史记录",
-      "openHistoryOf": "打开{{name}}的历史记录",
       "noRate": "部分金额没有汇率，因此未绘制图表。",
       "negativeIncome": "该期间部分收入为负值，因此未绘制图表。",
       "linesExceed": "对于{{month}}，各分类的总和超过了当月的金额，因此该图表将无法平衡。",
       "linesExceedFix": "修改{{month}}的拆分",
-      "side": {
-        "label": "左侧",
-        "source": "按来源",
-        "person": "按成员"
-      },
-      "view": {
-        "label": "视图",
-        "chart": "图表",
-        "table": "表格"
-      },
-      "opened": "{{name}}已展开",
-      "closed": "{{name}}已收起",
-      "chart": "收入流向：左侧为收入来源，右侧为支出去向",
-      "table": {
-        "where": "项目",
-        "amount": "金额",
-        "share": "占比"
-      },
-      "cameIn": "来源",
-      "wentTo": "去向",
       "empty": "{{period}}没有进账。"
     }
   },
@@ -285,19 +232,13 @@
       "month": "月份",
       "netWorth": "净资产",
       "added": "您添加了",
-      "netEnd": "净资产 {{amount}}",
-      "addedEnd": "您添加了{{amount}}",
       "largest": "最大区别：{{amount}}、{{month}}",
       "columnGap": "{{month}}：不可拆分",
       "grew": "净资产的变化由",
       "alone": "仅 {{month}}",
       "show": "在桥接部分显示{{month}}",
       "previous": "上个月",
-      "next": "下个月",
-      "netEndWithout": "净资产 {{amount}} 不含 {{months}}"
-    },
-    "takeaway": {
-      "balancesOnly": "仅显示净资产：当您开始记录收支后，您添加的内容才会显示出来。"
+      "next": "下个月"
     },
     "milestones": {
       "title": "里程碑",

@@ -514,25 +514,7 @@
         "earlier": "Quitado com antecedência de",
         "scheduledUntil": "o cronograma ia até {{date}}",
         "progress": "Pago {{repaid}} de {{principal}}",
-        "progressLabel": "{{share}} do empréstimo pago",
-        "effect_one": "Amortizações antecipadas de {{total}}, {{count}} no total, reduziram o prazo em {{months}} e os juros em {{interest}}.",
-        "effect_many": "Amortizações antecipadas de {{total}}, {{count}} no total, reduziram o prazo em {{months}} e os juros em {{interest}}.",
-        "effect_other": "Amortizações antecipadas de {{total}}, {{count}} no total, reduziram o prazo em {{months}} e os juros em {{interest}}.",
-        "months_one": "{{count}} mês",
-        "months_many": "{{count}} meses",
-        "months_other": "{{count}} meses",
-        "without": "Sem elas, a última parcela seria em {{date}}."
-      },
-      "chart": {
-        "title": "Saldo",
-        "meta": "da contratação até a última parcela, {{currency}}",
-        "label": "{{name}}: o saldo pelo cronograma, da contratação até a última parcela",
-        "today": "hoje",
-        "keyBalance": "saldo pelo cronograma",
-        "keyAhead": "a seguir",
-        "keyEarly": "amortização antecipada",
-        "keyWithout": "sem amortizações antecipadas: até {{date}}",
-        "keyToday": "hoje, {{date}}"
+        "progressLabel": "{{share}} do empréstimo pago"
       },
       "form": {
         "renames_one": "O novo nome também vale para a amortização antecipada do empréstimo",

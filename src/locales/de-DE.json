@@ -755,10 +755,7 @@
       "family": {
         "title": "Familienziele und Stabilität",
         "goals": "Familienziele",
-        "amount": "{{current}} von {{target}}",
-        "deadline": "Zieldatum {{target}}. Beim aktuellen Tempo {{projected}}.",
-        "reserve": "Reserve für {{value}} Monatsausgaben",
-        "payments": "{{value}} des Einkommens für Kreditraten"
+        "amount": "{{current}} von {{target}}"
       },
       "toMonth": "{{amount}} gegenüber {{month}}",
       "savingsRate": "Sparquote {{rate}}",

@@ -6,6 +6,9 @@ import { isInverse, zoneThresholds } from '../domain/health'
 import { METRICS, type Fact, type MetricKey } from '../domain/metricCatalog'
 import type { FinanceSnapshot, HealthKey, Zone } from '../domain/types'
 import { fmtCurrency, fmtMonthYear, fmtMonths, fmtNum } from './formatters'
+import type { SemanticColor } from '../components/ui/types'
+
+export const ZONE_COLOR: Record<Zone, SemanticColor> = { red: 'error', amber: 'warning', green: 'success', excellent: 'success' }
 
 export const metricTitle = (key: MetricKey): string => t(`metrics.${key}.title`)
 export const metricMeaning = (key: MetricKey): string => t(`metrics.${key}.meaning`)

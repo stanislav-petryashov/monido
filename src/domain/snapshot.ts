@@ -5,6 +5,7 @@ import { monthFlowExtras } from './flowExtras'
 import { milestones } from './milestones'
 import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, groupBy, monthTotals, savingsRate, summarize } from './cashflow'
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
+import { currentPaymentIndex, payoffDate } from './loans'
 import { openMonths, type AccountClosure } from './monthClose'
 import { convert, convertRounded, round2 } from './fx'
 import { categorisedMonths, mandatorySpending } from './spending'
@@ -15,7 +16,7 @@ import {
 import { computeHealth } from './health'
 import { computeGrowthBeyondSavings } from './returns'
 import type {
-  AccountLifecycleEvidence, CapitalSnapshot, CashflowRowBase, FinanceRows, FinanceSnapshot, FireSummary, GoalItem, GoalRow, Inflation, MsgParams, Rates, RateLookup, Warning,
+  AccountLifecycleEvidence, CapitalSnapshot, CashflowRowBase, FinanceRows, FinanceSnapshot, FireSummary, GoalItem, GoalRow, Inflation, MsgParams, OpenLoan, Rates, RateLookup, Warning,
 } from './types'
 
 /** Warnings that name a member — shared by the snapshot and the prompt tests. */
@@ -338,10 +339,29 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     })
   })
 
-  const flowExtras = monthFlowExtras({
-    months: [...closedSet].sort().filter(month => cfByMonth.has(month)), cashflow: cfRows, schedules, loans: rows.loans,
-    transfers: rows.accountTransfers, rateAt, base,
+  // the family's, and with several people each one's own: a free-source line (a card, cash) names nobody, so it is in the family's only
+  const people = [...new Set(cfRows.map(r => r.member).filter(Boolean))]
+  const flowExtras = [null, ...(people.length > 1 ? people : [])].flatMap(member => {
+    const own = <T extends { member: string | null }>(list: T[]) => (member === null ? list : list.filter(x => x.member === member))
+    const cashflow = own(cfRows), transfers = own(rows.accountTransfers)
+    const has = new Set([...cashflow.map(r => r.month), ...(member === null ? [] : transfers.map(t => monthOf(t.date)))])
+    return monthFlowExtras({
+      member, months: [...closedSet].sort().filter(month => has.has(month)), cashflow, transfers, schedules, loans: own(rows.loans), rateAt, base,
+      spending: member === null ? spendingByMonth
+        : categorisedMonths({ categorySpending: [], flowLines: own(rows.flowLines) }, rows.spendingCategories, cashflow, 'expense', rateAt, base),
+    })
   })
+
+  const openLoans = rows.loans.flatMap((loan): OpenLoan[] => {
+    const schedule = schedules.get(loan.name) ?? []
+    const last = schedule.at(-1), next = schedule[currentPaymentIndex(schedule, today)]
+    const ends = payoffDate(schedule) ?? last?.date
+    if (loan.status === 'closed' || !ends || !next || ends <= isoDate(today)) return []
+    return [{
+      name: loan.name, member: loan.member ?? '', currency: loan.currency, ends,
+      next: next.scheduledPayment > 0 ? { date: next.date, payment: round2(next.scheduledPayment) } : null,
+    }]
+  }).sort((a, b) => a.ends.localeCompare(b.ends))
 
   // The emergency fund month by month, as the health list counts it; the milestones also need flows in the month and 3 months of them
   const fundOf = (month: string) => {
@@ -409,6 +429,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     members: rows.members,
     asOf: { capitalDate: latest?.date ?? null, closedMonth: closed, openMonths: openMonths([...closedSet], today), today: isoDate(today) },
     rates: base !== 'USD' && todayRates[base] ? { date: todayDate, perUsd: todayRates[base] } : null,
+    openLoans,
     capital: latest ? {
       ...latest,
       monthDelta: knownChange(prev),

@@ -522,23 +522,7 @@
         "earlier": "Repaid early by",
         "scheduledUntil": "the schedule ran to {{date}}",
         "progress": "Repaid {{repaid}} of {{principal}}",
-        "progressLabel": "{{share}} of the loan repaid",
-        "effect_one": "Early payments of {{total}}, {{count}} of them, cut the term by {{months}} and the interest by {{interest}}.",
-        "effect_other": "Early payments of {{total}}, {{count}} of them, cut the term by {{months}} and the interest by {{interest}}.",
-        "months_one": "{{count}} month",
-        "months_other": "{{count}} months",
-        "without": "Without them the last payment would be {{date}}."
-      },
-      "chart": {
-        "title": "Balance",
-        "meta": "from issue to the last payment, {{currency}}",
-        "label": "{{name}}: the balance by the schedule, from issue to the last payment",
-        "today": "today",
-        "keyBalance": "balance by the schedule",
-        "keyAhead": "ahead",
-        "keyEarly": "early payment",
-        "keyWithout": "without early payments: until {{date}}",
-        "keyToday": "today, {{date}}"
+        "progressLabel": "{{share}} of the loan repaid"
       },
       "form": {
         "renames_one": "The new name goes to the loan’s {{count}} early payment too",
@@ -556,6 +540,22 @@
         "ends": "When they end",
         "endsNext": "from {{month}} only {{payment}} a month is left",
         "endsLabel": "Loan terms: from issue to the last payment"
+      },
+      "term": {
+        "title": "Loan term",
+        "meta": "from issue to the last payment",
+        "issued": "issued",
+        "today": "today",
+        "last": "last payment",
+        "repaid": "repaid",
+        "without": "without early payments",
+        "passed": "Paid for {{span}}",
+        "left": "{{span}} left",
+        "ofDebt": "{{amount}} of debt",
+        "cut": "Early payments cut off {{span}}",
+        "ofInterest": "−{{amount}} of interest",
+        "early_one": "{{count}} early payment",
+        "early_other": "{{count}} early payments"
       }
     },
     "close": {

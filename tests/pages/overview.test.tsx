@@ -41,6 +41,12 @@ describe('Overview in privacy mode', () => {
     expect(container.textContent?.replace(/[^0-9]/g, '')).not.toContain('123456')
   })
 
+  it('hides what was put aside and the savings', () => {
+    hide()
+    const { container } = renderPage(<Overview />, demo())
+    expect(container.querySelector('.overview-capital__facts')).not.toHaveTextContent(/\d{3}/)
+  })
+
   it('removes the asset amounts from the composition bar in privacy mode', () => {
     const snapshot = makeSnapshot()
     const visible = renderPage(<Overview />, snapshot)
@@ -214,7 +220,17 @@ describe('Goals card', () => {
     expect(screen.getByRole('img', { name: 'New roof: 25%' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Sea trip: 75%' })).toBeInTheDocument()
     expect(screen.getByText('$2,500 of $10,000')).toBeInTheDocument()
-    expect(screen.queryByText(/Goals are short/)).toBeNull()
+  })
+
+  it('says how much a month the late goals lack, as the Goals page does, and nothing while every goal is on time', () => {
+    const base = demo()
+    const goal = goalItem('roof', 'New roof', 10000, 2500, '2033-05-31')
+    const plan = (status: 'at_risk' | 'on_track') => withGoals({ goals: { ...base.goals, items: [goal], plan: { ...base.goals.plan, surplusBase: -900, allocations: [{ ...base.goals.plan.allocations[0]!, status, requiredMonthlyBase: 500, allocBase: 150 }] } } })
+    const { unmount } = renderPage(<Overview />, plan('at_risk'))
+    expect(screen.getByText('To meet every goal in time you need $350 more a month.')).toBeInTheDocument()
+    unmount()
+    renderPage(<Overview />, plan('on_track'))
+    expect(screen.queryByText(/^To meet every goal/)).toBeNull()
   })
 
   it('shows at most three goals and no chip while the savings cover the goals', () => {
@@ -222,45 +238,52 @@ describe('Goals card', () => {
     const items = ['a', 'b', 'c', 'd'].map(id => goalItem(id, `Goal ${id}`, 1000, 500, '2033-05-31'))
     renderPage(<Overview />, withGoals({ goals: { ...base.goals, items, plan: { ...base.goals.plan, surplusBase: 10 } } }, items))
     expect(screen.getAllByRole('img', { name: /^Goal [a-d]: 50%$/ })).toHaveLength(3)
-    expect(screen.queryByText(/Goals are short/)).toBeNull()
+    expect(screen.queryByText(/^To meet every goal/)).toBeNull()
+  })
+})
+
+describe('what was put aside and the savings', () => {
+  const facts = () => [...document.querySelectorAll('.overview-capital__facts > div')].map(d => d.textContent)
+  const row = (month: string, member: string, income: number, expense: number) =>
+    ({ month, bank: 'Bank', member, currency: 'USD', active: income, passive: 0, expense, activeBase: income, passiveBase: 0, expenseBase: expense })
+  const withRows = (rows: ReturnType<typeof row>[]) => {
+    const base = demo()
+    return { ...base, asOf: { ...base.asOf, closedMonth: '2026-09' }, cashflow: { ...base.cashflow, rows } }
+  }
+
+  it('income minus expenses of the closed month and of the year to it, for the family and one person', () => {
+    const [first, second] = demo().members
+    renderPage(<Overview />, withRows([row('2026-08', first!, 1000, 300), row('2026-09', first!, 1000, 400), row('2026-09', second!, 500, 900)]))
+    expect(facts()[0]).toBe('Put aside in September$200+$900 over 12 months')
+    expect(facts()[1]).toMatch(/^Savings\$[\d,]+accounts, cash and investments$/)
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(second!) }))
+    expect(facts()[0]).toBe('Spent above income in September$400−$400 over 12 months')
+  })
+
+  it('a person with nothing recorded in the closed month has no figure for it, not a zero', () => {
+    const [first, second] = demo().members
+    renderPage(<Overview />, withRows([row('2026-08', first!, 1000, 300), row('2026-09', second!, 500, 100)]))
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(first!) }))
+    expect(facts()[0]).toBe('Put aside in September—+$700 over 12 months')
+  })
+
+  it('without recorded flows only the savings are shown', () => {
+    renderPage(<Overview />, withRows([]))
+    expect(facts()).toHaveLength(1)
   })
 })
 
 describe('Stability card', () => {
-  it('the stability ring counts the metrics in the good zones and names the amber one', () => {
-    const base = demo()
-    // one amber stability metric; the independence metrics are red, and not stability
-    const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([k, m]) =>
-      [k, { ...m, zone: k === 'emergency_months' ? 'amber' : k === 'fi_rate' ? 'red' : 'green' }])) as NonNullable<typeof base.health>['metrics']
-    renderPage(<Overview />, demo({ health: { ...base.health!, metrics } }))
-    expect(screen.getByRole('img', { name: 'Financial health: 6 / 7' })).toBeInTheDocument()
-    expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
-    expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(0)
-    expect(screen.getByText('Needs work: Emergency fund')).toBeInTheDocument()
-    expect(screen.queryByText(/Below the norm/)).toBeNull()
-    expect(screen.queryByText(/^Critical/)).toBeNull()
-    // a chip per stability metric, in the ring's order, toned by its zone
-    const chips = [...document.querySelectorAll('.stability__chips .chip')]
-    expect(chips).toHaveLength(7)
-    expect(chips.filter(c => c.getAttribute('data-color') === 'warning').map(c => c.textContent)).toEqual([expect.stringContaining('Emergency fund: ')])
-    expect(chips.filter(c => c.getAttribute('data-color') === 'success')).toHaveLength(6)
-    expect(chips.filter(c => c.getAttribute('data-color') === 'error')).toHaveLength(0)
-    expect(chips[0]).toHaveTextContent('Savings rate')
-  })
-
-  it('a red stability metric colours its arc and names the metric as critical', () => {
+  it('answers three questions, each with its zone, and leads to every metric', () => {
     renderPage(<Overview />, demo())
-    expect(screen.getByRole('img', { name: 'Financial health: 5 / 7' })).toBeInTheDocument()
-    expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(1)
-    expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
-    expect(screen.getByText(/^Critical: /)).toBeInTheDocument()
-    expect(screen.queryByText(/Below the norm/)).toBeNull()
+    expect(['Is there a reserve?', 'Do debts weigh on you?', 'Is the money growing?'].map(name => screen.getByRole('heading', { name }).closest('section')!.querySelectorAll('.chip').length)).toEqual([1, 1, 1])
+    expect(screen.getByRole('link', { name: 'All metrics' })).toHaveAttribute('href', expect.stringContaining('/health'))
   })
 
   it('says there is no data when nothing is computed', () => {
     renderPage(<Overview />, demo({ health: null }))
     expect(screen.getByText('Not enough data for an assessment')).toBeInTheDocument()
-    expect(screen.queryByRole('img', { name: /Financial health/ })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Is there a reserve?' })).toBeNull()
   })
 })
 

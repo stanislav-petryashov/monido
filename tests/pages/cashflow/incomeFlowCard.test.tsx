@@ -1,256 +1,92 @@
-import { act, fireEvent, screen, within } from '@testing-library/react'
-import { cashflowPeriodView } from '../../../src/domain/cashflowPeriod'
-import { incomeFlow, type FlowNode, type FlowSide, type IncomeFlow } from '../../../src/domain/incomeFlow'
+import { fireEvent, screen } from '@testing-library/react'
+import { flowMonths, periodMonths } from '../../../src/domain/cashflowPeriod'
+import type { CashflowRowBase, FlowExtra } from '../../../src/domain/types'
 import { IncomeFlowCard } from '../../../src/pages/cashflow/IncomeFlowCard'
 import { demoFamilyData } from '../../helpers/demoFamily'
 import { renderWithSnapshot } from '../../helpers/render'
 
 const { snapshot } = await demoFamilyData()
-const view = cashflowPeriodView(snapshot, 'year', null)!
-const sideOf = (side: FlowSide) => incomeFlow(view, snapshot.flowExtras ?? [], { spending: snapshot.spending.months, income: snapshot.income.months }, side)
-const YEAR = { source: sideOf('source'), person: sideOf('person') }
+const YEAR = periodMonths(flowMonths(snapshot.cashflow.rows), '2026-09', 'year')
 const fmt = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`
-const same = (flow: IncomeFlow) => ({ source: flow, person: flow })
-
-const node = (key: string, kind: FlowNode['kind'], amount: number, total: number, children?: FlowNode[]): FlowNode =>
-  ({ key, kind, name: kind === 'source' ? 'Salary' : null, amount, share: (amount / total) * 100, ...(children ? { children } : {}) })
-// 5,000 earned, 10,000 spent: 5,000 taken from savings; the loan's 300 principal is all that was saved; a car loan opened
-const OVERSPENT: IncomeFlow = {
-  left: [node('source:1', 'source', 5000, 10000), node('takenFromSavings', 'takenFromSavings', 5000, 10000)],
-  right: [node('saved', 'saved', 300, 10000, [node('paidDown', 'paidDown', 300, 10000)]), node('interest', 'interest', 700, 10000), node('notSplit', 'notSplit', 9000, 10000)],
-  total: 10000, income: 5000, net: -5000, saved: -4700, inflows: true, newLoans: ['Car loan'],
-}
-// 10,000 earned, 9,000 spent, 1,500 invested: 500 taken from accounts
-const DEPOSITED: IncomeFlow = {
-  left: [node('source:1', 'source', 10000, 10500), node('takenFromAccounts', 'takenFromAccounts', 500, 10500)],
-  right: [node('saved', 'saved', 1500, 10500, [node('invested', 'invested', 1500, 10500)]), node('notSplit', 'notSplit', 9000, 10500)],
-  total: 10500, income: 10000, net: 1000, saved: 1000, inflows: true, newLoans: [],
-}
 
 function render(props: Partial<Parameters<typeof IncomeFlowCard>[0]> = {}) {
-  const onOpenCategory = vi.fn()
-  renderWithSnapshot(<IncomeFlowCard flows={YEAR} periodName="October 2025–September 2026" fmt={fmt} compact={false}
-    splitTo={m => `/cashflow/categories?month=${m}`} onOpenCategory={onOpenCategory} {...props} />, snapshot)
-  return { onOpenCategory, card: screen.getByRole('region', { name: 'Where the income went' }) }
+  renderWithSnapshot(<IncomeFlowCard rows={snapshot.cashflow.rows} extras={snapshot.flowExtras} months={YEAR} members={snapshot.members}
+    periodName="October 2025–September 2026" fmt={fmt} splitTo={m => `/cashflow/categories?month=${m}`} {...props} />, snapshot)
+  return screen.getByRole('region', { name: 'Where the income went' })
 }
-const group = (name: RegExp) => screen.getByRole('button', { name })
-const chart = () => document.querySelector('svg.cf-flow__svg')
+/** A family of one with one month: its income, its expenses and its extra */
+const month = (income: number, expense: number, extra: Partial<Exclude<FlowExtra, { noRate: true }>> = {}) => ({
+  months: ['2026-01'],
+  rows: [{ month: '2026-01', bank: 'Lumiora', member: 'Ryan', currency: 'USD', active: income, passive: 0, expense, activeBase: income, passiveBase: 0, expenseBase: expense }] as CashflowRowBase[],
+  extras: [{ month: '2026-01', member: null, payments: 0, principal: 0, invested: 0, mandatory: 0, optional: 0, newLoans: [], ...extra }] as FlowExtra[],
+})
+const figures = () => Object.fromEntries([...document.querySelectorAll('.cf-flow__columns dl > div')].map(d => [d.querySelector('dt')!.textContent, d.querySelector('dd')!.textContent]))
 
 describe('IncomeFlowCard', () => {
-  it('the finding names what was saved, the debt paid off and both together', () => {
+  it('says what was kept and spent, and lists the parts of both', () => {
+    const card = render()
+    expect(screen.getByText('Out of $175,050 of income you kept $41,945 and spent $133,105.')).toBeInTheDocument()
+    expect(figures()).toEqual({
+      Kept: '$41,945', 'Stayed on accounts': '$26,661', 'Paid down debt': '$11,084', Invested: '$4,200',
+      Spent: '$133,105', Mandatory: '$52,890', 'Loan interest': '$25,693', Optional: '$38,600', 'Not split by category, Split': '$15,922',
+    })
+    expect(card.querySelector('.cf-flow__braces')).toHaveTextContent('Kept 24%Spent 76%')
+    expect(screen.getByRole('link', { name: 'Split' })).toHaveAttribute('href', expect.stringContaining('/cashflow/categories?month=2026-09'))
+  })
+
+  it('explains why more was kept than income minus expenses', () => {
     render()
-    expect(screen.getByText('Saved $30,861 and paid off another $11,084 of loans. Kept $41,945 in all, that is 24% of income.')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Why not $30,861?'))
+    expect(screen.getByText(/^Income minus expenses is \$30,861\. .*\$11,084 of them paid off your debt/)).toBeVisible()
   })
 
-  it('money moved in from accounts makes the picture\'s Kept larger: the finding says by how much', () => {
-    render({ flows: same(DEPOSITED) })
-    expect(screen.getByText('Saved $1,000, that is 10% of income. “Kept” in the picture is $500 more: that money came from your accounts or investments and is still yours.')).toBeInTheDocument()
+  it('shows one person’s income when chosen, and the family’s again', () => {
+    render()
+    fireEvent.click(screen.getByRole('button', { name: /Annika/ }))
+    expect(screen.queryByText(/^Out of \$175,050/)).toBeNull()
+    expect(screen.getByText(/^Out of \$[\d,]+ of income you kept/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Whole family' }))
+    expect(screen.getByText(/^Out of \$175,050/)).toBeInTheDocument()
   })
 
-  it('an overspent period says how much more was spent and what the loans still paid down', () => {
-    render({ flows: same(OVERSPENT) })
+  it('offers no people for a family of one', () => {
+    render(month(1000, 400))
+    expect(screen.queryByRole('button', { name: 'Whole family' })).toBeNull()
+  })
+
+  it('an overspent period says how much more was spent, what the loans still paid down, and names the loan opened', () => {
+    render(month(5000, 10000, { payments: 1000, principal: 300, newLoans: ['Car loan'] }))
     expect(screen.getByText('You spent $5,000 more than you earned: the difference was taken from your money. The loan payments still paid down $300 of debt.')).toBeInTheDocument()
+    expect(screen.getByText('Loans opened in this period: Car loan.')).toBeInTheDocument()
   })
 
-  it('only the groups are buttons, with aria-expanded; Kept and the sources are focusable with their amounts', () => {
-    render()
-    const buttons = within(chart() as unknown as HTMLElement).getAllByRole('button')
-    expect(buttons.map(b => b.getAttribute('aria-label')!.split(':')[0])).toEqual(['Mandatory', 'Loan interest', 'Optional'])
-    expect(buttons.every(b => b.getAttribute('aria-expanded') === 'false')).toBe(true)
-    const saved = chart()!.querySelector('[data-key="saved"]')!
-    expect(saved).toHaveAttribute('tabindex', '0')
-    expect(saved).not.toHaveAttribute('role', 'button')
-    expect(saved.getAttribute('aria-label')).toBe('Kept: $41,945, 24% of income')
-    expect(chart()!.querySelector('[data-key^="source:"]')).toHaveAttribute('aria-label', 'Salary: $150,320, 85.9% of income')
-  })
-
-  it('clicking Mandatory opens its categories on the chart and in the list; it is the only open node', () => {
-    render()
-    fireEvent.click(group(/^Mandatory/))
-    expect(group(/^Mandatory/)).toHaveAttribute('aria-expanded', 'true')
-    expect(chart()!.querySelectorAll('.is-open')).not.toHaveLength(0)
-    expect([...chart()!.querySelectorAll('.cf-flow__node.is-open')].map(n => n.getAttribute('data-key'))).toEqual(['mandatory'])
-    expect(chart()!.querySelector('[data-key="category:4"]')).not.toBeNull()
-    const list = screen.getByRole('list', { name: 'Mandatory' })
-    expect(within(list).getAllByRole('listitem').map(li => li.querySelector('.cf-flow__name')!.textContent)).toEqual(['Groceries', 'Insurance', 'Housing', 'Health', 'Transport', 'Utilities'])
-    expect(screen.getByText('Mandatory opened')).toBeInTheDocument()
-    fireEvent.click(group(/^Optional/))
-    expect(group(/^Mandatory/)).toHaveAttribute('aria-expanded', 'false')
-    expect(chart()!.querySelector('[data-key="category:4"]')).toBeNull()
-  })
-
-  it('Enter opens a group; Escape closes the tooltip first, then the group, and the focus stays', () => {
-    render()
-    const mandatory = group(/^Mandatory/)
-    mandatory.focus()
-    fireEvent.focus(mandatory)
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Spending on the mandatory categories.')
-    fireEvent.keyDown(mandatory, { key: 'Enter' })
-    expect(mandatory).toHaveAttribute('aria-expanded', 'true')
-    fireEvent.keyDown(mandatory, { key: 'Escape' })
-    expect(screen.queryByRole('tooltip')).toBeNull()
-    expect(mandatory).toHaveAttribute('aria-expanded', 'true')
-    fireEvent.keyDown(mandatory, { key: 'Escape' })
-    expect(group(/^Mandatory/)).toHaveAttribute('aria-expanded', 'false')
-    expect(document.activeElement).toBe(group(/^Mandatory/))
-  })
-
-  it('By person switches the left side and keeps the right', () => {
-    render()
-    const right = () => [...chart()!.querySelectorAll('.cf-flow__node[data-level="1"]')].map(n => n.getAttribute('data-key'))
-    const before = right()
-    fireEvent.click(screen.getByRole('button', { name: 'By person' }))
-    expect([...chart()!.querySelectorAll('.cf-flow__node[data-level="0"]')].map(n => n.getAttribute('aria-label')!.split(':')[0])).toEqual(['Ryan', 'Annika'])
-    expect(right()).toEqual(before)
-  })
-
-  it('Table lists every node and category with its amount and share', () => {
-    render()
-    fireEvent.click(screen.getByRole('button', { name: 'Table' }))
-    expect(chart()).toBeNull()
-    const table = screen.getByRole('table')
-    expect(table).toHaveClass('page-table')
-    const rows = within(table).getAllByRole('row').map(r => [...r.querySelectorAll('th, td')].map(c => c.textContent))
-    expect(rows).toContainEqual(['Salary', '$150,320', '85.9%'])
-    expect(rows).toContainEqual(['Kept', '$41,945', '24%'])
-    expect(rows).toContainEqual(['Paid down debt', '$11,084', '6.3%'])
-    expect(rows).toContainEqual(['Groceries', '$13,100', '7.5%'])
-    expect(rows).toContainEqual(['Maple Street mortgage', '$24,586', '14%'])
-  })
-
-  it('Open history calls back with the category', () => {
-    const { onOpenCategory } = render()
-    fireEvent.click(group(/^Optional/))
-    fireEvent.click(within(screen.getByRole('list', { name: 'Optional' })).getAllByRole('button', { name: 'Open history' })[1]!)
-    expect(onOpenCategory).toHaveBeenCalledWith(11)
+  it('money moved to investments from the accounts makes Kept larger: a note says by how much', () => {
+    render(month(10000, 9000, { invested: 1500 }))
+    expect(screen.getByText(/^“Kept” in the picture is \$500 more/)).toBeInTheDocument()
   })
 
   it('a masking fmt masks every amount; the shares stay', () => {
-    render({ fmt: () => '•••' })
-    expect(screen.queryByText(/\$\d/)).toBeNull()
-    expect(document.body.textContent).not.toMatch(/\$\d/)
-    expect(chart()!.querySelector('[data-key="saved"]')!.getAttribute('aria-label')).toBe('Kept: •••, 24% of income')
+    const card = render({ fmt: () => '•••' })
+    expect(card).not.toHaveTextContent(/\$\d/)
+    expect(card).toHaveTextContent('Kept 24%')
   })
 
-  it('on a phone: the list, no chart; a tap opens a group', () => {
-    render({ compact: true })
-    expect(chart()).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /^Mandatory/ }))
-    expect(screen.getByRole('list', { name: 'Mandatory' })).toBeInTheDocument()
+  it('a month whose categories exceed its amounts is named with the way to fix it; a viewer gets no link', () => {
+    render(month(1000, 400, { linesExceed: true }))
+    expect(screen.getByRole('link', { name: 'Fix the categories of January 2026' })).toBeInTheDocument()
   })
 
-  it('lines above a month name it with the way to fix its split; a viewer gets the text only', () => {
-    render({ flows: same({ problem: 'linesExceed', month: '2026-03' }) })
-    expect(screen.getByText(/^For March 2026 the categories add up to more/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Fix the categories of March 2026' })).toHaveAttribute('href', '/cashflow/categories?month=2026-03')
-    expect(chart()).toBeNull()
-  })
-
-  it('a viewer gets no link to fix the split', () => {
-    render({ flows: same({ problem: 'linesExceed', month: '2026-03' }), splitTo: null })
+  it('a viewer gets no links', () => {
+    render({ splitTo: null })
     expect(screen.queryByRole('link')).toBeNull()
   })
 
-  it('a missing rate says so and draws nothing', () => {
-    render({ flows: same({ problem: 'noRate' }) })
-    expect(screen.getByText('Some amounts have no exchange rate, so the picture is not drawn.')).toBeInTheDocument()
-    expect(chart()).toBeNull()
-  })
-
-  it('the tooltip of money taken in names the loans opened in the period, as a share of what came in', () => {
-    render({ flows: same(OVERSPENT) })
-    fireEvent.focus(chart()!.querySelector('[data-key="takenFromSavings"]')!)
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Loans opened in this period: Car loan.')
-    expect(screen.getByRole('tooltip')).toHaveTextContent('50% of what came in')
-  })
-})
-
-describe('IncomeFlowCard with nothing to show', () => {
-  it('a period where nothing came in says so', () => {
-    const empty: IncomeFlow = { left: [], right: [], total: 0, income: 0, net: 0, saved: 0, inflows: false, newLoans: [] }
-    render({ flows: same(empty) })
-    expect(screen.getByText('Nothing came in during October 2025–September 2026.')).toBeInTheDocument()
-    expect(chart()).toBeNull()
-  })
-})
-
-describe('IncomeFlowCard on a phone', () => {
-  it('a category’s name opens its history', () => {
-    const { onOpenCategory } = render({ compact: true })
-    fireEvent.click(screen.getByRole('button', { name: /^Optional/ }))
-    fireEvent.click(screen.getByRole('button', { name: 'Open the history of Travel' }))
-    expect(onOpenCategory).toHaveBeenCalledWith(11)
-  })
-})
-
-describe('IncomeFlowCard review fixes', () => {
-  it('at 960 px no label of the demo year is clipped, with nothing or Mandatory open', () => {
-    render()
-    const clipped = () => [...chart()!.querySelectorAll('text')].map(t => t.textContent ?? '').filter(s => s.includes('…'))
-    expect(clipped()).toEqual([])
-    fireEvent.click(group(/^Mandatory/))
-    expect(clipped()).toEqual([])
-  })
-
-  it('negative income says so instead of drawing', () => {
-    render({ flows: same({ problem: 'negativeIncome' }) })
-    expect(screen.getByText('Some income in this period is negative, so the picture is not drawn.')).toBeInTheDocument()
-    expect(chart()).toBeNull()
-  })
-})
-
-describe('IncomeFlowCard tooltip and stale group', () => {
-  afterEach(() => vi.useRealTimers())
-
-  it('the tooltip stays while the pointer moves from its node onto it, and goes when the pointer leaves it', () => {
-    vi.useFakeTimers()
-    render()
-    const interest = chart()!.querySelector('[data-key="interest"]')!
-    fireEvent.mouseEnter(interest)
-    fireEvent.mouseLeave(interest)
-    fireEvent.mouseEnter(screen.getByRole('tooltip'))
-    act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Loan interest')
-    fireEvent.mouseLeave(screen.getByRole('tooltip'))
-    act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.queryByRole('tooltip')).toBeNull()
-  })
-
-  it('a focused node keeps its tooltip after the pointer passes over another node', () => {
-    vi.useFakeTimers()
-    render()
-    const saved = chart()!.querySelector<SVGGElement>('[data-key="saved"]')!
-    fireEvent.focus(saved)
-    const interest = chart()!.querySelector('[data-key="interest"]')!
-    fireEvent.mouseEnter(interest)
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Loan interest')
-    fireEvent.mouseLeave(interest)
-    act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Kept')
-  })
-
-  it('a group open in a period that no longer has it does not take the next Escape', () => {
-    const outer = vi.fn()
-    const onOpenCategory = vi.fn()
-    const { rerender } = renderWithSnapshot(
-      <div onKeyDown={outer}><IncomeFlowCard flows={YEAR} periodName="p" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>, snapshot)
-    fireEvent.click(group(/^Mandatory/))
-    rerender(<div onKeyDown={outer}><IncomeFlowCard flows={same(OVERSPENT)} periodName="p" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>)
-    fireEvent.keyDown(chart()!.querySelector('[data-key="interest"]')!, { key: 'Escape' })
-    expect(outer).toHaveBeenCalledTimes(1)
-  })
-})
-
-describe('IncomeFlowCard: a child tooltip when its group closes', () => {
-  it('hovering a category, then closing its group with Enter, neither crashes nor leaves a tooltip', () => {
-    render()
-    const mandatory = group(/^Mandatory/)
-    mandatory.focus()
-    fireEvent.keyDown(mandatory, { key: 'Enter' })
-    fireEvent.mouseEnter(chart()!.querySelector('[data-key="category:4"]')!)
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Groceries')
-    fireEvent.keyDown(group(/^Mandatory/), { key: 'Enter' })
-    expect(chart()!.querySelector('[data-key="category:4"]')).toBeNull()
-    expect(screen.queryByRole('tooltip')).toBeNull()
+  it.each([
+    ['a missing rate', { extras: [{ month: '2026-01', member: null, noRate: true as const }] }, 'Some amounts have no exchange rate, so the picture is not drawn.'],
+    ['no income and no expenses', month(0, 0), 'Nothing came in during October 2025–September 2026.'],
+  ])('says so instead of a picture: %s', (_, props, text) => {
+    render({ ...month(1000, 400), ...props })
+    expect(screen.getByText(text)).toBeInTheDocument()
+    expect(document.querySelector('.cf-flow__bar')).toBeNull()
   })
 })

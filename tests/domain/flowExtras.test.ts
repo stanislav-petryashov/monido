@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { monthFlowExtras } from '../../src/domain/flowExtras'
 import { round2 } from '../../src/domain/fx'
+import type { CategorisedMonth } from '../../src/domain/spending'
 import type { ScheduleRow } from '../../src/domain/loans'
 import type { LoanRow } from '../../src/domain/loans'
 import type { CashflowRowBase, FlowExtra, MonthChange } from '../../src/domain/types'
@@ -11,9 +12,20 @@ const { snapshot } = await demoFamilyData()
 const YEAR = Array.from({ length: 12 }, (_, i) => `${i < 3 ? 2025 : 2026}-${String(((i + 9) % 12) + 1).padStart(2, '0')}`)
 type Known = Exclude<FlowExtra, { noRate: true }>
 const known = (e: FlowExtra | undefined): Known | null => (e && !('noRate' in e) ? e : null)
-const inYear = () => (snapshot.flowExtras ?? []).filter(e => YEAR.includes(e.month)).map(e => known(e)!)
+const inYear = () => snapshot.flowExtras.filter(e => e.member === null && YEAR.includes(e.month)).map(e => known(e)!)
 const total = (pick: (e: Exclude<FlowExtra, { noRate: true }>) => number) => round2(inYear().reduce((n, e) => n + pick(e), 0))
-const loansTotal = (key: 'payment' | 'principal' | 'interest') => total(e => e.loans.reduce((n, l) => n + l[key], 0))
+const ofFamily = (month: string) => known(snapshot.flowExtras.find(e => e.member === null && e.month === month))!
+
+describe('the flow extras of each person', () => {
+  it('add up to the family’s loans, deposits and split spending of accounts', () => {
+    for (const month of YEAR) {
+      const people = snapshot.flowExtras.filter(e => e.member !== null && e.month === month).map(e => known(e)!)
+      const family = ofFamily(month)
+      for (const key of ['payments', 'principal', 'invested'] as const) expect(round2(people.reduce((n, e) => n + e[key], 0)), `${month} ${key}`).toBe(family[key])
+      for (const key of ['mandatory', 'optional'] as const) expect(round2(people.reduce((n, e) => n + e[key], 0)), `${month} ${key}`).toBeLessThanOrEqual(family[key])
+    }
+  })
+})
 
 describe('the flow extras of the demo year', () => {
   it('cover every month of the year with known rates', () => {
@@ -21,9 +33,9 @@ describe('the flow extras of the demo year', () => {
   })
 
   it('payments 36,777.36, principal 11,084.22, interest 25,693.14, invested 4,200.00', () => {
-    expect(loansTotal('payment')).toBe(36777.36)
-    expect(loansTotal('principal')).toBe(11084.22)
-    expect(loansTotal('interest')).toBe(25693.14)
+    expect(total(e => e.payments)).toBe(36777.36)
+    expect(total(e => e.principal)).toBe(11084.22)
+    expect(total(e => e.payments - e.principal)).toBe(25693.14)
     expect(total(e => e.invested)).toBe(4200)
   })
 
@@ -31,15 +43,12 @@ describe('the flow extras of the demo year', () => {
     for (const change of snapshot.capitalChange ?? []) {
       if (!YEAR.includes(change.month) || !('items' in change)) continue
       const paid = (change as MonthChange).items.debtPaid ?? []
-      const extra = known(snapshot.flowExtras?.find(e => e.month === change.month))!
-      for (const l of extra.loans) expect(l.principal, `${change.month} ${l.name}`).toBe(paid.find(p => p.name === l.name)?.amount ?? 0)
+      expect(ofFamily(change.month).principal, change.month).toBe(round2(paid.reduce((n, p) => n + p.amount, 0)))
     }
   })
 
   it('February 2026 has principal 929 and no trace of the 7,500 early repayment', () => {
-    const feb = known(snapshot.flowExtras?.find(e => e.month === '2026-02'))!
-    expect(round2(feb.loans.reduce((n, l) => n + l.principal, 0))).toBe(929)
-    expect(feb.loans.every(l => round2(l.principal + l.interest) === l.payment)).toBe(true)
+    expect(ofFamily('2026-02').principal).toBe(929)
   })
 })
 
@@ -51,24 +60,24 @@ const pay = (month: string, name: string, expenseBase: number | null): CashflowR
   ({ month, bank: name, member: 'Robin', currency: 'USD', loan: true, active: 0, passive: 0, expense: expenseBase ?? 0, activeBase: 0, passiveBase: 0, expenseBase })
 // rates are units of a currency per US dollar
 const rates = (eur: number | null) => (): Record<string, number> => (eur === null ? { USD: 1 } : { USD: 1, EUR: eur })
-const base = { schedules: new Map([['Home', [sched('2026-05-15', 300.004), sched('2026-05-20', 0.003), sched('2026-06-15', 301)]], ['Car', [sched('2026-05-10', 900)]]]), loans: [loan('Home', 'USD'), loan('Car', 'EUR', '2026-05-03'), loan('Old', 'USD')], transfers: [], base: 'USD' }
+const base = { spending: [], schedules: new Map([['Home', [sched('2026-05-15', 300.004), sched('2026-05-20', 0.003), sched('2026-06-15', 301)]], ['Car', [sched('2026-05-10', 900)]]]), loans: [loan('Home', 'USD'), loan('Car', 'EUR', '2026-05-03'), loan('Old', 'USD')], transfers: [], base: 'USD' }
 
 describe('monthFlowExtras', () => {
   it('rounds a loan’s principal once per month', () => {
     const [may] = monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [pay('2026-05', 'Home', 1000)], rateAt: rates(1.1) })
-    expect(may).toEqual({ month: '2026-05', loans: [{ name: 'Home', payment: 1000, principal: 300.01, interest: 699.99 }], invested: 0, newLoans: ['Car'] })
+    expect(may).toEqual({ month: '2026-05', member: null, payments: 1000, principal: 300.01, invested: 0, mandatory: 0, optional: 0, newLoans: ['Car'] })
   })
 
   it('principal never exceeds the recorded payment, interest never negative', () => {
     const [may] = monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [pay('2026-05', 'Car', 500)], rateAt: rates(1.1) })
-    expect(known(may)!.loans).toEqual([{ name: 'Car', payment: 500, principal: 500, interest: 0 }])
+    expect(known(may)).toMatchObject({ payments: 500, principal: 500 })
   })
 
   it('a month without loan rows has no loans; a payment without its schedule row in the month stays out (it lands in Not split)', () => {
     const [jun, jul] = monthFlowExtras({ ...base, months: ['2026-06', '2026-07'], cashflow: [pay('2026-07', 'Old', 120), pay('2026-07', 'Home', 300)], rateAt: rates(1.1) })
-    expect(known(jun)!.loans).toEqual([])
+    expect(known(jun)!.payments).toBe(0)
     // Old has no schedule at all; Home's schedule has no row in July (paid late, or after its end)
-    expect(known(jul)!.loans).toEqual([])
+    expect(known(jul)!.payments).toBe(0)
   })
 
   it('deposits into investment accounts count, withdrawals subtract', () => {
@@ -82,11 +91,34 @@ describe('monthFlowExtras', () => {
 
   it('a missing rate makes the month noRate', () => {
     const noEur = monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [pay('2026-05', 'Car', 500)], rateAt: rates(null) })
-    expect(noEur).toEqual([{ month: '2026-05', noRate: true }])
+    expect(noEur).toEqual([{ month: '2026-05', member: null, noRate: true }])
     const unknownPayment = monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [pay('2026-05', 'Home', null)], rateAt: rates(1.1) })
-    expect(unknownPayment).toEqual([{ month: '2026-05', noRate: true }])
+    expect(unknownPayment).toEqual([{ month: '2026-05', member: null, noRate: true }])
     const transfers = [{ date: '2026-06-03', name: 'Broker', member: 'Robin', amount: 1000, currency: 'EUR' }]
-    expect(monthFlowExtras({ ...base, transfers, months: ['2026-06'], cashflow: [], rateAt: rates(null) })).toEqual([{ month: '2026-06', noRate: true }])
+    expect(monthFlowExtras({ ...base, transfers, months: ['2026-06'], cashflow: [], rateAt: rates(null) })).toEqual([{ month: '2026-06', member: null, noRate: true }])
+  })
+})
+
+describe('monthFlowExtras: the spending groups', () => {
+  const spent = (amounts: number[]): CategorisedMonth[] => [{
+    month: '2026-05', totalBase: 1000, allocatedBase: 0, unallocatedBase: 0, coveragePct: 0,
+    categories: amounts.map((amountBase, i) => ({ categoryId: i, name: `C${i}`, kind: i === 0 ? 'mandatory' : 'optional', flow: 'expense', oneOff: false, amountBase })),
+  }]
+  const may = (amounts: number[]) => known(monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [{ ...pay('2026-05', 'Bank', 1000), loan: undefined }], spending: spent(amounts), rateAt: rates(1.1) })[0])!
+
+  it('adds up the mandatory and the optional categories', () => {
+    expect(may([600, 100, 50])).toMatchObject({ mandatory: 600, optional: 150 })
+  })
+
+  it('forgives half a cent of rounding a line, and no more', () => {
+    expect(may(Array.from({ length: 10 }, () => 100.005)).linesExceed).toBeUndefined()
+    expect(may(Array.from({ length: 10 }, () => 100.03)).linesExceed).toBe(true)
+  })
+
+  it('a loan with a category line of its own is not counted twice', () => {
+    const loanLine: CategorisedMonth[] = [{ ...spent([])[0]!, categories: [{ categoryId: 1, name: 'Loan', kind: 'loan_payment', flow: 'expense', oneOff: false, amountBase: 400 }] }]
+    const [m] = monthFlowExtras({ ...base, months: ['2026-05'], cashflow: [pay('2026-05', 'Home', 400)], spending: loanLine, rateAt: rates(1.1) })
+    expect(known(m)!.linesExceed).toBeUndefined()
   })
 })
 
@@ -95,7 +127,7 @@ describe('monthFlowExtras and capitalChange agree on a foreign loan', () => {
     // 100.002 + 100.002 EUR = 200.004, rounded 200.00, at 2 USD a euro: 400.00 (the unrounded sum would give 400.01)
     const schedules = new Map([['Flat', [sched('2026-05-10', 100.002), sched('2026-05-20', 100.002)]]])
     const [may] = monthFlowExtras({ ...base, schedules, loans: [loan('Flat', 'EUR')], months: ['2026-05'], cashflow: [pay('2026-05', 'Flat', 1000)], rateAt: rates(0.5) })
-    expect(known(may)!.loans[0]).toMatchObject({ principal: 400, interest: 600 })
+    expect(known(may)).toMatchObject({ payments: 1000, principal: 400 })
   })
 })
 
@@ -106,7 +138,7 @@ describe('monthFlowExtras at the flows’ rate', () => {
   it('a foreign loan’s principal is converted at its payment’s rate: a rate move is not interest', () => {
     const schedules = new Map([['Flat', [sched('2026-05-15', 100)]]])
     const [may] = monthFlowExtras({ ...base, schedules, loans: [loan('Flat', 'EUR')], months: ['2026-05'], cashflow: [pay('2026-05', 'Flat', 100)], rateAt: moving })
-    expect(known(may)!.loans[0]).toMatchObject({ payment: 100, principal: 100, interest: 0 })
+    expect(known(may)).toMatchObject({ payments: 100, principal: 100 })
   })
 
   it('a deposit into a foreign investment account is converted at the flows’ rate too', () => {

@@ -22,12 +22,11 @@ for (const route of ROUTES) {
   })
 }
 
-test('Income and expenses for a year shows where the income went, and a group opens its categories', async ({ page }) => {
+test('Income and expenses for a year shows where the income went, for the family and one person', async ({ page }) => {
   await page.goto('/cashflow?p=year')
   await expectPageShown(page)
   const card = page.getByRole('region', { name: 'Where the income went' })
-  const group = card.getByRole('button', { name: /Opens its categories\.$/ }).first()
-  await expect(group).toHaveAttribute('aria-expanded', 'false')
-  await group.click()
-  await expect(group).toHaveAttribute('aria-expanded', 'true')
+  const family = await card.locator('.cf-flow__finding').textContent()
+  await card.getByRole('button', { name: 'Whole family' }).locator('~ button').first().click()
+  await expect(card.locator('.cf-flow__finding')).not.toHaveText(family!)
 })

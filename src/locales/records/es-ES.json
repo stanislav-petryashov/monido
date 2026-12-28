@@ -514,25 +514,7 @@
         "earlier": "Amortizado con antelación",
         "scheduledUntil": "el cuadro llegaba hasta el {{date}}",
         "progress": "Amortizado {{repaid}} de {{principal}}",
-        "progressLabel": "{{share}} del préstamo amortizado",
-        "effect_one": "Amortizaciones anticipadas de {{total}}, {{count}} en total, redujeron el plazo en {{months}} y los intereses en {{interest}}.",
-        "effect_many": "Amortizaciones anticipadas de {{total}}, {{count}} en total, redujeron el plazo en {{months}} y los intereses en {{interest}}.",
-        "effect_other": "Amortizaciones anticipadas de {{total}}, {{count}} en total, redujeron el plazo en {{months}} y los intereses en {{interest}}.",
-        "months_one": "{{count}} mes",
-        "months_many": "{{count}} meses",
-        "months_other": "{{count}} meses",
-        "without": "Sin ellas, la última cuota sería el {{date}}."
-      },
-      "chart": {
-        "title": "Saldo",
-        "meta": "desde la concesión hasta la última cuota, {{currency}}",
-        "label": "{{name}}: el saldo según el cuadro, desde la concesión hasta la última cuota",
-        "today": "hoy",
-        "keyBalance": "saldo según el cuadro",
-        "keyAhead": "pendiente",
-        "keyEarly": "amortización anticipada",
-        "keyWithout": "sin amortizaciones anticipadas: hasta el {{date}}",
-        "keyToday": "hoy, {{date}}"
+        "progressLabel": "{{share}} del préstamo amortizado"
       },
       "form": {
         "renames_one": "El nuevo nombre se aplica también a {{count}} amortización anticipada del préstamo",

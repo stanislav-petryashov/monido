@@ -744,10 +744,7 @@
       "family": {
         "title": "家庭目标与财务稳定性",
         "goals": "家庭目标",
-        "amount": "{{current}} / {{target}}",
-        "deadline": "目标日期为{{target}}。按当前进度，预计在{{projected}}达成。",
-        "reserve": "储备可支付 {{value}} 个月的开支",
-        "payments": "还贷占收入的 {{value}}"
+        "amount": "{{current}} / {{target}}"
       },
       "toMonth": "相比{{month}} {{amount}}",
       "savingsRate": "储蓄率{{rate}}",

@@ -4,7 +4,9 @@ import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
+import { flowMonths, periodFlows, periodMonths } from '../../domain/cashflowPeriod'
 import { monthOf, monthsBetween } from '../../domain/dates'
+import { round2 } from '../../domain/fx'
 import { selectedDeltas } from '../../domain/overviewBlocks'
 import type { FinanceSnapshot } from '../../domain/types'
 import { buildCapitalHistory, capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
@@ -50,6 +52,14 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const money = (amount: number | null) => amount === null ? '—' : fmt(amount)
   const parts = Object.entries(composition.parts).filter(([type, amount]) => type !== 'other' || amount !== 0)
   const { assets, debts } = composition
+  // what was put aside: of the closed month and of the twelve to it, the filter's person alone when one is chosen
+  const flowRows = snapshot.cashflow.rows.filter(r => owner === null || r.member === owner)
+  const closed = snapshot.asOf.closedMonth
+  const flows = closed === null || !flowRows.length ? null : {
+    month: closed, net: flowRows.some(r => r.month === closed) ? periodFlows(flowRows, [closed])?.net ?? null : null, year: periodFlows(flowRows, periodMonths(flowMonths(flowRows), closed, 'year'))?.net ?? null,
+  }
+  const { cash, investments } = composition.parts
+  const savings = cash === null || investments === null ? null : round2(cash + investments)
   const activeMonth = model.selected.find(m => m.month === selected)?.month ?? model.selected.at(-1)?.month ?? null
   // between the first and the last known month of the period: the history may be shorter than the button says
   const known = model.selected.flatMap(m => m.point ?? [])
@@ -82,6 +92,13 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
         <p className="note">{t(key('meaning'))}</p>
         {change !== null && <p className="note">{signed(change, fmt)} {fmtInMonth(month)}</p>}
         {partial.has(month) && <p className="note">{t('pages.overview.netWorthIncomplete')}</p>}
+        <dl className="overview-capital__facts">
+          {flows && <div>
+            <dt>{t(key(flows.net !== null && flows.net < 0 ? 'overspentIn' : 'savedIn'), { inMonth: fmtInMonth(flows.month) })}</dt>
+            <dd><strong>{money(flows.net === null ? null : Math.abs(flows.net))}</strong><small>{t(key('savedYear'), { amount: flows.year === null ? '—' : signed(flows.year, fmt) })}</small></dd>
+          </div>}
+          <div><dt>{t(key('savings'))}</dt><dd><strong>{money(savings)}</strong><small>{t(key('savingsOf'))}</small></dd></div>
+        </dl>
         <dl className="overview-capital__composition">
           <div className="overview-capital__subtotal overview-capital__assets">
             <dt>{t(key('assets'))}</dt>

@@ -13,7 +13,6 @@ import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useConfirm } from '../../lib/notifyState'
 import { localToday } from '../../lib/localToday'
-import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useFamilyCurrency } from '../../lib/familySettings'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
@@ -25,7 +24,7 @@ import { epAmount, epAmountInvalid, epPayload, LOAN_FIELDS, loanAmountInvalid, n
 import { familyTotals, loanItems, withRowid, type LoanItem, type StoredPayment } from './loans/figures'
 import { EarlyPaymentsTable } from './loans/EarlyPaymentsTable'
 import { ScheduleTable } from './loans/ScheduleTable'
-import { BalanceChart } from './loans/view/BalanceChart'
+import { LoanTimeline } from './loans/view/LoanTimeline'
 import { EarlyPaymentEditor } from './loans/view/EarlyPaymentEditor'
 import { focusInvalid } from './ui/focusInvalid'
 import { LoanForm } from './loans/view/LoanForm'
@@ -47,15 +46,14 @@ const PAYMENTS = tableQuery<StoredPayment>('loan_early_payments')
 const WRITES = [LOANS.queryKey, PAYMENTS.queryKey]
 /**
  * The Loans screen: the list of loans with the family total owed today, the payments a month and when they end, beside
- * the chosen loan — its head with «Early payment» and the «···» menu, the KPI strip, progress and the early payments'
- * effect; the balance chart; the early payments with their editor in place; the schedule near today. On a phone
+ * the chosen loan — its head with «Early payment» and the «···» menu, the KPI strip, progress; the term as a bar with what the early payments
+ * cut off it; the early payments with their editor in place; the schedule near today. On a phone
  * (useRecordPane) the list and the loan are two screens. The figures are the domain's (loans.ts) over the rows.
  */
 export function LoansView() {
   const { t } = useTranslation()
   const canEdit = useCan('edit')
   const pane = useRecordPane()
-  const phone = useMedia(PHONE)
   const confirm = useConfirm()
   const { hidden } = usePrivacy()
   const masked = useMoney()
@@ -388,14 +386,15 @@ export function LoansView() {
                     paidOn={currentIdx > 0 ? schedule[currentIdx - 1].date : null}
                     capital={held && capital ? { month: monthOf(capital.date), balance: held.balance } : null}
                     next={currentIdx === -1 ? null : { date: schedule[currentIdx].date, payment: schedule[currentIdx].scheduledPayment, interest: schedule[currentIdx].interest }}
-                    summary={summary} effect={effect} early={{ count: selectedEPs.length, total: effect?.total ?? 0 }} />
+                    summary={summary} effect={effect} />
                 )}
               </>
             )}
           </section>
 
           {scheduleReady && <>
-          <BalanceChart loan={selectedLoan} schedule={schedule} payments={selectedEPs} effect={repaid ? null : effect} today={todayIso} compact={phone} />
+          {schedule.length > 0 && <LoanTimeline currency={selectedLoan.currency} principal={Number(selectedLoan.principal)} owed={repaid ? 0 : owedToday ?? 0} issue={String(selectedLoan.issue_date).slice(0, 10)}
+            today={todayIso} end={repaid ? payoff ?? storedClosed ?? todayIso : payoffDate(schedule) ?? schedule[schedule.length - 1].date} payments={selectedEPs} effect={effect} />}
 
           <EarlyPaymentsTable
             selectedEPs={selectedEPs}

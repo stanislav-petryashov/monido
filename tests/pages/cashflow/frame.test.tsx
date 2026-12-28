@@ -178,49 +178,11 @@ describe('the primary "Split <amount> <month>"', () => {
 
 
 describe('where the income went', () => {
-  it('shows the period’s flow after the period card, and Open history opens the category in the Expenses card', () => {
+  it('shows the period’s flow after the period card', () => {
     window.history.replaceState({}, '', '/cashflow?p=year')
-    const scrolled = vi.fn()
-    Element.prototype.scrollIntoView = scrolled
     renderWithSnapshot(<CashFlow />, snapshot)
     const card = screen.getByRole('region', { name: 'Where the income went' })
     expect(card.previousElementSibling).toHaveAccessibleName('Income and expenses')
-    expect(within(card).getByText(/^Saved \$30,861 and paid off another \$11,084/)).toBeInTheDocument()
-    fireEvent.click(within(card).getByRole('button', { name: /^Optional/ }))
-    fireEvent.click(within(within(card).getByRole('list', { name: 'Optional' })).getAllByRole('button', { name: 'Open history' })[1]!)
-    expect(window.location.search).toBe('?p=year&category=11')
-    expect(document.getElementById('cf-cat-11')).toHaveAttribute('aria-expanded', 'true')
-    expect(scrolled).toHaveBeenCalled()
-  })
-})
-
-describe('Open history twice', () => {
-  it('scrolls each time, also to the category already open', () => {
-    window.history.replaceState({}, '', '/cashflow?p=year')
-    const scrolled = vi.fn()
-    Element.prototype.scrollIntoView = scrolled
-    renderWithSnapshot(<CashFlow />, snapshot)
-    const card = screen.getByRole('region', { name: 'Where the income went' })
-    fireEvent.click(within(card).getByRole('button', { name: /^Optional/ }))
-    const travel = () => within(within(card).getByRole('list', { name: 'Optional' })).getAllByRole('button', { name: 'Open history' })[1]!
-    fireEvent.click(travel())
-    fireEvent.click(travel())
-    expect(scrolled).toHaveBeenCalledTimes(2)
-  })
-})
-
-describe('Open history on a phone', () => {
-  afterEach(() => vi.unstubAllGlobals())
-  it('opens the category on its own screen and brings its heading into view', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('640'), addEventListener: () => {}, removeEventListener: () => {} }))
-    window.history.replaceState({}, '', '/cashflow?p=year')
-    const scrolled = vi.fn()
-    Element.prototype.scrollIntoView = scrolled
-    renderWithSnapshot(<CashFlow />, snapshot)
-    const card = screen.getByRole('region', { name: 'Where the income went' })
-    fireEvent.click(within(card).getByRole('button', { name: /^Optional/ }))
-    fireEvent.click(within(card).getByRole('button', { name: 'Open the history of Travel' }))
-    expect(screen.getByRole('heading', { level: 2, name: 'Travel' })).toBeInTheDocument()
-    expect(scrolled).toHaveBeenCalled()
+    expect(within(card).getByText(/^Out of \$175,050 of income you kept \$41,945/)).toBeInTheDocument()
   })
 })

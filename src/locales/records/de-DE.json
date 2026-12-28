@@ -507,23 +507,7 @@
         "earlier": "Früher getilgt um",
         "scheduledUntil": "der Tilgungsplan lief bis {{date}}",
         "progress": "{{repaid}} von {{principal}} getilgt",
-        "progressLabel": "{{share}} des Kredits getilgt",
-        "effect_one": "Eine Sondertilgung von {{total}} hat die Laufzeit um {{months}} verkürzt und die Zinsen um {{interest}} gesenkt.",
-        "effect_other": "{{count}} Sondertilgungen von insgesamt {{total}} haben die Laufzeit um {{months}} verkürzt und die Zinsen um {{interest}} gesenkt.",
-        "months_one": "{{count}} Monat",
-        "months_other": "{{count}} Monate",
-        "without": "Ohne sie wäre die letzte Rate am {{date}}."
-      },
-      "chart": {
-        "title": "Saldo",
-        "meta": "von der Auszahlung bis zur letzten Rate, {{currency}}",
-        "label": "{{name}}: der Saldo laut Tilgungsplan, von der Auszahlung bis zur letzten Rate",
-        "today": "heute",
-        "keyBalance": "Saldo laut Tilgungsplan",
-        "keyAhead": "künftig",
-        "keyEarly": "Sondertilgung",
-        "keyWithout": "ohne Sondertilgungen: bis {{date}}",
-        "keyToday": "heute, {{date}}"
+        "progressLabel": "{{share}} des Kredits getilgt"
       },
       "form": {
         "renames_one": "Der neue Name gilt auch für die {{count}} Sondertilgung des Kredits",

@@ -55,8 +55,8 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'tall, full', render: () => <ProgressTrack pct={100} label="Car" valueText="100%" size="tall" /> },
   ] },
   { name: 'Ring', use: 'One score in a ring (financial health); not a chart of several values.', kind: 'component', from: ui('Ring.tsx'), owner: 'src/styles/tokens.css', variants: [
-    { label: 'large', render: () => <Ring pct={72} label="Health" center="72" /> },
-    { label: 'small, amber', render: () => <Ring pct={45} size={44} label="Health" amberAt={[5]} /> },
+    { label: 'large', render: () => <Ring pct={72} label="Health" /> },
+    { label: 'small', render: () => <Ring pct={45} size={44} label="Health" /> },
   ] },
   { name: 'SegmentedPills', use: 'A choice of one view among a few (a period); not navigation between pages.', kind: 'component', from: ui('SegmentedPills.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'default', render: () => <PillsSample /> },

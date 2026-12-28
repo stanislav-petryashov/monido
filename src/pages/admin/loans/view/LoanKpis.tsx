@@ -23,19 +23,16 @@ interface LoanKpisProps {
   /** The next installment; null — none left */
   next: { date: string; payment: number; interest: number } | null
   summary: ScheduleSummary
-  /** What the early payments did; null — none */
+  /** What the early payments did, for a repaid loan; null — none */
   effect: EarlyPaymentsEffect | null
-  /** The early payments: how many and their sum */
-  early: { count: number; total: number }
 }
 
 /**
  * The KPI strip under the loan's head — the balance today, the monthly payment with its interest, the last payment with
  * the payments left, the interest still to pay with the total to pay; for a repaid loan the balance 0, the total paid and how
- * much earlier it was repaid — then the share repaid as a violet progress, the early payments' effect in neutral text
- * and the schedule's disclaimer.
+ * much earlier it was repaid — then the share repaid as a violet progress and the schedule's disclaimer.
  */
-export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, repaid, today, paidOn, capital, next, summary, effect, early }: LoanKpisProps) {
+export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, repaid, today, paidOn, capital, next, summary, effect }: LoanKpisProps) {
   const { t } = useTranslation()
   const masked = useMoney()
   const money = (v: number) => masked(v, currency)
@@ -71,12 +68,6 @@ export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, re
         </div>
         <ProgressTrack pct={share} size="tall" label={t('data.loans.kpi.progressLabel', { share: fmtPct(share) })} />
       </div>
-      {effect && !repaid && (
-        <p className="ln-effect">
-          {t('data.loans.kpi.effect', { count: early.count, total: money(early.total), months: t('data.loans.kpi.months', { count: effect.monthsSaved }), interest: money(effect.interestSaved) })}{' '}
-          <span className="ln-effect__mut">{t('data.loans.kpi.without', { date: fmtDayNumeric(effect.lastWithout) })}</span>
-        </p>
-      )}
       <p className="ln-calc">{t('modules.loans.calculatedNote')}</p>
     </>
   )

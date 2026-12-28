@@ -28,7 +28,7 @@ export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarP
     <div className="zones" role="img" aria-label={name}>
       {ORDER.map((z, i) => (
         <div key={z} className="zones__col">
-          <span className="zones__word">{t(`cards.zone.word.${z}`)}</span>
+          <span className="zones__word">{zoneTitle(z)}</span>
           <div className={z === zone ? `zones__seg zones__seg--on zones__seg--${z}` : 'zones__seg'} />
           <span className="zones__label">{labels[i]}</span>
         </div>
