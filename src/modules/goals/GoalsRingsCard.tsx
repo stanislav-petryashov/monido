@@ -1,20 +1,20 @@
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
 import { Ring } from '../../components/ui/Ring'
-import { monthOf } from '../../domain/dates'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
 import { useSnapshot } from '../../lib/useFinanceData'
 
 /** Rings across the card: more goals are on the Goals page */
 const MAX_GOALS = 3
 
-/** The goals module's card on Overview: a ring per goal (the first three, in the snapshot's order), what is saved of the target and the expected date for a delayed goal. */
+/** The goals module's card on Overview: a ring per goal (the first three, in the snapshot's order), what is saved of the target, and how much a month the goals lack. */
 export function GoalsRingsCard() {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const goals = useSnapshot(s => s.goals).data
   if (!goals) return null
+  // what the savings lack to meet every goal in time; null — the savings are unknown
+  const short = goals.plan.surplusBase === null ? null : Math.round(goals.plan.surplusBase)
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
   return (
     <Card className="rings-card">
@@ -28,12 +28,7 @@ export function GoalsRingsCard() {
           </li>
         ))}
       </ul>
-      {goals.plan.allocations.filter(a => a.status === 'at_risk' && a.projectedDate).map(a => (
-        <p className="overview-deadline" key={a.goal.id}>
-          <strong>{a.goal.name}</strong>
-          {t('pages.overview.family.deadline', { target: fmtMonth(monthOf(a.goal.target_date)), projected: fmtMonth(a.projectedDate!) })}
-        </p>
-      ))}
+      {short !== null && short < 0 && <p className="overview-deadline">{t('pages.overview.family.short', { amount: fmt(-short) })}</p>}
     </Card>
   )
 }

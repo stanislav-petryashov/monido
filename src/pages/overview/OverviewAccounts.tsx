@@ -3,16 +3,17 @@ import { useTranslation } from 'react-i18next'
 import { accountKey } from '../../domain/accounts'
 import { assetChanges, currentHoldings } from '../../domain/assetChanges'
 import { monthOf, shiftMonth } from '../../domain/dates'
-import type { FinanceSnapshot } from '../../domain/types'
+import type { FinanceSnapshot, OpenLoan } from '../../domain/types'
 import { capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
+import { Link } from '../../components/ui/Link'
+import { assetRecordPaths } from '../../lib/assetRecords'
 import { useDashboard } from '../../lib/dashboardState'
 import { EntryTable } from '../admin/ui/EntryTable'
-import { fmtMonth, fmtMonthName } from '../../lib/formatters'
+import { fmtDay, fmtMonth, fmtMonthName } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
-import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
+import { holdingHref } from '../../lib/recordLink'
+import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import '../../styles/overview-ledger.css'
-
-const GROUPS = ['accounts', 'loans'] as const
 
 interface LedgerRow {
   name: string
@@ -21,26 +22,12 @@ interface LedgerRow {
   delta: number | null
 }
 
-function ledgerRows(snapshot: FinanceSnapshot): { accounts: LedgerRow[]; loans: LedgerRow[] } {
-  const capital = snapshot.capital
-  if (!capital) return { accounts: [], loans: [] }
-  const previous = snapshot.previousCapital
-  const holdings = assetChanges(snapshot, 'month')?.holdings ?? currentHoldings(capital, snapshot)
-  const accounts = holdings.filter(h => h.kind === 'account').map(h => ({
+function accountRows(snapshot: FinanceSnapshot): LedgerRow[] {
+  if (!snapshot.capital) return []
+  const holdings = assetChanges(snapshot, 'month')?.holdings ?? currentHoldings(snapshot.capital, snapshot)
+  return holdings.filter(h => h.kind === 'account').map(h => ({
     name: h.name, member: h.member, balance: h.valueKnown ? h.valueBase : null, delta: h.changeKnown ? h.change : null,
   }))
-  const now = new Map(capital.loans.map(l => [accountKey(l.name, l.member), l]))
-  const before = new Map(previous?.loans.map(l => [accountKey(l.name, l.member), l]))
-  const loans: LedgerRow[] = []
-  for (const [key, loan] of new Map([...before, ...now])) {
-    // A loan absent from a month's schedule wasn't owed then. An absent month or exchange rate is unknown.
-    const currentLoan = now.get(key), previousLoan = before.get(key)
-    const balance = currentLoan ? currentLoan.balanceBase : 0
-    const start = previousLoan ? previousLoan.balanceBase : previous ? 0 : null
-    if (balance === 0 && (!previousLoan || start === 0)) continue
-    loans.push({ name: loan.name, member: loan.member, balance, delta: balance === null || start === null ? null : balance - start })
-  }
-  return { accounts, loans }
 }
 
 function BalanceTrend({ months, values }: { months: string[]; values: (number | null)[] }) {
@@ -67,32 +54,53 @@ function BalanceTrend({ months, values }: { months: string[]; values: (number | 
   </svg>
 }
 
+/** The loans being repaid: the nearest payment and when each ends. What is owed on each is on the Loans page, a click away */
+function LoanEnds({ loans, owner }: { loans: OpenLoan[]; owner: string | null }) {
+  const { t } = useTranslation()
+  const money = useMoney()
+  const next = loans.flatMap(l => (l.next ? [{ ...l.next, loan: l }] : [])).sort((a, b) => a.date.localeCompare(b.date))[0]
+  const paths = assetRecordPaths()
+  const name = (l: OpenLoan) => {
+    const href = holdingHref(paths, { kind: 'loan', name: l.name, member: l.member })
+    return href ? <Link to={href} className="link-accent">{l.name}</Link> : l.name
+  }
+  if (!loans.length) return <p className="ledger-muted">{t('pages.overview.ledger.noLoans')}</p>
+  return <>
+    {next && <p className="ledger-next">
+      <span className="ledger-muted">{t('pages.overview.ledger.nextPayment')}</span>
+      <strong>{money(next.payment, next.loan.currency)}</strong>
+      <span>{t('pages.overview.ledger.nextOn', { day: fmtDay(next.date), name: next.loan.name })}</span>
+    </p>}
+    <EntryTable label={t('modules.loans.title')} reading><thead><tr>
+      <th scope="col">{t('pages.overview.ledger.name')}</th><th scope="col">{t('pages.overview.ledger.ends')}</th>
+    </tr></thead><tbody>{loans.map(l => <tr key={accountKey(l.name, l.member)}>
+      <th scope="row">{name(l)}{owner === null && l.member && <small>{l.member}</small>}</th>
+      <td className="ledger-amount">{fmtMonth(l.ends)}</td>
+    </tr>)}</tbody></EntryTable>
+  </>
+}
+
 export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: FinanceSnapshot; owner: string | null; preset: CapitalHistoryPreset }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const { hidden } = usePrivacy()
-  const rows = useMemo(() => ledgerRows(snapshot), [snapshot])
+  const rows = useMemo(() => accountRows(snapshot), [snapshot]).filter(r => owner === null || r.member === owner)
   const range = capitalPresetRange(snapshot.history, preset)
   const months: string[] = []
   if (range) for (let m = range.from; m <= range.to; m = shiftMonth(m, 1)) months.push(m)
-  const history = useMemo(() => new Map(snapshot.balanceHistory.map(point => [point.month, {
-    accounts: new Map(point.accounts.map(r => [accountKey(r.name, r.member), r.valueBase])),
-    loans: new Map(point.loans.map(r => [accountKey(r.name, r.member), r.balanceBase])),
-  }])), [snapshot.balanceHistory])
+  const history = useMemo(() => new Map(snapshot.balanceHistory.map(point => [point.month, new Map(point.accounts.map(r => [accountKey(r.name, r.member), r.valueBase]))])), [snapshot.balanceHistory])
   if (!snapshot.capital) return null
   const end = monthOf(snapshot.capital.date)
   return <section className="card card--p overview-ledger" aria-labelledby="overview-ledger-title">
     <h2 className="overview__title" id="overview-ledger-title">{t('pages.overview.ledger.title')}</h2>
-    <div className="overview-ledger__books">{GROUPS.map(group => {
-      const list = rows[group].filter(r => owner === null || r.member === owner)
-      const groupName = t(group === 'accounts' ? 'routes.accounts' : 'modules.loans.title')
-      return <div key={group}><h3>{groupName}</h3>
-        {!list.length ? <p className="ledger-muted">{t(group === 'accounts' ? 'pages.overview.ledger.noAccounts' : 'pages.overview.ledger.noLoans')}</p> :
-          <EntryTable label={groupName} reading><thead><tr>
+    <div className="overview-ledger__books">
+      <div><h3>{t('routes.accounts')}</h3>
+        {!rows.length ? <p className="ledger-muted">{t('pages.overview.ledger.noAccounts')}</p> :
+          <EntryTable label={t('routes.accounts')} reading><thead><tr>
             <th scope="col">{t('pages.overview.ledger.name')}</th><th scope="col">{t(`pages.overview.ledger.over.${preset}`)}</th><th scope="col">{t('pages.overview.ledger.balanceMonth', { month: fmtMonthName(end) })}</th>
-          </tr></thead><tbody>{list.map(r => {
+          </tr></thead><tbody>{rows.map(r => {
             const key = accountKey(r.name, r.member)
-            const values = months.map(m => m === end ? r.balance : history.get(m)?.[group].get(key) ?? null)
+            const values = months.map(m => m === end ? r.balance : history.get(m)?.get(key) ?? null)
             return <tr key={key}>
               <th scope="row">{r.name}{owner === null && <small>{r.member || t('pages.netWorth.noMember')}</small>}</th>
               <td className="ledger-trend"><BalanceTrend months={months} values={values} /></td>
@@ -101,6 +109,7 @@ export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: Financ
               </td></tr>
           })}</tbody></EntryTable>}
       </div>
-    })}</div>
+      <div><h3>{t('modules.loans.title')}</h3><LoanEnds loans={snapshot.openLoans.filter(l => owner === null || l.member === owner)} owner={owner} /></div>
+    </div>
   </section>
 }

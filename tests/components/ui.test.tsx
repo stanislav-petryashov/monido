@@ -148,16 +148,8 @@ describe('Ring', () => {
     expect(second.container.querySelectorAll('.ring__fill')).toHaveLength(5)
   })
 
-  it('marks given segments amber and shows a custom centre', () => {
-    const { container } = render(<Ring pct={100} segments={9} amberAt={[8]} center="8 / 9" label="Stability" />)
-    expect(container.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
-    expect(screen.getByRole('img', { name: 'Stability: 8 / 9' })).toHaveTextContent('8 / 9')
-  })
-
-  it('marks given segments red and sizes the small ring', () => {
-    const { container } = render(<Ring pct={50} segments={4} size={44} redAt={[0]} label="Debt" />)
-    expect(container.querySelectorAll('.ring__fill--red')).toHaveLength(1)
-    expect(container.querySelectorAll('.ring__fill')).toHaveLength(2)
+  it('sizes the small ring', () => {
+    render(<Ring pct={50} segments={4} size={44} label="Debt" />)
     const svg = screen.getByRole('img', { name: 'Debt: 50%' })
     expect(svg).toHaveAttribute('width', '44')
     expect(svg.querySelector('.ring__track')).toHaveAttribute('stroke-width', '6')

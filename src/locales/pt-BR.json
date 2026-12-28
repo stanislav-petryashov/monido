@@ -766,10 +766,7 @@
       "family": {
         "title": "Metas e estabilidade da família",
         "goals": "Metas da família",
-        "amount": "{{current}} de {{target}}",
-        "deadline": "Prazo em {{target}}. No ritmo atual, em {{projected}}.",
-        "reserve": "Reserva de {{value}} meses de despesas",
-        "payments": "{{value}} da renda para parcelas de empréstimos"
+        "amount": "{{current}} de {{target}}"
       },
       "toMonth": "{{amount}} em relação a {{month}}",
       "savingsRate": "taxa de poupança {{rate}}",

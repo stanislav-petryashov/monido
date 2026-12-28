@@ -2,16 +2,12 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MetricKey } from '../../domain/metricCatalog'
 import type { Zone } from '../../domain/types'
-import { Chip } from '../ui/Chip'
 import { Link } from '../ui/Link'
 import { CopyPromptButton } from '../../modules/claude-prompts/CopyPromptButton'
-import type { SemanticColor } from '../ui/types'
-import { zoneTitle } from '../../lib/metricText'
+import { ZONE_COLOR, zoneTitle } from '../../lib/metricText'
 import { StatRow } from './StatRow'
 import { ZoneBar } from './ZoneBar'
 import { DisclosureChevron } from '../ui/DisclosureChevron'
-
-const ZONE_COLOR: Record<Zone, SemanticColor> = { red: 'error', amber: 'warning', green: 'success', excellent: 'success' }
 
 export interface StatusCardProps {
   label: string
@@ -38,12 +34,6 @@ export interface StatusCardProps {
   note?: ReactNode
   /** What the figure counts, where another one could be taken for it; unlike `note` it does not open the card */
   about?: string
-}
-
-/** A health zone as a status chip; without a zone — «No data». The children replace the zone's name. */
-export function ZoneChip({ zone, children }: { zone: Zone | null; children?: ReactNode }) {
-  const { t } = useTranslation()
-  return <Chip color={zone ? ZONE_COLOR[zone] : 'secondary'}>{children ?? (zone ? zoneTitle(zone) : t('common.noData'))}</Chip>
 }
 
 /** A metric's value and assessment stay visible; its explanation opens in place. */

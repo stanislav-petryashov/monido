@@ -158,21 +158,16 @@ button.cc-row:hover { background: var(--primary-8); }
 
 /* The history of what the family added against net worth (CapitalHistory.tsx) */
 .ch-wrap { display: grid; gap: var(--sp-15); margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--rule); }
-.ch-takeaway { margin: 0; max-width: 72ch; font-size: var(--fs-md); line-height: 1.5; }
 .ch-frame { position: relative; }
 .ch { display: block; width: 100%; height: auto; overflow: visible; }
-.ch__grid { stroke: var(--rule); }
+.ch__x { fill: var(--text-3); font-size: var(--fs-meta); }
 .ch__zero { stroke: var(--text-3); }
-.ch__tick, .ch__x { fill: var(--text-3); font-size: var(--fs-meta); }
 .ch__x--now { fill: var(--primary-text); font-weight: 600; }
 .ch__period { fill: var(--primary-8); }
-.ch__gap { fill: var(--chart-6); opacity: .28; }
-.ch__line { fill: none; stroke-width: 2; stroke-linejoin: round; }
-.ch__line--net { stroke: var(--text-1); }
-.ch__line--added { stroke: var(--chart-4); stroke-dasharray: 5 4; }
-.ch__mark { stroke: var(--text-3); stroke-width: 1; }
-.ch__note, .ch__end { fill: var(--text-1); font-size: var(--fs-sm); }
-.ch__end--muted { fill: var(--text-2); }
+.ch__area { fill: var(--chart-6); opacity: .22; }
+.ch__name, .ch__end { fill: var(--text-1); font-size: var(--fs-sm); }
+.ch__name { font-weight: 500; }
+.ch__line { stroke: var(--text-1); fill: none; stroke-width: 2; stroke-linejoin: round; }
 .ch__hit { fill: transparent; cursor: pointer; }
 .ch__hit:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .ch-tip { position: absolute; top: var(--sp-1); min-width: 15rem; padding: var(--sp-15); border-radius: var(--r-control); background: var(--tooltip-bg); color: var(--tooltip-text); box-shadow: var(--shadow-md); font-size: var(--fs-sm); pointer-events: none; transform: translateX(-50%); }
@@ -181,11 +176,6 @@ button.cc-row:hover { background: var(--primary-8); }
 .ch-tip dl, .ch-month dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-2); margin: 0; }
 .ch-tip dd, .ch-month dd { margin: 0; text-align: right; }
 .ch-tip__sum { padding-top: var(--sp-05); border-top: 1px solid currentColor; }
-.ch-key { display: grid; gap: var(--sp-05); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
-.ch-key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1); }
-.ch-key__line { display: block; height: 0; border-top: 2px solid var(--text-1); }
-.ch-key__line--added { border-top: 2px dashed var(--chart-4); }
-.ch-key__area { display: block; height: 10px; border-radius: var(--r-mark); background: var(--chart-6); opacity: .28; }
 .ch-month { display: grid; gap: var(--sp-1); padding-top: var(--sp-15); border-top: 1px solid var(--rule); font-size: var(--fs-sm); }
 .ch-month__nav { display: flex; justify-content: space-between; }
 .ch-month__nav .btn { min-width: 44px; min-height: 44px; }
@@ -197,44 +187,18 @@ button.cc-row:hover { background: var(--primary-8); }
 .cc-milestones__list li + li { margin-top: var(--sp-05); }
 @media (pointer: coarse) { .cf-detail__edit { min-height: 44px; } }
 
-/* "Where the income went": a hand-drawn flow. Saved and its parts teal (--chart-2), the spending groups the kinds' ink greys,
-   the income neutral, what is not split hatched; violet only on the open group and its ribbons (the selected rule) */
-.cf-flow__finding { margin: 0 0 var(--sp-15); color: var(--text-1); font-size: var(--fs-md); }
-.cf-flow__controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1); margin-bottom: var(--sp-15); }
-.cf-flow__plot { position: relative; }
-.cf-flow__svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cf-flow__bar { fill: var(--bar); }
-.cf-flow__rb { fill: var(--bar); opacity: .22; }
-[data-tone="saved"] > .cf-flow__bar, .cf-flow__rb[data-tone="saved"] { fill: var(--chart-2); }
-[data-tone="mandatory"] > .cf-flow__bar, .cf-flow__rb[data-tone="mandatory"] { fill: var(--chart-4); }
-[data-tone="interest"] > .cf-flow__bar, .cf-flow__rb[data-tone="interest"] { fill: var(--chart-5); }
-[data-tone="optional"] > .cf-flow__bar, .cf-flow__rb[data-tone="optional"] { fill: var(--chart-6); }
-.cf-flow__rb[data-tone="notSplit"] { fill: var(--bar); opacity: .14; }
-.cf-flow__node.is-open > .cf-flow__bar, .cf-flow__rb.is-open { fill: var(--primary); }
-.cf-flow__rb.is-open { opacity: .3; }
-.cf-flow__hatch-bg { fill: var(--track); }
-.cf-flow__hatch-ln { fill: var(--bar); }
-.cf-flow__node { cursor: default; outline: none; }
-.cf-flow__node[role="button"] { cursor: pointer; }
-.cf-flow__node:focus-visible > .cf-flow__bar { stroke: var(--primary); stroke-width: 2; }
-.cf-flow__lbl { fill: var(--text-1); font-size: var(--fs-sm); }
-.cf-flow__fig { fill: var(--text-3); font-size: var(--fs-meta); }
-.cf-flow__big { fill: var(--text-1); font-size: var(--fs-xl); font-weight: 400; }
-.cf-flow__lead { fill: none; stroke: var(--text-3); stroke-width: 1; }
-.cf-flow__tip { top: auto; min-width: 14rem; max-width: 18rem; transform: translateX(-50%); z-index: 2; pointer-events: auto; }
-.cf-flow__tip p { margin: var(--sp-05) 0 0; }
-.cf-flow__tip-fig { display: flex; justify-content: space-between; gap: var(--sp-15); }
-.cf-flow__list { list-style: none; margin: var(--sp-15) 0 0; padding: 0; }
-.cf-flow__list .cf-flow__list { margin: 0 0 var(--sp-1) var(--sp-2); }
-.cf-flow__row { display: grid; grid-template-columns: minmax(0, 1fr) auto 4rem minmax(6rem, auto); align-items: center; gap: var(--sp-15); width: 100%; min-height: 36px; padding: var(--sp-05) 0; border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--text-1); font: inherit; font-size: var(--fs-sm); text-align: left; }
-.cf-flow__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cf-flow__share { color: var(--text-3); text-align: right; }
-.cf-flow__history { justify-self: end; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.cf-flow__toggle { cursor: pointer; }
-.cf-flow__item { margin: 0; }
-.cf-flow__sub-hd { margin: var(--sp-3) 0 0; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
-.cf-flow__sub th { padding-left: var(--sp-3); font-weight: 400; }
-@media (max-width: 640px) {
-  .cf-flow__row { grid-template-columns: minmax(0, 1fr) auto 3.5rem; }
-  .cf-flow__history { justify-self: start; text-align: left; }
-}
+/* "Where the income went": one bar of what was kept, in hues, and what was spent, in ink, each part named in a list under it */
+.cf-flow__finding { margin: 0 0 var(--sp-1); color: var(--text-1); font-size: var(--fs-md); }
+.cf-flow__picture { margin-top: var(--sp-2); }
+.cf-flow__braces { display: flex; gap: var(--sp-05); margin-bottom: var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
+.cf-flow__braces > span { flex-basis: 0; min-width: min-content; border-bottom: 1px solid var(--text-3); }
+.cf-flow__bar { height: 24px; border-radius: var(--r-control); }
+.cf-flow__stayed { background: var(--chart-2); }
+.cf-flow__paid { background: var(--chart-7); }
+.cf-flow__invested { background: var(--chart-3); }
+.cf-flow__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); }
+.cf-flow__columns dl { margin: 0; font-size: var(--fs-sm); }
+.cf-flow__columns dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding: var(--sp-1) 0; }
+.cf-flow__columns dl > div + div { border-top: 1px solid var(--rule); }
+.cf-flow__columns dd { margin: 0; white-space: nowrap; }
+.cf-flow__sum { font-weight: 500; }

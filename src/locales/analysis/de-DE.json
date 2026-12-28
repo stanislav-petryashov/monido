@@ -134,72 +134,19 @@
       "findingOverspent": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld.",
       "findingOverspentPaid": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld. Die Kreditraten haben dennoch {{paidDown}} der Schulden getilgt.",
       "node": {
-        "notSplitSource": "Nicht nach Quelle aufgeteilt",
-        "takenFromAccounts": "Aus den Konten entnommen",
-        "takenFromSavings": "Aus Ersparnissen entnommen",
-        "takenFromInvestments": "Aus Anlagen entnommen",
-        "saved": "Gespart",
         "stayed": "Auf den Konten geblieben",
         "paidDown": "Getilgte Schulden",
         "invested": "Investiert",
         "mandatory": "Notwendig",
         "optional": "Freiwillig",
         "interest": "Kreditzinsen",
-        "notSplit": "Nicht nach Kategorie aufgeteilt",
-        "otherMandatory": "Sonstige notwendige",
-        "otherOptional": "Sonstige freiwillige",
-        "shared": "Gemeinsam"
+        "notSplit": "Nicht nach Kategorie aufgeteilt"
       },
-      "meaning": {
-        "source": "Einnahmen, die unter dieser Kategorie erfasst sind.",
-        "person": "Einnahmen, die auf den Konten dieser Person erfasst sind.",
-        "notSplitSource": "Einnahmen, die die Kategorien noch nicht abdecken.",
-        "takenFromAccounts": "In Anlagen floss mehr, als im Zeitraum übrig blieb: Die Differenz stammte aus den Konten.",
-        "takenFromSavings": "Die Ausgaben lagen über den Einnahmen: Die Differenz stammte aus dem Geld der Familie.",
-        "takenFromInvestments": "Von den Anlagekonten wurde mehr abgehoben als eingezahlt.",
-        "saved": "Was die Familie behalten hat: was auf den Konten blieb, die gezahlte Tilgung und was in Anlagen floss.",
-        "stayed": "Einnahmen abzüglich Ausgaben, ohne das, was in Anlagen floss.",
-        "paidDown": "Der Tilgungsanteil der Kreditraten: Um diesen Betrag sind die Schulden gesunken.",
-        "invested": "Einzahlungen auf Anlagekonten abzüglich Abhebungen.",
-        "mandatory": "Ausgaben für die notwendigen Kategorien.",
-        "optional": "Ausgaben für die freiwilligen Kategorien.",
-        "interest": "Die Kreditraten abzüglich der Tilgung: die Kosten der Kredite.",
-        "loan": "Die für diesen Kredit gezahlten Zinsen.",
-        "category": "Ausgaben in dieser Kategorie.",
-        "other": "Die kleinen Kategorien dieser Gruppe zusammen.",
-        "notSplit": "Die Ausgaben sind noch nicht nach Kategorien aufgeschlüsselt."
-      },
-      "share": "{{share}} der Einnahmen",
-      "shareIn": "{{share}} aller Eingänge",
-      "label": "{{name}}: {{amount}}, {{share}}",
-      "group": "{{name}}: {{amount}}, {{share}}. Öffnet die entsprechenden Kategorien.",
       "newLoans": "In diesem Zeitraum abgeschlossene Kredite: {{names}}.",
-      "openHistory": "Verlauf öffnen",
-      "openHistoryOf": "Verlauf von {{name}} öffnen",
       "noRate": "Für einige Beträge liegt kein Wechselkurs vor, daher wird das Diagramm nicht gezeichnet.",
       "negativeIncome": "Einige Einnahmen in diesem Zeitraum sind negativ, daher wird das Diagramm nicht gezeichnet.",
       "linesExceed": "Für {{month}} ergeben die Kategorien zusammen mehr als die Beträge des Monats, deshalb ginge das Diagramm nicht auf.",
       "linesExceedFix": "Aufteilung von {{month}} korrigieren",
-      "side": {
-        "label": "Linke Seite",
-        "source": "Nach Quelle",
-        "person": "Nach Person"
-      },
-      "view": {
-        "label": "Ansicht",
-        "chart": "Diagramm",
-        "table": "Tabelle"
-      },
-      "opened": "{{name}} aufgeklappt",
-      "closed": "{{name}} zugeklappt",
-      "chart": "Wohin die Einnahmen flossen: links, woher sie kamen, rechts, wohin sie flossen",
-      "table": {
-        "where": "Wo",
-        "amount": "Betrag",
-        "share": "Anteil"
-      },
-      "cameIn": "Eingegangen",
-      "wentTo": "Verwendet für",
       "empty": "In {{period}} ist nichts eingegangen."
     }
   },
@@ -292,19 +239,13 @@
       "since": "kumulativ seit {{date}}",
       "month": "Monat",
       "netWorth": "Nettovermögen",
-      "netEnd": "Nettovermögen {{amount}}",
-      "addedEnd": "Sie haben {{amount}} hinzugefügt",
       "largest": "Größter Unterschied: {{amount}}, {{month}}",
       "columnGap": "{{month}} kann nicht aufgeteilt werden",
       "grew": "Das Nettovermögen hat sich um",
       "alone": "Nur {{month}}",
       "show": "Zeige {{month}} in der Bridge an",
       "previous": "Vormonat",
-      "next": "Nächsten Monat",
-      "netEndWithout": "Nettovermögen {{amount}} ohne {{months}}"
-    },
-    "takeaway": {
-      "balancesOnly": "Es wird nur das Nettovermögen dargestellt: Was Sie hinzugefügt haben, wird angezeigt, sobald Sie Einnahmen und Ausgaben erfassen."
+      "next": "Nächsten Monat"
     },
     "milestones": {
       "title": "Meilensteine",

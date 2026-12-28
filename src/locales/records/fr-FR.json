@@ -514,25 +514,7 @@
         "earlier": "Remboursé en avance de",
         "scheduledUntil": "l’échéancier allait jusqu’au {{date}}",
         "progress": "Remboursé {{repaid}} sur {{principal}}",
-        "progressLabel": "{{share}} du crédit remboursé",
-        "effect_one": "Les remboursements anticipés de {{total}}, au nombre de {{count}}, ont réduit la durée de {{months}} et les intérêts de {{interest}}.",
-        "effect_many": "Les remboursements anticipés de {{total}}, au nombre de {{count}}, ont réduit la durée de {{months}} et les intérêts de {{interest}}.",
-        "effect_other": "Les remboursements anticipés de {{total}}, au nombre de {{count}}, ont réduit la durée de {{months}} et les intérêts de {{interest}}.",
-        "months_one": "{{count}} mois",
-        "months_many": "{{count}} mois",
-        "months_other": "{{count}} mois",
-        "without": "Sans eux, la dernière échéance serait le {{date}}."
-      },
-      "chart": {
-        "title": "Solde",
-        "meta": "de l’octroi à la dernière échéance, {{currency}}",
-        "label": "{{name}} : le solde selon l’échéancier, de l’octroi à la dernière échéance",
-        "today": "aujourd’hui",
-        "keyBalance": "solde selon l’échéancier",
-        "keyAhead": "à venir",
-        "keyEarly": "remboursement anticipé",
-        "keyWithout": "sans remboursements anticipés : jusqu’au {{date}}",
-        "keyToday": "aujourd’hui, {{date}}"
+        "progressLabel": "{{share}} du crédit remboursé"
       },
       "form": {
         "renames_one": "Le nouveau nom s’applique aussi au {{count}} remboursement anticipé du crédit",

@@ -536,27 +536,7 @@
         "earlier": "Погашен раньше на",
         "scheduledUntil": "по графику был до {{date}}",
         "progress": "Погашено {{repaid}} из {{principal}}",
-        "progressLabel": "Погашено {{share}} суммы кредита",
-        "effect_one": "Досрочные платежи ({{total}} за {{count}} раз) сократили срок на {{months}} и проценты на {{interest}}.",
-        "effect_few": "Досрочные платежи ({{total}} за {{count}} раза) сократили срок на {{months}} и проценты на {{interest}}.",
-        "effect_many": "Досрочные платежи ({{total}} за {{count}} раз) сократили срок на {{months}} и проценты на {{interest}}.",
-        "effect_other": "Досрочные платежи ({{total}} за {{count}} раза) сократили срок на {{months}} и проценты на {{interest}}.",
-        "months_one": "{{count}} месяц",
-        "months_few": "{{count}} месяца",
-        "months_many": "{{count}} месяцев",
-        "months_other": "{{count}} месяца",
-        "without": "Без них последний платёж был бы {{date}}."
-      },
-      "chart": {
-        "title": "Остаток долга",
-        "meta": "с выдачи до последнего платежа, {{currency}}",
-        "label": "{{name}}: остаток долга по графику, с выдачи до последнего платежа",
-        "today": "сегодня",
-        "keyBalance": "остаток по графику",
-        "keyAhead": "впереди",
-        "keyEarly": "досрочный платёж",
-        "keyWithout": "без досрочных: до {{date}}",
-        "keyToday": "сегодня, {{date}}"
+        "progressLabel": "Погашено {{share}} суммы кредита"
       },
       "form": {
         "renames_one": "Новое имя получит и {{count}} досрочный платёж кредита",
@@ -576,6 +556,24 @@
         "ends": "Когда закончатся",
         "endsNext": "с {{month}} останется {{payment}} в месяц",
         "endsLabel": "Сроки кредитов: от выдачи до последнего платежа"
+      },
+      "term": {
+        "title": "Срок кредита",
+        "meta": "с выдачи до последнего платежа",
+        "issued": "выдан",
+        "today": "сегодня",
+        "last": "последний платёж",
+        "repaid": "погашен",
+        "without": "без досрочных",
+        "passed": "Платили {{span}}",
+        "left": "Осталось {{span}}",
+        "ofDebt": "{{amount}} долга",
+        "cut": "Досрочные платежи убрали {{span}}",
+        "ofInterest": "−{{amount}} процентов",
+        "early_one": "{{count}} досрочный платёж",
+        "early_few": "{{count}} досрочных платежа",
+        "early_many": "{{count}} досрочных платежей",
+        "early_other": "{{count}} досрочного платежа"
       }
     },
     "close": {

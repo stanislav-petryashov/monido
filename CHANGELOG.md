@@ -31,8 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings → Data explains the copy, the import of past months and the step-by-step setup in plain words.
 - Reminders: recipients appear once the Telegram bot is connected.
 - The Advisor page shows no exchange rate or currency switch, as it holds no amounts.
-- "What changed our net worth" on Income and expenses is a closed row with the change in its title. The chart opens by a link inside, and one sentence over it says what you saved, what prices and rates did and what the records do not explain. Before, it could say that markets and rates kept net worth up when they did not.
-- "Where the income went" says in one sentence what was saved, how much debt was paid off and what both make together.
+- "What changed our net worth" on Income and expenses is a closed row with the change in its title. Its history opens by a link inside and is two charts: what you saved and paid off yourselves, and what prices and exchange rates did.
+- "Where the income went" is one bar: what you kept (on accounts, in paid-off debt, in investments) and what you spent, with the figures under it. Choose the whole family or one person. The chart by source and its table are gone; the sources and categories are in the cards below.
+- Financial health on Overview answers three questions: is there a reserve, do debts weigh on you, is the money growing. The scale of each metric uses the same words: critical, needs work, good, excellent.
+- Overview shows what you put aside in the last closed month and over 12 months, and your savings: accounts, cash and investments.
+- Overview names the nearest loan payment and the month each loan ends instead of a table of loan balances, and says what the goals lack a month in one line.
+- A loan's page shows its term as one bar: paid, left, and what early payments cut off, with the interest they saved.
 - "Split by category" is the one name for filing income and expenses under categories. Before, the screens said "break down", "allocate" and "split".
 - Goals: the list says "on time" or "not on time", and what the late goals lack a month is said once. The menu says how many goals are not on time, and the table "How the goals share" fits its card.
 - Goals, Categories and Income and expenses show whole amounts, and rows that would read 0 are left out of "What changed our net worth".

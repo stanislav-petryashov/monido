@@ -185,10 +185,17 @@ export interface Milestone {
 }
 /** A net-worth mark passed for the first time without the family carrying it: a recap fact, not a milestone */
 export interface MarkCrossing { month: string; level: number; currency: string }
-/** A month's loans (the recorded payment, its scheduled principal and the interest), net investment deposits and the loans opened, in the base currency; or a missing rate */
+/**
+ * A month of one member's flows, or the family's (`member` null), beyond the cash flow, in the base currency: the loan
+ * payments whose split is known and the scheduled principal in them, the net investment deposits, the spending by group,
+ * the loans opened; or a missing rate. `linesExceed`: the categories add up to more than the month's expenses
+ */
 export type FlowExtra =
-  | { month: string; loans: { name: string; payment: number; principal: number; interest: number }[]; invested: number; newLoans: string[] }
-  | { month: string; noRate: true }
+  | { month: string; member: string | null; payments: number; principal: number; invested: number; mandatory: number; optional: number; newLoans: string[]; linesExceed?: true }
+  | { month: string; member: string | null; noRate: true }
+
+/** A loan not repaid by the snapshot's day: its next payment in its own currency and the day of the last one */
+export interface OpenLoan { name: string; member: string; currency: string; next: { date: string; payment: number } | null; ends: string }
 /** A cause of a month's net-worth change (src/domain/capitalChange.ts) */
 export type ChangeRowKey = 'saved' | 'accounts' | 'debtPaid' | 'earlyInterest' | 'investments' | 'fx' | 'property' | 'moves' | 'unexplained'
 /** One holding's part of a row, in the base currency; `native` — the own-currency amount the part is computed from */
@@ -311,6 +318,8 @@ export interface FinanceSnapshot {
   asOf: { capitalDate: string | null; closedMonth: string | null; openMonths: string[]; /** The snapshot's day ('YYYY-MM-DD', UTC): the goals plan's today */ today: string }
   /** The base currency's rate (units per 1 USD) on the snapshot's day; null when the base is USD or has no rate */
   rates: { date: string; perUsd: number } | null
+  /** The loans still being repaid on the snapshot's day, the one ending first first */
+  openLoans: OpenLoan[]
   capital: (CapitalSnapshot & { monthDelta: number | null; yoyDelta: number | null }) | null
   /** Previous adjacent capital observation, for record-by-record changes. No inferred causes. */
   previousCapital: CapitalSnapshot | null
@@ -332,7 +341,7 @@ export interface FinanceSnapshot {
   analysisMonths: { month: string; capital: boolean; cashflow: boolean }[]
   /** Every closed month's net-worth change by cause, oldest first (src/domain/capitalChange.ts) */
   capitalChange: (MonthChange | MonthChangeGap)[]
-  /** Every closed month with cash flow: what its income-flow picture needs beyond the flows (src/domain/flowExtras.ts) */
+  /** Every closed month with cash flow, for the family and, with several people, for each: what "Where the income went" needs beyond the flows (src/domain/flowExtras.ts) */
   flowExtras: FlowExtra[]
   /** The emergency fund in months of the 12-month average expense, each closed month (the health list's rule) */
   fundHistory: { month: string; months: number | null }[]

@@ -991,8 +991,6 @@ summary:focus-visible {
 .ring { display: block; flex-shrink: 0; }
 .ring__track { stroke: var(--track); }
 .ring__fill { stroke: var(--primary); }
-.ring__fill--amber { stroke: var(--warning); }
-.ring__fill--red { stroke: var(--error); }
 .ring__center { fill: var(--text-1); font-weight: 400; font-variant-numeric: tabular-nums; }
 .ring--104 .ring__center { font-size: 22px; }
 .ring--44 .ring__center { font-size: 16px; }

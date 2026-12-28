@@ -23,26 +23,20 @@ function year(): (MonthChange | MonthChangeGap)[] {
 }
 const window12 = YEAR.map(([m]) => m)
 const money = (v: number) => `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US')}`
-const compactMoney = (v: number) => `${v / 1000}K`
-const show = (o: { all?: (MonthChange | MonthChangeGap)[]; compact?: boolean; band?: boolean; fmt?: (v: number) => string; fmtCompact?: (v: number) => string } = {}) => {
+const show = (o: { all?: (MonthChange | MonthChangeGap)[]; compact?: boolean; band?: boolean; fmt?: (v: number) => string } = {}) => {
   const onPick = vi.fn()
   renderWithSnapshot(<CapitalHistory history={changeHistory(o.all ?? year(), window12)} period={['2026-03']} onPick={onPick}
-    fmt={o.fmt ?? money} fmtCompact={o.fmtCompact ?? compactMoney} compact={o.compact ?? false} band={o.band ?? true} />)
+    fmt={o.fmt ?? money} compact={o.compact ?? false} band={o.band ?? true} />)
   return onPick
 }
 
 describe('CapitalHistory', () => {
-  it('labels both lines and the difference at the end', () => {
+  it('draws what you added and what prices did as two charts, each with its total', () => {
     show()
-    expect(screen.getByText('You saved yourselves +$1,277,000')).toBeInTheDocument()
-    expect(screen.getByText('Net worth +$1,146,000')).toBeInTheDocument()
-    expect(screen.getByText('Prices, rates and unexplained −$131,000')).toBeInTheDocument()
-  })
-
-  it('says the takeaway and marks the largest difference', () => {
-    show()
-    expect(screen.getByText('Over 1 year you saved $1,277,000. On top of that, exchange rates took away $90,000 in all. The records do not explain another −$41,000.')).toBeInTheDocument()
+    const labels = [...document.querySelectorAll('.ch__name, .ch__end')].map(n => n.textContent)
+    expect(labels).toEqual(['You: saved and paid off debt', '+$1,277,000', 'Prices and exchange rates', '−$131,000'])
     expect(screen.getByText('largest difference: +$257,000, January 2026')).toBeInTheDocument()
+    expect(screen.getByText(/^The lower chart is enlarged/)).toBeInTheDocument()
   })
 
   it('names each month button from its figures and picks it', () => {
@@ -69,7 +63,7 @@ describe('CapitalHistory', () => {
   })
 
   it('masks every amount in privacy mode', () => {
-    show({ fmt: () => '•••', fmtCompact: () => '•••' })
+    show({ fmt: () => '•••' })
     const texts = [...document.querySelectorAll('.ch text, table.sr-only td')].map(n => n.textContent ?? '')
     expect(texts.some(t => /\$|\d{3}/.test(t.replace(/\d{4}/g, '')))).toBe(false)
     expect(screen.getByRole('button', { name: /^October 2025/ }).getAttribute('aria-label')).not.toMatch(/\$/)
@@ -79,17 +73,22 @@ describe('CapitalHistory', () => {
     const all = year()
     all[4] = { month: '2025-08', reason: 'no_rate' }
     show({ all })
-    const d = document.querySelector('.ch__line--net')!.getAttribute('d')!
+    const d = document.querySelector('.ch__line--own')!.getAttribute('d')!
     expect(d.match(/M/g)).toHaveLength(2)
   })
 
-  it('labels the ends at the latest point, even when its month has no flows', () => {
+  it('totals the latest month with flows', () => {
     const all = year()
     const last = all[11] as MonthChange
     all[11] = { ...last, form: 'balances', rows: { accounts: last.end - last.start, debtPaid: 0, fx: 0, property: 0 } }
     show({ all })
-    expect(screen.getByText('Net worth +$1,146,000')).toBeInTheDocument()
-    expect(screen.queryByText(/^You saved yourselves \+/)).toBeNull()
+    expect(document.querySelector('.ch__end')).toHaveTextContent('+$1,170,000')
+  })
+
+  it('draws no chart without income and expenses, and says when it will', () => {
+    show({ all: year().map(m => ({ ...m, form: 'balances', rows: { accounts: 1, debtPaid: 0, fx: 0, property: 0 } }) as MonthChange) })
+    expect(document.querySelector('svg.ch')).toBeNull()
+    expect(screen.getByText('What you added yourselves shows once you track income and expenses.')).toBeInTheDocument()
   })
 
   it('a month browsed on a phone gives way when it leaves the window', () => {
@@ -99,7 +98,7 @@ describe('CapitalHistory', () => {
       return <>
         <button type="button" onClick={() => setLate(false)}>Move to December 2025</button>
         <CapitalHistory history={late ? changeHistory(year(), window12) : changeHistory(year().slice(0, 9), window12.slice(0, 9))}
-          period={late ? ['2026-03'] : ['2025-12']} onPick={() => {}} fmt={money} fmtCompact={compactMoney} compact />
+          period={late ? ['2026-03'] : ['2025-12']} onPick={() => {}} fmt={money} compact />
       </>
     }
     renderWithSnapshot(<Page />)
@@ -109,11 +108,11 @@ describe('CapitalHistory', () => {
     expect(document.querySelector('.ch-month')?.textContent).toContain('December 2025')
   })
 
-  it('says which months the net-worth line leaves out', () => {
+  it('says which months the charts leave out', () => {
     const all = year()
     all[4] = { month: '2025-08', reason: 'no_rate' }
     show({ all })
-    expect(screen.getByText(/^Net worth \+\$[\d,]+ without Aug$/)).toBeInTheDocument()
+    expect(screen.getByText('August 2025: cannot be broken down')).toBeInTheDocument()
   })
 
   it('draws no period band for a year', () => {

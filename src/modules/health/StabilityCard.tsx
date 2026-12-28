@@ -1,29 +1,36 @@
 import { useTranslation } from 'react-i18next'
+import { ZoneChip } from '../../components/cards/ZoneChip'
 import { Card } from '../../components/ui/Card'
-import { Chip } from '../../components/ui/Chip'
-import { Ring } from '../../components/ui/Ring'
-import type { SemanticColor } from '../../components/ui/types'
-import type { Zone } from '../../domain/types'
-import { fmtNum, fmtPct } from '../../lib/formatters'
+import { Link } from '../../components/ui/Link'
+import type { HealthKey, HealthReport, Zone } from '../../domain/types'
+import { fmtMonths, fmtNum, fmtPct } from '../../lib/formatters'
 import { useHealthScore } from '../../lib/useFinanceData'
-import { zoneCount } from './zoneCount'
 
 const WORST_FIRST: readonly Zone[] = ['red', 'amber', 'green', 'excellent']
 
-const ZONE_TONE: Record<Zone, SemanticColor> = { excellent: 'success', green: 'success', amber: 'warning', red: 'error' }
+/** The stability metrics as the questions a family asks; each metric answers one */
+const QUESTIONS = [
+  { key: 'reserve', metrics: ['emergency_months'] },
+  { key: 'debts', metrics: ['debt_payment_ratio', 'debt_to_asset', 'avg_debt_rate', 'consumer_debt_months'] },
+  { key: 'growth', metrics: ['savings_rate', 'real_growth_yoy'] },
+] as const satisfies readonly { key: string; metrics: readonly HealthKey[] }[]
+
+const known = (health: HealthReport, keys: readonly HealthKey[]) => keys.flatMap(key => {
+  const metric = health.metrics[key]
+  return metric?.zone && metric.value !== null ? [{ key, zone: metric.zone, value: metric.value }] : []
+})
 
 /**
- * The health module's card on Overview, in the goals card's rhythm: a ring with an arc per stability metric (amber and red
- * where it is) and how many are in a good zone at its centre and in words under it, the metrics of the worst zone by name, then a chip per metric
- * toned by its zone.
+ * The health module's card on Overview: three questions (is there a reserve, do the debts weigh, does the money grow), each
+ * with the worst zone of its metrics and their figures in words; the reserve in months is its large figure. A question
+ * without data says so; the link leads to every metric.
  */
 export function StabilityCard() {
   const { t } = useTranslation()
   const health = useHealthScore().data
   const title = t('modules.health.route')
-  const count = health && zoneCount(health)
-  const worst = WORST_FIRST.find(zone => count?.zoned.some(m => m.zone === zone))
-  if (!health || !count || !worst) {
+  const Q = 'modules.health.question'
+  if (!health || QUESTIONS.every(q => !known(health, q.metrics).length)) {
     return (
       <Card className="stability">
         <h3 className="overview__title">{title}</h3>
@@ -31,21 +38,33 @@ export function StabilityCard() {
       </Card>
     )
   }
-  const reserve = health.metrics.emergency_months?.value
-  const reserveLabel = reserve != null && reserve > 0 && reserve < 0.05 ? `<${fmtNum(0.1)}` : fmtNum(reserve)
+  const sentence = ({ key, zone, value }: { key: HealthKey; zone: Zone; value: number }): string | null => {
+    if (key === 'savings_rate') return value < 0 ? t(`${Q}.overspent`) : t(`${Q}.saving`, { value: fmtPct(value) })
+    if (key === 'real_growth_yoy') return t(value < 0 ? `${Q}.behindPrices` : `${Q}.aheadOfPrices`, { value: fmtPct(Math.abs(value)) })
+    // told only when it is what drags the answer down: the other three already say how heavy the debts are
+    if (key === 'consumer_debt_months') return zone === 'red' || zone === 'amber' ? t(`${Q}.consumer`, { value: fmtMonths(value) }) : null
+    return t(`${Q}.${key}`, { value: fmtPct(value, { preserveNonzero: true }) })
+  }
   return (
     <Card className="stability">
       <h3 className="overview__title">{title}</h3>
-      <div className="stability__body">
-        <Ring size={104} segments={count.total} pct={100} amberAt={count.amber} redAt={count.red} label={title} center={`${count.good} / ${count.total}`} />
-        <strong className="stability__word">{t('modules.health.inOrder', { good: count.good, total: count.total })}</strong>
-        {count.good < count.total && <span>{t('modules.health.worst', { zone: t(`zones.${worst}`), names: count.zoned.filter(m => m.zone === worst).map(m => t(`modules.health.label.${m.key}`)).join(', ') })}</span>}
-        <div className="stability__chips">
-          {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: reserveLabel })
-            : m.key === 'debt_payment_ratio' ? t('pages.overview.family.payments', { value: fmtPct(health.metrics[m.key]?.value, { digits: 2, preserveNonzero: true }) })
-            : t(`modules.health.label.${m.key}`)}</Chip>)}
-        </div>
+      <div className="stability__questions">
+        {QUESTIONS.map(({ key, metrics }) => {
+          const found = known(health, metrics)
+          const zone = WORST_FIRST.find(z => found.some(m => m.zone === z)) ?? null
+          const noDebts = key === 'debts' && health.metrics.debt_to_asset?.value === 0
+          return (
+            <section key={key} className="stability__question">
+              <h4>{t(`${Q}.${key}`)}</h4>
+              <ZoneChip zone={zone} />
+              {key === 'reserve' ? found.map(m => (
+                <p key={m.key}><strong className="stability__months">{m.value > 0 && m.value < 0.05 ? t('units.months', { count: 0, value: `<${fmtNum(0.1)}` }) : fmtMonths(m.value)}</strong>{t(`${Q}.withoutIncome`)}</p>
+              )) : <p>{noDebts ? t(`${Q}.noDebts`) : found.map(sentence).filter(Boolean).join(' ')}</p>}
+            </section>
+          )
+        })}
       </div>
+      <Link to="/health" className="link-accent stability__all">{t('modules.health.all')}</Link>
     </Card>
   )
 }

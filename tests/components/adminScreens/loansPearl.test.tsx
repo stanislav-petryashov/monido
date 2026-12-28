@@ -69,8 +69,11 @@ describe('the Loans page on 10.11.2026', () => {
     expect(kpi('Last payment')).toEqual(['06/15/2050', '284 payments left'])
     expect(kpi('Interest still to pay')).toEqual(['$356,283', '$728,012 to pay in all'])
     expect(screen.getByText('Repaid $44,272 of $416,000')).toBeInTheDocument()
-    expect(screen.getByText('Early payments of $22,500, 4 of them, cut the term by 27 months and the interest by $68,761.')).toBeInTheDocument()
-    expect(screen.getByText('Without them the last payment would be 09/15/2052.')).toBeInTheDocument()
+    const term = screen.getByRole('region', { name: 'Loan term' })
+    expect([...term.querySelectorAll('.ln-time__rows > div')].map(r => r.textContent)).toEqual([
+      'Paid for 4 years 2 mo$44,272 of debt', '23 years 7 mo left$371,728 of debt', 'Early payments cut off 2 years 3 mo−$68,761 of interest', '4 early payments$22,500',
+    ])
+    expect(term).toHaveTextContent('without early payments09/15/2052')
   })
 
   it('the head: tags with the collateral as a link to Real estate, one primary, the menu', async () => {
@@ -111,7 +114,7 @@ describe('the Loans page on 10.11.2026', () => {
     stub()
     const { container } = render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    for (const sel of ['.ln-list', '.kpis--facts', '.ln-progress', '.ln-effect', '.ln-chart', '.ln-eps', '.ln-sched']) expect(container.querySelector(sel)).not.toHaveTextContent(/\$\d/)
+    for (const sel of ['.ln-list', '.kpis--facts', '.ln-progress', '.ln-time__rows', '.ln-eps', '.ln-sched']) expect(container.querySelector(sel)).not.toHaveTextContent(/\$\d/)
     expect(container.querySelectorAll('.re-track i').length).toBeGreaterThan(0)
   })
 })
@@ -239,9 +242,7 @@ describe('on a phone', () => {
       render()
       fireEvent.click(await screen.findByRole('button', { name: new RegExp(MORTGAGE.name) }))
       expect(await screen.findByRole('heading', { name: MORTGAGE.name })).toBeInTheDocument()
-      const chart = screen.getByRole('img', { name: /^Maple Street mortgage: the balance/ })
-      expect(chart.getAttribute('viewBox')).toBe('0 0 340 230')
-      expect(chart.querySelector('.ln-chart__gap text')).toBeNull()
+      expect(screen.getByRole('region', { name: 'Loan term' })).toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: 'Early payment' }))
       fireEvent.change(within(document.querySelector<HTMLElement>('.ln-editor')!).getByLabelText(/^Amount \(/), { target: { value: '5000' } })
       fireEvent.click(screen.getByRole('button', { name: 'Loans' }))

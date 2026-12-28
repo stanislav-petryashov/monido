@@ -26,18 +26,9 @@
 
 /* under the KPIs: the share repaid (progress is a permitted violet), the effect in neutral text, the disclaimer */
 .ln-progress { display: grid; gap: var(--sp-05); margin-top: var(--sp-2); }
-.ln-effect { margin: var(--sp-15) 0 0; color: var(--text-1); font-size: var(--fs-sm); }
-.ln-effect__mut { color: var(--text-2); }
 .ln-calc { margin: var(--sp-15) 0 0; color: var(--text-3); font-size: var(--fs-meta); }
 
 /* the balance chart: viewBox units, as Real estate's */
-.ln-chart__ahead { fill: none; stroke: var(--chart-4); stroke-width: 1.5; stroke-linejoin: round; opacity: .55; }
-.ln-chart__gap line { stroke: var(--text-2); stroke-width: 1.5; }
-.ln-key i { border-top-color: var(--chart-4); }
-.ln-key i.ln-key__ahead { border-top-width: 1.5px; opacity: .55; }
-.ln-key i.ln-key__without { border-top: 1.5px dashed var(--chart-6); }
-.ln-key__dot { background: var(--chart-4); }
-.ln-key__today { background: var(--primary); }
 
 /* the tables: the current schedule row is here-and-now, the past rows quiet */
 .ln-sched tr.is-current td { background: var(--primary-16); }
@@ -85,7 +76,6 @@
 
 /* Loan payments keep their table semantics; on phones each row is a readable record. */
 .ln-head .acc-head__actions { flex-wrap: nowrap; }
-.ln-effect { line-height: 1.6; }
 .ln-calc { line-height: 1.5; }
 .ln-payment-next { display: none; }
 @media (min-width: 981px) {
@@ -124,3 +114,29 @@
   .ln-payment-section .re-edrow { display: block; background: var(--paper); border-radius: var(--r-card); }
   .ln-payment-section .re-edrow > td { display: block; }
 }
+
+/* The loan's term (LoanTimeline): one bar in time; the labels stand by their marks, on two lines when the marks are near */
+.ln-time { position: relative; padding-top: 3rem; margin-top: var(--sp-1); }
+.ln-time--near { padding-top: 5.75rem; }
+.ln-time__label { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.4; }
+.ln-time__label b { display: block; font-weight: 400; }
+.ln-time > .ln-time__label { position: absolute; top: 0; padding-inline: var(--sp-05); white-space: nowrap; }
+.ln-time--near > .ln-time__label--last { top: 2.75rem; }
+.ln-time__label--end { text-align: end; }
+.ln-time__label--now { color: var(--primary-text); }
+.ln-time__bar { position: relative; display: flex; height: 20px; border-radius: var(--r-control); background: var(--track); }
+.ln-time__bar > i { display: block; }
+.ln-time__passed { background: var(--primary); border-radius: inherit; }
+.ln-time__cut { background: repeating-linear-gradient(135deg, var(--chart-6) 0 1px, var(--track) 1px 5px); border-radius: inherit; }
+.ln-time__bar > .ln-time__dot { position: absolute; top: 6px; width: 8px; height: 8px; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--paper); }
+.ln-time__bar > .ln-time__tick { position: absolute; top: -6px; width: 2px; height: 32px; transform: translateX(-50%); background: var(--text-1); }
+.ln-time__bar > .ln-time__tick--now { background: var(--primary); }
+.ln-time__ends { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); }
+.ln-time__rows { margin: var(--sp-15) 0 0; font-size: var(--fs-sm); }
+.ln-time__rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding: var(--sp-1) 0; border-top: 1px solid var(--rule); }
+.ln-time__rows dd { margin: 0; text-align: end; }
+.ln-time__mark { display: inline-block; width: 10px; height: 10px; margin-inline-end: var(--sp-1); border-radius: var(--r-mark); }
+.ln-time__mark--passed { background: var(--primary); }
+.ln-time__mark--left { background: var(--track); box-shadow: inset 0 0 0 1px var(--text-3); }
+.ln-time__mark--cut { background: repeating-linear-gradient(135deg, var(--text-2) 0 1px, var(--track) 1px 4px); }
+.ln-time__mark--early { border: 2px solid var(--primary); border-radius: var(--r-pill); }
