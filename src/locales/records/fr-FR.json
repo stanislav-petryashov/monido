@@ -193,7 +193,129 @@
         "demo_data": "Démo chargée",
         "history_import": "Historique importé",
         "history_remove": "Historique supprimé"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Ajout du solde du compte {{name}}",
+          "update": "Modification du solde du compte {{name}}",
+          "delete": "Suppression du solde du compte {{name}}"
+        },
+        "monthly_cashflow": {
+          "insert": "Ajout des revenus et dépenses du compte {{name}}",
+          "update": "Modification des revenus et dépenses du compte {{name}}",
+          "delete": "Suppression des revenus et dépenses du compte {{name}}"
+        },
+        "flow_lines": {
+          "insert": "Ajout d’un montant dans la catégorie {{name}}",
+          "update": "Modification d’un montant dans la catégorie {{name}}",
+          "delete": "Suppression d’un montant dans la catégorie {{name}}"
+        },
+        "category_spending": {
+          "insert": "Ajout de dépenses dans la catégorie {{name}}",
+          "update": "Modification de dépenses dans la catégorie {{name}}",
+          "delete": "Suppression de dépenses dans la catégorie {{name}}"
+        },
+        "spending_categories": {
+          "insert": "Ajout de la catégorie {{name}}",
+          "update": "Modification de la catégorie {{name}}",
+          "delete": "Suppression de la catégorie {{name}}"
+        },
+        "loans": {
+          "insert": "Ajout du crédit {{name}}",
+          "update": "Modification du crédit {{name}}",
+          "delete": "Suppression du crédit {{name}}"
+        },
+        "loan_early_payments": {
+          "insert": "Ajout d’un remboursement anticipé du crédit {{name}}",
+          "update": "Modification d’un remboursement anticipé du crédit {{name}}",
+          "delete": "Suppression d’un remboursement anticipé du crédit {{name}}"
+        },
+        "loan_payments": {
+          "insert": "Ajout d’une mensualité du crédit {{name}}",
+          "update": "Modification d’une mensualité du crédit {{name}}",
+          "delete": "Suppression d’une mensualité du crédit {{name}}"
+        },
+        "account_transfers": {
+          "insert": "Ajout d’un versement ou retrait sur le compte {{name}}",
+          "update": "Modification d’un versement ou retrait sur le compte {{name}}",
+          "delete": "Suppression d’un versement ou retrait sur le compte {{name}}"
+        },
+        "real_estate": {
+          "insert": "Ajout de la valeur du bien {{name}}",
+          "update": "Modification de la valeur du bien {{name}}",
+          "delete": "Suppression de la valeur du bien {{name}}"
+        },
+        "goals": {
+          "insert": "Ajout de l’objectif {{name}}",
+          "update": "Modification de l’objectif {{name}}",
+          "delete": "Suppression de l’objectif {{name}}"
+        },
+        "members": {
+          "insert": "Ajout du membre {{name}}",
+          "update": "Modification du membre {{name}}",
+          "delete": "Suppression du membre {{name}}"
+        },
+        "currencies": {
+          "insert": "Ajout de la devise {{name}}",
+          "update": "Modification de la devise {{name}}",
+          "delete": "Suppression de la devise {{name}}"
+        },
+        "other": {
+          "insert": "Ajout de l’écriture {{name}} ({{table}})",
+          "update": "Modification de l’écriture {{name}} ({{table}})",
+          "delete": "Suppression de l’écriture {{name}} ({{table}})"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} solde de compte",
+        "assets_many": "{{count}} soldes de comptes",
+        "assets_other": "{{count}} soldes de comptes",
+        "monthly_cashflow_one": "{{count}} écriture de revenus et dépenses",
+        "monthly_cashflow_many": "{{count}} écritures de revenus et dépenses",
+        "monthly_cashflow_other": "{{count}} écritures de revenus et dépenses",
+        "flow_lines_one": "{{count}} montant par catégorie",
+        "flow_lines_many": "{{count}} montants par catégorie",
+        "flow_lines_other": "{{count}} montants par catégorie",
+        "category_spending_one": "{{count}} dépense par catégorie",
+        "category_spending_many": "{{count}} dépenses par catégorie",
+        "category_spending_other": "{{count}} dépenses par catégorie",
+        "spending_categories_one": "{{count}} catégorie",
+        "spending_categories_many": "{{count}} catégories",
+        "spending_categories_other": "{{count}} catégories",
+        "loans_one": "{{count}} crédit",
+        "loans_many": "{{count}} crédits",
+        "loans_other": "{{count}} crédits",
+        "loan_early_payments_one": "{{count}} remboursement anticipé",
+        "loan_early_payments_many": "{{count}} remboursements anticipés",
+        "loan_early_payments_other": "{{count}} remboursements anticipés",
+        "loan_payments_one": "{{count}} mensualité de crédit",
+        "loan_payments_many": "{{count}} mensualités de crédit",
+        "loan_payments_other": "{{count}} mensualités de crédit",
+        "account_transfers_one": "{{count}} versement ou retrait",
+        "account_transfers_many": "{{count}} versements et retraits",
+        "account_transfers_other": "{{count}} versements et retraits",
+        "real_estate_one": "{{count}} valeur de bien",
+        "real_estate_many": "{{count}} valeurs de biens",
+        "real_estate_other": "{{count}} valeurs de biens",
+        "goals_one": "{{count}} objectif",
+        "goals_many": "{{count}} objectifs",
+        "goals_other": "{{count}} objectifs",
+        "members_one": "{{count}} membre",
+        "members_many": "{{count}} membres",
+        "members_other": "{{count}} membres",
+        "currencies_one": "{{count}} devise",
+        "currencies_many": "{{count}} devises",
+        "currencies_other": "{{count}} devises",
+        "other_one": "{{count}} écriture ({{table}})",
+        "other_many": "{{count}} écritures ({{table}})",
+        "other_other": "{{count}} écritures ({{table}})"
+      },
+      "many": {
+        "insert": "Ajout de {{things}}",
+        "update": "Modification de {{things}}",
+        "delete": "Suppression de {{things}}"
+      },
+      "showAll": "Tout afficher ({{count}})"
     },
     "params": {
       "inflationShown": "Inflation : {{rate}} % par an, {{currency}}",
@@ -436,7 +558,7 @@
         "meta_one": "{{count}} paiement, {{total}}, les plus récents d’abord",
         "meta_many": "{{count}} paiements, {{total}}, les plus récents d’abord",
         "meta_other": "{{count}} paiements, {{total}}, les plus récents d’abord",
-        "empty": "Aucun remboursement anticipé pour l’instant. Choisissez « Remboursement anticipé » pour calculer l’économie d’intérêts.",
+        "empty": "aucun pour l’instant",
         "actions": "Actions",
         "choose": "Que réduire, et ce que cela rapporte",
         "lastPayment": "dernière échéance {{date}}",
@@ -471,8 +593,8 @@
         "early": "Remboursement anticipé",
         "closing": "Solde final",
         "empty": "Pas de données pour l’échéancier. Vérifiez le montant du crédit, le taux, la durée et la date d’octroi",
-        "next": "prochaine le {{date}}, {{currency}}",
-        "lastOn": "dernière échéance {{date}}, {{currency}}",
+        "next": "prochaine le {{date}}",
+        "lastOn": "dernière échéance {{date}}",
         "near_one": "Échéances à venir ({{count}} au total)",
         "near_many": "Échéances à venir ({{count}} au total)",
         "near_other": "Échéances à venir ({{count}} au total)",
@@ -534,10 +656,10 @@
       },
       "list": "Crédits",
       "listing": {
-        "until": "jusqu’au {{date}}, {{share}} remboursé",
+        "until": "{{rate}}, jusqu’au {{date}}",
         "closed": "clôturé le {{date}}",
         "payments": "Mensualités",
-        "paymentsShare": "{{payment}} ({{share}} des revenus)",
+        "paymentsShare": "{{payment}}, {{share}} des revenus",
         "paymentsTrack": "La mensualité de chaque crédit dans le total mensuel",
         "ends": "Quand ils se terminent",
         "endsNext": "dès {{month}}, il ne reste que {{payment}} par mois",
@@ -558,7 +680,8 @@
         "ofInterest": "−{{amount}} d’intérêts",
         "early_one": "{{count}} remboursement anticipé",
         "early_many": "{{count}} remboursements anticipés",
-        "early_other": "{{count}} remboursements anticipés"
+        "early_other": "{{count}} remboursements anticipés",
+        "ofPrincipal": "{{amount}} sur {{principal}} de dette"
       }
     },
     "close": {
@@ -610,7 +733,7 @@
       "closedToast": "{{month}} clôturé",
       "reopenedToast": "{{month}} rouvert",
       "allClosed": "Tous les mois sont clôturés",
-      "nextOne": "Le suivant est {{month}} ; il pourra être clôturé à partir du {{day}}.",
+      "nextOne": "Vous pourrez clôturer {{month}} à partir du {{day}}.",
       "hintStart": "Soldes de départ : saisissez ce qu’il y a sur chaque compte aujourd’hui. Ils sont enregistrés à la date du {{date}} ; la prochaine clôture demandera les montants exacts de fin de mois.",
       "firstTime": "La première fois, saisissez combien d’argent il y a sur les comptes maintenant.",
       "hintBalance": "Saisissez pour chaque compte le solde à la fin du mois. Zéro est une valeur ; un champ vide signifie « non rempli ».",
@@ -1057,25 +1180,27 @@
         "perYear": "Moyenne par an",
         "overYears_one": "sur {{count}} an : {{from}} → {{to}}",
         "overYears_many": "sur {{count}} ans : {{from}} → {{to}}",
-        "overYears_other": "sur {{count}} ans : {{from}} → {{to}}"
+        "overYears_other": "sur {{count}} ans : {{from}} → {{to}}",
+        "unchanged": "prix d’achat, inchangé depuis"
       },
       "eq": {
         "figures": "Valeur nette et crédit",
         "equity": "Valeur nette",
-        "equityMeta": "valeur − solde du crédit au {{date}}",
+        "equityMeta": "valeur moins le crédit au {{date}}",
         "madeOf": "De quoi se compose la valeur {{value}}",
         "barLabel": "La valeur : valeur nette {{equity}}, crédit {{loan}}",
         "equityShare": "valeur nette {{pct}}",
         "loanShare": "crédit {{pct}}",
-        "equityMeta_mortgage": "valeur − solde du crédit immobilier au {{date}}",
+        "equityMeta_mortgage": "valeur moins le crédit immobilier au {{date}}",
         "loanShare_mortgage": "crédit immobilier {{pct}}",
         "barLabel_mortgage": "La valeur : valeur nette {{equity}}, crédit immobilier {{loan}}",
         "debt": "Crédit",
-        "debt_mortgage": "Crédit immobilier"
+        "debt_mortgage": "Crédit immobilier",
+        "openLoan": "Ouvrir le crédit"
       },
       "chart": {
         "title": "Valeur par année",
-        "meta": "depuis l’achat, en {{currency}}",
+        "meta": "depuis l’achat",
         "label": "La valeur de {{name}} par année depuis l’achat",
         "purchase": "achat {{price}}, {{date}}",
         "purchaseShort": "achat {{price}}",
@@ -1100,11 +1225,13 @@
         "end": "Maintenant ({{month}})",
         "endShort": "Maintenant",
         "repaidLoan": "Remboursé {{loan}} : {{from}} → {{to}}",
-        "repaid_mortgage": "Crédit immobilier remboursé : {{from}} → {{to}}"
+        "repaid_mortgage": "Crédit immobilier remboursé : {{from}} → {{to}}",
+        "story": "À l’achat, la valeur nette était de {{start}}. Depuis, {{repaid}} du crédit ont été remboursés ; la valeur nette est maintenant de {{end}}.",
+        "story_mortgage": "À l’achat, la valeur nette était de {{start}}. Depuis, {{repaid}} du crédit immobilier ont été remboursés ; la valeur nette est maintenant de {{end}}."
       },
-      "tableMeta_one": "{{count}} écriture, les plus récentes d’abord, en {{currency}}",
-      "tableMeta_many": "{{count}} écritures, les plus récentes d’abord, en {{currency}}",
-      "tableMeta_other": "{{count}} écritures, les plus récentes d’abord, en {{currency}}",
+      "tableMeta_one": "{{count}} écriture, les plus récentes d’abord",
+      "tableMeta_many": "{{count}} écritures, les plus récentes d’abord",
+      "tableMeta_other": "{{count}} écritures, les plus récentes d’abord",
       "vsPrevious": "par rapport à la valeur précédente",
       "actions": "Actions",
       "equalsPrice": "= le prix d’achat",
@@ -1119,7 +1246,8 @@
       "firstValuation": "Première valeur : à partir d’elle, le bien entre dans les actifs. Elle est dans la devise d’achat.",
       "enterAny": "Saisir une valeur",
       "equityOf": "valeur nette {{equity}}",
-      "staleValue": "Pas encore de valeur pour {{year}}. Nous utilisons celle de {{valued}}."
+      "staleValue": "Pas encore de valeur pour {{year}}. Nous utilisons celle de {{valued}}.",
+      "menuValue": "Modifier la valeur de {{year}}"
     }
   },
   "ux": {
@@ -1145,7 +1273,9 @@
         "returnShort_one": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_many": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_other": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
-        "returnUnknown": "saisissez dans « Clôturer le mois » ce qui a été versé ou retiré"
+        "returnUnknown": "saisissez dans « Clôturer le mois » ce qui a été versé ou retiré",
+        "income": "Entrées, {{month}}",
+        "expense": "Sorties, {{month}}"
       },
       "range": {
         "title": "Sur 12 mois : de <b>{{min}}</b> à <b>{{max}}</b>"
@@ -1214,7 +1344,7 @@
     "personalHint": "Notifications personnelles et connexion avec Telegram.",
     "connectBotFirst": "Connectez d’abord le bot Telegram ci-dessous",
     "personalMessages": "Messages personnels",
-    "conversationHint": "Les commandes du bot sont /help et /summary : l’aide et un résumé des finances de la famille.",
+    "conversationHint": "/help liste les commandes, /summary envoie un résumé des finances de la famille.",
     "access": "Accès au site",
     "rename": "Changer le nom",
     "renamed": "Nom changé",

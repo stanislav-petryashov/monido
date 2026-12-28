@@ -193,7 +193,129 @@
         "demo_data": "Demonstração carregada",
         "history_import": "Histórico importado",
         "history_remove": "Histórico removido"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Inclusão do saldo da conta {{name}}",
+          "update": "Alteração do saldo da conta {{name}}",
+          "delete": "Exclusão do saldo da conta {{name}}"
+        },
+        "monthly_cashflow": {
+          "insert": "Inclusão das receitas e despesas da conta {{name}}",
+          "update": "Alteração das receitas e despesas da conta {{name}}",
+          "delete": "Exclusão das receitas e despesas da conta {{name}}"
+        },
+        "flow_lines": {
+          "insert": "Inclusão de um valor na categoria {{name}}",
+          "update": "Alteração de um valor na categoria {{name}}",
+          "delete": "Exclusão de um valor na categoria {{name}}"
+        },
+        "category_spending": {
+          "insert": "Inclusão de despesas na categoria {{name}}",
+          "update": "Alteração de despesas na categoria {{name}}",
+          "delete": "Exclusão de despesas na categoria {{name}}"
+        },
+        "spending_categories": {
+          "insert": "Inclusão da categoria {{name}}",
+          "update": "Alteração da categoria {{name}}",
+          "delete": "Exclusão da categoria {{name}}"
+        },
+        "loans": {
+          "insert": "Inclusão do empréstimo {{name}}",
+          "update": "Alteração do empréstimo {{name}}",
+          "delete": "Exclusão do empréstimo {{name}}"
+        },
+        "loan_early_payments": {
+          "insert": "Inclusão de uma amortização antecipada do empréstimo {{name}}",
+          "update": "Alteração de uma amortização antecipada do empréstimo {{name}}",
+          "delete": "Exclusão de uma amortização antecipada do empréstimo {{name}}"
+        },
+        "loan_payments": {
+          "insert": "Inclusão de uma parcela do empréstimo {{name}}",
+          "update": "Alteração de uma parcela do empréstimo {{name}}",
+          "delete": "Exclusão de uma parcela do empréstimo {{name}}"
+        },
+        "account_transfers": {
+          "insert": "Inclusão de um aporte ou resgate da conta {{name}}",
+          "update": "Alteração de um aporte ou resgate da conta {{name}}",
+          "delete": "Exclusão de um aporte ou resgate da conta {{name}}"
+        },
+        "real_estate": {
+          "insert": "Inclusão do valor do imóvel {{name}}",
+          "update": "Alteração do valor do imóvel {{name}}",
+          "delete": "Exclusão do valor do imóvel {{name}}"
+        },
+        "goals": {
+          "insert": "Inclusão da meta {{name}}",
+          "update": "Alteração da meta {{name}}",
+          "delete": "Exclusão da meta {{name}}"
+        },
+        "members": {
+          "insert": "Inclusão do membro {{name}}",
+          "update": "Alteração do membro {{name}}",
+          "delete": "Exclusão do membro {{name}}"
+        },
+        "currencies": {
+          "insert": "Inclusão da moeda {{name}}",
+          "update": "Alteração da moeda {{name}}",
+          "delete": "Exclusão da moeda {{name}}"
+        },
+        "other": {
+          "insert": "Inclusão do registro {{name}} ({{table}})",
+          "update": "Alteração do registro {{name}} ({{table}})",
+          "delete": "Exclusão do registro {{name}} ({{table}})"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} saldo de conta",
+        "assets_many": "{{count}} saldos de contas",
+        "assets_other": "{{count}} saldos de contas",
+        "monthly_cashflow_one": "{{count}} registro de receitas e despesas",
+        "monthly_cashflow_many": "{{count}} registros de receitas e despesas",
+        "monthly_cashflow_other": "{{count}} registros de receitas e despesas",
+        "flow_lines_one": "{{count}} valor por categoria",
+        "flow_lines_many": "{{count}} valores por categoria",
+        "flow_lines_other": "{{count}} valores por categoria",
+        "category_spending_one": "{{count}} despesa por categoria",
+        "category_spending_many": "{{count}} despesas por categoria",
+        "category_spending_other": "{{count}} despesas por categoria",
+        "spending_categories_one": "{{count}} categoria",
+        "spending_categories_many": "{{count}} categorias",
+        "spending_categories_other": "{{count}} categorias",
+        "loans_one": "{{count}} empréstimo",
+        "loans_many": "{{count}} empréstimos",
+        "loans_other": "{{count}} empréstimos",
+        "loan_early_payments_one": "{{count}} amortização antecipada",
+        "loan_early_payments_many": "{{count}} amortizações antecipadas",
+        "loan_early_payments_other": "{{count}} amortizações antecipadas",
+        "loan_payments_one": "{{count}} parcela de empréstimo",
+        "loan_payments_many": "{{count}} parcelas de empréstimos",
+        "loan_payments_other": "{{count}} parcelas de empréstimos",
+        "account_transfers_one": "{{count}} aporte ou resgate",
+        "account_transfers_many": "{{count}} aportes e resgates",
+        "account_transfers_other": "{{count}} aportes e resgates",
+        "real_estate_one": "{{count}} valor de imóvel",
+        "real_estate_many": "{{count}} valores de imóveis",
+        "real_estate_other": "{{count}} valores de imóveis",
+        "goals_one": "{{count}} meta",
+        "goals_many": "{{count}} metas",
+        "goals_other": "{{count}} metas",
+        "members_one": "{{count}} membro",
+        "members_many": "{{count}} membros",
+        "members_other": "{{count}} membros",
+        "currencies_one": "{{count}} moeda",
+        "currencies_many": "{{count}} moedas",
+        "currencies_other": "{{count}} moedas",
+        "other_one": "{{count}} registro ({{table}})",
+        "other_many": "{{count}} registros ({{table}})",
+        "other_other": "{{count}} registros ({{table}})"
+      },
+      "many": {
+        "insert": "Inclusão de {{things}}",
+        "update": "Alteração de {{things}}",
+        "delete": "Exclusão de {{things}}"
+      },
+      "showAll": "Mostrar tudo ({{count}})"
     },
     "params": {
       "inflationShown": "Inflação: {{rate}}% ao ano, {{currency}}",
@@ -436,7 +558,7 @@
         "meta_one": "{{count}} pagamento, {{total}}, os mais recentes primeiro",
         "meta_many": "{{count}} pagamentos, {{total}}, os mais recentes primeiro",
         "meta_other": "{{count}} pagamentos, {{total}}, os mais recentes primeiro",
-        "empty": "Ainda não há amortizações antecipadas. Escolha “Amortização antecipada” para calcular a economia de juros.",
+        "empty": "nenhuma ainda",
         "actions": "Ações",
         "choose": "O que reduzir e qual o resultado",
         "lastPayment": "última parcela em {{date}}",
@@ -471,8 +593,8 @@
         "early": "Amortização antecipada",
         "closing": "Saldo final",
         "empty": "Sem dados para o cronograma. Confira o valor do empréstimo, a taxa, o prazo e a data de contratação",
-        "next": "próxima em {{date}}, {{currency}}",
-        "lastOn": "última parcela em {{date}}, {{currency}}",
+        "next": "próxima em {{date}}",
+        "lastOn": "última parcela em {{date}}",
         "near_one": "Próximas parcelas ({{count}} no total)",
         "near_many": "Próximas parcelas ({{count}} no total)",
         "near_other": "Próximas parcelas ({{count}} no total)",
@@ -534,10 +656,10 @@
       },
       "list": "Empréstimos",
       "listing": {
-        "until": "até {{date}}, {{share}} pago",
+        "until": "{{rate}}, até {{date}}",
         "closed": "quitado em {{date}}",
         "payments": "Parcelas por mês",
-        "paymentsShare": "{{payment}} ({{share}} das receitas)",
+        "paymentsShare": "{{payment}}, {{share}} das receitas",
         "paymentsTrack": "A parcela de cada empréstimo no total mensal",
         "ends": "Quando terminam",
         "endsNext": "a partir de {{month}} ficam só {{payment}} por mês",
@@ -558,7 +680,8 @@
         "ofInterest": "−{{amount}} de juros",
         "early_one": "{{count}} amortização antecipada",
         "early_many": "{{count}} amortizações antecipadas",
-        "early_other": "{{count}} amortizações antecipadas"
+        "early_other": "{{count}} amortizações antecipadas",
+        "ofPrincipal": "{{amount}} de {{principal}} de dívida"
       }
     },
     "close": {
@@ -610,7 +733,7 @@
       "closedToast": "{{month}} fechado",
       "reopenedToast": "{{month}} reaberto",
       "allClosed": "Todos os meses estão fechados",
-      "nextOne": "O próximo é {{month}}; ele pode ser fechado a partir de {{day}}.",
+      "nextOne": "Você poderá fechar {{month}} a partir de {{day}}.",
       "hintStart": "Saldos iniciais: informe o que há em cada conta hoje. Eles são salvos com a data de {{date}}; o próximo fechamento pede os valores exatos do fim do mês.",
       "firstTime": "Na primeira vez, informe quanto dinheiro há nas contas agora.",
       "hintBalance": "Informe o saldo no fim do mês de cada conta. Zero é um valor; um campo vazio significa “não preenchido”.",
@@ -1057,25 +1180,27 @@
         "perYear": "Média por ano",
         "overYears_one": "em {{count}} ano: {{from}} → {{to}}",
         "overYears_many": "em {{count}} anos: {{from}} → {{to}}",
-        "overYears_other": "em {{count}} anos: {{from}} → {{to}}"
+        "overYears_other": "em {{count}} anos: {{from}} → {{to}}",
+        "unchanged": "preço de compra, sem alteração desde então"
       },
       "eq": {
         "figures": "Valor líquido e o empréstimo",
         "equity": "Valor líquido",
-        "equityMeta": "valor − saldo do empréstimo em {{date}}",
+        "equityMeta": "valor menos o empréstimo em {{date}}",
         "madeOf": "Do que é composto o valor {{value}}",
         "barLabel": "O valor: valor líquido {{equity}}, empréstimo {{loan}}",
         "equityShare": "valor líquido {{pct}}",
         "loanShare": "empréstimo {{pct}}",
-        "equityMeta_mortgage": "valor − saldo do financiamento em {{date}}",
+        "equityMeta_mortgage": "valor menos o financiamento em {{date}}",
         "loanShare_mortgage": "financiamento {{pct}}",
         "barLabel_mortgage": "O valor: valor líquido {{equity}}, financiamento {{loan}}",
         "debt": "Empréstimo",
-        "debt_mortgage": "Financiamento imobiliário"
+        "debt_mortgage": "Financiamento imobiliário",
+        "openLoan": "Abrir o empréstimo"
       },
       "chart": {
         "title": "Valor por ano",
-        "meta": "desde a compra, em {{currency}}",
+        "meta": "desde a compra",
         "label": "O valor de {{name}} por ano desde a compra",
         "purchase": "compra {{price}}, {{date}}",
         "purchaseShort": "compra {{price}}",
@@ -1100,11 +1225,13 @@
         "end": "Agora ({{month}})",
         "endShort": "Agora",
         "repaidLoan": "Amortizado {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Financiamento amortizado: {{from}} → {{to}}"
+        "repaid_mortgage": "Financiamento amortizado: {{from}} → {{to}}",
+        "story": "Na compra, o valor líquido era de {{start}}. Desde então, {{repaid}} do empréstimo foram pagos; o valor líquido agora é de {{end}}.",
+        "story_mortgage": "Na compra, o valor líquido era de {{start}}. Desde então, {{repaid}} do financiamento foram pagos; o valor líquido agora é de {{end}}."
       },
-      "tableMeta_one": "{{count}} registro, os mais recentes primeiro, em {{currency}}",
-      "tableMeta_many": "{{count}} registros, os mais recentes primeiro, em {{currency}}",
-      "tableMeta_other": "{{count}} registros, os mais recentes primeiro, em {{currency}}",
+      "tableMeta_one": "{{count}} registro, os mais recentes primeiro",
+      "tableMeta_many": "{{count}} registros, os mais recentes primeiro",
+      "tableMeta_other": "{{count}} registros, os mais recentes primeiro",
       "vsPrevious": "em relação ao valor anterior",
       "actions": "Ações",
       "equalsPrice": "= o preço de compra",
@@ -1119,7 +1246,8 @@
       "firstValuation": "Primeiro valor: a partir dele, o imóvel entra nos ativos. Ele fica na moeda da compra.",
       "enterAny": "Informar um valor",
       "equityOf": "valor líquido {{equity}}",
-      "staleValue": "Ainda não há valor de {{year}}. Usamos o de {{valued}}."
+      "staleValue": "Ainda não há valor de {{year}}. Usamos o de {{valued}}.",
+      "menuValue": "Editar o valor de {{year}}"
     }
   },
   "ux": {
@@ -1145,7 +1273,9 @@
         "returnShort_one": "ganhou {{gain}} em {{count}} mês; a rentabilidade anual precisa de 6",
         "returnShort_many": "ganhou {{gain}} em {{count}} meses; a rentabilidade anual precisa de 6",
         "returnShort_other": "ganhou {{gain}} em {{count}} meses; a rentabilidade anual precisa de 6",
-        "returnUnknown": "informe em Fechar o mês o que foi aportado ou resgatado"
+        "returnUnknown": "informe em Fechar o mês o que foi aportado ou resgatado",
+        "income": "Entradas, {{month}}",
+        "expense": "Saídas, {{month}}"
       },
       "range": {
         "title": "Em 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>"
@@ -1214,7 +1344,7 @@
     "personalHint": "Notificações pessoais e login com o Telegram.",
     "connectBotFirst": "Conecte primeiro o bot do Telegram abaixo",
     "personalMessages": "Mensagens pessoais",
-    "conversationHint": "Os comandos do bot são /help e /summary: ajuda e um resumo das finanças da família.",
+    "conversationHint": "/help lista os comandos, /summary envia um resumo das finanças da família.",
     "access": "Acesso ao site",
     "rename": "Alterar nome",
     "renamed": "Nome alterado",

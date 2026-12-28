@@ -194,7 +194,9 @@
   "cards": {
     "zone": {
       "known": "Zone : {{zone}}. Seuils : {{thresholds}}",
-      "unknown": "Zone non déterminée. Seuils : {{thresholds}}"
+      "unknown": "Zone non déterminée. Seuils : {{thresholds}}",
+      "upTo": "jusqu’à {{value}}",
+      "from": "dès {{value}}"
     },
     "compare": {
       "typical": "D’après les dépenses moyennes sur 3 mois",
@@ -740,7 +742,8 @@
     "availableMoney": "Argent disponible",
     "settings": "Paramètres",
     "familyAccess": "Famille et accès",
-    "data": "Données"
+    "data": "Données",
+    "closeShort": "Mois"
   },
   "pages": {
     "overview": {
@@ -767,7 +770,11 @@
         "overspentIn": "Dépensé au-delà des revenus {{inMonth}}",
         "savedYear": "{{amount}} sur 12 mois",
         "savings": "Épargne",
-        "savingsOf": "comptes, espèces et placements"
+        "savingsOf": "comptes, espèces et placements",
+        "chartAfter": "Le graphique apparaîtra après {{month}}",
+        "chartNeeds": "Il faut deux mois clôturés pour tracer une courbe. Vous pourrez clôturer {{month}} à partir du {{day}}.",
+        "chartNeedsOpen": "Il faut deux mois clôturés pour tracer une courbe. Vous pouvez déjà clôturer {{month}}.",
+        "chartImport": "Vous suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt."
       },
       "ledger": {
         "title": "Comptes et dettes",
@@ -797,7 +804,8 @@
         "categories": "Dépenses par catégorie",
         "all": "Toutes les catégories ({{total}})",
         "less": "Réduire",
-        "incomplete": "Le calcul des dépenses du mois nécessite les dépenses de chaque compte et les taux de change du mois."
+        "incomplete": "Le calcul des dépenses du mois nécessite les dépenses de chaque compte et les taux de change du mois.",
+        "split": "Non réparti, <split>Répartir par catégorie</split>"
       },
       "loadError": "Échec du chargement des données",
       "closeCta": "Clôturer {{month}}",
@@ -811,7 +819,9 @@
       "family": {
         "goals": "Objectifs de la famille",
         "amount": "{{current}} sur {{target}}",
-        "short": "Pour atteindre tous les objectifs à temps, il vous faut {{amount}} de plus par mois."
+        "short": "Pour atteindre tous les objectifs à temps, il vous faut {{amount}} de plus par mois.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "Pour y arriver à temps, il vous faut {{amount}} de plus par mois."
       },
       "toMonth": "{{amount}} par rapport à {{month}}",
       "savingsRate": "taux d’épargne {{rate}}",
@@ -907,7 +917,7 @@
         "member": "Par titulaire",
         "currency": "Par devise"
       },
-      "liquid": "Disponible immédiatement <b>{{amount}}</b>, {{share}} : les comptes bancaires. Les comptes-titres demandent des jours, l’immobilier des mois.",
+      "liquid": "<b>{{amount}}</b> sont disponibles immédiatement, sur les comptes bancaires.",
       "historyTitle_one": "Actifs sur {{count}} mois",
       "historyTitle_many": "Actifs sur {{count}} mois",
       "historyTitle_other": "Actifs sur {{count}} mois",
@@ -916,7 +926,7 @@
       "historyTitleYears_other": "Actifs sur {{count}} ans",
       "historySince": "depuis {{month}} {{year}}",
       "historyEvent": "{{month}} : {{change}}, le mois le plus marqué",
-      "historyMore": "Historique détaillé : pourcentages, séries séparées, dates au choix",
+      "historyMore": "Tout l’historique",
       "holdingsTitle": "Comptes et biens",
       "cols": {
         "change": "Variation {{period}}"
@@ -925,13 +935,21 @@
       "noChange": "aucune variation",
       "opened": "nouveau sur la période",
       "closed": "clôturé sur la période",
-      "liquidAny": "Disponible immédiatement <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "<b>{{amount}}</b> sont disponibles immédiatement.",
       "noRate": "pas de taux de change",
       "startNoRate": "pas de taux au début",
       "incomplete": "Certaines valeurs d’actifs sont indisponibles pour cette période.",
       "incompleteHistory": "Une partie de l’historique du patrimoine est indisponible.",
       "comparisonUnavailable": "comparaison indisponible",
-      "compositionHidden": "Les comptes et les biens qui valent zéro ou moins n’apparaissent pas sur les barres : {{count}}. Ils sont comptés dans les totaux et figurent dans la liste ci-dessous."
+      "compositionHidden": "Les comptes et les biens qui valent zéro ou moins n’apparaissent pas sur les barres : {{count}}. Ils sont comptés dans les totaux et figurent dans la liste ci-dessous.",
+      "liquidBroker": "Retirer l’argent des comptes-titres prend quelques jours.",
+      "liquidEstate": "Vendre un bien immobilier prend des mois.",
+      "one": {
+        "real_estate": "Bien immobilier",
+        "broker": "Compte-titres",
+        "bank": "Compte bancaire",
+        "other": "Autre"
+      }
     },
     "accounts": {
       "noRate": "sans taux : {{count}}"
@@ -1061,7 +1079,9 @@
       "noConversion": "Pas de taux de change pour convertir la valeur d’un bien"
     },
     "goals": {
-      "title": "Objectifs"
+      "title": "Objectifs",
+      "lateOne": "L’objectif « {{name}} » est en retard",
+      "lateMany": "Objectifs en retard : {{names}}"
     },
     "health": {
       "route": "Santé financière",
@@ -1108,6 +1128,16 @@
         "overspent": "Vous dépensez plus que vous ne gagnez.",
         "aheadOfPrices": "Sur un an, le patrimoine net a augmenté de {{value}} de plus que les prix.",
         "behindPrices": "Sur un an, le patrimoine net a pris {{value}} de retard sur les prix."
+      },
+      "todo": {
+        "savings_rate": "Vous mettez de côté {{value}} des revenus : {{zone}}",
+        "savings_rate_overspent": "Vous dépensez plus que vous ne gagnez : {{zone}}",
+        "emergency_months": "Une réserve de {{value}} : {{zone}}",
+        "debt_to_asset": "Les dettes représentent {{value}} de tout ce que vous avez : {{zone}}",
+        "real_growth_yoy": "Patrimoine net face aux prix sur l’année {{value}} : {{zone}}",
+        "avg_debt_rate": "Les banques prennent {{value}} par an : {{zone}}",
+        "consumer_debt_months": "Les dettes hors crédit immobilier représentent {{value}} de revenus : {{zone}}",
+        "debt_payment_ratio": "Les mensualités de crédit prennent {{value}} des revenus : {{zone}}"
       }
     },
     "claude_prompts": {
@@ -1164,7 +1194,8 @@
           "surplus": "excédent sur les versements aux objectifs {{value}}/mois",
           "shortfall": "il manque {{value}}/mois pour les versements aux objectifs"
         }
-      }
+      },
+      "ask": "Demander à Claude"
     },
     "advisor": {
       "title": "Conseiller",
@@ -1187,7 +1218,7 @@
       "startDay": "À partir du jour",
       "hour": "À",
       "timezone": "Fuseau horaire",
-      "zoneError": "Fuseau horaire inconnu. Choisissez-en un dans la liste, par exemple Europe/Paris",
+      "zoneError": "Fuseau horaire inconnu. Choisissez-en un autre dans la liste",
       "repeats": "Se répète chaque jour jusqu’à la clôture du mois",
       "sent": "Envoyé",
       "sendFailed": "Impossible d’envoyer",
@@ -1205,7 +1236,7 @@
         "openApp": "Ouvrez « Clôturer le mois » dans l’application.",
         "test": "Message de test : les rappels pour les mois non clôturés sont configurés."
       },
-      "zoneNow": "{{offset}}, actuellement {{time}}"
+      "zoneNow": "Heure actuelle là-bas : {{time}}"
     }
   },
   "users": {
@@ -1356,7 +1387,7 @@
     "recipients": "Destinataires",
     "recipientsHint": "Qui reçoit les rappels dans Telegram.",
     "schedule": "Calendrier",
-    "scheduleHint": "Pour tous les destinataires, dans le fuseau horaire choisi.",
+    "scheduleHint": "Pour tous les destinataires.",
     "remind": "Rappeler les mois non clôturés",
     "test": "Vérifier l’envoi",
     "testHint": "Seul le destinataire sélectionné reçoit le message de test.",

@@ -1,7 +1,7 @@
 {
   "availability": {
-    "heroLabel": "Ce que vous pouvez dépenser",
-    "freeLabel": "Libre ({{month}})",
+    "heroLabel": "Argent sur les comptes",
+    "freeLabel": "Libre, {{month}}",
     "freeLead": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés.",
     "freeLeadMonths": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés : {{months}} de dépenses habituelles.",
     "unavailable": "Non disponible immédiatement",
@@ -23,7 +23,7 @@
     "waitHow": "Les comptes bancaires comptent d’eux-mêmes comme disponibles. Un compte avec de l’argent mis de côté ou indisponible la dernière fois, un placement ou un autre type de compte demande une réponse chaque mois : l’argent est-il disponible tout de suite, et quelle part est mise de côté. Les suggestions viennent du mois précédent.",
     "missingRate": "Le calcul a besoin du taux de change de la devise du compte pour ce mois.",
     "accountsTitle": "Comptes pour {{month}}",
-    "accountsMeta": "{{confirmed}} comptés sur {{total}} ; montants dans la devise du compte",
+    "accountsMeta": "{{confirmed}} comptés sur {{total}}",
     "captionBefore": "{{month}} : disponible, mis de côté {{amount}}",
     "captionBeforeUnavailable": "{{month}} : non disponible",
     "captionNegative": "une dette : non comptée dans l’argent à dépenser",
@@ -61,7 +61,7 @@
     "enterAmount": "Saisissez un montant ou 0",
     "useValues": "Reprendre les valeurs ({{month}})",
     "captionInvalid": "les montants de ce mois ne correspondent pas au solde : répondez à nouveau",
-    "noCoverage": "Les mois de dépenses habituelles exigent trois mois clôturés consécutifs de dépenses connues et positives, se terminant au mois du solde.",
+    "noCoverage": "On ne sait pas combien de mois cet argent couvre : il n’y a pas de dépenses pour les mois clôturés.",
     "waitingFor_one": "En attente d’une réponse pour {{count}} compte",
     "waitingFor_many": "En attente d’une réponse pour {{count}} comptes",
     "waitingFor_other": "En attente d’une réponse pour {{count}} comptes",
@@ -69,7 +69,15 @@
     "howCounted": "Comment c’est calculé",
     "captionKeep": "{{amount}} à ne pas toucher : {{why}}",
     "answer": "Répondre",
-    "answerName": "Répondre : {{name}}"
+    "answerName": "Répondre : {{name}}",
+    "onAccountsLabel": "Sur les comptes, {{month}}",
+    "atOnceLabel": "Disponible immédiatement, {{month}}",
+    "shortAll": "C’est toute votre réserve : elle couvre {{months}} de dépenses. Il n’y a pas encore d’argent libre : une épargne de précaution de {{goalMonths}} représente {{goal}}.",
+    "shortSplit": "L’argent disponible immédiatement et non promis aux objectifs ni aux paiements couvre {{months}} de dépenses. Il n’y a pas encore d’argent libre : une épargne de précaution de {{goalMonths}} représente {{goal}}.",
+    "spendingNote": "Un mois de dépenses est calculé comme dans « Santé financière » : {{amount}}.",
+    "notSetAside": "Non mis de côté",
+    "setAside": "Mettre une partie de côté",
+    "setAsideName": "Mettre une partie de côté : {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -119,7 +127,12 @@
     "health": {
       "noInflation": "La croissance réelle a besoin de l’inflation et de sa devise : renseignez-les dans <params>Paramètres → Général</params>.",
       "byZone": "Indicateurs par zone",
-      "zoneCount": "{{zone}} : {{count}}"
+      "zoneCount": "{{zone}} : {{count}}",
+      "gap": {
+        "savings_rate": "Il vous manque {{amount}} par mois pour atteindre {{goal}} des revenus.",
+        "emergency_months": "Il vous manque {{amount}} pour avoir une réserve de {{goal}}."
+      },
+      "notYet": "Pas encore"
     }
   },
   "goalsPage": {
@@ -136,7 +149,8 @@
       "needOffMeta": "pour tenir les échéances ; combien vous épargnez : pas de données",
       "progress": "Épargné {{pct}}",
       "lack": "Il manque {{amount}} par mois : {{names}}",
-      "enough": "suffisant, il reste {{amount}}"
+      "enough": "suffisant, il reste {{amount}}",
+      "savingMetaOne": "pour {{months}}"
     },
     "status": {
       "done": "atteint",
@@ -166,7 +180,7 @@
     "kpi": {
       "figures": "Les chiffres de l’objectif",
       "saved": "Épargné",
-      "savedMeta": "sur {{target}} ({{pct}})",
+      "savedMeta": "sur {{target}}",
       "need": "Nécessaire par mois",
       "needMeta": "{{left}} restant sur {{span}}",
       "needOverdue": "échéance dépassée : tout ce qui reste",
@@ -181,11 +195,13 @@
       "lateBy": "{{span}} après l’échéance",
       "never": "pas avec l’épargne actuelle",
       "needFlows": "nécessite les revenus et dépenses",
-      "forecast": "Prévision (croissance de {{rate}} % par an)"
+      "forecast": "Prévision (croissance de {{rate}} % par an)",
+      "getsOne": "Épargne par mois",
+      "getsShort": "il manque {{amount}}"
     },
     "verdict": {
-      "late": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois, soit {{more}} de plus, ou <move>reportez l’échéance à {{reached, month}}</move>.",
-      "lateNoMove": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois, soit {{more}} de plus.",
+      "late": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois ou <move>reportez l’échéance à {{reached, month}}</move>.",
+      "lateNoMove": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois.",
       "overdue": "L’échéance ({{deadline, month}}) est dépassée ; selon le plan, l’objectif est atteint en {{reached, month}}.",
       "overdueNever": "L’échéance ({{deadline, month}}) est dépassée ; avec l’épargne actuelle, l’objectif n’est pas atteint.",
       "onTrackFirst": "Il reçoit tout ce dont il a besoin : {{amount}} par mois jusqu’en {{month, month}}. Il est premier dans la file : son échéance est la plus proche.",
@@ -208,8 +224,8 @@
     "chart": {
       "title": "Comment il s’accumule",
       "fireTitle": "Quand il est atteint",
-      "meta": "par mois, d’après l’épargne actuelle, en {{currency}}",
-      "fireMeta": "avec les versements que laisse la file des objectifs, en {{currency}}",
+      "meta": "par mois, d’après l’épargne actuelle",
+      "fireMeta": "avec les versements que laisse la file des objectifs",
       "label": "Comment « {{name}} » s’accumule selon le plan",
       "fireLabel": "La prévision d’épargne pour « {{name}} »",
       "deadline": "échéance {{month}}",
@@ -238,10 +254,11 @@
       "laterValue": "dès {{month, month}} : {{amount}}",
       "total": "Total",
       "spare": "{{amount}} de marge",
-      "note": "La part d’un objectif atteint passe au suivant. La prévision d’indépendance compte {{rate}} % par an ; les autres objectifs, aucun rendement.",
+      "note": "La part d’un objectif atteint passe au suivant.",
       "off": "Sans suivi des revenus et dépenses, le montant épargné est inconnu et la file des objectifs ne peut pas être établie. Les objectifs ont besoin par mois de : {{list}}.",
       "offItem": "{{amount}} pour {{name}}",
-      "reachedLate": "{{month}}, en retard"
+      "reachedLate": "{{month}}, en retard",
+      "noteFire": "La prévision d’indépendance compte {{rate}} % par an ; les autres objectifs, aucun rendement."
     },
     "form": {
       "editTitle": "Modifier l’objectif",
@@ -297,6 +314,7 @@
     "onTime_many": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTime_other": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTimeOff": "On ne sait pas si les objectifs sont dans les temps : les revenus et dépenses ne sont pas suivis.",
-    "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé."
+    "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé.",
+    "onAccounts": "Les comptes bancaires contiennent actuellement {{amount}}."
   }
 }

@@ -4,13 +4,13 @@
       "question": "Reicht das verfügbare Geld für die kommenden Monate?",
       "answer": "Niedrigster Stand in diesem Szenario: {{amount}}",
       "needInputs": "Geben Sie verfügbares Geld, monatliche Einnahmen und Ausgaben ein, um das Szenario zu berechnen.",
-      "assumptions": "Monatliches Szenario ab {{month}}, in {{currency}}. Die vorgeschlagenen Einnahmen und Ausgaben beruhen auf drei vollständigen Monaten; bekannte einmalige Einnahmen sind ausgenommen. Prüfen Sie alle Annahmen.",
+      "assumptions": "Monatliches Szenario ab {{month, month}}, in {{currency}}. Die vorgeschlagenen Einnahmen und Ausgaben beruhen auf drei vollständigen Monaten; bekannte einmalige Einnahmen sind ausgenommen. Prüfen Sie alle Annahmen.",
       "settings": "Annahmen und Stressszenario",
-      "starting": "Startkapital nach Zielen und festen Rechnungen",
+      "starting": "Startkapital",
       "income": "Erwartete monatliche Einnahmen",
-      "expense": "Monatliche Ausgaben einschließlich Kreditraten",
+      "expense": "Monatliche Ausgaben mit Krediten",
       "reserve": "Mindestreserve",
-      "goalContribution": "Zusätzliche monatliche Beiträge zu Zielen",
+      "goalContribution": "Monatliche Beiträge zu Zielen",
       "incomeLossPct": "Einnahmenrückgang, %",
       "lossMonths": "Monate mit geringeren Einnahmen",
       "expenseIncreasePct": "Ausgabenanstieg, %",
@@ -79,7 +79,8 @@
       "selectedMonth": "gewählter Monat",
       "selectedPeriod": "gewählter Zeitraum",
       "strip": "im Monat gespart",
-      "column": "{{month}}: Einnahmen {{income}}, Ausgaben {{expense}}, gespart {{net}}"
+      "column": "{{month}}: Einnahmen {{income}}, Ausgaben {{expense}}, gespart {{net}}",
+      "later": "Das Diagramm nach Monat erscheint, sobald Sie {{month}} abschließen."
     },
     "expenses": {
       "title": "Wohin das Geld ging",
@@ -133,8 +134,8 @@
     },
     "flow": {
       "title": "Wohin die Einnahmen flossen",
-      "findingOverspent": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld.",
-      "findingOverspentPaid": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld. Die Kreditraten haben dennoch {{paidDown}} der Schulden getilgt.",
+      "findingOverspent": "Sie haben {{spent}} ausgegeben, das sind {{net}} mehr als Ihre Einnahmen von {{income}}: Die Differenz stammte aus Ihrem Geld.",
+      "findingOverspentPaid": "Sie haben {{spent}} ausgegeben und {{paidDown}} Schulden getilgt, zusammen {{net}} mehr als Ihre Einnahmen von {{income}}: Die Differenz stammte aus Ihrem Geld.",
       "node": {
         "stayed": "Auf den Konten geblieben",
         "paidDown": "Getilgte Schulden",
@@ -142,7 +143,12 @@
         "mandatory": "Notwendig",
         "optional": "Freiwillig",
         "interest": "Kreditzinsen",
-        "notSplit": "Nicht nach Kategorie aufgeteilt"
+        "notSplit": "Nicht nach Kategorie aufgeteilt",
+        "saved": "Gespart",
+        "overspent": "Mehrausgaben",
+        "spent": "Ausgegeben",
+        "fromAccounts": "Von den Konten genommen",
+        "fromInvestments": "Aus Anlagen entnommen"
       },
       "newLoans": "In diesem Zeitraum aufgenommene Kredite: {{names}}.",
       "noRate": "Für einige Beträge liegt kein Wechselkurs vor, daher wird das Diagramm nicht gezeichnet.",
@@ -151,7 +157,8 @@
       "linesExceedFix": "Kategorien von {{month}} korrigieren",
       "empty": "In {{period}} ist nichts eingegangen.",
       "who": "Wessen Einnahmen",
-      "finding": "Von {{income}} Einnahmen haben Sie {{saved}} behalten und {{spent}} ausgegeben."
+      "finding": "Von {{income}} Einnahmen haben Sie {{spent}} ausgegeben und {{net}} gespart.",
+      "findingPaid": "Von {{income}} Einnahmen haben Sie {{spent}} ausgegeben, {{net}} gespart und {{paidDown}} Schulden getilgt."
     }
   },
   "capitalChange": {

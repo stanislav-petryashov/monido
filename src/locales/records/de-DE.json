@@ -191,7 +191,115 @@
         "demo_data": "Demo geladen",
         "history_import": "Verlauf importiert",
         "history_remove": "Verlauf entfernt"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Saldo des Kontos {{name}} hinzugefügt",
+          "update": "Saldo des Kontos {{name}} geändert",
+          "delete": "Saldo des Kontos {{name}} gelöscht"
+        },
+        "monthly_cashflow": {
+          "insert": "Einnahmen und Ausgaben des Kontos {{name}} hinzugefügt",
+          "update": "Einnahmen und Ausgaben des Kontos {{name}} geändert",
+          "delete": "Einnahmen und Ausgaben des Kontos {{name}} gelöscht"
+        },
+        "flow_lines": {
+          "insert": "Betrag in der Kategorie {{name}} hinzugefügt",
+          "update": "Betrag in der Kategorie {{name}} geändert",
+          "delete": "Betrag in der Kategorie {{name}} gelöscht"
+        },
+        "category_spending": {
+          "insert": "Ausgaben in der Kategorie {{name}} hinzugefügt",
+          "update": "Ausgaben in der Kategorie {{name}} geändert",
+          "delete": "Ausgaben in der Kategorie {{name}} gelöscht"
+        },
+        "spending_categories": {
+          "insert": "Kategorie {{name}} hinzugefügt",
+          "update": "Kategorie {{name}} geändert",
+          "delete": "Kategorie {{name}} gelöscht"
+        },
+        "loans": {
+          "insert": "Kredit {{name}} hinzugefügt",
+          "update": "Kredit {{name}} geändert",
+          "delete": "Kredit {{name}} gelöscht"
+        },
+        "loan_early_payments": {
+          "insert": "Sondertilgung für Kredit {{name}} hinzugefügt",
+          "update": "Sondertilgung für Kredit {{name}} geändert",
+          "delete": "Sondertilgung für Kredit {{name}} gelöscht"
+        },
+        "loan_payments": {
+          "insert": "Rate für Kredit {{name}} hinzugefügt",
+          "update": "Rate für Kredit {{name}} geändert",
+          "delete": "Rate für Kredit {{name}} gelöscht"
+        },
+        "account_transfers": {
+          "insert": "Einzahlung oder Entnahme beim Konto {{name}} hinzugefügt",
+          "update": "Einzahlung oder Entnahme beim Konto {{name}} geändert",
+          "delete": "Einzahlung oder Entnahme beim Konto {{name}} gelöscht"
+        },
+        "real_estate": {
+          "insert": "Wert der Immobilie {{name}} hinzugefügt",
+          "update": "Wert der Immobilie {{name}} geändert",
+          "delete": "Wert der Immobilie {{name}} gelöscht"
+        },
+        "goals": {
+          "insert": "Ziel {{name}} hinzugefügt",
+          "update": "Ziel {{name}} geändert",
+          "delete": "Ziel {{name}} gelöscht"
+        },
+        "members": {
+          "insert": "Mitglied {{name}} hinzugefügt",
+          "update": "Mitglied {{name}} geändert",
+          "delete": "Mitglied {{name}} gelöscht"
+        },
+        "currencies": {
+          "insert": "Währung {{name}} hinzugefügt",
+          "update": "Währung {{name}} geändert",
+          "delete": "Währung {{name}} gelöscht"
+        },
+        "other": {
+          "insert": "Eintrag {{name}} ({{table}}) hinzugefügt",
+          "update": "Eintrag {{name}} ({{table}}) geändert",
+          "delete": "Eintrag {{name}} ({{table}}) gelöscht"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} Kontosaldo",
+        "assets_other": "{{count}} Kontosalden",
+        "monthly_cashflow_one": "{{count}} Eintrag zu Einnahmen und Ausgaben",
+        "monthly_cashflow_other": "{{count}} Einträge zu Einnahmen und Ausgaben",
+        "flow_lines_one": "{{count}} Betrag nach Kategorie",
+        "flow_lines_other": "{{count}} Beträge nach Kategorie",
+        "category_spending_one": "{{count}} Ausgabe nach Kategorie",
+        "category_spending_other": "{{count}} Ausgaben nach Kategorie",
+        "spending_categories_one": "{{count}} Kategorie",
+        "spending_categories_other": "{{count}} Kategorien",
+        "loans_one": "{{count}} Kredit",
+        "loans_other": "{{count}} Kredite",
+        "loan_early_payments_one": "{{count}} Sondertilgung",
+        "loan_early_payments_other": "{{count}} Sondertilgungen",
+        "loan_payments_one": "{{count}} Kreditrate",
+        "loan_payments_other": "{{count}} Kreditraten",
+        "account_transfers_one": "{{count}} Einzahlung oder Entnahme",
+        "account_transfers_other": "{{count}} Einzahlungen und Entnahmen",
+        "real_estate_one": "{{count}} Immobilienwert",
+        "real_estate_other": "{{count}} Immobilienwerte",
+        "goals_one": "{{count}} Ziel",
+        "goals_other": "{{count}} Ziele",
+        "members_one": "{{count}} Mitglied",
+        "members_other": "{{count}} Mitglieder",
+        "currencies_one": "{{count}} Währung",
+        "currencies_other": "{{count}} Währungen",
+        "other_one": "{{count}} Eintrag ({{table}})",
+        "other_other": "{{count}} Einträge ({{table}})"
+      },
+      "many": {
+        "insert": "{{things}} hinzugefügt",
+        "update": "{{things}} geändert",
+        "delete": "{{things}} gelöscht"
+      },
+      "showAll": "Alle {{count}} anzeigen"
     },
     "params": {
       "inflationShown": "Inflation: {{rate}} % pro Jahr, {{currency}}",
@@ -433,7 +541,7 @@
         "deleted": "Sondertilgung gelöscht",
         "meta_one": "{{count}} Zahlung, {{total}}, neueste zuerst",
         "meta_other": "{{count}} Zahlungen, {{total}}, neueste zuerst",
-        "empty": "Noch keine Sondertilgungen. Wählen Sie „Sondertilgung“, um die Zinsersparnis zu berechnen.",
+        "empty": "noch keine",
         "actions": "Aktionen",
         "choose": "Was verringert wird und was es bringt",
         "lastPayment": "letzte Rate am {{date}}",
@@ -467,8 +575,8 @@
         "early": "Sondertilgung",
         "closing": "Restschuld",
         "empty": "Keine Daten für den Tilgungsplan. Prüfen Sie Kreditbetrag, Zinssatz, Laufzeit und Auszahlungsdatum",
-        "next": "nächste Rate am {{date}}, {{currency}}",
-        "lastOn": "letzte Rate am {{date}}, {{currency}}",
+        "next": "nächste Rate am {{date}}",
+        "lastOn": "letzte Rate am {{date}}",
         "near_one": "Kommende Raten ({{count}} insgesamt)",
         "near_other": "Kommende Raten ({{count}} insgesamt)",
         "recent": "Letzte Raten",
@@ -526,10 +634,10 @@
       },
       "list": "Kredite",
       "listing": {
-        "until": "bis {{date}}, {{share}} getilgt",
+        "until": "{{rate}}, bis {{date}}",
         "closed": "getilgt am {{date}}",
         "payments": "Raten pro Monat",
-        "paymentsShare": "{{payment}} ({{share}} der Einnahmen)",
+        "paymentsShare": "{{payment}}, {{share}} der Einnahmen",
         "paymentsTrack": "Die Rate jedes Kredits in der Monatssumme",
         "ends": "Wann sie enden",
         "endsNext": "ab {{month}} bleiben nur {{payment}} pro Monat",
@@ -549,7 +657,8 @@
         "cut": "Sondertilgungen haben {{span}} eingespart",
         "ofInterest": "−{{amount}} Zinsen",
         "early_one": "{{count}} Sondertilgung",
-        "early_other": "{{count}} Sondertilgungen"
+        "early_other": "{{count}} Sondertilgungen",
+        "ofPrincipal": "{{amount}} von {{principal}} Schulden"
       }
     },
     "close": {
@@ -595,7 +704,7 @@
       "closedToast": "{{month}} abgeschlossen",
       "reopenedToast": "{{month}} wieder geöffnet",
       "allClosed": "Alle Monate sind abgeschlossen",
-      "nextOne": "Der nächste ist {{month}}; er kann ab {{day}} abgeschlossen werden.",
+      "nextOne": "{{month}} kann ab {{day}} abgeschlossen werden.",
       "hintStart": "Anfangssalden: Geben Sie ein, was heute auf jedem Konto ist. Sie werden zum {{date}} gespeichert; beim nächsten Abschluss werden die genauen Zahlen zum Monatsende abgefragt.",
       "firstTime": "Geben Sie beim ersten Mal ein, wie viel Geld jetzt auf den Konten ist.",
       "hintBalance": "Geben Sie für jedes Konto den Saldo am Monatsende ein. Null ist ein Wert; ein leeres Feld bedeutet „nicht ausgefüllt“.",
@@ -1031,25 +1140,27 @@
         "ofPrice": "{{pct}} des Preises {{price}}",
         "perYear": "Durchschnitt pro Jahr",
         "overYears_one": "über {{count}} Jahr: {{from}} → {{to}}",
-        "overYears_other": "über {{count}} Jahre: {{from}} → {{to}}"
+        "overYears_other": "über {{count}} Jahre: {{from}} → {{to}}",
+        "unchanged": "Kaufpreis, seither unverändert"
       },
       "eq": {
         "figures": "Eigenkapital und Kredit",
         "equity": "Eigenkapital",
-        "equityMeta": "Wert − Kreditsaldo am {{date}}",
+        "equityMeta": "Wert minus Kredit am {{date}}",
         "madeOf": "Woraus sich der Wert {{value}} zusammensetzt",
         "barLabel": "Der Wert: Eigenkapital {{equity}}, Kredit {{loan}}",
         "equityShare": "Eigenkapital {{pct}}",
         "loanShare": "Kredit {{pct}}",
-        "equityMeta_mortgage": "Wert − Hypothekensaldo am {{date}}",
+        "equityMeta_mortgage": "Wert minus Hypothek am {{date}}",
         "loanShare_mortgage": "Hypothek {{pct}}",
         "barLabel_mortgage": "Der Wert: Eigenkapital {{equity}}, Hypothek {{loan}}",
         "debt": "Kredit",
-        "debt_mortgage": "Hypothek"
+        "debt_mortgage": "Hypothek",
+        "openLoan": "Kredit öffnen"
       },
       "chart": {
         "title": "Wert nach Jahr",
-        "meta": "seit dem Kauf, in {{currency}}",
+        "meta": "seit dem Kauf",
         "label": "Der Wert von {{name}} nach Jahr seit dem Kauf",
         "purchase": "Kauf {{price}}, {{date}}",
         "purchaseShort": "Kauf {{price}}",
@@ -1074,10 +1185,12 @@
         "end": "Jetzt ({{month}})",
         "endShort": "Jetzt",
         "repaidLoan": "Getilgt {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Hypothek getilgt: {{from}} → {{to}}"
+        "repaid_mortgage": "Hypothek getilgt: {{from}} → {{to}}",
+        "story": "Beim Kauf betrug das Eigenkapital {{start}}. Seitdem wurden {{repaid}} des Kredits getilgt; das Eigenkapital beträgt jetzt {{end}}.",
+        "story_mortgage": "Beim Kauf betrug das Eigenkapital {{start}}. Seitdem wurden {{repaid}} der Hypothek getilgt; das Eigenkapital beträgt jetzt {{end}}."
       },
-      "tableMeta_one": "{{count}} Eintrag, neueste zuerst, in {{currency}}",
-      "tableMeta_other": "{{count}} Einträge, neueste zuerst, in {{currency}}",
+      "tableMeta_one": "{{count}} Eintrag, neueste zuerst",
+      "tableMeta_other": "{{count}} Einträge, neueste zuerst",
       "vsPrevious": "gegenüber dem vorherigen Wert",
       "actions": "Aktionen",
       "equalsPrice": "= der Kaufpreis",
@@ -1091,7 +1204,8 @@
       "firstValuation": "Erster Wert: Ab ihm zählt die Immobilie zu den Vermögenswerten. Er ist in der Kaufwährung.",
       "enterAny": "Wert eingeben",
       "equityOf": "Eigenkapital {{equity}}",
-      "staleValue": "Für {{year}} gibt es noch keinen Wert. Wir verwenden den von {{valued}}."
+      "staleValue": "Für {{year}} gibt es noch keinen Wert. Wir verwenden den von {{valued}}.",
+      "menuValue": "Wert für {{year}} bearbeiten"
     }
   },
   "ux": {
@@ -1116,7 +1230,9 @@
         "returnSince": "{{gain}} verdient seit {{month}} {{year}}",
         "returnShort_one": "{{gain}} verdient in {{count}} Monat; die Jahresrendite braucht 6",
         "returnShort_other": "{{gain}} verdient in {{count}} Monaten; die Jahresrendite braucht 6",
-        "returnUnknown": "Tragen Sie in „Monat abschließen“ ein, was eingezahlt oder entnommen wurde"
+        "returnUnknown": "Tragen Sie in „Monat abschließen“ ein, was eingezahlt oder entnommen wurde",
+        "income": "Eingegangen, {{month}}",
+        "expense": "Abgeflossen, {{month}}"
       },
       "range": {
         "title": "Über 12 Monate: von <b>{{min}}</b> bis <b>{{max}}</b>"
@@ -1184,7 +1300,7 @@
     "personalHint": "Persönliche Benachrichtigungen und Anmeldung mit Telegram.",
     "connectBotFirst": "Verbinden Sie zuerst unten den Telegram-Bot",
     "personalMessages": "Persönliche Nachrichten",
-    "conversationHint": "Die Bot-Befehle sind /help und /summary: Hilfe und eine Finanzübersicht der Familie.",
+    "conversationHint": "/help zeigt die Befehle, /summary sendet eine Finanzübersicht der Familie.",
     "access": "Zugang zur Website",
     "rename": "Namen ändern",
     "renamed": "Name geändert",

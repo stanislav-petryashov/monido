@@ -191,7 +191,9 @@
   "cards": {
     "zone": {
       "known": "Zone: {{zone}}. Schwellen: {{thresholds}}",
-      "unknown": "Zone nicht bestimmt. Schwellen: {{thresholds}}"
+      "unknown": "Zone nicht bestimmt. Schwellen: {{thresholds}}",
+      "upTo": "bis {{value}}",
+      "from": "ab {{value}}"
     },
     "compare": {
       "typical": "Auf Basis der durchschnittlichen Ausgaben über 3 Mon.",
@@ -729,7 +731,8 @@
     "availableMoney": "Verfügbares Geld",
     "settings": "Einstellungen",
     "familyAccess": "Familie und Zugriff",
-    "data": "Daten"
+    "data": "Daten",
+    "closeShort": "Monat"
   },
   "pages": {
     "overview": {
@@ -755,7 +758,11 @@
         "overspentIn": "Mehr ausgegeben als eingenommen {{inMonth}}",
         "savedYear": "{{amount}} in 12 Monaten",
         "savings": "Ersparnisse",
-        "savingsOf": "Konten, Bargeld und Anlagen"
+        "savingsOf": "Konten, Bargeld und Anlagen",
+        "chartAfter": "Das Diagramm erscheint nach {{month}}",
+        "chartNeeds": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann ab {{day}} abgeschlossen werden.",
+        "chartNeedsOpen": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann jetzt abgeschlossen werden.",
+        "chartImport": "Salden bisher in einer Tabelle geführt? <import>Importieren Sie Ihren Verlauf</import>, und das Diagramm ist sofort da."
       },
       "ledger": {
         "title": "Konten und Schulden",
@@ -785,7 +792,8 @@
         "categories": "Ausgaben nach Kategorie",
         "all": "Alle Kategorien ({{total}})",
         "less": "Weniger anzeigen",
-        "incomplete": "Für die Monatssumme werden die Ausgaben aller Konten und die Wechselkurse des Monats benötigt."
+        "incomplete": "Für die Monatssumme werden die Ausgaben aller Konten und die Wechselkurse des Monats benötigt.",
+        "split": "Nicht aufgeteilt, <split>Nach Kategorie aufteilen</split>"
       },
       "loadError": "Daten konnten nicht geladen werden",
       "closeCta": "{{month}} abschließen",
@@ -799,7 +807,9 @@
       "family": {
         "goals": "Familienziele",
         "amount": "{{current}} von {{target}}",
-        "short": "Um jedes Ziel rechtzeitig zu erreichen, fehlen {{amount}} pro Monat."
+        "short": "Um jedes Ziel rechtzeitig zu erreichen, fehlen {{amount}} pro Monat.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "Um es rechtzeitig zu schaffen, fehlen {{amount}} pro Monat."
       },
       "toMonth": "{{amount}} gegenüber {{month}}",
       "savingsRate": "Sparquote {{rate}}",
@@ -891,14 +901,14 @@
         "member": "Nach Inhaber",
         "currency": "Nach Währung"
       },
-      "liquid": "Sofort verfügbar <b>{{amount}}</b>, {{share}}: die Bankkonten. Depots brauchen Tage, Immobilien Monate.",
+      "liquid": "<b>{{amount}}</b> sind sofort verfügbar, auf den Bankkonten.",
       "historyTitle_one": "Vermögenswerte über {{count}} Monat",
       "historyTitle_other": "Vermögenswerte über {{count}} Monate",
       "historyTitleYears_one": "Vermögenswerte über {{count}} Jahr",
       "historyTitleYears_other": "Vermögenswerte über {{count}} Jahre",
       "historySince": "seit {{month}} {{year}}",
       "historyEvent": "{{month}}: {{change}}, der stärkste Monat",
-      "historyMore": "Detaillierter Verlauf: Prozente, einzelne Datenreihen, beliebige Daten",
+      "historyMore": "Gesamter Verlauf",
       "holdingsTitle": "Konten und Immobilien",
       "cols": {
         "change": "Änderung {{period}}"
@@ -907,13 +917,21 @@
       "noChange": "keine Änderung",
       "opened": "neu im Zeitraum",
       "closed": "im Zeitraum aufgelöst",
-      "liquidAny": "Sofort verfügbar <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "<b>{{amount}}</b> sind sofort verfügbar.",
       "noRate": "kein Wechselkurs",
       "startNoRate": "kein Kurs zu Beginn",
       "incomplete": "Einige Werte der Vermögenswerte sind für diesen Zeitraum nicht verfügbar.",
       "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar.",
       "comparisonUnavailable": "Vergleich nicht verfügbar",
-      "compositionHidden": "Konten und Immobilien mit einem Wert von null oder weniger erscheinen nicht in den Balken: {{count}}. Die Summen zählen sie mit, und sie stehen in der Liste unten."
+      "compositionHidden": "Konten und Immobilien mit einem Wert von null oder weniger erscheinen nicht in den Balken: {{count}}. Die Summen zählen sie mit, und sie stehen in der Liste unten.",
+      "liquidBroker": "Geld aus Depots auszuzahlen dauert Tage.",
+      "liquidEstate": "Immobilien zu verkaufen dauert Monate.",
+      "one": {
+        "real_estate": "Immobilie",
+        "broker": "Depot",
+        "bank": "Bankkonto",
+        "other": "Sonstiges"
+      }
     },
     "accounts": {
       "noRate": "ohne Kurs: {{count}}"
@@ -1042,7 +1060,9 @@
       "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen"
     },
     "goals": {
-      "title": "Ziele"
+      "title": "Ziele",
+      "lateOne": "Das Ziel „{{name}}“ liegt nicht im Zeitplan",
+      "lateMany": "Ziele nicht im Zeitplan: {{names}}"
     },
     "health": {
       "route": "Finanzielle Gesundheit",
@@ -1089,6 +1109,16 @@
         "overspent": "Sie geben mehr aus, als Sie einnehmen.",
         "aheadOfPrices": "Über das Jahr wuchs das Nettovermögen um {{value}} schneller als die Preise.",
         "behindPrices": "Über das Jahr blieb das Nettovermögen um {{value}} hinter den Preisen zurück."
+      },
+      "todo": {
+        "savings_rate": "Sie legen {{value}} der Einnahmen zurück: {{zone}}",
+        "savings_rate_overspent": "Sie geben mehr aus, als Sie einnehmen: {{zone}}",
+        "emergency_months": "Rücklage für {{value}}: {{zone}}",
+        "debt_to_asset": "Schulden sind {{value}} von allem, was Sie haben: {{zone}}",
+        "real_growth_yoy": "Nettovermögen im Jahr gegenüber den Preisen {{value}}: {{zone}}",
+        "avg_debt_rate": "Banken verlangen {{value}} pro Jahr: {{zone}}",
+        "consumer_debt_months": "Schulden ohne Hypotheken entsprechen {{value}} Einnahmen: {{zone}}",
+        "debt_payment_ratio": "Kreditraten kosten {{value}} der Einnahmen: {{zone}}"
       }
     },
     "claude_prompts": {
@@ -1145,7 +1175,8 @@
           "surplus": "Überschuss bei Zielbeiträgen {{value}}/Mon.",
           "shortfall": "{{value}}/Mon. fehlen für Zielbeiträge"
         }
-      }
+      },
+      "ask": "Claude fragen"
     },
     "advisor": {
       "title": "Berater",
@@ -1168,7 +1199,7 @@
       "startDay": "Ab Tag",
       "hour": "Um",
       "timezone": "Zeitzone",
-      "zoneError": "Unbekannte Zeitzone. Wählen Sie eine aus der Liste, zum Beispiel Europe/Moscow",
+      "zoneError": "Unbekannte Zeitzone. Wählen Sie eine andere aus der Liste",
       "repeats": "Wiederholt sich täglich, bis der Monat abgeschlossen ist",
       "sent": "Gesendet",
       "sendFailed": "Senden fehlgeschlagen",
@@ -1185,7 +1216,7 @@
         "openApp": "Öffnen Sie „Monat abschließen“ in der App.",
         "test": "Testnachricht: Erinnerungen an noch nicht abgeschlossene Monate sind eingerichtet."
       },
-      "zoneNow": "{{offset}}, jetzt {{time}}"
+      "zoneNow": "Dort ist es jetzt {{time}}"
     }
   },
   "users": {
@@ -1335,7 +1366,7 @@
     "recipients": "Empfänger",
     "recipientsHint": "Wer Erinnerungen in Telegram erhält.",
     "schedule": "Zeitplan",
-    "scheduleHint": "Für alle Empfänger, in der gewählten Zeitzone.",
+    "scheduleHint": "Für alle Empfänger.",
     "remind": "An nicht abgeschlossene Monate erinnern",
     "test": "Zustellung prüfen",
     "testHint": "Nur der gewählte Empfänger erhält die Testnachricht.",

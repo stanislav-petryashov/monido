@@ -4,13 +4,13 @@
       "question": "可用资金能否覆盖未来几个月？",
       "answer": "此情景中的最低余额：{{amount}}",
       "needInputs": "输入可用资金、月收入和支出以计算情景。",
-      "assumptions": "从{{month}}开始的月度情景，以{{currency}}计。建议的收入和支出基于三个完整月份；已知的一次性收入不计入。请检查所有假设。",
+      "assumptions": "从{{month, month}}开始的月度情景，以{{currency}}计。建议的收入和支出基于三个完整月份；已知的一次性收入不计入。请检查所有假设。",
       "settings": "假设和压力情景",
-      "starting": "扣除目标和已承诺账单后的初始资金",
+      "starting": "初始资金",
       "income": "预计月收入",
-      "expense": "月支出，含贷款还款",
+      "expense": "月支出（含贷款）",
       "reserve": "安全垫下限",
-      "goalContribution": "每月额外存入目标的金额",
+      "goalContribution": "每月存入目标的金额",
       "incomeLossPct": "收入减少，%",
       "lossMonths": "收入减少的月数",
       "expenseIncreasePct": "支出增加，%",
@@ -78,7 +78,8 @@
       "selectedMonth": "所选月份",
       "selectedPeriod": "所选期间",
       "strip": "当月储蓄",
-      "column": "{{month}}：收入{{income}}，支出{{expense}}，储蓄{{net}}"
+      "column": "{{month}}：收入{{income}}，支出{{expense}}，储蓄{{net}}",
+      "later": "结算{{month}}后，将显示按月的图表。"
     },
     "expenses": {
       "title": "钱花在了哪里",
@@ -130,8 +131,8 @@
     },
     "flow": {
       "title": "收入去向",
-      "findingOverspent": "你的支出比收入多{{amount}}：差额取自你的资金。",
-      "findingOverspentPaid": "你的支出比收入多{{amount}}：差额取自你的资金。贷款还款仍偿还了{{paidDown}}的债务。",
+      "findingOverspent": "你花了{{spent}}，比{{income}}的收入多{{net}}：差额取自你的资金。",
+      "findingOverspentPaid": "你花了{{spent}}，并偿还了{{paidDown}}的债务，合计比{{income}}的收入多{{net}}：差额取自你的资金。",
       "node": {
         "stayed": "留在账户中",
         "paidDown": "已偿还债务",
@@ -139,7 +140,12 @@
         "mandatory": "必要支出",
         "optional": "可选支出",
         "interest": "贷款利息",
-        "notSplit": "未按分类拆分"
+        "notSplit": "未按分类拆分",
+        "saved": "已存下",
+        "overspent": "超支",
+        "spent": "已支出",
+        "fromAccounts": "取自账户",
+        "fromInvestments": "从投资中取出"
       },
       "newLoans": "本期间新增的贷款：{{names}}。",
       "noRate": "部分金额没有汇率，因此未绘制图表。",
@@ -148,7 +154,8 @@
       "linesExceedFix": "修正{{month}}的分类",
       "empty": "{{period}}没有进账。",
       "who": "谁的收入",
-      "finding": "在{{income}}收入中，你留下了{{saved}}，花掉了{{spent}}。"
+      "finding": "在{{income}}收入中，你花掉了{{spent}}，存下了{{net}}。",
+      "findingPaid": "在{{income}}收入中，你花掉了{{spent}}，存下了{{net}}，并偿还了{{paidDown}}的债务。"
     }
   },
   "capitalChange": {

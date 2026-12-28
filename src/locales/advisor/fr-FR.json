@@ -51,11 +51,11 @@
         "oauthHelp": "Si Claude demande des paramètres d’autorisation, choisissez Se connecter maintenant → S’enregistrer automatiquement. Vous n’avez pas besoin de saisir de Client ID ni de Client Secret.",
         "teamHelp": "Pour Team et Enterprise, le propriétaire de l’espace de travail ajoute d’abord le connecteur. Chaque membre accorde ensuite l’accès séparément.",
         "helpLink": "Guide de connexion de Claude",
-        "successFamily": "Claude est connecté pour la famille",
-        "successFamilyHint": "Claude saisit les données au nom de la famille : relevés, crédits et dépenses. Activez Monido dans les connecteurs de votre conversation et posez votre première question.",
-        "grantedFamily_one": "Connecté pour la famille, {{count}} application, dernière autorisation {{date}}",
-        "grantedFamily_many": "Connecté pour la famille, {{count}} applications, dernière autorisation {{date}}",
-        "grantedFamily_other": "Connecté pour la famille, {{count}} applications, dernière autorisation {{date}}",
+        "successFamily": "Claude est connecté",
+        "successFamilyHint": "Claude saisit les données au nom de la famille : relevés, crédits et dépenses.",
+        "grantedFamily_one": "{{count}} application, dernière autorisation {{date}}.",
+        "grantedFamily_many": "{{count}} applications, dernière autorisation {{date}}.",
+        "grantedFamily_other": "{{count}} applications, dernière autorisation {{date}}.",
         "anotherApp": "Connecter une autre application",
         "confirmFamilyHint": "Dans la fenêtre Monido, vérifiez l’adresse de retour, puis autorisez l’accès. Si une connexion est demandée, saisissez le mot de passe familial.",
         "family": "La famille",
@@ -63,13 +63,13 @@
         "disconnectFamilyText": "Toute personne qui connaît le mot de passe familial peut reconnecter Claude. Pour mettre fin à l’accès définitivement, changez le mot de passe."
       },
       "use": {
-        "title": "Mode d’emploi",
-        "examplesTitle": "Essayez de demander à Claude",
+        "title": "Ce que Claude sait faire et les règles qu’il suit",
+        "examplesTitle": "Que demander",
         "examples": {
-          "1": "« Pouvons-nous nous offrir une voiture à 30 000 ? »",
-          "2": "« Que changerait pour nous un crédit immobilier de 250 000 sur 20 ans à 6,5 % ? »",
+          "1": "« Pouvons-nous nous offrir une voiture à {{amount}} ? »",
+          "2": "« Que changerait pour nous un crédit immobilier de {{amount}} sur 20 ans à 6,5 % ? »",
           "3": "« Combien de temps notre épargne de précaution tiendrait-elle si l’un de nous perdait ses revenus ? »",
-          "4": "« Classe ce relevé de carte par catégorie et enregistre-le. »"
+          "4": "« Classe notre relevé de carte de {{month}} dans nos catégories et enregistre-le »"
         },
         "canTitle": "Ce que Claude peut faire",
         "can": {

@@ -1,7 +1,7 @@
 {
   "availability": {
-    "heroLabel": "Quanto você pode gastar",
-    "freeLabel": "Livre ({{month}})",
+    "heroLabel": "Dinheiro nas contas",
+    "freeLabel": "Livre, {{month}}",
     "freeLead": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos.",
     "freeLeadMonths": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos: {{months}} de despesas habituais.",
     "unavailable": "Não disponível de imediato",
@@ -23,7 +23,7 @@
     "waitHow": "As contas bancárias contam como disponíveis por padrão. Uma conta com dinheiro separado ou que não estava disponível da última vez, um investimento ou outro tipo de conta precisa de uma resposta todo mês: o dinheiro está disponível na hora, e quanto dele está separado. As sugestões vêm do mês passado.",
     "missingRate": "O cálculo precisa da taxa de câmbio da moeda da conta para este mês.",
     "accountsTitle": "Contas de {{month}}",
-    "accountsMeta": "contadas {{confirmed}} de {{total}}; valores na moeda da conta",
+    "accountsMeta": "contadas {{confirmed}} de {{total}}",
     "captionBefore": "{{month}}: disponível, separado {{amount}}",
     "captionBeforeUnavailable": "{{month}}: não disponível",
     "captionNegative": "uma dívida: não entra no dinheiro para gastar",
@@ -61,7 +61,7 @@
     "enterAmount": "Informe um valor ou 0",
     "useValues": "Usar os valores de {{month}}",
     "captionInvalid": "os valores deste mês não cabem no saldo: responda de novo",
-    "noCoverage": "Meses de despesas habituais exigem três meses fechados seguidos com despesas conhecidas e positivas, terminando no mês do saldo.",
+    "noCoverage": "Não se sabe quantos meses esse dinheiro cobre: não há despesas dos meses fechados.",
     "waitingFor_one": "Aguardando resposta sobre {{count}} conta",
     "waitingFor_many": "Aguardando resposta sobre {{count}} contas",
     "waitingFor_other": "Aguardando resposta sobre {{count}} contas",
@@ -69,7 +69,15 @@
     "howCounted": "Como isto é calculado",
     "captionKeep": "{{amount}} não pode ser mexido: {{why}}",
     "answer": "Responder",
-    "answerName": "Responder: {{name}}"
+    "answerName": "Responder: {{name}}",
+    "onAccountsLabel": "Nas contas, {{month}}",
+    "atOnceLabel": "Disponível de imediato, {{month}}",
+    "shortAll": "Esta é toda a sua reserva: ela cobre {{months}} de despesas. Ainda não há dinheiro livre: uma reserva de emergência de {{goalMonths}} são {{goal}}.",
+    "shortSplit": "O dinheiro disponível de imediato e não comprometido com metas ou pagamentos cobre {{months}} de despesas. Ainda não há dinheiro livre: uma reserva de emergência de {{goalMonths}} são {{goal}}.",
+    "spendingNote": "Um mês de despesas é calculado como em “Saúde financeira”: {{amount}}.",
+    "notSetAside": "Não separado",
+    "setAside": "Separar uma parte",
+    "setAsideName": "Separar uma parte: {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -119,7 +127,12 @@
     "health": {
       "noInflation": "O crescimento real precisa da inflação e da moeda dela: defina-as em <params>Configurações → Geral</params>.",
       "byZone": "Indicadores por zona",
-      "zoneCount": "{{zone}}: {{count}}"
+      "zoneCount": "{{zone}}: {{count}}",
+      "gap": {
+        "savings_rate": "Faltam {{amount}} por mês para chegar a {{goal}} das receitas.",
+        "emergency_months": "Faltam {{amount}} para ter uma reserva de {{goal}}."
+      },
+      "notYet": "Ainda não"
     }
   },
   "goalsPage": {
@@ -136,7 +149,8 @@
       "needOffMeta": "para cumprir os prazos; quanto você poupa: sem dados",
       "progress": "Poupado {{pct}}",
       "lack": "Faltam {{amount}} por mês: {{names}}",
-      "enough": "é suficiente, sobram {{amount}}"
+      "enough": "é suficiente, sobram {{amount}}",
+      "savingMetaOne": "em {{months}}"
     },
     "status": {
       "done": "alcançada",
@@ -166,7 +180,7 @@
     "kpi": {
       "figures": "Os números da meta",
       "saved": "Poupado",
-      "savedMeta": "de {{target}} ({{pct}})",
+      "savedMeta": "de {{target}}",
       "need": "Necessário por mês",
       "needMeta": "faltam {{left}} em {{span}}",
       "needOverdue": "prazo vencido: tudo o que falta",
@@ -181,11 +195,13 @@
       "lateBy": "{{span}} depois do prazo",
       "never": "não com o valor poupado atual",
       "needFlows": "precisa de receitas e despesas",
-      "forecast": "Previsão (crescimento de {{rate}}% ao ano)"
+      "forecast": "Previsão (crescimento de {{rate}}% ao ano)",
+      "getsOne": "Poupado por mês",
+      "getsShort": "faltam {{amount}}"
     },
     "verdict": {
-      "late": "Pelo plano, ela terá {{atDeadline}} até {{deadline, month}}, faltando {{gap}}. Para cumprir, poupe {{meet}} por mês, {{more}} a mais, ou <move>mude o prazo para {{reached, month}}</move>.",
-      "lateNoMove": "Pelo plano, ela terá {{atDeadline}} até {{deadline, month}}, faltando {{gap}}. Para cumprir, poupe {{meet}} por mês, {{more}} a mais.",
+      "late": "Pelo plano, ela terá {{atDeadline}} até {{deadline, month}}, faltando {{gap}}. Para cumprir, poupe {{meet}} por mês ou <move>mude o prazo para {{reached, month}}</move>.",
+      "lateNoMove": "Pelo plano, ela terá {{atDeadline}} até {{deadline, month}}, faltando {{gap}}. Para cumprir, poupe {{meet}} por mês.",
       "overdue": "O prazo ({{deadline, month}}) já passou; pelo plano, a meta é alcançada em {{reached, month}}.",
       "overdueNever": "O prazo ({{deadline, month}}) já passou; com o valor poupado atual, a meta não é alcançada.",
       "onTrackFirst": "Ela recebe tudo de que precisa: {{amount}} por mês até {{month, month}}. É a primeira da fila: o prazo dela é o mais próximo.",
@@ -208,8 +224,8 @@
     "chart": {
       "title": "Como ela se acumula",
       "fireTitle": "Quando ela é alcançada",
-      "meta": "por mês, a partir do que está poupado hoje, em {{currency}}",
-      "fireMeta": "com os aportes que a fila de metas deixa, em {{currency}}",
+      "meta": "por mês, a partir do que está poupado hoje",
+      "fireMeta": "com os aportes que a fila de metas deixa",
       "label": "Como “{{name}}” se acumula pelo plano",
       "fireLabel": "A previsão do valor poupado para “{{name}}”",
       "deadline": "prazo {{month}}",
@@ -238,10 +254,11 @@
       "laterValue": "a partir de {{month, month}}: {{amount}}",
       "total": "Total",
       "spare": "sobram {{amount}}",
-      "note": "A parte de uma meta alcançada passa para a próxima. A previsão de independência conta {{rate}}% ao ano; as outras metas, sem retorno.",
+      "note": "A parte de uma meta alcançada passa para a próxima.",
       "off": "Sem acompanhar receitas e despesas, não se sabe quanto é poupado e a fila de metas não pode ser montada. Quanto as metas precisam por mês: {{list}}.",
       "offItem": "{{amount}} para {{name}}",
-      "reachedLate": "{{month}}, depois do prazo"
+      "reachedLate": "{{month}}, depois do prazo",
+      "noteFire": "A previsão de independência conta {{rate}}% ao ano; as outras metas, sem retorno."
     },
     "form": {
       "editTitle": "Editar meta",
@@ -297,6 +314,7 @@
     "onTime_many": "{{onTime}} de {{count}} metas estão no prazo.",
     "onTime_other": "{{onTime}} de {{count}} metas estão no prazo.",
     "onTimeOff": "Não se sabe se as metas estão no prazo: as receitas e despesas não são registradas.",
-    "onTimeNoMonths": "Dá para ver se as metas estão no prazo quando um mês com receitas e despesas for fechado."
+    "onTimeNoMonths": "Dá para ver se as metas estão no prazo quando um mês com receitas e despesas for fechado.",
+    "onAccounts": "As contas bancárias têm {{amount}} agora."
   }
 }

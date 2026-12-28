@@ -51,9 +51,9 @@
         "oauthHelp": "如果 Claude 要求授权设置，请选择“立即登录”→“自动注册”。无需输入 Client ID 或 Client Secret。",
         "teamHelp": "对于 Team 和 Enterprise，由工作区所有者先添加连接器。然后每位成员分别授予访问权限。",
         "helpLink": "Claude 连接指南",
-        "successFamily": "Claude 已为家庭连接",
-        "successFamilyHint": "Claude 以家庭身份录入数据：账单、贷款和支出。在聊天的连接器中启用 Monido，然后提出你的第一个问题。",
-        "grantedFamily_other": "已为家庭连接，{{count}}个应用，最近批准于{{date}}",
+        "successFamily": "Claude 已连接",
+        "successFamilyHint": "Claude 以家庭身份录入数据：账单、贷款和支出。",
+        "grantedFamily_other": "{{count}}个应用，最近批准于{{date}}。",
         "anotherApp": "连接其他应用",
         "confirmFamilyHint": "在 Monido 窗口中，核对返回地址，然后允许访问。如果要求登录，请输入家庭密码。",
         "family": "家庭",
@@ -61,13 +61,13 @@
         "disconnectFamilyText": "任何知道家庭密码的人都可以重新连接 Claude。要彻底终止访问，请更改密码。"
       },
       "use": {
-        "title": "使用方法",
-        "examplesTitle": "试着问 Claude",
+        "title": "Claude 能做什么，遵循哪些规则",
+        "examplesTitle": "可以问什么",
         "examples": {
-          "1": "“我们买得起一辆 30,000 的车吗？”",
-          "2": "“一笔 250,000、利率 6.5%、期限 20 年的房贷会对我们有什么影响？”",
+          "1": "“我们买得起一辆{{amount}}的车吗？”",
+          "2": "“一笔{{amount}}、利率 6.5%、期限 20 年的房贷会对我们有什么影响？”",
           "3": "“如果我们中有一人失去收入，应急资金能撑多久？”",
-          "4": "“把这份银行卡账单按分类整理并保存。”"
+          "4": "“把我们{{month}}的银行卡账单按我们的分类整理并保存”"
         },
         "canTitle": "Claude 能做什么",
         "can": {

@@ -4,13 +4,13 @@
       "question": "O dinheiro disponível vai cobrir os próximos meses?",
       "answer": "Menor saldo neste cenário: {{amount}}",
       "needInputs": "Informe o dinheiro disponível, as receitas e as despesas mensais para calcular o cenário.",
-      "assumptions": "Cenário mensal a partir de {{month}}, em {{currency}}. As receitas e despesas sugeridas usam três meses completos; receitas pontuais conhecidas ficam de fora. Revise todas as premissas.",
+      "assumptions": "Cenário mensal a partir de {{month, month}}, em {{currency}}. As receitas e despesas sugeridas usam três meses completos; receitas pontuais conhecidas ficam de fora. Revise todas as premissas.",
       "settings": "Premissas e cenário de estresse",
-      "starting": "Valor inicial após metas e contas comprometidas",
+      "starting": "Valor inicial",
       "income": "Receitas mensais esperadas",
-      "expense": "Despesas mensais, incluindo parcelas de empréstimos",
+      "expense": "Despesas mensais com empréstimos",
       "reserve": "Colchão mínimo",
-      "goalContribution": "Aportes mensais adicionais às metas",
+      "goalContribution": "Aportes mensais às metas",
       "incomeLossPct": "Redução das receitas, %",
       "lossMonths": "Meses com receitas reduzidas",
       "expenseIncreasePct": "Aumento das despesas, %",
@@ -80,7 +80,8 @@
       "selectedMonth": "mês selecionado",
       "selectedPeriod": "período selecionado",
       "strip": "poupado no mês",
-      "column": "{{month}}: receitas {{income}}, despesas {{expense}}, poupado {{net}}"
+      "column": "{{month}}: receitas {{income}}, despesas {{expense}}, poupado {{net}}",
+      "later": "O gráfico por mês aparece quando você fechar {{month}}."
     },
     "expenses": {
       "title": "Para onde foi o dinheiro",
@@ -136,8 +137,8 @@
     },
     "flow": {
       "title": "Para onde foram as receitas",
-      "findingOverspent": "Você gastou {{amount}} mais do que ganhou: a diferença saiu do seu dinheiro.",
-      "findingOverspentPaid": "Você gastou {{amount}} mais do que ganhou: a diferença saiu do seu dinheiro. Mesmo assim, as parcelas dos empréstimos abateram {{paidDown}} da dívida.",
+      "findingOverspent": "Você gastou {{spent}}, {{net}} a mais que suas receitas de {{income}}: a diferença saiu do seu dinheiro.",
+      "findingOverspentPaid": "Você gastou {{spent}} e abateu {{paidDown}} da dívida, no total {{net}} a mais que suas receitas de {{income}}: a diferença saiu do seu dinheiro.",
       "node": {
         "stayed": "Ficou nas contas",
         "paidDown": "Dívida amortizada",
@@ -145,7 +146,12 @@
         "mandatory": "Obrigatórias",
         "optional": "Opcionais",
         "interest": "Juros de empréstimos",
-        "notSplit": "Não divididas por categoria"
+        "notSplit": "Não divididas por categoria",
+        "saved": "Poupado",
+        "overspent": "Gasto a mais",
+        "spent": "Gasto",
+        "fromAccounts": "Retirado das contas",
+        "fromInvestments": "Resgatado dos investimentos"
       },
       "newLoans": "Empréstimos contratados neste período: {{names}}.",
       "noRate": "Alguns valores não têm taxa de câmbio, portanto, o gráfico não é exibido.",
@@ -154,7 +160,8 @@
       "linesExceedFix": "Corrigir as categorias de {{month}}",
       "empty": "Nada foi recebido durante {{period}}.",
       "who": "Receita de quem",
-      "finding": "De {{income}} de receitas, {{saved}} ficaram com você e {{spent}} foram gastos."
+      "finding": "De {{income}} de receitas, você gastou {{spent}} e poupou {{net}}.",
+      "findingPaid": "De {{income}} de receitas, você gastou {{spent}}, poupou {{net}} e abateu {{paidDown}} da dívida."
     }
   },
   "capitalChange": {
