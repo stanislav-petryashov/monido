@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-28
+
 ### Added
 
 - "Settings → Data → Load bank statements" fills the past months from the CSV statements of your accounts: income, expenses by category and month-end balances. Most operations are filed without questions; for the rest Monido asks who the largest payments were for and remembers the answers. Transfers between your accounts are not counted, and scheduled loan payments are kept apart from expenses.
@@ -684,7 +686,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/stanislav-petryashov/monido/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/stanislav-petryashov/monido/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/stanislav-petryashov/monido/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/stanislav-petryashov/monido/compare/v1.27.0...v2.0.0

@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://monido.dev",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "remotes": [
     {
       "type": "streamable-http",
