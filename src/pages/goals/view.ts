@@ -21,6 +21,9 @@ export interface GoalLine {
   atDeadline: number | null
 }
 
+/** The share of the target saved, %; without a rate, from the goal's own amounts */
+export const progressOf = ({ alloc, item }: GoalLine): number => alloc?.progressPct ?? (item.target > 0 ? (item.current / item.target) * 100 : 0)
+
 /** The goals plan uses the snapshot's day, independent of the browser clock. */
 export const planToday = (s: FinanceSnapshot): Date => new Date(`${s.asOf.today}T12:00:00Z`)
 

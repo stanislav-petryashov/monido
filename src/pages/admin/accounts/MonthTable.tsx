@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../../domain/dates'
 import { round2 } from '../../../domain/fx'
-import { fmtMonth, fmtMonthYear, fmtNum } from '../../../lib/formatters'
+import { fmtMoney, fmtMonth, fmtMonthYear } from '../../../lib/formatters'
 import { PHONE, useMedia } from '../../../lib/media'
 import { signed } from '../../../lib/pageHelpers'
 import { Notice } from '../../../components/ui/Notice'
@@ -52,7 +52,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
   const [all, setAll] = useState(false)
   const shown = all ? history : history.slice(0, CAP)
   // the currency is in the headers
-  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 0))
+  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtMoney(v))
   const phone = useMedia(PHONE)
   const inCurrency = (label: string) => (phone ? label : t('data.field.inCurrency', { label, currency }))
   const changeOf = (i: number): number | null => {

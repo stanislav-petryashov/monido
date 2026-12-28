@@ -16,6 +16,7 @@ export function GoalsFinding() {
   if (count === 0) return <>{t('goalsPage.findingNone')}</>
   if (plan.monthlySavingsBase === null) return <>{t(snapshot.trackFlows ? 'goalsPage.onTimeNoMonths' : 'goalsPage.onTimeOff')}</>
   const onTime = plan.allocations.filter(a => a.status === 'on_track' || a.status === 'done').length
+  if (count === 1 && !plan.allocations.length) return <>{t('goalsPage.noRate', { currency: snapshot.goals.items[0].currency })}</>
   if (count === 1) return <>{t(onTime ? 'goalsPage.oneOnTime' : 'goalsPage.oneLate')}</>
   return <>{t('goalsPage.onTime', { onTime, count })}</>
 }

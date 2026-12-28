@@ -42,7 +42,7 @@ export function CategoriesLead() {
   const { fmt } = useDashboard()
   const snapshot = useSnapshot().data
   const closed = snapshot?.trackFlows ? snapshot.asOf.closedMonth : null
-  if (!snapshot || !closed || !snapshot.cashflow.closedMonth) return <>{t('cashflowPage.categories.lead')}</>
+  if (!snapshot || !closed) return <>{t('cashflowPage.categories.lead')}</>
   const left = unsplitTotals(snapshot)
   const name = fmtMonth(closed)
   const month = name.charAt(0).toLocaleUpperCase() + name.slice(1)

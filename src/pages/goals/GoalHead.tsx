@@ -6,7 +6,7 @@ import { Link } from '../../components/ui/Link'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { fmtMonthYear, fmtPct, fmtSpan } from '../../lib/formatters'
 import { deadlineOf, lateBy, returnPct, type Tone } from './text'
-import type { GoalLine } from './view'
+import { progressOf, type GoalLine } from './view'
 
 interface GoalHeadProps {
   /** The family's expected yearly return as a fraction (snapshot.expectedReturn) */
@@ -43,7 +43,7 @@ export function GoalHead({ line, fire, saving, meet, fmt, actions, onMoveDeadlin
   const current = line.item.currentBase
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
   const rate = returnPct(annualReturn)
-  const pct = a?.progressPct ?? 0
+  const pct = progressOf(line)
   const steps = line.steps
   const reached = a?.projectedDate ?? null
 

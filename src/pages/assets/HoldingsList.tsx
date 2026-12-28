@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '../../components/ui/Link'
 import type { HoldingChange } from '../../domain/assetChanges'
 import { round2 } from '../../domain/fx'
-import { fmtNum, fmtPct } from '../../lib/formatters'
+import { fmtMoney, fmtPct } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
@@ -81,7 +81,7 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
             <ul>
               {rows.map(h => {
                 const to = recordOf(h)
-                const own = h.currency !== baseCurrency && !h.closed && !h.missingEnd ? `${hidden ? PRIVACY_MASK : fmtNum(h.value, 0)} ${h.currency}` : null
+                const own = h.currency !== baseCurrency && !h.closed && !h.missingEnd ? `${hidden ? PRIVACY_MASK : fmtMoney(h.value)} ${h.currency}` : null
                 return (
                   <li key={holdingKey(h)} className={overLabel === null ? 'holdings__row holdings--still' : 'holdings__row'}>
                     <div className="holdings__who">

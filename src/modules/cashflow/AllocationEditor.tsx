@@ -5,7 +5,7 @@ import { IconTrash } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { allocatedByFlow, allocationSummary, FLOWS_OF } from '../../domain/spending'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
-import { fmtNum } from '../../lib/formatters'
+import { fmtMoney, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { Link } from '../../components/ui/Link'
 import { amountText, parseAmount } from '../../pages/admin/amount'
@@ -74,7 +74,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
   // whole amounts to read, the exact ones where a line must fit under the total
   const { hidden } = usePrivacy()
   const exact = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 2))
-  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 0))
+  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtMoney(v))
   const title = useCategoryTitle()
   const { missing, addStandard, adding } = useStandardCategories(categories)
   const offered = categories.filter(c => c.kind !== 'loan_payment')

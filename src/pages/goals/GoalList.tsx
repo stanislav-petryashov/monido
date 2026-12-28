@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { lackPerMonth, missesDeadline } from '../../domain/goals'
 import { fmtPct } from '../../lib/formatters'
 import { statusLine } from './text'
-import type { GoalLine } from './view'
+import { progressOf, type GoalLine } from './view'
 
 interface GoalListProps {
   lines: GoalLine[]
@@ -61,7 +61,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
         </div>
       )}
       {lines.map(l => {
-        const pct = l.alloc?.progressPct ?? (l.item.target > 0 ? (l.item.current / l.item.target) * 100 : 0)
+        const pct = progressOf(l)
         const status = statusLine(t, l)
         return (
           <button key={l.id} type="button" className="gl-row" aria-current={l.id === selected ? 'true' : undefined} onClick={() => onSelect(l.id)}>

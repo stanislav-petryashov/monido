@@ -160,6 +160,14 @@ describe('the primary "Split <amount> <month>"', () => {
     expect(container.textContent).toBe('September 2026: a line has no exchange rate, so what is left to split cannot be counted.')
   })
 
+  it('a month whose totals have no rate says so on the categories screen', () => {
+    const month = snapshot.asOf.closedMonth
+    const none = <T extends { month: string }>(months: T[]) => months.filter(m => m.month !== month)
+    const { container } = renderWithSnapshot(<CategoriesLead />, { ...snapshot, cashflow: { ...snapshot.cashflow, closedMonth: null },
+      spending: { ...snapshot.spending, months: none(snapshot.spending.months) }, income: { ...snapshot.income, months: none(snapshot.income.months) } })
+    expect(container.textContent).toContain('a line has no exchange rate')
+  })
+
   it('tracking off: the notice, then the period and what changed net worth', () => {
     renderWithSnapshot(<CashFlow />, { ...snapshot, trackFlows: false })
     expect(screen.getByText('Income and expenses tracking is off')).toBeInTheDocument()

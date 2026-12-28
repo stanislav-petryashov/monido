@@ -5,7 +5,7 @@ import { Goals } from '../../../src/pages/Goals'
 import { GoalsFinding } from '../../../src/pages/goals/TitleParts'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { ru, withLanguage } from '../../helpers/i18n'
-import { goalsSnapshot, GOALS_TODAY } from '../../helpers/goals'
+import { DEMO_GOALS, goalsSnapshot, GOALS_TODAY } from '../../helpers/goals'
 import { pageText, renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../helpers/render'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
@@ -31,6 +31,16 @@ describe('the finding and the list', () => {
   it('says how many goals make their deadlines', () => {
     renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
     expect(document.body).toHaveTextContent('1 of 3 goals are on time.')
+  })
+
+  it('a single goal without a rate is not called late, and its head keeps the share saved', () => {
+    const only = goalsSnapshot({ goals: [{ ...DEMO_GOALS[0], currency: 'EUR', target: 1000, current: 250 }] })
+    const snapshot = { ...only, goals: { ...only.goals, plan: { ...only.goals.plan, allocations: [] } } }
+    const { unmount } = renderWithSnapshot(<GoalsFinding />, snapshot)
+    expect(document.body).toHaveTextContent("A goal in EUR needs the currency's rate: without it the goal is not in the plan.")
+    unmount()
+    renderWithSnapshot(<Goals />, snapshot)
+    expect(head()).toHaveTextContent('25%')
   })
 
   it('in Russian, as the mock-up', async () => {
