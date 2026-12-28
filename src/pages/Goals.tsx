@@ -9,6 +9,7 @@ import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
 import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtMonthRange } from '../lib/formatters'
+import { localToday } from '../lib/localToday'
 import { PHONE, useMedia } from '../lib/media'
 import { useFamilyCurrency } from '../lib/familySettings'
 import { usePrivacy } from '../lib/privacy'
@@ -121,7 +122,7 @@ export function Goals() {
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (
-          <GoalList lines={lines} saving={saving} need={need} months={range}
+          <GoalList lines={lines} saving={saving} need={need} months={whatIfPlan ? range : basis}
             selected={phone ? null : selectedId} onSelect={select} fmt={fmt} hypothetical={whatIfPlan !== null}
             whatIf={actualSaving !== null && <WhatIfSaving actual={actualSaving} value={whatIfText} onChange={setWhatIfText} fmt={fmt} />} />
         )}
@@ -136,15 +137,15 @@ export function Goals() {
               <GoalEditor key={line.id} goal={line.item} was={line.alloc?.requiredMonthlyBase ?? null} focusSaved={edit.focusSaved} month={edit.month} context={context}
                 onClose={() => setEditing(null)} bindDiscard={d => { editorDiscard.current = d }} />
             ) : (
-              <GoalHead annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} saving={saving} meet={meet} months={basis} fmt={fmt}
+              <GoalHead annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} saving={saving} meet={meet} fmt={fmt}
                 actions={canEdit ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
                 onMoveDeadline={canEdit && line.alloc ? m2 => setEditing({ id: line.id, month: m2 }) : null} />
             )}
-            <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(planToday(snapshot))} currency={snapshot.baseCurrency}
+            <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(localToday())} currency={snapshot.baseCurrency}
               known={saving !== null} fmt={fmt} compact={phone} />
             {line.isFire && <Forecasts data={data} snapshot={snapshot} fmt={fmt} />}
             <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need}
-              month={month} currency={snapshot.baseCurrency} fmt={fmt} compact={phone} />
+              month={month} fmt={fmt} compact={phone} />
           </div>
         )}
       </div>

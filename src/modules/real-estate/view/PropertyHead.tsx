@@ -25,7 +25,7 @@ export function PropertyHead({ name, member, members, currency, purchaseDate, en
         <h2 className="acc-head__name">{name}</h2>
         <ul className="acc-head__tags" aria-label={t('modules.real_estate.tags')}>
           {member && <li className="acc-tag"><OwnerAvatar member={member} members={members} />{member}</li>}
-          <li className="acc-tag"><i className="asset-map__swatch asset-tone--re" aria-hidden="true" />{classLabel('real_estate')}</li>
+          <li className="acc-tag"><i className="asset-swatch asset-tone--re" aria-hidden="true" />{classLabel('real_estate')}</li>
           <li className="acc-tag">{currency}</li>
           {purchaseDate && <li className="acc-tag">{t('modules.real_estate.bought', { date: fmtDayNumeric(purchaseDate) })}</li>}
         </ul>

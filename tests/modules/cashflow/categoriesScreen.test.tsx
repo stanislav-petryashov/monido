@@ -10,7 +10,8 @@ import { renderAdmin, testClient } from '../../helpers/render'
 // the demo family on 12.11.2026: September is the last closed month, October is open; September's accounts leave
 // 1 144,15 $ of expenses and 280 $ of income without a category
 const { snapshot, spending } = await demoFamilyData()
-const HARBORLINE = 'Break down: Harborline Checking (Ryan), September 2026'
+const HARBORLINE = 'Split: Harborline Checking (Ryan), September 2026'
+const HARBORLINE_FORM = 'Split by category: Harborline Checking (Ryan), September 2026'
 
 interface Call { url: string; method: string; body?: unknown }
 
@@ -40,7 +41,7 @@ function render(data = snapshot) {
   client.setQueryData(snapshotQueryKey(null), data)
   return { ...renderAdmin(<FlowsScreen />, { client }), client }
 }
-const table = () => screen.findByRole('table', { name: 'Breakdown by month' })
+const table = () => screen.findByRole('table', { name: 'Categories by month' })
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
@@ -96,15 +97,15 @@ describe('the categories screen on the demo family', () => {
     const calls = stub()
     render()
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
-    const editor = await screen.findByRole('form', { name: HARBORLINE })
+    const editor = await screen.findByRole('form', { name: HARBORLINE_FORM })
     const expenses = within(editor).getByRole('group', { name: 'Expenses' })
-    expect(expenses).toHaveTextContent('Of 3,530: 3,230 allocated, 300 unallocated')
+    expect(expenses).toHaveTextContent('Of 3,530: 3,230 split, 300 not split')
     fireEvent.click(within(editor).getByRole('button', { name: 'Add expense line' }))
     const lines = within(expenses).getAllByRole('group', { name: /^Expense line/ })
     const last = lines[lines.length - 1]!
     fireEvent.change(within(last).getByRole('combobox'), { target: { value: String(spending.categories.find(c => c.name === 'Other')!.id) } })
     fireEvent.change(within(last).getByLabelText(/^Amount/), { target: { value: '300' } })
-    expect(expenses).toHaveTextContent('fully allocated')
+    expect(expenses).toHaveTextContent('that is everything')
     fireEvent.submit(editor)
     await waitFor(() => expect(calls).toHaveLength(1))
     const sent = calls[0]!.body as { bank: string; items: { categoryId: number; amount: number }[]; base: unknown }
@@ -118,11 +119,11 @@ describe('the categories screen on the demo family', () => {
     stub(() => jsonResponse({ error: { code: 'row_changed' } }, 409))
     render()
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
-    const editor = await screen.findByRole('form', { name: HARBORLINE })
+    const editor = await screen.findByRole('form', { name: HARBORLINE_FORM })
     fireEvent.change(within(editor).getByLabelText('Amount: Expense line 1'), { target: { value: '800' } })
     fireEvent.submit(editor)
     expect(await screen.findByText(/Row changed after this edit/)).toBeInTheDocument()
-    expect(screen.getByRole('form', { name: HARBORLINE })).toBeInTheDocument()
+    expect(screen.getByRole('form', { name: HARBORLINE_FORM })).toBeInTheDocument()
     expect(within(editor).getByLabelText('Amount: Expense line 1')).toHaveValue('800')
   })
 
@@ -135,7 +136,7 @@ describe('the categories screen on the demo family', () => {
       ? null : jsonResponse({ error: { code: 'row_changed' } }, 409)), () => current)
     const { container, client } = render()
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
-    const editor = await screen.findByRole('form', { name: HARBORLINE })
+    const editor = await screen.findByRole('form', { name: HARBORLINE_FORM })
     current = theirs
     await client.refetchQueries({ queryKey: spendingQuery.queryKey })
     expect(client.getQueryData<typeof spending>(spendingQuery.queryKey)!.accounts.find(a => a.month === '2026-09' && a.bank === 'Harborline Checking')!.items).toHaveLength(opened.length - 1)
@@ -144,18 +145,18 @@ describe('the categories screen on the demo family', () => {
     await waitFor(() => expect(calls).toHaveLength(1))
     expect((calls[0]!.body as { base: unknown }).base).toEqual(opened)
     expect(await screen.findByText(/Row changed after this edit/)).toBeInTheDocument()
-    expect(within(container).getByRole('form', { name: HARBORLINE })).toBeInTheDocument()
+    expect(within(container).getByRole('form', { name: HARBORLINE_FORM })).toBeInTheDocument()
   })
 
   it('Escape asks before discarding what was typed', async () => {
     const calls = stub()
     render()
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
-    const editor = await screen.findByRole('form', { name: HARBORLINE })
+    const editor = await screen.findByRole('form', { name: HARBORLINE_FORM })
     fireEvent.change(within(editor).getByLabelText('Amount: Expense line 1'), { target: { value: '800' } })
     fireEvent.keyDown(within(editor).getByLabelText('Amount: Expense line 1'), { key: 'Escape' })
     fireEvent.click(await screen.findByRole('button', { name: 'Discard changes' }))
-    await waitFor(() => expect(screen.queryByRole('form', { name: HARBORLINE })).toBeNull())
+    await waitFor(() => expect(screen.queryByRole('form', { name: HARBORLINE_FORM })).toBeNull())
     expect(calls).toEqual([])
   })
 
@@ -164,7 +165,7 @@ describe('the categories screen on the demo family', () => {
     setAuth({ me: { name: 'Ryan', rights: { edit: false, manage: false } } } as never)
     render()
     expect(within(await table()).getByText('Harborline Checking')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^Break down:/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Split:/ })).toBeNull()
     expect(screen.queryByRole('form')).toBeNull()
   })
 })

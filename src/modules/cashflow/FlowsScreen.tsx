@@ -50,6 +50,8 @@ export function FlowsScreen() {
   const categories = data?.categories ?? []
 
   const { missing, addStandard, adding } = useStandardCategories(categories)
+  // a family with its own set is not offered the standard one by a button: it stays in the section's menu
+  const fewOwn = categories.filter(c => c.kind !== 'loan_payment').length < 5
 
   async function saveCategory(target: 'add' | SpendingCategory, form: CategoryForm, onDuplicate: () => void): Promise<boolean> {
     const handled = (e: unknown) => { if (e instanceof ApiError && e.code === 'category_exists') { onDuplicate(); return true }; return false }
@@ -88,7 +90,10 @@ export function FlowsScreen() {
       {!data && spending.isPending && <Loading className="empty" />}
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
-      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit && data ? <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button> : undefined}>
+      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit ? <>
+        <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button>
+        {!fewOwn && missing.length > 0 && <RowMenu label={t(`${P}.categories.title`)} items={[{ label: t(`${P}.categories.addStandard`), onSelect: () => void addStandard() }]} />}
+      </> : undefined}>
         {categories.length === 0 ? <p className="empty">{t(`${P}.categories.empty`)}</p> : (
           <div id={catalogId} className={`category-catalog${catalogExpanded ? ' category-catalog--expanded' : ''}`} role="group" aria-label={t(`${P}.categories.title`)}>
             {DIRECTIONS.filter(direction => categories.some(c => directionOf(c.flow) === direction)).map(direction => {
@@ -100,7 +105,7 @@ export function FlowsScreen() {
                 <h3 className="category-catalog__heading">{t(`${F}.direction.${direction}`)} <span className="category-catalog__count">{group.length}</span></h3>
                 <ul className="category-catalog__list" aria-label={`${t(`${P}.categories.title`)}: ${t(`${F}.direction.${direction}`)}`}>
                   {group.map(c => <li key={c.id} className={`category-catalog__item${preview.includes(c) ? ' category-catalog__item--preview' : ''}${preview[0] === c ? ' category-catalog__item--first' : ''}`}>
-                    <div className="category-catalog__identity"><span className="category-catalog__name">{title(c)}</span><span className="category-catalog__kind">{kindText(c)}</span></div>
+                    <div className="category-catalog__identity"><span className="category-catalog__name">{title(c)}</span><span className="category-catalog__kind" title={c.kind === 'mandatory' ? t(`${F}.categories.mandatoryHint`) : undefined}>{kindText(c)}</span></div>
                     {canEdit && c.kind !== 'loan_payment' && <RowMenu label={c.name} items={[
                       { label: t('data.common.edit'), onSelect: () => setCategoryDialog(c) },
                       { label: t('data.common.delete'), danger: true, onSelect: () => void deleteCategory(c) },
@@ -112,12 +117,11 @@ export function FlowsScreen() {
           </div>
         )}
         {categories.length > 0 && <ShowAll className="category-catalog__toggle" expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
-        {canEdit && missing.length > 0 && (
+        {canEdit && fewOwn && missing.length > 0 && (
           <div className="form-actions form-actions--start">
             <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
           </div>
         )}
-        <p className="note category-catalog__help">{t(`${P}.categories.text`)}</p>
       </SettingsSection>}
 
 

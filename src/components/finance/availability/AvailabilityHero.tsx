@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { availabilityParts, confirmationProgress } from '../../../domain/availability'
-import { fmtMonth, fmtMonths, fmtPct, fmtMonthName } from '../../../lib/formatters'
+import { fmtMonth, fmtMonths, fmtPct } from '../../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
 import { RecordKpis } from '../../cards/RecordKpis'
+import { Disclosure } from '../../ui/Disclosure'
 import { FlowBar } from './FlowBar'
 
 interface AvailabilityHeroProps {
@@ -26,27 +27,24 @@ interface AvailabilityHeroProps {
   money: (value: number, currency?: string) => string
 }
 
-/** The free amount first: confirmed — it, its months of usual expenses, the cushion and the money available at once beside where the money sits; waiting — a dash, the progress and the one way forward. */
+/** The free amount first: confirmed — it, its months of usual expenses, the cushion and the money available at once beside where the money sits; waiting — how many answers are missing and the first question. */
 export function AvailabilityHero({ month, baseCurrency, parts, progress, perMonth, goalMonths, blockedNote, onConfirm, editing, links, money }: AvailabilityHeroProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const label = <div className="figure-label">{t('availability.freeLabel', { month: fmtMonth(month) })}</div>
   const masked = (text: string) => hidden ? PRIVACY_MASK : text
   if (!parts) {
+    const asked = progress.waiting[0]
     return <section className="card card--p avail-hero" aria-label={t('availability.heroLabel')}>
       <div>
         {label}
-        <div className="avail-hero__big">—</div>
-        <p className="avail-hero__lead">{t('availability.waitLead', { count: progress.total, confirmed: progress.confirmed })}</p>
+        <div className="avail-hero__big">{asked ? t('availability.waitingFor', { count: progress.waiting.length }) : '—'}</div>
         {blockedNote && <p className="avail-hero__lead" role="status">{blockedNote}</p>}
       </div>
       <div className="avail-wait">
-        <div className="card-hd">{t('availability.waitTitle')}</div>
-        <div className="avail-wait__segs" aria-hidden="true">{progress.accounts.map(({ account, confirmed }) => <i key={`${account.name}\u0000${account.member}`} className={confirmed ? 'is-on' : undefined} />)}</div>
-        <p className="avail-hero__lead">{t('availability.waitHow')}</p>
-        {onConfirm && progress.waiting.length > 0 && <div><button type="button" className={`btn ${editing ? 'btn--ghost' : 'btn--primary'}`} onClick={onConfirm}>
-          {t('availability.confirmAll', { month: fmtMonthName(month), count: progress.waiting.length })}
-        </button></div>}
+        {asked && <div className="card-hd">{t('availability.question', { name: asked.name })}</div>}
+        {onConfirm && <button type="button" className={`btn ${editing ? 'btn--ghost' : 'btn--primary'}`} onClick={onConfirm}>{t('availability.answer')}</button>}
+        <Disclosure variant="inline" title={t('availability.howCounted')}><p className="avail-hero__lead">{t('availability.waitHow')}</p></Disclosure>
       </div>
     </section>
   }

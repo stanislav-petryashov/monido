@@ -2,7 +2,7 @@
 // in the plan's order, the goals without a rate last. Selection, finding and figures read it; nothing here sums rows.
 import { PLAN_MONTHS } from '../../domain/cashflow'
 import { isoDate, monthOf, shiftMonth } from '../../domain/dates'
-import { fireValues, isFireGoal, shareSteps } from '../../domain/goals'
+import { fireValues, isFireGoal, missesDeadline, shareSteps } from '../../domain/goals'
 import type { FinanceSnapshot, GoalAllocation, GoalItem, GoalsPlan, Rates } from '../../domain/types'
 import { cashflowView } from '../../lib/snapshotSelectors'
 
@@ -20,6 +20,9 @@ export interface GoalLine {
   /** What it holds by its deadline month on the plan (independence: with its return); null — unknown */
   atDeadline: number | null
 }
+
+/** The share of the target saved, %; without a rate, from the goal's own amounts */
+export const progressOf = ({ alloc, item }: GoalLine): number => alloc?.progressPct ?? (item.target > 0 ? (item.current / item.target) * 100 : 0)
 
 /** The goals plan uses the snapshot's day, independent of the browser clock. */
 export const planToday = (s: FinanceSnapshot): Date => new Date(`${s.asOf.today}T12:00:00Z`)
@@ -55,7 +58,7 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
 
 /** The goal the page opens on: the first one off track (late or never reached), else the first */
 export function defaultGoal(lines: GoalLine[]): string | null {
-  const off = lines.find(l => l.alloc?.status === 'at_risk' || l.alloc?.status === 'unreachable')
+  const off = lines.find(l => l.alloc && missesDeadline(l.alloc))
   return (off ?? lines[0])?.id ?? null
 }
 

@@ -1,10 +1,9 @@
 // The Loans page on the demo family's loans as the mock-up drew them (today 10.11.2026, the closed month September 2026):
-// the family total and the subtitle, the rows, the KPIs, the early payments' effect, the preview of a new one for both
+// the family total, the rows, the KPIs, the early payments' effect, the preview of a new one for both
 // strategies, the close flow, the viewer, the phone's two screens.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { LoansView } from '../../../src/pages/admin/LoansView'
-import { LoansSubtitle } from '../../../src/modules/loans/LoansSubtitle'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { jsonResponse, sent, stubApi } from '../../helpers/http'
 import { renderAdmin, snapshotClient, stubPrivacyOn } from '../../helpers/render'
@@ -45,17 +44,11 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); window.history.replaceState(null, '', '/') })
 
 describe('the Loans page on 10.11.2026', () => {
-  it('the subtitle: the loans, the debt today, the payments a month and their share of the closed month’s income', async () => {
-    stub()
-    render(<LoansSubtitle />)
-    expect(await screen.findByText('2 loans, $384,061 on 11/10/2026, $3,065 a month, 21.8% of September income')).toBeInTheDocument()
-  })
-
   it('the list leads with the debt today and names the closed month’s figure under it', async () => {
     stub()
     const { container } = render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on 11/10/2026$384,061in the September net worth: $385,454')
+    expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on 11/10/2026$384,061$385,454 at the end of September')
     const row = screen.getByRole('button', { name: new RegExp(MORTGAGE.name) })
     expect(row).toHaveTextContent('$371,728')
     expect(row).toHaveTextContent('Ryan, 6.5%')
@@ -63,7 +56,7 @@ describe('the Loans page on 10.11.2026', () => {
     expect(row).toHaveTextContent('until 06/15/2050, 10.6% repaid')
     expect(screen.getByRole('button', { name: /Car loan/ })).toHaveTextContent('$12,333')
     expect(container.querySelector('.re-share')).toHaveTextContent('Payments a month$3,065 (21.8% of income)')
-    expect(screen.getByText('from Mar 2029: $2,570 a month')).toBeInTheDocument()
+    expect(screen.getByText('from March 2029 only $2,570 a month is left')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Loan terms: from issue to the last payment' }).querySelectorAll('.ln-ends__bar')).toHaveLength(2)
   })
 
@@ -71,10 +64,10 @@ describe('the Loans page on 10.11.2026', () => {
     stub()
     render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026; in the September net worth $372,282'])
+    expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026; $372,282 at the end of September'])
     expect(kpi('Monthly payment')).toEqual(['$2,570', '11/15/2026, interest $2,014'])
     expect(kpi('Last payment')).toEqual(['06/15/2050', '284 payments left'])
-    expect(kpi('Interest ahead')).toEqual(['$356,283', '$728,012 to pay in all'])
+    expect(kpi('Interest still to pay')).toEqual(['$356,283', '$728,012 to pay in all'])
     expect(screen.getByText('Repaid $44,272 of $416,000')).toBeInTheDocument()
     expect(screen.getByText('Early payments of $22,500, 4 of them, cut the term by 27 months and the interest by $68,761.')).toBeInTheDocument()
     expect(screen.getByText('Without them the last payment would be 09/15/2052.')).toBeInTheDocument()
@@ -109,9 +102,8 @@ describe('the Loans page on 10.11.2026', () => {
     expect(next.querySelector('.ln-payment-principal')).toHaveAttribute('data-label', 'Principal')
     expect(next.querySelector('.ln-payment-balance')).toHaveAttribute('data-label', 'Balance after payment')
     const bankRow = container.querySelector('.ln-eps tbody tr:last-child')!
-    expect(bankRow.querySelector('[data-label="Applied to principal"]')).not.toHaveClass('ln-payment-empty')
-    expect(bankRow.querySelector('[data-label="Applied to principal"]')).toHaveTextContent('$4,991')
-    expect(container.querySelector('.ln-eps tbody tr:first-child [data-label="Applied to principal"]')).toHaveClass('ln-payment-empty')
+    expect([...bankRow.querySelectorAll('.ln-payment-bank')].map(l => l.textContent)).toEqual(['New payment: $2,597', 'Applied to principal: $4,991'])
+    expect(container.querySelector('.ln-eps tbody tr:first-child .ln-payment-bank')).toBeNull()
   })
 
   it('privacy mode masks every amount, the list’s tracks keep their shapes', async () => {

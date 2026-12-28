@@ -65,17 +65,10 @@ export function valuationChanges<V extends Valuation>(valuations: V[], purchase:
   }).reverse()
 }
 
-/** Complete property total and its share of a known, positive asset total. */
-export function propertyTotals(values: readonly (number | null)[], assetTotal: number | null): { total: number | null; sharePct: number | null } {
-  if (values.some(v => v === null || !Number.isFinite(v))) return { total: null, sharePct: null }
-  const total = round2(values.reduce<number>((sum, value) => sum + value!, 0))
-  return { total, sharePct: assetTotal !== null && Number.isFinite(assetTotal) && assetTotal > 0 ? total / assetTotal * 100 : null }
-}
-
-/** A property's share of the snapshot's assets, %; null when it has no base value (no rate) or there are no assets. */
-export function propertyShare(capital: Pick<CapitalSnapshot, 'assets' | 'realEstate'>, name: string): number | null {
-  const valueBase = capital.realEstate.find(r => r.name === name)?.valueBase ?? null
-  return valueBase !== null && capital.assets > 0 ? (valueBase / capital.assets) * 100 : null
+/** The properties' total; null while one of them has no value in the snapshot's currency. */
+export function propertyTotal(values: readonly (number | null)[]): number | null {
+  if (values.some(v => v === null || !Number.isFinite(v))) return null
+  return round2(values.reduce<number>((sum, value) => sum + value!, 0))
 }
 
 /** What the family owns of a property with linked loans, in the snapshot's currency */

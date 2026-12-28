@@ -31,7 +31,7 @@ describe('Accounts record views', () => {
     expect(screen.getByRole('columnheader', { name: 'Balance, EUR' })).toBeInTheDocument()
   })
 
-  it('writes the history amounts with grouped thousands, cents only when there are some', async () => {
+  it('writes the history amounts in whole units with grouped thousands', async () => {
     stubApi({
       assets: [bank(1, '2031-03-31', 5000), bank(2, '2031-04-30', 5400.5)],
       monthly_cashflow: [], currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }],
@@ -39,7 +39,7 @@ describe('Accounts record views', () => {
     renderPage(<DataPage screen={AccountsView} />)
     const history = await screen.findByRole('table')
     expect(within(history).getByRole('cell', { name: '5,000' })).toBeInTheDocument()
-    expect(within(history).getByRole('cell', { name: '5,400.5' })).toBeInTheDocument()
+    expect(within(history).getByRole('cell', { name: '5,401' })).toBeInTheDocument()
   })
 
   it('has no Close month button in the history header', async () => {
@@ -74,7 +74,7 @@ describe('Real estate record views', () => {
     renderPage(<DataPage screen={RealEstateScreen} />)
     const item = await screen.findByRole('button', { name: /City apartment/ })
     expect(within(item).getByText('€260,000')).toBeInTheDocument()
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year', 'Share of assets'])
+    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
     expect(kpi('Value')).toBe('€260,000')
     expect(kpi('Since purchase')).toBe('+€60,000')
     expect(screen.getByText('+30% of the price €200,000')).toBeInTheDocument()
@@ -87,7 +87,7 @@ describe('Real estate record views', () => {
     stubApi({ real_estate: [{ ...row(1, 2031, 260000), purchase_currency: 'USD' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     await screen.findByRole('button', { name: /City apartment/ })
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Share of assets'])
+    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value'])
   })
 
   it('shows each valuation in its currency with its change against the one before, the first against the price', async () => {

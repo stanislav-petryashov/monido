@@ -66,7 +66,7 @@ function stub(state: MonthCloseState, spending: SpendingRecords, answer?: (call:
 }
 
 const breakDown = (name: string) => screen.findByRole('button', { name: `By category: ${name}` })
-const panel = (name: string) => screen.getByRole('group', { name: `Breakdown by category: ${name}` })
+const panel = (name: string) => screen.getByRole('group', { name: `Categories: ${name}` })
 
 afterEach(() => { act(() => resetAuth()) })
 
@@ -419,10 +419,10 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 10, amount: 6500 }]))
     renderScreen()
     fireEvent.click(await breakDown('Quillmark Bank'))
-    expect(await screen.findByText(/Of 6,890: 6,500 allocated, 390 unallocated/)).toBeInTheDocument()
+    expect(await screen.findByText(/Of 6,890: 6,500 split, 390 not split/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'By category: Quillmark Bank' })).toHaveAttribute('aria-expanded', 'true')
     fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
-    expect(screen.queryByRole('group', { name: 'Breakdown by category: Quillmark Bank' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Categories: Quillmark Bank' })).toBeNull()
   })
 
   it('below 1200px the row menu says “Hide categories” while the panel is open, and closes it', async () => {
@@ -436,7 +436,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Actions: Quillmark Bank' }))
     expect(screen.queryByRole('menuitem', { name: 'By category' })).toBeNull()
     fireEvent.click(screen.getByRole('menuitem', { name: 'Hide categories' }))
-    expect(screen.queryByRole('group', { name: 'Breakdown by category: Quillmark Bank' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Categories: Quillmark Bank' })).toBeNull()
   })
 
   it('a line typed is saved with the account in the body, after the draft holds the totals', async () => {
@@ -810,7 +810,7 @@ it('a save over lines filed elsewhere since the panel took its own is refused, n
   const client = testClient()
   renderAdmin(<DataPage screen={MonthCloseView} />, { client })
   fireEvent.click(await screen.findByRole('button', { name: 'By category: Quillmark Bank' }))
-  const panel = () => screen.getByRole('group', { name: 'Breakdown by category: Quillmark Bank' })
+  const panel = () => screen.getByRole('group', { name: 'Categories: Quillmark Bank' })
   let amount = within(panel()).getByLabelText('Amount: Expense line 1')
   typeText(amount, '200')
   fireEvent.blur(amount, { relatedTarget: document.body })

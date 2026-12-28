@@ -34,9 +34,6 @@
     "notices": "Avis : {{value}}",
     "overMonth": "sur le mois",
     "overYear": "sur l’année",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Abandonner les modifications non enregistrées ?",
       "text": "Les modifications non enregistrées peuvent être perdues si vous quittez la page.",
@@ -851,8 +848,6 @@
         "all": "Depuis le début"
       },
       "periodGroup": "Période des variations",
-      "mapLabel": "Carte des actifs : la surface de chaque tuile correspond à sa valeur",
-      "mapScope": "La carte montre les positions de valeur positive. Les positions nulles et négatives restent dans la liste complète et dans la composition signée.",
       "type": {
         "real_estate": "Immobilier",
         "broker": "Comptes-titres",
@@ -862,7 +857,6 @@
       "since": "variations depuis le {{date}}",
       "decreasedValue": "Valeur en baisse",
       "increasedValue": "Valeur en hausse",
-      "unchangedValue": "Inchangé",
       "waterfallTitle": "De quoi se compose la variation",
       "waterfallLabel": "La variation des actifs, position par position, de {{start}} à {{end}}",
       "fxShort": "taux",
@@ -904,9 +898,6 @@
       "comparisonUnavailable": "comparaison indisponible"
     },
     "accounts": {
-      "subtitle_one": "{{count}} compte, {{total}} en {{month}}, {{share}} des actifs",
-      "subtitle_many": "{{count}} comptes, {{total}} en {{month}}, {{share}} des actifs",
-      "subtitle_other": "{{count}} comptes, {{total}} en {{month}}, {{share}} des actifs",
       "noRate": "sans taux : {{count}}"
     }
   },
@@ -929,7 +920,6 @@
         },
         "categories": {
           "title": "Catégories",
-          "text": "Les catégories expliquent les revenus et les dépenses sans modifier les totaux des comptes. Les dépenses obligatoires moyennes servent aux calculs financiers.",
           "empty": "Aucune catégorie pour l’instant. Ajoutez les vôtres ou les catégories standard.",
           "kind": "Type",
           "kindHint": "Obligatoires : logement, alimentation, assurances, etc. Facultatives : tout ce qui peut attendre.",
@@ -1002,10 +992,6 @@
     "loans": {
       "title": "Crédits",
       "calculatedNote": "Les soldes des crédits, les intérêts et les montants de remboursement sont calculés d’après l’échéancier. Vérifiez-les auprès de votre banque ; les montants réels peuvent différer.",
-      "subtitle_one": "{{count}} crédit, {{total}} au {{date}}, {{payment}} par mois",
-      "subtitle_many": "{{count}} crédits, {{total}} au {{date}}, {{payment}} par mois",
-      "subtitle_other": "{{count}} crédits, {{total}} au {{date}}, {{payment}} par mois",
-      "subtitleShare": ", {{share}} des revenus de {{month}}",
       "owedOn": "Dû au {{date}}",
       "inCapital": "dans le patrimoine net de {{month}} : {{amount}}"
     },
@@ -1018,15 +1004,10 @@
       "valuationAdded": "Estimation ajoutée",
       "valuationSaved": "Estimation enregistrée",
       "valuationDeleted": "Estimation supprimée",
-      "noConversion": "Pas de taux de change pour convertir la valeur d’un bien",
-      "assetsIncomplete": "Le total des actifs est indisponible ou non positif pour ce mois clôturé",
-      "subtitle_one": "{{count}} bien, {{total}} en {{month}}, {{share}} des actifs",
-      "subtitle_many": "{{count}} biens, {{total}} en {{month}}, {{share}} des actifs",
-      "subtitle_other": "{{count}} biens, {{total}} en {{month}}, {{share}} des actifs"
+      "noConversion": "Pas de taux de change pour convertir la valeur d’un bien"
     },
     "goals": {
-      "title": "Objectifs",
-      "todoShort": "Il manque {{gap}} par mois aux objectifs"
+      "title": "Objectifs"
     },
     "health": {
       "route": "Santé financière",

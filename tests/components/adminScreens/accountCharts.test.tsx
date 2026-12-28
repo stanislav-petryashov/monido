@@ -6,7 +6,7 @@ import { shiftMonth } from '../../../src/domain/dates'
 import { BalanceCard, type AccountWindow } from '../../../src/pages/admin/accounts/BalanceCard'
 import { FlowsChart } from '../../../src/pages/admin/accounts/FlowsChart'
 import { MonthHeatmap } from '../../../src/pages/admin/accounts/MonthHeatmap'
-import { renderWithClient, stubPrivacyOn } from '../../helpers/render'
+import { expandDisclosures, renderWithClient, stubPrivacyOn } from '../../helpers/render'
 
 const LAST = '2031-05'
 /** `n` month ends up to May 2031, oldest first, the values from `value(i)` */
@@ -105,6 +105,7 @@ describe('MonthHeatmap', () => {
     document.documentElement.style.setProperty('--fs-meta', '.75rem')
     try {
       const { container } = renderWithClient(<MonthHeatmap stats={stats} lastMonth={LAST} currency="USD" compact={false} />)
+      expandDisclosures()
       expect(container.querySelectorAll('.acc-heat__year')).toHaveLength(6)
       expect(container.querySelectorAll('.acc-heat__cell')).toHaveLength(36)
       expect(container.querySelectorAll('.acc-heat__cell--last')).toHaveLength(1)
@@ -118,6 +119,7 @@ describe('MonthHeatmap', () => {
 
   it('draws a row per year, a dashed cell only for a gap, empty cells outside the history, the last month outlined, the meta counts', () => {
     const { container } = renderWithClient(<MonthHeatmap stats={stats} lastMonth={LAST} currency="USD" compact={false} />)
+    expandDisclosures()
     const heat = screen.getByRole('img', { name: 'The change of the balance by month, 2029 – 2031' })
     expect([...heat.querySelectorAll('.acc-heat__year')].map(y => y.textContent)).toEqual(['2029', '2030', '2031'])
     expect(heat.querySelectorAll('.acc-heat__cell')).toHaveLength(36)
@@ -134,10 +136,10 @@ describe('MonthHeatmap', () => {
     // −300 against the largest change, +500: the second step
     expect(heat.querySelector('[title="Mar 2031: −$300"]')).toHaveClass('acc-heat__cell--down-2')
     expect(heat.querySelector('[title="Apr 2031: +$500"]')).toHaveTextContent('+500')
-    expect(container.querySelector('.acc-card__meta')).toHaveTextContent('change of the balance: 15 months up, 1 down')
+    expect(container.querySelector('.disclosure__hint')).toHaveTextContent('15 months up, 1 down')
     // the grid is an image: its content in words beside it
     expect(container.querySelector('.sr-only')).toHaveTextContent(
-      'The balance rose in 15 months and fell in 1. The biggest rise: April 2031, +$500. The biggest fall: March 2031, −$300.')
+      'The biggest rise: April 2031, +$500. The biggest fall: March 2031, −$300.')
   })
 
   it('writes no numbers in the cells on a phone, nor in privacy mode', () => {
@@ -146,6 +148,7 @@ describe('MonthHeatmap', () => {
     unmount()
     stubPrivacyOn()
     const masked = renderWithClient(<MonthHeatmap stats={stats} lastMonth={LAST} currency="USD" compact={false} />, { dashboard: true })
+    expandDisclosures()
     expect([...masked.container.querySelectorAll('.acc-heat__cell')].every(c => c.textContent === '')).toBe(true)
     expect(masked.container.querySelector('.acc-heat__cell--last')).toHaveAttribute('title', 'May 2031: •••')
   })

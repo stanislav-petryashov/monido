@@ -37,8 +37,6 @@ const GROUPS: Record<PeriodChange['form'], { key: 'added' | 'accounts' | 'market
   tracked: [{ key: 'added', rows: ['saved', 'debtPaid', 'earlyInterest'], tone: 'you' }, { key: 'markets', rows: ['investments', 'fx', 'property'], tone: 'markets' }],
   balances: [{ key: 'accounts', rows: ['accounts', 'debtPaid', 'earlyInterest'], tone: 'you' }, { key: 'markets', rows: ['fx', 'property'], tone: 'markets' }],
 }
-/** Rows always shown, even at 0; the others only when the period has them */
-const ALWAYS = new Set<ChangeRowKey>(['saved', 'accounts', 'debtPaid', 'investments', 'fx', 'property'])
 
 /**
  * "What changed our net worth": the sentence that names the main cause and what the family added, the yardstick, then the
@@ -53,18 +51,11 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
   const [open, setOpen] = useState<Set<ChangeRowKey>>(() => new Set(p ? [largestOpenable(p)].filter(k => k !== null) : []))
   const toggle = (k: ChangeRowKey) => setOpen(was => { const next = new Set(was); if (next.has(k)) next.delete(k); else next.add(k); return next })
 
-  const head = (
-    <div className="card-hd--row cf-card__head">
-      <h2 className="card-hd" id="cc-title">{t('capitalChange.title')}</h2>
-      {p && <span className="cf-meta">{t('capitalChange.meta', { period: periodName, change: signed(round2(p.end - p.start), fmt) })}</span>}
-    </div>
-  )
   if (!p) return (
-    <section className="card card--p cf-card" aria-labelledby="cc-title">
-      {head}
+    <div className="cf-card">
       <p className="note">{t(`capitalChange.gap.${(change as MonthChangeGap).reason}`, { month: monthTitle(t, (change as MonthChangeGap).at ?? (change as MonthChangeGap).month) })}</p>
       {children}
-    </section>
+    </div>
   )
 
   // the sentence's cause amount is signed; the tail's is not: its words already say added or took out
@@ -75,6 +66,8 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
     period: periodName, base,
   })
   const value = (k: ChangeRowKey) => p.rows[k] ?? 0
+  /** A row that would read 0 is left out */
+  const shown = (k: ChangeRowKey) => Math.round(value(k)) !== 0
 
   // the running level of each step, and the scale of the bars: from the lowest level to the highest
   const steps: { key: ChangeRowKey; from: number; to: number }[] = []
@@ -103,7 +96,7 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
   const sub = (k: ChangeRowKey): string => ({
     saved: value('saved') < 0 ? '' : t('capitalChange.rows.savedSub'), debtPaid: t('capitalChange.rows.debtPaidSub'),
     investments: t('capitalChange.rows.investmentsSub'), fx: fxSub,
-    property: value('property') === 0 ? t('capitalChange.rows.propertySub') : '', moves: t('capitalChange.rows.movesSub'),
+    moves: t('capitalChange.rows.movesSub'),
     unexplained: p.candidates.length ? t('capitalChange.unexplained.count', { count: p.candidates.length }) : '',
   } as Partial<Record<ChangeRowKey, string>>)[k] ?? ''
   const name = (k: ChangeRowKey) => t(`capitalChange.rows.${k === 'saved' && value('saved') < 0 ? 'overspent' : k}`)
@@ -139,7 +132,8 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
     const inner = <>
       <span className="cc-row__name">{openable(k) && <DisclosureChevron size={16} />}{name(k)}{sub(k) && <span className="cf-meta">{sub(k)}</span>}</span>
       {k === 'moves' ? <span className="cc-row__bar" aria-hidden="true" /> : bar(k, tone)}
-      <span className="cc-row__value num">{signed(value(k), fmt)}</span>
+      {/* the moves cancel out by definition: their line has no amount of its own */}
+      <span className="cc-row__value num">{k !== 'moves' && signed(value(k), fmt)}</span>
     </>
     return <Fragment key={k}>
       {openable(k)
@@ -160,27 +154,28 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
   const added = round2(GROUPS[p.form][0].rows.reduce((a, k) => a + value(k), 0))
 
   return (
-    <section className="card card--p cf-card" aria-labelledby="cc-title">
-      {head}
+    <div className="cf-card">
       {story && <p className="cc-lead"><span>{text(story, true)}</span>{story.tail && <>{' '}<span>{text(story.tail, false)}</span></>}</p>}
       {yard && <p className="cf-meta cc-yard">{t(yard.largest ? 'capitalChange.yardstickLargest' : 'capitalChange.yardstick', { count: yard.negative, total: yard.total })}</p>}
       {milestones.length > 0 && <Milestones items={milestones} oneMonth={p.months.length === 1} own={own} />}
       <div className="cc-list" role="group" aria-label={t('capitalChange.label')}>
         {total(t('capitalChange.start', { date: fmtDayNumeric(monthEnd(shiftMonth(p.months[0], -1))) }), p.start)}
         {GROUPS[p.form].map(g => {
+          const rows = g.rows.filter(shown)
+          if (!rows.length) return null
           const sum = round2(g.rows.reduce((a, k) => a + value(k), 0))
           return <Fragment key={g.key}>
             <div className="cc-row cc-row--group"><span className="cc-row__name"><i className={`cf-swatch cc-tone--${g.tone}`} />{g.key === 'added' && added < 0 ? t('capitalChange.groups.tookOut') : t(`capitalChange.groups.${g.key}`)}</span><span className="cc-row__bar" aria-hidden="true" /><span className="cc-row__value num">{signed(sum, fmt)}</span></div>
-            {g.rows.filter(k => ALWAYS.has(k) ? k in p.rows : value(k) !== 0).map(k => line(k, g.tone))}
+            {rows.map(k => line(k, g.tone))}
           </Fragment>
         })}
         {'moves' in p.rows && line('moves', 'rest')}
-        {'unexplained' in p.rows && line('unexplained', 'rest')}
+        {shown('unexplained') && line('unexplained', 'rest')}
         {total(t('capitalChange.end', { date: fmtDayNumeric(monthEnd(p.months[p.months.length - 1])) }), p.end, true)}
       </div>
       {p.form === 'balances' && <p className="note">{t('capitalChange.balancesHint')}</p>}
       {children}
-    </section>
+    </div>
   )
 }
 

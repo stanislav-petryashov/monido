@@ -37,19 +37,17 @@ describe('Change waterfall', () => {
     expect(screen.getAllByText('Some asset values are unavailable for this period.').length).toBeGreaterThan(0)
   })
 
-  it('lists each holding by its change, largest gain first', () => {
+  it('lists each holding by its change, largest gain first, and leaves out one that did not change', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(names()).toEqual(['Harborline Checking', 'Granite Peak 401(k)', 'Silverleaf 401(k)', 'Kestrel Brokerage', 'Bluefinch Savings', 'Rheinau Bank', 'House on Maple Street', 'Apartment in Leipzig'])
+    expect(names()).toEqual(['Harborline Checking', 'Granite Peak 401(k)', 'Silverleaf 401(k)', 'Kestrel Brokerage', 'Bluefinch Savings', 'Rheinau Bank', 'Apartment in Leipzig'])
   })
 
-  it('names a move of the rate alone, shows a zero without a bar, paints each bar in its map tone', () => {
+  it('names a move of the rate alone, paints each bar in its tone', () => {
     renderPage(<Assets />, mockupMonth())
     const row = (name: string) => rows().find(r => r.querySelector('.wf__n')!.textContent === name)!
     expect(row('Apartment in Leipzig')).toHaveTextContent('−$2,024 (rate)')
     expect(row('Harborline Checking')).toHaveTextContent('+$1,720')
     expect(row('Harborline Checking')).not.toHaveTextContent('rate')
-    expect(row('House on Maple Street').querySelector('.wf__bar')).toBeNull()
-    expect(row('House on Maple Street')).toHaveTextContent('$0')
     expect(row('Apartment in Leipzig').querySelector('.wf__bar')).toHaveClass('asset-tone--re-2')
     expect(row('Granite Peak 401(k)').querySelector('.wf__bar')).toHaveClass('asset-tone--br')
     expect(row('Bluefinch Savings').querySelector('.wf__bar')).toHaveClass('asset-tone--bk-2')
@@ -94,16 +92,16 @@ describe('Phone asset contributions', () => {
   beforeEach(() => vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener() {}, removeEventListener() {} }))))
   afterEach(() => vi.unstubAllGlobals())
 
-  it('groups signs, sorts by impact, preserves zeroes and uses one scale and the map tones', () => {
+  it('groups signs, sorts by impact, leaves out a zero and uses one scale and the tones', () => {
     const snapshot = mockupMonth()
     const changes = assetChanges(snapshot, 'month')!
     const { container } = renderPage(<Assets />, snapshot)
     const decreases = screen.getByRole('region', { name: 'Decreased value' })
     expect(within(decreases).getAllByRole('listitem')[0]).toHaveTextContent('Apartment in Leipzig')
     expect(decreases).toHaveTextContent('rate')
-    expect(screen.getByRole('region', { name: 'Unchanged' })).toHaveTextContent('House on Maple Street')
+    expect(container.querySelector('.contributions')).not.toHaveTextContent('House on Maple Street')
     const items = [...container.querySelectorAll('.contributions__row')]
-    expect(items).toHaveLength(changes.holdings.filter(h => !h.noRate).length)
+    expect(items).toHaveLength(changes.holdings.filter(h => !h.noRate && Math.round(h.change) !== 0).length)
     const max = Math.max(...changes.holdings.map(h => Math.abs(h.change)))
     for (const item of items) {
       const holding = changes.holdings.find(h => item.querySelector('.contributions__name')!.textContent!.startsWith(h.name))!

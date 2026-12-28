@@ -9,7 +9,7 @@ export const TYPES = ['real_estate', 'broker', 'bank', 'other'] as const
 export const holdingKey = (h: Pick<HoldingChange, 'kind' | 'name' | 'member'>) => h.kind + accountKey(h.name, h.member)
 
 /**
- * The tone of each holding, the same on the map, the waterfall and the holdings list: its rank by value within its
+ * The tone of each holding, the same on the waterfall and the Accounts and Real estate lists: its rank by value within its
  * type, the last tone repeating; a holding closed during the period (no value) takes its type's lightest.
  */
 export function holdingTones(holdings: Pick<HoldingChange, 'kind' | 'name' | 'member' | 'type' | 'valueBase'>[]): (h: Pick<HoldingChange, 'kind' | 'name' | 'member' | 'type'>) => string {

@@ -9,9 +9,9 @@ interface PropertyKpisProps {
   latest: Valuation
   purchase: { price: number; date: string; currency: string }
   gain: PropertyGain | null
-  /** The snapshot's side: the property's base value and share, its currency, assets and date; null — no snapshot */
-  base: { valueBase: number | null; share: number | null; currency: string; assets: number | null; date: string } | null
-  /** With a linked loan: equity and loan-to-value; null — none */
+  /** The snapshot's side: the property's base value, its currency and date; null — no snapshot */
+  base: { valueBase: number | null; currency: string; date: string } | null
+  /** With a linked loan: the equity and the debt; null — none */
   equity: PropertyEquity | null
   /** The link to the loan on Loans (its first linked loan) */
   loanHref: string | null
@@ -19,8 +19,8 @@ interface PropertyKpisProps {
 
 /**
  * The KPI strip under the property's head — the value (a foreign one also in the snapshot's currency at its rate), the
- * change since purchase with % of the price, the average per year, the share of the assets — and, with a linked loan,
- * the equity row: equity, loan-to-value with the loan as a link, and what the value is made of (equity and loan).
+ * change since purchase with % of the price, the average per year — and, with a linked loan, the equity row: equity,
+ * the debt with the loan as a link, and what the value is made of (equity and loan).
  */
 export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }: PropertyKpisProps) {
   const { t } = useTranslation()
@@ -32,7 +32,7 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
     {
       key: 'value', label: t('modules.real_estate.kpi.value'), value: money(latest.value, latest.currency),
       meta: foreign ? t('modules.real_estate.kpi.atRate', { amount: money(base.valueBase!, base.currency), date: fmtDayNumeric(base.date) })
-        : base ? t('modules.real_estate.kpi.valuationOn', { year: latest.year, date: fmtDayNumeric(base.date) }) : t('modules.real_estate.kpi.valuation', { year: latest.year }),
+        : t('modules.real_estate.valuationOf', { year: latest.year }),
     },
     ...(gain ? [{
       key: 'gain', label: t('modules.real_estate.kpi.since'), value: signedMoney(gain.amount, gain.currency),
@@ -42,10 +42,6 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
       key: 'year', label: t('modules.real_estate.kpi.perYear'), value: signedMoney(gain.perYear, gain.currency),
       meta: t('modules.real_estate.kpi.overYears', { count: latest.year - bought, from: bought, to: latest.year }),
     }] : []),
-    {
-      key: 'share', label: t('modules.real_estate.kpi.share'), value: base?.share != null ? fmtPct(base.share) : '—',
-      meta: base && base.assets !== null && base.assets > 0 ? t('modules.real_estate.kpi.ofAssets', { total: money(base.assets, base.currency) }) : null,
-    },
   ]
   const ltv = equity?.ltvPct ?? null
   const loan = equity?.loans[0]
@@ -53,7 +49,7 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
   const context = equity && securedByMortgage(equity.loans) ? 'mortgage' : undefined
   return (
     <>
-      <RecordKpis label={t('modules.real_estate.kpi.figures')} cells={cells} />
+      <RecordKpis label={t('modules.real_estate.kpi.figures')} cells={cells} className={cells.length === 3 ? 'kpis--three' : ''} />
       {equity && base && loan && (
         <dl className="kpis kpis--facts re-eq" aria-label={t('modules.real_estate.eq.figures')}>
           <div className="kpi">
@@ -62,11 +58,10 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
             <dd className="kpi__meta">{t('modules.real_estate.eq.equityMeta', { date: fmtDayNumeric(base.date), context })}</dd>
           </div>
           <div className="kpi">
-            <dt className="figure-label">{t('modules.real_estate.eq.ltv', { context })}</dt>
-            <dd className="kpi__value num">{ltv === null ? '—' : fmtPct(ltv)}</dd>
+            <dt className="figure-label">{t('modules.real_estate.eq.debt', { context })}</dt>
+            <dd className="kpi__value num">{equity.debtBase === null ? '—' : money(equity.debtBase, base.currency)}</dd>
             <dd className="kpi__meta">
               {loanHref ? <a className="link-accent" href={loanHref}>{equity.loans.map(l => l.name).join(', ')}</a> : equity.loans.map(l => l.name).join(', ')}
-              {equity.debtBase !== null && `, ${money(equity.debtBase, base.currency)}`}
             </dd>
           </div>
           {ltv !== null && equity.valueBase !== null && (
@@ -77,8 +72,8 @@ export function PropertyKpis({ latest, purchase, gain, base, equity, loanHref }:
                 <i className="re-debt" style={{ width: `${Math.min(100, ltv)}%` }} />
               </dd>
               <dd className="kpi__meta re-eq__key">
-                <span><i className="asset-map__swatch asset-tone--re" aria-hidden="true" />{t('modules.real_estate.eq.equityShare', { pct: fmtPct(100 - ltv) })}</span>
-                <span><i className="asset-map__swatch re-debt" aria-hidden="true" />{t('modules.real_estate.eq.loanShare', { pct: fmtPct(ltv), context })}</span>
+                <span><i className="asset-swatch asset-tone--re" aria-hidden="true" />{t('modules.real_estate.eq.equityShare', { pct: fmtPct(100 - ltv) })}</span>
+                <span><i className="asset-swatch re-debt" aria-hidden="true" />{t('modules.real_estate.eq.loanShare', { pct: fmtPct(ltv), context })}</span>
               </dd>
             </div>
           )}

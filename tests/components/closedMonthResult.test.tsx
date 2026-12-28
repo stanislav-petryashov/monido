@@ -17,7 +17,7 @@ const show = (month: string, s: FinanceSnapshot = snapshot, yearHref?: (year: nu
 describe('the closed-month result', () => {
   it('a down month shows what the family added and what markets took', () => {
     show(down)
-    expect(screen.getByText(/^You (added|took out) .+\. Markets and rates (added|took) /)).toBeInTheDocument()
+    expect(screen.getByText(/^You (added|took out) .+\. Prices and rates (added|took) /)).toBeInTheDocument()
   })
 
   it('says the month\'s change beside its net worth', () => {

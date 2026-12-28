@@ -15,17 +15,17 @@ interface AccountKpisProps {
   currency: string
   /**
    * The snapshot's side: the account's value in its currency (null — the account is not in it, or has no rate), the
-   * snapshot's currency, its assets and the date of its rates
+   * snapshot's currency and the date of its rates
    */
-  base: { valueBase: number | null; currency: string; assets: number; date: string } | null
+  base: { valueBase: number | null; currency: string; date: string } | null
   /** An investment account's return (accountReturn); null — not known yet; absent — not an investment account */
   ret?: AccountReturn | null
 }
 
 /**
  * The KPI strip under the account's head: the balance at the month end (a foreign account also in the snapshot's
- * currency at its rate), the change over the month and over the year with % against the month compared, the share of
- * the assets. Every amount is masked in privacy mode.
+ * currency at its rate), the change over the month and over the year with % against the month compared, and an
+ * investment account's return. Every amount is masked in privacy mode.
  */
 export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisProps) {
   const { t } = useTranslation()
@@ -46,11 +46,6 @@ export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisPr
     },
     { key: 'month', label: t('pages.accounts.kpi.month'), value: change(stats.monthChange), meta: since(stats.monthPct, 1) },
     { key: 'year', label: t('pages.accounts.kpi.year'), value: change(stats.yearChange), meta: since(stats.yearPct, 12) },
-    {
-      key: 'share', label: t('pages.accounts.kpi.share'),
-      value: base?.valueBase != null && base.assets > 0 ? fmtPct((base.valueBase / base.assets) * 100) : '—',
-      meta: base && base.assets > 0 ? t('pages.accounts.kpi.ofAssets', { total: money(base.assets, base.currency) }) : null,
-    },
   ]
   if (ret !== undefined) {
     cells.push({
@@ -61,6 +56,6 @@ export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisPr
     })
   }
   return (
-    <RecordKpis label={t('pages.accounts.kpi.figures')} cells={cells} className={ret !== undefined ? 'kpis--five' : ''} />
+    <RecordKpis label={t('pages.accounts.kpi.figures')} cells={cells} className={cells.length === 3 ? 'kpis--three' : ''} />
   )
 }

@@ -65,7 +65,7 @@ describe('changeStory', () => {
   it('says a down month and names the dollar', () => {
     expect(changeStory(march)).toEqual({
       key: 'capitalChange.sentence.downFx', params: { change: 255_000, amount: -310_000, currency: 'USD', from: 92, to: 84 },
-      tail: { key: 'capitalChange.sentence.added', params: { amount: 107_000 } },
+      tail: { key: 'capitalChange.sentence.addedPaid', params: { amount: 107_000 } },
     })
   })
 
@@ -110,10 +110,14 @@ describe('changeHistory', () => {
     expect(h.points.at(-1)).toEqual({ month: '2026-03', netWorth: 1_146_000, added: 1_277_000, markets: -90_000, unexplained: -41_000, change: -255_000 })
   })
 
-  it('marks the largest difference and says markets took more than they gave', () => {
+  it('marks the largest difference and says what was saved, what prices and rates took and what is unexplained', () => {
     const h = changeHistory(year(), window12)
     expect(h.largestGap).toEqual({ month: '2026-01', amount: 257_000 })
-    expect(h.takeaway).toEqual({ key: 'capitalChange.takeaway.marketsTookMore', params: { until: '2026-02' }, tail: null })
+    expect(h.takeaway).toEqual([
+      expect.objectContaining({ months: 12, amount: 1_277_000 }),
+      expect.objectContaining({ key: 'capitalChange.takeaway.pricesDown', amount: 90_000 }),
+      { key: 'capitalChange.takeaway.unexplained', amount: -41_000 },
+    ])
   })
 
   it('breaks the lines at a gap', () => {
@@ -217,7 +221,7 @@ describe('the ruling review fixes', () => {
     expect(changeStory(march).key).toBe('capitalChange.sentence.downFx')
   })
 
-  it('the takeaway reads markets only, never the unexplained rest', () => {
+  it('the takeaway keeps prices and rates apart from the unexplained rest', () => {
     let nw = 1_000_000
     const all = window12.map(month => {
       const rows = { saved: 100_000, debtPaid: 0, investments: 0, fx: 5_000, property: 0, unexplained: -40_000 }
@@ -225,7 +229,22 @@ describe('the ruling review fixes', () => {
       nw = m.end
       return m
     })
-    expect(changeHistory(all, window12).takeaway.key).toBe('capitalChange.takeaway.marketsHelped')
+    expect(changeHistory(all, window12).takeaway).toEqual([
+      { key: 'capitalChange.takeaway.saved', months: 12, amount: 1_200_000 },
+      { key: 'capitalChange.takeaway.pricesUp', amount: 60_000, what: ['fx'] },
+      { key: 'capitalChange.takeaway.unexplained', amount: -480_000 },
+    ])
+  })
+
+  it.each([
+    ['saved and paid off debt', { saved: 10, debtPaid: 5 }, 'savedPaid', 15],
+    ['paid off more debt than was overspent', { saved: -3, debtPaid: 5 }, 'paidMore', 2],
+    ['overspent', { saved: -9, debtPaid: 5 }, 'spent', 4],
+  ])('the takeaway of a family that %s', (_, own, key, amount) => {
+    const m: MonthChange = { month: '2026-03', form: 'tracked', start: 0, end: 0, rows: { ...own, investments: 0, fx: 0, property: 0, unexplained: 0 }, items: {}, pairs: [], candidates: [], rates: [] }
+    expect(changeHistory([m], ['2026-03']).takeaway).toEqual([
+      { key: `capitalChange.takeaway.${key}`, months: 1, amount }, { key: 'capitalChange.takeaway.pricesFlat' },
+    ])
   })
 
   it('names the months the lines leave out', () => {

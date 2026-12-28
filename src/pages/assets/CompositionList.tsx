@@ -5,6 +5,7 @@ import type { AssetChanges, GroupBy } from '../../domain/assetChanges'
 import { fmtPct } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { memberTint } from '../../components/ui/memberTint'
+import { Notice } from '../../components/ui/Notice'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { TONES, TYPES } from './tones'
 
@@ -27,13 +28,15 @@ interface CompositionListProps {
   liquid: number
   /** «over the month»: the period of the changes; null — no period, no changes */
   overLabel: string | null
+  /** How many holdings are worth zero or less: the bars cannot draw them, so a notice says so */
+  hidden?: number
 }
 
 /**
  * What the assets are made of, by type, owner or currency: a row per group with its amount, its share as a long bar
  * and its change over the period; under them, how much is available at once. A dimension with one group is no choice.
  */
-export function CompositionList({ groups: all, total, totalKnown = true, by, onBy, fmt, members, liquid, overLabel }: CompositionListProps) {
+export function CompositionList({ groups: all, total, totalKnown = true, by, onBy, fmt, members, liquid, overLabel, hidden = 0 }: CompositionListProps) {
   const { t } = useTranslation()
   // a group only holdings closed in the period make: its change stays in the type's row, no empty row of its own
   const groups = Object.fromEntries(BY.map(b => [b, all[b].filter(g => g.count > 0 || g.valueBase !== 0)])) as AssetChanges['groups']
@@ -45,7 +48,7 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
   const nameOf = (key: string) => (shown === 'type' ? t(`pages.assets.type.${key}`) : shown === 'member' ? key || t('pages.netWorth.noMember') : key)
 
   return (
-    <section className="card card--p" aria-labelledby="assets-composition">
+    <section className="card card--p mt-2" aria-labelledby="assets-composition">
       <div className="card-hd--row comp__head">
         <h2 className="card-hd" id="assets-composition">{t('pages.assets.compositionTitle')}</h2>
         {offered.length > 1 && (
@@ -56,14 +59,14 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
         {groups[shown].map((g, rank) => {
           const tone = shown === 'type' ? TONES[g.key as keyof typeof TONES][0] : CURRENCY_TONES[Math.min(rank, CURRENCY_TONES.length - 1)]
           // a member's bar in their tint, as their avatar; no member or a stranger in ink (assets.css)
-          const fill: CSSProperties = { width: `${share(g.valueBase)}%` }
+          const fill: CSSProperties = { width: `${Math.max(0, share(g.valueBase))}%` }
           const tint = shown === 'member' ? memberTint(g.key, members) : null
           if (tint) Object.assign(fill, toneOf(tint))
           const name = nameOf(g.key)
           return (
             <li key={g.key} className="comp__row">
               <span className="comp__name">
-                {shown === 'member' ? <OwnerAvatar name={name} member={g.key} members={members} /> : <i className={`asset-map__swatch asset-tone--${tone}`} />}
+                {shown === 'member' ? <OwnerAvatar name={name} member={g.key} members={members} /> : <i className={`asset-swatch asset-tone--${tone}`} />}
                 {name}
               </span>
               <span className="comp__val num">{g.valueKnown ? fmt(g.valueBase) : '—'}<span className="comp__share">{g.valueKnown && totalKnown ? fmtPct(share(g.valueBase)) : '—'}</span></span>
@@ -76,6 +79,7 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
           )
         })}
       </ul>
+      {hidden > 0 && <Notice as="p" tone="info">{t('pages.assets.compositionHidden', { count: hidden })}</Notice>}
       {totalKnown && <p className="comp__liquid">
         <Trans i18nKey={bankOnly ? 'pages.assets.liquid' : 'pages.assets.liquidAny'} values={{ amount: fmt(liquid), share: fmtPct(share(liquid)) }} components={{ b: <b className="num" /> }} />
       </p>}

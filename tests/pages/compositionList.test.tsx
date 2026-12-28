@@ -23,6 +23,16 @@ describe('Composition', () => {
     expect(rows().reduce((a, r) => a + amount(r), 0)).toBe(1144127)
   })
 
+  it('says when a holding worth zero or less is not on the bars, and only then', () => {
+    const base = mockupMonth()
+    const { unmount } = renderPage(<Assets />, base)
+    expect(card().querySelector('.notice')).toBeNull()
+    unmount()
+    const empty = { name: 'Spare card', member: robin, class: 'bank' as const, currency: 'USD', value: 0, valueBase: 0 }
+    renderPage(<Assets />, { ...base, capital: { ...base.capital!, accounts: [...base.capital!.accounts, empty] } })
+    expect(card().querySelector('.notice')).toHaveTextContent('zero or less do not show on the bars: 1.')
+  })
+
   it('switches to the owners, each with their avatar', () => {
     renderPage(<Assets />, mockupMonth())
     fireEvent.click(within(card()).getByRole('button', { name: 'By owner' }))

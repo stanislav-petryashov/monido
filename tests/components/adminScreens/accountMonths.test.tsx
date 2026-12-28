@@ -65,9 +65,9 @@ describe('Accounts: the monthly table', () => {
     stubApi(tables())
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
-    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Income, USD', 'Expenses, USD', 'Correct'])
-    expect(cells(t, 'May 2031')).toEqual(['May 2031', '1,200', '+200', '1,000', '600', 'Correct'])
-    expect(cells(t, 'Apr 2031')).toEqual(['Apr 2031', '1,000', '—', '1,000', '600', 'Correct'])
+    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Income, USD', 'Expenses, USD', 'Edit'])
+    expect(cells(t, 'May 2031')).toEqual(['May 2031', '1,200', '+200', '1,000', '600', ''])
+    expect(cells(t, 'Apr 2031')).toEqual(['Apr 2031', '1,000', '—', '1,000', '600', ''])
     expect(screen.queryByText(/No income or expenses are kept/)).toBeNull()
   })
 
@@ -75,24 +75,24 @@ describe('Accounts: the monthly table', () => {
     stubApi(tables(false))
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
-    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Correct'])
+    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Edit'])
     expect(await screen.findByText(/No income or expenses are kept for this account: only the month-end balance/)).toBeInTheDocument()
   })
 
-  it('“Correct” on an older row opens the month editor with that month', async () => {
+  it('the pencil on an older row opens the month editor with that month', async () => {
     stubApi(tables())
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await correctButton('Apr 2031'))
+    fireEvent.click(await correctButton('April 2031'))
     expect(screen.getByLabelText('Balance')).toHaveValue('1,000')
     expect(screen.getByLabelText('Month')).toHaveValue('2031-04')
   })
 
-  it('a viewer sees the table without “Correct”', async () => {
+  it('a viewer sees the table without the pencil', async () => {
     stubApi(tables())
     setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
-    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).not.toContain('Correct')
-    expect(screen.queryByRole('button', { name: /^Correct/ })).toBeNull()
+    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).not.toContain('Edit')
+    expect(screen.queryByRole('button', { name: /^Edit/ })).toBeNull()
   })
 })

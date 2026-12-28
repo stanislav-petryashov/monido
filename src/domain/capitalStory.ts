@@ -16,6 +16,14 @@ export interface Story {
   signed?: string[]
   tail: Omit<Story, 'tail'> | null
 }
+/** A sentence under the history: its i18n key and the figures it words */
+export interface TakeawayPart {
+  key: string
+  /** Closed months counted; what was added, what prices did, what is unexplained (signed only there) */
+  months?: number; amount?: number
+  /** The kinds of price and rate changes the amount sums */
+  what?: MarketRow[]
+}
 /** One point of the history: the change since the window's start; null — the month cannot be broken down, or the line has not started */
 export interface ChangePoint {
   month: string; netWorth: number | null; added: number | null; markets: number | null; unexplained: number | null
@@ -97,7 +105,7 @@ export function changeStory(p: PeriodChange): Story {
   const change = round2(p.end - p.start)
   const added = addedOf(p)
   const tail: Story['tail'] = p.form === 'balances' ? null
-    : added >= 0 ? { key: 'capitalChange.sentence.added', params: { amount: added } }
+    : added >= 0 ? { key: `capitalChange.sentence.${Math.round(row(p, 'debtPaid')) ? 'addedPaid' : 'added'}`, params: { amount: added } }
       : { key: 'capitalChange.sentence.tookOut', params: { amount: round2(-added) } }
   // barely changed: a cause against the change is larger than the change itself, so the causes cancelled out
   const against = CAUSES[p.form].some(k => Math.sign(row(p, k)) === -Math.sign(change) && Math.abs(row(p, k)) > Math.abs(change))
@@ -154,7 +162,7 @@ export function historyWindow(closed: string[], kind: AssetPeriod, end: string):
  * change counts in neither line. The added line starts on the net worth line at the end of the month before its first
  * tracked month, so the gap between them is what markets, rates and the unexplained did from there.
  */
-export function changeHistory(all: (MonthChange | MonthChangeGap)[], window: string[]): { points: ChangePoint[]; largestGap: { month: string; amount: number } | null; takeaway: Story; missing: string[] } {
+export function changeHistory(all: (MonthChange | MonthChangeGap)[], window: string[]): { points: ChangePoint[]; largestGap: { month: string; amount: number } | null; takeaway: TakeawayPart[]; missing: string[] } {
   const byMonth = new Map(all.map(m => [m.month, m]))
   // the first month of history has no month before it: it is the window's starting point itself
   const head = window[0]
@@ -192,18 +200,29 @@ export function changeHistory(all: (MonthChange | MonthChangeGap)[], window: str
   const gaps = shown.flatMap(p => (p.netWorth !== null && p.added !== null ? [{ month: p.month, amount: round2(p.netWorth - p.added) }] : []))
   const before = gaps.slice(0, -1)
   const largestGap = before.length ? before.reduce((a, b) => (Math.abs(b.amount) > Math.abs(a.amount) ? b : a)) : null
-  // the takeaway reads what markets and rates did, never the unexplained rest the gap between the lines also holds
-  const marketRun = shown.flatMap(p => (p.added !== null && p.markets !== null ? [{ month: p.month, amount: p.markets }] : []))
-  return { points: shown, largestGap: largestGap?.amount ? largestGap : null, takeaway: takeawayOf(marketRun), missing }
+  return { points: shown, largestGap: largestGap?.amount ? largestGap : null, takeaway: takeawayOf(months.flatMap(month => { const m = byMonth.get(month); return m && isMonthChange(m) && m.form === 'tracked' ? [m] : [] })), missing }
 }
 
-function takeawayOf(gaps: { month: string; amount: number }[]): Story {
-  const story = (key: string, params: Story['params'] = {}): Story => ({ key: `capitalChange.takeaway.${key}`, params, tail: null })
-  const last = gaps.at(-1)
-  if (!last) return story('balancesOnly')
-  if (last.amount >= 0) return story('marketsHelped')
-  const helped = gaps.filter(g => g.amount > 0).at(-1)
-  return helped ? story('marketsTookMore', { until: helped.month }) : story('onlyYou')
+const MARKET_ROWS = ['investments', 'fx', 'property'] as const
+type MarketRow = typeof MARKET_ROWS[number]
+
+/**
+ * What the window's months with flows add up to: what the family saved itself, what prices and exchange rates did and what
+ * the records do not explain, each in its own sentence, so no amount is put down to a cause the data does not show.
+ */
+function takeawayOf(tracked: MonthChange[]): TakeawayPart[] {
+  const part = (key: string, rest: Omit<TakeawayPart, 'key'> = {}): TakeawayPart => ({ key: `capitalChange.takeaway.${key}`, ...rest })
+  if (!tracked.length) return [part('balancesOnly')]
+  const total = (of: (m: MonthChange) => number) => sum(tracked.map(of))
+  const months = tracked.length
+  const added = total(addedOf), paid = total(m => row(m, 'debtPaid')), markets = total(marketsOf), rest = total(m => row(m, 'unexplained'))
+  const own = Math.round(added) < 0 ? 'spent' : Math.round(paid) === 0 ? 'saved' : Math.round(added - paid) < 0 ? 'paidMore' : 'savedPaid'
+  const what = MARKET_ROWS.filter(k => tracked.some(m => row(m, k) !== 0))
+  return [
+    part(own, { months, amount: Math.abs(added) }),
+    Math.round(markets) === 0 ? part('pricesFlat') : part(markets > 0 ? 'pricesUp' : 'pricesDown', { amount: Math.abs(markets), what }),
+    ...(Math.round(rest) === 0 ? [] : [part('unexplained', { amount: rest })]),
+  ]
 }
 
 export interface CapitalChangeView {

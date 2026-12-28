@@ -31,6 +31,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings → Data explains the copy, the import of past months and the step-by-step setup in plain words.
 - Reminders: recipients appear once the Telegram bot is connected.
 - The Advisor page shows no exchange rate or currency switch, as it holds no amounts.
+- "What changed our net worth" on Income and expenses is a closed row with the change in its title. The chart opens by a link inside, and one sentence over it says what you saved, what prices and rates did and what the records do not explain. Before, it could say that markets and rates kept net worth up when they did not.
+- "Where the income went" says in one sentence what was saved, how much debt was paid off and what both make together.
+- "Split by category" is the one name for filing income and expenses under categories. Before, the screens said "break down", "allocate" and "split".
+- Goals: the list says "on time" or "not on time", and what the late goals lack a month is said once. The menu says how many goals are not on time, and the table "How the goals share" fits its card.
+- Goals, Categories and Income and expenses show whole amounts, and rows that would read 0 are left out of "What changed our net worth".
+- "Add standard categories" moves to the menu of the Categories list once a family has five categories of its own.
+- Assets shows what made up the change right beside the total, without the map of tiles. Accounts and property that did not change are left out of it, the bar beside each one is its share of all assets, and a note says when some are worth zero or less and so do not show on the bars.
+- The period "Quarter" is called "3 months".
+- Accounts, Real estate and Loans no longer repeat their totals and the share of assets under the title and in the lists.
+- Accounts: "Month by month" is folded and written in thousands or millions, the year's lowest and highest balance is one line, every month of the history has a pencil to edit it, and its amounts are whole.
+- Real estate speaks of a property's value for a year, not of its valuation, and shows how much of the loan is left beside the equity.
+- Loans: whole amounts everywhere, shorter tables of early payments and of the schedule, and plainer words.
+- "Available money" says how many answers it waits for and asks about the first account. An account shows how much of it is not to be touched and why, without a bar.
+- The owner is chosen the same way for an account, a property and a loan. With several members nobody is chosen ahead.
 - Every new account, property and loan needs an owner, also in the import of history. One recorded without an owner earlier keeps working and asks for it when edited.
 - The switches of periods and views look the same on every page.
 - Assets offers only the periods it can compare, and says what to do while there is one closed month. Before, the period buttons were there but could not be pressed.
@@ -49,6 +63,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The "No member" button of the owner filter on Overview. What has no owner still counts in the family's figures.
 - "Income beyond salary" on Financial health: it said nearly the same as the share of expenses covered by passive income. Its weight in the health score goes to that share, so the score may change slightly.
 - Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies.
+
+### Fixed
+
+- "Today" on Loans and Goals is the date on your device: after midnight it no longer shows yesterday.
 
 ## [1.27.0] - 2026-12-27
 

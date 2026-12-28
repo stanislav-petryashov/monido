@@ -9,6 +9,7 @@ import { useFieldError } from './ui/useFieldError'
 import { onEscape } from './ui/onEscape'
 import { OptionPicker } from './ui/OptionPicker'
 import { isOptionGroup } from './ui/optionGroup'
+import { OwnerField } from './ui/OwnerField'
 import { EMPTY_ACCOUNT, requiredAccountFields, withListDefaults, type AccountFieldName, type AccountFormValues } from './accountValues'
 
 export type { AccountFormValues }
@@ -17,7 +18,7 @@ export type { AccountFormValues }
 function ListField({ label, items, labelOf = x => x, value, onChange, invalid = false, message = '', submitted = false }: { invalid?: boolean; message?: string; submitted?: boolean; label: string; items: readonly string[]; labelOf?: (item: string) => string; value: string; onChange: (value: string) => void }) {
   const { field, error } = useFieldError(invalid, message, undefined, submitted)
   return (
-    <Field label={label} hint={<>{error}</>} group={isOptionGroup(items.length)} hideLabel>
+    <Field label={label} hint={<>{error}</>} group={isOptionGroup(items.length)}>
       <OptionPicker aria-invalid={field['aria-invalid']} onBlur={field.onBlur} options={items.map(x => ({ value: x, label: labelOf(x) }))} value={value} onChange={onChange} />
     </Field>
   )
@@ -50,7 +51,7 @@ export function AccountFields({ values, onChange, members, currencies, nameHint,
       <Field label={t('data.field.name')} hint={<>{error || nameHint}</>}>
         <input aria-invalid={field['aria-invalid']} onBlur={field.onBlur} className="admin-input" maxLength={NAME_MAX} list={namesId} value={values.name} autoFocus={autoFocusName} onChange={e => onChange({ name: e.target.value })} />
       </Field>
-      <ListField invalid={invalidFields.includes('member')} message={t(members.length ? 'data.accounts.memberRequired' : 'data.accounts.memberMissing')} submitted={validationAttempt > 0} label={t('data.field.member')} items={members} value={values.member} onChange={member => onChange({ member })} />
+      <OwnerField value={values.member} members={members} submitted={invalidFields.includes('member')} onChange={member => onChange({ member })} />
       <ListField invalid={invalidFields.includes('currency')} message={t('data.close.currencyRequired')} submitted={validationAttempt > 0} label={t('common.currency')} items={currencies} value={values.currency} onChange={currency => onChange({ currency })} />
       <ListField label={t('data.field.type')} items={ACCOUNT_CLASSES} labelOf={c => classLabel(c as AccountClass)} value={values.class}
         onChange={c => onChange({ class: c as AccountClass })} />

@@ -43,6 +43,7 @@ describe('AccountForm', () => {
   it('an account already in the draft shows the duplicate error', () => {
     const { added, name } = renderForm([card])
     fireEvent.change(name, { target: { value: ' Card ' } })
+    fireEvent.click(screen.getByRole('radio', { name: 'Robin' }))
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     expect(screen.getByRole('alert')).toHaveTextContent('This account is already in the month')
     expect(added).toEqual([])

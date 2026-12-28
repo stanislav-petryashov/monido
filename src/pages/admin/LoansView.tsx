@@ -12,6 +12,7 @@ import { isDay, isoDate, monthOf } from '../../domain/dates'
 import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useConfirm } from '../../lib/notifyState'
+import { localToday } from '../../lib/localToday'
 import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useFamilyCurrency } from '../../lib/familySettings'
@@ -74,11 +75,11 @@ export function LoansView() {
   const defaultCurrency = currencies.includes(familyCurrency) ? familyCurrency : currencies[0] ?? ''
   const loans = loanRows.rows
   const earlyPayments = useMemo(() => withRowid(paymentRows.rows), [paymentRows.rows])
-  const today = new Date()
+  const today = localToday()
   const todayIso = isoDate(today)
   // largest debt today first, as Real estate's largest property: the list and the first pick follow it
   const items = useMemo(() => {
-    const day = new Date()
+    const day = localToday()
     const owed = (i: LoanItem) => balanceToday(i.loan, i.schedule, day) ?? -1
     return loanItems(loans, earlyPayments).sort((a, b) => owed(b) - owed(a))
   }, [loans, earlyPayments])
@@ -98,27 +99,27 @@ export function LoansView() {
   const [loanBaseline, setLoanBaseline] = useState<Fields>({})
   const [epBaseline, setEpBaseline] = useState<Fields>({})
   const [newBaseline, setNewBaseline] = useState<Fields>({})
-  const newDefaults = (data: Fields) => ({ currency: defaultCurrency, member: members[0] ?? '', type: 'consumer', ...data })
+  /** What the new-loan form shows: the family currency, the consumer type and, in a family of one, its member */
+  const newDefaults = (data: Fields): Fields => ({ currency: defaultCurrency, member: members.length === 1 ? members[0] : '', type: 'consumer', ...data })
   const formRisk = saving || savingEP || creating || (addingLoan && changed(newDefaults(newLoan), newDefaults(newBaseline))) || (editingLoan && changed(editLoanData, loanBaseline)) || (epForm !== null && changed(epData, epBaseline))
   const { discard, confirmDiscard } = useDiscardGuard(formRisk, savePending, epPending, newPending)
   function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null) }
 
   /**
-   * False when the form has no name (the loan is chosen and its early payments are tied by it) or its term is over
+   * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner or its term is over
    * MAX_TERM_MONTHS (the server refuses it too): the field says so, and the focus goes to it
    */
   function complete(data: Fields): boolean {
-    if ((data['name'] ?? '').trim() && !termTooLong(data)) return true
+    if ((data['name'] ?? '').trim() && data['member'] && !termTooLong(data)) return true
     focusInvalid()
     return false
   }
 
   async function addLoan(): Promise<boolean> {
     if (!referencesReady) return false
-    if (!complete(newLoan) || !readable(newLoan, loanAmountInvalid(newLoan))) return false
+    const shown = newDefaults(newLoan)
+    if (!complete(shown) || !readable(newLoan, loanAmountInvalid(newLoan))) return false
     const name = newLoan['name'] ?? null
-    // the form shows the default currency, the first member and the consumer type as chosen: send what it shows
-    const shown: Fields = { ...newLoan, currency: newLoan['currency'] || defaultCurrency, member: newLoan['member'] || members[0] || '', type: newLoan['type'] || 'consumer' }
     const saved = await write(() => apiSend('/api/admin/loans', 'POST', normaliseLoanData(shown)), [t('data.loans.added'), name ?? undefined], t('data.common.saveFailed'))
     if (!saved) return false
     setAddingLoan(false)

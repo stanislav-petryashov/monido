@@ -56,8 +56,7 @@
   --chart-7: #2F5FA6;  /* a bank blue: the Assets page's bank accounts */
 
   /* Asset types on the Assets page, each a family of tones by rank (the largest holding takes the base tone): real
-     estate a teal, brokerage an amber, bank a blue. Not the violet: on the map it would read as "selected". The base
-     tones are darker than --chart-2/--chart-3 so white text reads on them; each tone names its own ink (4.5:1). */
+     estate a teal, brokerage an amber, bank a blue. Not the violet: it would read as "selected". */
   --asset-re:   #1F6E7C;
   --asset-re-2: #86C1CB;
   --asset-br:   #A34B08;
@@ -67,16 +66,6 @@
   --asset-bk-2: #8FB0E0;
   --asset-bk-3: #BCD0EE;
   --asset-ot:   #6E6A7C;  /* other holdings (crypto): a neutral, no type colour of their own */
-  --asset-ink-light: #14131A;  /* the dark ink on the lighter tones */
-  --asset-re-ink:   var(--on-fill);
-  --asset-re-2-ink: var(--asset-ink-light);
-  --asset-br-ink:   var(--on-fill);
-  --asset-br-2-ink: var(--asset-ink-light);
-  --asset-br-3-ink: var(--asset-ink-light);
-  --asset-bk-ink:   var(--on-fill);
-  --asset-bk-2-ink: var(--asset-ink-light);
-  --asset-bk-3-ink: var(--asset-ink-light);
-  --asset-ot-ink:   var(--on-fill);
 
   /* People: the hues of the first chart series, plus one neutral, ordered so neighbours are ≥60° apart (violet, amber, teal) */
   --member-1: #5B4BE0;
@@ -190,14 +179,6 @@
   --asset-bk-2: #5A7FB8;
   --asset-bk-3: #3F5E8F;
   --asset-ot:   #8A8699;
-  --asset-ink-light: #121118;  /* a shade deeper than the light theme's: #14131A reads 4.49:1 on --asset-br-2 */
-  --asset-re-ink:   var(--asset-ink-light);
-  --asset-re-2-ink: var(--on-fill);
-  --asset-br-ink:   var(--asset-ink-light);
-  --asset-br-3-ink: var(--on-fill);
-  --asset-bk-ink:   var(--asset-ink-light);
-  --asset-bk-3-ink: var(--on-fill);
-  --asset-ot-ink:   var(--asset-ink-light);
   --member-1: #A897FF;
   --member-2: #E08A3C;
   --member-3: #3FA9BC;
@@ -1108,7 +1089,7 @@ summary:focus-visible {
 .kpi__meta--ok { color: var(--success-text); }
 .kpi__meta--late { color: var(--warning-text); }
 .kpis--facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-15) 0; margin: var(--sp-3) 0 0; border-top: 1px solid var(--rule); }
-.kpis--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpis--facts .kpi { padding: var(--sp-15) var(--sp-2) 0 0; border-top: 0; }
 .kpis--facts .kpi + .kpi { padding-left: var(--sp-2); border-left: 1px solid var(--rule); }
 .kpis--facts .kpi__value { white-space: nowrap; }

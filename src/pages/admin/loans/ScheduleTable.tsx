@@ -4,7 +4,6 @@ import type { ScheduleRow } from '../../../domain/loans'
 import { IconArrowBigDownLines } from '@tabler/icons-react'
 import { fmtDayNumeric } from '../../../lib/formatters'
 import { useMoney } from '../../../lib/privacy'
-import { useCents } from './view/money'
 
 interface ScheduleTableProps {
   schedule: ScheduleRow[]
@@ -21,7 +20,7 @@ const FROM = 4
 /**
  * The payment schedule: the two rows before the current one (grey), the current one (here-and-now) and the three after
  * it; a paid-off loan shows its last rows. «Full schedule» opens every row in place, scrolled to the current one. An early
- * payment is marked with an icon. On a phone each row groups the payment, its breakdown and the closing balance.
+ * payment is marked with an icon, in a column of its own while one of the rows shown has it. On a phone each row groups the payment, its breakdown and the closing balance.
  */
 export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableProps) {
   const { t } = useTranslation()
@@ -30,7 +29,6 @@ export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableP
   const scrollRef = useRef<HTMLDivElement>(null)
   const currentRowRef = useRef<HTMLTableRowElement>(null)
   const masked = useMoney()
-  const cents = useCents()
   const money = (v: number) => masked(v, currency)
 
   useEffect(() => {
@@ -42,6 +40,7 @@ export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableP
   const paid = currentIdx === -1
   const from = all ? 0 : paid ? Math.max(0, schedule.length - BEFORE - FROM) : Math.max(0, currentIdx - BEFORE)
   const rows = all ? schedule : schedule.slice(from, paid ? schedule.length : currentIdx + FROM)
+  const early = rows.some(r => r.earlyPayment > 0)
   const next = paid ? null : schedule[currentIdx]
 
   return (
@@ -62,7 +61,7 @@ export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableP
                   <th className="num ln-ph">{t('data.loans.schedule.payment')}</th>
                   <th className="num ln-ph">{t('data.loans.schedule.principal')}</th>
                   <th className="num">{t('data.loans.schedule.interest')}</th>
-                  <th className="num ln-ph">{t('data.loans.schedule.early')}</th>
+                  {early && <th className="num ln-ph">{t('data.loans.schedule.early')}</th>}
                   <th className="num">{t('data.loans.schedule.closing')}</th>
                 </tr>
               </thead>
@@ -75,14 +74,14 @@ export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableP
                     <tr role="row" key={row.rowNum} ref={isNext ? currentRowRef : undefined} className={isNext ? 'is-current' : isPast ? 'is-past' : undefined} aria-current={isNext ? 'true' : undefined}>
                       <td role="cell" className="ln-ph">{row.rowNum}</td>
                       <td role="cell" className="ln-payment-date"><time dateTime={row.date}>{fmtDayNumeric(row.date)}</time>{isNext && <span className="ln-payment-next">{t('data.loans.schedule.nextLabel')}</span>}</td>
-                      <td role="cell" className="num ln-payment-amount" data-label={t('data.loans.schedule.payment')}>{cents(row.scheduledPayment, currency)}</td>
-                      <td role="cell" className="num ln-payment-detail ln-payment-principal" data-label={t('data.loans.schedule.principal')}>{cents(row.principalPart, currency)}</td>
-                      <td role="cell" className="num ln-payment-detail" data-label={t('data.loans.schedule.interest')}>{cents(row.interest, currency)}</td>
-                      <td role="cell" className={`num ln-payment-detail${row.earlyPayment > 0 ? '' : ' ln-payment-empty'}`} data-label={t('data.loans.schedule.early')}>
+                      <td role="cell" className="num ln-payment-amount" data-label={t('data.loans.schedule.payment')}>{money(row.scheduledPayment)}</td>
+                      <td role="cell" className="num ln-payment-detail ln-payment-principal" data-label={t('data.loans.schedule.principal')}>{money(row.principalPart)}</td>
+                      <td role="cell" className="num ln-payment-detail" data-label={t('data.loans.schedule.interest')}>{money(row.interest)}</td>
+                      {early && <td role="cell" className={`num ln-payment-detail${row.earlyPayment > 0 ? '' : ' ln-payment-empty'}`} data-label={t('data.loans.schedule.early')}>
                         {row.earlyPayment > 0
-                          ? <span className="early-mark"><IconArrowBigDownLines size={14} stroke={2} aria-hidden="true" />{cents(row.earlyPayment, currency)}</span>
+                          ? <span className="early-mark"><IconArrowBigDownLines size={14} stroke={2} aria-hidden="true" />{money(row.earlyPayment)}</span>
                           : '—'}
-                      </td>
+                      </td>}
                       <td role="cell" className="num ln-payment-detail ln-payment-balance" data-label={t('data.loans.schedule.balanceAfter')}>{money(row.closingBalance)}</td>
                     </tr>
                   )

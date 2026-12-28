@@ -6,7 +6,8 @@ import { parseAmount } from '../../../pages/admin/amount'
 import { DateInput } from '../../../pages/admin/ui/DateInput'
 import { Field } from '../../../pages/admin/ui/Field'
 import { onEscape } from '../../../pages/admin/ui/onEscape'
-import { CurrencyUnit, OwnerField } from './fields'
+import { OwnerField } from '../../../pages/admin/ui/OwnerField'
+import { CurrencyUnit } from './fields'
 
 type Fields = Record<string, string>
 

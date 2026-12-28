@@ -46,6 +46,7 @@
 .ln-sched tr.is-past td { color: var(--text-3); }
 .ln-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-1); margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); }
 .ln-eps td { white-space: nowrap; }
+.ln-payment-bank { display: block; margin-top: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }
 .ln-eps :is(td.ln-eps__note, tr.re-edrow td) { white-space: normal; }
 
 /* the early payment in place: date, amount, note; the two strategies side by side; the bank's figures */
@@ -65,7 +66,7 @@
 .ln-opt__h { font-weight: 500; }
 .ln-opt__s { color: var(--text-2); font-size: var(--fs-meta); }
 
-/* the loan form: pairs, the name and the type on rows of their own */
+/* the loan form: pairs, the name, the owner and the type on rows of their own */
 .ln-form__set { margin: 0; padding: 0; border: 0; }
 .ln-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
 .ln-form__wide { grid-column: 1 / -1; }

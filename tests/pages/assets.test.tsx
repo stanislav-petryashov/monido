@@ -104,20 +104,18 @@ describe('Assets page', () => {
 
   it('turns the delta and the finding to the picked period', () => {
     const { container } = renderPage(<Assets />, withStarts())
-    const top = container.querySelector('section.card.assets-top')!
+    const top = container.querySelector('.assets-top')!
     expect(top).toHaveTextContent('City apartment added the most, $4,000; Lumiora Bank lost the most, $252, on the exchange rate alone.')
     fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: 'All time' }))
     expect(top.querySelector('.hl__deltas')).toHaveTextContent('+$13,268since Jun 2030, +9.5%')
     expect(top).toHaveTextContent('City apartment added the most, $14,000; Brisaluna Bank lost the most, $1,480, on the exchange rate alone.')
   })
 
-  it('without any period shows the total and the map alone, no switch', () => {
+  it('without any period shows the total alone, no switch', () => {
     const { container } = renderPage(<Assets />, makeSnapshot({ capitalCoverage: [{ month: '2031-06', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }))
     expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
-    expect(container.querySelector('.assets-top .hl__value')).toHaveTextContent('$184,508')
-    expect(container.querySelector('.assets-top .hl__deltas, .assets-top__finding')).toBeNull()
-    expect(container.querySelectorAll('.asset-tile')).toHaveLength(3)
-    expect(container.querySelector('.asset-tile__c')!.textContent).not.toMatch(/over/)
+    expect(container.querySelector('.hl__value')).toHaveTextContent('$184,508')
+    expect(container.querySelector('.hl__deltas, .assets-top__finding')).toBeNull()
     expect(screen.queryByText(/changes since/)).toBeNull()
   })
 
@@ -139,7 +137,7 @@ describe('Assets page', () => {
   it('with one closed month says when the change appears', () => {
     const whole = makeSnapshot()
     renderPage(<Assets />, makeSnapshot({ history: whole.history.slice(-1) }))
-    expect(screen.getByText('The change over a month, a quarter and a year appears here once you close a second month.')).toBeInTheDocument()
+    expect(screen.getByText('The change over a month, 3 months and a year appears here once you close a second month.')).toBeInTheDocument()
   })
 
   it('falls back to the first period with a start', () => {

@@ -23,16 +23,16 @@ const show = (change: PeriodChange | MonthChangeGap, yard: { negative: number; t
     recordPaths={{ account: '/accounts', loan: '/loans' }} fmt={v => `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US')}`} milestones={milestones} />)
 const loan = (month: string): Milestone => ({ month, kind: 'loanPaidOff', params: { name: 'Car loan' }, headline: true, celebrated: true, announced: true })
 const yearOf = (months: string[]): PeriodChange => ({ ...march, months })
-const region = () => within(screen.getByRole('region', { name: 'What changed our net worth' }))
+const region = () => within(document.querySelector<HTMLElement>('.cf-card')!)
 
 describe('CapitalBridge', () => {
-  it('reads the sentence, the yardstick and the rows of a down month', () => {
+  it('reads the sentence, the yardstick and the rows of a down month, none that would read 0', () => {
     show(march)
     expect(region().getByText(/fell by \$255,000\. The main cause is exchange rates: USD went from 92 to 84, that is −\$310,000\./)).toBeInTheDocument()
-    expect(region().getByText('You added $107,000 yourselves.')).toBeInTheDocument()
-    expect(region().getByText('Markets and rates went negative in 5 of 12 months; this one is the largest.')).toBeInTheDocument()
+    expect(region().getByText('With the paid-off debt, you saved $107,000 yourselves.')).toBeInTheDocument()
+    expect(region().getByText('Prices and rates lowered net worth in 5 of 12 months, most of all in this one.')).toBeInTheDocument()
     const values = [...document.querySelectorAll('.cc-row .cc-row__value')].map(v => v.textContent)
-    expect(values).toEqual(['$12,480,000', '+$107,000', '+$85,000', '+$22,000', '−$350,000', '−$40,000', '−$310,000', '$0', '−$12,000', '$12,225,000'])
+    expect(values).toEqual(['$12,480,000', '+$107,000', '+$85,000', '+$22,000', '−$350,000', '−$40,000', '−$310,000', '−$12,000', '$12,225,000'])
   })
 
   it('opens the largest cause by default, with its accounts', () => {
@@ -86,7 +86,7 @@ describe('CapitalBridge', () => {
 
   it('says a flat month with every sign: your part and the markets that took it back', () => {
     show({ ...march, start: 12_000_000, end: 12_001_000, rows: { saved: 104_000, debtPaid: 0, investments: -2_000, fx: -101_000, property: 0, unexplained: 0 } })
-    expect(document.querySelector('.cc-lead')!.textContent).toBe('In March 2026 net worth barely changed: +$1,000. Your part +$104,000, markets and rates −$103,000.')
+    expect(document.querySelector('.cc-lead')!.textContent).toBe('In March 2026 net worth barely changed: +$1,000. You saved +$104,000 yourselves, prices and rates −$103,000.')
   })
 
   it('shows the main rate on the exchange-rates row even when it is not the main cause', () => {

@@ -38,7 +38,6 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
   const { hidden } = usePrivacy()
   // a holding without a rate stays listed, its value and change unknown (the warnings above the page name it)
   const shown = holdings
-  const max = Math.max(0, ...shown.map(h => h.valueBase))
   const share = (v: number) => fmtPct(total ? (v / total) * 100 : 0)
   const change = (c: number) => <span>{signed(c, fmt)}</span>
   const note = (h: HoldingChange) => {
@@ -72,7 +71,7 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
           <div key={type} className={`holdings__group asset-tone--${TONES[type][0]}`}>
             <div className={overLabel === null ? 'holdings__head holdings--still' : 'holdings__head'}>
               <h3>
-                <i className={`asset-map__swatch asset-tone--${TONES[type][0]}`} />
+                <i className={`asset-swatch asset-tone--${TONES[type][0]}`} />
                 {t(`pages.assets.type.${type}`)}
                 <span className="holdings__dim">{` ${scopeKnown && rows.every(h => !h.missingEnd) ? rows.filter(h => !h.closed).length : '—'}`}</span>
               </h3>
@@ -98,7 +97,7 @@ export function HoldingsList({ holdings, total, totalKnown = true, scopeKnown = 
                       {h.valueKnown && (
                         <>
                           <small>{totalKnown ? t('pages.assets.shareOf', { share: share(h.valueBase) }) : '—'}</small>
-                          <div className="holdings__bar" aria-hidden="true"><i style={{ width: `${max ? (h.valueBase / max) * 100 : 0}%` }} /></div>
+                          {totalKnown && total > 0 && <div className="holdings__bar" aria-hidden="true"><i style={{ width: `${Math.max(0, h.valueBase / total) * 100}%` }} /></div>}
                         </>
                       )}
                     </div>

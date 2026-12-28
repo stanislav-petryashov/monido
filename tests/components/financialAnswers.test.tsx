@@ -11,7 +11,7 @@ it('presents short history as no data error and makes categorization optional af
   expect(screen.queryByRole('status')).toBeNull()
   expect(screen.queryByText(/Less than 12 months/)).toBeNull()
   expect(screen.getByText('Data recorded for June 2031. Categorization is optional.')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Break down income and expenses' })).toHaveAttribute('href', '/cashflow/categories?month=2031-06')
+  expect(screen.getByRole('link', { name: 'Split income and expenses by category' })).toHaveAttribute('href', '/cashflow/categories?month=2031-06')
 })
 
 it('keeps real data warnings separate and avoids exposing optional amounts in privacy mode', () => {
@@ -19,7 +19,7 @@ it('keeps real data warnings separate and avoids exposing optional amounts in pr
   const snapshot = makeSnapshot({ warnings: [{ code: 'short_history' }, { code: 'missing_balance', params: { name: 'Savings', month: '2031-06' } }] })
   renderWithSnapshot(<FinancialAnswers snapshot={snapshot} page="overview" />, snapshot)
   expect(screen.getByText('Data warnings: 1')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Break down income and expenses' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Split income and expenses by category' })).toBeInTheDocument()
   expect(screen.queryByText(/Unallocated income/)).toBeNull()
 })
 

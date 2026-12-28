@@ -5,8 +5,9 @@ import { useMemo, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PropertyDeleteRequest, PropertyUpdateRequest, Row } from '../../domain/api'
 import { monthOf } from '../../domain/dates'
-import { equitySteps, latestValuation, securedByMortgage, propertyEquity, propertyGain, propertyShare, valuationChanges, type Valuation } from '../../domain/realEstate'
+import { equitySteps, latestValuation, securedByMortgage, propertyEquity, propertyGain, valuationChanges, type Valuation } from '../../domain/realEstate'
 import { apiSend } from '../../lib/api'
+import { localToday } from '../../lib/localToday'
 import { PHONE, useMedia } from '../../lib/media'
 import { useConfirm } from '../../lib/notifyState'
 import { recordFromHash, recordHref } from '../../lib/recordLink'
@@ -23,7 +24,6 @@ import { PageAction } from '../../pages/admin/ui/PageAction'
 import type { MenuItem } from '../../pages/admin/ui/RowMenu'
 import { useRecordPane } from '../../pages/admin/useRecordPane'
 import { useSingleFlight } from '../../pages/admin/useSingleFlight'
-import { TONES } from '../../pages/assets/tones'
 import { EquityWaterfall } from './view/EquityWaterfall'
 import { NewPropertyDialog } from './view/NewPropertyDialog'
 import { PropertyForm } from './view/PropertyForm'
@@ -59,7 +59,7 @@ interface RealEstateViewProps {
 
 type Fields = Record<string, string>
 
-/** Every write refetches the table; the snapshot follows (the list's share, the KPIs, equity) */
+/** Every write refetches the table; the snapshot follows (the KPIs, equity) */
 const WRITES = [tableQuery('real_estate').queryKey]
 
 /** The amount fields of a property row: AmountInput in the forms, read by parseAmount before they are written */
@@ -87,8 +87,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const familyOrder = snapshot?.members ?? members
   /** The last closed month and its year: the chart runs to it, the notice and «Enter the <year> valuation» read it */
   const month = capital ? monthOf(capital.date) : null
-  const assetsKnown = !!month && snapshot?.capitalCoverage.find(c => c.month === month)?.assetsKnown === true
-  const currentYear = month ? Number(month.slice(0, 4)) : new Date().getUTCFullYear()
+  const currentYear = month ? Number(month.slice(0, 4)) : localToday().getUTCFullYear()
   // the rows are loaded before this view mounts: a property the address names (/real-estate#<name>, from Net worth) opens selected,
   // an unknown name opens none, no name opens the largest — as Accounts and Loans do
   const [selectedName, setSelectedName] = useState<string | null>(() => {
@@ -137,7 +136,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
       .sort((a, b) => Number(b.valuation_year) - Number(a.valuation_year))
   }
 
-  /** The list: each property with its latest valuation, its change, its base value and tone, its equity; largest first */
+  /** The list: each property with its latest valuation, its change, its base value, its equity; largest first */
   const listed = useMemo((): ListProperty[] => {
     const names = [...new Set(rows.map(r => String(r.name)))]
     const items = names.map((name): ListProperty => {
@@ -149,13 +148,11 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
       return {
         name, member: String(first.member ?? ''), currency: latest?.currency ?? String(first.purchase_currency ?? ''),
         value: latest?.value, year: latest?.year ?? null, change: change?.change ?? null,
-        valueBase: held?.valueBase ?? null, missing: !capital || !held ? 'snapshot' : held.valueBase === null || !Number.isFinite(held.valueBase) ? 'conversion' : null, tone: TONES.real_estate[0],
+        valueBase: held?.valueBase ?? null, missing: !capital || !held ? 'snapshot' : held.valueBase === null || !Number.isFinite(held.valueBase) ? 'conversion' : null,
         equity: capital ? propertyEquity(capital, name) : null,
       }
     })
-    items.sort((a, b) => (b.valueBase ?? -1) - (a.valueBase ?? -1))
-    items.forEach((p, rank) => { p.tone = TONES.real_estate[Math.min(rank, TONES.real_estate.length - 1)] })
-    return items
+    return items.sort((a, b) => (b.valueBase ?? -1) - (a.valueBase ?? -1))
   }, [rows, capital])
   /** The chosen property: the one picked or linked; an unknown link ('') — none; none chosen — the largest */
   const shownName = selectedName === null ? listed[0]?.name ?? null : selectedName || null
@@ -269,7 +266,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   /** The year a new valuation is for: the closed month's, or the next after a valuation of it or later */
   const enterYear = latest && latest.year >= currentYear ? latest.year + 1 : currentYear
   /** That year has not begun: the button names no year, and the form leaves it to be typed (a missed earlier one) */
-  const yearAhead = enterYear > Math.max(currentYear, new Date().getUTCFullYear())
+  const yearAhead = enterYear > Math.max(currentYear, localToday().getUTCFullYear())
   const stale = latest !== null && month !== null && latest.year < currentYear
   const editorOpen = addingValuation || editingProperty || editingRowid !== null
 
@@ -344,7 +341,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
         label={t('modules.real_estate.list')}
         properties={listed}
         members={familyOrder}
-        base={capital && snapshot ? { currency: snapshot.baseCurrency, assets: assetsKnown ? capital.assets : null } : null}
+        baseCurrency={capital && snapshot ? snapshot.baseCurrency : null}
         selected={pane.visible ? shownName : null}
         onSelect={name => {
           if (name === shownName) { pane.open(); return }
@@ -365,10 +362,10 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
                 <PropertyHead name={propInfo.name} member={propInfo.member} members={familyOrder} currency={latest?.currency ?? propInfo.purchase_currency} purchaseDate={propInfo.purchase_date}
                   enter={canEdit ? { label: yearAhead ? t('modules.real_estate.enterAny') : t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
                   menu={menu} />
-                {stale && latest && month && <StaleNotice year={currentYear} month={month} valued={latest.year} />}
+                {stale && latest && <StaleNotice year={currentYear} valued={latest.year} />}
                 {latest && (
                   <PropertyKpis latest={latest} purchase={purchase} gain={gain}
-                    base={capital && snapshot ? { valueBase: held?.valueBase ?? null, share: assetsKnown ? propertyShare(capital, shownName) : null, currency: snapshot.baseCurrency, assets: assetsKnown ? capital.assets : null, date: capital.date } : null}
+                    base={capital && snapshot ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null}
                     equity={equity} loanHref={equity ? recordHref('/loans', equity.loans[0].name) : null} />
                 )}
               </>
@@ -392,7 +389,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             </section>
           )}
 
-          {steps && month && <EquityWaterfall steps={steps} currency={purchase.currency} month={month} ltv={equity?.ltvPct ?? null} compact={phone} mortgage={!!equity && securedByMortgage(equity.loans)} />}
+          {steps && month && <EquityWaterfall steps={steps} currency={purchase.currency} month={month} compact={phone} mortgage={!!equity && securedByMortgage(equity.loans)} />}
 
           <ValuationsTable
             valuations={tableRows}

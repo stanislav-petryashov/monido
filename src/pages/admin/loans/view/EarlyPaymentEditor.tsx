@@ -12,7 +12,6 @@ import { DateInput } from '../../ui/DateInput'
 import { Field } from '../../ui/Field'
 import { NumberInput } from '../../ui/NumberInput'
 import { epAmount, STRATEGY_OPTIONS, type Fields } from '../loanForm'
-import { useCents } from './money'
 
 interface EarlyPaymentEditorProps {
   loan: LoanRow
@@ -42,7 +41,6 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const masked = useMoney()
-  const cents = useCents()
   const name = useId()
   const currency = loan.currency
   const strategy = data['strategy'] ?? 'reduce_term'
@@ -81,15 +79,15 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError
       </>
     ) : (
       <>
-        <span className="ln-opt__r num">{t('data.loans.ep.payment', { amount: cents(o.payment, currency) })}</span>
-        <span className="ln-opt__s num">{t('data.loans.ep.insteadPayment', { amount: cents(now.payment, currency) })}</span>
+        <span className="ln-opt__r num">{t('data.loans.ep.payment', { amount: masked(o.payment, currency) })}</span>
+        <span className="ln-opt__s num">{t('data.loans.ep.insteadPayment', { amount: masked(now.payment, currency) })}</span>
         <span className="ln-opt__s num">{t('data.loans.ep.interestSaved', { amount: masked(o.interestSaved, currency) })}</span>
       </>
     )
   }
   return (
     <tr className="re-edrow">
-      <td colSpan={7}>
+      <td colSpan={5}>
         <div className="re-editor ln-editor" onKeyDown={e => {
           if (e.key === 'Escape') { e.preventDefault(); onCancel() }
           else if (e.key === 'Enter' && !e.defaultPrevented && e.target instanceof HTMLInputElement && e.target.type !== 'radio') { e.preventDefault(); onSave() }

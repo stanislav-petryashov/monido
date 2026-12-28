@@ -41,10 +41,13 @@ const ribbon = (x0: number, [a0, a1]: [number, number], x1: number, [b0, b1]: [n
 
 type LabelRoom = { left: number; middle: number; right: number }
 
-/** The label columns the labels want, shrunk together when the picture is narrower than them, the nodes and RIBBON */
+/** The label columns the labels want, shrunk when the picture is narrower than them, the nodes and RIBBON */
 export function fitLabels(width: number, wanted: LabelRoom): LabelRoom {
-  const k = Math.min(1, (width - 3 * NW - 10 - RIBBON) / (wanted.left + wanted.middle + wanted.right))
-  return k === 1 ? wanted : { left: wanted.left * k, middle: wanted.middle * k, right: wanted.right * k }
+  const room = width - 3 * NW - 10 - RIBBON
+  // the sources' names are the shortest and are cut first by an equal share: they keep their width up to a third of the room
+  const left = Math.min(wanted.left, room / 3)
+  const k = Math.min(1, (room - left) / (wanted.middle + wanted.right))
+  return { left, middle: wanted.middle * k, right: wanted.right * k }
 }
 
 /** `labelWidth`: the room of the left column's labels, of the middle's (right of its nodes) and of the right column's, px */

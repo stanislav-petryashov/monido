@@ -21,15 +21,9 @@
     "healthLink": "unter „Finanzielle Gesundheit“ vergleichen",
     "goalsLink": "der Fortschritt der Ziele wird separat eingetragen",
     "missingRate": "Die Berechnung braucht den Wechselkurs der Kontowährung für diesen Monat.",
-    "confirmAll_one": "{{month}} bestätigen ({{count}} Konto)",
-    "confirmAll_other": "{{month}} bestätigen ({{count}} Konten)",
     "accountsTitle": "Konten für {{month}}",
-    "captionFree": "frei {{free}}",
-    "captionSetAside": "frei {{free}}; zurückgelegt {{amount}}: {{why}}",
-    "captionUnavailable": "nicht sofort verfügbar",
     "captionBefore": "{{month}}: verfügbar, zurückgelegt {{amount}}",
     "captionBeforeUnavailable": "{{month}}: nicht verfügbar",
-    "captionNew": "noch nicht bestätigt",
     "captionNegative": "eine Schuld: zählt nicht zum ausgebbaren Geld",
     "captionMissingFx": "zählt nicht, bis der Wechselkurs des Monats bekannt ist",
     "status": {
@@ -41,9 +35,7 @@
       "missingFx": "Kein Wechselkurs",
       "invalid": "Zweckbindungen müssen abgeglichen werden"
     },
-    "confirm": "Bestätigen",
     "change": "Ändern",
-    "confirmName": "{{name}} bestätigen",
     "changeName": "{{name}} ändern",
     "switchLabel": "Das Geld auf dem Konto",
     "availableNow": "Sofort verfügbar",
@@ -122,9 +114,6 @@
     }
   },
   "goalsPage": {
-    "finding": "Sie sparen {{saving}} pro Monat (der Durchschnitt von {{months}}); die Ziele brauchen {{need}}, um ihre Fristen zu halten. {{onTime}} von {{count}} rechtzeitig.",
-    "findingOff_one": "{{count}} Ziel: mit {{need}} pro Monat hält es seine Frist. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
-    "findingOff_other": "{{count}} Ziele: mit {{need}} pro Monat halten sie ihre Fristen. Ob Sie das schaffen, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "findingNone": "Noch keine Ziele.",
     "add": "Ziel hinzufügen",
     "back": "Ziele",
@@ -133,20 +122,12 @@
       "saving": "Sie sparen pro Monat",
       "savingMeta": "der Durchschnitt von {{months}}",
       "need": "nötig {{amount}}",
-      "short": "{{amount}} fehlen",
-      "spare": "reicht, {{amount}} übrig",
       "bullet": "Ersparnisse von {{saving}} gegenüber den {{need}}, die die Ziele brauchen",
       "needOff": "Nötig pro Monat",
       "needOffMeta": "um die Fristen zu halten; wie viel Sie sparen: keine Daten",
-      "amount": "{{current}} von {{target}}, bis {{month, month}}",
       "progress": "Gespart {{pct}}"
     },
     "status": {
-      "onTrack": "rechtzeitig bis {{month, month}}",
-      "late": "erreicht im {{month, month}}, {{span}} zu spät",
-      "fire": "Prognose {{month, month}}, {{span}} zu spät",
-      "fireOnTrack": "Prognose {{month, month}}, rechtzeitig",
-      "unreachable": "mit den aktuellen Ersparnissen nicht erreichbar",
       "done": "erreicht",
       "unknown": "rechtzeitig oder nicht: keine Daten",
       "noRate": "kein Wechselkurs für {{currency}}, nicht im Plan",
@@ -161,7 +142,6 @@
       "by": "bis {{month, month}}",
       "in": "noch {{span}}",
       "overdue": "Frist abgelaufen",
-      "fire": "Unabhängigkeitsziel",
       "order": "Platz {{n}} in der Reihenfolge",
       "update": "Gespartes aktualisieren",
       "menu": "Aktionen für das Ziel",
@@ -173,8 +153,7 @@
     "kpi": {
       "figures": "Die Zahlen des Ziels",
       "saved": "Gespart",
-      "savedMeta": "von {{target}}, von Hand eingetragen",
-      "savedFireMeta": "von {{target}} ({{pct}})",
+      "savedMeta": "von {{target}} ({{pct}})",
       "need": "Nötig pro Monat",
       "needMeta": "{{left}} fehlen, noch {{span}}",
       "needOverdue": "Frist abgelaufen: alles, was fehlt",
@@ -189,13 +168,8 @@
       "lateBy": "{{span}} nach der Frist",
       "never": "nicht mit den aktuellen Ersparnissen",
       "needFlows": "braucht Einnahmen und Ausgaben",
-      "forecast": "Prognose bei {{rate}} %",
-      "growth": "Nötiges Wachstum",
-      "growthMeta": "pro Jahr, um es bis {{month, month}} zu schaffen; {{actual}} über den ganzen Verlauf",
-      "growthNoHistory": "pro Jahr, um es bis {{month, month}} zu schaffen"
+      "forecast": "Prognose bei {{rate}} %"
     },
-    "progress": "{{current}} von {{target}} gespart",
-    "progressLabel": "Gespart {{pct}}",
     "verdict": {
       "late": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat, {{more}} mehr, oder <move>verschieben Sie die Frist auf {{reached, month}}</move>.",
       "lateNoMove": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat, {{more}} mehr.",
@@ -208,7 +182,6 @@
       "fireNow": "Die Ersparnisse und {{rate}} % pro Jahr ergeben bis zur Frist {{atDeadline}}, {{pct}} des Ziels."
     },
     "notice": "Einnahmen und Ausgaben werden nicht erfasst, daher ist unbekannt, wie viel Sie sparen, und wann ein Ziel erreicht wird, lässt sich nicht berechnen. <settings>Einstellungen → Allgemein</settings>",
-    "calc": "Die Ersparnisse sind der Durchschnitt der abgeschlossenen Monate: {{months}}. Der gesparte Betrag wird von Hand eingetragen: Die geplanten Beiträge ändern ihn nicht.",
     "basisRecent": "{{months}}; in den letzten drei davon {{recent}} im Monat",
     "calcOff": "Der gesparte Betrag wird von Hand eingetragen.",
     "calcFire": "{{rate}} % pro Jahr ist eine Modellannahme, kein Versprechen.",
@@ -249,9 +222,7 @@
       "later": "Später",
       "reached": "Erreicht",
       "laterValue": "ab {{month, month}}: {{amount}}",
-      "fireReached": "{{month}} bei {{rate}} %",
       "total": "Summe",
-      "short": "{{amount}} fehlen",
       "spare": "{{amount}} übrig",
       "note": "Der Anteil eines erreichten Ziels geht an das nächste. Die Unabhängigkeitsprognose rechnet mit {{rate}} % pro Jahr, die übrigen Ziele ohne Rendite.",
       "off": "Ohne erfasste Einnahmen und Ausgaben ist unbekannt, wie viel gespart wird, und die Reihenfolge der Ziele lässt sich nicht bilden. Die Ziele brauchen pro Monat: {{list}}.",
@@ -302,13 +273,10 @@
     "whatIf": {
       "label": "Und wenn wir monatlich sparen",
       "hint": "Geben Sie einen Betrag ein, um jedes Ziel damit zu sehen; nichts wird gespeichert. Ein Ziel, das rechtzeitig ist, wird mit mehr nicht früher erreicht: Es bekommt schon, was seine Frist braucht.",
-      "active": "Ein Was-wäre-wenn: Jedes Ziel folgt diesem Betrag; nichts wird gespeichert.",
       "reset": "Zurück zu {{amount}}, was Sie sparen",
       "saving": "Wenn wir monatlich sparen",
       "savingMeta": "ein Was-wäre-wenn; Sie sparen den Durchschnitt von {{months}}"
     },
-    "findingNoMonths_one": "{{count}} Ziel: {{need}} pro Monat ist die Frist. Ob Sie es schaffen, ist erst bekannt, wenn der erste Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
-    "findingNoMonths_other": "{{count}} Ziele: {{need}} pro Monat werden ihre Fristen eingehalten. Ob Sie diese einhalten, ist erst nach Abschluss des ersten Monats mit Einnahmen und Ausgaben bekannt.",
     "noticeNoMonths": "Da noch kein Monat mit Einnahmen und Ausgaben abgeschlossen ist, ist nicht bekannt, wie viel Sie sparen, und es lässt sich nicht berechnen, wann ein Ziel erreicht ist. Schließen Sie einen Monat im Assistenten ab, um dies zu sehen."
   }
 }

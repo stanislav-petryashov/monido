@@ -91,7 +91,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
         return (
           <div key={type} className="acc-group">
             <div className="acc-group__hd">
-              <span className="acc-group__title"><i className={`asset-map__swatch asset-tone--${TONES[type][0]}`} aria-hidden="true" />{t(`pages.assets.type.${type}`)}</span>
+              <span className="acc-group__title"><i className={`asset-swatch asset-tone--${TONES[type][0]}`} aria-hidden="true" />{t(`pages.assets.type.${type}`)}</span>
               {baseCurrency && <span className="num">{money(subtotal, baseCurrency)}{query.trim() && `, ${t('data.accounts.filtered')}`}{noRate > 0 && `, ${t('pages.accounts.noRate', { count: noRate })}`}{older > 0 && `, ${t('data.accounts.olderBalance', { count: older })}`}</span>}
             </div>
             {rows.map(row)}

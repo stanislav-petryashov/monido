@@ -55,7 +55,7 @@ it('keeps an account observed only inside the window in every available period',
   }, rateAt: () => ({}), baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-11-01T00:00:00Z') })
   const { container } = renderPage(<Assets />, snapshot)
   const periods = screen.getByRole('group', { name: 'Period of the changes' })
-  for (const name of ['Month', 'Quarter', 'All time']) {
+  for (const name of ['Month', '3 months', 'All time']) {
     fireEvent.click(within(periods).getByRole('button', { name }))
     const row = screen.getByRole('link', { name: 'A' }).closest('li')!
     expect(row).toHaveTextContent('—')
@@ -77,7 +77,7 @@ it('keeps the group change unavailable while showing a known holding after a mis
     trackFlows: false, currencies: ['USD'], inflationCurrency: null,
   }, rateAt: () => ({}), baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-10-01T00:00:00Z') })
   renderPage(<Assets />, snapshot)
-  fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: 'Quarter' }))
+  fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: '3 months' }))
   const row = screen.getByRole('link', { name: 'B' }).closest('li')!
   const head = row.closest('.holdings__group')!.querySelector('.holdings__head')!
   expect(head.querySelectorAll('.holdings__n')[0]).toHaveTextContent('$120')

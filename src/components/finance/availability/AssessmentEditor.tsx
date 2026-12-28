@@ -76,7 +76,7 @@ export function AssessmentEditor({ account, prior, month, balanceDate, pending, 
     if (valid && !pending && settled.current) onSave(assessment)
   }
 
-  return <form ref={ref} className="avail-ed" aria-label={t('availability.confirmName', { name: account.name })} onSubmit={submit}>
+  return <form ref={ref} className="avail-ed" aria-label={t('availability.answerName', { name: account.name })} onSubmit={submit}>
     <SegmentedPills items={['available', 'unavailable'] as const} active={available ? 'available' : 'unavailable'} ariaLabel={t('availability.switchLabel')}
       label={item => t(item === 'available' ? 'availability.availableNow' : 'availability.notAvailable')} onSelect={item => setAvailable(item === 'available')} />
     {prior && !prefill && <button type="button" className="btn btn--quiet avail-ed__reuse" onClick={() => { setAvailable(prior.available); setAmounts(textOf(prior)) }}>

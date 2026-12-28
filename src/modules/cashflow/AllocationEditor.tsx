@@ -5,7 +5,8 @@ import { IconTrash } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { allocatedByFlow, allocationSummary, FLOWS_OF } from '../../domain/spending'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
-import { useMoney } from '../../lib/privacy'
+import { fmtMoney, fmtNum } from '../../lib/formatters'
+import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { Link } from '../../components/ui/Link'
 import { amountText, parseAmount } from '../../pages/admin/amount'
 import { AmountInput } from '../../pages/admin/ui/AmountInput'
@@ -70,7 +71,10 @@ function sameItems(a: readonly AllocationItem[], b: readonly AllocationItem[]): 
 
 export function AllocationEditor({ account, categories, totals, items, typed, allocated, usual = [], mode, onChange, onCommit, status, error, id }: AllocationEditorProps) {
   const { t } = useTranslation()
-  const money = useMoney()
+  // whole amounts to read, the exact ones where a line must fit under the total
+  const { hidden } = usePrivacy()
+  const exact = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 2))
+  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtMoney(v))
   const title = useCategoryTitle()
   const { missing, addStandard, adding } = useStandardCategories(categories)
   const offered = categories.filter(c => c.kind !== 'loan_payment')
@@ -136,10 +140,10 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
         }).join('; ')
         // over a total goes first: a flow over its total while the other is not filled in still says why it is red
         const head = summary.over.length > 0
-          ? summary.total === null ? t(`${P}.overNoTotal`, { allocated: money(summary.allocated) })
-            : t(`${P}.over`, { total: money(summary.total), allocated: money(summary.allocated) })
+          ? summary.total === null ? t(`${P}.overNoTotal`, { allocated: exact(summary.allocated) })
+            : t(`${P}.over`, { total: exact(summary.total), allocated: exact(summary.allocated) })
           : summary.total === null ? (partial ? perFlow() : t(`${P}.noTotal`, { allocated: money(summary.allocated) }))
-            : summary.rest === 0 ? t(`${P}.full`, { total: money(summary.total), allocated: money(summary.allocated) })
+            : Math.round(summary.rest ?? 0) === 0 ? t(`${P}.full`, { total: money(summary.total), allocated: money(summary.allocated) })
               : t(`${P}.of`, { total: money(summary.total), allocated: money(summary.allocated), rest: money(summary.rest ?? 0) })
         const free = own.filter(c => !mine.some(l => l.category === c.id))
         // the usual lines of this group whose category has no line yet

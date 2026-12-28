@@ -7,7 +7,7 @@ import { LoansView } from '../../../src/pages/admin/LoansView'
 import { ru, withLanguage } from '../../helpers/i18n'
 import { applyFamilyLanguage, currentLanguage } from '../../../src/i18n/client'
 import { jsonResponse, stubApi } from '../../helpers/http'
-import { fmtMonthYear } from '../../../src/lib/formatters'
+import { fmtMonth } from '../../../src/lib/formatters'
 import { renderAdmin as renderPage, stubPrivacyOn } from '../../helpers/render'
 import { header } from '../../helpers/adminScreens'
 
@@ -155,7 +155,7 @@ describe('The Data section in Russian', () => {
     })
   })
 
-  it('accounts: the header action, the account menu and the row\'s «Correct» follow the language', async () => {
+  it('accounts: the header action, the account menu and the row\'s pencil follow the language', async () => {
     await withLanguage('ru-RU', async () => {
       stubApi({
         assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Brisaluna Bank', value: 5800, currency: 'EUR', member: 'Robin' }],
@@ -165,7 +165,7 @@ describe('The Data section in Russian', () => {
       expect(await within(header()).findByRole('button', { name: ru('data.accounts.add') })).toBeInTheDocument()
       await screen.findByRole('button', { name: /Brisaluna Bank/ })
       expect(screen.getByRole('button', { name: ru('data.accounts.menu') })).toBeInTheDocument()
-      expect(await screen.findAllByRole('button', { name: ru('data.accounts.correctMonth', { month: fmtMonthYear('2031-05') }) })).toHaveLength(2)
+      expect(await screen.findAllByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonth('2031-05') }) })).toHaveLength(2)
     })
   })
 
@@ -184,12 +184,12 @@ it('keeps raw payload behind technical details and explains removal of an added 
   stubApi({ change_log: [{ id: 30, ts: '2031-10-05T12:00:00Z', actor: 'Anna', source: 'admin', table_name: 'real_estate', row_id: 5, op: 'insert', before_json: null, after_json: '{"name":"Home","valuation_year":2026,"value":10000000,"currency":"RUB"}', reverts_id: null }] })
   renderPage(<DataPage screen={JournalView} />)
   const summary = await screen.findByText(/Home, 2026/)
-  expect(summary).toHaveTextContent('Valuation')
+  expect(summary).toHaveTextContent('Home, 2026; Value: 10,000,000 RUB')
   await expandEntries()
   const details = screen.getByText('Technical details').closest('details')!
   expect(details).not.toHaveAttribute('open')
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
-  expect(screen.getByRole('dialog')).toHaveAccessibleDescription(expect.stringContaining('Remove this valuation. The remaining valuations stay unchanged.'))
+  expect(screen.getByRole('dialog')).toHaveAccessibleDescription(expect.stringContaining('Remove the value for this year. The other years stay unchanged.'))
 })
 
 it('names the known original change in a journal undo entry', async () => {

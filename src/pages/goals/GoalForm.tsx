@@ -1,4 +1,6 @@
 import { NAME_MAX } from '../../domain/names'
+import { isoDate } from '../../domain/dates'
+import { localToday } from '../../lib/localToday'
 import { Trans, useTranslation } from 'react-i18next'
 import type { PlanPreview } from '../../domain/goals'
 import { Link } from '../../components/ui/Link'
@@ -58,7 +60,7 @@ export function GoalFieldInputs({ data, setData, currencies, wasMonth, fire, foc
           <GoalInput field="target" label={t('goalsPage.form.target')} value={data.target} onChange={v => setData({ target: v })} submitted={submitted} invalid={submitted && !data.target.trim()}
             unitSelect={<UnitSelect label={t('goalsPage.form.currency')} options={options} value={data.currency} onChange={v => setData({ currency: v })} />} />
         </Field>
-        <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(new Date().toISOString().slice(0, 10)) })}>
+        <Field label={t('goalsPage.form.current')} unit={unit} hint={t('goalsPage.form.currentHint', { date: fmtDayNumeric(isoDate(localToday())) })}>
           <GoalInput field="current" label={t('goalsPage.form.current')} value={data.current} onChange={v => setData({ current: v })} autoFocus={focusSaved} submitted={submitted} />
         </Field>
         {offer !== null && (

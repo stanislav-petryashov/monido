@@ -9,7 +9,7 @@ interface AccountHeadProps {
   /** The account's tone class suffix (`tones.ts`): its rank by value within its type */
   tone: string
   members: string[]
-  /** «Correct <month>»: the screen's main action; null — none (no rights, or no row in that month) */
+  /** «Edit <month>»: the screen's main action; null — none (no rights, or no row in that month) */
   correct: { label: string; onClick: () => void } | null
   /** The «···» menu: settings, close, delete; empty — no menu (a viewer) */
   menu: MenuItem[]
@@ -24,7 +24,7 @@ export function AccountHead({ acc, tone, members, correct, menu }: AccountHeadPr
         <h2 className="acc-head__name">{acc.bank}</h2>
         <ul className="acc-head__tags" aria-label={t('data.accounts.tags')}>
           {acc.member && <li className="acc-tag"><OwnerAvatar member={acc.member} members={members} />{acc.member}</li>}
-          <li className="acc-tag"><i className={`asset-map__swatch asset-tone--${tone}`} aria-hidden="true" />{classLabel(acc.class)}</li>
+          <li className="acc-tag"><i className={`asset-swatch asset-tone--${tone}`} aria-hidden="true" />{classLabel(acc.class)}</li>
           <li className="acc-tag">{acc.currency}</li>
         </ul>
       </div>

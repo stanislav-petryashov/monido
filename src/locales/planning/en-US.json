@@ -20,36 +20,25 @@
     "whyHolders": "on {{accounts}}",
     "healthLink": "compare in Financial health",
     "goalsLink": "goal progress is entered separately",
-    "waitLead_one": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
-    "waitLead_other": "Answer for the accounts that wait to calculate the total. {{confirmed}} of {{count}} counted.",
-    "waitTitle": "Which accounts wait for an answer",
     "waitHow": "Bank accounts count as available by themselves. An account with money set aside or not available last time, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
-    "confirmAll_one": "Confirm {{month}} ({{count}} account)",
-    "confirmAll_other": "Confirm {{month}} ({{count}} accounts)",
     "accountsTitle": "Accounts for {{month}}",
     "accountsMeta": "counted {{confirmed}} of {{total}}; amounts in the account's currency",
-    "captionFree": "free {{free}}",
-    "captionSetAside": "free {{free}}; set aside {{amount}}: {{why}}",
-    "captionUnavailable": "not available at once",
     "captionBefore": "{{month}}: available, set aside {{amount}}",
     "captionBeforeUnavailable": "{{month}}: not available",
-    "captionNew": "not confirmed yet",
     "captionNegative": "a debt: not counted in the money to spend",
     "captionMissingFx": "not counted until the month's exchange rate is known",
     "status": {
       "confirmed": "Confirmed",
       "unavailable": "Not available",
-      "unknown": "Needs confirmation",
+      "unknown": "Needs an answer",
       "stale": "Balance changed",
       "negative": "Negative balance",
       "missingFx": "No exchange rate",
       "invalid": "Earmarks need reconciliation",
       "assumed": "Available"
     },
-    "confirm": "Confirm",
     "change": "Change",
-    "confirmName": "Confirm {{name}}",
     "changeName": "Change {{name}}",
     "switchLabel": "The money on the account",
     "availableNow": "Available at once",
@@ -73,9 +62,16 @@
     "reserveLink": "Money set aside for the fund",
     "enterAmount": "Enter an amount or 0",
     "useValues": "Use {{month}}'s values",
-    "captionInvalid": "this month's amounts do not fit the balance: confirm again",
+    "captionInvalid": "this month's amounts do not fit the balance: answer again",
     "noCoverage": "Months of usual expenses need three consecutive closed months of known, positive spending ending at the balance month.",
-    "freeShort": "All your money at hand is less than an emergency fund of {{months}} of expenses ({{goal}}). Treat it as that fund for now, not as spare money."
+    "freeShort": "All your money at hand is less than an emergency fund of {{months}} of expenses ({{goal}}). Treat it as that fund for now, not as spare money.",
+    "waitingFor_one": "Waiting for an answer on {{count}} account",
+    "waitingFor_other": "Waiting for an answer on {{count}} accounts",
+    "question": "{{name}}: can you take this money at once?",
+    "howCounted": "How this is counted",
+    "captionKeep": "{{amount}} is not to be touched: {{why}}",
+    "answer": "Answer",
+    "answerName": "Answer: {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -129,11 +125,6 @@
     }
   },
   "goalsPage": {
-    "finding": "You save {{saving}} a month (the average of {{months}}); the goals need {{need}} to make their deadlines. {{onTime}} of {{count}} on time.",
-    "findingOff_one": "{{count}} goal: {{need}} a month makes its deadline. Whether you make it is unknown: income and expenses are not tracked.",
-    "findingOff_other": "{{count}} goals: {{need}} a month makes their deadlines. Whether you make them is unknown: income and expenses are not tracked.",
-    "findingNoMonths_one": "{{count}} goal: {{need}} a month makes its deadline. Whether you make it is unknown until the first month with income and expenses is closed.",
-    "findingNoMonths_other": "{{count}} goals: {{need}} a month makes their deadlines. Whether you make them is unknown until the first month with income and expenses is closed.",
     "findingNone": "No goals yet.",
     "add": "Add goal",
     "back": "Goals",
@@ -142,20 +133,14 @@
       "saving": "You save a month",
       "savingMeta": "the average of {{months}}",
       "need": "needed {{amount}}",
-      "short": "{{amount}} short",
-      "spare": "enough, {{amount}} to spare",
       "bullet": "Savings of {{saving}} against the {{need}} the goals need",
       "needOff": "Needed a month",
       "needOffMeta": "to make the deadlines; how much you save: no data",
-      "amount": "{{current}} of {{target}}, by {{month, month}}",
-      "progress": "Saved {{pct}}"
+      "progress": "Saved {{pct}}",
+      "lack": "{{amount}} a month short: {{names}}",
+      "enough": "enough, {{amount}} to spare"
     },
     "status": {
-      "onTrack": "on time for {{month, month}}",
-      "late": "reached in {{month, month}}, {{span}} late",
-      "fire": "forecast {{month, month}}, {{span}} late",
-      "fireOnTrack": "forecast {{month, month}}, on time",
-      "unreachable": "not reached at the current savings",
       "done": "reached",
       "unknown": "on time or not: no data",
       "noRate": "no {{currency}} rate, not in the plan",
@@ -163,14 +148,15 @@
         "no_savings": "not reached: nothing was saved in the last closed months",
         "taken_ahead": "not reached: goals with nearer deadlines take all the savings",
         "over_horizon": "not reached within 100 years at the current savings"
-      }
+      },
+      "makes": "on time",
+      "misses": "not on time"
     },
     "head": {
       "tags": "About the goal",
       "by": "by {{month, month}}",
       "in": "in {{span}}",
       "overdue": "deadline passed",
-      "fire": "independence goal",
       "order": "#{{n}} in the queue",
       "update": "Update saved",
       "menu": "Goal actions",
@@ -182,12 +168,11 @@
     "kpi": {
       "figures": "The goal's figures",
       "saved": "Saved",
-      "savedMeta": "of {{target}}, entered by hand",
-      "savedFireMeta": "of {{target}} ({{pct}})",
+      "savedMeta": "of {{target}} ({{pct}})",
       "need": "Needed a month",
       "needMeta": "{{left}} left over {{span}}",
       "needOverdue": "deadline passed: all that is left",
-      "gets": "Gets now",
+      "gets": "Saved for it now",
       "getsLater": "from {{month, month}}: {{amount}}",
       "getsLaterNext": "from {{month, month}}: {{amount}}, then {{next}}",
       "getsUntil": "until {{month, month}}",
@@ -198,13 +183,8 @@
       "lateBy": "{{span}} after the deadline",
       "never": "not at the current savings",
       "needFlows": "needs income and expenses",
-      "forecast": "Forecast at {{rate}}%",
-      "growth": "Growth needed",
-      "growthMeta": "a year to make {{month, month}}; {{actual}} over the whole history",
-      "growthNoHistory": "a year to make {{month, month}}"
+      "forecast": "Forecast ({{rate}}% growth a year)"
     },
-    "progress": "Saved {{current}} of {{target}}",
-    "progressLabel": "Saved {{pct}}",
     "verdict": {
       "late": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more, or <move>move the deadline to {{reached, month}}</move>.",
       "lateNoMove": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more.",
@@ -217,8 +197,7 @@
       "fireNow": "The savings and {{rate}}% a year give {{atDeadline}} by the deadline, {{pct}} of the goal."
     },
     "notice": "Income and expenses are not tracked, so how much you save is unknown and when a goal is reached cannot be computed. <settings>Settings → General</settings>",
-    "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in the wizard to see it.",
-    "calc": "Savings are the average of the closed months: {{months}}. The saved amount is entered by hand: the planned contributions do not change it.",
+    "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in Close month to see it.",
     "basisRecent": "{{months}}; over the last three of them, {{recent}} a month",
     "calcOff": "The saved amount is entered by hand.",
     "calcFire": "{{rate}}% a year is a model assumption, not a promise.",
@@ -243,7 +222,7 @@
       "keyOnTime": "on time",
       "keyTarget": "target {{amount}}",
       "keyToday": "today, {{date}}",
-      "keyForecast": "forecast at {{rate}}%: {{month}}",
+      "keyForecast": "forecast ({{rate}}% growth a year): {{month}}",
       "never": "not reached",
       "keyRange": "{{low}}–{{high}}% return: {{early}} – {{late}}"
     },
@@ -255,17 +234,16 @@
       "bar": "{{name}}: {{amount}}, {{month}}",
       "goal": "Goal",
       "need": "Needed a month",
-      "now": "Gets now",
+      "now": "Now",
       "later": "Later",
       "reached": "Reached",
       "laterValue": "from {{month, month}}: {{amount}}",
-      "fireReached": "{{month}} at {{rate}}%",
       "total": "Total",
-      "short": "{{amount}} short",
       "spare": "{{amount}} to spare",
       "note": "A reached goal's share passes to the next one. The independence forecast counts {{rate}}% a year; the other goals, no return.",
       "off": "Without income and expenses tracked, how much is saved is unknown and the goals' queue cannot be built. The goals need a month: {{list}}.",
-      "offItem": "{{amount}} for {{name}}"
+      "offItem": "{{amount}} for {{name}}",
+      "reachedLate": "{{month}}, late"
     },
     "form": {
       "editTitle": "Edit goal",
@@ -312,11 +290,16 @@
     "askAdvisor": "Ask the Advisor",
     "whatIf": {
       "label": "What if we saved a month",
-      "hint": "Type an amount to see every goal with it; nothing is saved. A goal on time does not get earlier with more: it already gets what its deadline needs.",
-      "active": "A what-if: every goal follows this amount; nothing is saved.",
+      "hint": "This is a trial: nothing is saved.",
       "reset": "Back to {{amount}}, what you save",
       "saving": "If we saved a month",
       "savingMeta": "a what-if; you save the average of {{months}}"
-    }
+    },
+    "onTime_one": "{{onTime}} of {{count}} goal is on time.",
+    "onTime_other": "{{onTime}} of {{count}} goals are on time.",
+    "oneOnTime": "The goal is on time.",
+    "oneLate": "The goal is not on time.",
+    "onTimeOff": "Whether the goals are on time is unknown: income and expenses are not tracked.",
+    "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed."
   }
 }

@@ -7,7 +7,8 @@ import { AmountInput } from '../../../pages/admin/ui/AmountInput'
 import { DateInput } from '../../../pages/admin/ui/DateInput'
 import { Field } from '../../../pages/admin/ui/Field'
 import { FormDialog } from '../../../pages/admin/ui/FormDialog'
-import { CurrencyUnit, OwnerField } from './fields'
+import { OwnerField } from '../../../pages/admin/ui/OwnerField'
+import { CurrencyUnit } from './fields'
 
 type Fields = Record<string, string>
 
@@ -72,7 +73,7 @@ export function NewPropertyDialog({ data, setData, currency, currencies, members
       </div>
       <p className="re-form__section">{t('modules.real_estate.firstValuation')}</p>
       <div className="re-form__pair">
-        <Field label={t('modules.real_estate.field.valuation_year')}>{input(year)}</Field>
+        <Field label={t('modules.real_estate.field.year')}>{input(year)}</Field>
         <Field label={t('modules.real_estate.field.value')}>
           <AmountInput label={t('modules.real_estate.field.value')} unit={currency || undefined} value={data['value'] ?? ''} onChange={set('value')} />
         </Field>

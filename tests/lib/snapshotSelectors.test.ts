@@ -284,16 +284,16 @@ describe('warningText', () => {
   it('renders an excess of lines per flow and for the free sources', () => {
     const params = { month: '2031-05', name: 'A', member: 'Robin', lines: 700, total: 500 }
     const text = (context: string) => warningText({ code: 'lines_exceed_total', params: { ...params, context } })
-    expect(text('active')).toMatch(/^The lines by category of “A” in May 2031 exceed its active income \(.*700.* of .*500.*\): the breakdown shows more than the income$/)
-    expect(text('passive')).toMatch(/exceed its passive income .*: the breakdown shows more than the income$/)
-    expect(text('expense')).toMatch(/exceed its expenses .*: the breakdown shows more than the expenses$/)
-    expect(text('sources')).toMatch(/^Spending by category of other sources in May 2031 is more than the expenses left unallocated .*: check for spending counted twice$/)
+    expect(text('active')).toMatch(/^The lines by category of “A” in May 2031 exceed its active income \(.*700.* of .*500.*\): the categories show more than the income$/)
+    expect(text('passive')).toMatch(/exceed its passive income .*: the categories show more than the income$/)
+    expect(text('expense')).toMatch(/exceed its expenses .*: the categories show more than the expenses$/)
+    expect(text('sources')).toMatch(/^Spending by category of other sources in May 2031 is more than the expenses left to split .*: check for spending counted twice$/)
   })
 
   it('lists the open months with their accounts and says when there are more', () => {
     const params = { months: ['2031-05', '2031-06'], '2031-05': ['A', 'C'], '2031-06': ['C'] }
     expect(warningText({ code: 'open_month_rows', params: { ...params, more: 0 } }))
-      .toBe('Rows of a month that is not closed are not counted: May 2031: A, C; June 2031: C. Close the month in the month-close wizard')
+      .toBe('Rows of a month that is not closed are not counted: May 2031: A, C; June 2031: C. Close the month in Close month')
     expect(warningText({ code: 'open_month_rows', params: { ...params, more: 2 } })).toContain('June 2031: C and others.')
   })
 

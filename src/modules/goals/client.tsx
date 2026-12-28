@@ -1,5 +1,6 @@
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import { IconTarget } from '@tabler/icons-react'
+import { missesDeadline } from '../../domain/goals'
 import type { ClientModule } from '../client'
 import { GoalsRingsCard } from './GoalsRingsCard'
 import { GoalsPrimary, GoalsSubtitle } from './GoalsTitle'
@@ -8,12 +9,10 @@ import { GoalsPrimary, GoalsSubtitle } from './GoalsTitle'
 export const goalsClient: ClientModule = {
   key: 'goals',
   overview: {
-    // one row when the savings fall short of what the goals need each month; nothing without goals to put money to
-    todo: (s, t, fmt) => {
-      // no row while the savings are unknown (income and expenses not tracked)
-      const { surplusBase } = s.goals.plan
-      if (s.goals.plan.allocations.length === 0 || surplusBase === null || surplusBase >= 0) return []
-      return [{ key: 'goals-short', to: '/goals', icon: IconTarget, label: t('modules.goals.todoShort', { gap: fmt(-surplusBase) }) }]
+    // one row when some goals miss their deadlines; none while the savings are unknown (their status is then null)
+    todo: (s, t) => {
+      const count = s.goals.plan.allocations.filter(missesDeadline).length
+      return count === 0 ? [] : [{ key: 'goals-late', to: '/goals', icon: IconTarget, label: t('modules.goals.todoLate', { count }) }]
     },
     // the rings card needs goals to draw
     cards: [{ placement: 'family', order: 30, Card: GoalsRingsCard, visible: s => s.goals.items.length > 0 }],

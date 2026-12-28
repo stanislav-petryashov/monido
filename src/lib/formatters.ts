@@ -45,11 +45,6 @@ export function fmtCurrency(value: number, currency: string): string {
   return formatAmount(value, currentLanguage(), whole => format ? format.format(whole) : `${formatNumber(whole, currentLanguage(), 0)} ${currency}`)
 }
 
-/** The same as fmtCurrency: no screen shows cents. Left for its callers. */
-export function fmtCurrencyCents(value: number, currency: string): string {
-  return fmtCurrency(value, currency)
-}
-
 /**
  * A short amount for a chart axis: '$780K' (in Russian the unit is a word and the sign follows the number), '−$1.2M'. A code Intl rejects is written after the number.
  * `digits` — at most that many decimals of the unit ('$1.135M' with 3), for gridlines closer than the default two keep apart.

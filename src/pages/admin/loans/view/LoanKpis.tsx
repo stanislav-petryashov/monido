@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { repaidShare, type EarlyPaymentsEffect, type ScheduleSummary } from '../../../../domain/loans'
 import { fmtDayNumeric, fmtMonths, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
 import { useMoney } from '../../../../lib/privacy'
-import { useCents } from './money'
 
 interface LoanKpisProps {
   currency: string
@@ -32,14 +31,13 @@ interface LoanKpisProps {
 
 /**
  * The KPI strip under the loan's head — the balance today, the monthly payment with its interest, the last payment with
- * the payments left, the interest ahead with the total to pay; for a repaid loan the balance 0, the total paid and how
+ * the payments left, the interest still to pay with the total to pay; for a repaid loan the balance 0, the total paid and how
  * much earlier it was repaid — then the share repaid as a violet progress, the early payments' effect in neutral text
  * and the schedule's disclaimer.
  */
 export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, repaid, today, paidOn, capital, next, summary, effect, early }: LoanKpisProps) {
   const { t } = useTranslation()
   const masked = useMoney()
-  const cents = useCents()
   const money = (v: number) => masked(v, currency)
   const month = (ym: string) => fmtMonthOf(ym)
   const owed = repaid ? 0 : balance
@@ -57,8 +55,8 @@ export function LoanKpis({ currency, principal, balance, notIssued, repaidOn, re
       meta: [paidOn && t('data.loans.kpi.afterPayment', { date: fmtDayNumeric(paidOn) }), capital && t('data.loans.kpi.inCapital', { month: month(capital.month), amount: money(capital.balance) })].filter(Boolean).join('; ') || null,
     },
     {
-      key: 'payment', label: t('data.loans.kpi.payment'), value: next ? cents(next.payment, currency) : '—',
-      meta: next ? t('data.loans.kpi.paymentMeta', { date: fmtDayNumeric(next.date), interest: cents(next.interest, currency) }) : null,
+      key: 'payment', label: t('data.loans.kpi.payment'), value: next ? masked(next.payment, currency) : '—',
+      meta: next ? t('data.loans.kpi.paymentMeta', { date: fmtDayNumeric(next.date), interest: masked(next.interest, currency) }) : null,
     },
     { key: 'last', label: t('data.loans.kpi.last'), value: fmtDayNumeric(summary.lastPayment), meta: t('data.loans.kpi.left', { count: summary.paymentsLeft }) },
     { key: 'interest', label: t('data.loans.kpi.interest'), value: money(summary.interestLeft), meta: t('data.loans.kpi.toPay', { amount: money(summary.toPay) }) },

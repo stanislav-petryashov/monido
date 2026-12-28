@@ -216,16 +216,6 @@ describe('text contrast', () => {
     }
   })
 
-  it.each(Object.entries(themes))('each asset tone reads its own ink at 4.5:1 (%s)', (_, t) => {
-    const value = (token: string): string => {
-      const ref = t[token].match(/^var\((--[a-z0-9-]+)\)$/)?.[1]
-      return ref ? value(ref) : t[token]
-    }
-    for (const tone of ['re', 're-2', 'br', 'br-2', 'br-3', 'bk', 'bk-2', 'bk-3', 'ot']) {
-      expect(contrast(hex(value(`--asset-${tone}-ink`)), hex(value(`--asset-${tone}`))), tone).toBeGreaterThanOrEqual(4.5)
-    }
-  })
-
   it.each(Object.entries(themes))('neighbouring member tints are at least 60° of hue apart, so two people never look alike (%s)', (_, t) => {
     /** Hue in degrees, or null for a grey (no hue to tell it by — it differs from any colour by being grey) */
     const hue = ([r, g, b]: Rgb): number | null => {

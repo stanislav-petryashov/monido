@@ -33,7 +33,6 @@
 .gl-row__name { color: var(--text-1); font-size: var(--fs-md); font-weight: 500; overflow-wrap: anywhere; line-height: 1.45; }
 .gl-row__pct { color: var(--text-1); font-size: var(--fs-sm); text-align: right; }
 .gl-row__progress { grid-column: 1 / -1; margin: var(--sp-05) 0; }
-.gl-row__amt { grid-column: 1 / -1; color: var(--text-2); font-size: var(--fs-meta); }
 .gl-row__st { grid-column: 1 / -1; font-size: var(--fs-meta); }
 
 /* the chosen goal's head */
@@ -45,9 +44,9 @@
 .gl-tags { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-15); margin-top: var(--sp-1); padding: 0; list-style: none; }
 .gl-tag { display: inline-flex; align-items: center; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.6; }
 
-.gl-progress { display: grid; gap: var(--sp-05); margin-top: var(--sp-2); }
+@media (min-width: 901px) { .gl-kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.gl-verdict { margin-top: var(--sp-15); color: var(--text-1); font-size: var(--fs-sm); max-width: 80ch; }
+.gl-verdict { margin-top: var(--sp-2); color: var(--text-1); font-size: var(--fs-sm); max-width: 80ch; }
 .gl-notice { margin-top: var(--sp-2); padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--track); color: var(--text-2); font-size: var(--fs-sm); }
 .gl-calc { margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); max-width: 100ch; }
 
@@ -81,7 +80,7 @@
 .gl-key i.gl-key__target { border-top: 1px dashed var(--text-2); }
 .gl-key__today { background: var(--primary); }
 
-/* the shares table, in cents: a row selects its goal */
+/* the shares table: a row selects its goal */
 .gl-shares-wrap { margin-top: var(--sp-15); overflow-x: auto; }
 .gl-shares tbody tr:not(.gl-shares__total) { cursor: pointer; }
 .gl-shares tr.gl-shares__sel td { background: var(--primary-16); }
@@ -89,7 +88,8 @@
 .gl-shares tr.gl-shares__sel td:last-child { padding-right: var(--sp-1); border-radius: 0 var(--r-control) var(--r-control) 0; }
 .gl-shares__goal { display: flex; align-items: baseline; }
 .gl-shares__name { padding: 0; border: 0; background: none; color: var(--text-1); font: inherit; text-align: left; }
-.gl-shares__then { min-width: 120px; color: var(--text-2); }
+.gl-shares__then { color: var(--text-2); }
+.gl-shares tbody td:last-child { white-space: normal; }
 .gl-sw { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: var(--sp-1); border-radius: var(--r-mark); vertical-align: -1px; }
 .gl-calc--text { color: var(--text-2); font-size: var(--fs-sm); }
 
@@ -110,7 +110,7 @@
   .gl-form__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.gl-total__m,.gl-total__ends,.gl-row__amt,.gl-row__st { line-height:1.55; }
+.gl-total__m,.gl-total__ends,.gl-row__st { line-height:1.55; }
 
 
 .gl-calc, .gl-verdict { line-height:1.6; }
@@ -120,7 +120,7 @@
  .gl-list { padding:var(--sp-2); }
  .gl-row { border-radius:0; padding-inline:0; border-top:1px solid var(--rule); }
  .gl-row__pct { font-size:var(--fs-md); }
- .gl-row__amt,.gl-row__st { font-size:var(--fs-help); }
+ .gl-row__st { font-size:var(--fs-help); }
  .gl-head__top { gap:var(--sp-15); }
  .gl-shares-wrap { overflow:visible; }
  .gl-shares,.gl-shares tbody { display:block; }

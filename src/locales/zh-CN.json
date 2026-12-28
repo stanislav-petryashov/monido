@@ -34,9 +34,6 @@
     "notices": "提示：{{value}}",
     "overMonth": "本月",
     "overYear": "本年",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "放弃未保存的更改？",
       "text": "离开时未保存的更改可能会丢失。",
@@ -821,8 +818,6 @@
         "all": "全部时间"
       },
       "periodGroup": "变化期间",
-      "mapLabel": "资产地图：每块的面积代表其价值",
-      "mapScope": "地图显示价值为正的资产项。价值为零或为负的资产项保留在完整列表和带符号的构成中。",
       "type": {
         "real_estate": "房产",
         "broker": "证券账户",
@@ -832,7 +827,6 @@
       "since": "自{{date}}以来的变化",
       "decreasedValue": "价值减少",
       "increasedValue": "价值增加",
-      "unchangedValue": "无变化",
       "waterfallTitle": "变化的构成",
       "waterfallLabel": "从{{start}}到{{end}}，各资产项的变化",
       "fxShort": "汇率",
@@ -868,7 +862,6 @@
       "comparisonUnavailable": "无法比较"
     },
     "accounts": {
-      "subtitle_other": "{{count}}个账户，{{month}}共{{total}}，占资产的{{share}}",
       "noRate": "无汇率：{{count}}"
     }
   },
@@ -891,7 +884,6 @@
         },
         "categories": {
           "title": "分类",
-          "text": "分类用于说明收入和支出，不会改变账户合计。平均必要支出用于财务计算。",
           "empty": "还没有分类。添加你自己的分类或标准分类。",
           "kind": "类型",
           "kindHint": "必要支出：住房、食品、保险等。可选支出：一切可以推迟的支出。",
@@ -962,8 +954,6 @@
     "loans": {
       "title": "贷款",
       "calculatedNote": "贷款余额、利息和结清金额根据还款计划计算。请与银行核对；实际金额可能不同。",
-      "subtitle_other": "{{count}}笔贷款，{{date}}共{{total}}，每月{{payment}}",
-      "subtitleShare": "，占{{month}}收入的{{share}}",
       "owedOn": "{{date}}欠款",
       "inCapital": "在{{month}}的净资产中：{{amount}}"
     },
@@ -976,13 +966,10 @@
       "valuationAdded": "估值已添加",
       "valuationSaved": "估值已保存",
       "valuationDeleted": "估值已删除",
-      "noConversion": "没有可用于换算房产价值的汇率",
-      "assetsIncomplete": "此已结算月份的资产合计不可用或不为正",
-      "subtitle_other": "{{count}}处房产，{{month}}共{{total}}，占资产的{{share}}"
+      "noConversion": "没有可用于换算房产价值的汇率"
     },
     "goals": {
-      "title": "目标",
-      "todoShort": "目标每月还差{{gap}}"
+      "title": "目标"
     },
     "health": {
       "route": "财务健康",

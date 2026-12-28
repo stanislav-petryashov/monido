@@ -21,16 +21,9 @@
     "healthLink": "comparer dans Santé financière",
     "goalsLink": "la progression des objectifs se saisit séparément",
     "missingRate": "Le calcul a besoin du taux de change de la devise du compte pour ce mois.",
-    "confirmAll_one": "Confirmer {{month}} ({{count}} compte)",
-    "confirmAll_many": "Confirmer {{month}} ({{count}} comptes)",
-    "confirmAll_other": "Confirmer {{month}} ({{count}} comptes)",
     "accountsTitle": "Comptes pour {{month}}",
-    "captionFree": "libre {{free}}",
-    "captionSetAside": "libre {{free}} ; mis de côté {{amount}} : {{why}}",
-    "captionUnavailable": "non disponible immédiatement",
     "captionBefore": "{{month}} : disponible, mis de côté {{amount}}",
     "captionBeforeUnavailable": "{{month}} : non disponible",
-    "captionNew": "pas encore confirmé",
     "captionNegative": "une dette : non comptée dans l’argent à dépenser",
     "captionMissingFx": "non compté tant que le taux de change du mois n’est pas connu",
     "status": {
@@ -42,9 +35,7 @@
       "missingFx": "Pas de taux de change",
       "invalid": "Affectations à rapprocher"
     },
-    "confirm": "Confirmer",
     "change": "Modifier",
-    "confirmName": "Confirmer {{name}}",
     "changeName": "Modifier {{name}}",
     "switchLabel": "L’argent sur le compte",
     "availableNow": "Disponible immédiatement",
@@ -123,10 +114,6 @@
     }
   },
   "goalsPage": {
-    "finding": "Vous épargnez {{saving}} par mois (la moyenne de {{months}}) ; les objectifs ont besoin de {{need}} pour tenir leurs échéances. {{onTime}} sur {{count}} dans les temps.",
-    "findingOff_one": "{{count}} objectif : {{need}} par mois permet de tenir son échéance. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
-    "findingOff_many": "{{count}} objectifs : {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
-    "findingOff_other": "{{count}} objectifs : {{need}} par mois permet de tenir leurs échéances. Impossible de savoir si vous y arriverez : les revenus et dépenses ne sont pas suivis.",
     "findingNone": "Aucun objectif pour l’instant.",
     "add": "Ajouter un objectif",
     "back": "Objectifs",
@@ -135,20 +122,12 @@
       "saving": "Vous épargnez par mois",
       "savingMeta": "la moyenne de {{months}}",
       "need": "il faut {{amount}}",
-      "short": "il manque {{amount}}",
-      "spare": "suffisant, {{amount}} de marge",
       "bullet": "Épargne de {{saving}} face aux {{need}} nécessaires aux objectifs",
       "needOff": "Nécessaire par mois",
       "needOffMeta": "pour tenir les échéances ; combien vous épargnez : pas de données",
-      "amount": "{{current}} sur {{target}}, d’ici {{month, month}}",
       "progress": "Épargné {{pct}}"
     },
     "status": {
-      "onTrack": "dans les temps pour {{month, month}}",
-      "late": "atteint en {{month, month}}, {{span}} de retard",
-      "fire": "prévision {{month, month}}, {{span}} de retard",
-      "fireOnTrack": "prévision {{month, month}}, dans les temps",
-      "unreachable": "non atteint avec l’épargne actuelle",
       "done": "atteint",
       "unknown": "dans les temps ou non : pas de données",
       "noRate": "pas de taux {{currency}}, hors du plan",
@@ -163,7 +142,6 @@
       "by": "d’ici {{month, month}}",
       "in": "dans {{span}}",
       "overdue": "échéance dépassée",
-      "fire": "objectif d’indépendance",
       "order": "n° {{n}} dans la file",
       "update": "Mettre à jour le montant épargné",
       "menu": "Actions sur l’objectif",
@@ -175,8 +153,7 @@
     "kpi": {
       "figures": "Les chiffres de l’objectif",
       "saved": "Épargné",
-      "savedMeta": "sur {{target}}, saisi à la main",
-      "savedFireMeta": "sur {{target}} ({{pct}})",
+      "savedMeta": "sur {{target}} ({{pct}})",
       "need": "Nécessaire par mois",
       "needMeta": "{{left}} restant sur {{span}}",
       "needOverdue": "échéance dépassée : tout ce qui reste",
@@ -191,13 +168,8 @@
       "lateBy": "{{span}} après l’échéance",
       "never": "pas avec l’épargne actuelle",
       "needFlows": "nécessite les revenus et dépenses",
-      "forecast": "Prévision à {{rate}} %",
-      "growth": "Croissance nécessaire",
-      "growthMeta": "par an pour y arriver en {{month, month}} ; {{actual}} sur tout l’historique",
-      "growthNoHistory": "par an pour y arriver en {{month, month}}"
+      "forecast": "Prévision à {{rate}} %"
     },
-    "progress": "Épargné {{current}} sur {{target}}",
-    "progressLabel": "Épargné {{pct}}",
     "verdict": {
       "late": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois, soit {{more}} de plus, ou <move>reportez l’échéance à {{reached, month}}</move>.",
       "lateNoMove": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois, soit {{more}} de plus.",
@@ -210,7 +182,6 @@
       "fireNow": "L’épargne et {{rate}} % par an donnent {{atDeadline}} à l’échéance, {{pct}} de l’objectif."
     },
     "notice": "Les revenus et dépenses ne sont pas suivis : le montant épargné est inconnu et la date d’atteinte d’un objectif ne peut pas être calculée. <settings>Paramètres → Général</settings>",
-    "calc": "L’épargne est la moyenne des mois clôturés : {{months}}. Le montant épargné est saisi à la main : les versements prévus ne le modifient pas.",
     "basisRecent": "{{months}} ; sur les trois derniers, {{recent}} par mois",
     "calcOff": "Le montant épargné est saisi à la main.",
     "calcFire": "{{rate}} % par an est une hypothèse du modèle, pas une promesse.",
@@ -251,9 +222,7 @@
       "later": "Plus tard",
       "reached": "Atteint",
       "laterValue": "dès {{month, month}} : {{amount}}",
-      "fireReached": "{{month}} à {{rate}} %",
       "total": "Total",
-      "short": "il manque {{amount}}",
       "spare": "{{amount}} de marge",
       "note": "La part d’un objectif atteint passe au suivant. La prévision d’indépendance compte {{rate}} % par an ; les autres objectifs, aucun rendement.",
       "off": "Sans suivi des revenus et dépenses, le montant épargné est inconnu et la file des objectifs ne peut pas être établie. Les objectifs ont besoin par mois de : {{list}}.",
@@ -304,14 +273,10 @@
     "whatIf": {
       "label": "Et si nous épargnions par mois",
       "hint": "Saisissez un montant pour voir chaque objectif avec lui ; rien n’est enregistré. Un objectif dans les temps n’arrive pas plus tôt avec plus : il reçoit déjà ce que son échéance demande.",
-      "active": "Une simulation : chaque objectif suit ce montant ; rien n’est enregistré.",
       "reset": "Revenir à {{amount}}, ce que vous épargnez",
       "saving": "Si nous épargnions par mois",
       "savingMeta": "une simulation ; vous épargnez la moyenne de {{months}}"
     },
-    "findingNoMonths_one": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
-    "findingNoMonths_many": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
-    "findingNoMonths_other": "{{count}} objectifs : {{need}} par mois permettent de respecter les échéances. On ne sait pas si vous les atteindrez avant la clôture du premier mois comptant les revenus et les dépenses.",
     "noticeNoMonths": "Aucun mois comportant des revenus et des dépenses n’est encore clôturé ; il est donc impossible de connaître le montant de votre épargne ni de calculer quand un objectif sera atteint. Clôturez un mois dans l’assistant pour le visualiser."
   }
 }

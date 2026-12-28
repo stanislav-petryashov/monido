@@ -13,7 +13,7 @@ import { WindowChart } from '../src/pages/overview/WindowChart'
 import { CloseOwnerGroup } from '../src/pages/admin/CloseOwnerGroup'
 import { AmountInput } from '../src/pages/admin/ui/AmountInput'
 import { DisclosureChevron } from '../src/components/ui/DisclosureChevron'
-import { fmtCurrencyCents, fmtDay } from '../src/lib/formatters'
+import { fmtCurrency, fmtDay } from '../src/lib/formatters'
 import { useDashboard } from '../src/lib/dashboardState'
 import { onMediaChange, PHONE, useMedia } from '../src/lib/media'
 // Stateful samples for the catalog: the real components with a little local state, or behind a button when they block
@@ -113,7 +113,7 @@ export function CloseOwnerGroupSample() {
   const [expanded, setExpanded] = useState(false)
   const [balance, setBalance] = useState('')
   const panel = useId()
-  const amount = (n: number) => hidden ? PRIVACY_MASK : fmtCurrencyCents(n, 'RUB')
+  const amount = (n: number) => hidden ? PRIVACY_MASK : fmtCurrency(n, 'RUB')
   const balanceLabel = t('data.close.balanceAt', { date: fmtDay('2026-10-31') })
   return <CloseOwnerGroup member="Alex" members={['Alex']} month="2026-10" flows>
     <tr>

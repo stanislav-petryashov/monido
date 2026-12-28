@@ -35,15 +35,12 @@
     "notices": "Notices: {{value}}",
     "overMonth": "over the month",
     "overYear": "over the year",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Discard unsaved changes?",
       "text": "Unsaved changes may be lost when you leave.",
       "discard": "Discard changes"
     },
-    "overQuarter": "over the quarter",
+    "overQuarter": "over 3 months",
     "overAll": "since {{month}}",
     "showFewer": "Show fewer",
     "slow": "This is taking longer than usual. Check the internet connection or try again."
@@ -501,15 +498,15 @@
     "empty_data_cashflow": "No income and expense data",
     "missing_balance": "No balance for “{{name}}” ({{member}}) in {{month}}",
     "missing_cashflow": "No income and expenses for “{{name}}” ({{member}}) in {{month}}",
-    "open_month_rows": "Rows of a month that is not closed are not counted: {{list}}. Close the month in the month-close wizard",
-    "open_month_rows_more": "Rows of a month that is not closed are not counted: {{list}} and others. Close the month in the month-close wizard",
+    "open_month_rows": "Rows of a month that is not closed are not counted: {{list}}. Close the month in Close month",
+    "open_month_rows_more": "Rows of a month that is not closed are not counted: {{list}} and others. Close the month in Close month",
     "open_month_entry": "{{month, month}}: {{names}}",
     "short_history": "Less than 12 months of history: real net worth growth over the year is not calculated",
-    "lines_exceed_total": "The lines by category in {{month, month}} exceed the total ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the total",
-    "lines_exceed_total_active": "The lines by category of “{{name}}” in {{month, month}} exceed its active income ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the income",
-    "lines_exceed_total_passive": "The lines by category of “{{name}}” in {{month, month}} exceed its passive income ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the income",
-    "lines_exceed_total_expense": "The lines by category of “{{name}}” in {{month, month}} exceed its expenses ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the expenses",
-    "lines_exceed_total_sources": "Spending by category of other sources in {{month, month}} is more than the expenses left unallocated ({{lines, amount}} of {{total, amount}}): check for spending counted twice",
+    "lines_exceed_total": "The lines by category in {{month, month}} exceed the total ({{lines, amount}} of {{total, amount}}): the categories show more than the total",
+    "lines_exceed_total_active": "The lines by category of “{{name}}” in {{month, month}} exceed its active income ({{lines, amount}} of {{total, amount}}): the categories show more than the income",
+    "lines_exceed_total_passive": "The lines by category of “{{name}}” in {{month, month}} exceed its passive income ({{lines, amount}} of {{total, amount}}): the categories show more than the income",
+    "lines_exceed_total_expense": "The lines by category of “{{name}}” in {{month, month}} exceed its expenses ({{lines, amount}} of {{total, amount}}): the categories show more than the expenses",
+    "lines_exceed_total_sources": "Spending by category of other sources in {{month, month}} is more than the expenses left to split ({{lines, amount}} of {{total, amount}}): check for spending counted twice",
     "orphan_lines": "{{month, month}}: {{count}} lines by category belong to an account that has no income and expenses this month; they are not counted",
     "fx_unknown_currency": "No exchange rate for {{currency}}: “{{name}}” is left out of the totals",
     "fx_unknown_currency_loan_payments": "No exchange rate for {{currency}}: loan payments are left out of the spending by category",
@@ -640,11 +637,11 @@
     "invalid_name": "The name must be 1 to 60 characters, without control or format characters",
     "invalid_kind": "The kind must be mandatory or optional",
     "invalid_items": "Expected a list of at most 100 entries",
-    "loan_payments_by_wizard": "Loan payments are entered when a month is closed in the month-close wizard, not edited here",
+    "loan_payments_by_wizard": "Loan payments are entered in Close month, not edited here",
     "early_payment_after_payoff": "The loan would be repaid before an early payment: that payment would have nothing left to reduce",
     "early_payment_over_balance": "The payment is more than the loan owes on its date ({{max, amount}})",
     "principal_credit_over_amount": "The principal repaid cannot be more than the payment itself",
-    "closed_month_row": "This entry is part of a closed month. Fix the value on the Accounts screen or reopen the month in the month-close wizard",
+    "closed_month_row": "This entry is part of a closed month. Fix the value on the Accounts screen or reopen the month in Close month",
     "month_conflict": "The month is already closed or already has entries. Refresh the page",
     "invalid_month": "Invalid month",
     "month_out_of_order": "This month cannot be filled in yet: months are closed in order. Refresh the page",
@@ -653,7 +650,7 @@
     "invalid_draft": "{{detail}}",
     "month_has_problems": "The month cannot be closed: {{problems, problems}}",
     "reopen_not_last": "Only the last closed month can be reopened. Refresh the page",
-    "reopen_before_wizard": "This month was entered before the month-close wizard: edit its values on the Accounts screen",
+    "reopen_before_wizard": "This month was entered before months were closed in the app: edit its values on the Accounts screen",
     "reopen_imported": "Imported months are not reopened one by one: remove the imported history in Settings → Data",
     "history_has_problems": "The sheet has problems: check it again",
     "no_imported_history": "There is no imported history to remove",
@@ -713,10 +710,10 @@
     "backup_media_type": "Expected a backup file (application/octet-stream)",
     "confirm_required": "Confirm the deletion of all data",
     "availability_reconcile": "Clear account availability confirmations before changing currency or deleting this account or reference.",
-    "last_valuation": "This is the property’s last valuation: delete the property instead.",
+    "last_valuation": "This is the property’s last value entry: delete the property instead.",
     "account_by_route": "An account is renamed on the Accounts screen, which moves its balances, flows and lines along: rename it back there",
     "loan_by_route": "A loan is renamed and deleted on the Loans screen, which moves its payments along, not here",
-    "property_by_route": "A property is renamed on the Real estate screen, which moves every valuation and its loans along, not here",
+    "property_by_route": "A property is renamed on the Real estate screen, which moves all its value entries and loans along, not here",
     "property_exists": "A property with this name already exists: choose another name",
     "reserved_name": "This name is reserved: choose another one",
     "backup_in_progress": "A database copy is already being downloaded. Wait for it to finish",
@@ -875,16 +872,14 @@
       "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "periodLabel": "Period",
-      "firstMonth": "The change over a month, a quarter and a year appears here once you close a second month.",
+      "firstMonth": "The change over a month, 3 months and a year appears here once you close a second month.",
       "period": {
         "month": "Month",
-        "quarter": "Quarter",
+        "quarter": "3 months",
         "year": "Year",
         "all": "All time"
       },
       "periodGroup": "Period of the changes",
-      "mapLabel": "Asset map: the area of each tile is its value",
-      "mapScope": "The map shows positive-valued holdings. Zero and negative holdings remain in the full list and signed composition.",
       "type": {
         "real_estate": "Real estate",
         "broker": "Brokerage accounts",
@@ -894,7 +889,6 @@
       "since": "changes since {{date}}",
       "decreasedValue": "Decreased value",
       "increasedValue": "Increased value",
-      "unchangedValue": "Unchanged",
       "waterfallTitle": "What made up the change",
       "waterfallLabel": "The change of the assets holding by holding, from {{start}} to {{end}}",
       "fxShort": "rate",
@@ -930,11 +924,10 @@
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
       "incompleteHistory": "Some capital history is unavailable.",
-      "comparisonUnavailable": "comparison unavailable"
+      "comparisonUnavailable": "comparison unavailable",
+      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below."
     },
     "accounts": {
-      "subtitle_one": "{{count}} account, {{total}} on {{month}}, {{share}} of assets",
-      "subtitle_other": "{{count}} accounts, {{total}} on {{month}}, {{share}} of assets",
       "noRate": "without a rate: {{count}}"
     }
   },
@@ -957,7 +950,6 @@
         },
         "categories": {
           "title": "Categories",
-          "text": "Categories explain income and expenses without changing account totals. Average mandatory expenses are used in financial calculations.",
           "empty": "No categories yet. Add your own or the standard ones.",
           "kind": "Kind",
           "kindHint": "Mandatory: housing, food, insurance and the like. Optional: everything that can wait.",
@@ -976,7 +968,7 @@
           "create": "Add"
         },
         "months": {
-          "needCategories": "Add a category first: a breakdown is entered by category",
+          "needCategories": "Add a category first: amounts are split by category",
           "month": "Month",
           "source": "Source",
           "newTitle": "New source",
@@ -1047,11 +1039,8 @@
     "loans": {
       "title": "Loans",
       "calculatedNote": "Loan balances, interest and payoff amounts are calculated from the schedule. Check them against your bank; actual amounts may differ.",
-      "subtitle_one": "{{count}} loan, {{total}} on {{date}}, {{payment}} a month",
-      "subtitle_other": "{{count}} loans, {{total}} on {{date}}, {{payment}} a month",
-      "subtitleShare": ", {{share}} of {{month}} income",
       "owedOn": "Owed on {{date}}",
-      "inCapital": "in the {{month}} net worth: {{amount}}"
+      "inCapital": "{{amount}} at the end of {{month}}"
     },
     "real_estate": {
       "title": "Real estate",
@@ -1059,17 +1048,15 @@
       "added": "Property added",
       "saved": "Property saved",
       "deleted": "Property deleted",
-      "valuationAdded": "Valuation added",
-      "valuationSaved": "Valuation saved",
-      "valuationDeleted": "Valuation deleted",
-      "noConversion": "No exchange rate to convert a property value",
-      "assetsIncomplete": "Asset total is unavailable or not positive for this closed month",
-      "subtitle_one": "{{count}} property, {{total}} on {{month}}, {{share}} of assets",
-      "subtitle_other": "{{count}} properties, {{total}} on {{month}}, {{share}} of assets"
+      "valuationAdded": "Value added",
+      "valuationSaved": "Value saved",
+      "valuationDeleted": "Value deleted",
+      "noConversion": "No exchange rate to convert a property value"
     },
     "goals": {
       "title": "Goals",
-      "todoShort": "Goals are short by {{gap}} a month"
+      "todoLate_one": "{{count}} goal is not on time",
+      "todoLate_other": "{{count}} goals are not on time"
     },
     "health": {
       "route": "Financial health",
@@ -1316,12 +1303,12 @@
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
     "goalsQuestion": "Are our goals on schedule?",
-    "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and undistributed amounts are not zero.",
+    "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero.",
     "healthNote": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
     "goalsNote": "Goal progress uses the amounts entered for each goal. Money earmarked on accounts is shown separately and is not added again.",
     "reserveLink": "Available money and emergency fund",
     "forecastLink": "Try a scenario",
-    "categoriesLink": "Break down income and expenses",
+    "categoriesLink": "Split income and expenses by category",
     "goalsAnswer": "Goals requiring attention: {{count}}",
     "goalsUnknown": "Record monthly income and expenses to assess the funding schedule.",
     "recordedOptional": "Data recorded for {{month}}. Categorization is optional.",

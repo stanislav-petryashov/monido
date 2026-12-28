@@ -21,7 +21,7 @@ describe('Real estate screen', () => {
     renderPage(<DataPage screen={RealEstateScreen} />)
     expect(await headerAction('Add property')).toBeInTheDocument()
     fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year', 'Share of assets'])
+    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
     // the purchase date is written as every other date, not as the stored ISO text
     expect(screen.getByText('bought 01/01/2025')).toBeInTheDocument()
     expect(screen.queryByText('2025-01-01')).toBeNull()
@@ -33,7 +33,7 @@ describe('Real estate screen', () => {
     window.history.replaceState(null, '', `/real-estate#${encodeURIComponent('City apartment')}`)
     const { unmount } = renderPage(<DataPage screen={RealEstateScreen} />)
     expect(await screen.findByRole('button', { name: /^City apartment/ })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year', 'Share of assets'])
+    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
     unmount()
 
     stubProperty()
@@ -49,14 +49,14 @@ describe('Real estate screen', () => {
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await headerAction('Add property'))
     const dialog = screen.getByRole('dialog', { name: 'New property' })
-    for (const name of ['Name', 'Purchase price', 'Valuation year', 'Value', 'Note']) {
+    for (const name of ['Name', 'Purchase price', 'Year', 'Value', 'Note']) {
       expect(within(dialog).getByRole('textbox', { name })).toBeInTheDocument()
     }
     expect(within(dialog).getByRole('combobox', { name: 'Purchase currency' })).toBeInTheDocument()
     expect(within(dialog).getByRole('textbox', { name: 'Purchase date' })).toHaveAttribute('placeholder', 'MM/DD/YYYY')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.queryByRole('textbox', { name: 'Valuation year' })).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'Year' })).toBeNull()
   })
 
   it('the new-property form uses the form system: grouped amounts, a date picker, the family currencies', async () => {

@@ -93,7 +93,7 @@ describe('Parameters screen', () => {
   it('lists a family currency the project no longer has', async () => {
     stubApi({ currencies: [{ rowid: 1, code: 'EUR' }] })
     renderPage(<DataPage screen={ParametersView} />)
-    const group = await screen.findByRole('combobox', { name: 'Currency for totals' })
+    const group = await screen.findByRole('combobox', { name: 'Main currency' })
     await waitFor(() => expect(group).toHaveValue('USD'))
     expect(within(group).getAllByRole('option').map(r => (r as HTMLOptionElement).value)).toEqual(['USD', 'EUR'])
   })
@@ -103,7 +103,7 @@ describe('Parameters screen', () => {
     const client = testClient()
     client.setQueryData(['snapshot', 'USD'], { cached: true })
     renderPage(<DataPage screen={ParametersView} />, { client })
-    const group = await screen.findByRole('combobox', { name: 'Currency for totals' })
+    const group = await screen.findByRole('combobox', { name: 'Main currency' })
     await waitFor(() => expect(group).toHaveValue('USD'))
     expect(screen.getByText('Account currencies and balances stay unchanged.')).toBeInTheDocument()
     fireEvent.change(group, { target: { value: 'EUR' } })
@@ -131,7 +131,7 @@ describe('Parameters screen', () => {
   it('does not offer removing the family currency: the server refuses it', async () => {
     stubApi({ parameters: [], currencies: [{ rowid: 1, code: 'EUR' }, { rowid: 2, code: 'USD' }], members: [] })
     renderPage(<DataPage screen={ParametersView} />)
-    expect(await screen.findByText('for totals')).toBeInTheDocument()
+    expect(await screen.findByText('main')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Remove: EUR' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Remove: USD' })).toBeNull()
   })

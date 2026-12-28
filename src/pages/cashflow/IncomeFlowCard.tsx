@@ -4,7 +4,6 @@ import type { FlowNode, FlowSide, IncomeFlow } from '../../domain/incomeFlow'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { Link } from '../../components/ui/Link'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
-import { useDisclosure } from '../../components/ui/usePopover'
 import { fmtMonth, fmtPct } from '../../lib/formatters'
 import { FlowList, type FlowText } from './FlowList'
 import { fitLabels, layoutFlow, type FlowLayout, type LaidLabel } from './flowLayout'
@@ -15,13 +14,11 @@ interface IncomeFlowCardProps {
   flows: Record<FlowSide, IncomeFlow>
   /** The period's name, for the line of a period with nothing to show */
   periodName: string
-  /** The period's last month: where "Split by category" leads */
-  end: string
   /** The dashboard's money, masked in privacy mode */
   fmt: (v: number) => string
   /** A phone: the ranked list, no chart */
   compact: boolean
-  /** The categories screen on a month; null — a viewer, no link */
+  /** The categories screen on a month, to fix its lines; null — a viewer, no link */
   splitTo: ((month: string) => string) | null
   /** "Open history": the category in the Expenses card */
   onOpenCategory: (id: number) => void
@@ -45,13 +42,13 @@ function nodesByKey(flow: Flow): Map<string, FlowNode> {
 }
 
 /**
- * "Where the income went" for the page's period: one sentence with what was saved and its parts, then the flow from where
+ * "Where the income went" for the page's period: what was saved and the debt paid off, and both together, then the flow from where
  * the income came from (by source or by person) to Saved, the spending groups, loan interest and what is not split. A
  * group opens into its categories on the chart and in a list under it; every node has a tooltip on hover and focus.
  * "Table" shows every figure in the reading table; a phone gets the ranked list. A problem (a missing rate, a month whose
  * categories exceed its amounts) is said instead of a picture that would not balance.
  */
-export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, onOpenCategory }: IncomeFlowCardProps) {
+export function IncomeFlowCard({ flows, periodName, fmt, compact, splitTo, onOpenCategory }: IncomeFlowCardProps) {
   const { t } = useTranslation()
   const uid = useId().replace(/:/g, '')
   const [side, setSide] = useState<FlowSide>('source')
@@ -74,7 +71,6 @@ export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, 
   }
   const clearTip = () => { setLeaving(false); setHoverTip(null); setFocusTip(null) }
   const [live, setLive] = useState('')
-  const { open: whyOpen, rootRef: whyRoot, triggerRef: whyTrigger, panelId: whyPanel, triggerProps: whyProps } = useDisclosure()
   const { ref, width, scale } = useChartFrame<HTMLDivElement>(960)
   const flow = flows[side]
   const P = 'cashflowPage.flow'
@@ -120,18 +116,19 @@ export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, 
 
   // the sentence: what was saved and its parts, or how much more was spent than earned
   const saved = flow.right.find(n => n.key === 'saved')
-  const part = (key: string) => saved?.children?.find(c => c.key === key)?.amount ?? 0
-  const paidDown = part('paidDown')
+  const paidDown = saved?.children?.find(c => c.key === 'paidDown')?.amount ?? 0
+  const moved = (saved?.amount ?? 0) - flow.saved
   const finding = flow.net < 0
     ? t(paidDown > 0 ? `${P}.findingOverspentPaid` : `${P}.findingOverspent`, { amount: fmt(-flow.net), paidDown: fmt(paidDown) })
-    : t(flow.inflows ? `${P}.findingInflows` : `${P}.finding`, {
-      total: fmt(flow.total), income: fmt(flow.income), saved: fmt(saved?.amount ?? 0), share: fmtPct(saved?.share ?? 0),
-      stayed: fmt(part('stayed')), paidDown: fmt(paidDown), invested: fmt(part('invested')),
-    })
+    : [
+      t(paidDown > 0 ? `${P}.keptDebt` : `${P}.kept`, { net: fmt(flow.net), paidDown: fmt(paidDown), saved: fmt(flow.saved), share: fmtPct(flow.income > 0 ? (flow.saved / flow.income) * 100 : null) }),
+      // money moved in from accounts or investments makes the picture's Kept larger than what the period saved
+      ...(Math.round(moved) > 0 ? [t(`${P}.keptMoved`, { amount: fmt(moved) })] : []),
+    ].join(' ')
 
-  // Escape closes one layer: the "Why not" panel closes itself; then the tooltip; then the open group, focus staying
+  // Escape closes one layer: the tooltip; then the open group, focus staying
   function onKeyDown(e: KeyboardEvent) {
-    if (e.key !== 'Escape' || whyOpen) return
+    if (e.key !== 'Escape') return
     if (tip !== null) { clearTip(); e.stopPropagation(); return }
     if (open !== null) { e.stopPropagation(); toggle(open) }
   }
@@ -146,15 +143,7 @@ export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, 
   return (
     <section className="card card--p cf-card cf-flow" aria-labelledby={titleId} onKeyDown={onKeyDown}>
       {head}
-      <p className="cf-flow__finding">
-        <span>{finding}</span>
-        {flow.net >= 0 && paidDown > 0 && (
-          <>{' '}<span className="explain cf-flow__why" ref={whyRoot}>
-            <button ref={whyTrigger} type="button" className="link-accent cf-flow__why-btn" {...whyProps}>{t(`${P}.whyNot`, { net: fmt(flow.net) })}</button>
-            {whyOpen && <span id={whyPanel} className="explain__panel" role="note">{t(`${P}.whyNotText`, { net: fmt(flow.net), paidDown: fmt(paidDown) })}</span>}
-          </span></>
-        )}
-      </p>
+      <p className="cf-flow__finding">{finding}</p>
       <div className="cf-flow__controls">
         <SegmentedPills items={['source', 'person'] as const} active={side} onSelect={s => { setSide(s); clearTip() }} ariaLabel={t(`${P}.side.label`)}
           label={s => t(`${P}.side.${s}`)} />
@@ -180,9 +169,6 @@ export function IncomeFlowCard({ flows, periodName, end, fmt, compact, splitTo, 
             </div>
             <FlowList variant="group" left={flow.left} right={flow.right} open={open} onToggle={toggle} text={text} onOpenCategory={onOpenCategory} />
           </>}
-      {splitTo && flow.right.some(n => n.kind === 'notSplit') && (
-        <p className="note cf-flow__split"><Link to={splitTo(end)} className="link-accent">{t(`${P}.split`)}</Link></p>
-      )}
     </section>
   )
 }

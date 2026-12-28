@@ -48,10 +48,6 @@
       "hint": "también puedes elegir un mes en el gráfico"
     },
     "finding": {
-      "saved": "{{period}}: se ahorró {{net}}, el {{rate}} de los ingresos.",
-      "savedUsual": "{{period}}: se ahorró {{net}}, el {{rate}} de los ingresos (normalmente {{usualRate}}).",
-      "overspent": "{{period}}: los gastos superaron los ingresos en {{net}}.",
-      "overspentUsual": "{{period}}: los gastos superaron los ingresos en {{net}}; normalmente se ahorra el {{usualRate}} de los ingresos.",
       "expenseUsual": "Gastos como en un mes normal.",
       "expenseBelow": "Los gastos están {{amount}} por debajo de un mes normal.",
       "expenseBelowPerMonth": "Los gastos están {{amount}} al mes por debajo de un mes normal.",
@@ -135,17 +131,12 @@
     },
     "categories": {
       "lead": "Reparte los ingresos y gastos de cada cuenta por categorías.",
-      "partial": "{{month}} no está repartido del todo: {{expense}} de gastos y {{income}} de ingresos sin categoría.",
       "unknown": "{{month}}: una línea no tiene tipo de cambio, así que no se puede calcular lo que queda por repartir."
     },
     "flow": {
       "title": "Adónde fueron los ingresos",
-      "finding": "De {{income}} ganados, ahorraste {{saved}} ({{share}}): {{stayed}} se quedaron en las cuentas, {{paidDown}} se destinaron a amortizar préstamos y {{invested}} se invirtieron.",
-      "findingInflows": "De los {{total}} que entraron ({{income}} ganados), ahorraste {{saved}} ({{share}}): {{stayed}} se quedaron en las cuentas, {{paidDown}} se destinaron a amortizar préstamos y {{invested}} se invirtieron.",
       "findingOverspent": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero.",
       "findingOverspentPaid": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero. Aun así, las cuotas de los préstamos redujeron la deuda en {{paidDown}}.",
-      "whyNot": "¿Por qué no {{net}}?",
-      "whyNotText": "Los ingresos menos los gastos son {{net}}. Esos gastos incluyen {{paidDown}} del capital del préstamo: pagarlo redujo la deuda, por lo que ese dinero cuenta como ahorro.",
       "node": {
         "notSplitSource": "Sin repartir por fuente",
         "takenFromAccounts": "Extraído de las cuentas",
@@ -189,7 +180,6 @@
       "newLoans": "Préstamos contratados en este periodo: {{names}}.",
       "openHistory": "Abrir historial",
       "openHistoryOf": "Abrir el historial de {{name}}",
-      "split": "Repartir por categorías",
       "noRate": "Algunas cantidades no tienen tipo de cambio, por lo que no se muestra el gráfico.",
       "negativeIncome": "Algunos ingresos de este periodo son negativos, por lo que no se muestra el gráfico.",
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
@@ -274,7 +264,6 @@
       "fx": "Tipos de cambio",
       "fxSub": "{{currency}} {{from}} → {{to}}",
       "property": "Revalorización de los bienes inmuebles",
-      "propertySub": "La valoración no ha variado",
       "moves": "Movimientos dentro del patrimonio neto",
       "movesSub": "compras, nuevos préstamos, amortizaciones anticipadas: el patrimonio neto no varía",
       "unexplained": "Sin explicar",
@@ -309,26 +298,19 @@
       "month": "Mes",
       "netWorth": "Patrimonio neto",
       "added": "Has añadido",
-      "difference": "Diferencia",
       "netEnd": "Patrimonio neto {{amount}}",
       "addedEnd": "Has añadido {{amount}}",
-      "differenceEnd": "Diferencia {{amount}}",
       "largest": "Diferencia más notable: {{amount}}, {{month}}",
-      "column": "{{month}}: patrimonio neto {{netWorth}}, has añadido {{added}}, diferencia {{difference}}",
       "columnGap": "{{month}}: no se puede dividir",
       "grew": "El patrimonio neto varió en",
       "alone": "Solo {{month}}",
       "show": "Mostrar {{month}} en el puente",
       "previous": "Mes anterior",
       "next": "El mes que viene",
-      "netEndWithout": "Patrimonio neto {{amount}} sin {{months}}",
-      "differenceSub": "mercados, tipos y datos sin explicar"
+      "netEndWithout": "Patrimonio neto {{amount}} sin {{months}}"
     },
     "balancesHint": "Los resultados de ahorro e inversión se muestran una vez que se registran los ingresos y los gastos.",
     "takeaway": {
-      "onlyYou": "El patrimonio neto solo creció en la cantidad que tú añadiste: ni los mercados ni los tipos de cambio lo hicieron aumentar por encima de eso.",
-      "marketsHelped": "Los mercados y los tipos de cambio mantuvieron el patrimonio neto por encima de lo que fuiste añadiendo en todo momento.",
-      "marketsTookMore": "Los mercados y los tipos de cambio lo mantuvieron por encima de lo que habías aportado hasta {{until}}; al final, se llevaron más de lo que dieron.",
       "balancesOnly": "Solo se muestra el patrimonio neto: lo que has añadido aparecerá una vez que realices un seguimiento de los ingresos y los gastos."
     },
     "milestones": {

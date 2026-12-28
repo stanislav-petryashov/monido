@@ -1,4 +1,4 @@
-import { equitySteps, latestValuation, propertyEquity, propertyGain, propertyShare, propertyTotals, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
+import { equitySteps, latestValuation, propertyEquity, propertyGain, propertyTotal, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
 
 const purchase = { price: 200000, date: '2027-06-15', currency: 'EUR' }
 const vals = [
@@ -45,15 +45,6 @@ describe('valuationChanges', () => {
   it('a first valuation equal to the price changes by 0; another currency has no change', () => {
     expect(valuationChanges([{ year: 2027, value: 200000, currency: 'EUR' }], purchase)[0]).toMatchObject({ change: 0, againstPurchase: true })
     expect(valuationChanges([{ year: 2027, value: 200000, currency: 'USD' }], purchase)[0]).toMatchObject({ change: null, pct: null })
-  })
-})
-
-describe('propertyShare', () => {
-  it('is the base value over the assets, null without a rate or assets', () => {
-    const realEstate = [{ name: 'House', member: '', currency: 'USD', value: 568000, valueBase: 568000 }, { name: 'Flat', member: '', currency: 'GBP', value: 1, valueBase: null }]
-    expect(propertyShare({ assets: 1144126.78, realEstate }, 'House')).toBeCloseTo(49.645, 2)
-    expect(propertyShare({ assets: 1000, realEstate }, 'Flat')).toBeNull()
-    expect(propertyShare({ assets: 0, realEstate }, 'House')).toBeNull()
   })
 })
 
@@ -113,13 +104,11 @@ describe('equitySteps', () => {
   })
 })
 
- describe('propertyTotals', () => {
-  it('keeps unknown amounts and denominators distinct from known zero', () => {
-    expect(propertyTotals([null, null], null)).toEqual({ total: null, sharePct: null })
-    expect(propertyTotals([10, null], 100)).toEqual({ total: null, sharePct: null })
-    expect(propertyTotals([0, 0], 100)).toEqual({ total: 0, sharePct: 0 })
-    expect(propertyTotals([10, 20], 100)).toEqual({ total: 30, sharePct: 30 })
-    expect(propertyTotals([10, 20], null)).toEqual({ total: 30, sharePct: null })
-    expect(propertyTotals([Infinity], 100)).toEqual({ total: null, sharePct: null })
+describe('propertyTotal', () => {
+  it('keeps an unknown value distinct from a known zero', () => {
+    expect(propertyTotal([10, null])).toBeNull()
+    expect(propertyTotal([Infinity])).toBeNull()
+    expect(propertyTotal([0, 0])).toBe(0)
+    expect(propertyTotal([10, 20])).toBe(30)
   })
 })

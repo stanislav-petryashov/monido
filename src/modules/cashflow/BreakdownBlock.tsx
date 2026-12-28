@@ -14,9 +14,9 @@ import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
 import { allocationSummary } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
-import { fmtInMonth, fmtMoney, fmtMonth, fmtPct } from '../../lib/formatters'
+import { fmtInMonth, fmtMonth, fmtPct } from '../../lib/formatters'
 import { useConfirm } from '../../lib/notifyState'
-import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
+import { useMoney } from '../../lib/privacy'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { Link } from '../../components/ui/Link'
@@ -44,7 +44,6 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   const { t } = useTranslation()
   const confirm = useConfirm()
   const send = useSpendingWrite()
-  const { hidden } = usePrivacy()
   const lists = useSpendingLists()
   const wizard = useQuery(monthCloseQuery)
   useLoadFailedToast(wizard)
@@ -124,7 +123,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
       expense?.coveragePct != null ? t(`${P}.headExpenses`, { pct: fmtPct(expense.coveragePct) }) : null,
       income?.coveragePct != null ? t(`${P}.headIncome`, { pct: fmtPct(income.coveragePct) }) : null,
     ].filter(Boolean)
-    const left = [expense?.unallocatedBase, income?.unallocatedBase].filter((v): v is number => v != null && v > 0.005)
+    const left = [expense?.unallocatedBase, income?.unallocatedBase].filter((v): v is number => v != null && Math.round(v) > 0)
     return <p className="month-ledger__head">{[parts.join(', '), left.length ? t(`${P}.headLeft`, { amounts: left.map(v => fmt(v)).join(', ') }) : t(`${P}.headDone`)].filter(Boolean).join('; ')}</p>
   }
 
@@ -198,7 +197,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                       <span className="close-table__meta">{t(`${P}.otherSource`)}</span>
                     </td>
                     <td className="td-num" data-label={t(`${P}.income`)}>—</td>
-                    <td className="td-num td-wrap" data-label={t(`${P}.expenses`)}>{s.totals.map(x => (hidden ? PRIVACY_MASK : `${fmtMoney(x.amount)} ${x.currency}`)).join(', ')}</td>
+                    <td className="td-num td-wrap" data-label={t(`${P}.expenses`)}>{s.totals.map(x => money(x.amount, x.currency)).join(', ')}</td>
                     {canEdit && (
                       <td className="td-actions">
                         <RowMenu label={`${s.source}, ${fmtMonth(s.month)}`} items={[
@@ -222,7 +221,6 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
 
   return (
     <SettingsSection title={t(`${P}.title`)} stacked>
-      <p className="note month-ledger__help">{t(`${P}.text`)}</p>
       {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
       {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); setSelectedMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
       {!hasLines && data.accounts.length > 0 && <p className="empty">{t(`${P}.empty`)}</p>}

@@ -172,8 +172,8 @@ describe('human journal and safe details', () => {
     const valuation = entry({ table_name: 'real_estate', op: 'insert', before_json: null, after_json: '{"name":"Home","valuation_year":2026,"value":10000000,"currency":"RUB"}' }) as ChangeEntry
     expect(journalSummary(valuation)).toContain('Home')
     expect(journalSummary(valuation)).toContain('2026')
-    expect(journalSummary(valuation)).toContain('Valuation')
-    expect(journalUndoEffect(valuation)).toContain('Remove this valuation')
+    expect(journalSummary(valuation)).toContain('Value: 10,000,000 RUB')
+    expect(journalUndoEffect(valuation)).toContain('Remove the value for this year')
     expect(journalUndoEffect(valuation)).not.toContain('2025')
   })
   it('masks every availability amount in the summary and technical detail payload', () => {
@@ -245,7 +245,7 @@ it('uses only recorded category names and translates category metadata changes',
 it('keeps added valuations focused on property, year and value without empty notes or purchase metadata', () => {
   const change = entry({ table_name: 'real_estate', op: 'insert', before_json: null, after_json: '{"name":"Home","valuation_year":2031,"value":120000,"currency":"USD","purchase_price":100000,"purchase_currency":"USD","purchase_date":"2020-01-01","notes":""}' })
   expect(journalSummary(change)).toContain('Home, 2031')
-  expect(journalSummary(change)).toContain('Valuation: 120,000 USD')
+  expect(journalSummary(change)).toContain('Value: 120,000 USD')
   expect(journalSummary(change)).not.toMatch(/Purchase|Notes|Currency:/)
   expect(journalDetails(change)).toContain('purchase_price')
 })
