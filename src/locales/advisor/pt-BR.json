@@ -117,10 +117,7 @@
         "text": "O Claude é um assistente de IA. Confira a pergunta pronta, copie e cole no seu chat com o Claude. O Monido em si não envia nada. A pergunta traz os valores reais, mesmo quando eles estão ocultos na tela.",
         "preview": "Ver prévia da pergunta"
       },
-      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo.",
-      "inSettings": {
-        "text": "O Claude pode ler os números da família por conta própria e responder no seu chat. A conexão fica em <settings>Configurações → Conectar o Claude</settings>."
-      }
+      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo."
     }
   }
 }

@@ -91,6 +91,8 @@ export interface FinanceRows {
   members: string[]
   /** The currency inflation (`inflation_rate`) is measured in; null — not set */
   inflationCurrency: string | null
+  /** The year of the official inflation figure in `inflation_rate`; absent when the family entered its own */
+  inflationYear?: number
 }
 
 export type GoalStatus = 'done' | 'on_track' | 'at_risk' | 'unreachable'
@@ -284,6 +286,8 @@ export interface HealthReport {
 export interface Inflation {
   ratePct: number
   currency: string
+  /** The year of the official figure; null when the family entered its own */
+  year: number | null
   /** Net worth now and a year ago in `currency` — what real growth is computed from; null — not computed */
   netWorthNow: number | null
   netWorthYearAgo: number | null

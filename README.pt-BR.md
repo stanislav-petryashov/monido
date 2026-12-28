@@ -92,7 +92,7 @@ Recursos dos concorrentes em novembro de 2026, extraídos de seus próprios site
 
 ## Privacidade e IA
 
-Seus dados ficam no banco de dados SQLite do seu servidor. O próprio servidor só envia uma consulta de taxas de câmbio (ao Frankfurter ou à sua própria instância) e, uma vez por dia, o nome da imagem para verificar atualizações (`UPDATE_CHECK=off` desliga isso); o Telegram só é contatado se você o ativar. O núcleo não tem IA: o Consultor do Claude fica desligado até você conectar a sua própria conta do Claude, e a partir daí a sua conversa e os números que o Claude pede vão para a Anthropic por essa conta, nunca pelo app.
+Seus dados ficam no banco de dados SQLite do seu servidor. O próprio servidor só envia uma consulta de taxas de câmbio (ao Frankfurter ou à sua própria instância), uma vez por mês uma consulta da inflação oficial do país da sua moeda (ao Banco Mundial) e, uma vez por dia, o nome da imagem para verificar atualizações (`UPDATE_CHECK=off` desliga isso); o Telegram só é contatado se você o ativar. O núcleo não tem IA: o Consultor do Claude fica desligado até você conectar a sua própria conta do Claude, e a partir daí a sua conversa e os números que o Claude pede vão para a Anthropic por essa conta, nunca pelo app.
 
 ## Situação do projeto
 

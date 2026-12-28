@@ -92,7 +92,7 @@ Fonctionnalités des concurrents en novembre 2026, issues de leurs propres sites
 
 ## Confidentialité et IA
 
-Vos données restent dans la base SQLite de votre serveur. Le serveur lui-même n’envoie vers l’extérieur qu’une requête de taux de change (à Frankfurter, ou à votre propre instance) et, une fois par jour, le nom de l’image pour vérifier les mises à jour (`UPDATE_CHECK=off` l’arrête) ; Telegram n’est contacté que si vous l’activez. Le cœur de l’application ne contient aucune IA : le Conseiller Claude reste désactivé tant que vous n’avez pas connecté votre propre compte Claude, et ensuite votre conversation et les chiffres que Claude demande vont à Anthropic par ce compte, jamais par l’application.
+Vos données restent dans la base SQLite de votre serveur. Le serveur lui-même n’envoie vers l’extérieur qu’une requête de taux de change (à Frankfurter, ou à votre propre instance), une fois par mois une requête sur l’inflation officielle du pays de votre devise (à la Banque mondiale) et, une fois par jour, le nom de l’image pour vérifier les mises à jour (`UPDATE_CHECK=off` l’arrête) ; Telegram n’est contacté que si vous l’activez. Le cœur de l’application ne contient aucune IA : le Conseiller Claude reste désactivé tant que vous n’avez pas connecté votre propre compte Claude, et ensuite votre conversation et les chiffres que Claude demande vont à Anthropic par ce compte, jamais par l’application.
 
 ## État du projet
 

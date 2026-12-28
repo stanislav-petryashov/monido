@@ -350,11 +350,11 @@ describe('Ask Claude: how to use', () => {
   })
 })
 
-it('keeps its blocks in order: a question to copy, the way to connecting in Settings, then how to use folded', async () => {
+it('keeps its blocks in order: a question to copy, then how to use folded; connecting is in Settings only', async () => {
   stub(available)
   renderAdmin(<AskClaudePage />)
-  expect(await screen.findByRole('link', { name: 'Settings → Connect Claude' })).toHaveAttribute('href', '/settings/claude')
-  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Ask Claude about the family’s money', 'Connect Claude', 'How to use'])
+  await screen.findByText('How to use')
+  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Ask Claude about the family’s money', 'How to use'])
   expect(screen.getByText('How to use').closest('details')).not.toHaveAttribute('open')
 })
 

@@ -27,6 +27,7 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
   const stored = parameters.find(p => p.key === 'expected_return') ?? null
   const saved = stored ? String(stored.value) : ''
   const [draft, setDraft] = useState<string | null>(null)
+  const [editing, setEditing] = useState(false)
   const shown = draft ?? saved
   const value = parseDecimal(shown)
   const invalid = shown !== '' && (value === null || value < 0 || value > MAX_EXPECTED_RETURN_PCT)
@@ -38,11 +39,22 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
     await run(async () => {
       const current = queryClient.getQueryData(tableQuery<Parameter>('parameters').queryKey)?.rows.find(p => p.key === 'expected_return') ?? stored
       const done = await send(() => value === null && current ? apiSend(`/api/admin/parameters/${current.rowid}`, 'DELETE') : saveParameter(current, 'expected_return', value), t('data.params.returnSaved'), t('data.common.saveFailed'))
-      if (done) setDraft(null)
+      if (done) close()
     })
   }
 
-  if (readOnly) return <p className="note note--help">{t('data.params.returnShown', { rate: fmtNum(stored ? stored.value : DEFAULT_PCT, 1) })}</p>
+  function close() {
+    setDraft(null)
+    setEditing(false)
+  }
+
+  if (readOnly || !editing) return (
+    <div>
+      <p>{t('data.params.returnShown', { rate: fmtNum(stored ? stored.value : DEFAULT_PCT, 1) })}</p>
+      <p className="note note--help">{t('data.params.returnMeaning', { rate: fmtNum(DEFAULT_PCT, 0) })}</p>
+      {!readOnly && <button type="button" className="link-button" aria-label={`${t('data.general.ownFigure')}: ${t('data.params.returnInput')}`} onClick={() => setEditing(true)}>{t('data.general.ownFigure')}</button>}
+    </div>
+  )
   return (
     <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.returnInput')}>
       <fieldset className="general-fieldset" disabled={pending}>
@@ -53,10 +65,10 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
           </Field>
         </div>
         <p className="note note--help">{t('data.params.returnMeaning', { rate: fmtNum(DEFAULT_PCT, 0) })}</p>
-        {changed && <div className="general-actions">
-          <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>
-          <button type="submit" className="btn btn--primary" disabled={!valid}>{t('data.common.save')}</button>
-        </div>}
+        <div className="general-actions">
+          <button type="button" className="btn btn--ghost" onClick={close}>{t('common.cancel')}</button>
+          <button type="submit" className="btn btn--primary" disabled={!valid || !changed}>{t('data.common.save')}</button>
+        </div>
       </fieldset>
     </form>
   )

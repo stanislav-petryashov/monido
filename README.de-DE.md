@@ -92,7 +92,7 @@ Funktionen der anderen Produkte mit Stand November 2026, von deren eigenen Websi
 
 ## Datenschutz und KI
 
-Ihre Daten bleiben in der SQLite-Datenbank auf Ihrem Server. Der Server selbst sendet nur eine Anfrage nach Wechselkursen (an Frankfurter oder an Ihre eigene Instanz) und einmal am Tag den Image-Namen, um nach Updates zu suchen (`UPDATE_CHECK=off` schaltet das ab); Telegram wird nur kontaktiert, wenn Sie es einschalten. Der Kern enthält keine KI: Der Claude-Berater ist aus, bis Sie Ihr eigenes Claude-Konto verbinden, und dann gehen Ihr Gespräch und die Zahlen, die Claude abfragt, über dieses Konto an Anthropic, nie über die App.
+Ihre Daten bleiben in der SQLite-Datenbank auf Ihrem Server. Der Server selbst sendet nur eine Anfrage nach Wechselkursen (an Frankfurter oder an Ihre eigene Instanz), einmal im Monat eine Anfrage nach der offiziellen Inflation des Landes Ihrer Währung (an die Weltbank) und einmal am Tag den Image-Namen, um nach Updates zu suchen (`UPDATE_CHECK=off` schaltet das ab); Telegram wird nur kontaktiert, wenn Sie es einschalten. Der Kern enthält keine KI: Der Claude-Berater ist aus, bis Sie Ihr eigenes Claude-Konto verbinden, und dann gehen Ihr Gespräch und die Zahlen, die Claude abfragt, über dieses Konto an Anthropic, nie über die App.
 
 ## Projektstatus
 

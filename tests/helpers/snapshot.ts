@@ -106,7 +106,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     },
     parameters: { inflation_rate: 3.1 },
     // inflation in the snapshot's own currency: its net worths are the capital's now and a year ago
-    inflation: { ratePct: 3.1, currency: 'USD', netWorthNow: 136673, netWorthYearAgo: 127500 },
+    inflation: { ratePct: 3.1, currency: 'USD', year: null, netWorthNow: 136673, netWorthYearAgo: 127500 },
     trackFlows: true,
     warnings: [{ code: 'fx_fallback', ref: 'RUB 2031-07-01', params: { currency: 'RUB', date: '2031-07-01', used: '2031-06-30' } }],
     capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],

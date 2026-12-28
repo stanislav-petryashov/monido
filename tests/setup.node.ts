@@ -1,5 +1,6 @@
 import { beforeEach, vi } from 'vitest'
 import { forgetFxMemory } from '../src/server/fx'
+import { forgetInflationFailure } from '../src/server/inflation'
 
 // the node project only (vitest.config.ts), after tests/setup.ts.
 // scrypt at the production cost (N = 2^16, p = 2) is ~200 ms a call and the server tests hash hundreds of passwords: here
@@ -18,5 +19,5 @@ vi.mock('node:crypto', async importOriginal => {
   return { ...crypto, default: { ...crypto, scrypt, scryptSync }, scrypt, scryptSync }
 })
 
-// fx.ts remembers a failed download for 5 minutes: one test's offline fetch would hold back the next test's downloads
-beforeEach(forgetFxMemory)
+// fx.ts and inflation.ts remember a failed download for a while: one test's offline fetch would hold back the next test's downloads
+beforeEach(() => { forgetFxMemory(); forgetInflationFailure() })

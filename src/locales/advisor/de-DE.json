@@ -116,10 +116,7 @@
         "text": "Claude ist ein KI-Assistent. Sehen Sie sich die fertige Frage an, kopieren Sie sie und fügen Sie sie in Ihren Chat mit Claude ein. Monido selbst sendet nichts. Die Frage enthält die echten Beträge, auch wenn sie auf dem Bildschirm ausgeblendet sind.",
         "preview": "Frage ansehen"
       },
-      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden.",
-      "inSettings": {
-        "text": "Claude kann die Zahlen der Familie selbst lesen und in Ihrem Chat antworten. Die Verbindung richten Sie unter <settings>Einstellungen → Claude verbinden</settings> ein."
-      }
+      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden."
     }
   }
 }

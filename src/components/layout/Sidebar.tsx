@@ -27,8 +27,8 @@ const PRODUCT_NAME = 'Monido'
 
 
 /**
- * The side menu. Always visible above 1200px, where it can shrink to icons (compact); below that a slide-out panel (open);
- * on a phone the panel is the More sheet: the same tiles three across, Settings among them.
+ * The side menu. Always visible except on a phone; its button shrinks it to icons (compact), which is how it starts below
+ * 1024px. On a phone it is the More sheet (open): the same tiles three across, Settings among them.
  */
 export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
   const { t } = useTranslation()

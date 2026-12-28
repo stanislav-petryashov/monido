@@ -147,22 +147,20 @@ export function HistorySample({ window }: Pick<ComponentProps<typeof WindowChart
 export function NavigationSample() {
   const { t } = useTranslation()
   const phone = useMedia(PHONE)
-  const drawer = useMedia('(max-width: 1199px)')
   const [open, setOpen] = useState(false)
   const [path, setPath] = useState('/')
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  // as AppShell: the drawer closes when the preview widens to desktop, and closing it hands the focus back to its opener
-  const opener = useRef<{ button: HTMLButtonElement | null; path: string } | null>(null)
-  useEffect(() => onMediaChange('(min-width: 1200px)', wide => { if (wide) setOpen(false) }), [])
+  // as AppShell: the sheet closes when the preview widens past a phone, and closing it hands the focus back to its opener
+  const opener = useRef<{ button: HTMLButtonElement; path: string } | null>(null)
+  useEffect(() => onMediaChange(PHONE, matches => { if (!matches) setOpen(false) }), [])
   useEffect(() => {
     if (open) return
     const from = opener.current
     opener.current = null
     if (!from || from.path !== path) return
-    const target = from.button?.isConnected ? from.button : menuButtonRef.current
+    const target = from.button.isConnected ? from.button : document.getElementById('page-title')
     target?.focus()
   }, [open, path])
-  const openFrom = (button: HTMLButtonElement | null) => { opener.current = { button, path }; setOpen(true) }
+  const openFrom = (button: HTMLButtonElement) => { opener.current = { button, path }; setOpen(true) }
   const routes = routesFor({ demo: false })
   const route = routes.find(r => r.path === path)
   return <div className="shell" onClickCapture={event => {
@@ -173,12 +171,11 @@ export function NavigationSample() {
     setPath(link.pathname)
     setOpen(false)
   }}>
-    <Sidebar path={path} routes={routes} open={drawer && open} onClose={() => setOpen(false)} />
-    <div className="shell__main" inert={drawer && open}>
+    <Sidebar path={path} routes={routes} open={open} onClose={() => setOpen(false)} />
+    <div className="shell__main" inert={open}>
       <div className={path === '/' ? 'shell__content shell__content--overview' : 'shell__content'}>
         {route && <TitleRow title={t(route.title)} subtitle={<Freshness />}
-          actions={route.section === 'dashboard' ? <CurrencySwitch /> : undefined}
-          drawerOpen={drawer && open} onMenu={() => openFrom(menuButtonRef.current)} menuButtonRef={menuButtonRef} />}
+          actions={route.section === 'dashboard' ? <CurrencySwitch /> : undefined} />}
       </div>
       {phone && <BottomBar path={path} routes={routes} moreOpen={open} onMore={openFrom} />}
     </div>

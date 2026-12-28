@@ -17,7 +17,7 @@ describe('buildMetricPrompt', () => {
   })
 
   it('gives the real-growth net worths in the inflation currency, so they reproduce the value', () => {
-    const inflation = { ratePct: 8, currency: 'RUB', netWorthNow: 1_100_000, netWorthYearAgo: 1_000_000 }
+    const inflation = { ratePct: 8, currency: 'RUB', year: null, netWorthNow: 1_100_000, netWorthYearAgo: 1_000_000 }
     const s = makeSnapshot({ inflation })
     const real = buildMetricPrompt(s, 'real_growth_yoy', usd)
     expect(real).toContain('- Net worth now: ₽1,100,000')

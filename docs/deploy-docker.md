@@ -153,6 +153,8 @@ Without `user: "0:0"` the PUID/PGID are not used (the log says so when they diff
 
 The server downloads the exchange rates of the project's currencies from the public [Frankfurter](https://frankfurter.dev) API (`https://api.frankfurter.dev`, no key) and keeps them in the database, so the container needs outbound HTTPS. To keep these requests in your own network, run a Frankfurter container and set `FX_API_URL` to its address (for example `FX_API_URL=http://frankfurter:8080` on the same Docker network). Without access to the API the dashboard uses the rates already stored and warns about the dates it had to borrow a rate for.
 
+Once a month, unless the family entered its own inflation figure, the server also asks the [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG) (`https://api.worldbank.org`, no key) for the official yearly inflation of the family currency's country. The request carries the country code only. If it fails, everything else works and the server tries again later.
+
 ## Telegram reminders
 
 Create a bot with `@BotFather`, paste the token in Settings → Family and access ("Telegram bot"; or set `TELEGRAM_BOT_TOKEN` in `.env`), and link a chat in "Settings → Telegram reminders". The same token runs the sign-in bot ([Configuration](configuration.md#the-bot)); use it in one place only. The hour is checked once an hour, on the hour, in the time zone from the settings.

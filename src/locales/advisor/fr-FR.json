@@ -117,10 +117,7 @@
         "text": "Claude est un assistant IA. Relisez la question toute prête, copiez-la et collez-la dans votre conversation avec Claude. Monido lui-même n’envoie rien. La question contient les montants réels, même s’ils sont masqués à l’écran.",
         "preview": "Prévisualiser la question"
       },
-      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter.",
-      "inSettings": {
-        "text": "Claude peut lire lui-même les chiffres de la famille et répondre dans votre conversation. La connexion se fait dans <settings>Paramètres → Connecter Claude</settings>."
-      }
+      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter."
     }
   }
 }

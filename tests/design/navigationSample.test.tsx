@@ -3,7 +3,7 @@ import { DesignProviders } from '../../design/providers'
 import { NavigationSample } from '../../design/samples'
 import { designClient } from '../../design/setup'
 
-/** A window whose width the test sets: below 1200 the menu is a drawer, at 1200 and above a sidebar */
+/** A window whose width the test sets: up to 640 the menu is a sheet, above it a sidebar */
 function windowOfWidth(initial: number) {
   let width = initial
   const listeners = new Map<string, Set<(e: { matches: boolean }) => void>>()
@@ -22,13 +22,13 @@ function windowOfWidth(initial: number) {
   })
 }
 
-const menu = () => screen.getByRole('button', { name: 'Open menu' })
+const menu = () => screen.getByRole('button', { name: 'More' })
 
 describe('the navigation sample of the catalog', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('closing the drawer with Escape gives the focus back to the button that opened it', () => {
-    windowOfWidth(900)
+  it('closing the sheet with Escape gives the focus back to the button that opened it', () => {
+    windowOfWidth(400)
     render(<DesignProviders client={designClient()}><NavigationSample /></DesignProviders>)
     fireEvent.click(menu())
     expect(menu()).toHaveAttribute('aria-expanded', 'true')
@@ -37,12 +37,12 @@ describe('the navigation sample of the catalog', () => {
     expect(document.activeElement).toBe(menu())
   })
 
-  it('widening the preview to desktop closes the drawer, so narrowing it again does not reopen it', () => {
-    const resize = windowOfWidth(900)
+  it('widening the preview past a phone closes the sheet, so narrowing it again does not reopen it', () => {
+    const resize = windowOfWidth(400)
     render(<DesignProviders client={designClient()}><NavigationSample /></DesignProviders>)
     fireEvent.click(menu())
-    resize(1300)
     resize(900)
+    resize(400)
     expect(menu()).toHaveAttribute('aria-expanded', 'false')
   })
 })

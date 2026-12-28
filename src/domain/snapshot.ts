@@ -65,7 +65,7 @@ export function requiredRateCurrencies(rows: FinanceRows): string[] {
 const rounded = (v: number | null) => (v === null ? null : round2(v))
 
 /**
- * The inflation real growth is measured against — no default: both the rate and its currency must be set. Inflation
+ * The inflation real growth is measured against: the family's own figure, else the official one the server filled in. Inflation
  * belongs to the currency the family spends in, so the two net worths real growth compares are taken in that currency
  * (each at its own month-end rate), whatever the snapshot's base; they are null without a latest or a year-ago point,
  * without a rate of the inflation currency on that date, or when that month's capital is partial (`known`).
@@ -76,11 +76,12 @@ function inflationOf(
 ): Inflation | null {
   const ratePct = rows.parameters.inflation_rate
   const currency = rows.inflationCurrency
+  const year = rows.inflationYear ?? null
   if (ratePct === undefined || !currency) return null
-  if (!latest || !yearAgo) return { ratePct, currency, netWorthNow: null, netWorthYearAgo: null }
+  if (!latest || !yearAgo) return { ratePct, currency, year, netWorthNow: null, netWorthYearAgo: null }
   const netWorthIn = (c: CapitalSnapshot) =>
     !known(monthOf(c.date)) || convert(1, 'USD', currency, rateAt(c.date)) === null ? null : capitalAt(rows, monthOf(c.date), rateAt, currency, schedules).netWorth
-  return { ratePct, currency, netWorthNow: netWorthIn(latest), netWorthYearAgo: netWorthIn(yearAgo) }
+  return { ratePct, currency, year, netWorthNow: netWorthIn(latest), netWorthYearAgo: netWorthIn(yearAgo) }
 }
 
 /**

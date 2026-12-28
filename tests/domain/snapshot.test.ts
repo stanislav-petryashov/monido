@@ -335,7 +335,7 @@ describe('inflation', () => {
     const data = rows({ assets, parameters: { inflation_rate: 8 }, inflationCurrency: 'RUB' })
     for (const base of ['USD', 'RUB']) {
       const s = build(data, base, falling)
-      expect(s.inflation).toEqual({ ratePct: 8, currency: 'RUB', netWorthNow: 1_100_000, netWorthYearAgo: 1_000_000 })
+      expect(s.inflation).toEqual({ ratePct: 8, currency: 'RUB', year: null, netWorthNow: 1_100_000, netWorthYearAgo: 1_000_000 })
       expect(s.health?.metrics.real_growth_yoy?.value, base).toBeCloseTo((1.1 / 1.08 - 1) * 100, 2)
     }
   })

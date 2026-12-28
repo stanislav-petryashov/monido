@@ -78,11 +78,9 @@ describe('the title row wraps on a phone instead of truncating', () => {
       expect(css).not.toMatch(/\.shell__content--[\w-]+ \.title-row/)
     }
   })
-  it('the hamburger shows only between the phone (bottom bar) and the wide screen (sidebar)', () => {
-    expect(rule(shell, '.title-row__menu')).toMatch(/display:\s*none/)
-    const drawer = shell.match(/@media \(max-width: 1199px\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
-    expect(drawer).toMatch(/\.title-row__menu\s*\{[^}]*display:\s*inline-flex/)
-    expect(phoneCss).toMatch(/\.title-row__menu\s*\{[^}]*display:\s*none/)
+  it('the menu leaves the page only on a phone: every wider window keeps it in view', () => {
+    expect(phoneCss).toMatch(/\.sidebar\s*\{[^}]*position:\s*fixed/)
+    expect(shell.match(/position:\s*fixed;\s*left:\s*0;\s*top:\s*0/g)).toHaveLength(1)
   })
   it('nothing of the top bar or the old page header is left, and the sheet is the ground', () => {
     expect(shell).not.toMatch(/\.navbar|\.page-header/)
@@ -214,8 +212,8 @@ describe('the phone sheet and the bottom bar', () => {
 })
 
 describe('compact side menu', () => {
-  const wide = shell.match(/@media \(min-width: 1200px\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
-  it('the compact rules and the toggle live only on a wide screen, so a saved choice never shrinks the phone drawer', () => {
+  const wide = shell.match(/@media \(min-width: 641px\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+  it('the compact rules and the toggle live only above a phone, so a saved choice never shrinks the phone sheet', () => {
     expect(wide).toMatch(/\.sidebar--compact\s*\{[^}]*--sidebar-w:\s*calc\(72px \+ env\(safe-area-inset-left, 0px\) \+ env\(safe-area-inset-right, 0px\)\)/)
     expect(wide).toMatch(/\.sidebar__toggle\s*\{[^}]*display:\s*inline-flex/)
     expect(shell.replace(wide, '')).not.toContain('.sidebar--compact')

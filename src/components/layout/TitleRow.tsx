@@ -1,6 +1,5 @@
-import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
-import { IconMenu2 } from '@tabler/icons-react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { Trans } from 'react-i18next'
 import { PACKAGE_URL } from '../../lib/imageRepo'
 import { consumePageFocus } from '../../lib/pageFocus'
 import { isDistorting } from '../../lib/snapshotSelectors'
@@ -18,20 +17,15 @@ interface TitleRowProps {
   primary?: ReactNode
   /** The dashboard's currency pills */
   actions?: ReactNode
-  drawerOpen: boolean
-  onMenu: () => void
-  menuButtonRef: RefObject<HTMLButtonElement | null>
 }
 
 const UPDATE_COMMAND = 'docker compose pull && docker compose up -d'
 
 /**
- * The row at the top of every page, in place of a top bar: the hamburger (shown between 641 and 1199px, where the menu
- * is a drawer), the title (`#page-title`, the focus target on navigation) with its subtitle, and at the end the demo
+ * The row at the top of every page, in place of a top bar: the title (`#page-title`, the focus target on navigation) with its subtitle, and at the end the demo
  * pill, the notices, the privacy eye, the screen's primary action and the currency pills. Nothing pins.
  */
-export function TitleRow({ title, subtitle, primary, actions, drawerOpen, onMenu, menuButtonRef }: TitleRowProps) {
-  const { t } = useTranslation()
+export function TitleRow({ title, subtitle, primary, actions }: TitleRowProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (titleRef.current) consumePageFocus(titleRef.current) }, [])
   const warnings = useWarnings()
@@ -50,9 +44,6 @@ export function TitleRow({ title, subtitle, primary, actions, drawerOpen, onMenu
     : []
   return (
     <div className="title-row">
-      <button ref={menuButtonRef} type="button" className="icon-btn title-row__menu" aria-label={t('nav.openMenu')} aria-expanded={drawerOpen} aria-controls="app-sidebar" onClick={onMenu}>
-        <IconMenu2 size={22} stroke={1.75} aria-hidden="true" />
-      </button>
       <h1 ref={titleRef} id="page-title" className="title-row__title" tabIndex={-1}>{title}</h1>
       <div className="title-row__tools">
         <DemoPill />

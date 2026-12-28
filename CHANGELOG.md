@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Inflation fills itself in: the server takes the official yearly figure for the country of the family currency from the World Bank and checks for a newer one once a month. A figure you entered yourself stays, and "Use the official figure" goes back. The server makes one more outgoing request for it, to `api.worldbank.org`.
+
+### Changed
+
+- "Settings → General" shows inflation and savings growth as two plain figures instead of folding them under "For calculations".
+- The side menu no longer disappears in a window under 1200px: from 1024px it stays open, below that it is a strip of icons, and the button beside the logo switches between the two for good.
+- The Advisor page no longer repeats "Connect Claude"; it is in Settings only.
+
+### Fixed
+
+- "Income and expenses" with a single month no longer tints the whole chart violet.
+
 ## [2.0.0] - 2026-12-28
 
 A major version because Claude's connector lost the six tools of family voting (see Removed). Updating is the usual one: the database is not changed and nothing needs to be set up.

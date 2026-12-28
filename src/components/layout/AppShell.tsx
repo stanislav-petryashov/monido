@@ -40,9 +40,8 @@ export function AppShell() {
   const redirect = redirectFor(path + window.location.search + window.location.hash, routes)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [recordActionSlot, setRecordActionSlot] = useState<HTMLDivElement | null>(null)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
   /** Who opened the menu and from which page: closing it hands the focus back, unless a link in it led to another page */
-  const drawerOpener = useRef<{ button: HTMLButtonElement | null; path: string } | null>(null)
+  const drawerOpener = useRef<{ button: HTMLButtonElement; path: string } | null>(null)
   const phone = useMedia(PHONE)
   const shownPath = useRef<string | null>(null)
 
@@ -61,13 +60,9 @@ export function AppShell() {
     requestPageFocus()
   }, [route, t])
 
-  // The slide-out panel is for narrow screens only: close it when the window widens.
-  useEffect(() => onMediaChange('(min-width: 1200px)', wide => { if (wide) setDrawerOpen(false) }), [])
+  // The sheet is the phone's only: close it when the window widens.
+  useEffect(() => onMediaChange(PHONE, matches => { if (!matches) setDrawerOpen(false) }), [])
 
-  const openDrawer = useCallback(() => {
-    drawerOpener.current = { button: menuButtonRef.current, path }
-    setDrawerOpen(true)
-  }, [path])
   const openDrawerFrom = useCallback((button: HTMLButtonElement) => {
     drawerOpener.current = { button, path }
     setDrawerOpen(true)
@@ -81,7 +76,7 @@ export function AppShell() {
     // a link in the menu: the new page takes the focus, so that it is announced
     if (!opener || opener.path !== path) return
     // the bottom bar is gone if the window grew while the menu was open
-    const target = opener.button?.isConnected ? opener.button : menuButtonRef.current
+    const target = opener.button.isConnected ? opener.button : document.getElementById('page-title')
     target?.focus()
   }, [drawerOpen, path])
 
@@ -99,15 +94,12 @@ export function AppShell() {
       {/* inert: while the panel is open, the page behind it is unreachable by keyboard and screen reader */}
       <div className="shell__main" inert={drawerOpen}>
         <main className={settingsArea ? 'shell__content shell__content--general' : path === '/' ? 'shell__content shell__content--overview' : path === '/assets' ? 'shell__content shell__content--assets' : path === '/accounts' ? 'shell__content shell__content--accounts' : path === '/real-estate' ? 'shell__content shell__content--real-estate' : path === '/available-money' ? 'shell__content shell__content--available-money' : path === '/loans' ? 'shell__content shell__content--loans' : (path === '/advisor' || path === '/advisor/ask') ? 'shell__content shell__content--advisor' : path === '/health' ? 'shell__content shell__content--health' : path === '/goals' ? 'shell__content shell__content--goals' : path === '/cashflow/categories' ? 'shell__content shell__content--categories' : path === '/cashflow' ? 'shell__content shell__content--cashflow' : 'shell__content'}>
-          {/* outside the route branch, the Suspense and the boundary: the hamburger and the title are there while a page loads or fails */}
+          {/* outside the route branch, the Suspense and the boundary: the title is there while a page loads or fails */}
           <TitleRow
             title={title}
             subtitle={(path === '/close' || settingsArea || route.noAmounts || route.subtitle === null) ? undefined : route.subtitle ? createElement(route.subtitle) : <Freshness dataOnly={path === '/'} />}
             primary={actionInTitle ? <div ref={setRecordActionSlot} className="page-action-slot" /> : route.primary ? createElement(route.primary) : null}
             actions={route.section === 'dashboard' && !route.noAmounts ? <CurrencySwitch /> : null}
-            drawerOpen={drawerOpen}
-            onMenu={openDrawer}
-            menuButtonRef={menuButtonRef}
           />
           <ErrorBoundary key={path}>
             {route.section === 'dashboard' ? (

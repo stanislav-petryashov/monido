@@ -194,7 +194,7 @@
       }
     },
     "params": {
-      "inflationShown": "Inflation for calculations: {{rate}} % a year, in {{currency}}",
+      "inflationShown": "Inflation: {{rate}}% a year, {{currency}}",
       "inflationSaved": "Inflation saved",
       "backupSaved": "Database copy saved",
       "backupFailed": "Could not make a database copy",
@@ -264,7 +264,7 @@
       "restoreWarning": "Data will be replaced. We will keep a copy of the current database first. Sign-in details stay the same.",
       "dateFormat": "Date format",
       "currencySearchShort": "Code or name",
-      "returnMeaning": "Used in the forecast of the “Financial independence” goal. Left empty, we take {{rate}}%.",
+      "returnMeaning": "Used in the forecast of the “Financial independence” goal. Unless you set your own, we take {{rate}}%.",
       "returnInput": "Savings growth, % a year",
       "returnShown": "Savings growth: {{rate}}% a year",
       "returnInvalid": "From 0 to {{max}}%",
@@ -750,15 +750,15 @@
       "accountCurrencies": "Account currencies",
       "addCurrency": "Add a currency",
       "trackOff": "Close months with balances only. Previously entered income and expenses are kept.",
-      "calculations": "For calculations",
-      "calculationsNow": "inflation {{inflation}}, savings growth {{growth}}",
-      "inflationUnset": "not set",
       "inflationMeaning": "How much dearer life gets in a year.",
       "otherCurrency": "Another currency",
-      "imf": "Inflation by country (IMF)",
-      "inflationMissing": "Real capital growth is not calculated.",
+      "inflationMissing": "Monido will try again by itself. You can also set your own figure.",
       "forTotals": "main",
-      "inflationMissingTitle": "Inflation is not set"
+      "inflationMissingTitle": "The official inflation figure is not available",
+      "figuresTitle": "Inflation and savings growth",
+      "ownFigure": "Set my own figure",
+      "officialFigure": "Use the official figure",
+      "inflationOfficial": "The official figure for {{year}} from the World Bank. It updates by itself."
     },
     "history": {
       "title": "Import history",
