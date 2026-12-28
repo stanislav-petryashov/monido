@@ -2,7 +2,7 @@
 // a closed month) and the one baseline the page compares with: "usual" — the median month of the last six closed months
 // before the period. The 3-month averages elsewhere (avg3m, historicalBudget, the cushion) are not this page's.
 import type { SpendingRecords } from './api'
-import { flowsByMember, ratelessRow, savingsRate, trend } from './cashflow'
+import { flowsByMember, monthTotals, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'
 import { round2 } from './fx'
 import type { CategorisedMonth } from './spending'
@@ -129,6 +129,33 @@ export function categoryUsual(data: CategorisedMonth[], months: string[]): Categ
   return { rows, unallocated: known(m => m.unallocatedBase), total: known(m => m.totalBase), months: have.map(m => m.month), usualMonths: prior.length }
 }
 
+const KINDS: readonly CategoryKind[] = ['mandatory', 'loan_payment', 'optional']
+
+/** A kind of expense with its categories, or what no category holds */
+export interface ExpenseGroup {
+  kind: CategoryKind | 'unallocated'
+  /** null — a line of it has no rate */
+  amount: number | null
+  /** Percent of the expenses; null while any amount of the card is unknown */
+  share: number | null
+  /** Largest first; `bar` — percent of the largest category of all kinds, 0 while an amount is unknown */
+  rows: (CategoryRow & { bar: number })[]
+}
+
+/** The period's expenses by kind, then the unallocated remainder when half a unit or more of it is left (or it is unknown) */
+export function expenseGroups({ rows, unallocated, total }: CategoryPeriod): ExpenseGroup[] {
+  const known = unallocated !== null && rows.every(r => r.value !== null) && total !== null && total > 0
+  const largest = Math.max(0, ...rows.map(r => r.value ?? 0))
+  const share = (v: number | null) => (known && v !== null ? (v / total) * 100 : null)
+  const groups = KINDS.flatMap((kind): ExpenseGroup[] => {
+    const own = rows.filter(r => r.kind === kind)
+    if (!own.length) return []
+    const amount = own.some(r => r.value === null) ? null : round2(own.reduce((n, r) => n + r.value!, 0))
+    return [{ kind, amount, share: share(amount), rows: own.map(r => ({ ...r, bar: known && largest > 0 ? Math.max(0, r.value! / largest) * 100 : 0 })) }]
+  })
+  return unallocated !== null && Math.round(unallocated) <= 0 ? groups : [...groups, { kind: 'unallocated', amount: unallocated, share: share(unallocated), rows: [] }]
+}
+
 /** One category month by month since categories began (0 in a month with data but no line) and its largest month */
 export function categorySeries(source: CategorisedMonth[], id: number): { months: { month: string; value: number | null }[]; top: { month: string; value: number } | null } {
   // a line without a rate: that month's amount is unknown (null), not 0
@@ -228,14 +255,12 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
 }
 
 /**
- * What the last closed month leaves without a category, expenses and income; an amount is null when it is unknown (a line
- * without a rate). Null — all of it is split (or no month)
+ * What a closed month (the last one by default) leaves without a category, expenses and income; an amount is null when it
+ * is unknown (a line without a rate). Null — all of it is split (or no month)
  */
-export function unsplitTotals(s: FinanceSnapshot): { month: string; expense: number | null; income: number | null } | null {
-  // which month: the closed one; its totals are null when a row has no rate
-  const month = s.asOf.closedMonth
-  const flow = s.cashflow.closedMonth
+export function unsplitTotals(s: FinanceSnapshot, month = s.asOf.closedMonth): { month: string; expense: number | null; income: number | null } | null {
   if (!month || !s.trackFlows) return null
+  const flow = month === s.asOf.closedMonth ? s.cashflow.closedMonth : monthTotals(s.cashflow.rows, month)
   // a month with no line at all is not in the categorised months: all of it is without a category, but the loan payments
   const loans = s.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
   const left = (source: CategorisedMonth[], total: number | null) => {
@@ -248,10 +273,6 @@ export function unsplitTotals(s: FinanceSnapshot): { month: string; expense: num
   const open = (v: number | null) => v === null || Math.round(v) > 0
   return open(expense) || open(income) ? { month, expense, income } : null
 }
-
-/** How many accounts of `month` leave part of their expenses without a category */
-export const unsplitAccounts = (accounts: SpendingRecords['accounts'], month: string) =>
-  accounts.filter(a => a.month === month && !a.orphaned && (a.totals?.expense ?? 0) - a.allocated.expense > 0.005).length
 
 /** The first month with category lines of a direction; null — none */
 export const categoriesSince = (source: CategorisedMonth[]): string | null => source[0]?.month ?? null

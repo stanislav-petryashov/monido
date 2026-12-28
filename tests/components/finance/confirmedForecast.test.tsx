@@ -25,7 +25,7 @@ it('imports only on click, retains other assumptions and explains the imported s
   expect(starting).toHaveValue('850')
   expect(screen.getByLabelText(`${t('financialQuestions.forecast.reserve')} (USD)`)).toHaveValue('200')
   expect(screen.getByLabelText(`${t('financialQuestions.forecast.income')} (USD)`)).toHaveValue('777')
-  expect(screen.getByRole('status')).toHaveTextContent('2031-06-30')
+  expect(screen.getByRole('status')).toHaveTextContent('06/30/2031')
   fireEvent.change(starting, { target: { value: '800' } })
   expect(starting).toHaveValue('800')
   expect(screen.getByRole('status')).toHaveTextContent('editable')

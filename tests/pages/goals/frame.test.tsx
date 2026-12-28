@@ -36,11 +36,52 @@ describe('the finding and the list', () => {
   it('a single goal without a rate is not called late, and its head keeps the share saved', () => {
     const only = goalsSnapshot({ goals: [{ ...DEMO_GOALS[0], currency: 'EUR', target: 1000, current: 250 }] })
     const snapshot = { ...only, goals: { ...only.goals, plan: { ...only.goals.plan, allocations: [] } } }
-    const { unmount } = renderWithSnapshot(<GoalsFinding />, snapshot)
-    expect(document.body).toHaveTextContent("A goal in EUR needs the currency's rate: without it the goal is not in the plan.")
-    unmount()
     renderWithSnapshot(<Goals />, snapshot)
+    expect(head()).toHaveTextContent("A goal in EUR needs the currency's rate: without it the goal is not in the plan.")
     expect(head()).toHaveTextContent('25%')
+  })
+
+  describe('a single goal: its lateness and shortfall are said on the goal only', () => {
+    const only = (goal: Partial<(typeof DEMO_GOALS)[number]> = {}) => goalsSnapshot({ goals: [{ ...DEMO_GOALS[0], ...goal }] })
+
+    it('late', () => {
+      const snapshot = only({ target: 40000, current: 0 })
+      const { container, unmount } = renderWithSnapshot(<GoalsFinding />, snapshot)
+      expect(container).toBeEmptyDOMElement()
+      unmount()
+      renderWithSnapshot(<Goals />, snapshot)
+      expect(document.querySelector('.gl-row__st')).toBeNull()
+      expect(list()).not.toHaveTextContent('short')
+      expect(head()).not.toHaveTextContent('in the queue')
+      expect(kpis()[2]).toMatch(/^Saving a month\$2,141\$[\d,]+ short$/)
+      expect(kpis()[3]).toMatch(/after the deadline$/)
+      expect(document.querySelector('.gl-shares')).toBeNull()
+      expect(document.body).not.toHaveTextContent('8% a year')
+    })
+
+    it('on time', () => {
+      renderWithSnapshot(<Goals />, only({ target: 40000, current: 32000 }))
+      expect(list()).toHaveTextContent('to spare')
+      expect(kpis()[3]).toMatch(/on time$/)
+      expect(kpis()[2]).toMatch(/^Saving a month\$[\d,]+until /)
+      expect(head().querySelector('.gl-verdict')).toHaveTextContent(/^It gets all it needs and makes /)
+    })
+  })
+
+  it('the source line names the money on the bank accounts, when every balance of them is known', () => {
+    const s = goalsSnapshot()
+    const known = { ...s, capital: { ...s.capital!, liquid: 7300 }, capitalCoverage: [{ month: s.capital!.date.slice(0, 7), capitalKnown: true, liquidKnown: true }] } as typeof s
+    const { unmount } = renderWithSnapshot(<Goals />, known)
+    expect(head()).toHaveTextContent('The saved amount is entered by hand. The bank accounts hold $7,300 now.')
+    unmount()
+    renderWithSnapshot(<Goals />, { ...known, capitalCoverage: known.capitalCoverage.map(c => ({ ...c, liquidKnown: false })) })
+    expect(head()).not.toHaveTextContent('The bank accounts hold')
+  })
+
+  it('one month of history is named, not averaged', () => {
+    const s = goalsSnapshot()
+    renderWithSnapshot(<Goals />, { ...s, cashflow: { ...s.cashflow, rows: s.cashflow.rows.filter(r => r.month === '2026-09') } })
+    expect(list()).toHaveTextContent('$2,141for September 2026')
   })
 
   it('in Russian, as the mock-up', async () => {
@@ -90,12 +131,12 @@ describe('the chosen goal', () => {
   it('the KPIs and the verdict with the way out', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(kpis()).toEqual([
-      'Saved$32,000of $63,000 (50.8%)',
+      'Saved$32,000of $63,000',
       'Needed a month$2,385$31,000 left over 1 year 1 mo',
       'Saved for it now$1,207from June 2027: $2,141',
       'ReachedMay 20285 mo after the deadline',
     ])
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('On the plan it holds $54,230 by December 2027, $8,770 short. To make it, save $2,816 a month, $675 more, or move the deadline to May 2028.')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('On the plan it holds $54,230 by December 2027, $8,770 short. To make it, save $2,816 a month or move the deadline to May 2028.')
   })
 
   it('a year of history: the list names the year and the last three months’ average', () => {
@@ -115,7 +156,7 @@ describe('the chosen goal', () => {
     window.history.replaceState(null, '', '/goals?goal=fire')
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(kpis()).toEqual([
-      'Saved$205,000of $2,000,000 (10.3%)',
+      'Saved$205,000of $2,000,000',
       'Saved for it now$0from May 2028: $1,934, then $2,141',
       'Forecast (8% growth a year)May 20465 years 5 mo after the deadline',
     ])
@@ -126,7 +167,7 @@ describe('the chosen goal', () => {
   it('runs the plan on the snapshot\'s day, not the browser\'s: a new month on the clock moves nothing', () => {
     vi.setSystemTime(new Date('2026-12-02T09:00:00Z'))
     renderWithSnapshot(<Goals />, goalsSnapshot())
-    expect(head().querySelector('.gl-verdict')).toHaveTextContent('save $2,816 a month, $675 more')
+    expect(head().querySelector('.gl-verdict')).toHaveTextContent('save $2,816 a month or')
     expect(kpis()[2]).toBe('Saved for it now$1,207from June 2027: $2,141')
   })
 
@@ -145,7 +186,7 @@ describe('tracking off, no goals, viewers, privacy', () => {
     expect([...container.querySelectorAll('.gl-row__st')].every(n => n.textContent === 'on time or not: no data')).toBe(true)
     // no goal is off track while it is unknown: the first one opens
     expect(kpis()).toEqual([
-      'Saved$3,400of $9,000 (37.8%)',
+      'Saved$3,400of $9,000',
       'Needed a month$933$5,600 left over 6 mo',
       'Saved for it now—savings unknown',
       'Reached—needs income and expenses',

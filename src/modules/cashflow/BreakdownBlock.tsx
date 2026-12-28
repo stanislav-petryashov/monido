@@ -9,12 +9,12 @@ import { useQuery } from '@tanstack/react-query'
 import { accountKey } from '../../domain/accounts'
 import { monthTotals } from '../../domain/cashflow'
 import type { SpendingRecords } from '../../domain/api'
-import { MONTH_RE } from '../../domain/dates'
 import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
 import { allocationSummary } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
-import { fmtInMonth, fmtMonth, fmtPct } from '../../lib/formatters'
+import { setQueryParams } from '../../lib/queryAddress'
+import { fmtInMonth, fmtMonth } from '../../lib/formatters'
 import { useConfirm } from '../../lib/notifyState'
 import { useMoney } from '../../lib/privacy'
 import { useSnapshot } from '../../lib/useFinanceData'
@@ -25,7 +25,8 @@ import { useLoadFailedToast, monthCloseQuery } from '../../pages/admin/adminQuer
 import { RowMenu } from '../../pages/admin/ui/RowMenu'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { MonthOverview } from './MonthOverview'
-import { monthCoverage, type MonthCoverage } from './monthCoverage'
+import type { MonthCoverage } from './monthCoverage'
+import { useBreakdownMonth } from './useBreakdownMonth'
 import { AllocationEditor, type AllocationItem } from './AllocationEditor'
 import { SourceDialog, type Source, type SourceItem } from './SourceDialog'
 import { SPENDING_BASE, useSpendingLists, useSpendingWrite } from './spendingWrites'
@@ -37,6 +38,12 @@ const INCOME: CategoryDirection = 'income'
 const EXPENSE: CategoryDirection = 'expense'
 /** An account with nothing to split this month: every total zero and no line */
 const still = (a: Account) => !a.orphaned && !a.items.length && !!a.totals && Object.values(a.totals).every(v => v === 0)
+
+/** Both directions of an account are split in full: its lines can only be changed */
+const allSplit = (a: Account) => a.items.length > 0 && [INCOME, EXPENSE].every(direction => {
+  const { over, rest } = allocationSummary(a.allocated, a.totals, direction)
+  return !over.length && rest !== null && Math.round(rest) === 0
+})
 
 const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} (${a.member})` : a.bank)
 
@@ -53,10 +60,9 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   /** An amount of the snapshot, in its base currency */
   const fmt = (v: number) => money(v, snapshot?.baseCurrency)
   const [editing, setEditing] = useState<string | null>(null)
-  const [selectedMonth, setSelectedMonth] = useState<string | null>(() => {
-    const value = new URLSearchParams(window.location.search).get('month') ?? ''
-    return MONTH_RE.test(value) ? value : null
-  })
+  const { coverage, shown } = useBreakdownMonth(data)
+  const month = shown?.month ?? ''
+  const showMonth = (ym: string) => setQueryParams({ month: ym })
   /** The free source's window: `new` — empty (on the selected month), a source — opened on its month to edit */
   const [sourceDialog, setSourceDialog] = useState<{ edit: Source | null; month?: string } | null>(null)
 
@@ -64,11 +70,6 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   const expenseCategories = categories.filter(c => c.flow === 'expense')
   const usable = categories.some(c => c.kind !== 'loan_payment')
   const ready = lists.ready
-  const coverage = monthCoverage(data, wizard.data)
-  // the screen opens on the last closed month with something left to split (not the open one), else the last closed one
-  const closed = coverage.filter(item => item.selectable && item.status !== 'notClosed')
-  const fallbackMonth = (closed.find(item => item.status === 'unallocated') ?? closed[0] ?? coverage.find(item => item.selectable) ?? coverage[0])?.month ?? ''
-  const month = coverage.some(item => item.month === selectedMonth) ? selectedMonth! : fallbackMonth
   const hasLines = data.accounts.some(a => a.items.length > 0) || data.sources.length > 0
   const ofMonth = (source: { month: string; coveragePct: number | null; unallocatedBase: number | null }[] | undefined, ym: string) => source?.find(m => m.month === ym)
   const share = (ym: string) => ({ expense: ofMonth(snapshot?.spending?.months, ym)?.coveragePct ?? null, income: ofMonth(snapshot?.income?.months, ym)?.coveragePct ?? null })
@@ -78,12 +79,13 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   }
 
   const label = (a: Account) => `${accountName(a)}, ${fmtMonth(a.month)}`
+  const action = (a: Account) => t(allSplit(a) ? 'data.common.edit' : `${P}.breakDown`)
   const keyOf = (a: Account) => `${a.month}|${accountKey(a.bank, a.member)}`
 
   /** Open the saved month so its updated rows are visible in the timeline. */
   async function revealing(month: string, saved: Promise<boolean>): Promise<boolean> {
     const done = await saved
-    if (done) setSelectedMonth(month)
+    if (done) showMonth(month)
     return done
   }
 
@@ -115,18 +117,6 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   const actions = (<th className="td-actions"><span className="sr-only">{t('modules.cashflow.spending.actions')}</span></th>)
   const columns = canEdit ? 4 : 3
 
-  /** The month's head: what of its expenses and income the categories split, in the base currency, and what is left */
-  function head(ym: string) {
-    const expense = ofMonth(snapshot?.spending?.months, ym), income = ofMonth(snapshot?.income?.months, ym)
-    if (!expense && !income) return null
-    const parts = [
-      expense?.coveragePct != null ? t(`${P}.headExpenses`, { pct: fmtPct(expense.coveragePct) }) : null,
-      income?.coveragePct != null ? t(`${P}.headIncome`, { pct: fmtPct(income.coveragePct) }) : null,
-    ].filter(Boolean)
-    const left = [expense?.unallocatedBase, income?.unallocatedBase].filter((v): v is number => v != null && Math.round(v) > 0)
-    return <p className="month-ledger__head">{[parts.join(', '), left.length ? t(`${P}.headLeft`, { amounts: left.map(v => fmt(v)).join(', ') }) : t(`${P}.headDone`)].filter(Boolean).join('; ')}</p>
-  }
-
   function renderMonth(item: MonthCoverage) {
     const month = item.month
     const accounts = data.accounts.filter(a => a.month === month)
@@ -137,7 +127,6 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
     // null — a payment has no rate
     const loanTotal = monthTotals(loans, month)?.expense ?? null
     return <>
-      {item.status !== 'notClosed' && head(month)}
       {item.status === 'notClosed' && <p className="note month-ledger__notice">{t('data.accounts.notClosed')}{' '}<Link className="link-accent" to="/close">{t(`modules.cashflow.flows.coverage.${(wizard.data?.month ?? wizard.data?.queue?.[0]) === item.month ? 'fill' : 'close'}`)}</Link></p>}
       {(item.status === 'noRecords' || item.status === 'missingTotals') && <p className="note month-ledger__notice">{t('modules.cashflow.flows.coverage.noRecordsNote')}{' '}<Link className="link-accent" to="/accounts">{t('modules.cashflow.flows.coverage.accounts')}</Link></p>}
       {item.selectable && (
@@ -167,7 +156,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                       <td className="td-num" data-label={t(`${P}.expenses`)}>{a.orphaned ? '—' : cell(a, EXPENSE)}</td>
                       {canEdit && (
                         <td className="td-actions">
-                          {!a.orphaned && editing !== keyOf(a) && <button type="button" className="btn btn--ghost" aria-label={`${t(`${P}.breakDown`)}: ${label(a)}`} onClick={() => setEditing(keyOf(a))}>{t(`${P}.breakDown`)}</button>}
+                          {!a.orphaned && editing !== keyOf(a) && <button type="button" className={`btn btn--${allSplit(a) ? 'quiet' : 'ghost'}`} aria-label={`${action(a)}: ${label(a)}`} onClick={() => setEditing(keyOf(a))}>{action(a)}</button>}
                           {(a.orphaned || a.items.length > 0) && <RowMenu label={label(a)} items={a.orphaned
                             ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
                             : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
@@ -222,7 +211,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
   return (
     <SettingsSection title={t(`${P}.title`)} stacked>
       {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
-      {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); setSelectedMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
+      {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); showMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
       {!hasLines && data.accounts.length > 0 && <p className="empty">{t(`${P}.empty`)}</p>}
       {canEdit && ready && !usable && <p className="note">{t('modules.cashflow.spending.months.needCategories')}</p>}
 

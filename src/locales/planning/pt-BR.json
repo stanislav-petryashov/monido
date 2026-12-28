@@ -296,8 +296,6 @@
     "onTime_one": "{{onTime}} de {{count}} meta está no prazo.",
     "onTime_many": "{{onTime}} de {{count}} metas estão no prazo.",
     "onTime_other": "{{onTime}} de {{count}} metas estão no prazo.",
-    "oneOnTime": "A meta está no prazo.",
-    "oneLate": "A meta está fora do prazo.",
     "onTimeOff": "Não se sabe se as metas estão no prazo: as receitas e despesas não são registradas.",
     "onTimeNoMonths": "Dá para ver se as metas estão no prazo quando um mês com receitas e despesas for fechado."
   }

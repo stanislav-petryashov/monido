@@ -143,7 +143,8 @@
       "needOffMeta": "to make the deadlines; how much you save: no data",
       "progress": "Saved {{pct}}",
       "lack": "{{amount}} a month short: {{names}}",
-      "enough": "enough, {{amount}} to spare"
+      "enough": "enough, {{amount}} to spare",
+      "savingMetaOne": "for {{months}}"
     },
     "status": {
       "done": "reached",
@@ -173,7 +174,7 @@
     "kpi": {
       "figures": "The goal's figures",
       "saved": "Saved",
-      "savedMeta": "of {{target}} ({{pct}})",
+      "savedMeta": "of {{target}}",
       "need": "Needed a month",
       "needMeta": "{{left}} left over {{span}}",
       "needOverdue": "deadline passed: all that is left",
@@ -188,11 +189,13 @@
       "lateBy": "{{span}} after the deadline",
       "never": "not at the current savings",
       "needFlows": "needs income and expenses",
-      "forecast": "Forecast ({{rate}}% growth a year)"
+      "forecast": "Forecast ({{rate}}% growth a year)",
+      "getsOne": "Saving a month",
+      "getsShort": "{{amount}} short"
     },
     "verdict": {
-      "late": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more, or <move>move the deadline to {{reached, month}}</move>.",
-      "lateNoMove": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more.",
+      "late": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month or <move>move the deadline to {{reached, month}}</move>.",
+      "lateNoMove": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month.",
       "overdue": "The deadline ({{deadline, month}}) has passed; on the plan the goal is reached in {{reached, month}}.",
       "overdueNever": "The deadline ({{deadline, month}}) has passed; at the current savings the goal is not reached.",
       "onTrackFirst": "It gets all it needs: {{amount}} a month until {{month, month}}. It is first in the queue: its deadline is the nearest.",
@@ -245,10 +248,11 @@
       "laterValue": "from {{month, month}}: {{amount}}",
       "total": "Total",
       "spare": "{{amount}} to spare",
-      "note": "A reached goal's share passes to the next one. The independence forecast counts {{rate}}% a year; the other goals, no return.",
+      "note": "A reached goal's share passes to the next one.",
       "off": "Without income and expenses tracked, how much is saved is unknown and the goals' queue cannot be built. The goals need a month: {{list}}.",
       "offItem": "{{amount}} for {{name}}",
-      "reachedLate": "{{month}}, late"
+      "reachedLate": "{{month}}, late",
+      "noteFire": "The independence forecast counts {{rate}}% a year; the other goals, no return."
     },
     "form": {
       "editTitle": "Edit goal",
@@ -302,9 +306,8 @@
     },
     "onTime_one": "{{onTime}} of {{count}} goal is on time.",
     "onTime_other": "{{onTime}} of {{count}} goals are on time.",
-    "oneOnTime": "The goal is on time.",
-    "oneLate": "The goal is not on time.",
     "onTimeOff": "Whether the goals are on time is unknown: income and expenses are not tracked.",
-    "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed."
+    "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed.",
+    "onAccounts": "The bank accounts hold {{amount}} now."
   }
 }

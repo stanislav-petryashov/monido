@@ -44,8 +44,7 @@
       "all": "Depuis le début",
       "earlier": "Mois précédent",
       "later": "Mois suivant",
-      "notClosed": "{{month}} n’est pas encore clôturé",
-      "hint": "un mois peut aussi être choisi sur le graphique"
+      "notClosed": "{{month}} n’est pas encore clôturé"
     },
     "finding": {
       "expenseUsual": "Les dépenses sont comme d’habitude.",
@@ -90,9 +89,6 @@
       "optional": "Facultatives",
       "unallocated": "Non réparti",
       "split": "Répartir",
-      "accounts_one": "{{count}} compte",
-      "accounts_many": "{{count}} comptes",
-      "accounts_other": "{{count}} comptes",
       "usual": "d’habitude {{usual}}",
       "perMonth": "{{perMonth}}/mois",
       "perMonthUsual": "{{perMonth}}/mois, d’habitude {{usual}}",
@@ -157,13 +153,8 @@
       "linesExceed": "Pour {{month}}, le total des catégories dépasse les montants du mois : le graphique ne serait pas équilibré.",
       "linesExceedFix": "Corriger les catégories pour {{month}}",
       "empty": "{{period}} : rien n’est entré.",
-      "keptMoved": "« Gardé » sur le graphique compte {{amount}} de plus : cet argent vient de vos comptes ou de vos placements et reste à vous.",
       "who": "Revenus de qui",
-      "finding": "Sur {{income}} de revenus, vous avez gardé {{saved}} et dépensé {{spent}}.",
-      "why": "Pourquoi pas {{net}} ?",
-      "whyText": "Les revenus moins les dépenses font {{net}}. Les mensualités de crédit comptent en entier dans les dépenses, mais {{paidDown}} de ce montant ont remboursé votre dette : cet argent reste à vous, il est donc gardé, pas dépensé.",
-      "keptTotal": "Gardé",
-      "spentTotal": "Dépensé"
+      "finding": "Sur {{income}} de revenus, vous avez gardé {{saved}} et dépensé {{spent}}."
     }
   },
   "capitalChange": {

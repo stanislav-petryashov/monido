@@ -294,8 +294,6 @@
     },
     "onTime_one": "{{onTime}} von {{count}} Ziel ist rechtzeitig.",
     "onTime_other": "{{onTime}} von {{count}} Zielen sind rechtzeitig.",
-    "oneOnTime": "Das Ziel ist rechtzeitig.",
-    "oneLate": "Das Ziel ist nicht rechtzeitig.",
     "onTimeOff": "Ob die Ziele rechtzeitig sind, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist."
   }

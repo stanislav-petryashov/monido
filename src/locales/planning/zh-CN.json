@@ -292,8 +292,6 @@
       "savingMeta": "假设；你实际存的是{{months}}的平均值"
     },
     "onTime_other": "{{count}}个目标中有{{onTime}}个可按期完成。",
-    "oneOnTime": "目标可按期完成。",
-    "oneLate": "目标无法按期完成。",
     "onTimeOff": "无法得知目标能否按期完成：未跟踪收入和支出。",
     "onTimeNoMonths": "结算一个含收入和支出的月份后，就能看到目标能否按期完成。"
   }

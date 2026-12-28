@@ -130,6 +130,7 @@
 .breakdown-table th:first-child { width: 42%; }
 .admin-table.breakdown-table td { padding-block: var(--sp-2); }
 .breakdown-table .td-num { width: 26%; vertical-align: top; }
+.admin-table.breakdown-table .td-num { text-align: left; }
 .breakdown-table .td-actions { vertical-align: top; }
 
 @media (max-width: 900px) { .settings-section { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } }
@@ -394,7 +395,6 @@
 .close-entry-help { color: var(--text-2); font-size: var(--fs-sm); }
 
 /* Allocation records keep account identity above two comparable directions on small screens. */
-.breakdown-table thead th.td-num { text-align: left; }
 @media (max-width: 640px) {
   .breakdown-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-15); }
   .admin-table.breakdown-table td { width: auto; }

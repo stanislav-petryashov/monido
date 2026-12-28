@@ -5,7 +5,7 @@ import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 // the finding needs the period figures (domain/cashflowPeriod.ts) and the page's texts: loaded with them, not with the first screen
 const Finding = lazyWithChunks(() => import('../../pages/cashflow/TitleParts').then(m => ({ default: m.CashflowFinding })), 'analysis')
 const Split = lazyWithChunks(() => import('../../pages/cashflow/TitleParts').then(m => ({ default: m.SplitAction })), 'analysis')
-const Lead = lazyWithChunks(() => import('../../pages/cashflow/TitleParts').then(m => ({ default: m.CategoriesLead })), 'analysis')
+const Lead = lazyWithChunks(() => import('./CategoriesLead').then(m => ({ default: m.CategoriesLead })), 'analysis', 'records')
 
 /** The Income and expenses title row's subtitle (`RouteDef.subtitle`): the period's finding; the data month and rate while it loads */
 export function CashflowSubtitle() {

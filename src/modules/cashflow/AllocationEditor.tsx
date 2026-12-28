@@ -171,12 +171,12 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             {(free.length > 0 || missingUsual.length > 0) && (
               <div className="form-actions form-actions--start">
                 {missingUsual.length > 0 && (
-                  <button type="button" className="btn btn--primary" onClick={() => update([...lines, ...missingUsual.map(u => lineOf(u.categoryId, amountText(u.amount)))])}>
+                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, ...missingUsual.map(u => lineOf(u.categoryId, amountText(u.amount)))])}>
                     {t(`${P}.addUsual`, { lines: usualText })}
                   </button>
                 )}
                 {free.length > 0 && (
-                  <button type="button" className="btn btn--primary" onClick={() => update([...lines, lineOf(free[0].id, '')])}>
+                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, lineOf(free[0].id, '')])}>
                     {t(direction === 'income' ? `${P}.addIncome` : `${P}.addExpense`)}
                   </button>
                 )}

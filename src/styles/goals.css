@@ -44,6 +44,8 @@
 .gl-tags { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-15); margin-top: var(--sp-1); padding: 0; list-style: none; }
 .gl-tag { display: inline-flex; align-items: center; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.6; }
 
+/* a figure never wraps: its column is at least as wide as it */
+@media (min-width: 901px) { .gl-kpis--four { grid-template-columns: repeat(4, minmax(min-content, 1fr)); } }
 @media (min-width: 901px) { .gl-kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .gl-verdict { margin-top: var(--sp-2); color: var(--text-1); font-size: var(--fs-sm); max-width: 80ch; }

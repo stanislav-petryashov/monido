@@ -296,8 +296,6 @@
     "onTime_one": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTime_many": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTime_other": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
-    "oneOnTime": "L’objectif est dans les temps.",
-    "oneLate": "L’objectif n’est pas dans les temps.",
     "onTimeOff": "On ne sait pas si les objectifs sont dans les temps : les revenus et dépenses ne sont pas suivis.",
     "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé."
   }
