@@ -33,7 +33,8 @@ export async function wipeFamilyData(db: SqliteDatabase, actor: Actor, now: Date
     sqlite.exec('DELETE FROM main.oauth_tokens WHERE user_id <> 0 AND user_id NOT IN (SELECT id FROM main.users)')
     clearFamilyTables(sqlite, WIPE_KEEP, { keepCurrency: currency })
     // the wizard runs again on the empty install; the other family settings stay
-    sqlite.exec("DELETE FROM main.app_settings WHERE key = 'setup_state'")
+    // the answers about payees name people and point at the deleted categories
+    sqlite.exec("DELETE FROM main.app_settings WHERE key IN ('setup_state', 'statement_links')")
     sqlite.prepare(`${CHANGE_LOG_INSERT} VALUES (?, ?, ?, '*', 0, 'wipe', NULL, NULL, NULL)`).run(now.toISOString(), actor.name, actor.source)
   })
 }

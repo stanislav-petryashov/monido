@@ -128,7 +128,7 @@ describe('Overview', () => {
   it('offers the history import while the history is short, to someone who may edit, never in the demo', async () => {
     setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } } })
     renderPage(<Overview />, emptySnapshot())
-    expect(await screen.findByRole('link', { name: 'Import it' })).toHaveAttribute('href', '/settings/data')
+    expect(await screen.findByRole('link', { name: 'Import them' })).toHaveAttribute('href', '/settings/data')
   })
 
   describe('with one closed month', () => {

@@ -774,7 +774,7 @@
         "chartAfter": "El gráfico aparecerá después de {{month}}",
         "chartNeeds": "Para trazar una línea hacen falta dos meses cerrados. Podrás cerrar {{month}} a partir del {{day}}.",
         "chartNeedsOpen": "Para trazar una línea hacen falta dos meses cerrados. Ya puedes cerrar {{month}}.",
-        "chartImport": "¿Llevabas los saldos en una hoja de cálculo? <import>Importa tu historial</import> y el gráfico aparecerá al instante."
+        "chartImport": "¿Tienes extractos bancarios o llevabas los saldos en una hoja de cálculo? <import>Importa tu historial</import> y el gráfico aparecerá al instante."
       },
       "ledger": {
         "title": "Cuentas y deudas",
@@ -815,7 +815,7 @@
       "setupCta": "Abrir la configuración",
       "firstAccounts": "Añade tus cuentas para ver tu patrimonio neto",
       "firstAccountsCta": "Añadir cuentas",
-      "importOld": "¿Tienes una hoja de cálculo antigua? <import>Impórtala</import>",
+      "importOld": "¿Tienes extractos bancarios o una hoja de cálculo antigua? <import>Impórtalos</import>",
       "family": {
         "goals": "Objetivos de la familia",
         "amount": "{{current}} de {{target}}",

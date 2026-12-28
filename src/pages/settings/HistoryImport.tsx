@@ -10,13 +10,14 @@ import { useAuth } from '../../lib/authState'
 import { useFamilyCurrency } from '../../lib/familySettings'
 import { classLabel, fmtMonth } from '../../lib/formatters'
 import { historyTemplate, parseHistorySheet, type DecimalMark, type SheetProblem, type SheetResult } from '../../lib/historySheet'
-import { useConfirm } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
 import { monthCloseQuery, useAdminWrite, useSnapshotWrite } from '../admin/adminQuery'
 import { Field } from '../admin/ui/Field'
 import { Select } from '../admin/ui/Select'
 import { SettingsSection } from '../admin/ui/SettingsSection'
+import { ImportProblems } from './ImportProblems'
+import { useRemoveHistory } from './useRemoveHistory'
 
 interface Preview { months: string[]; balances: number; closures: number; newAccounts: number; problems: HistoryProblem[]; sent: string }
 const WRITES = [monthCloseQuery.queryKey]
@@ -35,7 +36,6 @@ export function HistoryImport() {
   const write = useSnapshotWrite(WRITES)
   /** The check is a dry run: nothing to refetch */
   const dryRun = useAdminWrite([])
-  const confirm = useConfirm()
   const { hidden } = usePrivacy()
   const textId = useId()
   const [text, setText] = useState('')
@@ -44,6 +44,7 @@ export function HistoryImport() {
   const [accounts, setAccounts] = useState<HistoryAccount[]>([])
   const [preview, setPreview] = useState<Preview | null>(null)
   const [busy, setBusy] = useState(false)
+  const [remove, removing] = useRemoveHistory()
   if (demo || !canEdit) return null
   if (state.isPending) return <Loading className="reminder-state" />
   if (!state.data) return null
@@ -90,15 +91,6 @@ export function HistoryImport() {
     setBusy(false)
     if (done) read('')
   }
-  async function remove() {
-    if (!history.imported) return
-    const span = { first: fmtMonth(history.imported.first), last: fmtMonth(history.imported.last) }
-    if (!await confirm({ title: t('data.history.removeTitle'), text: t('data.history.removeText', span), confirmLabel: t('data.history.remove'), tone: 'danger' })) return
-    setBusy(true)
-    await write(() => apiSend('/api/month-close/history', 'DELETE'), t('data.history.removed'), t('data.history.removeFailed'))
-    setBusy(false)
-  }
-
   // the recorded accounts as columns (two examples without any), the twelve months the import may end with
   function template() {
     const names = history.accounts.length ? history.accounts.map(labelOf) : [t('data.history.exampleBank'), t('data.history.exampleBroker')]
@@ -119,7 +111,7 @@ export function HistoryImport() {
         {history.imported && (
           <div className="data-task">
             <p className="note note--help">{t('data.history.importedSpan', { first: fmtMonth(history.imported.first), last: fmtMonth(history.imported.last) })}</p>
-            <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void remove()}>{t('data.history.remove')}</button>
+            <button type="button" className="btn btn--ghost" disabled={busy || removing} onClick={() => void remove(history.imported)}>{t('data.history.remove')}</button>
           </div>
         )}
         <p className="note note--help">{rule}</p>
@@ -204,18 +196,6 @@ function SheetProblems({ problems }: { problems: SheetProblem[] }) {
   return (
     <ul className="history-import__problems" role="alert">
       {problems.slice(0, 10).map((p, i) => <li key={i}>{t(`data.history.sheet.${p.code}`, { ...p, ...('text' in p && hidden ? { text: PRIVACY_MASK } : {}) })}</li>)}
-      {problems.length > 10 && <li>{t('data.history.more', { count: problems.length - 10 })}</li>}
-    </ul>
-  )
-}
-
-/** Why the server would not import the sheet, in words */
-function ImportProblems({ problems }: { problems: HistoryProblem[] }) {
-  const { t } = useTranslation()
-  const params = (p: HistoryProblem) => Object.fromEntries(Object.entries(p.params ?? {}).map(([k, v]) => [k, k === 'month' && typeof v === 'string' && /^\d{4}-\d{2}$/.test(v) ? fmtMonth(v) : v]))
-  return (
-    <ul className="history-import__problems" role="alert">
-      {problems.slice(0, 10).map((p, i) => <li key={i}>{t(`data.history.problem.${p.code}`, params(p))}</li>)}
       {problems.length > 10 && <li>{t('data.history.more', { count: problems.length - 10 })}</li>}
     </ul>
   )

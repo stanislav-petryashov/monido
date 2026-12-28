@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Settings → Data → Load bank statements" fills the past months from the CSV statements of your accounts: income, expenses by category and month-end balances. Most operations are filed without questions; for the rest Monido asks who the largest payments were for and remembers the answers. Transfers between your accounts are not counted, and scheduled loan payments are kept apart from expenses.
+
+### Changed
+
+- "Delete imported history" also deletes the income, expenses and loan payments of the imported months.
+
 ## [2.2.0] - 2026-12-28
 
 ### Changed

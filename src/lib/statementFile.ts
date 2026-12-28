@@ -30,6 +30,8 @@ export type SkipReason = 'ownTransfer' | 'loan' | 'failed'
 export interface Operation {
   id: number
   date: string
+  /** YYYY-MM-DD */
+  day: string
   text: string
   category: string
   /** Above zero: income */
@@ -52,6 +54,13 @@ export interface StatementOperations {
 const fullDate = (cell: string) => cell.replace(/^(\d{1,2})([./-])(\d{1,2})\2(\d{4}|\d{2})(?!\d)/, (_, a: string, mark: string, b: string, year: string) =>
   [a, b, year.length === 2 ? `20${year}` : year].join(mark === '.' ? '.' : '/'))
 const monthOfCell = (cell: string, dayFirst: boolean) => monthOfText(fullDate(cell), dayFirst)
+/** The whole date; the month's first day when the cell names no day */
+function dayOfCell(cell: string, dayFirst: boolean, month: string): string {
+  const text = fullDate(cell)
+  const parts = /^(\d{1,2})([./-])(\d{1,2})\2\d{4}/.exec(text)
+  const day = parts ? parts[parts[2] === '.' || dayFirst ? 1 : 3] : /^\d{4}[-/.]\d{1,2}[-/.](\d{1,2})/.exec(text)?.[1]
+  return `${month}-${(day ?? '1').padStart(2, '0')}`
+}
 /** In either order: 10/20/2026 is a date too, and the order is settled by the whole column */
 const isDate = (cell: string) => /\d.*[./-].*[./-]\d/.test(cell) && (monthOfCell(cell, true) ?? monthOfCell(cell, false)) !== null
 const numberOf = (cell: string) => cleanNumber(cell.replace(/^\s*\+/, ''))
@@ -93,6 +102,12 @@ function currencyColumn(table: StatementTable, amount: number): number {
   }) ?? -1
 }
 
+/** The one currency the file names beside its amounts; null: it names none, or several */
+export function currencyOfTable(table: StatementTable, columns: StatementColumns): string | null {
+  const codes = new Set(cellsOf(table, currencyColumn(table, columns.amount)).map(currencyOf))
+  return codes.size === 1 ? [...codes][0] ?? null : null
+}
+
 /** The likeliest columns by their cells and by the words of the header; the person sees and corrects them */
 export function guessColumns(table: StatementTable, currency: string, words: StatementWords): StatementColumns {
   const { header } = table
@@ -131,11 +146,11 @@ export function guessColumns(table: StatementTable, currency: string, words: Sta
 export const columnsReady = (c: StatementColumns) => c.date >= 0 && c.amount >= 0 && (c.expense >= 0 || (c.type >= 0 ? c.typeExpense !== '' : c.minus !== null))
 
 /**
- * The month's operations with their sign settled. A transfer between own accounts, a declined operation and a payment equal
+ * The operations of the month (null: of every month) with their sign settled. A transfer between own accounts, a declined operation and a payment equal
  * to one of the family's loan payments of the month (Monido keeps those apart) come marked to be left out.
  */
 export function readOperations(table: StatementTable, columns: StatementColumns, options: {
-  month: string; currency: string; loanPayments: number[]; words: StatementWords; decimal?: DecimalMark
+  month: string | null; currency: string; loanPayments: number[]; words: StatementWords; decimal?: DecimalMark
 }): StatementOperations {
   const { month, currency, words } = options
   const cell = (row: string[], i: number) => (i < 0 ? '' : row[i] ?? '')
@@ -153,7 +168,7 @@ export function readOperations(table: StatementTable, columns: StatementColumns,
   table.rows.forEach((row, id) => {
     const rowMonth = monthOfCell(cell(row, columns.date), dayFirst)
     if (rowMonth === null) { result.unread++; return }
-    if (rowMonth !== month) { result.otherMonths++; return }
+    if (month !== null && rowMonth !== month) { result.otherMonths++; return }
     const [main, out] = [cell(row, columns.amount), cell(row, columns.expense)]
     const [value, outValue] = [main === '' ? 0 : number(main), out === '' ? 0 : number(out)]
     if (value === null || outValue === null || (main === '' && out === '')) { result.unread++; return }
@@ -170,7 +185,7 @@ export function readOperations(table: StatementTable, columns: StatementColumns,
       // one loan payment explains one operation
       if (loan >= 0) { loans.splice(loan, 1); skip = 'loan' }
     }
-    result.operations.push({ id, date: cell(row, columns.date), text, category, amount, skip })
+    result.operations.push({ id, date: cell(row, columns.date), day: dayOfCell(cell(row, columns.date), dayFirst, rowMonth), text, category, amount, skip })
   })
   return result
 }

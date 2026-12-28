@@ -3,7 +3,7 @@ import { planHistoryImport, type HistoryContext, type HistoryInput } from '../..
 
 const TODAY = new Date('2031-05-15T12:00:00Z')
 const ctxOf = (over: Partial<HistoryContext> = {}): HistoryContext =>
-  ({ closedMonths: [], accounts: [], currencies: ['USD', 'EUR'], members: ['Robin', 'Noa'], today: TODAY, ...over })
+  ({ closedMonths: [], accounts: [], currencies: ['USD', 'EUR'], members: ['Robin', 'Noa'], categories: [], loans: [], today: TODAY, ...over })
 const bank = { name: 'Lumiora Bank', member: 'Robin', class: 'bank' as const, currency: 'USD' }
 const broker = { name: 'Brisaluna Broker', member: 'Noa', class: 'broker' as const, currency: 'EUR' }
 const sheet = (rows: [string, ...(number | null)[]][], accounts = [bank, broker]): HistoryInput =>
@@ -81,5 +81,47 @@ describe('planHistoryImport', () => {
       { code: 'no_values', params: { name: 'Brisaluna Broker' } },
     ])
     expect(plan).toMatchObject({ months: [], balances: [], closures: [] })
+  })
+})
+
+describe('planHistoryImport with income and expenses', () => {
+  const categories = [{ id: 1, name: 'Groceries', kind: 'optional' as const, flow: 'expense' as const, oneOff: false }, { id: 2, name: 'Loans', kind: 'loan_payment' as const, flow: 'expense' as const, oneOff: false }]
+  const ctx = ctxOf({ categories, loans: [{ name: 'Car', currency: 'EUR' }] })
+  const flow = { account: 0, month: '2031-01', active: 100, passive: 0, expense: 40, items: [{ categoryId: 1, amount: 30 }] }
+  const input = (over: Partial<HistoryInput> = {}): HistoryInput => ({ ...sheet([['2031-01', 100]], [bank]), flows: [flow], ...over })
+
+  it('writes flows, lines by category and loan payments on the first of the month', () => {
+    expect(planHistoryImport(input({ loans: [{ month: '2031-01', name: 'Car', amount: 7 }] }), ctx)).toMatchObject({
+      problems: [],
+      cashflow: [{ date: '2031-01-01', bank: 'Lumiora Bank', member: 'Robin', active_income: 100, passive_income: 0, expense: 40, currency: 'USD' }],
+      lines: [{ month: '2031-01', bank: 'Lumiora Bank', member: 'Robin', items: [{ categoryId: 1, amount: 30 }] }],
+      loanPayments: [{ date: '2031-01-01', loan_name: 'Car', amount: 7, currency: 'EUR' }],
+    })
+  })
+
+  it.each([
+    ['a balance without its flows', []],
+    ['the same account twice', [flow, flow]],
+    ['a month without a balance', [flow, { ...flow, month: '2031-02' }]],
+    ['no such account', [flow, { ...flow, account: 5 }]],
+    ['an amount below zero', [{ ...flow, active: -1 }]],
+    ['not a number', [{ ...flow, passive: Number.NaN }]],
+    ['lines above the total', [{ ...flow, items: [{ categoryId: 1, amount: 41 }] }]],
+    ['an unknown category', [{ ...flow, items: [{ categoryId: 9, amount: 1 }] }]],
+    ['a loan payment category', [{ ...flow, items: [{ categoryId: 2, amount: 1 }] }]],
+    ['a category twice', [{ ...flow, items: [{ categoryId: 1, amount: 1 }, { categoryId: 1, amount: 1 }] }]],
+  ])('refuses %s', (_, flows) => {
+    const plan = planHistoryImport(input({ flows }), ctx)
+    expect(plan.problems[0]?.code).toBe('bad_flows')
+    expect(plan.cashflow).toEqual([])
+  })
+
+  it.each([
+    ['unknown', [{ month: '2031-01', name: 'Boat', amount: 7 }]],
+    ['paid twice in a month', [{ month: '2031-01', name: 'Car', amount: 7 }, { month: '2031-01', name: 'Car', amount: 7 }]],
+    ['of another month', [{ month: '2031-02', name: 'Car', amount: 7 }]],
+    ['of nothing', [{ month: '2031-01', name: 'Car', amount: 0 }]],
+  ])('refuses a loan payment: %s', (_, loans) => {
+    expect(planHistoryImport(input({ loans }), ctx).problems.map(p => p.code)).toEqual(['unknown_loan'])
   })
 })

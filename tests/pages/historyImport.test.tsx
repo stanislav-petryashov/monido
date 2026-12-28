@@ -77,7 +77,7 @@ describe('Settings → Data → Import history', () => {
     expect(await screen.findByText('Imported history: January 2030 – April 2031.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Delete imported history' }))
     const dialog = await screen.findByRole('dialog')
-    expect(dialog).toHaveTextContent('The months January 2030 – April 2031 and their balances are deleted.')
+    expect(dialog).toHaveTextContent('The months January 2030 – April 2031 are deleted with everything imported into them')
     fireEvent.click(screen.getAllByRole('button', { name: 'Delete imported history' }).at(-1)!)
     await waitFor(() => expect(calls.some(c => c.method === 'DELETE' && c.url === '/api/month-close/history')).toBe(true))
   })

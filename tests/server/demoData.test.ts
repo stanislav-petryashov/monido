@@ -324,6 +324,13 @@ describe('POST /api/demo-data', () => {
     expect(await auth.verifyPassword('the owner new password')).toBe(true)
   })
 
+  it('forgets whom the family’s payments went to', async () => {
+    const { db, auth } = await setup({ password: PASSWORD })
+    db.sqlite.exec(`INSERT INTO app_settings (key, value) VALUES ('statement_links', '{"USD|out|p|robin q.":1}')`)
+    loadDemoData(db, { language: 'en-US', actor: FAMILY_ACTOR, now: new Date(), plan: await planSharedPassword(auth, FAMILY_ACTOR, {}) })
+    expect(count(db, "SELECT count(*) AS n FROM app_settings WHERE key = 'statement_links'")).toBe(0)
+  })
+
   it('the stored password deleted between the plan and the load: password_needed, rolled back', async () => {
     const { db, auth } = await setup({ mode: 'telegram', token: TOKEN, telegram: true, password: PASSWORD })
     const plan = await planSharedPassword(auth, FAMILY_ACTOR, {})

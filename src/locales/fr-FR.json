@@ -774,7 +774,7 @@
         "chartAfter": "Le graphique apparaîtra après {{month}}",
         "chartNeeds": "Il faut deux mois clôturés pour tracer une courbe. Vous pourrez clôturer {{month}} à partir du {{day}}.",
         "chartNeedsOpen": "Il faut deux mois clôturés pour tracer une courbe. Vous pouvez déjà clôturer {{month}}.",
-        "chartImport": "Vous suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt."
+        "chartImport": "Vous avez des relevés bancaires ou suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt."
       },
       "ledger": {
         "title": "Comptes et dettes",
@@ -815,7 +815,7 @@
       "setupCta": "Ouvrir la configuration",
       "firstAccounts": "Ajoutez vos comptes pour voir votre patrimoine net",
       "firstAccountsCta": "Ajouter des comptes",
-      "importOld": "Vous avez un ancien tableau ? <import>Importez-le</import>",
+      "importOld": "Vous avez des relevés bancaires ou un ancien tableau ? <import>Importez-les</import>",
       "family": {
         "goals": "Objectifs de la famille",
         "amount": "{{current}} sur {{target}}",

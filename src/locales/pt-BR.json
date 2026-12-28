@@ -774,7 +774,7 @@
         "chartAfter": "O gráfico aparece depois de {{month}}",
         "chartNeeds": "Para traçar uma linha são necessários dois meses fechados. Você poderá fechar {{month}} a partir de {{day}}.",
         "chartNeedsOpen": "Para traçar uma linha são necessários dois meses fechados. Você já pode fechar {{month}}.",
-        "chartImport": "Anotava os saldos em uma planilha? <import>Importe seu histórico</import> e o gráfico aparece na hora."
+        "chartImport": "Tem extratos bancários ou anotava os saldos em uma planilha? <import>Importe seu histórico</import> e o gráfico aparece na hora."
       },
       "ledger": {
         "title": "Contas e dívidas",
@@ -815,7 +815,7 @@
       "setupCta": "Abrir a configuração",
       "firstAccounts": "Adicione suas contas para ver seu patrimônio líquido",
       "firstAccountsCta": "Adicionar contas",
-      "importOld": "Tem uma planilha antiga? <import>Importe-a</import>",
+      "importOld": "Tem extratos bancários ou uma planilha antiga? <import>Importe-os</import>",
       "family": {
         "goals": "Metas da família",
         "amount": "{{current}} de {{target}}",

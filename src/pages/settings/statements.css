@@ -1,0 +1,22 @@
+/* Settings → Data → Load bank statements: three steps on one sheet */
+.general-settings.statements { max-width: 760px; margin-inline: 0; }
+.statements .form-actions { margin: 0; }
+.statements { display: grid; gap: var(--sp-3); padding-block: var(--sp-3); }
+.statements > * { min-width: 0; }
+.statements__title { margin: 0; color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; line-height: 1.4; }
+.statements .form-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.statements__steps { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-2); margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: var(--fs-sm); }
+.statements__steps > [aria-current] { color: var(--primary-text); font-weight: 600; }
+.statements__block { display: grid; gap: var(--sp-2); min-width: 0; border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
+.statements__file { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.statements__file > div { min-width: 0; }
+.statements__name, .statements__question { margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.statements__question { font-size: var(--fs-section); }
+.statements__title:focus, .statements__question:focus { outline: none; }
+.statements__chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.statements__list { display: grid; gap: var(--sp-15); margin: 0; padding: 0; list-style: none; }
+.statements__list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); align-items: center; gap: var(--sp-05) var(--sp-2); }
+.statements__payee { overflow-wrap: anywhere; }
+.statements__payee > .note { display: block; }
+.statements__foot { justify-content: space-between; }
+@media (max-width: 640px) { .statements__list > li { grid-template-columns: minmax(0, 1fr); } }

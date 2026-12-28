@@ -750,7 +750,7 @@
         "chartAfter": "图表将在{{month}}之后出现",
         "chartNeeds": "折线需要两个已结算的月份。{{month}}可从{{day}}起结算。",
         "chartNeedsOpen": "折线需要两个已结算的月份。{{month}}现在就可以结算。",
-        "chartImport": "之前用表格记录余额？<import>导入历史数据</import>，图表马上就有。"
+        "chartImport": "有银行账单，或之前用表格记录余额？<import>导入历史数据</import>，图表马上就有。"
       },
       "ledger": {
         "title": "账户和负债",
@@ -791,7 +791,7 @@
       "setupCta": "打开分步设置",
       "firstAccounts": "添加账户，查看你的净资产",
       "firstAccountsCta": "添加账户",
-      "importOld": "有旧的电子表格？<import>导入它</import>",
+      "importOld": "有银行账单或旧的电子表格？<import>导入它们</import>",
       "family": {
         "goals": "家庭目标",
         "amount": "{{current}} / {{target}}",
