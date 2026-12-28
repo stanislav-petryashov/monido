@@ -31,7 +31,7 @@ it('does not announce unavailable stability metrics when only independence metri
   expect(todo(makeSnapshot({ health: { composite: 70, metrics } }))).toEqual([])
 })
 
-it.each([[0, '0', '0'], [0.01, '0', '0.01'], [13.59, '13.6', '13.59']] as const)('formats a reserve (as the Health page does) and payment share of %s', (value, months, display) => {
+it.each([[0, '0', '0'], [0.01, '<0.1', '0.01'], [13.59, '13.6', '13.59']] as const)('formats a reserve and payment share of %s', (value, months, display) => {
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 50, metrics: {
     emergency_months: { value, zone: 'red' },
     debt_payment_ratio: { value, zone: 'green' },

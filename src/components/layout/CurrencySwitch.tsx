@@ -29,7 +29,7 @@ export function CurrencySwitch() {
   const control = items.length <= MAX_PILLS
     ? <SegmentedPills ariaLabel={label} items={items} active={shown} onSelect={choose}
         label={code => code === family ? <span title={t('common.familyCurrencyHint')}>{code}</span> : code} />
-    : <RadioMenu value={shown} options={items.map(c => ({ value: c, label: c }))} onChange={choose} label={label} triggerText={shown} />
+    : <RadioMenu value={shown} options={items.map(c => ({ value: c, label: c === family ? `${c}, ${t('common.familyCurrencyHint')}` : c }))} onChange={choose} label={label} triggerText={shown} />
   // the control keeps its own accessible name, so the caption is not announced twice
   return (
     <div className="currency-switch">

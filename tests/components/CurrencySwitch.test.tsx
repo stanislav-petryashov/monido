@@ -59,7 +59,7 @@ describe('CurrencySwitch', () => {
     expect(trigger).toHaveTextContent('USD')
     fireEvent.click(trigger)
     const items = within(screen.getByRole('menu')).getAllByRole('menuitemradio')
-    expect(items.map(i => i.textContent)).toEqual(['USD', 'CHF', 'EUR', 'GBP', 'RUB'])
+    expect(items.map(i => i.textContent)).toEqual(['USD, the family’s main currency', 'CHF', 'EUR', 'GBP', 'RUB'])
     fireEvent.click(items[3])
     expect(setView).toHaveBeenCalledWith('GBP')
     expect(screen.queryByRole('menu')).toBeNull()

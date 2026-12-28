@@ -1097,7 +1097,7 @@
       "plain": {
         "savings_rate": "How much of the income you put aside",
         "emergency_months": "How long the money would last without any income",
-        "fi_rate": "Expenses covered by rent and interest",
+        "fi_rate": "Expenses covered by rent, interest and dividends",
         "debt_to_asset": "Debts as a part of everything you have",
         "real_growth_yoy": "How much faster net worth grew than prices",
         "avg_debt_rate": "What banks charge for the loans in a year",

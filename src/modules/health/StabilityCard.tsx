@@ -31,6 +31,8 @@ export function StabilityCard() {
       </Card>
     )
   }
+  const reserve = health.metrics.emergency_months?.value
+  const reserveLabel = reserve != null && reserve > 0 && reserve < 0.05 ? `<${fmtNum(0.1)}` : fmtNum(reserve)
   return (
     <Card className="stability">
       <h3 className="overview__title">{title}</h3>
@@ -39,7 +41,7 @@ export function StabilityCard() {
         <strong className="stability__word">{t('modules.health.inOrder', { good: count.good, total: count.total })}</strong>
         {count.good < count.total && <span>{t('modules.health.worst', { zone: t(`zones.${worst}`), names: count.zoned.filter(m => m.zone === worst).map(m => t(`modules.health.label.${m.key}`)).join(', ') })}</span>}
         <div className="stability__chips">
-          {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: fmtNum(health.metrics[m.key]?.value) })
+          {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: reserveLabel })
             : m.key === 'debt_payment_ratio' ? t('pages.overview.family.payments', { value: fmtPct(health.metrics[m.key]?.value, { digits: 2, preserveNonzero: true }) })
             : t(`modules.health.label.${m.key}`)}</Chip>)}
         </div>
