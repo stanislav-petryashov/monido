@@ -65,7 +65,7 @@ describe('Accounts: the monthly table', () => {
     stubApi(tables())
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
-    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Income, USD', 'Expenses, USD', 'Edit'])
+    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance', 'Change', 'Income', 'Expenses', 'Edit'])
     expect(cells(t, 'May 2031')).toEqual(['May 2031', '1,200', '+200', '1,000', '600', ''])
     expect(cells(t, 'Apr 2031')).toEqual(['Apr 2031', '1,000', '—', '1,000', '600', ''])
     expect(screen.queryByText(/No income or expenses are kept/)).toBeNull()
@@ -75,7 +75,7 @@ describe('Accounts: the monthly table', () => {
     stubApi(tables(false))
     renderPage(<DataPage screen={AccountsView} />)
     const t = await table()
-    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance, USD', 'Change, USD', 'Edit'])
+    expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance', 'Change', 'Edit'])
     expect(await screen.findByText(/No income or expenses are kept for this account: only the month-end balance/)).toBeInTheDocument()
   })
 

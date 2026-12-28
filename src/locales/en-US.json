@@ -1115,7 +1115,7 @@
         "savings_rate_overspent": "You spend more than you earn: {{zone}}",
         "emergency_months": "A reserve for {{value}}: {{zone}}",
         "debt_to_asset": "Debts are {{value}} of all you own: {{zone}}",
-        "real_growth_yoy": "Net worth against prices over the year {{value}}: {{zone}}",
+        "real_growth_yoy": "Real growth over the year {{value}}: {{zone}}",
         "avg_debt_rate": "Banks charge {{value}} a year: {{zone}}",
         "consumer_debt_months": "Debts except mortgages are {{value}} of income: {{zone}}",
         "debt_payment_ratio": "Loan payments take {{value}} of income: {{zone}}"

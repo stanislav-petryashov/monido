@@ -939,7 +939,7 @@ summary:focus-visible {
 .health-summary { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
 .zones { padding-top: var(--sp-1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-05); }
 .zones__col { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; }
-.zones__word { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.5; margin-bottom: var(--sp-05); overflow-wrap: anywhere; }
+.zones__word { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.5; margin-bottom: var(--sp-05); flex: 1; overflow-wrap: break-word; hyphens: auto; }
 .zones__seg { height: 6px; border-radius: var(--r-control); background: var(--track); }
 .zones__seg--on + .zones__label { color: var(--text-1); font-weight: 600; }
 .zones__seg--red { background: var(--error); }
