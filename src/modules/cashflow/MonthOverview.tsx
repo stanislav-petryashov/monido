@@ -69,13 +69,13 @@ export function MonthOverview({ items, selected, onSelect, share, children }: {
   const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
   return <div className="month-ledger">
     {year && <>
-      <div className="month-ledger__navigation">
+      {years.length > 1 && <div className="month-ledger__navigation">
         {(!edges.start || !edges.end) && <button type="button" className="month-ledger__arrow" aria-label={t(`${P}.earlierYears`)} disabled={edges.start} onClick={() => track.current?.scrollBy({ left: -240 })}>‹</button>}
         <div className="pills pills--scroll month-ledger__years" ref={track} role="group" aria-label={t(`${P}.years`)} onKeyDown={keyboard}>
           {years.map(value => <button type="button" key={value} aria-pressed={value === year} aria-controls={`${id}-months`} onClick={() => chooseYear(value)}>{value}</button>)}
         </div>
         {(!edges.start || !edges.end) && <button type="button" className="month-ledger__arrow" aria-label={t(`${P}.laterYears`)} disabled={edges.end} onClick={() => track.current?.scrollBy({ left: 240 })}>›</button>}
-      </div>
+      </div>}
       <div className="month-ledger__months" id={`${id}-months`} role="group" aria-label={year} onKeyDown={keyboard}>
         {Array.from({ length: 12 }, (_, index) => {
           const ym = `${year}-${String(index + 1).padStart(2, '0')}`
@@ -89,14 +89,15 @@ export function MonthOverview({ items, selected, onSelect, share, children }: {
             onClick={() => onSelect(ym)}>
             <span className="month-ledger__month month-ledger__month--full">{t(`dates.month.${index + 1}`)}</span>
             <span className="month-ledger__month month-ledger__month--short" aria-hidden="true">{t(`dates.monthShort.${index + 1}`)}</span>
-            <span className="month-ledger__status">{text}</span>
+            {/* a month with nothing recorded is only named: its state is in the button's name */}
+            {item && <span className="month-ledger__status">{text}</span>}
             {part?.expense != null && <span className="month-ledger__bar" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(0, part.expense))}%` }} /></span>}
           </button>
         })}
       </div>
     </>}
     {active && <div className="month-ledger__body" id={id}>
-      <h3 aria-live="polite">{fmtMonth(active.month)}</h3>
+      <h3 className="sr-only" aria-live="polite">{fmtMonth(active.month)}</h3>
       {children(active)}
     </div>}
   </div>

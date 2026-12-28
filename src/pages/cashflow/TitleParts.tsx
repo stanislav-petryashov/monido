@@ -5,7 +5,7 @@ import { cashflowPeriodView, unsplitTotals } from '../../domain/cashflowPeriod'
 import { Freshness } from '../../components/layout/Freshness'
 import { Link } from '../../components/ui/Link'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth, fmtMonthName } from '../../lib/formatters'
+import { fmtMonthName } from '../../lib/formatters'
 import { useCan } from '../../lib/rights'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { usePageState } from './period'
@@ -34,20 +34,4 @@ export function SplitAction() {
       {t('cashflowPage.split', { amount: fmt(Math.round(left.expense) > 0 ? left.expense : left.income), month: fmtMonthName(left.month) })}
     </Link>
   )
-}
-
-/** The categories screen's subtitle: what the last closed month still leaves without a category; what the screen is for while there is no month to name */
-export function CategoriesLead() {
-  const { t } = useTranslation()
-  const { fmt } = useDashboard()
-  const snapshot = useSnapshot().data
-  const closed = snapshot?.trackFlows ? snapshot.asOf.closedMonth : null
-  if (!snapshot || !closed) return <>{t('cashflowPage.categories.lead')}</>
-  const left = unsplitTotals(snapshot)
-  const name = fmtMonth(closed)
-  const month = name.charAt(0).toLocaleUpperCase() + name.slice(1)
-  if (!left) return <>{t('cashflowPage.categories.done', { month })}</>
-  if (left.expense === null || left.income === null) return <>{t('cashflowPage.categories.unknown', { month })}</>
-  const key = Math.round(left.income) === 0 ? 'leftExpense' : Math.round(left.expense) === 0 ? 'leftIncome' : 'left'
-  return <>{t(`cashflowPage.categories.${key}`, { month, expense: fmt(left.expense), income: fmt(left.income) })}</>
 }
