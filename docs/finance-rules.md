@@ -197,14 +197,15 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 
 ## Where the income went (`incomeFlow`)
 
-**What it answers:** where a period's income went and how much the family really kept, for the family or one of its people, as one bar: kept + spent = income + what was taken, to the cent. Moves inside net worth (early repayments, purchases, sales, new loans) are not in it: "What changed our net worth" covers them.
+**What it answers:** where a period's income went, for the family or one of its people: income = spent + saved + paid down debt, in the whole units shown. Moves inside net worth (early repayments, purchases, sales, new loans) are not in it: "What changed our net worth" covers them.
 **Figures** (the period's months with cash flow, in the base currency):
 - **Income** = Σ active + passive of the cash-flow rows.
 - **Principal** = per loan and month, the scheduled principal rounded to cents × the rate of the payment (the month's first day, as every flow), rounded once, at most the recorded payment: a foreign loan's currency move is not interest ("What changed our net worth" counts principal at the month-end rate and puts the move under exchange rates); **interest** = payment − principal, at least 0.
 - **Invested** = net deposits into investment accounts (`account_transfers`, deposits − withdrawals) at the flows' rate (the month's first day).
-- **Saved** = income − all expenses + principal = **Stayed on accounts** (income − expenses − invested) + **Paid down debt** (principal) + **Invested**. The page's KPI "Saved" stays income − expenses; the card explains the principal between them ("Why not <net>?") and, when money was moved in from accounts or investments, says how much larger that makes the picture's Kept.
+- **Saved** = income − all expenses, the same figure as the page's KPI; below zero it is **Overspent**. **Paid down debt** = principal. **Spent** = expenses − principal: the interest is spending, the principal is not. Saved and paid down debt are rounded, spent takes the rounding unit, so the sentence adds up as displayed.
+- When money moved to or from investments, Saved is also shown as **Stayed on accounts** (saved − invested; below zero **Taken from accounts**) and **Invested** (below zero **Taken from investments**).
 - **Mandatory** and **Optional** = the categories of those kinds over the months with category lines, the loan-payment category left out (loans are counted above); **Not split by category** = expenses − loan payments − those categories.
-- **Taken**: a kept part that would be negative (withdrawals from investments, spending above income, deposits above what was left) is not drawn; its amount was taken from the family's accounts or investments and lengthens the bar. Shares are of income + taken.
+- **Shares** are of income. The bar is saved + paid down debt + spent; an overspent period has no saved segment, so there the bar is longer than the income and the shares add up to more than 100%.
 - **One person**: the flows of their accounts, their loans' payments and principal, their deposits and the categories of their accounts. Spending recorded without an account (a card, cash) names nobody, so in a person's picture it stays in Not split, and the people's groups can add up to less than the family's.
 **No picture:** a missing rate anywhere in the period, or a month whose categories add up to more than its amounts (expenses − loan payments − non-loan categories below −0.01, and half a cent more for each line): the card names that month with the way to fix its split.
 
