@@ -44,13 +44,9 @@ export function requiredRateDates(rows: Pick<FinanceRows, 'assets' | 'cashflow' 
   return [...dates].sort()
 }
 
-/**
- * Every currency a rate is needed for, sorted, without USD: the project's currencies, the inflation currency and each
- * currency the rows actually use (a row may keep a currency that has since left the project list).
- */
-export function requiredRateCurrencies(rows: FinanceRows): string[] {
-  const codes = new Set<string>(rows.currencies)
-  if (rows.inflationCurrency) codes.add(rows.inflationCurrency)
+/** Each currency the rows actually use: accounts, flows, loans, properties and goals, open months included. */
+function usedCurrencies(rows: FinanceRows): Set<string> {
+  const codes = new Set<string>()
   for (const a of rows.assets) codes.add(a.currency)
   for (const c of rows.cashflow) codes.add(c.currency)
   for (const p of rows.loanPayments) codes.add(p.currency)
@@ -58,6 +54,16 @@ export function requiredRateCurrencies(rows: FinanceRows): string[] {
   for (const r of rows.realEstate) { codes.add(r.currency); codes.add(r.purchase_currency) }
   for (const l of rows.loans) codes.add(l.currency)
   for (const g of rows.goals) codes.add(g.currency)
+  return codes
+}
+
+/**
+ * Every currency a rate is needed for, sorted, without USD: the project's currencies, the inflation currency and each
+ * currency the rows actually use (a row may keep a currency that has since left the project list).
+ */
+export function requiredRateCurrencies(rows: FinanceRows): string[] {
+  const codes = new Set<string>([...rows.currencies, ...usedCurrencies(rows)])
+  if (rows.inflationCurrency) codes.add(rows.inflationCurrency)
   codes.delete('USD')
   return [...codes].sort()
 }
@@ -427,6 +433,8 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     expectedReturn: annualReturn,
     familyCurrency,
     currencies: rows.currencies,
+    // the shown currency counts too: a tab left in another one still needs the switch to come back
+    severalCurrencies: new Set([...usedCurrencies(all), familyCurrency, base]).size > 1,
     members: rows.members,
     asOf: { capitalDate: latest?.date ?? null, closedMonth: closed, openMonths: openMonths([...closedSet], today), today: isoDate(today) },
     rates: base !== 'USD' && todayRates[base] ? { date: todayDate, perUsd: todayRates[base] } : null,

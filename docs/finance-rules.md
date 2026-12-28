@@ -267,6 +267,8 @@ Each kind and level fires once (added this year: once a year); a month that pass
 | 10 < x ≤ 25 | 🟢 Good | Steady growth of passive income |
 | > 25 | 🟢 Excellent | Good progress; from 50% the home stretch |
 
+At exactly 0 the report gives no zone (`{ value: 0, zone: null }`): no passive income yet is a stage, not a failure, and the page says "Not yet".
+
 ## Important caveats
 
 1. **Currencies:** the data is stored in each account's own currency (any of the project's currencies). The snapshot gives every amount in the display currency, each at the rate of its own date, so a change in net worth includes exchange-rate moves; comparing raw amounts in different currencies without conversion distorts the picture.

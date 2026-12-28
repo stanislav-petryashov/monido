@@ -41,6 +41,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     expectedReturn: 0.08,
     familyCurrency: 'USD',
     currencies: ['EUR', 'RUB', 'USD'],
+    severalCurrencies: true,
     members: [...DEMO_FAMILIES['en-US'].members],
     asOf: { capitalDate: '2031-06-30', closedMonth: '2031-06', openMonths: [], today: '2031-07-03' },
     rates: null,

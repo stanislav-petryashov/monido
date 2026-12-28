@@ -38,6 +38,9 @@ export function isInverse(key: HealthKey): boolean {
   return ZONES[key].inverse === true
 }
 
+/** The zone the report gives a value: no passive income yet is a stage, not a failure, so it has none until the first of it. */
+const gradeOf = (key: HealthKey, value: number): Zone | null => (isIndependenceMetric(key) && value <= 0 ? null : zoneOf(key, value))
+
 export function zoneOf(key: HealthKey, value: number): Zone {
   const { thresholds: [a, b, c], inverse } = ZONES[key]
   if (inverse) {
@@ -95,6 +98,21 @@ export function consumerDebtBase(loans: LoanBalance[]): number {
 /** The emergency fund in months of the year's average expenses (the report's `emergency_months`); null — unknown, or no balances yet */
 export const emergencyFundMonths = (s: Pick<FinanceSnapshot, 'health'>): number | null => s.health?.metrics.emergency_months?.value ?? null
 
+/**
+ * How much money separates a red or amber metric from its green zone, in the snapshot's currency: a month for the savings
+ * rate, in all for the emergency fund. Null: the metric is fine or unknown, or a sum does not say it (debts, rates).
+ */
+export function moneyToGreen(s: Pick<FinanceSnapshot, 'health' | 'capital' | 'cashflow'>, key: HealthKey): number | null {
+  const zone = s.health?.metrics[key]?.zone
+  if (zone !== 'red' && zone !== 'amber') return null
+  const goal = zoneThresholds(key)[1]
+  const month = s.cashflow.closedMonth
+  const gap = key === 'savings_rate' && month ? month.income * goal / 100 - month.net
+    : key === 'emergency_months' && s.capital ? s.cashflow.avg12m.expensePerMonth * goal - s.capital.liquid
+      : null
+  return gap !== null && gap >= 1 ? round2(gap) : null
+}
+
 export interface HealthInputs {
   capital: CapitalSnapshot
   month: MonthTotals | null      // the closed month
@@ -137,7 +155,7 @@ export function computeHealth({ capital, month, fundExpense, coverage, realGrowt
     // the zone and the points come from the value the card shows: 1.004 months shows as 1, which is red
     const raw = values[key]
     const v = raw === null ? null : round2(raw)
-    metrics[key] = v === null ? { value: null, zone: null } : { value: v, zone: zoneOf(key, v) }
+    metrics[key] = v === null ? { value: null, zone: null } : { value: v, zone: gradeOf(key, v) }
     if (v !== null) {
       weighted += score(key, v) * HEALTH_WEIGHTS[key]
       weights += HEALTH_WEIGHTS[key]
