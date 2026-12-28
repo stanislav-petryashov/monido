@@ -36,7 +36,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
   // in the provider mode the provider account is how the member signs in: the line under the name says that one
   const status = mode === 'oidc' && provider
     ? t(user?.identity ? 'family.provider.linked' : 'family.provider.none', { provider })
-    : user?.telegram ?? t(user?.invitePending ? 'family.pending' : 'ux.telegramNotConnected')
+    : user?.telegram ?? (user?.invitePending ? t('family.pending') : bot.configured && t('ux.telegramNotConnected'))
 
   /** The member's account in the app, created (no right to manage) when there is none yet */
   async function account(): Promise<UserView | undefined> {
@@ -83,7 +83,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
   </div>
   return <Disclosure className="family-member" titleAs="span" title={<span className="family-person">
     <span className="family-avatar" aria-hidden="true">{[...member.name][0]}</span>
-    <span><span className="family-name">{member.name}{current && <span className="family-you"> ({t('users.you')})</span>}</span><span className="family-status">{status}</span></span>
+    <span><span className="family-name">{member.name}{current && <span className="family-you"> ({t('users.you')})</span>}</span>{status && <span className="family-status">{status}</span>}</span>
   </span>}>
     <div className="family-member__body">
       <div className="family-row"><div><h3>{t('users.columns.telegram')}</h3><p className="note note--help">{linked ? user.telegram : t('family.personalHint')}</p></div>

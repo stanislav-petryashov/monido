@@ -61,7 +61,7 @@ it('offers explicit recovery after conflict: cancel and failed reads retain inpu
   fireEvent.blur(field)
   await screen.findByText(/The saved draft changed/)
   expect(closable(screen.getByRole('button', { name: 'Close June 2031' }))).toBe(false)
-  expect(screen.getByRole('button', { name: 'Retry' })).toBeDisabled()
+  expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
   const recover = async () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Reload saved draft' })).toBeEnabled())
     fireEvent.click(screen.getByRole('button', { name: 'Reload saved draft' }))
@@ -74,7 +74,7 @@ it('offers explicit recovery after conflict: cancel and failed reads retain inpu
   fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Discard edits and reload' }))
   await screen.findByText(/offline/)
   expect(field).toHaveValue('12.')
-  expect(screen.getByRole('button', { name: 'Retry' })).toBeDisabled()
+  expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
   failRead = false
   current = { ...ready, rows: ready.rows.map(r => ({ ...r, balance: 999 })), draftRevision: 'server-B' }
   await recover()

@@ -18,7 +18,7 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
   it('says last month’s figure under an empty flow field, and offers it only when it is steady', async () => {
     stubState(withHints, () => withHints)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     const active = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' })
     const cell = active.closest<HTMLElement>('.close-ops__field')!
     expect(within(cell).getByText('in May: 5,000')).toBeInTheDocument()
@@ -31,7 +31,7 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
   it('“Use” types the figure into the field as the person would; nothing is filled by itself', async () => {
     stubState(withHints, () => withHints)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     const active = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' })
     expect(active).toHaveValue('')
     fireEvent.click(screen.getByRole('button', { name: 'Use 5,000 for Active income: Quillmark Bank' }))
@@ -55,7 +55,7 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     stubPrivacyOn()
     stubState(withHints, () => withHints)
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     const cell = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' }).closest<HTMLElement>('.close-ops__field')!
     expect(within(cell).queryByText(/5,000/)).toBeNull()
     expect(within(cell).getByRole('button', { name: /^Use/ })).toBeInTheDocument()

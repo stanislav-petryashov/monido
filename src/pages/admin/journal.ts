@@ -1,5 +1,5 @@
 import { isDateFormat } from '../../domain/dateFormat'
-import { fmtNum, fmtDayNumeric, fmtMonthYear } from '../../lib/formatters'
+import { fmtMoney, fmtNum, fmtDayNumeric, fmtMonthYear } from '../../lib/formatters'
 import type { ChangeEntry } from '../../domain/api'
 import { t } from '../../i18n/client'
 import { PRIVACY_MASK } from '../../lib/privacy'
@@ -97,13 +97,15 @@ export const isRevertible = (e: ChangeEntry, canManage: boolean) =>
 /**
  * Who made the change, as the "Who" column shows it: an edit through Claude's connector or the Telegram bot says so
  * ("Masha via Claude", "Masha via Telegram"); the hourly run (source `scheduler`) is "Scheduled run", whatever its name.
+ * The family without a personal account is "Shared family sign-in", or "No sign-in" while sign-in is off (`signInOff`).
  */
-export function journalActor(e: ChangeEntry): string {
+export function journalActor(e: ChangeEntry, signInOff = false): string {
   if (e.source === 'scheduler') return t('data.journal.scheduler')
   if (e.source === 'config') return t('data.journal.configActor')
   if (e.source === 'mcp') return t('data.journal.viaClaude', { actor: e.actor })
   if (e.source === 'bot') return t('data.journal.viaTelegram', { actor: e.actor })
-  if (e.source === 'admin' && ['family', 'demo'].includes(e.actor)) return t(`data.journal.human.actor.${e.actor}`)
+  if (e.source === 'admin' && e.actor === 'demo') return t('data.journal.human.actor.demo')
+  if (e.source === 'admin' && e.actor === 'family') return t(signInOff ? 'data.journal.human.actor.open' : 'data.journal.human.actor.shared')
   return e.actor
 }
 
@@ -159,11 +161,17 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
     const change = label ? `${t(label)}: ${before && after ? `${value(before.value)} → ` : ''}${value(row.value)}` : t('data.journal.human.internalSetting')
     return compact ? change : `${journalTableName(e.table_name)}; ${t(OP_TITLE[e.op])}; ${change}`
   }
+  // amounts are whole, but a change of cents only would read "100 → 100": that line keeps them
+  const amount = (value: number, key: string) => {
+    const [from, to] = [before?.[key], after?.[key]]
+    const same = typeof from === 'number' && typeof to === 'number' && from !== to && fmtMoney(from) === fmtMoney(to)
+    return same ? fmtNum(value, 2) : fmtMoney(value)
+  }
   const display = (key: string, value: unknown, source = row) => {
     if (mask && MONEY_COLUMNS[e.table_name]?.includes(key) && value != null) return PRIVACY_MASK
     if (MONEY_COLUMNS[e.table_name]?.includes(key) && typeof value === 'number') {
       const currency = key === 'purchase_price' ? source.purchase_currency : source.currency
-      return [fmtNum(value, 2), typeof currency === 'string' ? currency : ''].filter(Boolean).join(' ')
+      return [amount(value, key), typeof currency === 'string' ? currency : ''].filter(Boolean).join(' ')
     }
     if ((key === 'date' || key.endsWith('_date')) && typeof value === 'string') return fmtDayNumeric(value)
     if (key === 'month' && typeof value === 'string') return fmtMonthYear(value)

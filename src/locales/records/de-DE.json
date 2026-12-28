@@ -163,7 +163,6 @@
           "previous": "Die Werte vor dieser Änderung wiederherstellen."
         },
         "actor": {
-          "family": "Familienpasswort",
           "demo": "Demo-Besucher"
         },
         "undone": "Änderung rückgängig gemacht: {{change}}",
@@ -192,7 +191,6 @@
       }
     },
     "params": {
-      "inflation": "Inflation",
       "inflationShown": "Inflation für Berechnungen: {{rate}} % pro Jahr, in {{currency}}",
       "inflationSaved": "Inflation gespeichert",
       "backupSaved": "Datenbankkopie gespeichert",
@@ -259,16 +257,11 @@
       "backupTitle": "Datenbanksicherung",
       "csvTitle": "CSV-Tabellen",
       "csvNote": "Zum Ansehen und Auswerten in Tabellenkalkulationen. Nicht zum Wiederherstellen von Daten geeignet.",
-      "backupPrivacy": "Sicherungen enthalten persönliche Daten. Bewahren Sie sie sicher auf.",
       "restoreWarning": "Die Daten werden ersetzt. Zuerst bewahren wir eine Kopie der aktuellen Datenbank auf. Die Anmeldedaten bleiben gleich.",
       "dateFormat": "Datumsformat",
       "currencySearchShort": "Code oder Name",
-      "return": "Erwartete Rendite",
-      "returnHint": "Die jährliche Rendite, die Sie von dem erwarten, was das Ziel der finanziellen Unabhängigkeit hält. Seine Prognose wächst damit, und sein Band liegt drei Punkte darüber und darunter.",
       "returnInput": "Rendite pro Jahr",
       "returnShown": "{{rate}} % pro Jahr",
-      "returnInUse": "Aktuell: {{rate}} % pro Jahr.",
-      "returnDefault": "Nicht festgelegt: Die Prognosen rechnen mit {{rate}} % pro Jahr.",
       "returnInvalid": "Von 0 bis {{max}} %",
       "returnSaved": "Erwartete Rendite gespeichert"
     },
@@ -614,7 +607,6 @@
       "noConnection": "keine Verbindung zum Server",
       "unsaved": "Es gibt ungespeicherte Änderungen",
       "retry": "Erneut versuchen",
-      "saveDraft": "Entwurf speichern",
       "old": "Ältere Monate, die Sie vervollständigen können",
       "oldMissing_one": "{{month}}: Daten fehlen für {{count}} Konto",
       "oldMissing_other": "{{month}}: Daten fehlen für {{count}} Konten",
@@ -642,9 +634,6 @@
       "activeHelp": "Einnahmen aus Arbeit, etwa Nettogehalt, Prämien oder Honorare.",
       "passiveHelp": "Erträge aus Ersparnissen oder Vermögen, etwa Zinsen, Dividenden oder Mieteinnahmen.",
       "expenseHelp": "Geld, das in diesem Monat von diesem Konto ausgegeben wurde. Überweisungen zwischen eigenen Konten auslassen. Kreditraten im Abschnitt für Kredite erfassen.",
-      "periodTitle": "Monatsabschluss {{month}}",
-      "periodIntro": "Geben Sie die Kontostände zum {{date}} ein. Sie erscheinen zusammen mit den Einnahmen und Ausgaben im Familienbericht.",
-      "periodIntroBalance": "Geben Sie die Kontostände zum {{date}} für Ihren Familienbericht ein.",
       "balanceAt": "Stand am {{date}}",
       "unchangedHelp": "Wählen Sie „Unverändert“, wenn der Kontostand gleich geblieben ist und es keine Kontobewegungen gab. Einnahmen und Ausgaben werden auf null gesetzt.",
       "unchangedHelpBalance": "Wählen Sie „Unverändert“, wenn der Kontostand gleich geblieben ist und es keine Kontobewegungen gab. Der vorherige Kontostand wird übernommen.",
@@ -738,8 +727,6 @@
       "accountCurrencies": "Kontowährungen",
       "addCurrency": "Währung hinzufügen",
       "trackOff": "Monate nur mit Salden abschließen. Bisher eingegebene Einnahmen und Ausgaben bleiben erhalten.",
-      "inflationHint": "Zur Berechnung des realen Wachstums des Nettovermögens.",
-      "inflationHelp": "Wählen Sie die Währung der alltäglichen Ausgaben.",
       "imf": "IWF-Daten",
       "inflationMissing": "Das reale Wachstum des Nettovermögens wird nicht berechnet.",
       "forTotals": "für Summen",
@@ -747,7 +734,6 @@
     },
     "history": {
       "title": "Verlauf importieren",
-      "text": "Übernimm die Monate vor deinem Start: Monatsend-Salden aus einer Tabelle, eine Zeile pro Monat und eine Spalte pro Konto, oder eine Zeile pro Saldo (Monat, Konto, Saldo, Währung). Jeder Monat wird ganz abgeschlossen; Einnahmen und Ausgaben bleiben leer.",
       "endsAt": "Die Tabelle muss mit {{month}} enden, dem Monat vor deinem ersten abgeschlossenen.",
       "until": "Die Tabelle darf spätestens mit {{month}} enden; der Monatsabschluss geht danach weiter.",
       "paste": "Tabelle einfügen oder Datei wählen",

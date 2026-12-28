@@ -12,23 +12,23 @@ const ready = {
 }
 
 describe('Month-close wizard: loan payments', () => {
-  it('shows a line per loan with the scheduled amount and the hint about account expenses', async () => {
+  it('shows a line per loan, the schedule only beside a different amount, and the hint about account expenses', async () => {
     stubState(ready)
     renderScreen()
     const section = (await screen.findByRole('heading', { name: 'Loan payments' })).closest('section')!
     expect(within(section).getByText('Car loan')).toBeInTheDocument()
     expect(within(section).getByLabelText('Amount: Car loan')).toHaveValue('1,000')
-    // the schedule in its own grey cell beside the amount, the same figure or not
-    expect(within(section).getByText('By schedule: 1,000.00')).toHaveClass('close-loan__sched')
-    // the loans are a card of their own, the same ruled table as the accounts
+    expect(within(section).queryByText(/By schedule/)).toBeNull()
+    // the loans are a card of their own
     expect(section).toHaveClass('card', 'close-loans')
-    // a note outside the table head: the head is hidden on a phone
-    const hint = screen.getByText('Expenses: leave out loan payments, they are entered in the block below.')
-    expect(hint.closest('thead')).toBeNull()
-    expect(hint.closest('table')).toBeNull()
-    // the column is the loan, not the block's title again
-    expect(within(section).getByRole('columnheader', { name: 'Loan' })).toBeInTheDocument()
-    expect(within(section).queryByRole('columnheader', { name: 'Loan payments' })).toBeNull()
+    expect(screen.getByText('Expenses: leave out loan payments, they are entered in the block below.')).toBeInTheDocument()
+  })
+
+  it('the summary leaves out zeros and says that the expenses hold loan payments', async () => {
+    stubState({ ...ready, totals: [{ currency: 'RUB', income: 0, expense: 1000, balanceChange: 0 }, { currency: 'USD', income: 0, expense: 0, balanceChange: 0 }] })
+    renderScreen()
+    const bar = await screen.findByRole('region', { name: 'Month totals' })
+    expect([...bar.querySelectorAll('.close-bar__total')].map(x => x.textContent)).toEqual(['RUBexpenses 1,000, loan payments included'])
   })
 
   it('“Add account” stays right under the accounts table, before the loan block', async () => {
@@ -64,7 +64,7 @@ describe('Month-close wizard: loan payments', () => {
     const field = await screen.findByLabelText('Amount: Car loan')
     fireEvent.change(field, { target: { value: '1200' } })
     expect(field).toHaveValue('1,200')
-    expect(screen.getByText('By schedule: 1,000.00')).toBeInTheDocument()
+    expect(screen.getByText('By schedule: 1,000')).toBeInTheDocument()
     fireEvent.blur(field)
     await waitFor(() => expect(sent).toHaveLength(1))
     expect(sent[0].loans).toEqual([{ name: 'Car loan', amount: 1200 }])

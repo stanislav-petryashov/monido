@@ -510,7 +510,6 @@
     },
     "loans": {
       "title": "Cuotas de préstamos",
-      "loan": "Préstamo",
       "note": "Se rellena a partir del cuadro de amortización de cada préstamo. Cambia un importe si el banco cobró otra cosa; cero si no se pagó nada.",
       "amount": "Importe",
       "scheduled": "Según el cuadro: {{amount}}",
@@ -1154,7 +1153,6 @@
     "signIn": {
       "choose": "Método de inicio de sesión",
       "options": {
-        "none": "Sin autenticación",
         "password": "Contraseña familiar",
         "telegram": "Telegram"
       },
@@ -1164,7 +1162,6 @@
         "demo": "Esto es una demo: no se usan el inicio de sesión ni los derechos.",
         "none": "El inicio de sesión está desactivado. Cualquiera con acceso a esta dirección tiene todos los permisos."
       },
-      "locked": "Solo se cambia a través de .env",
       "fallback": "El inicio de sesión en Telegram estaba desactivado al principio: ninguna cuenta que gestione usuarios y ajustes tiene un Telegram vinculado. Vincula uno y vuelve a cambiarlo, o mantén la contraseña familiar.",
       "password": {
         "title": "Contraseña familiar",
@@ -1291,8 +1288,6 @@
   },
   "notifications": {
     "title": "Notificaciones",
-    "channels": "Canales de entrega",
-    "channelsHint": "Conecta los servicios que envían notificaciones.",
     "recipients": "Destinatarios",
     "recipientsHint": "Quién recibe los recordatorios en Telegram.",
     "schedule": "Calendario",
@@ -1306,7 +1301,6 @@
     "sharedChat": "Chat compartido",
     "forMember": "Recordatorios: {{name}}",
     "chatSettings": "Ajustes del chat",
-    "legacy": "Chat vinculado anteriormente",
-    "connectFirst": "Conecta el bot de Telegram en Canales de entrega. Puedes preparar el calendario ya."
+    "legacy": "Chat vinculado anteriormente"
   }
 }

@@ -510,7 +510,6 @@
     },
     "loans": {
       "title": "Mensualités de crédit",
-      "loan": "Crédit",
       "note": "Rempli d’après l’échéancier de chaque crédit. Modifiez un montant si la banque a prélevé autre chose ; zéro si rien n’a été payé.",
       "amount": "Montant",
       "scheduled": "Selon l’échéancier : {{amount}}",
@@ -1154,7 +1153,6 @@
     "signIn": {
       "choose": "Méthode de connexion",
       "options": {
-        "none": "Sans authentification",
         "password": "Mot de passe familial",
         "telegram": "Telegram"
       },
@@ -1164,7 +1162,6 @@
         "demo": "Ceci est une démo : la connexion et les droits ne sont pas utilisés.",
         "none": "La connexion est désactivée. Toute personne ayant accès à cette adresse a tous les droits."
       },
-      "locked": "Modifiable uniquement via .env",
       "fallback": "La connexion à Telegram était désactivée au départ : aucun compte gérant les utilisateurs et les paramètres n’est associé à un compte Telegram. Associez-en un puis réactivez la connexion, ou conservez le mot de passe familial.",
       "password": {
         "title": "Mot de passe familial",
@@ -1291,8 +1288,6 @@
   },
   "notifications": {
     "title": "Notifications",
-    "channels": "Canaux d’envoi",
-    "channelsHint": "Connectez les services qui envoient les notifications.",
     "recipients": "Destinataires",
     "recipientsHint": "Qui reçoit les rappels dans Telegram.",
     "schedule": "Calendrier",
@@ -1306,7 +1301,6 @@
     "sharedChat": "Conversation partagée",
     "forMember": "Rappels : {{name}}",
     "chatSettings": "Paramètres de la conversation",
-    "legacy": "Conversation liée auparavant",
-    "connectFirst": "Connectez le bot Telegram sous Canaux d’envoi. Vous pouvez déjà préparer le calendrier."
+    "legacy": "Conversation liée auparavant"
   }
 }

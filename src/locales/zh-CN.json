@@ -494,7 +494,6 @@
     },
     "loans": {
       "title": "贷款还款",
-      "loan": "贷款",
       "note": "根据每笔贷款的还款计划填写。如果银行扣款金额不同，请修改金额；未还款则填零。",
       "amount": "金额",
       "scheduled": "按计划：{{amount}}",
@@ -1108,7 +1107,6 @@
     "signIn": {
       "choose": "登录方式",
       "options": {
-        "none": "无需验证",
         "password": "家庭密码",
         "telegram": "Telegram"
       },
@@ -1118,7 +1116,6 @@
         "demo": "这是演示：不使用登录和权限。",
         "none": "登录已停用。任何能访问此地址的人都拥有完全权限。"
       },
-      "locked": "只能通过 .env 更改",
       "fallback": "Telegram 登录功能在开始时已被关闭：没有任何管理用户和设置的账户关联了 Telegram。请先关联一个账户再重新切换，或者继续使用家庭密码登录。",
       "password": {
         "title": "家庭密码",
@@ -1243,8 +1240,6 @@
   },
   "notifications": {
     "title": "通知",
-    "channels": "发送渠道",
-    "channelsHint": "连接发送通知的服务。",
     "recipients": "接收人",
     "recipientsHint": "谁在 Telegram 中接收提醒。",
     "schedule": "计划",
@@ -1258,7 +1253,6 @@
     "sharedChat": "共享聊天",
     "forMember": "提醒：{{name}}",
     "chatSettings": "聊天设置",
-    "legacy": "之前关联的聊天",
-    "connectFirst": "请在“发送渠道”中连接 Telegram 机器人。你现在就可以准备计划。"
+    "legacy": "之前关联的聊天"
   }
 }

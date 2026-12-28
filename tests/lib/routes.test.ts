@@ -52,7 +52,7 @@ describe('routes from modules', () => {
 
   it('core titles and section labels are locale keys with a text in every language', () => {
     expect(CORE_ROUTES.map(r => t(r.title))).toEqual([
-      'Overview', 'Assets', 'Available money', 'Close month', 'Accounts', 'Settings', 'Family and access', 'Change history', 'Data', 'Setup wizard',
+      'Overview', 'Assets', 'Available money', 'Close month', 'Accounts', 'Settings', 'Family and access', 'Change history', 'Data', 'Step-by-step setup',
     ])
     expect(MENU_GROUPS.map(g => t(GROUP_LABEL[g]))).toEqual(['Main', 'Money', 'Planning', 'Settings'])
     for (const key of [...CORE_ROUTES.map(r => r.title), ...Object.values(GROUP_LABEL)]) expect(ru(key)).not.toBe(key)

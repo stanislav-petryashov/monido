@@ -4,11 +4,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { ANNUAL_RETURN, MAX_EXPECTED_RETURN_PCT } from '../../domain/goals'
 import { fmtNum } from '../../lib/formatters'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
+import { apiSend } from '../../lib/api'
 import { saveParameter, type Parameter } from './shared'
 import { parseDecimal } from './amount'
 import { Field } from './ui/Field'
 import { NumberInput } from './ui/NumberInput'
-import { SettingsSection } from './ui/SettingsSection'
 import { useSingleFlight } from './useSingleFlight'
 
 const WRITES = [tableQuery('parameters').queryKey]
@@ -16,7 +16,7 @@ const DEFAULT_PCT = ANNUAL_RETURN * 100
 
 /**
  * The yearly return the family expects from what the independence goal holds: the `expected_return` parameter (created on
- * the first save; 8% until then, expectedReturn). The goal's forecast grows at it and its band is it ∓ 3 points. Every
+ * the first save, deleted when the field is emptied; 8% without it, expectedReturn). The goal's forecast grows at it and its band is it ∓ 3 points. Every
  * write refreshes the snapshot.
  */
 export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: Parameter[]; readOnly: boolean }) {
@@ -31,39 +31,33 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
   const value = parseDecimal(shown)
   const invalid = shown !== '' && (value === null || value < 0 || value > MAX_EXPECTED_RETURN_PCT)
   const changed = shown !== saved
-  const valid = value !== null && !invalid && value !== stored?.value
+  const valid = shown === '' ? stored !== null : value !== null && !invalid && value !== stored?.value
 
   async function save() {
     if (readOnly || !valid || !changed) return
     await run(async () => {
       const current = queryClient.getQueryData(tableQuery<Parameter>('parameters').queryKey)?.rows.find(p => p.key === 'expected_return') ?? stored
-      const done = await send(() => saveParameter(current, 'expected_return', value), t('data.params.returnSaved'), t('data.common.saveFailed'))
+      const done = await send(() => value === null && current ? apiSend(`/api/admin/parameters/${current.rowid}`, 'DELETE') : saveParameter(current, 'expected_return', value), t('data.params.returnSaved'), t('data.common.saveFailed'))
       if (done) setDraft(null)
     })
   }
 
-  const inUse = fmtNum(stored ? stored.value : DEFAULT_PCT, 1)
+  if (readOnly) return <p className="note note--help">{t('data.params.returnShown', { rate: fmtNum(stored ? stored.value : DEFAULT_PCT, 1) })}</p>
   return (
-    <SettingsSection title={t('data.params.return')} description={readOnly ? undefined : t('data.params.returnHint')}>
-      {readOnly ? (
-        <p className="note note--help">{t('data.params.returnShown', { rate: inUse })}</p>
-      ) : (
-        <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.return')}>
-          <fieldset className="general-fieldset" disabled={pending}>
-            <div className="general-fields">
-              <Field label={t('data.params.returnInput')}>
-                <NumberInput label={t('data.params.returnInput')} unit={t('common.unit.percent')} value={shown} placeholder={fmtNum(DEFAULT_PCT, 0)}
-                  onChange={setDraft} decimals={1} invalid={invalid} invalidMessage={t('data.params.returnInvalid', { max: MAX_EXPECTED_RETURN_PCT })} />
-              </Field>
-            </div>
-            <p className="note note--help">{t(stored ? 'data.params.returnInUse' : 'data.params.returnDefault', { rate: inUse })}</p>
-            <div className="general-actions">
-              {changed && <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>}
-              <button type="submit" className="btn btn--primary" disabled={!valid || !changed}>{t('data.common.save')}</button>
-            </div>
-          </fieldset>
-        </form>
-      )}
-    </SettingsSection>
+    <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.returnInput')}>
+      <fieldset className="general-fieldset" disabled={pending}>
+        <div className="general-fields">
+          <Field label={t('data.params.returnInput')}>
+            <NumberInput label={t('data.params.returnInput')} value={shown}
+              onChange={setDraft} decimals={1} invalid={invalid} invalidMessage={t('data.params.returnInvalid', { max: MAX_EXPECTED_RETURN_PCT })} />
+          </Field>
+        </div>
+        <p className="note note--help">{t('data.params.returnMeaning', { rate: fmtNum(DEFAULT_PCT, 0) })}</p>
+        {changed && <div className="general-actions">
+          <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>
+          <button type="submit" className="btn btn--primary" disabled={!valid}>{t('data.common.save')}</button>
+        </div>}
+      </fieldset>
+    </form>
   )
 }

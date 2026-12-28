@@ -102,9 +102,9 @@ export function AppShell() {
           {/* outside the route branch, the Suspense and the boundary: the hamburger and the title are there while a page loads or fails */}
           <TitleRow
             title={title}
-            subtitle={(path === '/close' || settingsArea) ? undefined : route.subtitle ? createElement(route.subtitle) : <Freshness dataOnly={path === '/'} />}
+            subtitle={(path === '/close' || settingsArea || route.noAmounts) ? undefined : route.subtitle ? createElement(route.subtitle) : <Freshness dataOnly={path === '/'} />}
             primary={actionInTitle ? <div ref={setRecordActionSlot} className="page-action-slot" /> : route.primary ? createElement(route.primary) : null}
-            actions={route.section === 'dashboard' ? <CurrencySwitch /> : null}
+            actions={route.section === 'dashboard' && !route.noAmounts ? <CurrencySwitch /> : null}
             drawerOpen={drawerOpen}
             onMenu={openDrawer}
             menuButtonRef={menuButtonRef}

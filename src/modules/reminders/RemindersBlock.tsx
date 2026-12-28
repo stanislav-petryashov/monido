@@ -88,12 +88,13 @@ export function RemindersBlock() {
   if (!reminders.isFetchedAfterMount) return <Loading className="reminder-state" />
   // a failed re-read keeps settings read on this visit; an answer cached before it is not shown as the current one
   if (!reminders.data || (reminders.isError && reminders.dataUpdatedAt < mountedAt)) return <PageError className="reminder-state">{t('modules.reminders.loadFailed')}</PageError>
+  const waiting = !reminders.data.configured && <p className="reminder-state">{t('notifications.waitingBot')}</p>
   // the schedule is a setting of the family: others see what will happen, not the form
-  if (!canManage) return <p className="reminder-state">{stateLine(t, reminders.data)}</p>
-  return <RemindersForm view={reminders.data} />
+  if (!canManage) return waiting || <p className="reminder-state">{stateLine(t, reminders.data)}</p>
+  return <>{waiting}<RemindersForm view={reminders.data} /></>
 }
 
-/** The settings of a configured bot; the form starts from the view it was mounted with. */
+/** The schedule, which may be set before the bot is connected; the form starts from the view it was mounted with. */
 function RemindersForm({ view }: { view: RemindersView }) {
   const { t } = useTranslation()
   const toast = useToast()
@@ -176,13 +177,12 @@ function RemindersForm({ view }: { view: RemindersView }) {
         {changed && <Notice tone="neutral">{t('modules.reminders.unsaved')}</Notice>}
       </div>
 
-      <Notice tone={!view.configured || settings.lastError ? 'warning' : 'neutral'}>
-
+      {view.configured && <Notice tone={settings.lastError ? 'warning' : 'neutral'}>
         {settings.lastError
           ? <span className="close-foot__error">{t('modules.reminders.lastError', { error: errorMessage(settings.lastError.code, settings.lastError.params, t('modules.reminders.sendFailed')) })}{' '}</span>
           : last && <>{t('modules.reminders.lastSent', { at: last })}{' '}</>}
-        {!view.configured ? t('notifications.connectFirst') : stateLine(t, view)}
-      </Notice>
+        {stateLine(t, view)}
+      </Notice>}
     </>
   )
 }

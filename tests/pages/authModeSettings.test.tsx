@@ -19,15 +19,12 @@ it.each(['password', 'telegram'] as const)('offers the password, Telegram and th
   render(mode)
   expect(await screen.findByRole('combobox', { name: 'Sign-in method' })).toBeEnabled()
   expect(screen.getAllByRole('option').map(option => option.getAttribute('value'))).toEqual(['password', 'telegram', 'oidc'])
-  expect(screen.queryByRole('option', { name: 'No authentication' })).toBeNull()
 })
 
-it('shows env-only no authentication as frozen with an explanatory badge', async () => {
+it('with sign-in off says so plainly and links to how to turn it on, with nothing to pick', async () => {
   render('none', true)
-  const select = await screen.findByRole('combobox', { name: 'Sign-in method' })
-  expect(select).toBeDisabled()
-  expect(select).toHaveValue('none')
-  expect(screen.getByRole('option', { name: 'No authentication' })).toBeInTheDocument()
-  expect(screen.getByText('Changes only through .env')).toHaveClass('chip')
+  expect(await screen.findByText('There is no password: anyone who opens this address sees everything and can change it.')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'How to turn sign-in on' })).toHaveAttribute('href', expect.stringContaining('#turning-sign-in-on'))
+  expect(screen.queryByRole('combobox')).toBeNull()
   expect(screen.queryByRole('dialog')).toBeNull()
 })

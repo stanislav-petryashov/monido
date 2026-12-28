@@ -9,7 +9,7 @@ export const advisorClient: ClientModule = {
   key: 'advisor',
   routes: [
     {
-      section: 'dashboard', path: '/advisor', group: 'planning', bottomBar: 80, title: 'modules.advisor.title', icon: IconMessageCircleQuestion, order: 60,
+      section: 'dashboard', path: '/advisor', noAmounts: true, group: 'planning', bottomBar: 80, title: 'modules.advisor.title', icon: IconMessageCircleQuestion, order: 60,
       page: lazyWithChunks(() => import('./AskClaudePage').then(m => ({ default: m.AskClaudePage })), 'advisor', 'records'),
     },
     {

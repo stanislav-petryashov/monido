@@ -10,8 +10,8 @@ describe('Settings → Data', () => {
     const { container } = renderAdmin(<DataView />)
     const text = container.textContent!
     expect(text).toContain('Export CSV')
-    expect(text.indexOf('Export CSV')).toBeLessThan(text.indexOf('Setup wizard'))
-    expect(text.indexOf('Setup wizard')).toBeLessThan(text.indexOf('Replace or delete data'))
+    expect(text.indexOf('Export CSV')).toBeLessThan(text.indexOf('Step-by-step setup'))
+    expect(text.indexOf('Step-by-step setup')).toBeLessThan(text.indexOf('Replace or delete data'))
   })
 
   it('keeps destructive actions folded until requested, without sending a mutation', () => {

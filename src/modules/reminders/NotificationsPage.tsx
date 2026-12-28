@@ -41,15 +41,16 @@ export function NotificationsPage() {
   const editable = canManage && users.data?.mode !== 'demo'
   return <div className="general-settings family-settings notifications-settings">
     <AdminReadNotice queries={[users, reminders, telegram]} />
-    <SettingsSection title={t('notifications.channels')} description={t('notifications.channelsHint')}>
+    <SettingsSection title={t('users.signIn.bot.title')}>
       {users.data ? <div id="notification-bot">
-        {users.data.bot.configured && !users.data.bot.problem ? <Disclosure title={t('users.signIn.bot.title')} hint={users.data.bot.username ? `@${users.data.bot.username}` : undefined}>
+        {users.data.bot.configured && !users.data.bot.problem ? <Disclosure title={users.data.bot.username ? `@${users.data.bot.username}` : t('users.signIn.bot.readyNoName')}>
           <BotSettings users={users.data} />
         </Disclosure> : <BotSettings users={users.data} />}
       </div> : users.isPending && <Loading className="reminder-state" />}
     </SettingsSection>
-    {editable && <SettingsSection title={t('notifications.recipients')} description={t('notifications.recipientsHint')}>
-      <div className="notification-recipients">{users.data?.users.filter(u => u.telegram).map(user => {
+    {/* without a bot there is nobody to write to: every button here would be off */}
+    {editable && users.data?.bot.configured && <SettingsSection title={t('notifications.recipients')} description={t('notifications.recipientsHint')}>
+      <div className="notification-recipients">{users.data.users.filter(u => u.telegram).map(user => {
         const preferences = telegram.data?.users.find(p => p.userId === user.id)
         return <div className="notification-recipient" key={user.id}><div><strong>{user.member}</strong><span className="note">{user.telegram}</span></div>
           <Switch label={t('notifications.forMember', { name: user.member })} checked={preferences?.reminders ?? false} disabled={pending || !preferences} onChange={reminders => void run(() => write(() => apiSend(`/api/family-telegram/users/${user.id}`, 'PUT', { reminders }), null, t('data.common.saveFailed')))} />
@@ -60,10 +61,10 @@ export function NotificationsPage() {
           if (await confirm({ title: t('family.disconnectChat'), text: t('family.disconnectChatHint', { name: r.title }), confirmLabel: t('family.disconnectChat'), tone: 'danger' })) await run(() => write(() => apiSend('/api/reminders/link', 'DELETE'), [t('family.chatDisconnected'), r.title], t('data.common.saveFailed')))
         }}>{t('modules.reminders.unlink')}</button>
       </div>)}
-      {users.data && <FamilyChats bot={users.data.bot} actions={<>
+      <FamilyChats bot={users.data.bot} actions={<>
         {!testing && <button className="btn btn--ghost" type="button" disabled={!reminders.data?.configured || !candidates.length || pending} onClick={() => setTesting(true)}>{t('notifications.test')}</button>}
         <Link to="/settings/family" className="link-accent">{t('notifications.linkPersonal')}</Link>
-      </>} />}
+      </>} />
       {testing && <div className="notification-test"><p className="note">{t('notifications.testHint')}</p>
         <Field label={t('notifications.sendTo')}><Select value={recipientId} disabled={pending} onChange={e => setSelected(e.target.value)}>{candidates.map(r => <option key={r.id} value={r.id}>{r.title || t('modules.reminders.noName')}</option>)}</Select></Field>
         <div className="family-actions"><button className="btn btn--ghost" type="button" disabled={pending} onClick={() => setTesting(false)}>{t('common.cancel')}</button>

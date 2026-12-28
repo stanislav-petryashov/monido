@@ -34,6 +34,7 @@
 .general-disclosure > summary::-webkit-details-marker { display: none; }
 .general-disclosure > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 @media (max-width: 760px) {
+  .general-fields > :only-child { grid-column: 1 / -1; }
   .general-settings { padding-inline: var(--sp-2); }
   .general-settings > .settings-section { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding-block: var(--sp-3); }
   .general-settings .settings-section__text { max-width: none; }

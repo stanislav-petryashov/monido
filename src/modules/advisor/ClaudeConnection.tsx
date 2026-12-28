@@ -11,6 +11,7 @@ import { fmtDayYear } from '../../lib/formatters'
 import { useAuth } from '../../lib/authState'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { Field } from '../../pages/admin/ui/Field'
+import { EnableSignIn } from '../../pages/settings/EnableSignIn'
 import { SetupBar } from '../../pages/setup/SetupBar'
 import { useConnector, useDisconnect } from './useConnector'
 import '../../styles/setup.css'
@@ -58,12 +59,16 @@ export function ClaudeConnection() {
     <div role="alert"><Notice tone="warning" title={t('modules.advisor.connect.checkFailed')}>{t('modules.advisor.connect.checkFailedHint')}</Notice></div>
     <div className="form-actions form-actions--start">{check}</div>
   </div>
-  if (!view?.available || !view.mcpUrl) return <div className="form-stack">
-    <p className="alert alert--warning" role="status">{t(`modules.advisor.connect.unavailable.${view?.reason ?? 'auth_mode'}`)}</p>
-    <p className="note">{t(view?.reason === 'app_url' ? 'modules.advisor.connect.serverSetup' : 'modules.advisor.connect.authSetup')}</p>
-    {view?.reason !== 'app_url' && <Link to="/settings/family" className="link-accent">{t('routes.familyAccess')}</Link>}
+  // nobody can turn sign-in on from here; the page reads the state again when it is returned to
+  if (!view || view.reason === 'auth_mode') return <div className="form-stack">
+    <p className="alert alert--warning" role="status">{t('modules.advisor.connect.signInOff')}</p>
+    <EnableSignIn />
+  </div>
+  if (!view.available || !view.mcpUrl) return <div className="form-stack">
+    <p className="alert alert--warning" role="status">{t(`modules.advisor.connect.unavailable.${view.reason}`)}</p>
+    <p className="note">{t(view.reason === 'app_url' ? 'modules.advisor.connect.serverSetup' : 'modules.advisor.connect.authSetup')}</p>
+    {view.reason !== 'app_url' && <Link to="/settings/family" className="link-accent">{t('routes.familyAccess')}</Link>}
     <p className="field__hint">{t('modules.advisor.connect.autoReady')}</p>
-    <div className="form-actions form-actions--start">{check}</div>
   </div>
 
   async function copy() {

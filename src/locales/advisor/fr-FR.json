@@ -5,7 +5,6 @@
       "copyFailed": "Impossible de copier",
       "connect": {
         "unavailable": {
-          "auth_mode": "Choisissez le mot de passe familial ou la connexion via Telegram pour utiliser le connecteur.",
           "app_url": "Le serveur doit être joignable à une adresse https, et APP_URL n’en est pas une.",
           "fallback": "Le connecteur de Claude est désactivé tant que la connexion via Telegram n’a aucun gestionnaire lié : liez-en un ou passez au mot de passe familial."
         },
@@ -107,8 +106,6 @@
         "titleFamily": "Autoriser Claude à agir au nom de la famille ?"
       },
       "manual": {
-        "title": "Copier une question avec vos données",
-        "description": "Aucun connecteur ni connexion via Telegram nécessaire. Prévisualisez la question sur le patrimoine net, puis copiez-la pour votre propre compte Claude. Rien n’est envoyé automatiquement ; l’aperçu contient les montants réels, même si les montants sont masqués.",
         "preview": "Prévisualiser la question"
       },
       "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter."

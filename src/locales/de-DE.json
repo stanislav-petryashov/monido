@@ -502,7 +502,6 @@
     },
     "loans": {
       "title": "Kreditraten",
-      "loan": "Kredit",
       "note": "Aus dem Tilgungsplan jedes Kredits ausgefüllt. Ändern Sie einen Betrag, wenn die Bank etwas anderes abgebucht hat; null, wenn nichts gezahlt wurde.",
       "amount": "Betrag",
       "scheduled": "Laut Tilgungsplan: {{amount}}",
@@ -1131,7 +1130,6 @@
     "signIn": {
       "choose": "Anmeldeart",
       "options": {
-        "none": "Keine Authentifizierung",
         "password": "Familienpasswort",
         "telegram": "Telegram"
       },
@@ -1141,7 +1139,6 @@
         "demo": "Dies ist eine Demo: Anmeldung und Rechte werden nicht verwendet.",
         "none": "Die Anmeldung ist deaktiviert. Jeder mit Zugriff auf diese Adresse hat volle Rechte."
       },
-      "locked": "Änderung nur über .env",
       "fallback": "Die Telegram-Anmeldung war zu Beginn deaktiviert: Kein Konto, das Nutzer und Einstellungen verwaltet, ist mit Telegram verknüpft. Verknüpfen Sie eines und schalten Sie es wieder um, oder bleiben Sie beim Familienpasswort.",
       "password": {
         "title": "Familienpasswort",
@@ -1267,8 +1264,6 @@
   },
   "notifications": {
     "title": "Benachrichtigungen",
-    "channels": "Zustellkanäle",
-    "channelsHint": "Verbinden Sie Dienste, die Benachrichtigungen senden.",
     "recipients": "Empfänger",
     "recipientsHint": "Wer Erinnerungen in Telegram erhält.",
     "schedule": "Zeitplan",
@@ -1282,7 +1277,6 @@
     "sharedChat": "Gemeinsamer Chat",
     "forMember": "Erinnerungen: {{name}}",
     "chatSettings": "Chat-Einstellungen",
-    "legacy": "Zuvor verknüpfter Chat",
-    "connectFirst": "Verbinden Sie den Telegram-Bot unter Zustellkanäle. Den Zeitplan können Sie schon jetzt vorbereiten."
+    "legacy": "Zuvor verknüpfter Chat"
   }
 }

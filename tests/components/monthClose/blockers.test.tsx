@@ -1,5 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react'
-import { fmtCurrencyCents, fmtDay, fmtMonth } from '../../../src/lib/formatters'
+import { fmtCurrency, fmtDay, fmtMonth } from '../../../src/lib/formatters'
 import { ru, withLanguage } from '../../helpers/i18n'
 import { resetAuth } from '../../../src/lib/authState'
 import { account, barFigure, base, closable, obstacleLines, renderScreen, stubState } from '../../helpers/monthClose'
@@ -18,7 +18,7 @@ describe('Month-close wizard', () => {
     // an untouched row has no mark of its own: the progress card counts it
     const deposit = screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!
     expect(within(deposit).queryByText('not filled')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveAttribute('aria-invalid', 'true')
   })
 
@@ -100,7 +100,7 @@ describe('Month-close wizard', () => {
   it('the previous balance sits in the meta line under the account name', async () => {
     stubState(base)
     renderScreen()
-    const hint = await screen.findByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))
+    const hint = await screen.findByText(fmtDay('2031-05-31') + ': ' + fmtCurrency(5800, 'RUB'))
     const cell = hint.closest('td')!
     expect(within(cell).getByText('Quillmark Bank')).toBeInTheDocument()
     expect(within(cell).queryByLabelText('Balance: Quillmark Bank')).toBeNull()
@@ -176,7 +176,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     const { typeText } = await import('../../helpers/adminScreens')
     stubState({ ...base, rows: [{ ...account('Quillmark Bank'), balance: 1 }, { ...account('Deposit'), balance: 1, active: 0, passive: 0, expense: 0 }] }, (_url, init) => ({ ...base, rows: JSON.parse(String(init.body)).rows }))
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     expect(marks()).not.toEqual([])
     expect(screen.queryByRole('button', { name: 'No income or expenses this month' })).toBeNull()

@@ -161,7 +161,6 @@
           "previous": "恢复此次修改之前记录的数值。"
         },
         "actor": {
-          "family": "家庭密码",
           "demo": "演示访客"
         },
         "undone": "已撤销修改：{{change}}",
@@ -190,7 +189,6 @@
       }
     },
     "params": {
-      "inflation": "通货膨胀",
       "inflationShown": "用于计算的通货膨胀率：每年{{rate}}%，以{{currency}}计",
       "inflationSaved": "通货膨胀率已保存",
       "backupSaved": "数据库副本已保存",
@@ -257,16 +255,11 @@
       "backupTitle": "数据库备份",
       "csvTitle": "CSV 表格",
       "csvNote": "用于在电子表格中查看和分析。不能用于恢复数据。",
-      "backupPrivacy": "备份包含个人数据。请妥善保管。",
       "restoreWarning": "数据将被替换。我们会先保留当前数据库的副本。登录信息保持不变。",
       "dateFormat": "日期格式",
       "currencySearchShort": "代码或名称",
-      "return": "预期收益率",
-      "returnHint": "您对财务自由目标所持资产的年化收益预期。该目标的预测按此增长，区间为其上下各三个百分点。",
       "returnInput": "年收益率",
       "returnShown": "每年 {{rate}}%",
-      "returnInUse": "当前：每年 {{rate}}%。",
-      "returnDefault": "未设置：预测按每年 {{rate}}% 计算。",
       "returnInvalid": "0 到 {{max}}%",
       "returnSaved": "预期收益率已保存"
     },
@@ -600,7 +593,6 @@
       "noConnection": "无法连接服务器",
       "unsaved": "有未保存的更改",
       "retry": "重试",
-      "saveDraft": "保存草稿",
       "old": "可以补全的较早月份",
       "oldMissing_other": "{{month}}：缺少{{count}}个账户的数据",
       "oldNote": "这些月份是在使用向导之前录入的，不影响录入新月份。在<accounts>“账户”</accounts>页面可以更正已有的数值；缺失的账户无法在那里补录。",
@@ -627,9 +619,6 @@
       "activeHelp": "通过工作获得的收入，例如税后工资、奖金或劳务报酬。",
       "passiveHelp": "储蓄或资产带来的收入，例如利息、股息或租金。",
       "expenseHelp": "本月从此账户支付的费用。本人账户之间的转账不计入支出，贷款还款请在贷款部分填写。",
-      "periodTitle": "{{month}}结账",
-      "periodIntro": "请填写截至{{date}}的账户余额。家庭财务报告将列出这些余额以及本月的收入和支出。",
-      "periodIntroBalance": "请填写截至{{date}}的账户余额，以生成家庭财务报告。",
       "balanceAt": "截至{{date}}的余额",
       "unchangedHelp": "如果余额与上月相同且本月账户没有任何交易，请选择“无变动”。收入和支出将记为零。",
       "unchangedHelpBalance": "如果余额与上月相同且本月账户没有任何交易，请选择“无变动”沿用上月余额。",
@@ -718,8 +707,6 @@
       "accountCurrencies": "账户货币",
       "addCurrency": "添加货币",
       "trackOff": "仅用余额结算月份。之前录入的收入和支出会保留。",
-      "inflationHint": "用于计算净资产的实际增长。",
-      "inflationHelp": "选择日常支出的货币。",
       "imf": "IMF 数据",
       "inflationMissing": "不计算净资产的实际增长。",
       "forTotals": "用于合计",
@@ -727,7 +714,6 @@
     },
     "history": {
       "title": "导入历史",
-      "text": "补上开始使用之前的月份：从电子表格导入月末余额，每月一行、每个账户一列，或每个余额一行（月份、账户、余额、币种）。每个月整体结算；收入和支出留空。",
       "endsAt": "表格必须在 {{month}} 结束，即您第一个已结算月份的前一个月。",
       "until": "表格最晚可在 {{month}} 结束；月度结算向导会在其后继续。",
       "paste": "粘贴表格或选择文件",

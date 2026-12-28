@@ -34,13 +34,13 @@ describe('Month-close wizard', () => {
   it('warns that rows already stored for this month will be replaced on closing', async () => {
     stubState({ ...base, strayRows: 2 })
     renderScreen()
-    expect(await screen.findByText(/This month already has 2 entries that were not made through the wizard/)).toBeInTheDocument()
+    expect(await screen.findByText(/This month already has 2 entries made elsewhere/)).toBeInTheDocument()
   })
 
   it('puts “Reopen” beside the month’s title, above the accounts, and names the waiting months', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
-    const title = await screen.findByRole('heading', { level: 2, name: 'Closing June' })
+    const title = await screen.findByRole('heading', { level: 2, name: 'Close June' })
     const undo = screen.getByRole('button', { name: 'Reopen May 2031' })
     expect(title.parentElement).toContainElement(undo)
     expect(undo.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -217,7 +217,7 @@ describe('Month-close action bar', () => {
     expect(await screen.findByRole('button', { name: 'Close ' + fmtMonth('2031-06') })).toHaveClass('btn--primary')
   })
 
-  it('one floating bar holds the figure, the totals, the save state, “Save draft” and a blocked but focusable Close', async () => {
+  it('one floating bar holds the figure, the totals, the save state, and a blocked but focusable Close', async () => {
     stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }, { currency: 'USD', income: 0, expense: 0, balanceChange: 10 }] })
     renderScreen()
     const close = await screen.findByRole('button', { name: 'Close June 2031' })
@@ -227,11 +227,8 @@ describe('Month-close action bar', () => {
     expect(bar.querySelector('.close-bar__fig')).toHaveTextContent('0 of 2accounts filled')
     expect(bar.querySelectorAll('.close-bar__total')).toHaveLength(2)
     expect(within(bar).getByText('Changes save on their own')).toHaveClass('close-bar__status')
-    const save = within(bar).getByRole('button', { name: 'Save draft' })
-    expect(save).toHaveClass('btn--ghost')
     expect(close).toHaveClass('btn--primary')
-    expect(save.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: 'Save draft' })).toHaveLength(1)
+    expect(within(bar).getAllByRole('button')).toEqual([close])
     // blocked: focusable, aria-disabled, its reason read out; a press does nothing
     expect(close).not.toBeDisabled()
     expect(close).toHaveAttribute('aria-disabled', 'true')
@@ -250,11 +247,15 @@ describe('Month-close action bar', () => {
     expect(screen.queryByRole('region', { name: 'Month totals' })).toBeNull()
   })
 
-  it('on a phone “Save draft” is a text button', async () => {
+  it('offers “Retry” only after a failed save; on a phone it is a text button', async () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 640px)', addEventListener: () => {}, removeEventListener: () => {} }))
-    stubState(base)
+    stubState(base, () => { throw new Error('offline') })
     renderScreen()
-    expect(await screen.findByRole('button', { name: 'Save draft' })).toHaveClass('btn--quiet')
+    const input = await screen.findByLabelText('Balance: Quillmark Bank')
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
+    fireEvent.change(input, { target: { value: '5' } })
+    fireEvent.blur(input)
+    expect(await screen.findByRole('button', { name: 'Retry' })).toHaveClass('btn--quiet')
   })
 
   it('formats the month totals as money under a label', async () => {
@@ -262,7 +263,7 @@ describe('Month-close action bar', () => {
     renderScreen()
     const totals = await screen.findByRole('region', { name: 'Month totals' })
     expect(totals).toHaveTextContent('RUB')
-    expect(totals).toHaveTextContent(/income 1,200\.00\s*expenses 50\.50\s*balance change \+300\.00/)
+    expect(totals).toHaveTextContent(/income 1,200\s*expenses 51\s*balance change \+300/)
     expect(totals).not.toHaveTextContent('·')
   })
 
@@ -359,7 +360,7 @@ it('keeps the saved backlog month and native currency groups after the queue adv
   const result = await screen.findByRole('link', { name: 'View results' })
   expect(result).toHaveAttribute('href', '/?month=2031-06')
   const summary = result.closest('section')!
-  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: ₽120.00', 'Account balances: $30.00', 'Left after expenses: ₽40.00', 'Overspent: $5.00']))
+  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: ₽120', 'Account balances: $30', 'Left after expenses: ₽40', 'Overspent: $5']))
   expect(summary).not.toHaveTextContent('Net worth')
 })
 
@@ -375,13 +376,13 @@ it('formats successful results in their own currencies even when the quick view 
   renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
   fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
   const summary = (await screen.findByRole('link', { name: 'View results' })).closest('section')!
-  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: $12,345.00', 'Account balances: −£12.34', 'Income: $1.25', 'Expenses: $0.00', 'Left after expenses: $1.25']))
+  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: $12,345', 'Account balances: −£12', 'Income: $1', 'Expenses: $0', 'Left after expenses: $1']))
   expect(summary).not.toHaveTextContent('USD')
   expect(summary).not.toHaveTextContent('EUR')
   sessionStorage.removeItem('fc.viewCurrency')
 })
 
-it('formats Russian successful results in rubles with cents', async () => {
+it('formats Russian successful results in whole rubles', async () => {
   await withLanguage('ru-RU', async () => {
     const ready = { ...base, problems: [], rows: base.rows.map((r, i) => ({ ...r, balance: i ? 0 : 12345.67, active: 0, passive: 0, expense: 0 })) }
     const next = { ...base, month: '2031-07', queue: ['2031-07'] }
@@ -389,7 +390,7 @@ it('formats Russian successful results in rubles with cents', async () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))
     const summary = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).closest('section')!
-    expect(facts(summary).map(f => f.replace(/\u00a0/g, ' '))).toContain(`${ru('data.close.resultBalances')}: 12 345,67 ₽`)
+    expect(facts(summary).map(f => f.replace(/\u00a0/g, ' '))).toContain(`${ru('data.close.resultBalances')}: 12 346 ₽`)
   })
 })
 

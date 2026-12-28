@@ -165,7 +165,6 @@
           "previous": "Restaurer les valeurs enregistrées avant cette modification."
         },
         "actor": {
-          "family": "Mot de passe familial",
           "demo": "Visiteur de la démo"
         },
         "undone": "Modification annulée : {{change}}",
@@ -194,7 +193,6 @@
       }
     },
     "params": {
-      "inflation": "Inflation",
       "inflationShown": "Inflation pour les calculs : {{rate}} % par an, en {{currency}}",
       "inflationSaved": "Inflation enregistrée",
       "backupSaved": "Copie de la base de données enregistrée",
@@ -261,16 +259,11 @@
       "backupTitle": "Sauvegarde de la base de données",
       "csvTitle": "Tableaux CSV",
       "csvNote": "Pour consulter et analyser dans un tableur. Ne permet pas de restaurer les données.",
-      "backupPrivacy": "Les sauvegardes contiennent des données personnelles. Conservez-les en lieu sûr.",
       "restoreWarning": "Les données seront remplacées. Nous conserverons d’abord une copie de la base de données actuelle. Les identifiants de connexion restent les mêmes.",
       "dateFormat": "Format de date",
       "currencySearchShort": "Code ou nom",
-      "return": "Rendement attendu",
-      "returnHint": "Le rendement annuel que vous attendez de ce que détient l’objectif d’indépendance financière. Sa prévision croît à ce taux, et sa bande s’étend de trois points de part et d’autre.",
       "returnInput": "Rendement par an",
       "returnShown": "{{rate}} % par an",
-      "returnInUse": "Utilisé : {{rate}} % par an.",
-      "returnDefault": "Non défini : les prévisions utilisent {{rate}} % par an.",
       "returnInvalid": "De 0 à {{max}} %",
       "returnSaved": "Rendement attendu enregistré"
     },
@@ -628,7 +621,6 @@
       "noConnection": "pas de connexion au serveur",
       "unsaved": "Des modifications ne sont pas enregistrées",
       "retry": "Réessayer",
-      "saveDraft": "Enregistrer le brouillon",
       "old": "Mois plus anciens que vous pouvez compléter",
       "oldMissing_one": "{{month}} : données manquantes pour {{count}} compte",
       "oldMissing_many": "{{month}} : données manquantes pour {{count}} comptes",
@@ -657,9 +649,6 @@
       "activeHelp": "Argent reçu en contrepartie d’un travail, par exemple un salaire net, une prime ou des honoraires.",
       "passiveHelp": "Revenus tirés de l’épargne ou du patrimoine, par exemple des intérêts, des dividendes ou des loyers.",
       "expenseHelp": "Argent dépensé depuis ce compte pendant le mois. Excluez les virements entre vos comptes. Saisissez les remboursements d’emprunts dans la rubrique des prêts.",
-      "periodTitle": "Clôturer {{month}}",
-      "periodIntro": "Saisissez les soldes au {{date}}. Ils figureront dans le bilan familial avec les revenus et les dépenses.",
-      "periodIntroBalance": "Saisissez les soldes au {{date}} pour le bilan familial.",
       "balanceAt": "Solde au {{date}}",
       "unchangedHelp": "Choisissez « Aucun changement » si le solde est identique et si le compte n’a enregistré aucune opération. Les revenus et les dépenses sont fixés à zéro.",
       "unchangedHelpBalance": "Choisissez « Aucun changement » si le solde est identique et si le compte n’a enregistré aucune opération. Le solde précédent est repris.",
@@ -758,8 +747,6 @@
       "accountCurrencies": "Devises des comptes",
       "addCurrency": "Ajouter une devise",
       "trackOff": "Clôturer les mois avec les soldes seulement. Les revenus et dépenses déjà saisis sont conservés.",
-      "inflationHint": "Pour calculer la croissance réelle du patrimoine.",
-      "inflationHelp": "Choisissez la devise des dépenses courantes.",
       "imf": "Données du FMI",
       "inflationMissing": "La croissance réelle du patrimoine n’est pas calculée.",
       "forTotals": "pour les totaux",
@@ -767,7 +754,6 @@
     },
     "history": {
       "title": "Importer l’historique",
-      "text": "Reprenez les mois d’avant votre début : les soldes de fin de mois depuis un tableur, une ligne par mois et une colonne par compte, ou une ligne par solde (mois, compte, solde, devise). Chaque mois est clôturé en entier ; les revenus et les dépenses restent vides.",
       "endsAt": "Le tableau doit se terminer en {{month}}, le mois avant votre premier mois clôturé.",
       "until": "Le tableau peut se terminer au plus tard en {{month}} ; l’assistant de clôture continue après.",
       "paste": "Collez le tableau ou choisissez un fichier",

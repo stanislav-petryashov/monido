@@ -47,17 +47,16 @@ describe('Parameters screen', () => {
     stubApi({ parameters, currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={ParametersView} />)
     await screen.findByRole('combobox', { name: 'Language' })
-    expect(headings()).toEqual(['Language', 'Currencies', 'Income and expenses', 'Inflation', 'Expected return'])
+    expect(headings()).toEqual(['Language', 'Currencies', 'Income and expenses', 'For calculations'])
   })
 
   it('Parameters puts each block in a settings row', async () => {
     stubApi({ parameters, currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={ParametersView} />)
     await screen.findByRole('combobox', { name: 'Language' })
-    for (const name of ['Language', 'Inflation', 'Currencies']) {
+    for (const name of ['Language', 'Currencies']) {
       expect(screen.getByRole('region', { name })).toHaveClass('settings-section')
     }
-    expect(screen.getByRole('region', { name: 'Inflation' })).toHaveTextContent(/International Monetary Fund|IMF/)
   })
 
   it('previews the language and says whom it is for', async () => {
@@ -508,15 +507,31 @@ describe('TagList', () => {
   })
 })
 
+/** Opens the folded "For calculations" row */
+async function openCalculations() {
+  const row = (await screen.findByText('For calculations')).closest('details')!
+  row.open = true
+  fireEvent(row, new Event('toggle'))
+  return row
+}
+
 describe('Parameters screen: expected return', () => {
-  const section = () => within(screen.getByRole('region', { name: 'Expected return' }))
-  const input = () => screen.findByRole('textbox', { name: 'Return a year (%)' })
+  const section = () => within(screen.getByRole('form', { name: 'Savings growth, % a year' }))
+  const input = async () => { await openCalculations(); return screen.findByRole('textbox', { name: 'Savings growth, % a year' }) }
+
+  it('is folded with inflation, both figures said in its row', async () => {
+    stubApi({ parameters: [{ rowid: 3, key: 'inflation_rate', value: 8.7, description: null }], currencies: [{ rowid: 1, code: 'EUR', inflation: 1 }] })
+    renderPage(<DataPage screen={ParametersView} />)
+    const row = (await screen.findByText('For calculations')).closest('details')!
+    expect(row).not.toHaveAttribute('open')
+    expect(row).toHaveTextContent('inflation 8.7%, savings growth 8%')
+  })
 
   it('says 8% is in use until set, creates the parameter on Save and refuses a value out of range', async () => {
     const fetchMock = stubApi({ parameters: [], currencies: [] }, { answer: WRITES_OK })
     renderPage(<DataPage screen={ParametersView} />)
     const field = await input()
-    expect(section().getByText('Not set: the forecasts use 8% a year.')).toBeInTheDocument()
+    expect(section().getByText(/Left empty, we take 8%\./)).toBeInTheDocument()
     fireEvent.change(field, { target: { value: '45' } })
     expect(section().getByRole('button', { name: 'Save' })).toBeDisabled()
     fireEvent.change(field, { target: { value: '6,5' } })
@@ -528,10 +543,17 @@ describe('Parameters screen: expected return', () => {
     const fetchMock = stubApi({ parameters: [{ rowid: 7, key: 'expected_return', value: 6, description: null }], currencies: [] }, { answer: WRITES_OK })
     renderPage(<DataPage screen={ParametersView} />)
     const field = await input()
-    expect(section().getByText('In use: 6% a year.')).toBeInTheDocument()
     fireEvent.change(field, { target: { value: '7' } })
     fireEvent.click(section().getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([{ method: 'PUT', url: '/api/admin/parameters/7', body: { value: 7 } }]))
+  })
+
+  it('an emptied field goes back to 8%: the parameter is deleted', async () => {
+    const fetchMock = stubApi({ parameters: [{ rowid: 7, key: 'expected_return', value: 6, description: null }], currencies: [] }, { answer: { ...WRITES_OK, 'DELETE *': () => jsonResponse({ ok: true }) } })
+    renderPage(<DataPage screen={ParametersView} />)
+    fireEvent.change(await input(), { target: { value: '' } })
+    fireEvent.click(section().getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(sent(fetchMock, 'DELETE').map(c => c.url)).toEqual(['/api/admin/parameters/7']))
   })
 })
 
@@ -541,16 +563,17 @@ describe('Parameters screen: inflation', () => {
   const currencies = [{ rowid: 1, code: 'EUR', inflation: 0 }, { rowid: 2, code: 'RUB', inflation: 1 }, { rowid: 3, code: 'USD', inflation: 0 }]
   const rate = { rowid: 3, key: 'inflation_rate', value: 8.7, description: null }
 
-  const section = () => within(screen.getByRole('region', { name: 'Inflation' }))
+  const section = () => within(screen.getByRole('form', { name: 'Inflation, % a year' }))
   const save = () => section().getByRole('button', { name: 'Save' })
-  const input = () => screen.findByRole('textbox', { name: 'Inflation for calculations (%)' })
+  const input = async () => { await openCalculations(); return screen.findByRole('textbox', { name: 'Inflation, % a year' }) }
 
   it('keeps rate and currency as a draft until Save and Cancel restores both', async () => {
     const fetchMock = stubInflation([rate], currencies)
     renderPage(<DataPage screen={ParametersView} />)
     const field = await input()
+    // the rate is in another currency than the family's: the choice is open
     const currency = section().getByRole('combobox', { name: 'Currency' })
-    expect(save()).toBeDisabled()
+    expect(section().queryByRole('button', { name: 'Save' })).toBeNull()
     fireEvent.change(field, { target: { value: '9.5' } })
     fireEvent.blur(field)
     fireEvent.change(currency, { target: { value: 'USD' } })
@@ -558,17 +581,18 @@ describe('Parameters screen: inflation', () => {
     fireEvent.click(section().getByRole('button', { name: 'Cancel' }))
     expect(field).toHaveValue('8.7')
     expect(currency).toHaveValue('RUB')
-    expect(save()).toBeDisabled()
+    expect(section().queryByRole('button', { name: 'Save' })).toBeNull()
     fireEvent.change(field, { target: { value: '8.700' } })
-    expect(save()).toBeDisabled()
+    expect(section().queryByRole('button', { name: 'Save' })).toBeNull()
   })
 
-  it('requires both values and creates the rate and currency together on Save', async () => {
+  it('takes the family currency unless another is chosen, and creates the rate and currency together on Save', async () => {
     const fetchMock = stubInflation([], currencies.map(c => ({ ...c, inflation: 0 })))
     renderPage(<DataPage screen={ParametersView} />)
     fireEvent.change(await input(), { target: { value: '4,2' } })
-    expect(save()).toBeDisabled()
-    fireEvent.change(section().getByRole('combobox', { name: 'Currency' }), { target: { value: 'USD' } })
+    expect(section().queryByRole('combobox')).toBeNull()
+    fireEvent.click(section().getByRole('button', { name: 'Another currency' }))
+    expect(section().getByRole('combobox', { name: 'Currency' })).toHaveValue('USD')
     fireEvent.click(save())
     await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([
       { method: 'POST', url: '/api/admin/parameters', body: { key: 'inflation_rate', value: 4.2 } },
@@ -583,8 +607,8 @@ describe('Parameters screen: inflation', () => {
     renderPage(<DataPage screen={ParametersView} />, { client })
     const field = await input()
     fireEvent.change(field, { target: { value: '-0,125' } })
-    fireEvent.submit(screen.getByRole('form', { name: 'Inflation' }))
-    fireEvent.submit(screen.getByRole('form', { name: 'Inflation' }))
+    fireEvent.submit(screen.getByRole('form', { name: 'Inflation, % a year' }))
+    fireEvent.submit(screen.getByRole('form', { name: 'Inflation, % a year' }))
     expect(field).toBeDisabled()
     expect(save()).toBeDisabled()
     await waitFor(() => expect(sent(fetchMock, WRITES)).toHaveLength(1))

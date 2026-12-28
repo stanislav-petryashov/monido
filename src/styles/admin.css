@@ -195,14 +195,16 @@
 /* every month closed: the undo of the last one on its own row */
 .close-head { display: flex; justify-content: flex-end; margin: var(--sp-3) 0 var(--sp-2); }
 /* the table sits on the card's padding: its first and last columns reach the card's edges, the rows are hairlines, no hover band */
-:is(.close-owner, .close-loans) .close-table :is(th, td):first-child { padding-left: 0; }
-:is(.close-owner, .close-loans) .close-table :is(th, td):last-child { padding-right: 0; }
-:is(.close-owner, .close-loans) .close-table tbody tr:hover { background: none; }
-/* the loans: a card of its own after the accounts, its title as a member's name; the schedule in grey beside the amount */
-.close-loans { margin-bottom: var(--sp-2); }
+.close-owner .close-table :is(th, td):first-child { padding-left: 0; }
+.close-owner .close-table :is(th, td):last-child { padding-right: 0; }
+.close-owner .close-table tbody tr:hover { background: none; }
+/* the loans: a card of its own after the accounts, its title as a member's name; a line per loan, the field as wide as an account's */
+.close-loans { margin: var(--sp-3) 0 var(--sp-2); }
 .close-loans__title { margin: 0 0 var(--sp-1); color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
-.close-table--loans td { vertical-align: middle; }
-.close-table .close-loan__sched { width: 100%; color: var(--text-3); font-size: var(--fs-sm); text-align: right; }
+.close-loans__list { margin: 0; padding: 0; list-style: none; }
+.close-loan { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-2); padding: var(--sp-1) 0; }
+.close-loan + .close-loan { border-top: 1px solid var(--rule); }
+.close-loan__amount { flex: none; width: min(220px, 55%); color: var(--text-1); font-size: var(--fs-sm); }
 .close-table input { min-width: 96px; }
 /* the amount fields line up at the top: the balance one carries the difference from last month underneath */
 .close-table td.td-num { vertical-align: top; }
@@ -425,7 +427,7 @@
 
 /* Keep long account names inside their rows. */
 .close-table__account, .close-table__meta { min-width: 0; overflow-wrap: anywhere; }
-/* a phone: the figure and the save state on one row, "Save draft" and "Close" under them, the reload across last; above the menu bar */
+/* a phone: the figure and the save state on one row, "Close" under them (with "Retry" beside it after a failed save), the reload across last; above the menu bar */
 @media (max-width: 640px) {
   .close-view .close-bar { bottom: var(--bottom-bar-height); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 var(--sp-1); padding: var(--sp-1); }
   .close-bar__fig { display: flex; align-items: baseline; gap: var(--sp-1); grid-column: 1; grid-row: 1; }
@@ -433,7 +435,7 @@
   .close-bar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .close-bar__actions { display: contents; }
   .close-bar__body { grid-column: 2; grid-row: 1; text-align: right; }
-  .close-bar__save { grid-column: 1; grid-row: 2; }
+  .close-bar__retry { grid-column: 1; grid-row: 2; }
   .close-bar__close { grid-column: 2; grid-row: 2; order: 2; }
   .close-bar__reload { grid-column: 1 / -1; grid-row: 3; order: 1; }
   .close-bar__totals { display: none; }
@@ -442,22 +444,6 @@
 
 
 .close-view { container: close-form / inline-size; }
-@container close-form (max-width: 1199px) {
-  /* a phone: no header; a row is a block — the identity and the actions across, the amounts two by two, each captioned */
-  .close-table--loans { min-width: 0; }
-  .close-table--loans, .close-table--loans tbody { display: block; width: 100%; }
-  .close-table--loans td, .close-table--loans td:first-child { min-width: 0; max-width: 100%; }
-  .close-table--loans thead { display: none; }
-  .close-loans .close-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-15); padding: var(--sp-2); }
-  .close-table--loans td { height: auto; padding: 0; white-space: normal; }
-  .close-table--loans td:first-child, .close-table--loans td.td-actions { grid-column: 1 / -1; }
-  .close-table--loans td, .close-table--loans td.td-num, .close-table--loans td.td-actions { width: auto; text-align: left; }
-  .close-table--loans input { min-width: 0; width: 100%; }
-  .close-table--loans td.td-num { grid-column: 1 / -1; }
-  .close-table--loans .close-loan__sched { grid-column: 1 / -1; width: auto; text-align: left; }
-  .close-table--loans td.td-num[data-label]::before { content: attr(data-label); display: block; color: var(--text-3); font-size: var(--fs-meta); margin-bottom: var(--sp-05); }
-}
-@container close-form (max-width: 640px) { .close-table--loans tr { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 901px) { .acc-split { grid-template-columns: clamp(320px, 30%, 420px) minmax(0, 1fr); } }
 @container workspace (width < 48rem) { .acc-split > .record-detail { display: none; } .acc-split.admin-split--detail > .record-detail { display: block; } .acc-split.admin-split--detail > .side-list { display: none; } .acc-split .record-detail__back { display: inline-flex; } }
 
@@ -539,10 +525,10 @@
     gap: var(--sp-05) var(--sp-15); padding: var(--sp-15) var(--sp-2);
   }
   .close-owner .close-table--owners tbody > tr > td { padding: 0; }
-  .close-table--owners .close-table__balance::before {
+  .close-table--owners :is(.close-table__balance, .close-ops)::before {
     content: attr(data-label); display: block; color: var(--text-3); font-size: var(--fs-meta); text-align: end;
   }
-  .close-table--owners td:nth-child(3) { text-align: start; }
+  .close-table--owners td:nth-child(3), .close-table--owners .close-ops::before { text-align: start; }
   .close-table--owners .td-actions { grid-column: 2; }
   .close-ops__fields { grid-template-columns: minmax(0,1fr); gap: var(--sp-1); }
   .close-ops__toggle, .close-ops__tools button { min-height: 44px; }

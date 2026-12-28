@@ -6,7 +6,7 @@ import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
-import { classLabel, fmtCurrencyCents, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtNum } from '../../lib/formatters'
+import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtNum } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
@@ -52,8 +52,7 @@ function jumpTo(id: string) {
 /** One line of the obstacles card: its text, with the account's name as a link to the account's fields where there is one */
 interface Obstacle { id: string; line: ReactNode }
 
-const signed = (n: number) => (n > 0 ? `+${fmtMoney(n)}` : fmtMoney(n))
-const signedNum = (n: number) => (n > 0 ? `+${fmtNum(n, 2)}` : fmtNum(n, 2))
+const withSign = (n: number) => (n > 0 ? `+${fmtMoney(n)}` : fmtMoney(n))
 
 interface AmountProps {
   label: string
@@ -70,6 +69,8 @@ interface AmountProps {
   previous?: { value: number; month: string }
   /** The row is started and this field is still empty: "not filled" is said under it */
   missing?: boolean
+  /** For a loan's payment: the schedule's own figure, said under the field once the amount differs from it */
+  scheduled?: number
   /** For a flow: last closed month's figure, said under the empty field; a steady one is offered by a button (flowHintsFor) */
   suggestion?: { value: number; month: string; steady: boolean }
   /** The list of what blocks closing: a marked field points at it, where its problem is said in words */
@@ -83,9 +84,9 @@ interface AmountProps {
  * "9500." does not lose its dot mid-typing, and takes a value from outside ("No activity", a server answer) unless it
  * equals what was typed. Under the balance: the difference from last month and, once the field is left, a warning when a
  * zero or the sign looks wrong (never a blocker); under a flow, or a balance with nothing to compare, a large amount in
- * short.
+ * short; under a loan's payment, the scheduled one when it differs.
  */
-function Amount({ id, label, value, wrong, signed, currency, previous, missing = false, suggestion, problemsId, onChange }: AmountProps) {
+function Amount({ id, label, value, wrong, signed, currency, previous, missing = false, scheduled, suggestion, problemsId, onChange }: AmountProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const currencyId = useId()
@@ -112,7 +113,8 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
   const unfilled = missing && !invalid
   let line = compactHint(amount, currency, hidden)
   const offered = suggestion && amount === null && !invalid ? suggestion : undefined
-  const offeredFigure = offered && (hidden ? PRIVACY_MASK : fmtNum(offered.value, 2))
+  const offeredFigure = offered && (hidden ? PRIVACY_MASK : fmtMoney(offered.value))
+  if (scheduled !== undefined) line = amount === scheduled ? undefined : t('monthClose.loans.scheduled', { amount: hidden ? PRIVACY_MASK : fmtMoney(scheduled) })
   if (offered) line = t('data.close.lastFlow', { inMonth: fmtInMonth(offered.month), value: offeredFigure })
   // accepting a suggestion is typing it: the same draft edit, saved the same way
   const use = (v: number) => {
@@ -124,7 +126,7 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
   if (previous && amount !== null) {
     const check = balanceCheck(amount, previous.value)
     const month = fmtInMonth(previous.month)
-    line = hidden ? undefined : t('data.close.diff', { value: signedNum(check.diff) })
+    line = hidden ? undefined : t('data.close.diff', { value: withSign(check.diff) })
     if (!editing && check.warning === 'sign') warning = t('data.close.checkSign', { month })
     if (!editing && check.warning === 'magnitude') {
       const key = Math.abs(amount) > Math.abs(previous.value) ? 'data.close.checkMagnitude' : 'data.close.checkMagnitudeLess'
@@ -360,7 +362,7 @@ export function MonthCloseView() {
     // the steady figures of the fields still empty: the row menu fills them all at once
     const steady = (['active', 'passive', 'expense'] as const).flatMap(f => (flowHint?.[f]?.steady && r[f] === null ? [[f, flowHint[f].last] as const] : []))
     const previous = hint !== undefined && state.lastClosed ? { value: hint, month: state.lastClosed.month } : undefined
-    const lastFigure = previous && (hidden ? PRIVACY_MASK : fmtCurrencyCents(previous.value, r.currency))
+    const lastFigure = previous && (hidden ? PRIVACY_MASK : fmtCurrency(previous.value, r.currency))
     const kind = classLabel(r.class)
     const panelId = `${panelsId}-${index}`
     const breakable = m.flows && canEdit && alloc.loaded && (hasFlow(r) || alloc.hasLines(r.name, r.member))
@@ -380,7 +382,7 @@ export function MonthCloseView() {
     const canCopy = m.canMarkUnchanged(r) && (!m.flows || (alloc.loaded && !alloc.failure && !hasAllocations))
     const canUndo = m.canUndoUnchanged(r) && (!m.flows || (alloc.loaded && !hasAllocations))
     const balanceTitle = month ? t('data.close.balanceAt', { date: fmtDay(monthEnd(month)) }) : t('data.field.balance')
-    const flowText = (value: number, expense: boolean) => hidden ? PRIVACY_MASK : (value > 0 ? expense ? '−' : '+' : '') + fmtCurrencyCents(value, r.currency)
+    const flowText = (value: number, expense: boolean) => hidden ? PRIVACY_MASK : (value > 0 ? expense ? '−' : '+' : '') + fmtCurrency(value, r.currency)
     const summary = allFlows ? <span className="close-ops__summary">
       <span className="close-ops__income">{t('charts.income')} <b>{flowText((active ?? 0) + (passive ?? 0), false)}</b></span>
       <span className="close-ops__expense">{t('data.field.expense')} <b>{flowText(expense ?? 0, true)}</b></span>
@@ -423,16 +425,16 @@ export function MonthCloseView() {
           {canEdit ? <Amount id={rowInputId(key)} label={t('data.field.balance') + ': ' + label(r)} value={r.balance}
             wrong={false} signed currency={r.currency} problemsId={problemsId} previous={previous}
             missing={missing.includes('balance')} onChange={(v, invalid) => m.edit(key, 'balance', v, invalid)} />
-            : r.balance === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrencyCents(r.balance, r.currency)}
+            : r.balance === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(r.balance, r.currency)}
           {canEdit && tracksTransfers(r.class) && <div className="close-table__deposit">
             <span className="close-table__meta">{t('data.close.deposited')}</span>
             <Amount label={t('data.close.deposited') + ': ' + label(r)} value={r.deposited ?? null} signed currency={r.currency} problemsId={problemsId}
               wrong={false} onChange={(v, invalid) => m.edit(key, 'deposited', v, invalid)} />
           </div>}
         </td>
-        {m.flows && <td className="close-ops">
+        {m.flows && <td className="close-ops" data-label={t('data.close.operations')}>
           <button type="button" className="btn btn--quiet close-ops__toggle" aria-expanded={showFlows} aria-controls={flowId}
-            aria-label={t(allFlows || !canEdit ? 'data.close.operations' : 'data.close.enterFlows') + ': ' + label(r)} onClick={toggleFlows}>
+            aria-label={(allFlows || !canEdit ? '' : t('data.close.enterFlows') + ': ') + t('data.close.operations') + ': ' + label(r)} onClick={toggleFlows}>
             {summary}<DisclosureChevron />
           </button>
         </td>}
@@ -478,7 +480,7 @@ export function MonthCloseView() {
               currency={r.currency} problemsId={problemsId} missing={missing.includes(field)}
               suggestion={suggestion && state.lastClosed ? { ...suggestion, value: suggestion.last, month: state.lastClosed.month } : undefined}
               onChange={(v, invalid) => m.edit(key, field, v, invalid)} />
-              : r[field] === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrencyCents(r[field], r.currency)}
+              : r[field] === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(r[field], r.currency)}
           </div>
         })}</div>
         {canEdit && <p className="note note--help">{t('data.close.transfersNote')}</p>}
@@ -534,16 +536,21 @@ export function MonthCloseView() {
   const owners = [...new Set(rows.map(r => r.member))]
   const order = familyOrder ?? state.members
 
-  const totals = state.totals.length > 0 && (
+  // a zero says nothing in the summary: neither the figure nor a currency that has only zeros
+  const shownTotals = state.totals.map(total => ({
+    ...total,
+    items: [
+      m.flows && total.income !== 0 && t('data.close.totalIncome', { income: hidden ? PRIVACY_MASK : fmtMoney(total.income) }),
+      m.flows && total.expense !== 0 && t(loans.some(l => l.currency === total.currency && l.amount) ? 'data.close.totalExpenseLoans' : 'data.close.totalExpense', { expense: hidden ? PRIVACY_MASK : fmtMoney(total.expense) }),
+      total.balanceChange !== 0 && t('data.close.totals', { change: hidden ? PRIVACY_MASK : withSign(total.balanceChange) }),
+    ].filter(item => item !== false),
+  })).filter(total => total.items.length > 0)
+  const totals = shownTotals.length > 0 && (
     <div className="close-bar__totals">
-      {state.totals.map(total => (
+      {shownTotals.map(total => (
         <div key={total.currency} className="close-bar__total">
           <span className="close-bar__currency">{total.currency}</span>
-          <MetaList className="num" items={[
-            m.flows && t('data.close.totalIncome', { income: hidden ? PRIVACY_MASK : fmtMoney(total.income) }),
-            m.flows && t('data.close.totalExpense', { expense: hidden ? PRIVACY_MASK : fmtMoney(total.expense) }),
-            t('data.close.totals', { change: hidden ? PRIVACY_MASK : signed(total.balanceChange) }),
-          ]} />
+          <MetaList className="num" items={total.items} />
         </div>
       ))}
     </div>
@@ -562,7 +569,7 @@ export function MonthCloseView() {
             {m.closedResult ? t('data.close.closedToast', { month: capital(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
           </h2>
           {m.closedResult && draftTotals(m.closedResult.rows, {}, m.closedResult.flows, m.closedResult.loans).map(({ currency, income, expense, balanceChange: balance }) => {
-            const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrencyCents(n, currency)
+            const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrency(n, currency)
             const overspent = income - expense < -0.005
             return <RecordKpis key={currency} className="close-done__figures" cells={[
               { key: 'balance', label: t('data.close.resultBalances', { currency }), value: money(balance), meta: null },
@@ -644,38 +651,27 @@ export function MonthCloseView() {
             </div>
           )}
 
-          {/* loans are not accounts: their card follows the accounts, their "Add account" and suggestions; the same ruled table */}
+          {/* loans are not accounts: their card follows the accounts, their "Add account" and suggestions */}
           {m.flows && loans.length > 0 && (
             <section className="card card--p close-loans" aria-labelledby={loansId}>
               <h2 id={loansId} className="close-loans__title">{t('monthClose.loans.title')}</h2>
               <p className="note note--help mb-2">{t('monthClose.loans.note')}</p>
-              <div className="admin-table-scroll">
-                <table className="admin-table close-table close-table--loans">
-                  <thead>
-                    <tr><th>{t('monthClose.loans.loan')}</th><td className="close-loan__sched" /><th className="td-num">{t('monthClose.loans.amount')}</th></tr>
-                  </thead>
-                  <tbody>
-                    {loans.map(l => (
-                      <tr key={l.name}>
-                        <td>
-                          <span className="close-table__account">{l.name}</span>
-                          <span className="close-table__meta">{l.currency}</span>
-                        </td>
-                        <td className="close-loan__sched">{t('monthClose.loans.scheduled', { amount: hidden ? PRIVACY_MASK : fmtMoney(l.scheduled) })}</td>
-                        <td className="td-num" data-label={t('monthClose.loans.amount')}>
-                          {canEdit ? (
-                            <Amount
-                              id={loanInputId(l.name)} label={`${t('monthClose.loans.amount')}: ${l.name}`} value={l.amount}
-                              wrong={l.amount === null || l.amount < 0} signed={false} currency={l.currency} problemsId={problemsId}
-                              onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
-                            />
-                          ) : l.amount === null ? '—' : hidden ? PRIVACY_MASK : fmtNum(l.amount, 2)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="close-loans__list">
+                {loans.map(l => (
+                  <li key={l.name} className="close-loan">
+                    <span className="close-table__account">{l.name}</span>
+                    <div className="close-loan__amount">
+                      {canEdit ? (
+                        <Amount
+                          id={loanInputId(l.name)} label={`${t('monthClose.loans.amount')}: ${l.name}`} value={l.amount}
+                          wrong={l.amount === null || l.amount < 0} signed={false} currency={l.currency} problemsId={problemsId}
+                          scheduled={l.scheduled} onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
+                        />
+                      ) : l.amount === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(l.amount, l.currency)}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -708,7 +704,7 @@ export function MonthCloseView() {
         </Disclosure>
       )}
 
-      {month && state.totals.length > 0 && <Disclosure className="close-mobile-summary" title={t('data.close.monthSummary')}>
+      {month && totals && <Disclosure className="close-mobile-summary" title={t('data.close.monthSummary')}>
         {totals}
       </Disclosure>}
 
@@ -746,10 +742,12 @@ export function MonthCloseView() {
                   if (await m.reloadDiscardingEdits(alloc.prepareReload)) { setReloadVersion(v => v + 1); setOpen(null) }
                 }}>{t('data.close.reloadDraft')}</button>
               )}
-              {/* on a phone the save is a text button beside the figure: the bar keeps one filled button */}
-              <button className={phone ? 'btn btn--quiet close-bar__save' : 'btn btn--ghost close-bar__save'} disabled={m.saving || m.conflict || m.reloading} onClick={() => void m.save()}>
-                {m.saveError ? t('data.close.retry') : t('data.close.saveDraft')}
-              </button>
+              {/* only after a failed save: everything else saves on its own; on a phone a text button, so the bar keeps one filled one */}
+              {(m.saveError || (alloc.failure && alloc.pending)) && !m.conflict && (
+                <button className={phone ? 'btn btn--quiet close-bar__retry' : 'btn btn--ghost close-bar__retry'} disabled={m.saving || alloc.saving || m.reloading} onClick={() => void (m.saveError ? m.save() : alloc.flush())}>
+                  {t('data.close.retry')}
+                </button>
+              )}
               {/* blocked, the close stays focusable (aria-disabled) so its reason is read out; a press does nothing */}
               <button className="btn btn--primary close-bar__close" disabled={m.closing || m.reopening} aria-disabled={blocked || undefined}
                 aria-describedby={blocked ? [whyId, showObstacles ? problemsId : ''].filter(Boolean).join(' ') : undefined}
