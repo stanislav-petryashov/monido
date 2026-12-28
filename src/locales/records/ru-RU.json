@@ -785,7 +785,7 @@
     "general": {
       "trackFlows": "Записывать доходы и расходы каждый месяц",
       "languageHint": "Общий для семьи и Telegram.",
-      "base": "Валюта итогов",
+      "base": "Основная валюта",
       "baseHint": "Валюты и суммы на счетах не меняются.",
       "accountCurrencies": "Валюты счетов",
       "addCurrency": "Добавить валюту",
@@ -797,7 +797,7 @@
       "otherCurrency": "Другая валюта",
       "imf": "Инфляция по странам (МВФ)",
       "inflationMissing": "Реальный рост капитала не рассчитывается.",
-      "forTotals": "для итогов",
+      "forTotals": "основная",
       "inflationMissingTitle": "Инфляция не задана"
     },
     "history": {

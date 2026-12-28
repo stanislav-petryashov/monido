@@ -28,7 +28,7 @@ describe('FamilySettings', () => {
     expect(language).toHaveValue('en-US')
     expect(within(language).getByRole('option', { name: russian })).toBeInTheDocument()
     // the currency beside it saves on change (a language change would switch the whole test run's language)
-    fireEvent.change(screen.getByRole('combobox', { name: 'Currency for totals' }), { target: { value: 'EUR' } })
+    fireEvent.change(screen.getByRole('combobox', { name: 'Main currency' }), { target: { value: 'EUR' } })
     await waitFor(() => expect(sent(fetchMock, 'PUT')).toEqual([{ method: 'PUT', url: '/api/settings', body: { currency: 'EUR' } }]))
   })
 
@@ -50,8 +50,8 @@ describe('FamilySettings', () => {
 
   it('a family currency no longer among the project currencies is still offered, first', () => {
     renderBlock({ language: 'en-US', currency: 'GBP' })
-    expect(Array.from(screen.getByRole('combobox', { name: 'Currency for totals' }).querySelectorAll('option')).map(r => (r as HTMLOptionElement).value)).toEqual(['GBP', 'USD', 'EUR'])
-    expect(screen.getByRole('combobox', { name: 'Currency for totals' })).toHaveValue('GBP')
+    expect(Array.from(screen.getByRole('combobox', { name: 'Main currency' }).querySelectorAll('option')).map(r => (r as HTMLOptionElement).value)).toEqual(['GBP', 'USD', 'EUR'])
+    expect(screen.getByRole('combobox', { name: 'Main currency' })).toHaveValue('GBP')
   })
 
   it('before the settings are read there is no language, currency, picker or preview', () => {

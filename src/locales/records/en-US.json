@@ -745,7 +745,7 @@
     "general": {
       "trackFlows": "Record income and expenses every month",
       "languageHint": "Shared by the family and Telegram.",
-      "base": "Currency for totals",
+      "base": "Main currency",
       "baseHint": "Account currencies and balances stay unchanged.",
       "accountCurrencies": "Account currencies",
       "addCurrency": "Add a currency",
@@ -757,7 +757,7 @@
       "otherCurrency": "Another currency",
       "imf": "Inflation by country (IMF)",
       "inflationMissing": "Real capital growth is not calculated.",
-      "forTotals": "for totals",
+      "forTotals": "main",
       "inflationMissingTitle": "Inflation is not set"
     },
     "history": {

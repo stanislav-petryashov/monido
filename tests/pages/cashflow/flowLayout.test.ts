@@ -94,10 +94,12 @@ describe('layoutFlow order and room', () => {
     expect(keys.slice(keys.indexOf('mandatory') + 1, keys.indexOf('mandatory') + 1 + after('mandatory').length)).toEqual(after('mandatory'))
   })
 
-  it('fitLabels shrinks the three label columns so the middle labels keep their room', () => {
+  it('fitLabels keeps the source names up to a third of the room and shrinks the other two columns together', () => {
     const wanted = { left: 300, middle: 260, right: 300 }
     const room = fitLabels(700, wanted)
-    expect(room.left / wanted.left).toBeCloseTo(room.right / wanted.right, 6)
+    expect(room.middle / wanted.middle).toBeCloseTo(room.right / wanted.right, 6)
+    expect(fitLabels(700, { ...wanted, left: 150 }).left).toBe(150)
+    expect(fitLabels(700, { ...wanted, left: 900 }).left).toBeLessThan(700 / 3)
     const l = layoutFlow(YEAR, { width: 700, labelWidth: room, open: null })
     const x1 = l.nodes.find(n => n.level === 1)!.x
     const label = l.labels.find(x => x.key === 'mandatory')!

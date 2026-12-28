@@ -128,7 +128,7 @@ export function IncomeFlowCard({ flows, periodName, fmt, compact, splitTo, onOpe
 
   // Escape closes one layer: the tooltip; then the open group, focus staying
   function onKeyDown(e: KeyboardEvent) {
-    if (e.key !== 'Escape' ) return
+    if (e.key !== 'Escape') return
     if (tip !== null) { clearTip(); e.stopPropagation(); return }
     if (open !== null) { e.stopPropagation(); toggle(open) }
   }
