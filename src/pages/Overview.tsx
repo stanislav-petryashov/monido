@@ -1,4 +1,4 @@
-import { createElement, useState } from 'react'
+import { createElement, useState, type ReactNode } from 'react'
 import ClosedMonthResult from '../components/finance/ClosedMonthResult'
 import { Trans, useTranslation } from 'react-i18next'
 import { PageError } from '../components/PageError'
@@ -17,23 +17,17 @@ import { useSnapshot } from '../lib/useFinanceData'
 import { CapitalSummary } from './overview/CapitalSummary'
 import { HouseholdReview } from './overview/HouseholdReview'
 import { OverviewAccounts } from './overview/OverviewAccounts'
-import { readItem, writeItem } from '../lib/storage'
 import '../styles/overview.css'
 
-/** Set to `hidden` once the person dismisses the offer to add the first accounts: per browser, not a family setting */
-const FIRST_ACCOUNTS_OFFER_KEY = 'fc.firstAccountsOffer'
-
 /** A notice with a bold title, a sentence and the button to act on it */
-function OverviewNotice({ title, text, to, cta, hide }: { title: string; text: string; to: string; cta: string; hide?: { label: string; onHide: () => void } }) {
+function OverviewNotice({ title, text, to, cta }: { title: string; text?: ReactNode; to: string; cta: string }) {
   return (
     <Notice>
       <div className="notice__text">
         <h2 className="notice__title">{title}</h2>
         {text}
       </div>
-      {/* with `hide` the notice is an offer: the page's primary action stays the one in the title row */}
       <Link to={to} className="btn btn--primary">{cta}</Link>
-      {hide && <button type="button" className="btn btn--quiet" onClick={hide.onHide}>{hide.label}</button>}
     </Notice>
   )
 }
@@ -50,7 +44,6 @@ export function Overview() {
   const demo = useAuth().mode === 'demo'
   const [owner, setOwner] = useState<string | null>(null)
   const [preset, setPreset] = useState<CapitalHistoryPreset>('12m')
-  const [offerHidden, setOfferHidden] = useState(() => readItem('local', FIRST_ACCOUNTS_OFFER_KEY) === 'hidden')
 
   if (snapshotQuery.isLoading) return <PageSkeleton />
   if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching}>{t('pages.overview.loadError')}</PageError>
@@ -75,12 +68,12 @@ export function Overview() {
 
       {snapshot.history.length ? (
         <CapitalSummary snapshot={snapshot} owner={owner} setOwner={setOwner} preset={preset} setPreset={setPreset} />
-      ) : canEdit && !offerHidden && !(setup === 'skipped' && canRunSetup) ? (
-        <OverviewNotice title={t('pages.overview.firstAccounts')} text={t('pages.overview.firstAccountsText')} to="/close" cta={t('pages.overview.firstAccountsCta')}
-          hide={{ label: t('pages.overview.hideOffer'), onHide: () => { writeItem('local', FIRST_ACCOUNTS_OFFER_KEY, 'hidden'); setOfferHidden(true) } }} />
+      ) : canEdit && !(setup === 'skipped' && canRunSetup) ? (
+        <OverviewNotice title={t('pages.overview.firstAccounts')} to="/close" cta={t('pages.overview.firstAccountsCta')}
+          text={!demo && <Trans i18nKey="pages.overview.importOld" components={{ import: <Link to="/settings/data" className="link-accent" /> }} />} />
       ) : <Card><p className="empty empty--tile">{t('pages.netWorth.empty')}</p></Card>}
       {milestone && <p className="note">{milestoneText(t, milestone, fmtIn)}</p>}
-      {canEdit && !demo && snapshot.history.length < 3 && (
+      {canEdit && !demo && snapshot.history.length > 0 && snapshot.history.length < 3 && (
         <p className="note"><Trans i18nKey="pages.overview.importHint" components={{ import: <Link to="/settings/data" className="link-accent" /> }} /></p>
       )}
       {familyCards.length > 0 && <section aria-labelledby="overview-family-title">

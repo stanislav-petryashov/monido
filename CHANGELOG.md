@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The line under a page's title says which finished months are not closed yet and links to "Close month"; Overview has the same line instead of the date of the balances.
+- Overview says what net worth is (everything you have, minus debts) and how much it grew over the chosen period.
+- "Current stability" on Overview is called "Financial health", like the page, and rounds the emergency fund the same way.
+- Financial health explains each metric in a line of plain words, names the zones on the scale, and says how the emergency fund differs from a goal of that name.
+- The month to close is no longer repeated under "To do"; its tile shows a number only when two or more months wait.
+- Before the first account, Overview and "Close month" show one step: add accounts.
+- "Accounts and debts" on Overview names the period of the lines and the month of the change once, in the column titles, and draws loans in the same calm colour as accounts.
+- The currency switch no longer writes "(family)"; a tooltip names the main currency.
+- The first setup uses plainer words and shows no notifications over its buttons.
 - Every new account, property and loan needs an owner, also in the import of history. One recorded without an owner earlier keeps working and asks for it when edited.
 - The switches of periods and views look the same on every page.
 - Assets offers only the periods it can compare, and says what to do while there is one closed month. Before, the period buttons were there but could not be pressed.

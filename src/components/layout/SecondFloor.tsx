@@ -1,9 +1,7 @@
 import { createElement } from 'react'
-import { IconCalendarCheck } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '../ui/Link'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useClientModules, type TodoItem } from '../../modules/client'
 import type { RouteDef } from '../../routes'
@@ -26,17 +24,14 @@ function Row({ to, icon, label, current, onNavigate }: Pick<TodoItem, 'to' | 'ic
   )
 }
 
-/** Under "To do": one row per open month (the core), then every module's rows in module order; nothing at all when there is nothing to do */
+/** Under "To do": every module's rows in module order (the month to close is the tile and the page's button); nothing at all when there is nothing to do */
 function TodoFloor({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const snapshot = useSnapshot().data
   const modules = useClientModules()
   if (!snapshot) return null
-  const items: TodoItem[] = [
-    ...snapshot.asOf.openMonths.map(month => ({ key: `close-${month}`, to: '/close', icon: IconCalendarCheck, label: t('nav.todoClose', { month: fmtMonth(month) }) })),
-    ...modules.flatMap(m => m.overview?.todo?.(snapshot, t, fmt) ?? []),
-  ]
+  const items: TodoItem[] = modules.flatMap(m => m.overview?.todo?.(snapshot, t, fmt) ?? [])
   if (items.length === 0) return null
   return (
     <nav className="sidebar__floor" aria-label={t('nav.todoTitle')}>

@@ -30,7 +30,7 @@ export function BottomBar({ path, routes, moreOpen, onMore }: BottomBarProps) {
             {createElement(route.icon, { size: 22, stroke: 1.75, 'aria-hidden': true })}
             <span className="bottom-bar__label">{t(route.bottomBarTitle ?? route.title)}</span>
             {route.badge && count > 0 && <>
-              <span className="bottom-bar__badge" aria-hidden="true">{fmtNum(count, 0)}</span>
+              {count > 1 && <span className="bottom-bar__badge" aria-hidden="true">{fmtNum(count, 0)}</span>}
               {' '}<span className="sr-only">{t(`nav.badge.${route.badge}`, { count })}</span>
             </>}
           </Link>

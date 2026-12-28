@@ -161,7 +161,8 @@ describe('Sidebar', () => {
     unmount()
     render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />, withOpen(['2031-07']))
     expect(screen.getByRole('navigation', { name: 'To do' }).previousElementSibling).toBe(screen.getByRole('navigation', { name: 'Places' }))
-    expect(screen.getByRole('link', { name: 'Close July 2031' })).toHaveClass('sidebar__row')
+    // one open month: the tile names it, no number beside it
+    expect(document.querySelector('.tile__count')).toBeNull()
   })
 
   it('marks only the current page', () => {

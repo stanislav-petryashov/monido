@@ -14,7 +14,7 @@ interface ZoneBarProps {
   unit: string
 }
 
-/** Four zones from «bad» to «excellent» with threshold labels; the current one is filled. */
+/** Four zones from «bad» to «excellent» with a word over each and its thresholds under it; the current one is filled. */
 export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarProps) {
   const { t } = useTranslation()
   const labelsWith = (end: string) => inverse
@@ -28,6 +28,7 @@ export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarP
     <div className="zones" role="img" aria-label={name}>
       {ORDER.map((z, i) => (
         <div key={z} className="zones__col">
+          <span className="zones__word">{t(`cards.zone.word.${z}`)}</span>
           <div className={z === zone ? `zones__seg zones__seg--on zones__seg--${z}` : 'zones__seg'} />
           <span className="zones__label">{labels[i]}</span>
         </div>

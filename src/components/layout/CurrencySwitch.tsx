@@ -11,7 +11,7 @@ const MAX_PILLS = 4
 
 /**
  * Quick view of the dashboard in another currency, for this tab: the project's currencies, the shown one first, the
- * family currency marked; pills for a few, a menu for many. Choosing the family currency clears the view.
+ * family currency named by a tooltip; pills for a few, a menu for many. Choosing the family currency clears the view.
  */
 export function CurrencySwitch() {
   const { t } = useTranslation()
@@ -25,11 +25,11 @@ export function CurrencySwitch() {
   const items = family ? [family, ...known.currencies.filter(c => c !== family)] : []
   const shown = view ?? family ?? ''
   const label = t('common.currency')
-  const caption = (code: string) => (code === family ? t('common.familyCurrency', { code }) : code)
   const choose = (code: string) => setView(code === family ? null : code)
   const control = items.length <= MAX_PILLS
-    ? <SegmentedPills ariaLabel={label} items={items} active={shown} onSelect={choose} label={caption} />
-    : <RadioMenu value={shown} options={items.map(c => ({ value: c, label: caption(c) }))} onChange={choose} label={label} triggerText={shown} />
+    ? <SegmentedPills ariaLabel={label} items={items} active={shown} onSelect={choose}
+        label={code => code === family ? <span title={t('common.familyCurrencyHint')}>{code}</span> : code} />
+    : <RadioMenu value={shown} options={items.map(c => ({ value: c, label: c }))} onChange={choose} label={label} triggerText={shown} />
   // the control keeps its own accessible name, so the caption is not announced twice
   return (
     <div className="currency-switch">

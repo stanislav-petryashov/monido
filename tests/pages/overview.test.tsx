@@ -96,15 +96,31 @@ describe('Overview', () => {
     expect(screen.getByRole('heading', { name: 'Personal net worth' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family goals' })).toBeInTheDocument()
     const ledger = screen.getByRole('region', { name: 'Accounts and debts' })
-    expect(within(ledger).getByText(owner)).toBeInTheDocument()
+    // the owner is chosen in the filter above: the rows do not repeat the name
+    expect(within(ledger).queryByText(owner)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '3 months' }))
-    expect(within(ledger).getByText('3 months')).toBeInTheDocument()
+    expect(within(ledger).getAllByRole('columnheader', { name: 'Over 3 months' }).length).toBeGreaterThan(0)
+  })
+
+  it('says how much net worth grew over the months it knows', () => {
+    const point = (date: string, netWorth: number) => ({ date, netWorth, assets: netWorth, liabilities: 0 })
+    const caption = (history: ReturnType<typeof point>[]) => {
+      const { container, unmount } = renderPage(<Overview />, makeSnapshot({ history }))
+      const line = container.querySelector('.overview-capital__chart > .note')?.textContent
+      unmount()
+      return line
+    }
+    expect(caption([point('2030-06-30', 100_000), point('2031-06-30', 120_000)])).toBe('over the year +$20K (+20%)')
+    // the button says a year, the history has two months
+    expect(caption([point('2031-04-30', 100_000), point('2031-06-30', 90_000)])).toBe('over 2 months −$10K (−10%)')
+    // no percentage of a net worth below zero
+    expect(caption([point('2031-05-31', -10_000), point('2031-06-30', 5_000)])).toBe('over 1 month +$15K')
   })
 
   it('offers the history import while the history is short, to someone who may edit, never in the demo', async () => {
     setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } } })
     renderPage(<Overview />, emptySnapshot())
-    expect(await screen.findByRole('link', { name: 'Import your history' })).toHaveAttribute('href', '/settings/data')
+    expect(await screen.findByRole('link', { name: 'Import it' })).toHaveAttribute('href', '/settings/data')
   })
 
   it('no history import hint on a long history or in the demo', () => {
@@ -114,7 +130,7 @@ describe('Overview', () => {
     unmount()
     setAuth({ mode: 'demo', authenticated: true, me: { name: 'demo', rights: { edit: true, manage: true } } })
     renderPage(<Overview />, emptySnapshot())
-    expect(screen.queryByRole('link', { name: 'Import your history' })).toBeNull()
+    expect(screen.queryByRole('link', { name: /^Import/ })).toBeNull()
   })
 
   describe('the first accounts offer on an empty history', () => {
@@ -127,28 +143,8 @@ describe('Overview', () => {
       renderPage(<Overview />, emptySnapshot())
       expect(title()).toBeInTheDocument()
       expect(screen.getByRole('link', { name: 'Add accounts' })).toHaveAttribute('href', '/close')
-      expect(screen.getByRole('button', { name: "Don't show again" })).toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'Financial health' })).toBeNull()
       expect(sentence()).toBeNull()
-    })
-
-    it('hiding the offer keeps it hidden', () => {
-      editor(true)
-      const first = renderPage(<Overview />, emptySnapshot())
-      fireEvent.click(screen.getByRole('button', { name: "Don't show again" }))
-      expect(title()).toBeNull()
-      expect(sentence()).toBeInTheDocument()
-      first.unmount()
-      renderPage(<Overview />, emptySnapshot())
-      expect(title()).toBeNull()
-    })
-
-    it('blocked storage: hides until reload, no error', () => {
-      editor(true)
-      const blocked = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
-      renderPage(<Overview />, emptySnapshot())
-      fireEvent.click(screen.getByRole('button', { name: "Don't show again" }))
-      expect(title()).toBeNull()
-      blocked.mockRestore()
     })
 
     it('no edit right: the sentence only', () => {
@@ -200,6 +196,12 @@ describe('the primary action of the title row', () => {
     expect(link).toHaveClass('btn--primary')
   })
 
+  it('is nothing before the first account: the page offers to add accounts', () => {
+    const empty = emptySnapshot()
+    const { container } = renderPage(createElement(Primary), { ...empty, asOf: { ...empty.asOf, openMonths: ['2031-06'] } })
+    expect(container).toBeEmptyDOMElement()
+  })
+
   it('is nothing while every month is closed', () => {
     const { container } = renderPage(createElement(Primary), withHistory(HIST))
     expect(container).toBeEmptyDOMElement()
@@ -231,7 +233,7 @@ describe('Stability card', () => {
     const metrics = Object.fromEntries(Object.entries(base.health!.metrics).map(([k, m]) =>
       [k, { ...m, zone: k === 'emergency_months' ? 'amber' : k === 'fi_rate' ? 'red' : 'green' }])) as NonNullable<typeof base.health>['metrics']
     renderPage(<Overview />, demo({ health: { ...base.health!, metrics } }))
-    expect(screen.getByRole('img', { name: 'Current stability: 6 / 7' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Financial health: 6 / 7' })).toBeInTheDocument()
     expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
     expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(0)
     expect(screen.getByText('Needs work: Emergency fund')).toBeInTheDocument()
@@ -248,7 +250,7 @@ describe('Stability card', () => {
 
   it('a red stability metric colours its arc and names the metric as critical', () => {
     renderPage(<Overview />, demo())
-    expect(screen.getByRole('img', { name: 'Current stability: 5 / 7' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Financial health: 5 / 7' })).toBeInTheDocument()
     expect(document.querySelectorAll('.ring__fill--red')).toHaveLength(1)
     expect(document.querySelectorAll('.ring__fill--amber')).toHaveLength(1)
     expect(screen.getByText(/^Critical: /)).toBeInTheDocument()
@@ -258,7 +260,7 @@ describe('Stability card', () => {
   it('says there is no data when nothing is computed', () => {
     renderPage(<Overview />, demo({ health: null }))
     expect(screen.getByText('Not enough data for an assessment')).toBeInTheDocument()
-    expect(screen.queryByRole('img', { name: /Current stability/ })).toBeNull()
+    expect(screen.queryByRole('img', { name: /Financial health/ })).toBeNull()
   })
 })
 
@@ -284,7 +286,7 @@ describe('the requested month', () => {
     expect(heading.parentElement).toHaveTextContent('Net worth: $127,500')
     expect(heading.parentElement).toHaveTextContent('Income: $120. Expenses: $50. Left after expenses: $70')
     expect(heading.parentElement).not.toHaveTextContent('$900')
-    expect(follows(heading, screen.getByRole('heading', { name: 'Family goals and stability' }))).toBe(true)
+    expect(follows(heading, screen.getByRole('heading', { name: 'Goals and financial health' }))).toBe(true)
   })
 
   it('names an overspent month as such in its results', async () => {
@@ -322,7 +324,7 @@ describe('the latest milestone for the partner', () => {
 
   it('says nothing for a month closed by an import', async () => {
     renderPage(<Overview />, withMilestone({ celebrated: false, announced: false }).snapshot)
-    await screen.findByRole('heading', { name: 'Family goals and stability' })
+    await screen.findByRole('heading', { name: 'Goals and financial health' })
     expect(screen.queryByText('Car loan paid off.')).toBeNull()
   })
 

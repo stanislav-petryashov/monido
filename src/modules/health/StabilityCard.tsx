@@ -20,7 +20,7 @@ const ZONE_TONE: Record<Zone, SemanticColor> = { excellent: 'success', green: 's
 export function StabilityCard() {
   const { t } = useTranslation()
   const health = useHealthScore().data
-  const title = t('modules.health.stability')
+  const title = t('modules.health.route')
   const count = health && zoneCount(health)
   const worst = WORST_FIRST.find(zone => count?.zoned.some(m => m.zone === zone))
   if (!health || !count || !worst) {
@@ -31,8 +31,6 @@ export function StabilityCard() {
       </Card>
     )
   }
-  const reserve = health.metrics.emergency_months?.value
-  const reserveLabel = reserve != null && reserve > 0 && reserve < 0.005 ? `<${fmtNum(0.01, 2)}` : fmtNum(reserve, 2)
   return (
     <Card className="stability">
       <h3 className="overview__title">{title}</h3>
@@ -41,7 +39,7 @@ export function StabilityCard() {
         <strong className="stability__word">{t('modules.health.inOrder', { good: count.good, total: count.total })}</strong>
         {count.good < count.total && <span>{t('modules.health.worst', { zone: t(`zones.${worst}`), names: count.zoned.filter(m => m.zone === worst).map(m => t(`modules.health.label.${m.key}`)).join(', ') })}</span>}
         <div className="stability__chips">
-          {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: reserveLabel })
+          {count.zoned.map(m => <Chip key={m.key} color={ZONE_TONE[m.zone]}>{m.key === 'emergency_months' ? t('pages.overview.family.reserve', { value: fmtNum(health.metrics[m.key]?.value) })
             : m.key === 'debt_payment_ratio' ? t('pages.overview.family.payments', { value: fmtPct(health.metrics[m.key]?.value, { digits: 2, preserveNonzero: true }) })
             : t(`modules.health.label.${m.key}`)}</Chip>)}
         </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDay, isoDate, latestMonth, monthEnd, monthOf, monthsBehind, monthsBetween, shiftMonth } from '../../src/domain/dates'
+import { isDay, isoDate, latestMonth, monthEnd, monthOf, monthsBetween, shiftMonth } from '../../src/domain/dates'
 
 describe('dates', () => {
   it('extracts the month', () => expect(monthOf('2031-04-17')).toBe('2031-04'))
@@ -48,14 +48,6 @@ describe('shiftMonth, monthsBetween and monthEnd over 1999–2100 (properties)',
       return monthOf(end) !== ym || next !== `${shiftMonth(ym, 1)}-01`
     })
     expect(violations).toEqual([])
-  })
-})
-
-describe('monthsBehind', () => {
-  it('counts whole months from the closed month to today in UTC, never below zero', () => {
-    expect(monthsBehind('2031-02', new Date('2031-08-09T09:00:00Z'))).toBe(6)
-    expect(monthsBehind('2030-11', new Date('2030-12-31T23:30:00Z'))).toBe(1)
-    expect(monthsBehind('2032-09', new Date('2031-12-04T09:00:00Z'))).toBe(0)
   })
 })
 

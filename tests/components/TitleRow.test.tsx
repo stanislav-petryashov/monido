@@ -91,24 +91,14 @@ describe('TitleRow', () => {
     }
   })
 
-  it('says in the subtitle how fresh the data is and links to data entry when it is stale', () => {
-    renderRow(makeSnapshot())
-    const link = screen.getByRole('link', { name: /June 2031/ })
-    expect(subtitle()).toContainElement(link)
-    expect(link).toHaveTextContent('Data for June 2031, 5 mo ago')
-    expect(link).toHaveAttribute('href', '/close')
-    // the age is the warning, not the whole line
-    expect(link.querySelector('.title-row__stale')).toHaveTextContent('5 mo ago')
-    expect(link.querySelector('.title-row__stale')).not.toHaveTextContent('Data for')
-  })
-
-  it('one finished month waiting to be closed is routine, not stale: no age, no warning', () => {
+  it.each([
+    [['2031-07'], 'Data for June 2031. July is not closed yet', 'July is not closed yet'],
+    [['2031-07', '2031-08', '2031-09'], 'Data for June 2031. July–September 2031 are not closed yet', 'July–September 2031 are not closed yet'],
+  ])('says in the subtitle which months wait (%s) and links them to data entry', (openMonths, line, name) => {
     const base = makeSnapshot()
-    // today is in November 2031 (5 months after June): October is finished and open, September is closed
-    renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-09' } }))
-    expect(subtitle()).toHaveTextContent('Data for September 2031')
-    expect(subtitle()?.querySelector('.title-row__stale')).toBeNull()
-    expect(screen.queryByRole('link', { name: /September 2031/ })).toBeNull()
+    renderRow(makeSnapshot({ asOf: { ...base.asOf, openMonths } }))
+    expect(subtitle()?.textContent).toBe(line)
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/close')
   })
 
   it('builds the freshness line from one key in Russian', async () => {
@@ -125,7 +115,6 @@ describe('TitleRow', () => {
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
     expect(subtitle()).toHaveTextContent('Data for October 2031')
     expect(screen.queryByRole('link', { name: /October 2031/ })).toBeNull()
-    expect(screen.queryByText(/ago/)).toBeNull()
   })
 
   it('names the month of the balances when no month has flows (Cash flow off)', () => {
@@ -138,6 +127,11 @@ describe('TitleRow', () => {
   it('invites to enter data when there is none', () => {
     renderRow(emptySnapshot())
     expect(screen.getByRole('link', { name: 'No data yet' })).toHaveAttribute('href', '/close')
+  })
+
+  it('says nothing on an empty Overview, whose card already asks to add accounts', () => {
+    renderRow(emptySnapshot(), { subtitle: <Freshness dataOnly /> })
+    expect(screen.queryByRole('link', { name: 'No data yet' })).toBeNull()
   })
 
   it("shows the base currency's rate to the dollar after the month, and nothing for dollars", () => {

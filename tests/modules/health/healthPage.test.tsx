@@ -31,7 +31,7 @@ describe('Financial health page', () => {
   it('the zone counts sit under the heading of the section they count', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     const summary = container.querySelector('.health-summary')!
-    expect(summary.closest('section')).toHaveTextContent('Current stability')
+    expect(summary.closest('section')).toHaveTextContent(/^Now/)
     expect(summary.closest('section')).not.toHaveTextContent('Passive-income independence')
   })
 

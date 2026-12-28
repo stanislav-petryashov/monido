@@ -20,7 +20,7 @@
     "noData": "No data",
     "currency": "Currency",
     "showIn": "Show in:",
-    "familyCurrency": "{{code}} (family)",
+    "familyCurrencyHint": "the family’s main currency",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Failed to load",
     "reloadPage": "Reload page",
@@ -162,12 +162,11 @@
     "logoutFailed": "Could not sign out: the server did not answer. You are still signed in; try again",
     "noData": "No data yet",
     "dataFor": "<lead>Data for </lead><month/>",
-    "monthsAgo_one": "{{value}} mo<tail> ago</tail>",
-    "monthsAgo_other": "{{value}} mo<tail> ago</tail>",
+    "dataForOpen": "Data for {{month}}. <close>{{open}} is not closed yet</close>",
+    "dataForOpenRange": "Data for {{month}}. <close>{{open}} are not closed yet</close>",
     "ratesLoading": "Rate…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "To do",
-    "todoClose": "Close {{month}}",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} open",
     "openMonthsSub_other": "{{count}} open",
@@ -197,7 +196,13 @@
   "cards": {
     "zone": {
       "known": "Zone: {{zone}}. Thresholds: {{thresholds}}",
-      "unknown": "Zone not determined. Thresholds: {{thresholds}}"
+      "unknown": "Zone not determined. Thresholds: {{thresholds}}",
+      "word": {
+        "red": "bad",
+        "amber": "weak",
+        "green": "good",
+        "excellent": "excellent"
+      }
     },
     "compare": {
       "closedMonth": "Based on expenses for {{month}}",
@@ -745,11 +750,16 @@
         "family": "Whole family",
         "familyCapital": "Family net worth",
         "personalCapital": "Personal net worth",
+        "meaning": "everything you have, minus debts",
+        "assets": "Everything you have (assets)",
         "cash": "Accounts and cash",
         "investments": "Investments",
         "debts": "Debts",
-        "trend": "Net worth over time",
-        "asOf": "Balances as of {{date}}",
+        "trend": "How net worth changed",
+        "growthYear": "over the year {{change}}",
+        "growthAll": "over all time {{change}}",
+        "growthMonths_one": "over {{count}} month {{change}}",
+        "growthMonths_other": "over {{count}} months {{change}}",
         "3m": "3 months",
         "6m": "6 months",
         "12m": "Year",
@@ -758,13 +768,18 @@
       "ledger": {
         "title": "Accounts and debts",
         "name": "Name",
-        "trend": "Trend",
-        "balance": "Balance",
+        "balanceMonth": "Balance, {{month}} change",
         "shortHistory": "Limited history",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "No accounts",
         "noLoans": "No loans",
-        "unchanged": "Unchanged"
+        "unchanged": "Unchanged",
+        "over": {
+          "3m": "Over 3 months",
+          "6m": "Over 6 months",
+          "12m": "Over the year",
+          "all": "Over all time"
+        }
       },
       "household": {
         "title": "{{month}} for the family",
@@ -784,12 +799,11 @@
       "setupSkippedText": "Set up your language, currency, members and first accounts.",
       "setupCta": "Open the setup",
       "firstAccounts": "Add your accounts to see your net worth",
-      "firstAccountsText": "Enter each account's balance in “Close month”. Today's figures are fine to start with.",
       "firstAccountsCta": "Add accounts",
-      "hideOffer": "Don't show again",
+      "importOld": "Have an old spreadsheet? <import>Import it</import>",
       "importHint": "Kept month-end balances in a spreadsheet? <import>Import your history</import> instead of closing every past month by hand.",
       "family": {
-        "title": "Family goals and stability",
+        "title": "Goals and financial health",
         "goals": "Family goals",
         "amount": "{{current}} of {{target}}",
         "deadline": "Due {{target}}. At the current pace, {{projected}}.",
@@ -1075,11 +1089,22 @@
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",
       "noDataLink": "Close month",
       "todoMetric": "{{name}} needs work",
-      "stability": "Current stability",
+      "now": "Now",
       "independence": "Passive-income independence",
       "short": "Health",
       "inOrder": "{{good}} of {{total}} in good shape",
-      "worst": "{{zone}}: {{names}}"
+      "worst": "{{zone}}: {{names}}",
+      "plain": {
+        "savings_rate": "How much of the income you put aside",
+        "emergency_months": "How long the money would last without any income",
+        "fi_rate": "Expenses covered by rent and interest",
+        "debt_to_asset": "Debts as a part of everything you have",
+        "real_growth_yoy": "How much faster net worth grew than prices",
+        "avg_debt_rate": "What banks charge for the loans in a year",
+        "consumer_debt_months": "How many months of income it takes to repay all loans except mortgages",
+        "debt_payment_ratio": "How much of the income goes to loans"
+      },
+      "reserveNote": "This counts all the money in bank accounts. An “Emergency fund” goal, if you have one, counts only what you recorded in it yourselves."
     },
     "claude_prompts": {
       "show": "Show the question for Claude: {{title}}",
