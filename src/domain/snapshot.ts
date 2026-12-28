@@ -3,7 +3,7 @@ import { capitalAt, capitalHistory, loanSchedules, toHistoryPoint } from './capi
 import { monthChange } from './capitalChange'
 import { monthFlowExtras } from './flowExtras'
 import { milestones } from './milestones'
-import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, groupBy, monthTotals, savingsRate, summarize } from './cashflow'
+import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, fundExpense, groupBy, monthTotals, savingsRate, summarize } from './cashflow'
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
 import { currentPaymentIndex, payoffDate } from './loans'
 import { openMonths, type AccountClosure } from './monthClose'
@@ -257,8 +257,6 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const closedTotals = closed ? monthTotals(cfRows, closed) : null
   const avg3m = summarize(cfRows, closed, AVERAGE_MONTHS)
   const avg12m = summarize(cfRows, closed, PLAN_MONTHS)
-  // the emergency fund is months of the year's average expenses (loan payments included), not of one month's
-  const fundExpense = avg12m.months > 0 ? avg12m.expensePerMonth : null
   const spendingByMonth = categorisedMonths(rows, rows.spendingCategories, cfRows, 'expense', rateAt, base, warn)
   const incomeByMonth = categorisedMonths(rows, rows.spendingCategories, cfRows, 'income', rateAt, base, warn)
 
@@ -460,7 +458,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },
-    health: latest ? computeHealth({ capital: latest, month: closedTotals, fundExpense, coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
+    health: latest ? computeHealth({ capital: latest, month: closedTotals, fundExpense: fundExpense(avg12m), coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
     goals: { items, plan, fire },
     parameters: rows.parameters,
     inflation,

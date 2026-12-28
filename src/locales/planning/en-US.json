@@ -1,7 +1,7 @@
 {
   "availability": {
-    "heroLabel": "How much you can spend",
-    "freeLabel": "Free ({{month}})",
+    "heroLabel": "Money on the accounts",
+    "freeLabel": "Free, {{month}}",
     "freeLead": "What you can spend without touching the cushion, goals and committed payments.",
     "freeLeadMonths": "What you can spend without touching the cushion, goals and committed payments: {{months}} of usual expenses.",
     "unavailable": "Not available at once",
@@ -23,20 +23,18 @@
     "waitHow": "Bank accounts count as available by themselves. An account with money set aside or not available last time, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
     "accountsTitle": "Accounts for {{month}}",
-    "accountsMeta": "counted {{confirmed}} of {{total}}; amounts in the account's currency",
+    "accountsMeta": "counted {{confirmed}} of {{total}}",
     "captionBefore": "{{month}}: available, set aside {{amount}}",
     "captionBeforeUnavailable": "{{month}}: not available",
     "captionNegative": "a debt: not counted in the money to spend",
     "captionMissingFx": "not counted until the month's exchange rate is known",
     "status": {
-      "confirmed": "Confirmed",
       "unavailable": "Not available",
       "unknown": "Needs an answer",
       "stale": "Balance changed",
       "negative": "Negative balance",
       "missingFx": "No exchange rate",
-      "invalid": "Earmarks need reconciliation",
-      "assumed": "Available"
+      "invalid": "Earmarks need reconciliation"
     },
     "change": "Change",
     "changeName": "Change {{name}}",
@@ -63,15 +61,22 @@
     "enterAmount": "Enter an amount or 0",
     "useValues": "Use {{month}}'s values",
     "captionInvalid": "this month's amounts do not fit the balance: answer again",
-    "noCoverage": "Months of usual expenses need three consecutive closed months of known, positive spending ending at the balance month.",
-    "freeShort": "All your money at hand is less than an emergency fund of {{months}} of expenses ({{goal}}). Treat it as that fund for now, not as spare money.",
+    "noCoverage": "How many months this money covers is not known: there are no expenses for the closed months.",
     "waitingFor_one": "Waiting for an answer on {{count}} account",
     "waitingFor_other": "Waiting for an answer on {{count}} accounts",
     "question": "{{name}}: can you take this money at once?",
     "howCounted": "How this is counted",
     "captionKeep": "{{amount}} is not to be touched: {{why}}",
     "answer": "Answer",
-    "answerName": "Answer: {{name}}"
+    "answerName": "Answer: {{name}}",
+    "onAccountsLabel": "On the accounts, {{month}}",
+    "atOnceLabel": "Available at once, {{month}}",
+    "shortAll": "This is all you have in reserve: it covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
+    "shortSplit": "The money that is available at once and not promised to goals or payments covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
+    "spendingNote": "A month of expenses is counted as in Financial health: {{amount}}.",
+    "notSetAside": "Not set aside",
+    "setAside": "Set part aside",
+    "setAsideName": "Set part aside: {{name}}"
   },
   "pages": {
     "netWorth": {

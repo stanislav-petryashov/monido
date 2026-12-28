@@ -155,7 +155,7 @@ try {
         await shot('/available-money','unconfirmed')
         await check('Nothing set aside: the bank account counts as free',async()=>assert.match(await page.locator('.avail-hero__big').innerText(),/900,000/))
         result.assessment = {month:last,name:'Family account',member:'Shared',currency:'RUB',balance:900000,available:true,reserve:900000,goals:0,commitments:0}
-        await page.getByRole('button',{name:'Change Family account',exact:true}).click()
+        await page.getByRole('button',{name:'Set part aside: Family account',exact:true}).click()
         await page.getByRole('button',{name:'Available at once',exact:true}).click()
         await page.getByRole('textbox',{name:'Cushion (RUB)',exact:true}).fill('900000')
         await page.getByRole('button',{name:new RegExp('^Confirm '+new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(new Date(last+'-01'))+'$')}).click()

@@ -29,14 +29,12 @@
     "captionNegative": "une dette : non comptée dans l’argent à dépenser",
     "captionMissingFx": "non compté tant que le taux de change du mois n’est pas connu",
     "status": {
-      "confirmed": "Confirmé",
       "unavailable": "Non disponible",
       "unknown": "Réponse attendue",
       "stale": "Solde modifié",
       "negative": "Solde négatif",
       "missingFx": "Pas de taux de change",
-      "invalid": "Affectations à rapprocher",
-      "assumed": "Disponible"
+      "invalid": "Affectations à rapprocher"
     },
     "change": "Modifier",
     "changeName": "Modifier {{name}}",
@@ -64,7 +62,6 @@
     "useValues": "Reprendre les valeurs ({{month}})",
     "captionInvalid": "les montants de ce mois ne correspondent pas au solde : répondez à nouveau",
     "noCoverage": "Les mois de dépenses habituelles exigent trois mois clôturés consécutifs de dépenses connues et positives, se terminant au mois du solde.",
-    "freeShort": "Tout votre argent disponible est inférieur à une épargne de précaution de {{months}} de dépenses ({{goal}}). Considérez-le pour l’instant comme cette épargne, pas comme de l’argent libre.",
     "waitingFor_one": "En attente d’une réponse pour {{count}} compte",
     "waitingFor_many": "En attente d’une réponse pour {{count}} comptes",
     "waitingFor_other": "En attente d’une réponse pour {{count}} comptes",

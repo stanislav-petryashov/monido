@@ -33,7 +33,7 @@
 .avail-wait { display: grid; gap: var(--sp-15); }
 .avail-wait .card-hd { margin: 0; }
 .avail-wait .btn { justify-self: start; }
-.avail-wait .avail-hero__lead { margin-top: 0; }
+:is(.avail-wait, .avail-hero__say) .avail-hero__lead { margin-top: 0; }
 
 .avail-rows { margin-top: var(--sp-1); }
 .avail-row { display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.2fr) 150px auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }

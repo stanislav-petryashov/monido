@@ -11,7 +11,7 @@ August through October each contain RUB 150,000 of spending. A bank account with
 ## Follow the case
 
 1. Open Assets → Available money. Before anything is set aside, all RUB 900,000 is free.
-2. Choose Change on the shared account; it is already "Available at once".
+2. Choose Set part aside on the shared account; it is already "Available at once".
 3. Set Cushion to RUB 900,000, with zero earmarked for other goals or commitments.
 4. Save the monthly confirmation and reload the page.
 
@@ -25,7 +25,7 @@ The runner creates an empty installation and three months of history, then fills
 
 ## Interpretation and follow-up
 
-Confirmed reserve coverage uses three consecutive complete closed months ending at the balance month. The separate financial-health indicator uses all bank-class balances and the last closed month's expenses; those indicators happen to agree in this fixture, but need not agree in another family.
+Confirmed reserve coverage and the financial-health indicator divide by the same average expenses of up to twelve closed months. The indicator counts all bank-class balances, the coverage only what is set aside as the cushion; they agree in this fixture, but need not agree in another family.
 
 Six months assumes spending continues at the modeled level, no new income and no change in purchasing power. It is not a personalized emergency-fund recommendation. Confirm availability again when balances or earmarks change next month.
 

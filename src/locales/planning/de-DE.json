@@ -29,14 +29,12 @@
     "captionNegative": "eine Schuld: zählt nicht zum ausgebbaren Geld",
     "captionMissingFx": "zählt nicht, bis der Wechselkurs des Monats bekannt ist",
     "status": {
-      "confirmed": "Bestätigt",
       "unavailable": "Nicht verfügbar",
       "unknown": "Antwort nötig",
       "stale": "Saldo geändert",
       "negative": "Negativer Saldo",
       "missingFx": "Kein Wechselkurs",
-      "invalid": "Zweckbindungen müssen abgeglichen werden",
-      "assumed": "Verfügbar"
+      "invalid": "Zweckbindungen müssen abgeglichen werden"
     },
     "change": "Ändern",
     "changeName": "{{name}} ändern",
@@ -64,7 +62,6 @@
     "useValues": "Werte von {{month}} übernehmen",
     "captionInvalid": "die Beträge dieses Monats passen nicht zum Saldo: erneut antworten",
     "noCoverage": "Für Monate üblicher Ausgaben braucht es drei aufeinanderfolgende abgeschlossene Monate mit bekannten, positiven Ausgaben bis zum Monat des Saldos.",
-    "freeShort": "Ihr gesamtes verfügbares Geld ist weniger als ein Notgroschen für {{months}} Ausgaben ({{goal}}). Behandeln Sie es vorerst als diesen Notgroschen, nicht als freies Geld.",
     "waitingFor_one": "Warten auf eine Antwort zu {{count}} Konto",
     "waitingFor_other": "Warten auf eine Antwort zu {{count}} Konten",
     "question": "{{name}}: Können Sie dieses Geld sofort nehmen?",

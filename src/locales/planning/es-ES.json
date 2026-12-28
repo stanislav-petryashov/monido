@@ -29,14 +29,12 @@
     "captionNegative": "una deuda: no cuenta en el dinero para gastar",
     "captionMissingFx": "no cuenta hasta que se conozca el tipo de cambio del mes",
     "status": {
-      "confirmed": "Confirmada",
       "unavailable": "No disponible",
       "unknown": "Falta una respuesta",
       "stale": "El saldo ha cambiado",
       "negative": "Saldo negativo",
       "missingFx": "Sin tipo de cambio",
-      "invalid": "Hay que cuadrar lo apartado",
-      "assumed": "Disponible"
+      "invalid": "Hay que cuadrar lo apartado"
     },
     "change": "Cambiar",
     "changeName": "Cambiar {{name}}",
@@ -64,7 +62,6 @@
     "useValues": "Usar los valores de {{month}}",
     "captionInvalid": "los importes de este mes no encajan con el saldo: responde de nuevo",
     "noCoverage": "Los meses de gastos habituales necesitan tres meses cerrados consecutivos con gastos conocidos y positivos que terminen en el mes del saldo.",
-    "freeShort": "Todo tu dinero a mano es menos que un fondo de emergencia de {{months}} de gastos ({{goal}}). Por ahora trátalo como ese fondo, no como dinero libre.",
     "waitingFor_one": "Falta la respuesta de {{count}} cuenta",
     "waitingFor_many": "Falta la respuesta de {{count}} cuentas",
     "waitingFor_other": "Falta la respuesta de {{count}} cuentas",

@@ -9,7 +9,7 @@ describe('Available money', () => {
     vi.stubGlobal('fetch', vi.fn((url: string) => String(url).startsWith('/api/availability') ? Promise.resolve(jsonResponse({ assessments: [] })) : new Promise<Response>(() => {})))
     renderAdmin(<AvailableMoney />, { client: snapshotClient(makeSnapshot()), dashboard: true })
     expect(await screen.findByRole('heading', { name: 'Accounts for June 2031' })).toBeInTheDocument()
-    expect(screen.getByText(/^counted 2 of 2/)).toBeInTheDocument()
+    expect(screen.queryByText(/^counted|Waiting for/)).toBeNull()
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
   })
 })

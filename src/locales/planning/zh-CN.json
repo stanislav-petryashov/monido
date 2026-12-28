@@ -29,14 +29,12 @@
     "captionNegative": "欠款：不计入可花的钱",
     "captionMissingFx": "在当月汇率确定之前不计入",
     "status": {
-      "confirmed": "已确认",
       "unavailable": "不可动用",
       "unknown": "需要回答",
       "stale": "余额已变化",
       "negative": "余额为负",
       "missingFx": "无汇率",
-      "invalid": "预留金额需要核对",
-      "assumed": "可用"
+      "invalid": "预留金额需要核对"
     },
     "change": "修改",
     "changeName": "修改{{name}}",
@@ -64,7 +62,6 @@
     "useValues": "使用{{month}}的数值",
     "captionInvalid": "本月金额与余额不符：请重新回答",
     "noCoverage": "计算平常支出的月数，需要截至余额月份的连续三个已结算月份，且支出已知并为正数。",
-    "freeShort": "你手头的全部资金少于相当于{{months}}支出的应急资金（{{goal}}）。暂时把它当作应急资金，而不是闲钱。",
     "waitingFor_other": "有{{count}}个账户等待回答",
     "question": "{{name}}：这笔钱能马上取用吗？",
     "howCounted": "这是怎么计算的",

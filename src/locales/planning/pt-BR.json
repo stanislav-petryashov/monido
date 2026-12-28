@@ -29,14 +29,12 @@
     "captionNegative": "uma dívida: não entra no dinheiro para gastar",
     "captionMissingFx": "não entra na conta até a taxa de câmbio do mês ser conhecida",
     "status": {
-      "confirmed": "Confirmada",
       "unavailable": "Não disponível",
       "unknown": "Precisa de resposta",
       "stale": "O saldo mudou",
       "negative": "Saldo negativo",
       "missingFx": "Sem taxa de câmbio",
-      "invalid": "Os valores separados precisam ser conciliados",
-      "assumed": "Disponível"
+      "invalid": "Os valores separados precisam ser conciliados"
     },
     "change": "Alterar",
     "changeName": "Alterar {{name}}",
@@ -64,7 +62,6 @@
     "useValues": "Usar os valores de {{month}}",
     "captionInvalid": "os valores deste mês não cabem no saldo: responda de novo",
     "noCoverage": "Meses de despesas habituais exigem três meses fechados seguidos com despesas conhecidas e positivas, terminando no mês do saldo.",
-    "freeShort": "Todo o seu dinheiro à mão é menos que uma reserva de emergência de {{months}} de despesas ({{goal}}). Por enquanto, trate-o como essa reserva, não como dinheiro sobrando.",
     "waitingFor_one": "Aguardando resposta sobre {{count}} conta",
     "waitingFor_many": "Aguardando resposta sobre {{count}} contas",
     "waitingFor_other": "Aguardando resposta sobre {{count}} contas",
