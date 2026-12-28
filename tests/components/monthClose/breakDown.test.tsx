@@ -102,7 +102,7 @@ describe('Close month: Break down', () => {
     renderScreen()
     if (action === 'close') fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
     else {
-      fireEvent.click(await screen.findByRole('button', { name: 'Reopen May 2031' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Reopen May' }))
       fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     }
     await waitFor(() => expect(reads).toBe(2))
@@ -147,7 +147,7 @@ describe('Close month: Break down', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
     await waitFor(() => expect(reads).toBe(2))
-    const reopen = screen.getByRole('button', { name: 'Reopen May 2031' })
+    const reopen = screen.getByRole('button', { name: 'Reopen May' })
     expect(reopen).toBeEnabled()
     fireEvent.click(reopen)
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
@@ -190,7 +190,7 @@ describe('Close month: Break down', () => {
     expect(loan).toBeEnabled()
     if (action === 'close') fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
     else {
-      fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
       fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     }
     await waitFor(() => expect(balance).toBeDisabled())
@@ -219,7 +219,7 @@ describe('Close month: Break down', () => {
     fireEvent.blur(balance, { relatedTarget: document.body })
     await waitFor(() => expect(writes).toEqual(['/api/month-close/2031-06/draft']))
     expect(balance).toBeEnabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     await waitFor(() => expect(balance).toBeDisabled())
     expect(writes).toEqual(['/api/month-close/2031-06/draft'])
@@ -246,7 +246,7 @@ describe('Close month: Break down', () => {
     fireEvent.change(input, { target: { value: '45' } })
     fireEvent.blur(input, { relatedTarget: document.body })
     await waitFor(() => expect(writes).toEqual(['/api/spending/months/2031-06/account']))
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     await waitFor(() => expect(input).toBeDisabled())
     expect(writes).toEqual(['/api/spending/months/2031-06/account'])
@@ -266,7 +266,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(await breakDown('Quillmark Bank'))
     const input = within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
     typeText(input, '1,')
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     expect(await screen.findByText(/offline/)).toBeInTheDocument()
     current = { ...ready, month: null, queue: [], rows: [] }
@@ -285,7 +285,7 @@ describe('Close month: Break down', () => {
     renderAdmin(<DataPage screen={MonthCloseView} />, { client })
     fireEvent.click(await breakDown('Quillmark Bank'))
     typeText(within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1'), '1,')
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     expect(await screen.findByRole('button', { name: 'Close May 2031' })).toBeInTheDocument()
     current = { ...ready, month, queue: month ? [month] : [], rows: [], draftRevision: 'revision-3' }
