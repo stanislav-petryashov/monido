@@ -39,6 +39,8 @@ label.field--inset { position: relative; }
 /* An empty input out of focus: the caption rests in the value's place at the value's size (12px × 1.333), and the
    placeholder (a blank, or a date's pattern) shows once the caption is up. A NumberInput with a prefix ("1 USD =") has no blank placeholder, so its caption stays up. */
 .field--inset:has(input.admin-input:placeholder-shown:not(:focus)) > .field__label { max-width: calc(75% - 30px); transform: translateY(13px) scale(1.333); }
+/* and ends before a unit on the same line */
+.field--inset:has(input.admin-input:placeholder-shown:not(:focus)):has(.input-unit__suffix) > .field__label { max-width: calc(75% - 60px); }
 /* the unit goes to the middle with it */
 .field--inset:has(input.admin-input:placeholder-shown:not(:focus)) :is(.input-unit__end, .input-unit > .input-unit__suffix) { top: 50%; }
 .field--inset input.admin-input:not(:focus)::placeholder { color: transparent; }
