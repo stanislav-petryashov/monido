@@ -102,7 +102,9 @@ export function Goals() {
   const avg = averageMonths(snapshot)
   const range = fmtMonthRange(avg.map(r => r.month))
   // a year's average beside its last three months, so a recent change shows
-  const basis = avg.length > AVERAGE_MONTHS ? t('goalsPage.basisRecent', { months: range, recent: fmt(snapshot.cashflow.avg3m.netPerMonth) }) : range
+  const months = avg.length > AVERAGE_MONTHS ? t('goalsPage.basisRecent', { months: range, recent: fmt(snapshot.cashflow.avg3m.netPerMonth) }) : range
+  const basis = whatIfPlan ? t('goalsPage.whatIf.savingMeta', { months: range })
+    : t(avg.length === 1 ? 'goalsPage.list.savingMetaOne' : 'goalsPage.list.savingMeta', { months })
   // another goal closes the editor, asking first when its draft has changes
   const guarded = (action: () => void) => (editorDiscard.current ? void editorDiscard.current(action) : action())
   const select = (id: string, push = phone) => guarded(() => { setEditing(null); setQueryParams({ goal: id }, push) })
@@ -122,7 +124,7 @@ export function Goals() {
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (
-          <GoalList lines={lines} saving={saving} need={need} months={whatIfPlan ? range : basis}
+          <GoalList lines={lines} saving={saving} need={need} basis={basis}
             selected={phone ? null : selectedId} onSelect={select} fmt={fmt} hypothetical={whatIfPlan !== null}
             whatIf={actualSaving !== null && <WhatIfSaving actual={actualSaving} value={whatIfText} onChange={setWhatIfText} fmt={fmt} />} />
         )}
@@ -137,15 +139,15 @@ export function Goals() {
               <GoalEditor key={line.id} goal={line.item} was={line.alloc?.requiredMonthlyBase ?? null} focusSaved={edit.focusSaved} month={edit.month} context={context}
                 onClose={() => setEditing(null)} bindDiscard={d => { editorDiscard.current = d }} />
             ) : (
-              <GoalHead annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} saving={saving} meet={meet} fmt={fmt}
+              <GoalHead annualReturn={snapshot.expectedReturn} line={line} single={lines.length === 1} fire={line.isFire ? fire : null} saving={saving} meet={meet} fmt={fmt}
                 actions={canEdit ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
                 onMoveDeadline={canEdit && line.alloc ? m2 => setEditing({ id: line.id, month: m2 }) : null} />
             )}
             <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(localToday())} currency={snapshot.baseCurrency}
               known={saving !== null} fmt={fmt} compact={phone} />
             {line.isFire && <Forecasts data={data} snapshot={snapshot} fmt={fmt} />}
-            <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need}
-              month={month} fmt={fmt} compact={phone} />
+            {lines.length > 1 && <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need}
+              month={month} fmt={fmt} compact={phone} />}
           </div>
         )}
       </div>

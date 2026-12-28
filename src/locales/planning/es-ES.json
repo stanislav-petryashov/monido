@@ -299,8 +299,6 @@
     "onTime_one": "{{onTime}} de {{count}} objetivo llega a tiempo.",
     "onTime_many": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
     "onTime_other": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
-    "oneOnTime": "El objetivo llega a tiempo.",
-    "oneLate": "El objetivo no llega a tiempo.",
     "onTimeOff": "No se sabe si los objetivos llegan a tiempo: no se registran ingresos y gastos.",
     "onTimeNoMonths": "Se verá si los objetivos llegan a tiempo cuando se cierre un mes con ingresos y gastos."
   }
