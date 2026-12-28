@@ -697,15 +697,15 @@ describe('CurrenciesBlock', () => {
   })
 })
 
-it('"Track income and expenses" saves the family parameter; off explains what that leaves out', async () => {
+it('"Record income and expenses" saves the family parameter; off explains what that leaves out', async () => {
   const fetchMock = stubApi({ currencies: [{ rowid: 1, code: 'USD' }] })
   renderPage(<ParametersView />)
-  const toggle = await screen.findByRole('switch', { name: 'Track income and expenses when closing the month' })
+  const toggle = await screen.findByRole('switch', { name: 'Record income and expenses every month' })
   expect(toggle).toHaveAttribute('aria-checked', 'true')
   expect(screen.queryByRole('textbox', { name: /^Amount/ })).toBeNull()
   fireEvent.click(toggle)
   await waitFor(() => expect(sent(fetchMock, WRITES)).toEqual([{ method: 'PUT', url: '/api/settings', body: { trackFlows: false } }]))
-  await waitFor(() => expect(screen.getByRole('switch', { name: 'Track income and expenses when closing the month' })).toHaveAttribute('aria-checked', 'false'))
+  await waitFor(() => expect(screen.getByRole('switch', { name: 'Record income and expenses every month' })).toHaveAttribute('aria-checked', 'false'))
   expect(screen.getByText('Close months with balances only. Previously entered income and expenses are kept.')).toBeInTheDocument()
 })
 

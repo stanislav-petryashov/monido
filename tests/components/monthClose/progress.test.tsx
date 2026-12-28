@@ -15,6 +15,13 @@ it.each([true, false])("first close: says today's figures are fine (flows %s)", 
   expect(screen.getByText(START)).toBeVisible()
 })
 
+it('before the first account: only what to do now', () => {
+  renderHeader([], true, undefined, true)
+  expect(screen.getByText('The first time, enter how much money is in the accounts now.')).toBeVisible()
+  expect(screen.queryByText(START)).toBeNull()
+  expect(screen.queryByText('What counts as income or expenses?')).toBeNull()
+})
+
 it('later closes: no starting hint', () => {
   renderHeader([account('Cash')])
   expect(screen.queryByText(START)).toBeNull()

@@ -315,11 +315,9 @@
         "needOne": "Fügen Sie mindestens einen Kontoinhaber hinzu",
         "name": "Name"
       },
-      "done": "Einrichtung abgeschlossen",
       "skipped": "Einrichtung übersprungen. Sie finden sie unter Einstellungen → Daten.",
       "currencies": {
         "title": "Welche Währungen verwenden Sie?",
-        "text": "Eine Währung für Summen. Weitere für Ihre Konten.",
         "ratesHint": "Kurse werden automatisch heruntergeladen. Einen fehlenden Kurs fügen Sie unter Einstellungen → Allgemein → Manuelle Kurse hinzu.",
         "base": "Währung für Summen",
         "baseHint": "Nettovermögen und Summen verwenden diese Währung. Die Kontowährungen bleiben unverändert.",

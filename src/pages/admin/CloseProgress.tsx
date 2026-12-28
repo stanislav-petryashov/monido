@@ -29,6 +29,8 @@ interface CloseProgressProps {
 export function CloseProgress({ rows, filledOf, month, flows, loans, first, statementsPath, later = [], action, onJump }: CloseProgressProps) {
   const { t } = useTranslation()
   const missing = rows.length > 12 ? rows.filter(r => !filledOf(r)) : []
+  // no account yet: what to do first; the statement and the help are about accounts
+  const empty = first && rows.length === 0
   return (
     <header className="close-intro">
       <div className="close-intro__head">
@@ -36,11 +38,11 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, first, stat
         {action}
       </div>
       <p className="close-intro__description">
-        {t(first ? 'data.close.hintStart' : flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
+        {t(empty ? 'data.close.firstTime' : first ? 'data.close.hintStart' : flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
       </p>
-      {statementsPath && <p className="close-intro__description"><Trans i18nKey="data.close.statement" components={{ ask: <Link to={statementsPath} className="link-accent" /> }} /></p>}
+      {!empty && statementsPath && <p className="close-intro__description"><Trans i18nKey="data.close.statement" components={{ ask: <Link to={statementsPath} className="link-accent" /> }} /></p>}
       {later.length > 0 && <p className="close-intro__later">{t('data.close.later', { months: later.map(fmtMonth).join(', ') })}</p>}
-      <div className="close-intro__tools">
+      {!empty && <div className="close-intro__tools">
         <Disclosure variant="inline" className="close-entry-help" title={t(flows ? 'data.close.entryHelp' : 'data.close.entryHelpBalance')}>
           <p>{t(flows ? 'data.close.hintEntry' : 'data.close.hintBalance')}</p>
           <p>{t(flows ? 'data.close.unchangedHelp' : 'data.close.unchangedHelpBalance')}</p>
@@ -52,7 +54,7 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, first, stat
             return <li key={key}>{onJump ? <button type="button" className="link-quiet" onClick={() => onJump(key)}>{rowLabel(r, rows)}</button> : rowLabel(r, rows)}</li>
           })}</ul>
         </Disclosure>}
-      </div>
+      </div>}
     </header>
   )
 }

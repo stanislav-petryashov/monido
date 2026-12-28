@@ -113,7 +113,7 @@ describe('WelcomeStep', () => {
   it('a re-run shows the "again" title and intro', async () => {
     stubSetupApi({ setup: { state: 'done' } })
     renderWizard({ again: true })
-    await waitFor(() => expect(heading()).toHaveTextContent('Set up your finances'))
+    await waitFor(() => expect(heading()).toHaveTextContent('Set up Monido for your family'))
     expect(screen.getByText('Review your current settings at each step.')).toBeInTheDocument()
     // a re-run has nothing to skip: `skipped` would undo the finished setup
     await screen.findByRole('button', { name: 'Start' })

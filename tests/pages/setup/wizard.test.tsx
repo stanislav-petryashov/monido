@@ -15,7 +15,7 @@ describe('SetupWizard', () => {
     stubSetupApi()
     renderWizard()
     await waitFor(() => expect(liveLine()).toHaveTextContent('Step 1 of 4: Welcome'))
-    expect(stepItems().map(li => li.textContent)).toEqual(['1Welcome', '2Data', '3Account owners', '4Currencies'])
+    expect(stepItems().map(li => li.textContent)).toEqual(['1Welcome', '2Data', '3Family', '4Currencies'])
     expect(stepItems()[0]).toHaveAttribute('aria-current', 'step')
     expect(stepItems().filter(li => li.hasAttribute('aria-current'))).toHaveLength(1)
   })
@@ -95,7 +95,7 @@ describe('SetupWizard', () => {
   it('Back never writes; a done step is a button that jumps back', async () => {
     const fetchMock = stubSetupApi()
     renderWizard({ step: 'members' })
-    await waitFor(() => expect(liveLine()).toHaveTextContent('Step 3 of 4: Account owners'))
+    await waitFor(() => expect(liveLine()).toHaveTextContent('Step 3 of 4: Family'))
     // the upcoming steps are not buttons, the done ones are and say so
     expect(screen.queryByRole('button', { name: /Currencies/ })).toBeNull()
     expect(screen.getByRole('button', { name: 'Welcome done' })).toBeInTheDocument()
@@ -112,8 +112,8 @@ describe('SetupWizard', () => {
     renderWizard({ step: 'data' })
     await waitFor(() => expect(liveLine()).toHaveTextContent('Step 2 of 4: Data'))
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    await waitFor(() => expect(liveLine()).toHaveTextContent('Step 3 of 4: Account owners'))
-    expect(heading()).toHaveTextContent('Who owns the accounts')
+    await waitFor(() => expect(liveLine()).toHaveTextContent('Step 3 of 4: Family'))
+    expect(heading()).toHaveTextContent('Who is in the family')
     expect(heading()).toHaveFocus()
     expect(heading()).toHaveAttribute('tabindex', '-1')
   })

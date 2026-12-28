@@ -36,7 +36,7 @@ describe('family settings', () => {
     expect(JSON.parse(log[0].after_json)).toEqual({ key: 'language', value: 'ru-RU' })
   })
 
-  it('"Track income and expenses": on by default, saved as track_flows with a journal entry, read by the snapshot, revertible', async () => {
+  it('"Record income and expenses": on by default, saved as track_flows with a journal entry, read by the snapshot, revertible', async () => {
     const db = createTestDb()
     expect((await readFamilySettings(db)).trackFlows).toBe(true)
     expect(await saveFamilySetting(db, { trackFlows: false }, actor)).toMatchObject({ trackFlows: false })

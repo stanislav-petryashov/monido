@@ -41,7 +41,7 @@ describe('DataStep', () => {
     expect(await screen.findByRole('radio', { name: /My own data/ })).toBeChecked()
     expect(screen.getByText(/bring them in under Settings → Data → Import history/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    await waitFor(() => expect(heading()).toHaveTextContent('Who owns the accounts'))
+    await waitFor(() => expect(heading()).toHaveTextContent('Who is in the family'))
     expect(calls(fetchMock, 'PUT')).toEqual([])
     expect(calls(fetchMock, 'POST')).toEqual([])
   })

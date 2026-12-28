@@ -208,7 +208,7 @@ it('names the language, currency and income and expenses tracking family setting
   const setting = (key: string, before: unknown, after: unknown) => entry({ table_name: 'app_settings', before_json: JSON.stringify({ key, value: before }), after_json: JSON.stringify({ key, value: after }) })
   expect(journalSummary(setting('language', 'en-US', 'ru-RU'))).toContain('Language: en-US → ru-RU')
   expect(journalSummary(setting('currency', 'USD', 'EUR'))).toContain('Currency: USD → EUR')
-  expect(journalSummary(setting('track_flows', '1', '0'))).toContain('Track income and expenses: Yes → No')
+  expect(journalSummary(setting('track_flows', '1', '0'))).toContain('Record income and expenses: Yes → No')
   expect(journalSummary(setting('auth_epoch', 3, 4))).toBe('Family settings; change; Internal setting updated; see technical details')
 })
 

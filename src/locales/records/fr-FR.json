@@ -317,11 +317,9 @@
         "needOne": "Ajoutez au moins un titulaire de compte",
         "name": "Nom"
       },
-      "done": "Configuration terminée",
       "skipped": "Configuration ignorée. Vous la retrouverez dans Paramètres → Données.",
       "currencies": {
         "title": "Quelles devises utilisez-vous ?",
-        "text": "Une devise pour les totaux. Les autres pour vos comptes.",
         "ratesHint": "Les taux se téléchargent automatiquement. Ajoutez un taux manquant dans Paramètres → Général → Taux manuels.",
         "base": "Devise des totaux",
         "baseHint": "Le patrimoine net et les totaux utilisent cette devise. Les devises des comptes restent inchangées.",
