@@ -161,7 +161,6 @@
     "dataFor": "<lead>Dados de </lead><month/>",
     "dataForOpen": "Dados de {{month}}. <close>Ainda falta fechar {{open}}</close>",
     "dataForOpenRange": "Dados de {{month}}. <close>Ainda falta fechar {{open}}</close>",
-    "ratesLoading": "Câmbio…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "A fazer",
     "openMonthSub": "{{month}}",
@@ -198,7 +197,6 @@
       "unknown": "Zona não determinada. Limites: {{thresholds}}"
     },
     "compare": {
-      "closedMonth": "Com base nas despesas de {{month}}",
       "typical": "Com base na média de despesas de 3 meses",
       "typicalShort": "pela média de 3 meses"
     }
@@ -810,9 +808,7 @@
       "firstAccounts": "Adicione suas contas para ver seu patrimônio líquido",
       "firstAccountsCta": "Adicionar contas",
       "importOld": "Tem uma planilha antiga? <import>Importe-a</import>",
-      "importHint": "Anotava os saldos de fim de mês numa planilha? <import>Importe seu histórico</import> em vez de fechar cada mês passado à mão.",
       "family": {
-        "title": "Metas e saúde financeira",
         "goals": "Metas da família",
         "amount": "{{current}} de {{target}}",
         "short": "Para cumprir todas as metas no prazo, faltam {{amount}} por mês."
@@ -1073,10 +1069,7 @@
       "noConversion": "Sem taxa de câmbio para converter o valor de um imóvel"
     },
     "goals": {
-      "title": "Metas",
-      "todoLate_one": "{{count}} meta está fora do prazo",
-      "todoLate_many": "{{count}} metas estão fora do prazo",
-      "todoLate_other": "{{count}} metas estão fora do prazo"
+      "title": "Metas"
     },
     "health": {
       "route": "Saúde financeira",
@@ -1094,7 +1087,6 @@
       "noData": "Dados insuficientes para uma avaliação",
       "noDataText": "Para calcular os indicadores, são necessários os saldos das contas e as receitas e despesas de pelo menos um mês. Informe-os em",
       "noDataLink": "Fechar o mês",
-      "todoMetric": "{{name}} precisa melhorar",
       "now": "Agora",
       "independence": "Independência pela renda passiva",
       "short": "Saúde",
@@ -1127,7 +1119,6 @@
       }
     },
     "claude_prompts": {
-      "show": "Mostrar a pergunta para o Claude: {{title}}",
       "hint": "Pergunta para o Claude",
       "dialog": {
         "title": "Pergunta para o Claude: {{title}}",

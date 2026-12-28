@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { classLabel, fmtDayNumeric } from '../../../lib/formatters'
 import { OwnerAvatar } from '../../../components/ui/OwnerAvatar'
 import { RowMenu, type MenuItem } from '../../../pages/admin/ui/RowMenu'
+import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 interface PropertyHeadProps {
   name: string
@@ -19,6 +20,7 @@ interface PropertyHeadProps {
 /** The property's head: the name, the tags — owner, type with its tone, currency, purchase day — and the actions. */
 export function PropertyHead({ name, member, members, currency, purchaseDate, enter, menu }: PropertyHeadProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   return (
     <div className="acc-head re-head">
       <div className="acc-head__text">
@@ -26,7 +28,7 @@ export function PropertyHead({ name, member, members, currency, purchaseDate, en
         <ul className="acc-head__tags" aria-label={t('modules.real_estate.tags')}>
           {member && <li className="acc-tag"><OwnerAvatar member={member} members={members} />{member}</li>}
           <li className="acc-tag"><i className="asset-swatch asset-tone--re" aria-hidden="true" />{classLabel('real_estate')}</li>
-          <li className="acc-tag">{currency}</li>
+          {several && <li className="acc-tag">{currency}</li>}
           {purchaseDate && <li className="acc-tag">{t('modules.real_estate.bought', { date: fmtDayNumeric(purchaseDate) })}</li>}
         </ul>
       </div>

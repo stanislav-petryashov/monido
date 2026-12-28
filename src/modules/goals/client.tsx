@@ -9,10 +9,10 @@ import { GoalsPrimary, GoalsSubtitle } from './GoalsTitle'
 export const goalsClient: ClientModule = {
   key: 'goals',
   overview: {
-    // one row when some goals miss their deadlines; none while the savings are unknown (their status is then null)
+    // one row naming the goals that miss their deadlines; none while the savings are unknown (their status is then null)
     todo: (s, t) => {
-      const count = s.goals.plan.allocations.filter(missesDeadline).length
-      return count === 0 ? [] : [{ key: 'goals-late', to: '/goals', icon: IconTarget, label: t('modules.goals.todoLate', { count }) }]
+      const late = s.goals.plan.allocations.filter(missesDeadline).map(a => a.goal.name)
+      return late.length === 0 ? [] : [{ key: 'goals-late', to: '/goals', icon: IconTarget, label: late.length === 1 ? t('modules.goals.lateOne', { name: late[0] }) : t('modules.goals.lateMany', { names: late.join(', ') }) }]
     },
     // the rings card needs goals to draw
     cards: [{ placement: 'family', order: 30, Card: GoalsRingsCard, visible: s => s.goals.items.length > 0 }],

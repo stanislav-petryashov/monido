@@ -38,4 +38,12 @@ export function useSnapshot<T = FinanceSnapshot>(select?: (s: FinanceSnapshot) =
 export const useHealthScore = () => useSnapshot(s => s.health)
 export const useGoalMetrics = () => useSnapshot(goalMetrics)
 export const useWarnings = () => useSnapshot(s => s.warnings)
+/**
+ * Whether an amount's currency code says anything (`FinanceSnapshot.severalCurrencies`). Only watches the snapshot the shell
+ * loads; without one the code stays, the safe reading.
+ */
+export function useSeveralCurrencies(): boolean {
+  const { view } = useDisplayCurrency()
+  return useQuery({ queryKey: snapshotQueryKey(view), queryFn: fetchSnapshot(view), select: s => s.severalCurrencies, enabled: false }).data ?? true
+}
 export const useAsOf = () => useSnapshot(s => s.asOf)

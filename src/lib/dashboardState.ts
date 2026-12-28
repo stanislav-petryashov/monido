@@ -8,7 +8,6 @@ interface DashboardState {
   period: PeriodKey
   /** The snapshot currency's rate to USD; null when the snapshot is in USD */
   rates: FinanceSnapshot['rates'] | undefined
-  ratesLoading: boolean
   /** Format a snapshot amount in the snapshot's currency */
   fmt: (v: number) => string
   /** A short amount for a chart axis ('$780K'), with at most `digits` decimals of its unit (2); masked in privacy mode like `fmt` */
@@ -21,7 +20,6 @@ interface DashboardState {
 export const DashboardContext = createContext<DashboardState>({
   period: '1y',
   rates: undefined,
-  ratesLoading: false,
   fmt: (v) => fmtCurrency(v, 'USD'),
   fmtCompact: (v, digits) => fmtCompactCurrency(v, 'USD', digits),
   fmtPlain: (v) => fmtCurrency(v, 'USD'),

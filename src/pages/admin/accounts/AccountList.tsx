@@ -12,6 +12,7 @@ import '../../../styles/assets.css'
 import '../../../styles/accounts.css'
 import { LIST_TYPES, listOrder, listType, ownersOf, type ListAccount } from './listOrder'
 import { MetaList } from '../../../components/ui/MetaList'
+import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 interface OwnerChipsProps {
   accounts: ListAccount[]
@@ -53,11 +54,12 @@ interface AccountListProps {
 /**
  * The accounts screen's list: the groups by type, each with its tone and its subtotal in the snapshot's currency (an
  * account without a rate is named, not counted as 0); a row — the owner's avatar, the name, the last closed month's
- * balance in its currency, «owner, currency», the month's change. Keeps `side-list` / `side-list__item`: the record
+ * balance in its currency, «owner, currency» (the code only when the family has several), the month's change. Keeps `side-list` / `side-list__item`: the record
  * pane hides and refocuses through them.
  */
 export function AccountList({ label, accounts, members, baseCurrency, who, selected, onSelect, empty, query, onQuery, ownerFilter }: AccountListProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const money = useMoney()
   const shown = listOrder(accounts).filter(a => who === null || a.acc.member === who)
 
@@ -68,7 +70,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
       {a.acc.member ? <OwnerAvatar member={a.acc.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
       <span className="record-row__name">{a.acc.bank}</span>
       <span className="record-row__bal num">{a.balance === undefined ? '' : money(a.balance, a.acc.currency)}</span>
-      <span className="record-row__meta"><MetaList items={[a.acc.member, a.acc.currency, a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) })]} /></span>
+      <span className="record-row__meta"><MetaList items={[a.acc.member, several && a.acc.currency, a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) })]} /></span>
       {a.change !== null && (
         <span className="record-row__chg num">
           {t('data.accounts.overMonth', { change: signed(a.change, v => money(v, a.acc.currency)) })}

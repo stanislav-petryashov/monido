@@ -12,6 +12,7 @@ export const CSS_ENTRIES: DesignEntry[] = [
     { label: '--primary', render: () => <button type="button" className="btn btn--primary">Close March</button> },
     { label: '--ghost', render: () => <button type="button" className="btn btn--ghost">Cancel</button> },
     { label: '--quiet', render: () => <button type="button" className="btn btn--quiet">Earlier</button> },
+    { label: '--flush', render: () => <div><p className="note">Under a text, the words line up with it</p><button type="button" className="btn btn--quiet btn--flush">Show all 12 months</button></div> },
     { label: '--danger-solid', render: () => <button type="button" className="btn btn--danger-solid">Delete</button> },
     { label: 'disabled', render: () => <button type="button" className="btn btn--primary" disabled>Close March</button> },
   ] },

@@ -10,7 +10,7 @@ import type { FinanceSnapshot } from '../../../src/domain/types'
 import { makeSnapshot } from '../../helpers/snapshot'
 import { renderWithClient, snapshotClient } from '../../helpers/render'
 
-const TRIGGER = 'Show the question for Claude: Emergency fund'
+const TRIGGER = 'Ask Claude: Emergency fund'
 
 /** The button under a stubbed dashboard context (not DashboardProvider): this sets how amounts are formatted. */
 function renderButton(snapshot?: FinanceSnapshot, dashboard?: { fmt: (v: number) => string }) {
@@ -27,7 +27,7 @@ function renderButton(snapshot?: FinanceSnapshot, dashboard?: { fmt: (v: number)
 function defaultDashboard() {
   return {
     view: null, period: '1y' as const,
-    rates: undefined, ratesLoading: false, fmt: (v: number) => `$${v}`, fmtPlain: (v: number) => `$${v}`, fmtCompact: (v: number) => `$${v}`,
+    rates: undefined, fmt: (v: number) => `$${v}`, fmtPlain: (v: number) => `$${v}`, fmtCompact: (v: number) => `$${v}`,
     setPeriod: () => {},
   }
 }

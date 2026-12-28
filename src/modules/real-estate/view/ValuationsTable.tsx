@@ -9,6 +9,7 @@ import { Field } from '../../../pages/admin/ui/Field'
 import { RowMenu } from '../../../pages/admin/ui/RowMenu'
 import { CurrencyUnit } from './fields'
 import { useSignedMoney } from './money'
+import { useWithCurrency } from '../../../lib/withCurrency'
 
 type Fields = Record<string, string>
 
@@ -97,6 +98,7 @@ interface ValuationsTableProps {
 /** «Valuations by year»: year, value, the change against the previous valuation (the first: the purchase), note, «···». */
 export function ValuationsTable({ valuations, currency, adding, editing, actions }: ValuationsTableProps) {
   const { t } = useTranslation()
+  const withCurrency = useWithCurrency()
   const money = useMoney()
   const signedMoney = useSignedMoney()
   const titleId = useId()
@@ -104,7 +106,7 @@ export function ValuationsTable({ valuations, currency, adding, editing, actions
     <section className="admin-panel admin-chart" aria-labelledby={titleId}>
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t('modules.real_estate.valuations')}</h2>
-        <span className="acc-card__meta">{t('modules.real_estate.tableMeta', { count: valuations.length, currency })}</span>
+        <span className="acc-card__meta">{withCurrency(t('modules.real_estate.tableMeta', { count: valuations.length }), currency)}</span>
       </div>
       <div className="admin-table-scroll" role="region" aria-label={t('modules.real_estate.valuations')} tabIndex={0}>
       <table className="page-table re-vals" role="table">

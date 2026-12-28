@@ -22,7 +22,7 @@ function fontIsReady(): boolean {
  */
 export function ThemedChart({ buildOption, height, onEvents, onChartReady, replaceMerge }: {
   buildOption: () => object
-  height: number
+  height: number | '100%'
   onEvents?: Record<string, (event: unknown, chart: EChartsType) => void>
   onChartReady?: (chart: EChartsType) => void
   replaceMerge?: string[]
@@ -55,7 +55,7 @@ export function ThemedChart({ buildOption, height, onEvents, onChartReady, repla
   // A different font key prevents zrender from retaining widths measured before Onest arrived.
   const family = fontReady ? readCssVar('--font', 'sans-serif') : 'system-ui, -apple-system, sans-serif'
   const description = option.aria?.enabled ? option.aria.label?.description : undefined
-  return <div role={description ? 'img' : undefined} aria-label={description}>
+  return <div role={description ? 'img' : undefined} aria-label={description} style={typeof height === 'string' ? { height } : undefined}>
     <span ref={probe} className="chart-type-probe" aria-hidden="true" />
     <ReactECharts echarts={core} key={theme} theme={theme} option={{ animation: chartAnimationEnabled(), ...option,
       textStyle: { ...(textOption.textStyle as object), fontFamily: family },

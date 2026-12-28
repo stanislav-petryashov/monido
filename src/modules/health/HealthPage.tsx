@@ -7,9 +7,8 @@ import { PageError } from '../../components/PageError'
 import { PageSkeleton } from '../../components/ui/Skeleton'
 import type { HealthKey, HealthReport, Zone } from '../../domain/types'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
 import { useHashFocus } from '../../lib/pageFocus'
-import { compareView } from '../../lib/snapshotSelectors'
+import { compareView, type CompareView } from '../../lib/snapshotSelectors'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { useAuth } from '../../lib/authState'
 import { matchRoute, routesFor } from '../../routes'
@@ -35,6 +34,9 @@ function ZoneSummary({ health }: { health: HealthReport }) {
   )
 }
 
+/** The averages that differ from the row's own number: with one month of history they only repeat it. */
+const otherWindows = (view: CompareView) => view.rows.filter(r => r.value !== view.value)
+
 /** Financial health: the zones at a glance and a card per metric linking to its owner page. */
 export function HealthPage() {
   const { t } = useTranslation()
@@ -59,20 +61,16 @@ export function HealthPage() {
   }
   // the emergency fund has no other owner: its card carries the comparison the compare card had
   const emergency = compareView(s, 'emergency_months', fmt)
-  // which month: the closed one, even when its totals are unknown (a row without a rate) and its figure reads "—"
-  const closedMonth = s.asOf.closedMonth
   const emergencyRows = [
     { label: t('availability.allLiquid'), value: s.capital && liquidKnown(s) ? fmt(s.capital.liquid) : t('common.noData') },
-    // the big number's own base, named beside the average so that the two figures explain each other
-    ...(closedMonth ? [{ label: t('cards.compare.closedMonth', { month: fmtMonth(closedMonth) }), value: emergency.value }] : []),
-    ...emergency.rows.map(r => ({ label: r.label, value: r.value })),
+    ...otherWindows(emergency),
   ]
   const extras: CardExtras = key => ({
     id: key,
     target: key === target,
     link: key === 'emergency_months' ? { to: '/available-money', label: t('availability.reserveLink') } : ownerLink(key),
     // the report grades one month: the windows beside it show whether that month is typical
-    rows: key === 'emergency_months' ? emergencyRows : key === 'savings_rate' ? compareView(s, 'savings_rate', fmt).rows : undefined,
+    rows: key === 'emergency_months' ? emergencyRows : key === 'savings_rate' ? otherWindows(compareView(s, 'savings_rate', fmt)) : undefined,
   })
 
   return (

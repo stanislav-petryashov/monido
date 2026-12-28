@@ -8,7 +8,7 @@ import { monthTitle } from '../../i18n/dates'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { DisclosureChevron } from '../../components/ui/DisclosureChevron'
 import { Link } from '../../components/ui/Link'
-import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
+import { capitalize, fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { milestoneText } from '../../lib/milestoneText'
 import { signed } from '../../lib/pageHelpers'
 import { useMoney } from '../../lib/privacy'
@@ -53,7 +53,7 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
 
   if (!p) return (
     <div className="cf-card">
-      <p className="note">{t(`capitalChange.gap.${(change as MonthChangeGap).reason}`, { month: monthTitle(t, (change as MonthChangeGap).at ?? (change as MonthChangeGap).month) })}</p>
+      <p className="note">{capitalize(t(`capitalChange.gap.${(change as MonthChangeGap).reason}`, { month: monthTitle(t, (change as MonthChangeGap).at ?? (change as MonthChangeGap).month) }))}</p>
       {children}
     </div>
   )

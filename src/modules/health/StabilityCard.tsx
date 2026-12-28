@@ -33,7 +33,7 @@ export function StabilityCard() {
   if (!health || QUESTIONS.every(q => !known(health, q.metrics).length)) {
     return (
       <Card className="stability">
-        <h3 className="overview__title">{title}</h3>
+        <h2 className="overview__title">{title}</h2>
         <p className="empty">{t('modules.health.noData')}</p>
       </Card>
     )
@@ -47,7 +47,7 @@ export function StabilityCard() {
   }
   return (
     <Card className="stability">
-      <h3 className="overview__title">{title}</h3>
+      <h2 className="overview__title">{title}</h2>
       <div className="stability__questions">
         {QUESTIONS.map(({ key, metrics }) => {
           const found = known(health, metrics)
@@ -55,8 +55,7 @@ export function StabilityCard() {
           const noDebts = key === 'debts' && health.metrics.debt_to_asset?.value === 0
           return (
             <section key={key} className="stability__question">
-              <h4>{t(`${Q}.${key}`)}</h4>
-              <ZoneChip zone={zone} />
+              <div className="stability__head"><h3>{t(`${Q}.${key}`)}</h3><ZoneChip zone={zone} /></div>
               {key === 'reserve' ? found.map(m => (
                 <p key={m.key}><strong className="stability__months">{m.value > 0 && m.value < 0.05 ? t('units.months', { count: 0, value: `<${fmtNum(0.1)}` }) : fmtMonths(m.value)}</strong>{t(`${Q}.withoutIncome`)}</p>
               )) : <p>{noDebts ? t(`${Q}.noDebts`) : found.map(sentence).filter(Boolean).join(' ')}</p>}

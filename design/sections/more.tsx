@@ -68,7 +68,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'SetupLoadError', use: 'A failed wizard read with step-specific recovery text.', kind: 'component', from: 'src/pages/setup/SetupLoadError.tsx', owner: 'src/styles/setup.css', variants: [
     { label: 'step error', render: () => <SetupLoadError onRetry={noop} /> },
   ] },
-  { name: 'Freshness', use: 'The month of the dashboard data and the exchange rate when applicable.', kind: 'component', from: 'src/components/layout/Freshness.tsx', owner: 'src/styles/shell.css', variants: [
+  { name: 'Freshness', use: 'The month of the dashboard data and the exchange rate, when more than one currency is in play.', kind: 'component', from: 'src/components/layout/Freshness.tsx', owner: 'src/styles/shell.css', variants: [
     { label: 'title subtitle', render: () => <div className="title-row__subtitle"><Freshness /></div> },
   ] },
   { name: 'SetupBar', use: 'The actions at the foot of a wizard step, including the reason that prevents proceeding.', kind: 'component', from: 'src/pages/setup/SetupBar.tsx', owner: 'src/styles/setup.css', variants: [
@@ -98,11 +98,12 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'StatusCard', use: 'A health indicator card: value, zone bar, advice; only on Financial health.', kind: 'component', from: cards('StatusCard.tsx'), owner: T, variants: [
     { label: 'green', render: () => <StatusCard label="Emergency fund" value="10 mo" zone="green" thresholds={[1, 3, 6]} inverse={false} unit="mo" advice="Enough for a lost income." /> },
+    { label: 'not graded yet', render: () => <StatusCard label="Financial independence" value="0%" zone={null} ungraded="Not yet" thresholds={[5, 15, 25]} inverse={false} unit="%" /> },
     { label: 'unknown', render: () => <StatusCard label="Savings rate" value="—" zone={null} thresholds={[5, 10, 20]} inverse={false} unit="%" /> },
   ] },
   { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('ZoneChip.tsx'), owner: T, variants:
     (['red', 'amber', 'green', 'excellent'] as const).map(zone => ({ label: zone, render: () => <ZoneChip zone={zone} /> })) },
-  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the value placed on it.', kind: 'component', from: cards('ZoneBar.tsx'), owner: T, variants: [
+  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the current zone lit.', kind: 'component', from: cards('ZoneBar.tsx'), owner: T, variants: [
     { label: 'amber', render: () => <ZoneBar zone="amber" thresholds={[1, 3, 6]} inverse={false} unit="mo" /> },
   ] },
   { name: 'MetricExplainer', use: 'How a metric is calculated (its facts and notes) in the info popover of a card title (Goals forecasts).', kind: 'component', from: cards('MetricExplainer.tsx'), owner: T, variants: [

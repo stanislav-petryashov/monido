@@ -121,7 +121,12 @@
     "health": {
       "noInflation": "Real growth needs the inflation and its currency: set them in <params>Settings → General</params>.",
       "byZone": "Metrics by zone",
-      "zoneCount": "{{zone}}: {{count}}"
+      "zoneCount": "{{zone}}: {{count}}",
+      "gap": {
+        "savings_rate": "You are {{amount}} a month short of {{goal}} of income.",
+        "emergency_months": "You are {{amount}} short of a reserve for {{goal}}."
+      },
+      "notYet": "Not yet"
     }
   },
   "goalsPage": {
@@ -210,8 +215,8 @@
     "chart": {
       "title": "How it accumulates",
       "fireTitle": "When it is reached",
-      "meta": "by month, from what is saved today, in {{currency}}",
-      "fireMeta": "with the contributions the goals' queue leaves, in {{currency}}",
+      "meta": "by month, from what is saved today",
+      "fireMeta": "with the contributions the goals' queue leaves",
       "label": "How “{{name}}” accumulates on the plan",
       "fireLabel": "The savings forecast for “{{name}}”",
       "deadline": "deadline {{month}}",

@@ -13,13 +13,13 @@ describe('shared components in Russian', () => {
   it('the zone bar names its zone and thresholds in the locale', async () => {
     await withLanguage('ru-RU', () => {
       render(<ZoneBar zone="amber" thresholds={[5, 15, 25]} inverse={false} unit="%" />)
-      expect(screen.getByRole('img')).toHaveAccessibleName(ru('cards.zone.known', { zone: ru('zones.amber'), thresholds: '≤ 5%, 5–15, 15–25, > 25%' }))
+      expect(screen.getByRole('img')).toHaveAccessibleName(ru('cards.zone.known', { zone: ru('zones.amber'), thresholds: `${ru('cards.zone.upTo', { value: '5%' })}, 5–15%, 15–25%, ${ru('cards.zone.from', { value: '25%' })}` }))
     })
   })
 
   it('a missing zone is named as such', () => {
     render(<ZoneBar zone={null} thresholds={[5, 15, 25]} inverse={false} unit="%" />)
-    expect(screen.getByRole('img')).toHaveAccessibleName('Zone not determined. Thresholds: ≤ 5%, 5–15, 15–25, > 25%')
+    expect(screen.getByRole('img')).toHaveAccessibleName('Zone not determined. Thresholds: up to 5%, 5–15%, 15–25%, from 25%')
   })
 })
 

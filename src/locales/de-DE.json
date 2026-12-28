@@ -160,7 +160,6 @@
     "dataFor": "<lead>Daten für </lead><month/>",
     "dataForOpen": "Daten für {{month}}. <close>{{open}} ist noch nicht abgeschlossen</close>",
     "dataForOpenRange": "Daten für {{month}}. <close>{{open}} sind noch nicht abgeschlossen</close>",
-    "ratesLoading": "Kurs…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Zu erledigen",
     "openMonthSub": "{{month}}",
@@ -195,7 +194,6 @@
       "unknown": "Zone nicht bestimmt. Schwellen: {{thresholds}}"
     },
     "compare": {
-      "closedMonth": "Auf Basis der Ausgaben für {{month}}",
       "typical": "Auf Basis der durchschnittlichen Ausgaben über 3 Mon.",
       "typicalShort": "nach dem 3-Monats-Durchschnitt"
     }
@@ -798,9 +796,7 @@
       "firstAccounts": "Fügen Sie Ihre Konten hinzu, um Ihr Nettovermögen zu sehen",
       "firstAccountsCta": "Konten hinzufügen",
       "importOld": "Haben Sie eine alte Tabelle? <import>Importieren Sie sie</import>",
-      "importHint": "Monatsend-Salden in einer Tabelle geführt? <import>Importieren Sie Ihren Verlauf</import>, statt jeden vergangenen Monat von Hand abzuschließen.",
       "family": {
-        "title": "Ziele und finanzielle Gesundheit",
         "goals": "Familienziele",
         "amount": "{{current}} von {{target}}",
         "short": "Um jedes Ziel rechtzeitig zu erreichen, fehlen {{amount}} pro Monat."
@@ -1053,9 +1049,7 @@
       "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen"
     },
     "goals": {
-      "title": "Ziele",
-      "todoLate_one": "{{count}} Ziel ist nicht rechtzeitig",
-      "todoLate_other": "{{count}} Ziele sind nicht rechtzeitig"
+      "title": "Ziele"
     },
     "health": {
       "route": "Finanzielle Gesundheit",
@@ -1073,7 +1067,6 @@
       "noData": "Nicht genug Daten für eine Einschätzung",
       "noDataText": "Für die Kennzahlen braucht es Kontosalden sowie Einnahmen und Ausgaben für mindestens einen Monat. Geben Sie sie ein unter",
       "noDataLink": "Monat abschließen",
-      "todoMetric": "{{name}}: Verbesserungsbedarf",
       "now": "Jetzt",
       "independence": "Unabhängigkeit durch passives Einkommen",
       "short": "Gesundheit",
@@ -1106,7 +1099,6 @@
       }
     },
     "claude_prompts": {
-      "show": "Frage für Claude anzeigen: {{title}}",
       "hint": "Frage für Claude",
       "dialog": {
         "title": "Frage für Claude: {{title}}",

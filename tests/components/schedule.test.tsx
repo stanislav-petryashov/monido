@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
+import { renderWithClient as render } from '../helpers/render'
 import { ScheduleTable } from '../../src/pages/admin/loans/ScheduleTable'
 import { EarlyPaymentsTable } from '../../src/pages/admin/loans/EarlyPaymentsTable'
 

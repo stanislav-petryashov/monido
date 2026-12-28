@@ -161,7 +161,6 @@
     "dataFor": "<lead>Données pour </lead><month/>",
     "dataForOpen": "Données pour {{month}}. <close>{{open}} n’est pas encore clôturé</close>",
     "dataForOpenRange": "Données pour {{month}}. <close>{{open}} ne sont pas encore clôturés</close>",
-    "ratesLoading": "Taux…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "À faire",
     "openMonthSub": "{{month}}",
@@ -198,7 +197,6 @@
       "unknown": "Zone non déterminée. Seuils : {{thresholds}}"
     },
     "compare": {
-      "closedMonth": "D’après les dépenses en {{month}}",
       "typical": "D’après les dépenses moyennes sur 3 mois",
       "typicalShort": "sur la moyenne de 3 mois"
     }
@@ -810,9 +808,7 @@
       "firstAccounts": "Ajoutez vos comptes pour voir votre patrimoine net",
       "firstAccountsCta": "Ajouter des comptes",
       "importOld": "Vous avez un ancien tableau ? <import>Importez-le</import>",
-      "importHint": "Vous teniez vos soldes de fin de mois dans un tableur ? <import>Importez votre historique</import> au lieu de clôturer chaque mois passé à la main.",
       "family": {
-        "title": "Objectifs et santé financière",
         "goals": "Objectifs de la famille",
         "amount": "{{current}} sur {{target}}",
         "short": "Pour atteindre tous les objectifs à temps, il vous faut {{amount}} de plus par mois."
@@ -1073,10 +1069,7 @@
       "noConversion": "Pas de taux de change pour convertir la valeur d’un bien"
     },
     "goals": {
-      "title": "Objectifs",
-      "todoLate_one": "{{count}} objectif n’est pas dans les temps",
-      "todoLate_many": "{{count}} objectifs ne sont pas dans les temps",
-      "todoLate_other": "{{count}} objectifs ne sont pas dans les temps"
+      "title": "Objectifs"
     },
     "health": {
       "route": "Santé financière",
@@ -1094,7 +1087,6 @@
       "noData": "Pas assez de données pour une évaluation",
       "noDataText": "Pour calculer les indicateurs, il faut les soldes des comptes ainsi que les revenus et dépenses d’au moins un mois. Saisissez-les dans",
       "noDataLink": "Clôturer le mois",
-      "todoMetric": "{{name}} est à améliorer",
       "now": "Maintenant",
       "independence": "Indépendance par les revenus passifs",
       "short": "Santé",
@@ -1127,7 +1119,6 @@
       }
     },
     "claude_prompts": {
-      "show": "Afficher la question pour Claude : {{title}}",
       "hint": "Question pour Claude",
       "dialog": {
         "title": "Question pour Claude : {{title}}",

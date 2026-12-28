@@ -13,7 +13,8 @@ interface Props {
   visibleSeries: CapitalSeriesKey[]
   selectedMonth: string | null
   onSelectMonth: (month: string, source: 'pointer' | 'keyboard') => void
-  height: number
+  /** '100%' fills a parent of a definite height */
+  height: number | '100%'
   overview?: boolean
 }
 const TOKENS = { capital: '--chart-1', assets: '--chart-2', liabilities: '--chart-3', capitalReal: '--text-3' } as const
@@ -124,10 +125,10 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
           animation: false, aria: { enabled: true, label: { description: describe } },
           tooltip: { trigger: 'axis', showContent: false, triggerOn: 'none' }, axisPointer: { triggerOn: 'mousemove|click' },
           // right: room for half of the last month's label, centred on the plot's right edge (boundaryGap: false)
-          grid: { left: 4, right: 28, top: 16, bottom: 40, containLabel: true },
+          grid: { left: 4, right: 28, top: 16, bottom: overview ? 8 : 40, containLabel: true },
           xAxis: { axisLine, splitLine: overview ? { show: true, lineStyle: { color: resolveColor('--rule'), type: 'dashed' } } : undefined, type: 'category', boundaryGap: false, data: model.selected.map(m => m.month), axisLabel: { formatter: years ? (ym: string) => ym.slice(0, 4) : fmtDate, hideOverlap: true, interval: years ? (_: number, ym: string) => ym.endsWith('-01') : 'auto', showMaxLabel: true },
             axisPointer: { show: true, snap: false, label: { show: false }, lineStyle: { type: 'dashed', color: resolveColor('--text-3') } } },
-          yAxis: { axisLine, type: 'value', scale: true, splitNumber: 3, min: hasValues ? null : 0, max: hasValues ? null : 1, axisLabel: { show: hasValues, formatter: (v: number) => model.unit === 'percent' ? fmtPct(v, { preserveNonzero: true }) : hidden ? PRIVACY_MASK : fmtCompact(v) } },
+          yAxis: { axisLine, type: 'value', scale: true, splitNumber: overview ? 5 : 3, min: hasValues ? null : 0, max: hasValues ? null : 1, axisLabel: { show: hasValues, formatter: (v: number) => model.unit === 'percent' ? fmtPct(v, { preserveNonzero: true }) : hidden ? PRIVACY_MASK : fmtCompact(v) } },
           series: plotted.flatMap(s => {
             const last = s.values.findLastIndex(v => v !== null), previous = s.values.findLastIndex((v, i) => v !== null && i < last)
             const hue = resolveColor(TOKENS[s.key])

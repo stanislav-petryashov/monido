@@ -7,6 +7,7 @@ import { Chip } from '../../ui/Chip'
 import { OwnerAvatar } from '../../ui/OwnerAvatar'
 import type { SemanticColor } from '../../ui/types'
 import { MetaList } from '../../ui/MetaList'
+import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 type Status = ReturnType<typeof aggregateAvailability>['accounts'][number]['status']
 type Shown = Status | 'unavailable' | 'assumed'
@@ -36,6 +37,7 @@ interface AccountRowProps {
  */
 export function AccountRow({ account, assessment, status, assumed, month, members, money, onAction, open, children }: AccountRowProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const confirmed = status === 'confirmed' || status === 'missingFx'
   // last month's answer is not this month's: the row asks again; a balance changed after this month's answer says so
   const shown: Shown = status === 'confirmed' && !assessment!.available ? 'unavailable' : status === 'confirmed' && assumed ? 'assumed' : status === 'stale' && assessment!.month !== month ? 'unknown' : status
@@ -52,7 +54,7 @@ export function AccountRow({ account, assessment, status, assumed, month, member
     {account.member ? <OwnerAvatar member={account.member} members={members} /> : <span className="lane__avatar" aria-hidden="true" />}
     <div className="avail-row__who">
       <div className="avail-row__name">{account.name}</div>
-      <div className="avail-row__meta"><MetaList items={[account.member, classLabel(account.class), account.currency]} /></div>
+      <div className="avail-row__meta"><MetaList items={[account.member, classLabel(account.class), several && account.currency]} /></div>
     </div>
     <div className="avail-row__caption">{caption}</div>
     <div className="avail-row__bal">

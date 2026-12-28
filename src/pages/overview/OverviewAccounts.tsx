@@ -91,19 +91,24 @@ export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: Financ
   const history = useMemo(() => new Map(snapshot.balanceHistory.map(point => [point.month, new Map(point.accounts.map(r => [accountKey(r.name, r.member), r.valueBase]))])), [snapshot.balanceHistory])
   if (!snapshot.capital) return null
   const end = monthOf(snapshot.capital.date)
+  const trends = new Map(rows.map(r => {
+    const key = accountKey(r.name, r.member)
+    return [key, months.map(m => m === end ? r.balance : history.get(m)?.get(key) ?? null)]
+  }))
+  // a column of nothing but "limited history" is left out until one account has two balances
+  const hasTrend = [...trends.values()].some(values => values.filter(v => v !== null).length > 1)
   return <section className="card card--p overview-ledger" aria-labelledby="overview-ledger-title">
     <h2 className="overview__title" id="overview-ledger-title">{t('pages.overview.ledger.title')}</h2>
     <div className="overview-ledger__books">
       <div><h3>{t('routes.accounts')}</h3>
         {!rows.length ? <p className="ledger-muted">{t('pages.overview.ledger.noAccounts')}</p> :
           <EntryTable label={t('routes.accounts')} reading><thead><tr>
-            <th scope="col">{t('pages.overview.ledger.name')}</th><th scope="col">{t(`pages.overview.ledger.over.${preset}`)}</th><th scope="col">{t('pages.overview.ledger.balanceMonth', { month: fmtMonthName(end) })}</th>
+            <th scope="col">{t('pages.overview.ledger.name')}</th>{hasTrend && <th scope="col">{t(`pages.overview.ledger.over.${preset}`)}</th>}<th scope="col">{t('pages.overview.ledger.balanceMonth', { month: fmtMonthName(end) })}</th>
           </tr></thead><tbody>{rows.map(r => {
             const key = accountKey(r.name, r.member)
-            const values = months.map(m => m === end ? r.balance : history.get(m)?.get(key) ?? null)
             return <tr key={key}>
               <th scope="row">{r.name}{owner === null && <small>{r.member || t('pages.netWorth.noMember')}</small>}</th>
-              <td className="ledger-trend"><BalanceTrend months={months} values={values} /></td>
+              {hasTrend && <td className="ledger-trend"><BalanceTrend months={months} values={trends.get(key) ?? []} /></td>}
               <td className="ledger-amount"><strong>{r.balance === null ? t('common.noData') : fmt(r.balance)}</strong>
                 {r.delta !== null && <small>{hidden ? PRIVACY_MASK : r.delta === 0 ? t('pages.overview.ledger.unchanged') : signed(r.delta, fmt)}</small>}
               </td></tr>

@@ -219,7 +219,7 @@ describe('Real estate: the valuations and the editor', () => {
     expect(rows[0]).toHaveTextContent('+$16,500 +3%')
     expect(rows[3]).toHaveTextContent('= the purchase price')
     expect(rows[3]).toHaveTextContent('Agency')
-    expect(screen.getByText('4 entries, newest first, in USD')).toBeInTheDocument()
+    expect(screen.getByText('4 entries, newest first, USD')).toBeInTheDocument()
   })
 
   it('the new valuation: the year prefilled, the last one as placeholder, the live comparison; the primary goes quiet', async () => {

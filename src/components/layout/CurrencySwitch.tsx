@@ -11,7 +11,7 @@ const MAX_PILLS = 4
 
 /**
  * Quick view of the dashboard in another currency, for this tab: the project's currencies, the shown one first, the
- * family currency named by a tooltip; pills for a few, a menu for many. Choosing the family currency clears the view.
+ * family currency named by a tooltip; pills for a few, a menu for many; nothing while the family has one currency. Choosing the family currency clears the view.
  */
 export function CurrencySwitch() {
   const { t } = useTranslation()
@@ -23,6 +23,7 @@ export function CurrencySwitch() {
   const family = known?.familyCurrency
   // a stable order: the family currency first, then the project's others; the choice only moves the pressed state
   const items = family ? [family, ...known.currencies.filter(c => c !== family)] : []
+  if (!known?.severalCurrencies || items.length < 2) return null
   const shown = view ?? family ?? ''
   const label = t('common.currency')
   const choose = (code: string) => setView(code === family ? null : code)

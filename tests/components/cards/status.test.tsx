@@ -83,6 +83,12 @@ describe('StatusCard', () => {
     expect(screen.getByText('Set inflation first')).toBeInTheDocument()
   })
 
+  it('a known value without a grade is said in its own words, with no scale', () => {
+    const { container } = render(<StatusCard label="Financial independence" value="0%" zone={null} ungraded="Not yet" thresholds={[25, 50, 100]} inverse={false} unit="%" />)
+    expect(screen.getByText('Not yet')).toHaveAttribute('data-color', 'secondary')
+    expect(container.querySelector('.zones')).toBeNull()
+  })
+
   it('says there is no data instead of guessing a zone', () => {
     const { container } = render(<StatusCard label="Real growth" value="—" zone={null} thresholds={[0, 3, 7]} inverse={false} unit="%" />)
     expect(screen.getByText('No data')).toHaveAttribute('data-color', 'secondary')
@@ -93,10 +99,10 @@ describe('StatusCard', () => {
 describe('ZoneBar', () => {
   const on = (c: HTMLElement) => [...c.querySelectorAll('.zones__seg')].findIndex(el => el.classList.contains('zones__seg--on'))
 
-  it('labels the bad end inclusively, as zoneOf does', () => {
+  it('names the open ends in words', () => {
     const { container } = render(<ZoneBar zone="red" thresholds={[5, 15, 25]} inverse={false} unit="%" />)
-    expect(container).toHaveTextContent('≤ 5%')
-    expect(container).toHaveTextContent('> 25%')
+    expect(container).toHaveTextContent('up to 5%')
+    expect(container).toHaveTextContent('from 25%')
   })
 
   it('runs from bad to excellent and lights the current zone', () => {
@@ -110,20 +116,20 @@ describe('ZoneBar', () => {
     const { container } = render(<ZoneBar zone="amber" thresholds={[20, 40, 60]} inverse unit="%" />)
     expect(on(container)).toBe(1)
     expect(screen.getByRole('img')).toHaveAccessibleName(/Needs work/)
-    expect(container).toHaveTextContent('≥ 60%')
-    expect(container).toHaveTextContent('< 20%')
+    expect(container).toHaveTextContent('from 60%')
+    expect(container).toHaveTextContent('up to 20%')
   })
 })
 
 describe('ZoneBar labels', () => {
   it('leaves a word unit to the value above: it does not fit a quarter of a card, and the screen reader still hears it', () => {
     const { container } = render(<ZoneBar zone="green" thresholds={[6, 12, 24]} inverse unit=" mo of income" />)
-    expect([...container.querySelectorAll('.zones__label')].map(l => l.textContent)).toEqual(['≥ 24', '12–24', '6–12', '< 6'])
-    expect(container.querySelector('.zones')!.getAttribute('aria-label')).toContain('≥ 24 mo of income')
+    expect([...container.querySelectorAll('.zones__label')].map(l => l.textContent)).toEqual(['from 24', '12–24', '6–12', 'up to 6'])
+    expect(container.querySelector('.zones')!.getAttribute('aria-label')).toContain('from 24 mo of income')
   })
 
   it('keeps a sign that fits', () => {
     const { container } = render(<ZoneBar zone="green" thresholds={[5, 15, 25]} inverse={false} unit="%" />)
-    expect([...container.querySelectorAll('.zones__label')].map(l => l.textContent)).toEqual(['≤ 5%', '5–15', '15–25', '> 25%'])
+    expect([...container.querySelectorAll('.zones__label')].map(l => l.textContent)).toEqual(['up to 5%', '5–15%', '15–25%', 'from 25%'])
   })
 })
