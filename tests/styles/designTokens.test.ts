@@ -357,7 +357,7 @@ describe('color roles', () => {
   })
 
   it('"Excellent" is a shade of good, not the accent', () => {
-    expect(read(join(SRC, 'components/cards/StatusCard.tsx'))).toMatch(/excellent:\s*'success'/)
+    expect(read(join(SRC, 'lib/metricText.ts'))).toMatch(/excellent:\s*'success'/)
   })
 })
 

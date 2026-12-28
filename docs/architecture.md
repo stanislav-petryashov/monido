@@ -355,7 +355,7 @@ src/lib/
   currencyNames.ts         currencyMatches(query, language, exclude): code prefix or name search, at most 8
   notifyState.ts           useToast(), useConfirm(), errorText(); notification and confirmation contexts
   healthCard.ts            a health card's value and advice from the catalog
-  metricText.ts            catalog texts in the UI language: metricTitle / metricMeaning / metricFormula / metricCaveat (`metrics.<key>.caveat`, optional) / metricAdvice / metricAsk, factLabel / factText, normText, zoneTitle, unitSuffix
+  metricText.ts            catalog texts in the UI language: metricTitle / metricMeaning / metricFormula / metricCaveat (`metrics.<key>.caveat`, optional) / metricAdvice / metricAsk, factLabel / factText, normText, zoneTitle, ZONE_COLOR, unitSuffix
   pageHelpers.ts           signed, named, periodSuffix: shared by dashboard pages
   sidebarState.ts          useSidebarCompact() → [compact, toggle], saved choice `fc.sidebar` (`compact`): the icons-only side menu on screens from 1200px
   media.ts                 mediaMatches, onMediaChange, useMedia(): the only place with matchMedia; `PHONE`: the one phone width (640px), the same as the stylesheets' `@media (max-width: 640px)`
