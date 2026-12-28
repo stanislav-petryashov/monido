@@ -222,10 +222,15 @@ describe('Goals card', () => {
     expect(screen.getByText('$2,500 of $10,000')).toBeInTheDocument()
   })
 
-  it('says how much a month the goals lack', () => {
+  it('says how much a month the late goals lack, as the Goals page does, and nothing while every goal is on time', () => {
     const base = demo()
-    renderPage(<Overview />, withGoals({ goals: { ...base.goals, items: [goalItem('roof', 'New roof', 10000, 2500, '2033-05-31')], plan: { ...base.goals.plan, surplusBase: -350.4 } } }))
+    const goal = goalItem('roof', 'New roof', 10000, 2500, '2033-05-31')
+    const plan = (status: 'at_risk' | 'on_track') => withGoals({ goals: { ...base.goals, items: [goal], plan: { ...base.goals.plan, surplusBase: -900, allocations: [{ ...base.goals.plan.allocations[0]!, status, requiredMonthlyBase: 500, allocBase: 150 }] } } })
+    const { unmount } = renderPage(<Overview />, plan('at_risk'))
     expect(screen.getByText('To meet every goal in time you need $350 more a month.')).toBeInTheDocument()
+    unmount()
+    renderPage(<Overview />, plan('on_track'))
+    expect(screen.queryByText(/^To meet every goal/)).toBeNull()
   })
 
   it('shows at most three goals and no chip while the savings cover the goals', () => {
@@ -253,6 +258,13 @@ describe('what was put aside and the savings', () => {
     expect(facts()[1]).toMatch(/^Savings\$[\d,]+accounts, cash and investments$/)
     fireEvent.click(screen.getByRole('button', { name: new RegExp(second!) }))
     expect(facts()[0]).toBe('Spent above income in September$400−$400 over 12 months')
+  })
+
+  it('a person with nothing recorded in the closed month has no figure for it, not a zero', () => {
+    const [first, second] = demo().members
+    renderPage(<Overview />, withRows([row('2026-08', first!, 1000, 300), row('2026-09', second!, 500, 100)]))
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(first!) }))
+    expect(facts()[0]).toBe('Put aside in September—+$700 over 12 months')
   })
 
   it('without recorded flows only the savings are shown', () => {

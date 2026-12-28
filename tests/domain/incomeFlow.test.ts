@@ -51,9 +51,10 @@ describe('incomeFlow', () => {
     expect(brief(ok(run([{ ...FEB, extra: { payments: 1000, principal: 302 } }])).spent)).toEqual({ interest: 698, notSplit: 2500 })
   })
 
-  it('a cent the lines’ own rounding leaves goes to the largest part', () => {
+  it('a cent the lines’ own rounding leaves goes to the spending, never to the kept parts', () => {
     const f = ok(run([{ month: '2026-06', income: 100, expense: 95, extra: { optional: 95.01 } }]))
     expect(brief(f.spent)).toEqual({ optional: 95 })
+    expect(brief(ok(run([{ month: '2026-06', income: 100, expense: 5, extra: { optional: 5.01, invested: 95 } }])).kept)).toEqual({ invested: 95 })
     balanced(f)
   })
 

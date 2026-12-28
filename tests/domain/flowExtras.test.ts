@@ -112,7 +112,7 @@ describe('monthFlowExtras: the spending groups', () => {
 
   it('forgives half a cent of rounding a line, and no more', () => {
     expect(may(Array.from({ length: 10 }, () => 100.005)).linesExceed).toBeUndefined()
-    expect(may(Array.from({ length: 10 }, () => 100.02)).linesExceed).toBe(true)
+    expect(may(Array.from({ length: 10 }, () => 100.03)).linesExceed).toBe(true)
   })
 
   it('a loan with a category line of its own is not counted twice', () => {

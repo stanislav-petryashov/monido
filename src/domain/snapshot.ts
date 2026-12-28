@@ -355,9 +355,10 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const openLoans = rows.loans.flatMap((loan): OpenLoan[] => {
     const schedule = schedules.get(loan.name) ?? []
     const last = schedule.at(-1), next = schedule[currentPaymentIndex(schedule, today)]
-    if (loan.status === 'closed' || !last || !next) return []
+    const ends = payoffDate(schedule) ?? last?.date
+    if (loan.status === 'closed' || !ends || !next || ends <= isoDate(today)) return []
     return [{
-      name: loan.name, member: loan.member ?? '', currency: loan.currency, ends: payoffDate(schedule) ?? last.date,
+      name: loan.name, member: loan.member ?? '', currency: loan.currency, ends,
       next: next.scheduledPayment > 0 ? { date: next.date, payment: round2(next.scheduledPayment) } : null,
     }]
   }).sort((a, b) => a.ends.localeCompare(b.ends))

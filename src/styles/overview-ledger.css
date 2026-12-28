@@ -16,3 +16,4 @@
 .ledger-trend { color: var(--chart-2); }
 .ledger-next { display: grid; gap: var(--sp-05); margin: var(--sp-15) 0; font-size: var(--fs-sm); }
 .ledger-next strong { font-size: var(--fs-xl); font-weight: 400; line-height: 1.25; }
+@media (pointer: coarse) { .ledger-loan { display: inline-flex; align-items: center; min-height: 44px; } }

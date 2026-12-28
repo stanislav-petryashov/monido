@@ -56,7 +56,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const flowRows = snapshot.cashflow.rows.filter(r => owner === null || r.member === owner)
   const closed = snapshot.asOf.closedMonth
   const flows = closed === null || !flowRows.length ? null : {
-    month: closed, net: periodFlows(flowRows, [closed])?.net ?? null, year: periodFlows(flowRows, periodMonths(flowMonths(flowRows), closed, 'year'))?.net ?? null,
+    month: closed, net: flowRows.some(r => r.month === closed) ? periodFlows(flowRows, [closed])?.net ?? null : null, year: periodFlows(flowRows, periodMonths(flowMonths(flowRows), closed, 'year'))?.net ?? null,
   }
   const { cash, investments } = composition.parts
   const savings = cash === null || investments === null ? null : round2(cash + investments)

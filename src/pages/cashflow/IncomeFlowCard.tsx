@@ -25,6 +25,7 @@ interface IncomeFlowCardProps {
 }
 
 const P = 'cashflowPage.flow'
+const pct = (share: number) => fmtPct(share, { preserveNonzero: true })
 const sum = (parts: FlowPart[], key: 'amount' | 'share') => parts.reduce((n, p) => n + p[key], 0)
 
 /**
@@ -73,10 +74,10 @@ export function IncomeFlowCard({ rows, extras, months, members, periodName, fmt,
     {!overspent && paidDown > 0 && <Disclosure variant="inline" title={t(`${P}.why`, { net: fmt(flow.net) })}>
       <p className="note">{t(`${P}.whyText`, { net: fmt(flow.net), paidDown: fmt(paidDown) })}</p>
     </Disclosure>}
-    <div className="cf-flow__picture" role="img" aria-label={[...flow.kept.map(p => `${name(p.key)} ${fmtPct(p.share)}`), `${t(`${P}.spentTotal`)} ${fmtPct(100 - keptShare)}`].join(', ')}>
+    <div className="cf-flow__picture" role="img" aria-label={[...flow.kept.map(p => `${name(p.key)} ${pct(p.share)}`), `${t(`${P}.spentTotal`)} ${pct(100 - keptShare)}`].join(', ')}>
       <div className="cf-flow__braces">
-        {kept > 0 && <span style={{ flexGrow: keptShare }}>{t(`${P}.keptTotal`)} {fmtPct(keptShare)}</span>}
-        {spent > 0 && <span style={{ flexGrow: 100 - keptShare }}>{t(`${P}.spentTotal`)} {fmtPct(100 - keptShare)}</span>}
+        {kept > 0 && <span style={{ flexGrow: keptShare }}>{t(`${P}.keptTotal`)} {pct(keptShare)}</span>}
+        {spent > 0 && <span style={{ flexGrow: 100 - keptShare }}>{t(`${P}.spentTotal`)} {pct(100 - keptShare)}</span>}
       </div>
       <div className="cf-track cf-flow__bar">
         {flow.kept.map(p => <i key={p.key} className={KEPT_TONE[p.key]} style={{ width: `${p.share}%` }} />)}

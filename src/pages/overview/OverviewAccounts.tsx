@@ -62,7 +62,7 @@ function LoanEnds({ loans, owner }: { loans: OpenLoan[]; owner: string | null })
   const paths = assetRecordPaths()
   const name = (l: OpenLoan) => {
     const href = holdingHref(paths, { kind: 'loan', name: l.name, member: l.member })
-    return href ? <Link to={href} className="link-accent">{l.name}</Link> : l.name
+    return href ? <Link to={href} className="link-accent ledger-loan">{l.name}</Link> : l.name
   }
   if (!loans.length) return <p className="ledger-muted">{t('pages.overview.ledger.noLoans')}</p>
   return <>

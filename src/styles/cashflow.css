@@ -201,4 +201,4 @@ button.cc-row:hover { background: var(--primary-8); }
 .cf-flow__columns dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding: var(--sp-1) 0; }
 .cf-flow__columns dl > div + div { border-top: 1px solid var(--rule); }
 .cf-flow__columns dd { margin: 0; white-space: nowrap; }
-.cf-flow__sum { font-weight: 500; }
+.cf-flow__sum dt { font-weight: 500; }

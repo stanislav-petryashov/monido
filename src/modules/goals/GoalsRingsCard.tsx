@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
 import { Ring } from '../../components/ui/Ring'
+import { lackPerMonth } from '../../domain/goals'
 import { useDashboard } from '../../lib/dashboardState'
 import { useSnapshot } from '../../lib/useFinanceData'
 
@@ -13,8 +14,8 @@ export function GoalsRingsCard() {
   const { fmt } = useDashboard()
   const goals = useSnapshot(s => s.goals).data
   if (!goals) return null
-  // what the savings lack to meet every goal in time; null — the savings are unknown
-  const short = goals.plan.surplusBase === null ? null : Math.round(goals.plan.surplusBase)
+  // the Goals page's own figure: only the goals that miss their deadlines lack money
+  const lack = lackPerMonth(goals.plan.allocations)
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
   return (
     <Card className="rings-card">
@@ -28,7 +29,7 @@ export function GoalsRingsCard() {
           </li>
         ))}
       </ul>
-      {short !== null && short < 0 && <p className="overview-deadline">{t('pages.overview.family.short', { amount: fmt(-short) })}</p>}
+      {Math.round(lack) > 0 && <p className="overview-deadline">{t('pages.overview.family.short', { amount: fmt(lack) })}</p>}
     </Card>
   )
 }

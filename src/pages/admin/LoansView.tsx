@@ -394,7 +394,7 @@ export function LoansView() {
 
           {scheduleReady && <>
           {schedule.length > 0 && <LoanTimeline currency={selectedLoan.currency} principal={Number(selectedLoan.principal)} owed={repaid ? 0 : owedToday ?? 0} issue={String(selectedLoan.issue_date).slice(0, 10)}
-            today={todayIso} end={(repaid && (payoff ?? storedClosed)) || (payoffDate(schedule) ?? schedule[schedule.length - 1].date)} payments={selectedEPs} effect={effect} />}
+            today={todayIso} end={repaid ? payoff ?? storedClosed ?? todayIso : payoffDate(schedule) ?? schedule[schedule.length - 1].date} payments={selectedEPs} effect={effect} />}
 
           <EarlyPaymentsTable
             selectedEPs={selectedEPs}

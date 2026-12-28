@@ -36,6 +36,9 @@ export type IncomeFlow =
   /** The period's income is below zero: there is nothing to divide */
   | { problem: 'negativeIncome' }
 
+const KEPT: readonly KeptKey[] = ['stayed', 'paidDown', 'invested']
+const SPENT: readonly SpentKey[] = ['mandatory', 'interest', 'optional', 'notSplit']
+
 const sum = (xs: number[]) => round2(xs.reduce((a, b) => a + b, 0))
 
 /** `flows` and `extras` are of the same person (`member`; null — the family) and period */
@@ -67,15 +70,14 @@ export function incomeFlow(flows: PeriodFlows | null, months: string[], extras: 
     stayed, paidDown: principal, invested, mandatory, interest: round2(payments - principal), optional,
     notSplit: Math.max(0, round2(flows.expense - payments - mandatory - optional)),
   }
-  // the cent the lines' own rounding leaves goes to the largest part
-  const keys = Object.keys(amounts) as (keyof typeof amounts)[]
-  const largest = keys.reduce((a, b) => (amounts[b] > amounts[a] ? b : a))
+  // the cent the lines' own rounding leaves is the spending's: the kept parts are exact
+  const largest = SPENT.reduce<SpentKey>((a, b) => (amounts[b] > amounts[a] ? b : a), 'notSplit')
   amounts[largest] = round2(amounts[largest] + total - sum(Object.values(amounts)))
 
   const parts = <K extends string>(from: Record<K, number>, order: readonly K[]): FlowPart<K>[] =>
     order.filter(k => from[k] > 0).map(key => ({ key, amount: from[key], share: total > 0 ? (from[key] / total) * 100 : 0 }))
   return {
-    kept: parts(amounts, ['stayed', 'paidDown', 'invested']), spent: parts(amounts, ['mandatory', 'interest', 'optional', 'notSplit']),
+    kept: parts(amounts, KEPT), spent: parts(amounts, SPENT),
     taken, total, income: round2(flows.income), net, saved: round2(net + principal), newLoans: [...new Set(known.flatMap(e => e.newLoans))],
   }
 }

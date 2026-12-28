@@ -116,8 +116,8 @@
 }
 
 /* The loan's term (LoanTimeline): one bar in time; the labels stand by their marks, on two lines when the marks are near */
-.ln-time { position: relative; padding-top: 3rem; margin-top: var(--sp-1); }
-.ln-time--near { padding-top: 5.75rem; }
+.ln-time { position: relative; padding-top: var(--sp-6); margin-top: var(--sp-1); }
+.ln-time--near { padding-top: calc(var(--sp-6) * 2); }
 .ln-time__label { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.4; }
 .ln-time__label b { display: block; font-weight: 400; }
 .ln-time > .ln-time__label { position: absolute; top: 0; padding-inline: var(--sp-05); white-space: nowrap; }

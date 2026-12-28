@@ -9,7 +9,7 @@ import type { LoanRow, ScheduleRow } from './loans'
 import type { CategorisedMonth } from './spending'
 import type { AccountTransferInput, CashflowRowBase, FlowExtra, RateLookup } from './types'
 
-/** How far a month's lines may exceed its total: a cent, and half a cent for each line converted and rounded alone */
+/** How far a month's lines may exceed its total: a cent, and half a cent for each amount converted and rounded alone */
 const linesTolerance = (lines: number) => 0.01 + 0.005 * lines
 
 /** `member` only names the result: the rows, loans, transfers and spending are already that member's (null — the family's) */
@@ -26,11 +26,12 @@ export function monthFlowExtras({ member = null, months, cashflow, spending, sch
     const noRate = { month, member, noRate: true as const }
 
     const paidOn = new Map<string, number>()
-    let expense = 0
+    let expense = 0, rowCount = 0
     for (const r of cashflow) {
       if (r.month !== month) continue
       if (r.expenseBase === null) return noRate
       expense += r.expenseBase
+      rowCount += 1
       if (r.loan) paidOn.set(r.bank, (paidOn.get(r.bank) ?? 0) + r.expenseBase)
     }
     let payments = 0, principal = 0
@@ -64,7 +65,7 @@ export function monthFlowExtras({ member = null, months, cashflow, spending, sch
       groups[c.kind] += c.amountBase
     }
     const { mandatory, optional } = groups
-    const linesExceed = mandatory + optional + payments - expense > linesTolerance(categories.length)
+    const linesExceed = mandatory + optional + payments - expense > linesTolerance(categories.length + rowCount)
     const newLoans = loans.filter(l => monthOf(String(l.issue_date).slice(0, 10)) === month).map(l => l.name)
     return {
       month, member, payments: round2(payments), principal: round2(principal), invested: round2(invested),
