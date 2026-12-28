@@ -1222,8 +1222,6 @@
         "openApp": "Ouvrez « Clôturer le mois » dans l’application.",
         "test": "Message de test : les rappels pour les mois non clôturés sont configurés."
       },
-      "timezoneHint": "Par exemple Europe/Paris ou America/New_York",
-      "detect": "Détecter",
       "zoneNow": "{{offset}}, actuellement {{time}}"
     }
   },

@@ -28,6 +28,7 @@ it('tests the selected recipient, excluding opted-out recipients, without saving
   const recipient = screen.getByRole('combobox', { name: 'Send to' })
   expect(screen.queryByRole('option', { name: 'Boris' })).toBeNull()
   fireEvent.change(recipient, { target: { value: 'group:-100' } })
+  fireEvent.click(screen.getByRole('switch', { name: 'Remind about unclosed months' }))
   fireEvent.change(screen.getByRole('combobox', { name: 'From day' }), { target: { value: '8' } })
   fireEvent.click(screen.getByRole('button', { name: 'Send test' }))
   await waitFor(() => expect(sent(fetchMock, 'POST')).toEqual([{ url: '/api/reminders/test-recipient', method: 'POST', body: { recipientId: 'group:-100' } }]))

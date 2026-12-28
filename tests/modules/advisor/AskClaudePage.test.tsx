@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { focusManager, onlineManager } from '@tanstack/react-query'
+import { examplePrices } from '../../../src/modules/advisor/examples'
 import { AskClaudePage } from '../../../src/modules/advisor/AskClaudePage'
 import { ClaudeSettingsPage } from '../../../src/modules/advisor/ClaudeSettingsPage'
 import type { ConnectorView } from '../../../src/domain/api'
@@ -67,8 +68,12 @@ describe('Ask Claude: the family\'s connection (family password)', () => {
   it('shows the family connection with its apps and date, keeps the address for another app, and explains the disconnect', async () => {
     stub(family)
     renderAdmin(<ClaudeSettingsPage />)
-    expect(await screen.findByText('Claude is connected for the family')).toBeInTheDocument()
-    expect(screen.getByText(/2 apps, last approved November 16, 2026/)).toBeInTheDocument()
+    expect(await screen.findByText('Claude is connected')).toBeInTheDocument()
+    expect(screen.getByText(/^2 apps, last approved November 16, 2026\. Claude enters data/)).toBeInTheDocument()
+    // the steps for one more app are folded: the state is said once
+    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(screen.getByText('Connect another app').closest('details')).not.toHaveAttribute('open')
+    expandDisclosures()
     expect(screen.getByRole('textbox', { name: 'Server address for Claude' })).toHaveValue(MCP_URL)
     expandDisclosures()
     expect(within(screen.getByRole('list', { name: 'Connected now' })).getByText('The family')).toBeInTheDocument()
@@ -302,13 +307,28 @@ describe('Ask Claude: connect', () => {
   })
 })
 
+describe('the prices of the example questions', () => {
+  const rates = (perUsd: number) => ({ date: '2031-07-03', perUsd })
+  it('are round in the family’s currency, and stay in dollars without a rate', () => {
+    expect(examplePrices({ baseCurrency: 'USD', rates: null })).toEqual({ car: 20_000, mortgage: 100_000, currency: 'USD' })
+    expect(examplePrices({ baseCurrency: 'RUB', rates: rates(78.4) })).toEqual({ car: 2_000_000, mortgage: 8_000_000, currency: 'RUB' })
+    expect(examplePrices({ baseCurrency: 'EUR', rates: rates(0.86) })).toEqual({ car: 20_000, mortgage: 90_000, currency: 'EUR' })
+    expect(examplePrices({ baseCurrency: 'RUB', rates: null })).toEqual({ car: 20_000, mortgage: 100_000, currency: 'USD' })
+  })
+})
+
 describe('Ask Claude: how to use', () => {
   it('shows the examples, the limits, the disclaimer and the privacy line', async () => {
     stub(available)
-    renderAdmin(<AskClaudePage />); expandDisclosures()
-    const examples = await screen.findByRole('list', { name: 'Try asking Claude' })
-    expect(within(examples).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4)
-    expect(within(examples).getAllByRole('listitem').length).toBeLessThanOrEqual(6)
+    renderAdmin(<AskClaudePage />, { client: snapshotClient(makeSnapshot({ asOf: { capitalDate: '2031-06-30', closedMonth: '2031-06', openMonths: ['2031-07'], today: '2031-08-02' } })) })
+    // on the page at once, the prices in the family's currency
+    const examples = await screen.findByRole('list', { name: 'What to ask' })
+    expect(examples.closest('details')).toBeNull()
+    expect(within(examples).getAllByRole('listitem').map(li => li.textContent)).toEqual([
+      '“Can we afford a car for $20,000?”', '“What would a 20-year mortgage of $100,000 at 6.5% do to us?”',
+      '“How long would our emergency fund last if one of us lost their income?”', '“Sort our card statement for July into our categories and save it”',
+    ])
+    expandDisclosures()
     expect(screen.getByRole('heading', { name: 'What Claude can do' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'What it cannot do' })).toBeInTheDocument()
     expect(screen.getByText(/not a regulated financial consultation/)).toBeInTheDocument()
@@ -322,12 +342,6 @@ describe('Ask Claude: how to use', () => {
     expect(within(can).getAllByRole('listitem')).toHaveLength(3)
     const cannot = screen.getByRole('list', { name: 'What it cannot do' })
     expect(within(cannot).getByText('Change anything except what you confirm: statements, new loans, spending by category and closing a month.')).toBeInTheDocument()
-  })
-
-  it('still shows how to use when the connector is unavailable', async () => {
-    stub({ available: false, reason: 'app_url', mcpUrl: null, connected: [] })
-    renderAdmin(<AskClaudePage />); expandDisclosures()
-    expect(await screen.findByRole('list', { name: 'Try asking Claude' })).toBeInTheDocument()
   })
 
   it('keeps the English guide behind a toggle, fetches it on the first open, and copies it', async () => {
@@ -350,12 +364,13 @@ describe('Ask Claude: how to use', () => {
   })
 })
 
-it('keeps its blocks in order: a question to copy, then how to use folded; connecting is in Settings only', async () => {
+it('keeps its blocks in order: a question to copy, the examples, then the rules folded; connecting is in Settings only', async () => {
   stub(available)
-  renderAdmin(<AskClaudePage />)
-  await screen.findByText('How to use')
-  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Ask Claude about the family’s money', 'How to use'])
-  expect(screen.getByText('How to use').closest('details')).not.toHaveAttribute('open')
+  renderAdmin(<AskClaudePage />, { client: snapshotClient(makeSnapshot()) })
+  const rules = 'What Claude can do and the rules it follows'
+  await screen.findByText(rules)
+  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Ask Claude about the family’s money', 'What to ask', rules])
+  expect(screen.getByText(rules).closest('details')).not.toHaveAttribute('open')
 })
 
 it('offers deliberate manual preview and copy with password authentication, without connector setup', async () => {
@@ -385,7 +400,7 @@ describe('Ask Claude: the family connects', () => {
     expect(await screen.findByText('Step 2 of 2: Confirm access')).toBeInTheDocument()
     view = { ...view, connected: [{ member: null, you: true, clients: 1, lastIssuedAt: '2026-11-16T08:00:00.000Z' }] }
     fireEvent.click(screen.getByRole('button', { name: 'Check status' }))
-    expect(await screen.findByText('Claude is connected for the family')).toBeInTheDocument()
+    expect(await screen.findByText('Claude is connected')).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByText('Step 2 of 2: Confirm access')).toBeNull())
     open.mockRestore()
   })

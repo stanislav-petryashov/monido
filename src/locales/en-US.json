@@ -731,7 +731,8 @@
     "availableMoney": "Available money",
     "settings": "Settings",
     "familyAccess": "Family and access",
-    "data": "Data"
+    "data": "Data",
+    "closeShort": "Month"
   },
   "pages": {
     "overview": {
@@ -1183,7 +1184,7 @@
       "startDay": "From day",
       "hour": "At",
       "timezone": "Time zone",
-      "zoneError": "Unknown time zone. Choose one from the list, for example Europe/Moscow",
+      "zoneError": "Unknown time zone. Choose another one from the list",
       "repeats": "Repeats every day until the month is closed",
       "sent": "Sent",
       "sendFailed": "Could not send",
@@ -1200,9 +1201,7 @@
         "openApp": "Open “Close month” in the app.",
         "test": "Test message: reminders about months not closed yet are set up."
       },
-      "timezoneHint": "For example Europe/Berlin or America/New_York",
-      "detect": "Detect",
-      "zoneNow": "{{offset}}, now {{time}}"
+      "zoneNow": "Now {{time}} there"
     }
   },
   "users": {
@@ -1352,7 +1351,7 @@
     "recipients": "Recipients",
     "recipientsHint": "Who receives reminders in Telegram.",
     "schedule": "Schedule",
-    "scheduleHint": "For all recipients, in the selected time zone.",
+    "scheduleHint": "For all recipients.",
     "remind": "Remind about unclosed months",
     "test": "Check delivery",
     "testHint": "Only the selected recipient receives the test message.",

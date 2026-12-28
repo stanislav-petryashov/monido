@@ -1178,8 +1178,6 @@
         "openApp": "在应用中打开“月度结算”。",
         "test": "测试消息：未结算月份的提醒已设置。"
       },
-      "timezoneHint": "例如 Asia/Shanghai 或 America/New_York",
-      "detect": "检测",
       "zoneNow": "{{offset}}，当前{{time}}"
     }
   },
