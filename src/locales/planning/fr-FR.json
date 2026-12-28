@@ -20,8 +20,10 @@
     "whyHolders": "sur {{accounts}}",
     "healthLink": "comparer dans Santé financière",
     "goalsLink": "la progression des objectifs se saisit séparément",
+    "waitHow": "Les comptes bancaires comptent d’eux-mêmes comme disponibles. Un compte avec de l’argent mis de côté ou indisponible la dernière fois, un placement ou un autre type de compte demande une réponse chaque mois : l’argent est-il disponible tout de suite, et quelle part est mise de côté. Les suggestions viennent du mois précédent.",
     "missingRate": "Le calcul a besoin du taux de change de la devise du compte pour ce mois.",
     "accountsTitle": "Comptes pour {{month}}",
+    "accountsMeta": "{{confirmed}} comptés sur {{total}} ; montants dans la devise du compte",
     "captionBefore": "{{month}} : disponible, mis de côté {{amount}}",
     "captionBeforeUnavailable": "{{month}} : non disponible",
     "captionNegative": "une dette : non comptée dans l’argent à dépenser",
@@ -29,11 +31,12 @@
     "status": {
       "confirmed": "Confirmé",
       "unavailable": "Non disponible",
-      "unknown": "À confirmer",
+      "unknown": "Réponse attendue",
       "stale": "Solde modifié",
       "negative": "Solde négatif",
       "missingFx": "Pas de taux de change",
-      "invalid": "Affectations à rapprocher"
+      "invalid": "Affectations à rapprocher",
+      "assumed": "Disponible"
     },
     "change": "Modifier",
     "changeName": "Modifier {{name}}",
@@ -56,11 +59,20 @@
     "clear": "Effacer la confirmation",
     "invalid": "Les affectations doivent être positives ou nulles et ne peuvent pas dépasser ensemble ce solde.",
     "allLiquid": "Tous les actifs liquides",
-    "reserveLink": "Comparer la réserve affectée",
+    "reserveLink": "Argent mis de côté pour le matelas de sécurité",
     "enterAmount": "Saisissez un montant ou 0",
-    "useValues": "Reprendre les valeurs de {{month}}",
-    "captionInvalid": "les montants de ce mois ne tiennent pas dans le solde : confirmez à nouveau",
-    "noCoverage": "Les mois de dépenses habituelles exigent trois mois clôturés consécutifs de dépenses connues et positives, se terminant au mois du solde."
+    "useValues": "Reprendre les valeurs ({{month}})",
+    "captionInvalid": "les montants de ce mois ne correspondent pas au solde : répondez à nouveau",
+    "noCoverage": "Les mois de dépenses habituelles exigent trois mois clôturés consécutifs de dépenses connues et positives, se terminant au mois du solde.",
+    "freeShort": "Tout votre argent disponible est inférieur à une épargne de précaution de {{months}} de dépenses ({{goal}}). Considérez-le pour l’instant comme cette épargne, pas comme de l’argent libre.",
+    "waitingFor_one": "En attente d’une réponse pour {{count}} compte",
+    "waitingFor_many": "En attente d’une réponse pour {{count}} comptes",
+    "waitingFor_other": "En attente d’une réponse pour {{count}} comptes",
+    "question": "{{name}} : pouvez-vous prendre cet argent tout de suite ?",
+    "howCounted": "Comment c’est calculé",
+    "captionKeep": "{{amount}} à ne pas toucher : {{why}}",
+    "answer": "Répondre",
+    "answerName": "Répondre : {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -99,9 +111,9 @@
         "rangeStart": "Début de la plage",
         "rangeEnd": "Fin de la plage",
         "capitalReal": "En argent d’aujourd’hui",
-        "no-inflation": "Indiquez l’inflation annuelle dans les paramètres de la famille pour la voir.",
+        "no-inflation": "Indiquez l’inflation annuelle dans Paramètres → Général pour la voir.",
         "other-currency": "Affichée quand le tableau de bord est en {{currency}}, la devise de l’inflation.",
-        "realCaption": "En argent d’aujourd’hui : chaque mois ramené aux prix du dernier mois avec un seul taux d’inflation de {{rate}} par an."
+        "realCaption": "En argent d’aujourd’hui : chaque mois ramené aux prix du dernier mois avec un seul taux d’inflation de {{rate}} par an."
       },
       "noDoubling": "Avec une croissance nulle ou négative, le patrimoine net n’a pas de durée de doublement finie."
     }
@@ -125,17 +137,21 @@
       "bullet": "Épargne de {{saving}} face aux {{need}} nécessaires aux objectifs",
       "needOff": "Nécessaire par mois",
       "needOffMeta": "pour tenir les échéances ; combien vous épargnez : pas de données",
-      "progress": "Épargné {{pct}}"
+      "progress": "Épargné {{pct}}",
+      "lack": "Il manque {{amount}} par mois : {{names}}",
+      "enough": "suffisant, il reste {{amount}}"
     },
     "status": {
       "done": "atteint",
       "unknown": "dans les temps ou non : pas de données",
       "noRate": "pas de taux {{currency}}, hors du plan",
       "unreachableWhy": {
-        "no_savings": "non atteint : rien n’a été épargné les derniers mois clôturés",
-        "taken_ahead": "non atteint : les objectifs à échéance plus proche prennent toute l’épargne",
+        "no_savings": "non atteint : rien n’a été épargné les derniers mois clôturés",
+        "taken_ahead": "non atteint : les objectifs à échéance plus proche prennent toute l’épargne",
         "over_horizon": "non atteint en 100 ans avec l’épargne actuelle"
-      }
+      },
+      "makes": "dans les temps",
+      "misses": "pas dans les temps"
     },
     "head": {
       "tags": "À propos de l’objectif",
@@ -157,7 +173,7 @@
       "need": "Nécessaire par mois",
       "needMeta": "{{left}} restant sur {{span}}",
       "needOverdue": "échéance dépassée : tout ce qui reste",
-      "gets": "Reçoit maintenant",
+      "gets": "Mis de côté pour cet objectif",
       "getsLater": "dès {{month, month}} : {{amount}}",
       "getsLaterNext": "dès {{month, month}} : {{amount}}, puis {{next}}",
       "getsUntil": "jusqu’en {{month, month}}",
@@ -168,7 +184,7 @@
       "lateBy": "{{span}} après l’échéance",
       "never": "pas avec l’épargne actuelle",
       "needFlows": "nécessite les revenus et dépenses",
-      "forecast": "Prévision à {{rate}} %"
+      "forecast": "Prévision (croissance de {{rate}} % par an)"
     },
     "verdict": {
       "late": "Selon le plan, il atteindra {{atDeadline}} d’ici {{deadline, month}}, il manquera {{gap}}. Pour y arriver, épargnez {{meet}} par mois, soit {{more}} de plus, ou <move>reportez l’échéance à {{reached, month}}</move>.",
@@ -182,7 +198,8 @@
       "fireNow": "L’épargne et {{rate}} % par an donnent {{atDeadline}} à l’échéance, {{pct}} de l’objectif."
     },
     "notice": "Les revenus et dépenses ne sont pas suivis : le montant épargné est inconnu et la date d’atteinte d’un objectif ne peut pas être calculée. <settings>Paramètres → Général</settings>",
-    "basisRecent": "{{months}} ; sur les trois derniers, {{recent}} par mois",
+    "noticeNoMonths": "Aucun mois avec des revenus et des dépenses n’est encore clôturé : on ne sait donc pas combien vous épargnez, et la date à laquelle un objectif sera atteint ne peut pas être calculée. Clôturez un mois dans « Clôturer le mois » pour la voir.",
+    "basisRecent": "{{months}} ; sur les trois derniers, {{recent}} par mois",
     "calcOff": "Le montant épargné est saisi à la main.",
     "calcFire": "{{rate}} % par an est une hypothèse du modèle, pas une promesse.",
     "noRate": "Un objectif en {{currency}} a besoin du taux de cette devise : sans lui, l’objectif n’est pas dans le plan.",
@@ -206,9 +223,9 @@
       "keyOnTime": "dans les temps",
       "keyTarget": "cible {{amount}}",
       "keyToday": "aujourd’hui, {{date}}",
-      "keyForecast": "prévision à {{rate}} % : {{month}}",
+      "keyForecast": "prévision (croissance de {{rate}} % par an) : {{month}}",
       "never": "non atteint",
-      "keyRange": "rendement de {{low}} à {{high}} % : {{early}} – {{late}}"
+      "keyRange": "rendement de {{low}} à {{high}} % : {{early}} – {{late}}"
     },
     "shares": {
       "title": "Comment les objectifs se partagent {{saving}} par mois",
@@ -218,7 +235,7 @@
       "bar": "{{name}} : {{amount}}, {{month}}",
       "goal": "Objectif",
       "need": "Nécessaire par mois",
-      "now": "Reçoit maintenant",
+      "now": "Maintenant",
       "later": "Plus tard",
       "reached": "Atteint",
       "laterValue": "dès {{month, month}} : {{amount}}",
@@ -226,7 +243,8 @@
       "spare": "{{amount}} de marge",
       "note": "La part d’un objectif atteint passe au suivant. La prévision d’indépendance compte {{rate}} % par an ; les autres objectifs, aucun rendement.",
       "off": "Sans suivi des revenus et dépenses, le montant épargné est inconnu et la file des objectifs ne peut pas être établie. Les objectifs ont besoin par mois de : {{list}}.",
-      "offItem": "{{amount}} pour {{name}}"
+      "offItem": "{{amount}} pour {{name}}",
+      "reachedLate": "{{month}}, en retard"
     },
     "form": {
       "editTitle": "Modifier l’objectif",
@@ -236,7 +254,7 @@
       "current": "Déjà épargné",
       "currentHint": "au {{date}}",
       "currency": "Devise",
-      "month": "Échéance",
+      "month": "Échéance (mois et année)",
       "monthWas": "avant : {{month}}",
       "fire": "Objectif d’indépendance financière",
       "fireTaken": "L’objectif d’indépendance financière est déjà défini : « {{name}} »",
@@ -246,7 +264,8 @@
       "needAmount": "Saisissez le montant de l’objectif",
       "needMonth": "Saisissez le mois",
       "saved": "Objectif enregistré",
-      "added": "Objectif ajouté"
+      "added": "Objectif ajouté",
+      "useLiquid": "Compter l’argent des comptes bancaires : {{amount}}"
     },
     "preview": {
       "title": "Ce qui se passe",
@@ -261,8 +280,8 @@
       "onTrack": "Dans les temps pour {{month, month}}.",
       "late": "Atteint en {{month, month}}, après l’échéance.",
       "never": "Non atteint avec l’épargne actuelle.",
-      "moveStart": "{{name}} : commence à recevoir de l’argent en {{start, month}} au lieu de {{was, month}}, atteint en {{month, month}}.",
-      "moveMonth": "{{name}} : {{after, month}} au lieu de {{before, month}}.",
+      "moveStart": "{{name}} : commence à recevoir de l’argent en {{start, month}} et non en {{was, month}}, atteint en {{month, month}}.",
+      "moveMonth": "{{name}} : {{after, month}} (avant : {{before, month}}).",
       "moveNever": "{{name}} : non atteint, avant : {{before, month}}.",
       "none": "Les autres objectifs ne changent pas.",
       "noRate": "{{currency}} n’a pas de taux : impossible de calculer ce qui change dans le plan. Vous pouvez quand même enregistrer.",
@@ -272,11 +291,17 @@
     "askAdvisor": "Demander au Conseiller",
     "whatIf": {
       "label": "Et si nous épargnions par mois",
-      "hint": "Saisissez un montant pour voir chaque objectif avec lui ; rien n’est enregistré. Un objectif dans les temps n’arrive pas plus tôt avec plus : il reçoit déjà ce que son échéance demande.",
+      "hint": "C’est un essai : rien n’est enregistré.",
       "reset": "Revenir à {{amount}}, ce que vous épargnez",
       "saving": "Si nous épargnions par mois",
-      "savingMeta": "une simulation ; vous épargnez la moyenne de {{months}}"
+      "savingMeta": "une simulation ; vous épargnez la moyenne de {{months}}"
     },
-    "noticeNoMonths": "Aucun mois comportant des revenus et des dépenses n’est encore clôturé ; il est donc impossible de connaître le montant de votre épargne ni de calculer quand un objectif sera atteint. Clôturez un mois dans l’assistant pour le visualiser."
+    "onTime_one": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
+    "onTime_many": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
+    "onTime_other": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
+    "oneOnTime": "L’objectif est dans les temps.",
+    "oneLate": "L’objectif n’est pas dans les temps.",
+    "onTimeOff": "On ne sait pas si les objectifs sont dans les temps : les revenus et dépenses ne sont pas suivis.",
+    "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé."
   }
 }

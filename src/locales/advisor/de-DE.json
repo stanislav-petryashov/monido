@@ -8,6 +8,7 @@
           "app_url": "Der Server muss unter einer https-Adresse erreichbar sein, und APP_URL ist keine.",
           "fallback": "Der Claude-Connector ist aus, solange bei der Telegram-Anmeldung niemand mit dem Recht „Benutzer und Einstellungen verwalten“ verknüpft ist: Verknüpfen Sie jemanden oder wechseln Sie zum Familienpasswort."
         },
+        "signInOff": "Um Claude zu verbinden, brauchen Sie die Anmeldung mit Passwort oder über Telegram. Die Anmeldung ist derzeit aus.",
         "stepsLabel": "Schritte zum Verbinden von Claude",
         "copyAddress": "Adresse kopieren",
         "connected": "Jetzt verbunden",
@@ -18,6 +19,7 @@
         "disconnectText": "Claude verliert den Zugriff in Ihrem Namen. Sie können jederzeit erneut verbinden.",
         "disconnectConfirm": "Trennen",
         "disconnectFailed": "Trennen fehlgeschlagen",
+        "lost": "Wenn Claude meldet, dass der Zugriff verloren ging, verbinden Sie erneut: Anpassen, Connectors, dann erneut verbinden. Wenn das nicht klappt, löschen Sie den Connector und fügen Sie ihn mit der Adresse oben neu hinzu.",
         "check": "Status prüfen",
         "checkFailed": "Verbindung konnte nicht geprüft werden",
         "checkFailedHint": "Der Server antwortet nicht. Der vorherige Status ist womöglich veraltet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
@@ -52,6 +54,7 @@
         "teamHelp": "Bei Team und Enterprise fügt zuerst der Workspace-Inhaber den Connector hinzu. Danach erteilt jedes Mitglied den Zugriff einzeln.",
         "helpLink": "Anleitung zum Verbinden von Claude",
         "successFamily": "Claude ist für die Familie verbunden",
+        "successFamilyHint": "Claude gibt Daten im Namen der Familie ein: Kontoauszüge, Kredite und Ausgaben. Aktivieren Sie Monido in den Connectors Ihres Chats und stellen Sie Ihre erste Frage.",
         "grantedFamily_one": "Für die Familie verbunden, {{count}} App, zuletzt bestätigt {{date}}",
         "grantedFamily_other": "Für die Familie verbunden, {{count}} Apps, zuletzt bestätigt {{date}}",
         "anotherApp": "Weitere App verbinden",
@@ -78,6 +81,7 @@
         "cannotTitle": "Was Claude nicht kann",
         "cannot": {
           "1": "Geld bewegen oder Ihre Bankkonten einsehen.",
+          "2": "Etwas ändern, außer dem, was Sie bestätigen: Kontoauszüge, neue Kredite, Ausgaben nach Kategorie und das Abschließen eines Monats.",
           "3": "Mehr tun, als Ihre Rechte erlauben."
         },
         "rulesTitle": "Die Regeln, denen Claude folgt",
@@ -99,15 +103,23 @@
         "unnamed": "Unbenannte App",
         "sendsTo": "Sendet die Antwort an",
         "check": "Fahren Sie nur fort, wenn Sie dies gerade in Claude gestartet haben. Jede App kann einen beliebigen Namen wählen.",
+        "grants": "Claude liest die Zahlen der Familie und speichert, wenn Sie Daten bearbeiten dürfen, als {{member}}, was Sie bestätigen: Kontoauszüge, neue Kredite, Ausgaben nach Kategorie und das Abschließen eines Monats. Trennen können Sie die Verbindung unter Einstellungen → Claude verbinden.",
         "allow": "Erlauben",
         "deny": "Ablehnen",
+        "back": "„Claude verbinden“ öffnen",
         "failed": "Ihre Antwort konnte nicht gesendet werden",
-        "titleFamily": "Claude erlauben, als die Familie zu handeln?"
+        "titleFamily": "Claude erlauben, als die Familie zu handeln?",
+        "grantsFamily": "Claude liest die Zahlen der Familie und gibt Daten im Namen der Familie ein: Kontoauszüge, Kredite, Ausgaben und das Abschließen eines Monats. Trennen können Sie die Verbindung unter Einstellungen → Claude verbinden."
       },
       "manual": {
+        "heading": "Claude zum Geld der Familie fragen",
+        "text": "Claude ist ein KI-Assistent. Sehen Sie sich die fertige Frage an, kopieren Sie sie und fügen Sie sie in Ihren Chat mit Claude ein. Monido selbst sendet nichts. Die Frage enthält die echten Beträge, auch wenn sie auf dem Bildschirm ausgeblendet sind.",
         "preview": "Frage ansehen"
       },
-      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden."
+      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden.",
+      "inSettings": {
+        "text": "Claude kann die Zahlen der Familie selbst lesen und in Ihrem Chat antworten. Die Verbindung richten Sie unter <settings>Einstellungen → Claude verbinden</settings> ein."
+      }
     }
   }
 }

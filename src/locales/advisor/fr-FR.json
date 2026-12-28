@@ -6,8 +6,9 @@
       "connect": {
         "unavailable": {
           "app_url": "Le serveur doit être joignable à une adresse https, et APP_URL n’en est pas une.",
-          "fallback": "Le connecteur de Claude est désactivé tant que la connexion via Telegram n’a aucun gestionnaire lié : liez-en un ou passez au mot de passe familial."
+          "fallback": "Le connecteur de Claude est désactivé tant qu’aucun compte ayant le droit de gestion n’est lié à Telegram : liez-en un ou passez au mot de passe familial."
         },
+        "signInOff": "Pour connecter Claude, il faut une connexion par mot de passe ou via Telegram. La connexion est désactivée pour l’instant.",
         "stepsLabel": "Étapes pour connecter Claude",
         "copyAddress": "Copier l’adresse",
         "connected": "Connectés actuellement",
@@ -18,6 +19,7 @@
         "disconnectText": "Claude perd l’accès en votre nom. Vous pouvez le reconnecter à tout moment.",
         "disconnectConfirm": "Déconnecter",
         "disconnectFailed": "Impossible de déconnecter",
+        "lost": "Si Claude indique qu’il a perdu l’accès, reconnectez-le : Personnaliser, Connecteurs, puis reconnecter. Si cela échoue, supprimez le connecteur et ajoutez-le à nouveau avec l’adresse ci-dessus.",
         "check": "Vérifier l’état",
         "checkFailed": "Impossible de vérifier la connexion",
         "checkFailedHint": "Le serveur ne répond pas. L’état précédent n’est peut-être plus à jour. Vérifiez votre connexion et réessayez.",
@@ -52,6 +54,7 @@
         "teamHelp": "Pour Team et Enterprise, le propriétaire de l’espace de travail ajoute d’abord le connecteur. Chaque membre accorde ensuite l’accès séparément.",
         "helpLink": "Guide de connexion de Claude",
         "successFamily": "Claude est connecté pour la famille",
+        "successFamilyHint": "Claude saisit les données au nom de la famille : relevés, crédits et dépenses. Activez Monido dans les connecteurs de votre conversation et posez votre première question.",
         "grantedFamily_one": "Connecté pour la famille, {{count}} application, dernière autorisation {{date}}",
         "grantedFamily_many": "Connecté pour la famille, {{count}} applications, dernière autorisation {{date}}",
         "grantedFamily_other": "Connecté pour la famille, {{count}} applications, dernière autorisation {{date}}",
@@ -79,6 +82,7 @@
         "cannotTitle": "Ce qu’il ne peut pas faire",
         "cannot": {
           "1": "Déplacer de l’argent ou voir vos comptes bancaires.",
+          "2": "Modifier quoi que ce soit, sauf ce que vous confirmez : relevés, nouveaux crédits, dépenses par catégorie et clôture d’un mois.",
           "3": "Aller au-delà de vos droits."
         },
         "rulesTitle": "Les règles qu’il suit",
@@ -100,15 +104,23 @@
         "unnamed": "Application sans nom",
         "sendsTo": "Envoie la réponse à",
         "check": "Ne continuez que si vous venez de lancer cette action dans Claude. N’importe quelle application peut prendre n’importe quel nom.",
+        "grants": "Claude lira les chiffres de la famille et, si vous pouvez modifier les données, enregistrera au nom de {{member}} ce que vous confirmez : relevés, nouveaux crédits, dépenses par catégorie et clôture d’un mois. Vous pouvez le déconnecter dans Paramètres → Connecter Claude.",
         "allow": "Autoriser",
         "deny": "Refuser",
+        "back": "Ouvrir « Connecter Claude »",
         "failed": "Impossible d’envoyer votre réponse",
-        "titleFamily": "Autoriser Claude à agir au nom de la famille ?"
+        "titleFamily": "Autoriser Claude à agir au nom de la famille ?",
+        "grantsFamily": "Claude lira les chiffres de la famille et saisira des données au nom de la famille : relevés, crédits, dépenses et clôture d’un mois. Vous pouvez le déconnecter dans Paramètres → Connecter Claude."
       },
       "manual": {
+        "heading": "Interroger Claude sur l’argent de la famille",
+        "text": "Claude est un assistant IA. Relisez la question toute prête, copiez-la et collez-la dans votre conversation avec Claude. Monido lui-même n’envoie rien. La question contient les montants réels, même s’ils sont masqués à l’écran.",
         "preview": "Prévisualiser la question"
       },
-      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter."
+      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter.",
+      "inSettings": {
+        "text": "Claude peut lire lui-même les chiffres de la famille et répondre dans votre conversation. La connexion se fait dans <settings>Paramètres → Connecter Claude</settings>."
+      }
     }
   }
 }

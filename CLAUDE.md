@@ -44,7 +44,7 @@ docker compose up -d             # production, data in the volume `data`
 
 - Everything in the repository is English; files named `ru-RU.json` under `src/locales/`, the design catalog locale `design/locales/ru-RU.json`, the demo data file `src/demo/ru-RU.json`, `README.ru-RU.md` and the README language bar are the only places with Cyrillic (`tests/i18n/noCyrillic.test.ts`). The translated READMEs (`README.<lang>.md`) follow `README.md`.
 - User-visible text only through translation keys: `useTranslation()` / `t()`; a JSX literal is a lint error (`i18next/no-literal-string`). Markup inside a sentence: one key and `<Trans>`, not glued fragments.
-- A new key goes into `en-US` and `ru-RU` in the same change; the other five languages are translated on Weblate (the owner's rule since 2026-11-17), with the glossary of `docs/translating.md`, and fall back to English until then. A removed key is removed from all seven (`tests/i18n/locales.test.ts` requires `en-US` and `ru-RU`).
+- A new or changed text is translated into all seven languages in the same change, with the glossary of `docs/translating.md`; de, es, fr, pt-BR, zh-CN and the translated READMEs are written by an agent on Claude Fable (the owner's rule since 2026-12-28). A removed key is removed from all seven (`tests/i18n/locales.test.ts` checks both).
 - The domain and the server return keys and params, not text.
 
 ## Maintenance

@@ -39,7 +39,7 @@
     "period": {
       "group": "期间",
       "month": "月",
-      "quarter": "季度",
+      "quarter": "3 个月",
       "year": "年",
       "all": "全部时间",
       "earlier": "上一个月",
@@ -48,16 +48,17 @@
       "hint": "也可以在图表上选择月份"
     },
     "finding": {
-      "expenseUsual": "支出与平常月份相当。",
-      "expenseBelow": "支出比平常月份少{{amount}}。",
-      "expenseBelowPerMonth": "支出每月比平常月份少{{amount}}。",
-      "expenseAbove": "支出比平常月份多{{amount}}。",
-      "expenseAboveTop": "支出比平常月份多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
-      "expenseAbovePerMonth": "支出每月比平常月份多{{amount}}。",
-      "expenseAbovePerMonthTop": "支出每月比平常月份多{{amount}}，其中{{category}}增加最多（{{delta}}）。"
+      "expenseUsual": "支出与平常相当。",
+      "expenseBelow": "支出比平常少{{amount}}。",
+      "expenseBelowPerMonth": "支出每月比平常少{{amount}}。",
+      "expenseAbove": "支出比平常多{{amount}}。",
+      "expenseAboveTop": "支出比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
+      "expenseAbovePerMonth": "支出每月比平常多{{amount}}。",
+      "expenseAbovePerMonthTop": "支出每月比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。"
     },
     "split": "拆分{{month}}的{{amount}}",
     "kpi": {
+      "partialMonths": "已记录{{total}}个月中{{count}}个月的收支",
       "income": "收入",
       "expense": "支出",
       "saved": "储蓄",
@@ -66,9 +67,8 @@
       "usual": "通常{{usual}}，{{delta}}",
       "average": "平均每月{{avg}}",
       "averageUsual": "平均每月{{avg}}，通常{{usual}}，{{delta}}",
-      "rateUsual_other": "通常{{rate}}，{{month}}之前{{count}}个月的中位数",
-      "rateNone": "收入中留存的比例",
-      "partialMonths": "已记录{{total}}个月中{{count}}个月的收支"
+      "rateUsual_other": "通常{{rate}}（{{month}}之前的{{count}}个月）",
+      "rateNone": "收入中留存的比例"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -97,16 +97,17 @@
       "noCompare": "无法比较：本期间之前没有分类。",
       "empty": "{{period}}的支出未按分类拆分。",
       "track": "必要支出、贷款、可选支出和未拆分支出",
-      "meta_other": "{{total}}；平常值为本期间之前{{count}}个月的中位数",
-      "noRate": "有一行没有汇率：其金额和占比不计入。"
+      "meta_other": "{{total}}；平常值：按此前{{count}}个月计",
+      "noRate": "有一行没有汇率：其金额和占比不计入。",
+      "usualHint": "平常值是中位数：这些月份中一半更高，一半更低。"
     },
     "category": {
       "summary": "{{name}}：{{period}}共{{amount}}。",
       "summaryPerMonth": "{{name}}：{{period}}共{{amount}}（每月{{perMonth}}）。",
-      "usual_other": "通常{{usual}}：本期间之前{{count}}个月的中位数。",
+      "usual_other": "通常{{usual}}（此前的{{count}}个月）。",
       "top": "最高的月份是{{month}}：{{amount}}。",
       "from": "{{month}}的来源",
-      "edit": "修改{{month}}的拆分",
+      "edit": "修改{{month}}的分类",
       "chart": "{{name}}（按月）",
       "otherSource": "其他来源"
     },
@@ -122,8 +123,12 @@
       "track": "主动收入和被动收入"
     },
     "categories": {
-      "lead": "按分类拆分每个账户的收入和支出。",
-      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。"
+      "lead": "按分类拆分你的收入和支出。",
+      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。",
+      "left": "{{month}}：还有{{expense}}支出和{{income}}收入待拆分。",
+      "leftExpense": "{{month}}：还有{{expense}}支出待拆分。",
+      "leftIncome": "{{month}}：还有{{income}}收入待拆分。",
+      "done": "{{month}}：已全部拆分。"
     },
     "flow": {
       "title": "收入去向",
@@ -141,85 +146,93 @@
       "newLoans": "本期间新增的贷款：{{names}}。",
       "noRate": "部分金额没有汇率，因此未绘制图表。",
       "negativeIncome": "该期间部分收入为负值，因此未绘制图表。",
-      "linesExceed": "对于{{month}}，各分类的总和超过了当月的金额，因此该图表将无法平衡。",
-      "linesExceedFix": "修改{{month}}的拆分",
-      "empty": "{{period}}没有进账。"
+      "linesExceed": "{{month}}各分类的总和超过了当月的金额，因此图表无法平衡。",
+      "linesExceedFix": "修正{{month}}的分类",
+      "empty": "{{period}}没有进账。",
+      "keptMoved": "图中的“留下”多出{{amount}}：这笔钱来自你的账户或投资，仍然是你的。",
+      "who": "谁的收入",
+      "finding": "在{{income}}收入中，你留下了{{saved}}，花掉了{{spent}}。",
+      "why": "为什么不是{{net}}？",
+      "whyText": "收入减去支出是{{net}}。贷款还款全部计入支出，但其中{{paidDown}}偿还了你的债务：这笔钱仍然是你的，所以算作留下，而不是花掉。",
+      "keptTotal": "留下",
+      "spentTotal": "花掉"
     }
   },
   "capitalChange": {
     "title": "是什么改变了我们的净资产",
     "meta": "{{period}}：{{change}}",
     "label": "从开始到结束的净资产变动，按原因分类",
-    "start": "{{date}} 上的净资产",
-    "end": "{{date}} 上的净资产",
+    "start": "{{date}}的净资产",
+    "end": "{{date}}的净资产",
     "sentence": {
       "downFx": "在{{period}}，净资产下降了{{change}}。主要原因是汇率波动：{{currency}}从{{from}}变为{{to}}，即{{amount}}。",
       "downFxPer": "在{{period}}，净资产下降了{{change}}。主要原因是汇率波动：1个{{base}}从{{from}}变为{{to}}{{currency}}，即{{amount}}。",
       "downFxPlain": "在{{period}}，净资产下降了{{change}}。主要原因是汇率波动：{{amount}}。",
-      "downSaved": "在{{period}}，净资产下降了{{change}}。主要原因是您从收入中节省的金额：{{amount}}。",
+      "downSaved": "在{{period}}，净资产下降了{{change}}。主要原因是你们从收入中存下的钱：{{amount}}。",
       "downDebtPaid": "在{{period}}，净资产下降了{{change}}。主要原因是偿还债务：{{amount}}。",
       "downEarlyInterest": "在{{period}}，净资产下降了{{change}}。主要原因是提前还款产生的利息：{{amount}}。",
       "downInvestments": "在{{period}}，净资产下降了{{change}}。主要原因是投资：{{amount}}。",
       "downProperty": "在{{period}}，净资产下降了{{change}}。主要原因是房产重估：{{amount}}。",
       "downUnexplained": "在{{period}}，净资产下降了{{change}}。主要原因是记录中未解释的一项变动：{{amount}}。",
-      "downAccounts": "在{{period}}，净资产下降了{{change}}。主要原因是您的账户发生了变化：{{amount}}。",
+      "downAccounts": "在{{period}}，净资产下降了{{change}}。主要原因是你们账户的变化：{{amount}}。",
       "upFx": "在{{period}}，净资产增长了{{change}}。主要原因是汇率变动：{{currency}}从{{from}}变为{{to}}，即{{amount}}。",
       "upFxPer": "在{{period}}，净资产增长了{{change}}。主要原因是汇率变动：1个{{base}}从{{from}}变为{{to}}{{currency}}，即{{amount}}。",
       "upFxPlain": "在{{period}}，净资产增长了{{change}}。主要原因是汇率变动：{{amount}}。",
-      "upSaved": "在{{period}}，净资产增长了{{change}}。主要原因是您从收入中节省下来的部分：{{amount}}。",
+      "upSaved": "在{{period}}，净资产增长了{{change}}。主要原因是你们从收入中存下的钱：{{amount}}。",
       "upDebtPaid": "在{{period}}，净资产增长了{{change}}。主要原因是偿还了债务：{{amount}}。",
       "upEarlyInterest": "在{{period}}，净资产增长了{{change}}。主要原因是提前还款产生的利息：{{amount}}。",
       "upInvestments": "在{{period}}，净资产增长了{{change}}。主要原因是投资：{{amount}}。",
       "upProperty": "在{{period}}，净资产增长了{{change}}。主要原因是房产重估：{{amount}}。",
       "upUnexplained": "在{{period}}，净资产增长了{{change}}。主要原因是记录中未解释的一项变化：{{amount}}。",
-      "upAccounts": "在{{period}}，净资产增加了{{change}}。主要原因是您的账户发生了变化：{{amount}}。",
-      "flat": "在{{period}}中，净资产几乎没有变化：{{change}}。您的部分{{added}}，市场和汇率{{markets}}。",
-      "added": "{{amount}}是你们自己添加的。",
-      "tookOut": "您取出了{{amount}}：支出超过了收入。",
-      "flatBalances": "在{{period}}中，净资产几乎没有变化：{{change}}。"
+      "upAccounts": "在{{period}}，净资产增长了{{change}}。主要原因是你们账户的变化：{{amount}}。",
+      "flat": "在{{period}}，净资产几乎没有变化：{{change}}。你们自己存下{{added}}，价格和汇率{{markets}}。",
+      "added": "你们自己存下了{{amount}}。",
+      "tookOut": "你们多花了{{amount}}：支出超过了收入。",
+      "flatBalances": "在{{period}}，净资产几乎没有变化：{{change}}。",
+      "addedPaid": "加上已偿还的债务，你们自己存下了{{amount}}。"
     },
-    "yardstick_other": "市场和汇率在{{count}}的{{total}}个月内转为负值。",
-    "yardstickLargest_other": "市场和汇率在{{count}}的{{total}}个月内转为负值；此次是其中最大的一次。",
+    "yardstick_other": "在{{total}}个月中，价格和汇率有{{count}}个月使净资产减少。",
+    "yardstickLargest_other": "在{{total}}个月中，价格和汇率有{{count}}个月使净资产减少，这个月减少最多。",
     "groups": {
-      "added": "您添加了",
-      "tookOut": "您取出了",
-      "accounts": "账户与债务",
-      "markets": "市场与汇率"
+      "added": "你们自己存下的",
+      "tookOut": "你们多花的",
+      "accounts": "账户和负债",
+      "markets": "价格和汇率"
     },
     "rows": {
-      "saved": "从收入中节省下来",
+      "saved": "从收入中存下",
       "savedSub": "收入减去支出",
-      "debtPaidSub": "计划偿还的贷款本金",
-      "earlyHint": "加上{{amount}}，来自早期账目：详见下文",
+      "overspent": "支出超过收入",
+      "debtPaid": "已偿还债务",
+      "debtPaidSub": "按计划还款，不含利息",
+      "earlyHint": "另有{{amount}}提前还款，来自账户：见下方",
       "earlyInterest": "提前还款的利息",
       "investments": "投资",
       "investmentsSub": "价格、股息",
       "fx": "汇率",
       "fxSub": "{{currency}} {{from}} → {{to}}",
-      "overspent": "支出超过收入",
-      "debtPaid": "已偿还债务",
       "property": "房产重估",
       "moves": "净资产内的变动",
       "movesSub": "购买、新贷款、提前还款：净资产不会发生变化",
+      "unexplained": "未解释",
       "accounts": "账户变动",
-      "unexplained": "未说明",
-      "fxSubPer": "一个 {{base}}：{{from}} → {{to}} {{currency}}"
+      "fxSubPer": "1 {{base}}：{{from}} → {{to}} {{currency}}"
     },
     "unexplained": {
-      "count_other": "{{count}}账户",
-      "candidates": "这些账户可能解释了这一情况；它们的变化量之和并不等于该行数值。",
+      "count_other": "{{count}}个账户",
+      "candidates": "这些账户或许能解释这一项；它们的变化加起来并不等于该行的金额。",
       "no_transfer": "未录入的存款和取款",
-      "no_record": "已修改，未记录任何收入或支出",
+      "no_record": "有变化，但没有记录收入或支出",
       "rounding": "差异源于四舍五入以及不同日期的汇率：收入和支出按首日的汇率进行换算。"
     },
     "moves": {
       "purchase": "购买：{{name}}",
-      "sale": "销售：{{name}}",
+      "sale": "出售：{{name}}",
       "newLoan": "新贷款：{{name}}",
       "early": "提前还款：{{name}}",
-      "accounts": "从您的账户转出或转入"
+      "accounts": "转出或转入你们的账户"
     },
-    "investmentsNote": "未记录存取款记录的投资账户将计入“原因不明”类别。",
+    "investmentsNote": "没有录入转入和转出的投资账户计入“未解释”。",
     "gap": {
       "no_previous": "{{month}}是历史数据中的第一个月：说明从下一个月开始。",
       "no_balance": "{{month}}目前尚无法解释：缺少余额。",
@@ -227,18 +240,25 @@
     },
     "balancesHint": "一旦开始记录收支，储蓄和投资结果就会显示出来。",
     "history": {
-      "label": "净资产与您添加的内容对比，{{from}} 至 {{to}}",
+      "label": "净资产与你们自己存下的金额对比，{{from}}至{{to}}",
       "since": "自{{date}}以来的累计值",
       "month": "月份",
       "netWorth": "净资产",
-      "added": "您添加了",
-      "largest": "最大区别：{{amount}}、{{month}}",
-      "columnGap": "{{month}}：不可拆分",
-      "grew": "净资产的变化由",
-      "alone": "仅 {{month}}",
-      "show": "在桥接部分显示{{month}}",
+      "added": "你们自己存下的",
+      "largest": "最大差额：{{amount}}，{{month}}",
+      "columnGap": "{{month}}：无法分解",
+      "grew": "净资产变化",
+      "alone": "仅{{month}}",
+      "show": "在上方显示{{month}}",
       "previous": "上个月",
-      "next": "下个月"
+      "next": "下个月",
+      "marketsRest": "价格、汇率和未解释部分",
+      "figures": "{{month}}。净资产：{{netWorth}}。你们自己存下的：{{added}}。{{rest}}：{{difference}}",
+      "title": "谁带来了增长：你们还是价格",
+      "ownChart": "你们：存下的钱和偿还的债务",
+      "pricesChart": "价格和汇率",
+      "note": "下方图表经过放大，所以波动看起来比实际大。它还包含房产价值的变化和记录无法解释的部分。",
+      "balancesOnly": "开始记录收入和支出后，这里会显示你们自己增加了多少。"
     },
     "milestones": {
       "title": "里程碑",

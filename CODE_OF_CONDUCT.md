@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Monido is built by people with different backgrounds, languages and levels of experience. We want taking part in it (issues, pull requests, Discussions, translations on Weblate, reviews) to be welcoming and safe for everyone.
+Monido is built by people with different backgrounds, languages and levels of experience. We want taking part in it (issues, pull requests, Discussions, translations, reviews) to be welcoming and safe for everyone.
 
 ## What we expect
 

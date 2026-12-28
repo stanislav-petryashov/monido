@@ -33,7 +33,7 @@ Settings → General → Social preview → Edit → Upload an image: `docs/asse
 
 ## Code review by CodeRabbit
 
-CodeRabbit reviews pull requests on the free open-source quota, about one review an hour for this repository (`@coderabbitai rate limit` in a comment shows what is left). `.coderabbit.yaml` spends it where it helps most: an outside contributor's pull request is reviewed automatically; the maintainer's and Weblate's are not (`ignore_usernames`), and a push does not trigger a second review (`auto_incremental_review: false`). The finishing pull request of a feature, the last of its series, and a release pull request ask for one with a `@coderabbitai review` comment; merge after its findings are answered.
+CodeRabbit reviews pull requests on the free open-source quota, about one review an hour for this repository (`@coderabbitai rate limit` in a comment shows what is left). `.coderabbit.yaml` spends it where it helps most: an outside contributor's pull request is reviewed automatically; the maintainer's are not (`ignore_usernames`), and a push does not trigger a second review (`auto_incremental_review: false`). The finishing pull request of a feature, the last of its series, and a release pull request ask for one with a `@coderabbitai review` comment; merge after its findings are answered.
 
 ## Cutting a later release
 

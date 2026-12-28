@@ -42,12 +42,11 @@ describe('the README and the repository description', () => {
     expect(topics.split(' ')).toEqual(pkg.keywords)
   })
 
-  it('has a hero with the language bar, the badges and the screenshot, in Markdown only (Weblate translates no HTML)', () => {
+  it('has a hero with the language bar, the badges and the screenshot, in Markdown only', () => {
     const hero = readme.split(/^## /m)[0]
     expect(hero.split('\n')[0]).toBe(LANGUAGE_BAR)
     expect(badges(readme)).toEqual(['Latest release', 'License: MIT', 'Live demo'])
     expect(images(hero, readme)).toContain('docs/assets/screens/en-US/hero.webp')
-    expect(readme).toContain('https://hosted.weblate.org/widget/monido/svg-badge.svg')
   })
 
   it('has a translated README for every other UI language, with the same bar, badges and screenshot', () => {
@@ -58,8 +57,6 @@ describe('the README and the repository description', () => {
       expect(badges(text), file).toEqual(badges(readme))
       expect(images(text), file).toContain(`docs/assets/screens/${lang}/hero.webp`)
       expect(text, file).not.toContain('\u2014')
-      expect(text, file).toContain('https://hosted.weblate.org/engage/monido/')
-      // Weblate pairs the Markdown segments by position: the same sections and images in the same order
       expect(text.match(/^## /gm)?.length, `${file}: ## sections`).toBe(readme.match(/^## /gm)?.length)
       // each README shows its own language's images (docs/assets/screens/<lang>/), in the English order
       expect(images(text), `${file}: images`).toEqual(images(readme).map(src => src.replace('screens/en-US/', `screens/${lang}/`)))
@@ -80,15 +77,12 @@ describe('the README and the repository description', () => {
     expect(tables[0]).toMatch(/^\| +\| Monido \|/)
   })
 
-  it('has no HTML and no in-page anchor links in any README: the Weblate Markdown format keeps neither translated', () => {
+  it('has no HTML and no in-page anchor links in any README: a translated heading changes its anchor', () => {
     for (const lang of LANGUAGES) {
       const file = lang === 'en-US' ? 'README.md' : `README.${lang}.md`
       const prose = read(file).replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '')
       expect(prose, file).not.toMatch(/<\/?(?:p|a|img|table|tr|td|sub|b|br|h1|div)\b/)
       expect(prose, file).not.toMatch(/\]\(#/)
-      // Weblate escapes &, < and > inside inline code (`a &amp;&amp; b` would show as written) and wraps lines over 1000
-      expect(read(file).match(/`[^`\n]*[&<>][^`\n]*`/g) ?? [], file).toEqual([])
-      expect(read(file).split('\n').filter(l => l.length >= 1000), file).toEqual([])
     }
   })
 })

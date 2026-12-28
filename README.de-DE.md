@@ -62,24 +62,24 @@ Monido passt zu Ihnen, wenn Sie einen Container auf einem Heimserver, einem NAS 
 
 Es ist kein tägliches Haushaltsbuch, kein Umschlagbudget und kein Depot-Tracker mit Live-Kursen, und es verbindet sich nie mit einer Bank und bewegt kein Geld. Für ein Haushaltsbuch Buchung für Buchung oder Budgets schauen Sie sich Firefly III oder Actual Budget an, für Live-Kurse von Geldanlagen Ghostfolio.
 
-Wie Monido im Vergleich zu Kubera, dem ähnlichsten gehosteten Vermögensverwalter, sowie zu Actual Budget und Ghostfolio abschneidet:
+Monido im Vergleich mit Kubera, dem ähnlichsten gehosteten Dienst für das Nettovermögen, sowie mit Actual Budget und Ghostfolio:
 
-|                                            | Monido                                                                                                                                                                         | Kubera                                         | Tatsächliches Budget                                      | Ghostfolio                                                      |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
-| Preis und Lizenz                           | Free, MIT                                                                                                                                                                      | 250 $ pro Jahr (Essentials), 2.500 $ (Black)   | Free, MIT                                                 | Kostenloses Self-Hosting, AGPLv3; kostenpflichtiger Cloud-Tarif |
-| Selbst gehostet, Open Source               | ✓                                                                                                                                                                              | ✗ gehosteter Dienst                            | ✓                                                         | ✓                                                               |
-| Bank-Synchronisierung                      | ✗ So konzipiert: Es besteht keine Verbindung zu Ihrer Bank; die Monatsendstände werden innerhalb weniger Minuten ermittelt, Kontoauszüge können über Claude abgewickelt werden | ✓ Plaid, Yodlee, MX, Mastercard                | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗                                                               |
-| Mehrere Währungen                          | ✓                                                                                                                                                                              | ✓                                              | ✗                                                         | ✓                                                               |
-| Pro Familienmitglied, Eigentumsanteile     | ✓ Ein Inhaber pro Konto, Anmeldung pro Person                                                                                                                                  | Unvollständig: Eigentumsangaben nur in Schwarz | ✗ gemeinsam genutzte Budgetdateien                        | ✗ ein Portfolio pro Nutzer                                      |
-| Anlageperformance                          | Unvollständig: jährliche Rendite pro Konto, keine Echtzeitkurse                                                                                                                | ✓ IRR                                          | ✗                                                         | ✓ Echtzeitkurse, Referenzwerte                                  |
-| Kredite und vorzeitige Rückzahlung         | ✓ Zeitpläne, Vergleich von vorzeitigen Rückzahlungen                                                                                                                           | Teilweise: Schulden, Fast-Forward-Szenarien    | Teilweise: Kontostände                                    | Teilweise: Verbindlichkeiten                                    |
-| Immobilien                                 | ✓ Bewertungen, Eigenkapital                                                                                                                                                    | ✓ nach Adresse bewertet                        | Teilbilanz: ein außerbilanzielles Konto                   | Teilweise: ein manuelles Vermögen                               |
-| Indikatoren für die finanzielle Gesundheit | ✓ mit Schwellenwerten und Formeln                                                                                                                                              | ?                                              | ✗                                                         | Teilweise: Regeln zum Portfoliorisiko, Notfallfonds             |
-| KI-Assistent                               | Optional: Ihr eigener Claude                                                                                                                                                   | ✓ Claude, ChatGPT, Grok                        | ✗ Nur MCP-Server der Community                            | ✓ MCP, experimentell                                            |
-| Import und Export                          | ✓ CSV-Export, Import des Verlaufs, Kontoauszüge über Claude                                                                                                                    | ✓ Dateiimport, Export in Tabellenkalkulation   | ✓ QIF, OFX, QFX, CAMT.053, CSV; Export                    | ✓ Aktivitäten                                                   |
-| Mobil                                      | Installable web app (PWA)                                                                                                                                                      | Installable web app (PWA)                      | Installierbare Web-App (PWA); iOS-App in der Beta-Phase   | Installable web app (PWA)                                       |
+| | Monido | Kubera | Actual Budget | Ghostfolio |
+| --- | --- | --- | --- | --- |
+| Preis und Lizenz | Kostenlos, MIT | 250 $ pro Jahr (Essentials), 2.500 $ (Black) | Kostenlos, MIT | Selbst gehostet kostenlos, AGPLv3; kostenpflichtiger Cloud-Tarif |
+| Selbst gehostet, Open Source | ✓ | ✗ gehosteter Dienst | ✓ | ✓ |
+| Bank-Synchronisierung | ✗ mit Absicht: Nichts verbindet sich mit Ihrer Bank; die Salden zum Monatsende dauern wenige Minuten, CSV-Kontoauszüge werden auf Ihrem Gerät geladen, andere über Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
+| Mehrere Währungen | ✓ | ✓ | ✗ | ✓ |
+| Pro Familienmitglied, Inhaberschaft | ✓ ein Inhaber für jedes Konto, Anmeldung pro Person | Teilweise: Inhaber-Tags nur in Black | ✗ gemeinsame Budgetdateien | ✗ ein Portfolio pro Nutzer |
+| Anlagerendite | Teilweise: jährliche Rendite pro Konto, keine Live-Kurse | ✓ IRR | ✗ | ✓ Live-Kurse, Vergleichsindizes |
+| Kredite und Sondertilgung | ✓ Tilgungspläne, Vergleich von Sondertilgungen | Teilweise: Schulden, Fast-Forward-Szenarien | Teilweise: Salden | Teilweise: Verbindlichkeiten |
+| Immobilien | ✓ Bewertungen, Eigenkapital | ✓ nach Adresse bewertet | Teilweise: ein Konto außerhalb des Budgets | Teilweise: ein manuell erfasster Vermögenswert |
+| Kennzahlen zur finanziellen Gesundheit | ✓ mit Schwellenwerten und Formeln | ✗ Trends (Recap), Prognosen (Fast Forward) | ✗ | Teilweise: Regeln zum Portfoliorisiko, Notgroschen |
+| KI-Assistent | Optional: Ihr eigener Claude | ✓ Claude, ChatGPT, Grok | ✗ nur MCP-Server der Community | ✓ MCP, experimentell |
+| Import und Export | ✓ CSV-Export, Import des Verlaufs und von CSV-Kontoauszügen, Kontoauszüge über Claude | ✓ Dateiimport, Export als Tabelle | ✓ QIF, OFX, QFX, CAMT.053, CSV; Export | ✓ Aktivitäten |
+| Mobil | Installierbare Web-App (PWA) | Installierbare Web-App (PWA) | Installierbare Web-App (PWA); iOS-App in der Beta | Installierbare Web-App (PWA) |
 
-Funktionen der Wettbewerber Stand November 2026, entnommen aus deren eigenen Websites und Dokumentationen; Korrekturen sind als [Issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) willkommen.
+Funktionen der anderen Produkte mit Stand November 2026, von deren eigenen Websites und aus deren Dokumentation; Korrekturen sind als [Issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) willkommen.
 
 ## Funktionen
 
@@ -96,8 +96,7 @@ Ihre Daten bleiben in der SQLite-Datenbank auf Ihrem Server. Der Server selbst s
 
 ## Projektstatus
 
-Monido ist noch jung: Seine öffentliche Geschichte beginnt im November 2026, es hat einen Betreuer und es werden häufig neue Versionen veröffentlicht (siehe [Veröffentlichungen](https://github.com/stanislav-petryashov/monido/releases) und das [Changelog](CHANGELOG.md)). Der Großteil des Codes wird mit Claude Code geschrieben; der Betreuer leitet die Änderungen und überprüft sie. Es wird nichts zusammengeführt, solange nicht alle Prüfungen in der CI bestanden sind (Lint, Dead-Code-Prüfung, Testsuite, Build- und Größenvorgaben), und jede Formel ist in den [Finanzregeln](docs/finance-rules.md) mit [Beispielen](docs/use-cases/README.md) festgehalten, die Sie manuell überprüfen können. Bei Updates bleiben Ihre Daten erhalten: Eine vorhandene Datenbank wird bei jedem Start überprüft und niemals ohne Ihr Wissen geändert, und Sie können vor dem Update [eine Kopie herunterladen](docs/deploy-docker.md#backup-and-restore). Fünf der sieben Sprachen sind maschinelle Übersetzungen, die noch
-überprüft werden müssen. Was als Nächstes kommt, steht auf der [Roadmap](https://github.com/stanislav-petryashov/monido/discussions/27).
+Monido ist jung: öffentlich seit November 2026, mit einem Maintainer und häufigen Releases (siehe [Releases](https://github.com/stanislav-petryashov/monido/releases) und das [Changelog](CHANGELOG.md)). Den Großteil des Codes schreibt Claude Code; der Maintainer lenkt und prüft die Änderungen. Nichts wird gemergt, bevor die volle Prüfung in der CI besteht (Lint, Dead-Code-Prüfung, Testsuite, Build und Größenbudgets), und jede Formel steht in den [Finanzregeln](docs/finance-rules.md), mit [durchgerechneten Beispielen](docs/use-cases/README.md), zum Nachrechnen von Hand. Updates erhalten Ihre Daten: Eine vorhandene Datenbank wird bei jedem Start geprüft und nie hinter Ihrem Rücken geändert, und vor dem Update können Sie [eine Kopie herunterladen](docs/deploy-docker.md#backup-and-restore). Fünf der sieben Sprachen sind maschinelle Übersetzungen, die noch geprüft werden müssen. Was als Nächstes kommt: [Roadmap](https://github.com/stanislav-petryashov/monido/discussions/27).
 
 ## Bezugsquellen
 
@@ -108,11 +107,7 @@ Monido ist noch jung: Seine öffentliche Geschichte beginnt im November 2026, es
 
 ## Sprachen
 
-Die Oberfläche gibt es auf Englisch, Russisch, Deutsch, Spanisch, Französisch, brasilianischem Portugiesisch und vereinfachtem Chinesisch. Die deutschen, spanischen, französischen, portugiesischen und chinesischen Texte sind maschinelle Übersetzungen, die noch von Muttersprachlern geprüft werden müssen. Korrekturen sind willkommen: siehe [Übersetzen](docs/translating.md). Diese README ist eine Übersetzung der englischen; bei Abweichungen gilt die englische Fassung.
-
-[![Übersetzungsstatus](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-Die Übersetzungen werden auf [Weblate](https://hosted.weblate.org/engage/monido/) gepflegt: Wählen Sie Ihre Sprache, korrigieren oder bestätigen Sie Texte, und die Änderungen kommen als Pull Request in dieses Repository zurück.
+Die Oberfläche gibt es auf Englisch, Russisch, Deutsch, Spanisch, Französisch, brasilianischem Portugiesisch und vereinfachtem Chinesisch. Die deutschen, spanischen, französischen, portugiesischen und chinesischen Texte sind maschinelle Übersetzungen, die noch kein Muttersprachler geprüft hat. Um eine zu korrigieren, eröffnen Sie einen Pull Request oder ein [Issue](https://github.com/stanislav-petryashov/monido/issues/new/choose): siehe [Übersetzen](docs/translating.md).
 
 ## Dokumentation (auf Englisch)
 
@@ -125,7 +120,7 @@ Die Übersetzungen werden auf [Weblate](https://hosted.weblate.org/engage/monido
 - [Finanzregeln](docs/finance-rules.md): wie jede Kennzahl berechnet und bewertet wird.
 - [Datenbankschema](docs/schema.md): die aktuellen Tabellen und die Kompatibilitätsregeln.
 - [Designsystem](docs/design-system.md): Tokens, Komponenten und Regeln für die Oberfläche.
-- [Maintenance](docs/maintaining.md): das erste öffentliche Release und das Erstellen eines Releases.
+- [Wartung](docs/maintaining.md): das Erstellen eines Releases und die Einstellungen des Repositorys.
 
 ## Mitwirken
 

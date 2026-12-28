@@ -8,7 +8,7 @@ reviews:
   review_status: true
   collapse_walkthrough: true
   # The free OSS quota is about one review an hour: outside contributors' pull requests are reviewed automatically; the
-  # maintainer's and Weblate's are not, and the finishing pull request of a feature (and a release) asks for one with a
+  # maintainer's are not, and the finishing pull request of a feature (and a release) asks for one with a
   # "@coderabbitai review" comment. No re-review on every push.
   auto_review:
     enabled: true
@@ -16,7 +16,6 @@ reviews:
     auto_incremental_review: false
     ignore_usernames:
       - stanislav-petryashov
-      - weblate
   path_filters:
     - "!package-lock.json"
     - "!docs/assets/**"
@@ -25,9 +24,9 @@ reviews:
     - path: "src/domain/**"
       instructions: "Pure functions only: no SQLite, fetch or React. All snapshot amounts are in the snapshot's currency (baseCurrency) and converted only via convert(); a currency without a rate yields null plus a warning. Dates are UTC."
     - path: "src/**/*.tsx"
-      instructions: "No user-visible string literals: every UI text is an i18n key present in src/locales/en-US.json and ru-RU.json (or their chunk files); the other five languages are translated on Weblate and fall back to English until then. Colors, spacing and radii only via design tokens (no hex, rgb or raw px in padding/margin/gap). The core must not reference module names; module links go through module extension points."
+      instructions: "No user-visible string literals: every UI text is an i18n key present in all seven src/locales/<lang>.json (or their chunk files). Colors, spacing and radii only via design tokens (no hex, rgb or raw px in padding/margin/gap). The core must not reference module names; module links go through module extension points."
     - path: "src/locales/**"
-      instructions: "Every key must exist in en-US.json and ru-RU.json; new keys are translated into de-DE, es-ES, fr-FR, pt-BR and zh-CN on Weblate and fall back to English until then, so a change need not add them; those five never have keys English lacks. Every value present keeps the English placeholders and markup tags and has all plural forms of its language; no value is pasted English. Cyrillic is allowed only in ru-RU.json."
+      instructions: "Every key must exist in all seven languages (en-US, ru-RU, de-DE, es-ES, fr-FR, pt-BR, zh-CN), and a changed English text changes its translations too. Every value keeps the English placeholders and markup tags and has all plural forms of its language; no value is pasted English. Cyrillic is allowed only in ru-RU.json."
     - path: "schema.sql"
       instructions: "schema.sql creates empty databases only. An existing database is upgraded only by an additive step in STEPS of src/server/schema.ts (SCHEMA_VERSION bumped, a copy kept first, never a rewrite of data), then validated. A schema change needs that step, a test that the previous version plus the steps equals schema.sql, and a data-preserving update plan for installations and their backups."
     - path: "src/{pages,components,modules}/**/*.tsx"

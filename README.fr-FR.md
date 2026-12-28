@@ -56,7 +56,7 @@ Les données sont conservées dans un volume Docker nommé d’après le dossier
 
 ## Fonctionnement et limites
 
-Une fois par mois, la famille saisit le solde de fin de mois de chaque compte et, si vous voulez les chiffres de revenus et de dépenses, les revenus et les dépenses du mois ; Clôturer le mois vérifie que chaque compte est rempli, puis ajoute le mois au tableau de bord. Seuls les mois clôturés comptent, chaque chiffre est calculé par l’application à partir de ce qui a été saisi, et chaque formule est décrite dans les [règles financières](docs/finance-rules.md).
+Une fois par mois, la famille saisit le solde de fin de mois de chaque compte et, si vous voulez les chiffres de revenus et de dépenses, les revenus et les dépenses du mois ; Clôturer le mois vérifie que chaque compte est rempli, puis ajoute le mois au tableau de bord. Seuls les mois clôturés comptent, chaque chiffre est calculé par l’application à partir de ce qui a été saisi, et chaque formule figure dans les [règles financières](docs/finance-rules.md).
 
 Monido vous convient si vous pouvez faire tourner un conteneur sur un serveur domestique, un NAS ou un VPS, si l’argent de la famille est réparti entre plusieurs banques, devises et biens immobiliers, et si vous voulez voir le patrimoine et sa tendance plutôt que chaque achat.
 
@@ -64,22 +64,22 @@ Ce n’est ni un livre de comptes au quotidien, ni un budget par enveloppes, ni 
 
 Comparaison entre Monido et Kubera, l’outil hébergé le plus proche pour le suivi du patrimoine, ainsi qu’avec Actual Budget et Ghostfolio :
 
-|                                     | Monido                                                                                                                                                                        | Kubera                                                 | Budget réel                                                         | Ghostfolio                                                               |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Prix et licence                     | Free, MIT                                                                                                                                                                     | 250 $ par an (Essentials), 2 500 $ (Black)             | Free, MIT                                                           | Hébergement libre, AGPLv3 ; forfait cloud payant                         |
-| Auto-hébergé, open source           | ✓                                                                                                                                                                             | ✗ service hébergé                                      | ✓                                                                   | ✓                                                                        |
-| Synchronisation bancaire            | ✗ Par conception : aucune connexion n’est établie avec votre banque ; les soldes de fin de mois sont mis à jour en quelques minutes, les relevés peuvent transiter par Claude | ✓ Plaid, Yodlee, MX, Mastercard                        | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai           | ✗                                                                        |
-| Multidevises                        | ✓                                                                                                                                                                             | ✓                                                      | ✗                                                                   | ✓                                                                        |
-| Par membre de la famille, propriété | ✓ un titulaire par compte, une connexion par personne                                                                                                                         | Partiel : balises de propriété en noir uniquement      | ✗ fichiers de budget partagés                                       | ✗ un portefeuille par utilisateur                                        |
-| Performance des investissements     | Partiel : rendement annuel par compte, pas de cours en temps réel                                                                                                             | ✓ TRI                                                  | ✗                                                                   | ✓ cours en temps réel, indices de référence                              |
-| Prêts et remboursement anticipé     | ✓ échéanciers, paiements anticipés comparés                                                                                                                                   | Partiel : dettes, scénarios « Fast Forward »           | Partiel : soldes                                                    | Partiel : passif                                                         |
-| Immobilier                          | ✓ évaluations, fonds propres                                                                                                                                                  | ✓ évalué par adresse                                   | Partiel : un compte hors budget                                     | Partiel : un actif manuel                                                |
-| Indicateurs de santé financière     | ✓ avec des seuils et des formules                                                                                                                                             | ?                                                      | ✗                                                                   | Partiel : règles de gestion des risques du portefeuille, fonds d'urgence |
-| Assistant IA                        | Facultatif : votre propre Claude                                                                                                                                              | ✓ Claude, ChatGPT, Grok                                | ✗ serveurs MCP communautaires uniquement                            | ✓ MCP, expérimental                                                      |
-| Importation et exportation          | ✓ Exportation au format CSV, importation de l’historique, relevés via Claude                                                                                                  | ✓ importation de fichiers, exportation vers un tableur | ✓ QIF, OFX, QFX, CAMT.053, CSV ; exportation                        | ✓ activités                                                              |
-| Mobile                              | Installable web app (PWA)                                                                                                                                                     | Installable web app (PWA)                              | Application web installable (PWA) ; application iOS en version bêta | Installable web app (PWA)                                                |
+| | Monido | Kubera | Actual Budget | Ghostfolio |
+| --- | --- | --- | --- | --- |
+| Prix et licence | Gratuit, MIT | 250 $ par an (Essentials), 2 500 $ (Black) | Gratuit, MIT | Gratuit en auto-hébergement, AGPLv3 ; offre cloud payante |
+| Auto-hébergé, open source | ✓ | ✗ service hébergé | ✓ | ✓ |
+| Synchronisation bancaire | ✗ par choix : rien ne se connecte à votre banque ; les soldes de fin de mois prennent quelques minutes, les relevés CSV se chargent sur votre appareil, les autres passent par Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
+| Plusieurs devises | ✓ | ✓ | ✗ | ✓ |
+| Par membre de la famille, titulaires | ✓ un titulaire pour chaque compte, une connexion par personne | Partiel : étiquettes de titulaire dans Black uniquement | ✗ fichiers de budget partagés | ✗ un portefeuille par utilisateur |
+| Performance des placements | Partiel : rendement annuel par compte, pas de cours en temps réel | ✓ TRI | ✗ | ✓ cours en temps réel, indices de référence |
+| Crédits et remboursement anticipé | ✓ échéanciers, comparaison des remboursements anticipés | Partiel : dettes, scénarios Fast Forward | Partiel : soldes | Partiel : dettes |
+| Immobilier | ✓ valeur des biens, valeur nette | ✓ estimé d’après l’adresse | Partiel : un compte hors budget | Partiel : un actif saisi à la main |
+| Indicateurs de santé financière | ✓ avec seuils et formules | ✗ tendances (Recap), projections (Fast Forward) | ✗ | Partiel : règles de risque du portefeuille, épargne de précaution |
+| Assistant IA | Facultatif : votre propre Claude | ✓ Claude, ChatGPT, Grok | ✗ serveurs MCP communautaires uniquement | ✓ MCP, expérimental |
+| Import et export | ✓ export CSV, import de l’historique et de relevés CSV, relevés via Claude | ✓ import de fichiers, export vers un tableur | ✓ QIF, OFX, QFX, CAMT.053, CSV ; export | ✓ activités |
+| Mobile | Application web installable (PWA) | Application web installable (PWA) | Application web installable (PWA) ; application iOS en bêta | Application web installable (PWA) |
 
-Fonctionnalités des concurrents en novembre 2026, issues de leurs propres sites web et de leur documentation ; toute correction est la bienvenue sous forme de [ticket](https://github.com/stanislav-petryashov/monido/issues/new/choose).
+Fonctionnalités des concurrents en novembre 2026, issues de leurs propres sites web et de leur documentation ; toute correction est la bienvenue sous forme d’[issue](https://github.com/stanislav-petryashov/monido/issues/new/choose).
 
 ## Fonctionnalités
 
@@ -96,8 +96,7 @@ Vos données restent dans la base SQLite de votre serveur. Le serveur lui-même 
 
 ## État du projet
 
-Monido est un projet récent : son historique public commence en novembre 2026, il n’a qu’un seul responsable de maintenance et fait l’objet de mises à jour fréquentes (voir [Versions](https://github.com/stanislav-petryashov/monido/releases) et le [journal des modifications](CHANGELOG.md)). La majeure partie du code est écrite avec Claude Code ; le responsable de maintenance supervise et revoit les modifications. Aucune modification n’est intégrée tant que tous les contrôles de l’intégration continue (CI) n’ont pas été validés (analyse syntaxique, détection du code mort, suite de tests, compilation et respect des limites de taille), et chaque formule est consignée dans les [règles financières](docs/finance-rules.md) avec des [exemples concrets](docs/use-cases/README.md) que vous pouvez vérifier manuellement. Les mises à jour préservent vos données : la base de données existante est vérifiée à chaque démarrage et n’est jamais modifiée à votre insu ; vous pouvez [télécharger une
-copie](docs/deploy-docker.md#backup-and-restore) avant la mise à jour. Cinq des sept langues disponibles sont des traductions automatiques en attente de révision. Les prochaines étapes sont décrites dans la [feuille de route](https://github.com/stanislav-petryashov/monido/discussions/27).
+Monido est jeune : son historique public commence en novembre 2026, il a un seul mainteneur et publie souvent (voir les [versions](https://github.com/stanislav-petryashov/monido/releases) et le [journal des modifications](CHANGELOG.md)). L’essentiel du code est écrit avec Claude Code ; le mainteneur dirige et relit les modifications. Rien n’est fusionné sans contrôle complet réussi en CI (lint, code mort, tests, build et limites de taille), et chaque formule figure dans les [règles financières](docs/finance-rules.md) avec des [exemples détaillés](docs/use-cases/README.md) à vérifier à la main. Les mises à jour gardent vos données : la base est vérifiée à chaque démarrage, jamais modifiée à votre insu, et vous pouvez [télécharger une copie](docs/deploy-docker.md#backup-and-restore) avant la mise à jour. Cinq des sept langues sont des traductions automatiques non relues. Suite : [feuille de route](https://github.com/stanislav-petryashov/monido/discussions/27).
 
 ## Où l’obtenir
 
@@ -108,15 +107,11 @@ copie](docs/deploy-docker.md#backup-and-restore) avant la mise à jour. Cinq des
 
 ## Langues
 
-L’interface est disponible en anglais, russe, allemand, espagnol, français, portugais du Brésil et chinois simplifié. Les textes en allemand, espagnol, français, portugais et chinois sont des traductions automatiques qui attendent la relecture de locuteurs natifs. Les corrections sont les bienvenues : voir [Traduire](docs/translating.md). Ce README est une traduction du README anglais, qui fait foi en cas de différence.
-
-[![Translation status](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-Les traductions sont gérées sur [Weblate](https://hosted.weblate.org/engage/monido/) : choisissez votre langue, corrigez ou approuvez des chaînes, et les modifications reviennent dans ce dépôt sous forme de pull request.
+L’interface est disponible en anglais, russe, allemand, espagnol, français, portugais du Brésil et chinois simplifié. Les textes en allemand, espagnol, français, portugais et chinois sont des traductions automatiques qu’aucun locuteur natif n’a encore relues. Pour en corriger une, ouvrez une pull request ou une [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) : voir [Traduire](docs/translating.md).
 
 ## Documentation
 
-- [Exemples détaillés](docs/use-cases/README.md) (en anglais, comme toute la documentation) : sept questions de ménage avec des données fictives, les résultats de vérification et les limites.
+- [Exemples détaillés](docs/use-cases/README.md) : sept questions de ménage avec des données fictives, les résultats de vérification et les limites.
 - [Guide de l’utilisateur](docs/user-guide.md) : les pages, la mise à jour mensuelle et les paramètres.
 - [Configuration](docs/configuration.md) : variables d’environnement, modes de connexion et intégrations facultatives.
 - [Déploiement](docs/deploy-docker.md) : Docker, HTTPS derrière un reverse proxy, mises à jour et sauvegardes, la démo publique.
@@ -125,7 +120,7 @@ Les traductions sont gérées sur [Weblate](https://hosted.weblate.org/engage/mo
 - [Règles financières](docs/finance-rules.md) : comment chaque indicateur est calculé et évalué.
 - [Schéma de la base de données](docs/schema.md) : les tables actuelles et les règles de compatibilité.
 - [Système de design](docs/design-system.md) : tokens, composants et règles de l’interface.
-- [Maintenance](docs/maintaining.md) : la première version publique et la publication d’une version.
+- [Maintenance](docs/maintaining.md) : la publication d’une version et les réglages du dépôt.
 
 ## Contribuer
 
