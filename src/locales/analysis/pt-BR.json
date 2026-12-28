@@ -44,8 +44,7 @@
       "all": "Todo o período",
       "earlier": "Mês anterior",
       "later": "Mês seguinte",
-      "notClosed": "{{month}} ainda não está fechado",
-      "hint": "também dá para escolher um mês no gráfico"
+      "notClosed": "{{month}} ainda não está fechado"
     },
     "finding": {
       "expenseUsual": "As despesas estão no nível habitual.",
@@ -90,9 +89,6 @@
       "optional": "Por escolha",
       "unallocated": "Não divididas",
       "split": "Dividir",
-      "accounts_one": "{{count}} conta",
-      "accounts_many": "{{count}} contas",
-      "accounts_other": "{{count}} contas",
       "usual": "normalmente {{usual}}",
       "perMonth": "{{perMonth}}/mês",
       "perMonthUsual": "{{perMonth}}/mês, normalmente {{usual}}",
@@ -157,13 +153,8 @@
       "linesExceed": "Em {{month}}, as categorias somam mais do que os valores do mês, então o gráfico não fecharia.",
       "linesExceedFix": "Corrigir as categorias de {{month}}",
       "empty": "Nada foi recebido durante {{period}}.",
-      "keptMoved": "“Ficou com você” na figura é {{amount}} a mais: esse dinheiro veio das suas contas ou dos seus investimentos e continua sendo seu.",
       "who": "Receita de quem",
-      "finding": "De {{income}} de receitas, {{saved}} ficaram com você e {{spent}} foram gastos.",
-      "why": "Por que não {{net}}?",
-      "whyText": "Receitas menos despesas dá {{net}}. As parcelas de empréstimos contam inteiras como despesas, mas {{paidDown}} delas abateram a sua dívida: esse dinheiro continua sendo seu, então ficou com você, não foi gasto.",
-      "keptTotal": "Ficou com você",
-      "spentTotal": "Gasto"
+      "finding": "De {{income}} de receitas, {{saved}} ficaram com você e {{spent}} foram gastos."
     }
   },
   "capitalChange": {

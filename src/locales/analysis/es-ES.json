@@ -44,8 +44,7 @@
       "all": "Todo",
       "earlier": "Mes anterior",
       "later": "Mes siguiente",
-      "notClosed": "{{month}} aún no está cerrado",
-      "hint": "también puedes elegir un mes en el gráfico"
+      "notClosed": "{{month}} aún no está cerrado"
     },
     "finding": {
       "expenseUsual": "Los gastos son los habituales.",
@@ -90,9 +89,6 @@
       "optional": "Opcionales",
       "unallocated": "Sin repartir",
       "split": "Repartir",
-      "accounts_one": "{{count}} cuenta",
-      "accounts_many": "{{count}} cuentas",
-      "accounts_other": "{{count}} cuentas",
       "usual": "normalmente {{usual}}",
       "perMonth": "{{perMonth}}/mes",
       "perMonthUsual": "{{perMonth}}/mes, normalmente {{usual}}",
@@ -157,13 +153,8 @@
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
       "linesExceedFix": "Corregir las categorías de {{month}}",
       "empty": "No se recibió nada durante {{period}}.",
-      "keptMoved": "«Conservado» es {{amount}} mayor en el gráfico: ese dinero salió de tus cuentas o inversiones y sigue siendo tuyo.",
       "who": "De quién son los ingresos",
-      "finding": "De {{income}} de ingresos has conservado {{saved}} y has gastado {{spent}}.",
-      "why": "¿Por qué no {{net}}?",
-      "whyText": "Los ingresos menos los gastos dan {{net}}. Las cuotas de préstamos cuentan enteras como gastos, pero {{paidDown}} de ellas han reducido tu deuda: ese dinero sigue siendo tuyo, así que está conservado, no gastado.",
-      "keptTotal": "Conservado",
-      "spentTotal": "Gastado"
+      "finding": "De {{income}} de ingresos has conservado {{saved}} y has gastado {{spent}}."
     }
   },
   "capitalChange": {

@@ -23,28 +23,28 @@ const month = (income: number, expense: number, extra: Partial<Exclude<FlowExtra
 const figures = () => Object.fromEntries([...document.querySelectorAll('.cf-flow__columns dl > div')].map(d => [d.querySelector('dt')!.textContent, d.querySelector('dd')!.textContent]))
 
 describe('IncomeFlowCard', () => {
-  it('says what was kept and spent, and lists the parts of both', () => {
+  it('one sentence whose amounts add up to the income, and the parts with their shares of it', () => {
     const card = render()
-    expect(screen.getByText('Out of $175,050 of income you kept $41,945 and spent $133,105.')).toBeInTheDocument()
+    expect(screen.getByText('Out of $175,050 of income you spent $133,105, saved $30,861 and paid down $11,084 of debt.')).toBeInTheDocument()
     expect(figures()).toEqual({
-      Kept: '$41,945', 'Stayed on accounts': '$26,661', 'Paid down debt': '$11,084', Invested: '$4,200',
+      Saved: '$30,861', 'Stayed on accounts': '$26,661', Invested: '$4,200', 'Paid down debt': '$11,084',
       Spent: '$133,105', Mandatory: '$52,890', 'Loan interest': '$25,693', Optional: '$38,600', 'Not split by category, Split': '$15,922',
     })
-    expect(card.querySelector('.cf-flow__braces')).toHaveTextContent('Kept 24%Spent 76%')
+    expect(card.querySelector('.cf-flow__bar')).toHaveAccessibleName('Saved 17.6%, Paid down debt 6.3%, Spent 76%')
     expect(screen.getByRole('link', { name: 'Split' })).toHaveAttribute('href', expect.stringContaining('/cashflow/categories?month=2026-09'))
   })
 
-  it('explains why more was kept than income minus expenses', () => {
-    render()
-    fireEvent.click(screen.getByText('Why not $30,861?'))
-    expect(screen.getByText(/^Income minus expenses is \$30,861\. .*\$11,084 of them paid off your debt/)).toBeVisible()
+  it('no loan: the sentence and the list leave the debt out; no deposits: nothing under Saved', () => {
+    render(month(1000, 400))
+    expect(screen.getByText('Out of $1,000 of income you spent $400 and saved $600.')).toBeInTheDocument()
+    expect(figures()).toEqual({ Saved: '$600', Spent: '$400', 'Not split by category, Split': '$400' })
   })
 
   it('shows one person’s income when chosen, and the family’s again', () => {
     render()
     fireEvent.click(screen.getByRole('button', { name: /Annika/ }))
     expect(screen.queryByText(/^Out of \$175,050/)).toBeNull()
-    expect(screen.getByText(/^Out of \$[\d,]+ of income you kept/)).toBeInTheDocument()
+    expect(screen.getByText(/^Out of \$[\d,]+ of income you spent/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Whole family' }))
     expect(screen.getByText(/^Out of \$175,050/)).toBeInTheDocument()
   })
@@ -54,21 +54,22 @@ describe('IncomeFlowCard', () => {
     expect(screen.queryByRole('button', { name: 'Whole family' })).toBeNull()
   })
 
-  it('an overspent period says how much more was spent, what the loans still paid down, and names the loan opened', () => {
+  it('an overspent period says by how much what was spent and repaid passed the income, and names the loan opened', () => {
     render(month(5000, 10000, { payments: 1000, principal: 300, newLoans: ['Car loan'] }))
-    expect(screen.getByText('You spent $5,000 more than you earned: the difference was taken from your money. The loan payments still paid down $300 of debt.')).toBeInTheDocument()
+    expect(screen.getByText('You spent $9,700 and paid down $300 of debt, together $5,000 more than your income of $5,000: the difference was taken from your money.')).toBeInTheDocument()
     expect(screen.getByText('Loans opened in this period: Car loan.')).toBeInTheDocument()
+    expect(figures()).toEqual({ 'Paid down debt': '$300', Spent: '$9,700', 'Loan interest': '$700', 'Not split by category, Split': '$9,000' })
   })
 
-  it('money moved to investments from the accounts makes Kept larger: a note says by how much', () => {
+  it('money moved to investments from the accounts is told under Saved', () => {
     render(month(10000, 9000, { invested: 1500 }))
-    expect(screen.getByText(/^“Kept” in the picture is \$500 more/)).toBeInTheDocument()
+    expect(figures()).toMatchObject({ Saved: '$1,000', 'Taken from accounts': '$500', Invested: '$1,500' })
   })
 
   it('a masking fmt masks every amount; the shares stay', () => {
     const card = render({ fmt: () => '•••' })
     expect(card).not.toHaveTextContent(/\$\d/)
-    expect(card).toHaveTextContent('Kept 24%')
+    expect(card).toHaveTextContent('17.6%')
   })
 
   it('a month whose categories exceed its amounts is named with the way to fix it; a viewer gets no link', () => {

@@ -40,7 +40,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
       </div>
       <div className="cf-ap">
         <span>{t('cashflowPage.income.active')} <b className="num">{fmt(flows.active)}</b></span>
-        <span>{t('cashflowPage.income.passive')} <b className="num">{flows.income > 0 ? `${fmt(flows.passive)} (${fmtPct((flows.passive / flows.income) * 100)})` : fmt(flows.passive)}</b></span>
+        {flows.passive !== 0 && <span>{t('cashflowPage.income.passive')} <b className="num">{flows.income > 0 ? `${fmt(flows.passive)} (${fmtPct((flows.passive / flows.income) * 100)})` : fmt(flows.passive)}</b></span>}
       </div>
       {flows.income > 0 && <div className="cf-track" role="img" aria-label={t('cashflowPage.income.track')}>
         <i className="cf-kind--mandatory" style={{ width: `${(flows.active / flows.income) * 100}%` }} />

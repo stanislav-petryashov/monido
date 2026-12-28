@@ -4,13 +4,13 @@
       "question": "Will available money cover the coming months?",
       "answer": "Lowest balance in this scenario: {{amount}}",
       "needInputs": "Enter available money, monthly income and expenses to calculate the scenario.",
-      "assumptions": "Monthly scenario from {{month}}, in {{currency}}. Suggested income and expenses use three complete months; known one-off income is excluded. Review all assumptions.",
+      "assumptions": "Monthly scenario from {{month, month}}, in {{currency}}. Suggested income and expenses use three complete months; known one-off income is excluded. Review all assumptions.",
       "settings": "Assumptions and stress scenario",
-      "starting": "Starting funds after goals and committed bills",
+      "starting": "Starting funds",
       "income": "Expected monthly income",
-      "expense": "Monthly expenses, including loan payments",
+      "expense": "Monthly expenses with loans",
       "reserve": "Reserve floor",
-      "goalContribution": "Additional monthly contributions to goals",
+      "goalContribution": "Monthly goal contributions",
       "incomeLossPct": "Income reduction, %",
       "lossMonths": "Months with reduced income",
       "expenseIncreasePct": "Expense increase, %",
@@ -44,8 +44,7 @@
       "all": "All time",
       "earlier": "Month earlier",
       "later": "Month later",
-      "notClosed": "{{month}} is not closed yet",
-      "hint": "a month can also be picked on the chart"
+      "notClosed": "{{month}} is not closed yet"
     },
     "finding": {
       "expenseUsual": "Expenses are as usual.",
@@ -80,7 +79,8 @@
       "selectedMonth": "selected month",
       "selectedPeriod": "selected period",
       "strip": "saved in the month",
-      "column": "{{month}}: income {{income}}, expenses {{expense}}, saved {{net}}"
+      "column": "{{month}}: income {{income}}, expenses {{expense}}, saved {{net}}",
+      "later": "The chart by month appears once you close {{month}}."
     },
     "expenses": {
       "title": "Where the money went",
@@ -89,8 +89,6 @@
       "optional": "By choice",
       "unallocated": "Not split",
       "split": "Split",
-      "accounts_one": "{{count}} account",
-      "accounts_other": "{{count}} accounts",
       "usual": "usually {{usual}}",
       "perMonth": "{{perMonth}}/mo",
       "perMonthUsual": "{{perMonth}}/mo, usually {{usual}}",
@@ -136,8 +134,8 @@
     },
     "flow": {
       "title": "Where the income went",
-      "findingOverspent": "You spent {{amount}} more than you earned: the difference was taken from your money.",
-      "findingOverspentPaid": "You spent {{amount}} more than you earned: the difference was taken from your money. The loan payments still paid down {{paidDown}} of debt.",
+      "findingOverspent": "You spent {{spent}}, which is {{net}} more than your income of {{income}}: the difference was taken from your money.",
+      "findingOverspentPaid": "You spent {{spent}} and paid down {{paidDown}} of debt, together {{net}} more than your income of {{income}}: the difference was taken from your money.",
       "node": {
         "stayed": "Stayed on accounts",
         "paidDown": "Paid down debt",
@@ -145,7 +143,12 @@
         "mandatory": "Mandatory",
         "optional": "Optional",
         "interest": "Loan interest",
-        "notSplit": "Not split by category"
+        "notSplit": "Not split by category",
+        "saved": "Saved",
+        "overspent": "Overspent",
+        "spent": "Spent",
+        "fromAccounts": "Taken from accounts",
+        "fromInvestments": "Withdrawn from investments"
       },
       "newLoans": "Loans opened in this period: {{names}}.",
       "noRate": "Some amounts have no exchange rate, so the picture is not drawn.",
@@ -153,13 +156,9 @@
       "linesExceed": "For {{month}} the categories add up to more than the month's amounts, so the picture would not balance.",
       "linesExceedFix": "Fix the categories of {{month}}",
       "empty": "Nothing came in during {{period}}.",
-      "keptMoved": "“Kept” in the picture is {{amount}} more: that money came from your accounts or investments and is still yours.",
       "who": "Whose income",
-      "finding": "Out of {{income}} of income you kept {{saved}} and spent {{spent}}.",
-      "why": "Why not {{net}}?",
-      "whyText": "Income minus expenses is {{net}}. Loan payments count as expenses in full, but {{paidDown}} of them paid off your debt: that money is still yours, so it is kept, not spent.",
-      "keptTotal": "Kept",
-      "spentTotal": "Spent"
+      "finding": "Out of {{income}} of income you spent {{spent}} and saved {{net}}.",
+      "findingPaid": "Out of {{income}} of income you spent {{spent}}, saved {{net}} and paid down {{paidDown}} of debt."
     }
   },
   "capitalChange": {

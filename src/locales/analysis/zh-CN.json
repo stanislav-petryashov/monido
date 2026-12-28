@@ -44,8 +44,7 @@
       "all": "全部时间",
       "earlier": "上一个月",
       "later": "下一个月",
-      "notClosed": "{{month}}尚未结算",
-      "hint": "也可以在图表上选择月份"
+      "notClosed": "{{month}}尚未结算"
     },
     "finding": {
       "expenseUsual": "支出与平常相当。",
@@ -88,7 +87,6 @@
       "optional": "可选支出",
       "unallocated": "未拆分",
       "split": "拆分",
-      "accounts_other": "{{count}}个账户",
       "usual": "通常{{usual}}",
       "perMonth": "{{perMonth}}/月",
       "perMonthUsual": "{{perMonth}}/月，通常{{usual}}",
@@ -149,13 +147,8 @@
       "linesExceed": "{{month}}各分类的总和超过了当月的金额，因此图表无法平衡。",
       "linesExceedFix": "修正{{month}}的分类",
       "empty": "{{period}}没有进账。",
-      "keptMoved": "图中的“留下”多出{{amount}}：这笔钱来自你的账户或投资，仍然是你的。",
       "who": "谁的收入",
-      "finding": "在{{income}}收入中，你留下了{{saved}}，花掉了{{spent}}。",
-      "why": "为什么不是{{net}}？",
-      "whyText": "收入减去支出是{{net}}。贷款还款全部计入支出，但其中{{paidDown}}偿还了你的债务：这笔钱仍然是你的，所以算作留下，而不是花掉。",
-      "keptTotal": "留下",
-      "spentTotal": "花掉"
+      "finding": "在{{income}}收入中，你留下了{{saved}}，花掉了{{spent}}。"
     }
   },
   "capitalChange": {

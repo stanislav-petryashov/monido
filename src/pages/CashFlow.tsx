@@ -3,7 +3,7 @@ import { IconArrowLeft } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import {
-  cashflowPeriodView, categoriesSince, categorySeries, categorySources, unsplitAccounts, type CategoryRow,
+  cashflowPeriodView, categoriesSince, categorySeries, categorySources, type CategoryRow,
 } from '../domain/cashflowPeriod'
 import { capitalChangeView, type CapitalChangeView } from '../domain/capitalStory'
 import { periodMilestones } from '../domain/milestones'
@@ -33,7 +33,8 @@ import { IncomeFlowCard } from './cashflow/IncomeFlowCard'
 import { usePageState } from './cashflow/period'
 import { PeriodControl } from './cashflow/PeriodControl'
 import { periodLabel } from './cashflow/text'
-import { fmtMonthOf } from '../lib/formatters'
+import { shiftMonth } from '../domain/dates'
+import { fmtMonthName, fmtMonthOf } from '../lib/formatters'
 
 /** 'YYYY-MM' → "April 2026" in the genitive the coverage lines need ("since April 2026") */
 const sinceText = (t: (key: string, params?: Record<string, unknown>) => string, ym: string | null) =>
@@ -134,7 +135,9 @@ export function CashFlow() {
           onKind={kind => setState({ kind, category: null })} onMonth={pick} />
         {view.flows && <FlowKpis flows={view.flows} usual={view.usual} first={view.months[0]} fmt={fmt} />}
         {view.months.length < view.calendarMonths && <p className="note">{t('cashflowPage.kpi.partialMonths', { count: view.months.length, total: view.calendarMonths })}</p>}
-        <BandChart months={view.chart} period={view.months} selected={view.end} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
+        {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}
+        {/* one month makes no line: the first of the history, or the only one */}
+        {view.chart.length > 1 && <BandChart months={view.chart} period={view.months} selected={view.end} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} compact={compact} />}
       </section>
 
       <IncomeFlowCard rows={snapshot.cashflow.rows} extras={snapshot.flowExtras} months={view.months} members={snapshot.members}
@@ -142,7 +145,6 @@ export function CashFlow() {
 
       <div className="cf-grid">
         <ExpensesCard expenses={view.expenses} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(snapshot.spending.months))}
-          accounts={records && view.months.length === 1 ? unsplitAccounts(records.accounts, view.end) : null}
           splitTo={splitTo} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
         {view.flows && <IncomeCard income={view.income} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(snapshot.income.months))}
           people={view.members} members={snapshot.members} splitTo={splitTo} fmt={fmt} />}

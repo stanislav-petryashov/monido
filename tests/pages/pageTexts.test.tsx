@@ -59,7 +59,7 @@ describe('dashboard pages in Russian', () => {
       await waitFor(() => expect(screen.getByText(ru('cashflowPage.expenses.title'))).toBeInTheDocument())
       expect(screen.getByText(ru('cashflowPage.kpi.income'), { selector: '.figure-label' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: ru('cashflowPage.period.quarter') })).toBeInTheDocument()
-      expect(screen.getByText(ru('cashflowPage.chart.strip'))).toBeInTheDocument()
+      expect(screen.getByText(ru('cashflowPage.flow.title'))).toBeInTheDocument()
     })
   })
 

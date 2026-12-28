@@ -44,8 +44,7 @@
       "all": "Gesamter Zeitraum",
       "earlier": "Vorheriger Monat",
       "later": "Nächster Monat",
-      "notClosed": "{{month}} ist noch nicht abgeschlossen",
-      "hint": "ein Monat lässt sich auch im Diagramm wählen"
+      "notClosed": "{{month}} ist noch nicht abgeschlossen"
     },
     "finding": {
       "expenseUsual": "Die Ausgaben sind wie üblich.",
@@ -89,8 +88,6 @@
       "optional": "Freiwillig",
       "unallocated": "Nicht aufgeteilt",
       "split": "Aufteilen",
-      "accounts_one": "{{count}} Konto",
-      "accounts_other": "{{count}} Konten",
       "usual": "üblich {{usual}}",
       "perMonth": "{{perMonth}}/Mon.",
       "perMonthUsual": "{{perMonth}}/Mon., üblich {{usual}}",
@@ -153,13 +150,8 @@
       "linesExceed": "Für {{month}} ergeben die Kategorien zusammen mehr als die Beträge des Monats, deshalb ginge das Diagramm nicht auf.",
       "linesExceedFix": "Kategorien von {{month}} korrigieren",
       "empty": "In {{period}} ist nichts eingegangen.",
-      "keptMoved": "„Behalten“ ist im Bild um {{amount}} höher: Dieses Geld kam von Ihren Konten oder aus Ihren Anlagen und gehört weiter Ihnen.",
       "who": "Wessen Einnahmen",
-      "finding": "Von {{income}} Einnahmen haben Sie {{saved}} behalten und {{spent}} ausgegeben.",
-      "why": "Warum nicht {{net}}?",
-      "whyText": "Einnahmen minus Ausgaben ergeben {{net}}. Kreditraten zählen ganz zu den Ausgaben, aber {{paidDown}} davon haben Ihre Schulden getilgt: Dieses Geld gehört weiter Ihnen, also ist es behalten, nicht ausgegeben.",
-      "keptTotal": "Behalten",
-      "spentTotal": "Ausgegeben"
+      "finding": "Von {{income}} Einnahmen haben Sie {{saved}} behalten und {{spent}} ausgegeben."
     }
   },
   "capitalChange": {

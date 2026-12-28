@@ -1,7 +1,8 @@
+import { CategoriesLead } from '../../../src/modules/cashflow/CategoriesLead'
 import { fireEvent, screen, within } from '@testing-library/react'
 import { CashFlow } from '../../../src/pages/CashFlow'
 import { OverviewNetCard } from '../../../src/modules/cashflow/OverviewNetCard'
-import { CashflowFinding, CategoriesLead, SplitAction } from '../../../src/pages/cashflow/TitleParts'
+import { CashflowFinding, SplitAction } from '../../../src/pages/cashflow/TitleParts'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import type { FinanceSnapshot } from '../../../src/domain/types'
 import { demoFamilyData } from '../../helpers/demoFamily'
@@ -17,6 +18,7 @@ afterEach(() => { resetAuth(); window.history.replaceState({}, '', '/') })
 
 const kpis = () => [...document.querySelectorAll('.kpis--facts .kpi')].map(k => k.textContent)
 const hit = (month: string) => document.querySelector<SVGRectElement>(`.cfband__hit[aria-label^="${month}"]`) ?? (() => { throw new Error(`no column ${month}`) })()
+const since = (month: string): FinanceSnapshot => ({ ...snapshot, cashflow: { ...snapshot.cashflow, rows: snapshot.cashflow.rows.filter(r => r.month >= month) } })
 const allSplit = (s: FinanceSnapshot): FinanceSnapshot => {
   const split = (m: FinanceSnapshot['spending']['months'][number]) => ({ ...m, unallocatedBase: 0 })
   return { ...s, spending: { ...s.spending, months: s.spending.months.map(split) }, income: { months: s.income.months.map(split) } }
@@ -80,6 +82,30 @@ describe('the KPIs and the period', () => {
     expect(kpis()[0]).toMatch(/^Came in\$14,090/)
     fireEvent.click(screen.getByRole('button', { name: '3 months' }))
     expect(screen.getByText('April–June 2026')).toBeInTheDocument()
+  })
+
+  it('one closed month: its figures and when the chart appears, no chart and no steps', () => {
+    renderWithSnapshot(<CashFlow />, since('2026-09'))
+    expect(kpis()).toHaveLength(4)
+    expect(document.querySelector('.cfband')).toBeNull()
+    expect(screen.getByText('The chart by month appears once you close October.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Month earlier' })).toBeNull()
+  })
+
+  it('the first month of a longer history has no chart of one point, and the steps lead on', () => {
+    window.history.replaceState({}, '', `/cashflow?m=${snapshot.cashflow.rows.map(r => r.month).sort()[0]}`)
+    renderWithSnapshot(<CashFlow />, snapshot)
+    expect(document.querySelector('.cfband')).toBeNull()
+    expect(screen.queryByText(/^The chart by month appears/)).toBeNull()
+    expect(screen.getByRole('button', { name: 'Month later' })).toBeEnabled()
+  })
+
+  it('the key names overspending only while a month of the chart overspent', () => {
+    const { unmount } = renderWithSnapshot(<CashFlow />, snapshot)
+    expect(document.querySelector('.cfband__key')).toHaveTextContent('overspent')
+    unmount()
+    renderWithSnapshot(<CashFlow />, since('2026-08'))
+    expect(document.querySelector('.cfband__key')).not.toHaveTextContent('overspent')
   })
 
   it('a month with a row without a rate is a gap: no bar, no line through it, dashes in its name; the page still opens', () => {
@@ -183,6 +209,6 @@ describe('where the income went', () => {
     renderWithSnapshot(<CashFlow />, snapshot)
     const card = screen.getByRole('region', { name: 'Where the income went' })
     expect(card.previousElementSibling).toHaveAccessibleName('Income and expenses')
-    expect(within(card).getByText(/^Out of \$175,050 of income you kept \$41,945/)).toBeInTheDocument()
+    expect(within(card).getByText(/^Out of \$175,050 of income you spent \$133,105/)).toBeInTheDocument()
   })
 })
