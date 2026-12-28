@@ -821,7 +821,6 @@
       "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "periodLabel": "期间",
-      "periodUnavailable": "本期间开始时没有余额",
       "period": {
         "month": "月",
         "quarter": "季度",

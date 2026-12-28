@@ -1,4 +1,3 @@
-import { ASSET_PERIODS } from '../domain/types'
 import { Loading } from '../components/ui/Loading'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -91,18 +90,16 @@ export function Assets() {
   return (
     <div>
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital'])} />
-      <div className="assets-period">
-        <span className="control-caption" aria-hidden="true">{t('pages.assets.periodLabel')}</span>
-        <SegmentedPills overflow="scroll"
-          ariaLabel={t('pages.assets.periodGroup')}
-          items={ASSET_PERIODS}
-          active={changes ? period : null}
-          onSelect={setPeriod}
-          label={p => t(`pages.assets.period.${p}`)}
-          disabledReason={p => (periods.includes(p) ? undefined : t('pages.assets.periodUnavailable'))}
-        />
-        {changes && <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>}
-      </div>
+      {/* a period without balances at its start has nothing to compare with: it is not offered */}
+      {changes ? (
+        <div className="assets-period">
+          {periods.length > 1 && <>
+            <span className="control-caption" aria-hidden="true">{t('pages.assets.periodLabel')}</span>
+            <SegmentedPills overflow="scroll" ariaLabel={t('pages.assets.periodGroup')} items={periods} active={period} onSelect={setPeriod} label={p => t(`pages.assets.period.${p}`)} />
+          </>}
+          <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>
+        </div>
+      ) : capital && snapshot.history.length < 2 && <div className="assets-period"><p className="note">{t('pages.assets.firstMonth')}</p></div>}
       <section className="card card--p assets-top" aria-label={t('metrics.assets.title')}>
         <div>
           <div className="figure-label">{`${t('metrics.assets.title')}${monthSuffix}`}</div>

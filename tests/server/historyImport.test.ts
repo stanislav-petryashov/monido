@@ -9,7 +9,7 @@ const actor: Actor = { name: 'owner@example.com', source: 'admin', rights: { edi
 const NOW = new Date('2031-08-10T09:00:00Z')
 const all = (db: TestDb, sql: string) => db.sqlite.prepare(sql).all().map(r => ({ ...(r as Record<string, unknown>) }))
 const bank = { name: 'Quillmark Bank', member: 'Robin', class: 'bank', currency: 'RUB' }
-const broker = { name: 'Quillmark Broker', member: '', class: 'broker', currency: 'RUB' }
+const broker = { name: 'Quillmark Broker', member: 'Robin', class: 'broker', currency: 'RUB' }
 /** Feb–Apr 2031 before the migrated May: the bank continues into May, the broker ends in March */
 const body = {
   accounts: [bank, broker],

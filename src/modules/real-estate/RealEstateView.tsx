@@ -65,9 +65,6 @@ const WRITES = [tableQuery('real_estate').queryKey]
 /** The amount fields of a property row: AmountInput in the forms, read by parseAmount before they are written */
 const AMOUNTS = ['purchase_price', 'value']
 
-/** The property form with its owner: none picked ('') is saved as no owner (NULL). */
-const withOwner = (data: Fields) => ({ ...data, member: data['member'] || null })
-
 const toValuation = (v: ValuationRow): Valuation => ({ year: Number(v.valuation_year), value: Number(v.value), currency: v.currency })
 
 /**
@@ -175,7 +172,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
     // the first valuation is in the purchase currency
     if (draft['purchase_currency']) draft['currency'] = draft['purchase_currency']
     if (!readableForm(draft)) return false
-    const saved = await write(() => apiSend('/api/admin/real_estate', 'POST', withOwner(readAmounts(draft, AMOUNTS))), [t('modules.real_estate.added'), newProperty['name'] || undefined], t('data.common.saveFailed'))
+    const saved = await write(() => apiSend('/api/admin/real_estate', 'POST', readAmounts(draft, AMOUNTS)), [t('modules.real_estate.added'), newProperty['name'] || undefined], t('data.common.saveFailed'))
     if (!saved) return false
     setAddingProperty(false)
     setSelectedName(draft['name'] ?? null)
@@ -195,11 +192,11 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
     const draft = { ...editPropertyData }
     if (purchaseCurrency(draft)) draft['purchase_currency'] = purchaseCurrency(draft)
     const price = parseAmount(draft['purchase_price'] ?? '').value
-    // the form says the price is required
-    if (price === null) { focusInvalid(); return }
+    // the form says the price and the owner are required
+    if (price === null || !draft['member']) { focusInvalid(); return }
     const body: PropertyUpdateRequest = {
       name: capturedName,
-      values: { name: newName, purchase_date: draft['purchase_date'] ?? '', purchase_price: price, purchase_currency: draft['purchase_currency'] ?? '', member: draft['member'] || null },
+      values: { name: newName, purchase_date: draft['purchase_date'] ?? '', purchase_price: price, purchase_currency: draft['purchase_currency'] ?? '', member: draft['member'] },
       expected: { purchase_date: opened.purchase_date, purchase_price: opened.purchase_price, purchase_currency: opened.purchase_currency, member: opened.member || null },
     }
     const saved = await write(() => apiSend('/api/real-estate/update', 'POST', body), [t('modules.real_estate.saved'), newName], t('data.common.saveFailed'))
@@ -330,7 +327,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
         <PageAction>
           <button className="btn btn--primary" disabled={!referencesReady} onClick={() => void discard(() => {
             cancelEditors()
-            const data = { valuation_year: String(currentYear) }
+            const data = { valuation_year: String(currentYear), ...(members.length === 1 && { member: members[0] }) }
             setNewPropertyBaseline(data)
             setNewProperty(data)
             setAddingProperty(true)

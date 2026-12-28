@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Every new account, property and loan needs an owner, also in the import of history. One recorded without an owner earlier keeps working and asks for it when edited.
+- The switches of periods and views look the same on every page.
+- Assets offers only the periods it can compare, and says what to do while there is one closed month. Before, the period buttons were there but could not be pressed.
 - The menu shows which area you are in: its pages open right under its tile, and the tile and its pages share one light violet panel. Before, the tile lost its colour on such pages.
 - A new family gets the standard categories by itself when the first setup is finished or skipped, also after "Delete all family data". The last setup step no longer has a button for it.
 - Eighteen more standard categories. Expenses: phone and internet, car, pets, taxes and fines, subscriptions, clothes and shoes, electronics, home and repairs, beauty, sport, education, gifts, charity, bank fees. Income: side job, tax refund, cashback, other income. An existing family adds them with "Add standard categories".

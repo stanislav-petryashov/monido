@@ -126,15 +126,16 @@ export function accountsFor(
 export interface AccountInfo { name: string; member: string; currency: string; class: AccountClass }
 
 /** Why an account cannot be added to a draft */
-export type NewAccountProblem = 'nameRequired' | 'currencyRequired' | 'duplicate'
+export type NewAccountProblem = 'nameRequired' | 'memberRequired' | 'currencyRequired' | 'duplicate'
 
 /**
  * An account added to a draft (Close month, the setup's accounts step): the trimmed name, no amounts yet, `added`; or why
- * not: no name, no currency, or the same name and member already among `rows` (accountKey).
+ * not: no name, no owner, no currency, or the same name and member already among `rows` (accountKey).
  */
 export function newDraftAccount(values: AccountInfo, rows: DraftRow[]): { row: DraftRow } | { problem: NewAccountProblem } {
   const name = values.name.trim()
   if (!name) return { problem: 'nameRequired' }
+  if (!values.member) return { problem: 'memberRequired' }
   if (!values.currency) return { problem: 'currencyRequired' }
   const key = accountKey(name, values.member)
   if (rows.some(r => accountKey(r.name, r.member) === key)) return { problem: 'duplicate' }

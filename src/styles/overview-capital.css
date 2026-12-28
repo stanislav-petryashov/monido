@@ -1,6 +1,5 @@
 .overview-capital__filters { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); margin: var(--sp-15) 0 var(--sp-2); }
 .overview-capital__filters .acc-who { margin: 0; }
-.overview-capital__filters .capital-history__switch { flex-wrap: wrap; }
 .overview-capital__columns { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.32fr); gap: var(--sp-2); }
 .overview-capital__columns > .card { min-width: 0; padding: clamp(var(--sp-2),2vw,var(--sp-3)); }
 .overview-capital__balance { font-variant-numeric: tabular-nums; }

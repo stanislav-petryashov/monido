@@ -5,7 +5,7 @@ const TODAY = new Date('2031-05-15T12:00:00Z')
 const ctxOf = (over: Partial<HistoryContext> = {}): HistoryContext =>
   ({ closedMonths: [], accounts: [], currencies: ['USD', 'EUR'], members: ['Robin', 'Noa'], today: TODAY, ...over })
 const bank = { name: 'Lumiora Bank', member: 'Robin', class: 'bank' as const, currency: 'USD' }
-const broker = { name: 'Brisaluna Broker', member: '', class: 'broker' as const, currency: 'EUR' }
+const broker = { name: 'Brisaluna Broker', member: 'Noa', class: 'broker' as const, currency: 'EUR' }
 const sheet = (rows: [string, ...(number | null)[]][], accounts = [bank, broker]): HistoryInput =>
   ({ accounts, months: rows.map(([month, ...values]) => ({ month, values })) })
 const codes = (input: HistoryInput, ctx = ctxOf()) => planHistoryImport(input, ctx).problems.map(p => p.code)
@@ -19,8 +19,8 @@ describe('planHistoryImport', () => {
     expect(plan.balances).toEqual([
       { date: '2031-01-31', class: 'bank', name: 'Lumiora Bank', value: 100, currency: 'USD', member: 'Robin' },
       { date: '2031-02-28', class: 'bank', name: 'Lumiora Bank', value: 200, currency: 'USD', member: 'Robin' },
-      { date: '2031-01-31', class: 'broker', name: 'Brisaluna Broker', value: 10, currency: 'EUR', member: null },
-      { date: '2031-02-28', class: 'broker', name: 'Brisaluna Broker', value: 20, currency: 'EUR', member: null },
+      { date: '2031-01-31', class: 'broker', name: 'Brisaluna Broker', value: 10, currency: 'EUR', member: 'Noa' },
+      { date: '2031-02-28', class: 'broker', name: 'Brisaluna Broker', value: 20, currency: 'EUR', member: 'Noa' },
     ])
     // nothing closed after it: open accounts stay open, the wizard asks for them next
     expect(plan.closures).toEqual([])
@@ -44,7 +44,7 @@ describe('planHistoryImport', () => {
     expect(plan.problems).toEqual([])
     expect(plan.newAccounts).toBe(1)
     // the broker is not in the history after the import: closed at its last balance, or March would be partial
-    expect(plan.closures).toEqual([{ name: 'Brisaluna Broker', member: '', closedMonth: '2031-02' }])
+    expect(plan.closures).toEqual([{ name: 'Brisaluna Broker', member: 'Noa', closedMonth: '2031-02' }])
     // the bank continues into March: a blank at the end would leave February partial
     expect(planHistoryImport(sheet([['2031-01', 100, 10], ['2031-02', null, 20]]), ctx).problems)
       .toEqual([{ code: 'blank_inside', params: { name: 'Lumiora Bank', month: '2031-02' } }])
@@ -68,6 +68,9 @@ describe('planHistoryImport', () => {
     expect(codes(sheet([['2031-01', 1, 1]], [bank, { ...bank }]))).toEqual(['duplicate_account'])
     expect(codes(sheet([['2031-01', 1, 1]], [bank, { ...broker, currency: 'GBP' }]))).toEqual(['unknown_currency'])
     expect(codes(sheet([['2031-01', 1, 1]], [bank, { ...broker, member: 'Ash' }]))).toEqual(['unknown_member'])
+    expect(codes(sheet([['2031-01', 1, 1]], [bank, { ...broker, member: '' }]))).toEqual(['owner_required'])
+    // recorded without an owner before one was required: still continued
+    expect(codes(sheet([['2031-01', 1, 1]], [bank, { ...broker, member: '' }]), ctxOf({ accounts: [{ ...broker, member: '' }] }))).toEqual([])
     expect(codes(sheet([['2031-01', 1, 1]]), ctxOf({ accounts: [{ ...bank, currency: 'EUR' }] }))).toEqual(['account_mismatch'])
   })
 

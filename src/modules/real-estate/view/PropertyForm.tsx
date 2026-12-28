@@ -45,7 +45,7 @@ export function PropertyForm({ data, setData, currency, currencies, members, cou
             unitSelect={<CurrencyUnit label={t('modules.real_estate.field.purchase_currency')} value={currency} currencies={currencies} onChange={set('purchase_currency')} />}
             errorLine submitted={submitted} invalid={submitted && parseAmount(data['purchase_price'] ?? '').value === null} invalidMessage={data['purchase_price'] ? t('data.common.notNumber') : t('modules.real_estate.priceRequired')} />
         </Field>
-        <div className="re-form__wide"><OwnerField value={data['member'] ?? ''} members={members} onChange={set('member')} /></div>
+        <div className="re-form__wide"><OwnerField value={data['member'] ?? ''} members={members} submitted={submitted} onChange={set('member')} /></div>
       </fieldset>
       <div className="form-actions">
         <span className="note note--help">{t('modules.real_estate.changesAll', { count })}</span>

@@ -94,7 +94,7 @@ describe('createSandboxPool', () => {
     const { app } = sandbox(pool.open('v1', '10.0.0.1', 'en-US'))
     const balance = (name: string, date = '2026-09-30') => app.fetch(new Request('http://localhost/api/admin/assets', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date, class: 'bank', name, value: 100, currency: 'USD', member: null }),
+      body: JSON.stringify({ date, class: 'bank', name, value: 100, currency: 'USD', member: 'Robin' }),
     }))
     for (let i = 1; i <= 10; i++) expect((await balance(`Extra ${i}`)).status).toBe(200)
     const refused = await balance('Extra 11')

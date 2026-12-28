@@ -445,6 +445,7 @@ describe('newDraftAccount', () => {
   it('names the problem: no name, no currency, the same name and member', () => {
     const rows = 'row' in existing ? [existing.row] : []
     expect(newDraftAccount({ ...values, name: '  ' }, [])).toEqual({ problem: 'nameRequired' })
+    expect(newDraftAccount({ ...values, member: '' }, [])).toEqual({ problem: 'memberRequired' })
     expect(newDraftAccount({ ...values, currency: '' }, [])).toEqual({ problem: 'currencyRequired' })
     expect(newDraftAccount(values, rows)).toEqual({ problem: 'duplicate' })
     expect('row' in newDraftAccount({ ...values, member: 'Noa' }, rows)).toBe(true)

@@ -837,7 +837,6 @@
       "findingFx": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "findingLossOnlyFx": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "periodLabel": "Zeitraum",
-      "periodUnavailable": "Keine Salden zu Beginn dieses Zeitraums",
       "period": {
         "month": "Monat",
         "quarter": "Quartal",

@@ -60,6 +60,7 @@ interface DraftSave {
 
 const PROBLEM_TEXT: Record<NewAccountProblem, string> = {
   nameRequired: 'data.close.nameRequired',
+  memberRequired: 'data.accounts.memberRequired',
   currencyRequired: 'data.close.currencyRequired',
   duplicate: 'data.close.duplicate',
 }

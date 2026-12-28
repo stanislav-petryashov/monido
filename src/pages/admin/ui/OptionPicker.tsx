@@ -26,6 +26,7 @@ export function OptionPicker<T extends string>({ options, value, onChange, disab
   if (!isOptionGroup(options.length)) {
     return (
       <Select {...aria} disabled={disabled} value={value} onChange={e => onChange(e.target.value as T)}>
+        {!options.some(o => o.value === value) && <option value={value} hidden />}
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </Select>
     )

@@ -37,10 +37,9 @@ export function SwitchSample({ disabled = false }: { disabled?: boolean }) {
 }
 
 const PERIODS = ['month', 'quarter', 'year', 'all'] as const
-export function PillsSample({ withDisabled = false, appearance }: { withDisabled?: boolean; appearance?: 'history' }) {
+export function PillsSample() {
   const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
-  return <SegmentedPills appearance={appearance} items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period"
-    disabledReason={withDisabled ? p => (p === 'all' ? 'No history yet' : undefined) : undefined} />
+  return <SegmentedPills items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" />
 }
 
 export function OwnerPillsSample() {
