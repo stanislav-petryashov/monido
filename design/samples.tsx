@@ -157,7 +157,8 @@ export function NavigationSample() {
     const from = opener.current
     opener.current = null
     if (!from || from.path !== path) return
-    from.button.focus()
+    const target = from.button.isConnected ? from.button : document.getElementById('page-title')
+    target?.focus()
   }, [open, path])
   const openFrom = (button: HTMLButtonElement) => { opener.current = { button, path }; setOpen(true) }
   const routes = routesFor({ demo: false })

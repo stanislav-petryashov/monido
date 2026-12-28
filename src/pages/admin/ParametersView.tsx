@@ -42,12 +42,12 @@ function GeneralParameters() {
   const canEdit = useCan('edit')
   const rates = useAdminRows('fx_manual_rates')
   const params = parameters.rows
-  const snapshot = useSnapshot().data
+  const snapshot = useSnapshot()
   const currencies = [...currencyRows.rows].sort((a, b) => a.code.localeCompare(b.code))
 
   return (
     <div className="general-settings">
-      <AdminReadNotice queries={[settings, parameters.query, currencyRows.query, rates.query]} />
+      <AdminReadNotice queries={[settings, parameters.query, currencyRows.query, rates.query, snapshot]} />
       <ViewOnlyNote right="edit" />
       {(settings.isPending || parameters.query.isPending || currencyRows.query.isPending) && <Loading className="empty" />}
       {currencyRows.query.data !== undefined && settings.data !== undefined && <FamilySettings currencies={currencies.map(c => c.code)}>
@@ -58,7 +58,7 @@ function GeneralParameters() {
       {settings.data && <TrackFlowsSetting on={settings.data.trackFlows} />}
       {parameters.query.data !== undefined && currencyRows.query.data !== undefined && settings.data !== undefined && (
         <SettingsSection title={t('data.general.figuresTitle')}>
-          <InflationSettings parameters={params} currencies={currencies} familyCurrency={familyCurrency} official={snapshot?.inflation} readOnly={!canEdit} />
+          <InflationSettings parameters={params} currencies={currencies} familyCurrency={familyCurrency} official={snapshot.data?.inflation} readOnly={!canEdit} />
           <ExpectedReturnSettings parameters={params} readOnly={!canEdit} />
         </SettingsSection>
       )}

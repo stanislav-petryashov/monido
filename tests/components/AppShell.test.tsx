@@ -162,6 +162,7 @@ describe('AppShell', () => {
       expect(container.querySelector('.shell__main')).toHaveAttribute('inert')
       act(() => { media.matches = false; media.listeners.forEach(l => l({ matches: false })) })
       expect(container.querySelector('.shell__main')).not.toHaveAttribute('inert')
+      expect(screen.getByRole('heading', { level: 1, name: title('/') })).toHaveFocus()
     })
 
     it('has no bottom bar on a wide screen', async () => {

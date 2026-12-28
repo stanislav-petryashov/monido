@@ -16,6 +16,7 @@ const FETCH_TIMEOUT_MS = 3000
 const FAILURE_BACKOFF_MS = 60 * 60_000
 /** A country that stopped publishing: a figure older than this says nothing about prices now. */
 const MAX_AGE_YEARS = 3
+const tooOld = (year: number, now: Date) => year < now.getUTCFullYear() - MAX_AGE_YEARS
 
 let failedAt = -Infinity
 /** @public Test seam: forgets the last failure. */
@@ -28,11 +29,11 @@ const urlOf = (currency: string) =>
   `https://api.worldbank.org/v2/country/${encodeURIComponent(countryOf(currency))}/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1`
 
 /** `[page, rows]`; a country the source does not know or has no figure for comes without rows. */
-function parseFigure(body: unknown, thisYear: number): OfficialInflation | null {
+function parseFigure(body: unknown, now: Date): OfficialInflation | null {
   if (!Array.isArray(body)) throw new Error('unexpected answer')
   const row = (Array.isArray(body[1]) ? body[1][0] : null) as { date?: unknown; value?: unknown } | null | undefined
   const year = Number(row?.date)
-  if (typeof row?.value !== 'number' || !Number.isFinite(row.value) || !Number.isInteger(year) || year < thisYear - MAX_AGE_YEARS) return null
+  if (typeof row?.value !== 'number' || !Number.isFinite(row.value) || !Number.isInteger(year) || tooOld(year, now)) return null
   return { ratePct: Math.round(row.value * 10) / 10, year }
 }
 
@@ -42,18 +43,19 @@ export async function officialInflation(db: Database, currency: string, now: Dat
   const row = text === undefined ? null : JSON.parse(text) as Stored
   const stored = row?.currency === currency ? row : null
   const today = isoDate(now)
+  const kept = stored?.figure && !tooOld(stored.figure.year, now) ? stored.figure : null
   const fresh = stored !== null && now.getTime() - Date.parse(stored.checked) < REFRESH_DAYS * 86_400_000
-  if (fresh || !fetchImpl || Date.now() - failedAt < FAILURE_BACKOFF_MS) return stored?.figure ?? null
+  if (fresh || !fetchImpl || Date.now() - failedAt < FAILURE_BACKOFF_MS) return kept
   try {
     const res = await fetchImpl(urlOf(currency), { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const figure = parseFigure(await res.json(), now.getUTCFullYear())
+    const figure = parseFigure(await res.json(), now)
     await db.prepare('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value')
       .bind(KEY, JSON.stringify({ currency, checked: today, figure } satisfies Stored)).run()
     return figure
   } catch (error) {
     failedAt = Date.now()
     logEvent('ERROR', 'monido.inflation.download_failed', 'Inflation download failed', { 'error.type': errorType(error) })
-    return stored?.figure ?? null
+    return kept
   }
 }

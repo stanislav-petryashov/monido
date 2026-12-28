@@ -75,7 +75,9 @@ export function AppShell() {
     drawerOpener.current = null
     // a link in the menu: the new page takes the focus, so that it is announced
     if (!opener || opener.path !== path) return
-    opener.button.focus()
+    // the bottom bar is gone if the window grew while the menu was open
+    const target = opener.button.isConnected ? opener.button : document.getElementById('page-title')
+    target?.focus()
   }, [drawerOpen, path])
 
   if (!route) return null

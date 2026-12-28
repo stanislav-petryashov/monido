@@ -35,6 +35,12 @@ describe('officialInflation', () => {
     expect(await officialInflation(createTestDb(), 'RUB', NOW, source(5, '2016'))).toBeNull()
   })
 
+  it('drops a stored figure once it is too old', async () => {
+    const db = createTestDb()
+    expect(await officialInflation(db, 'RUB', NOW, source(5, '2023'))).toEqual({ ratePct: 5, year: 2023 })
+    expect(await officialInflation(db, 'RUB', later(5), null)).toBeNull()
+  })
+
   it('keeps the stored figure through an outage and does not ask again at once', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const db = createTestDb()
