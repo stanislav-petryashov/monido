@@ -48,10 +48,6 @@
       "hint": "un mois peut aussi être choisi sur le graphique"
     },
     "finding": {
-      "saved": "{{period}} : {{net}} épargnés, {{rate}} des revenus.",
-      "savedUsual": "{{period}} : {{net}} épargnés, {{rate}} des revenus (d’habitude {{usualRate}}).",
-      "overspent": "{{period}} : les dépenses ont dépassé les revenus de {{net}}.",
-      "overspentUsual": "{{period}} : les dépenses ont dépassé les revenus de {{net}} ; d’habitude, {{usualRate}} des revenus sont épargnés.",
       "expenseUsual": "Dépenses comme d’habitude.",
       "expenseBelow": "Dépenses inférieures de {{amount}} à un mois habituel.",
       "expenseBelowPerMonth": "Dépenses inférieures de {{amount}} par mois à un mois habituel.",
@@ -135,17 +131,12 @@
     },
     "categories": {
       "lead": "Répartissez par catégorie les revenus et les dépenses de chaque compte.",
-      "partial": "{{month}} n’est pas entièrement réparti : {{expense}} de dépenses et {{income}} de revenus sans catégorie.",
       "unknown": "{{month}} : une ligne n’a pas de taux de change, le reste à répartir ne peut donc pas être compté."
     },
     "flow": {
       "title": "Où sont passés les revenus",
-      "finding": "Sur {{income}} gagnés, vous avez épargné {{saved}} ({{share}}) : {{stayed}} sont restés sur les comptes, {{paidDown}} ont remboursé des crédits, {{invested}} ont été investis.",
-      "findingInflows": "Sur les {{total}} entrés, dont {{income}} gagnés, vous avez épargné {{saved}} ({{share}}) : {{stayed}} sont restés sur les comptes, {{paidDown}} ont remboursé des crédits, {{invested}} ont été investis.",
       "findingOverspent": "Vous avez dépensé {{amount}} de plus que ce que vous avez gagné : la différence a été prélevée sur votre argent.",
       "findingOverspentPaid": "Vous avez dépensé {{amount}} de plus que ce que vous avez gagné : la différence a été prélevée sur votre argent. Les mensualités de crédit ont tout de même remboursé {{paidDown}} de dette.",
-      "whyNot": "Pourquoi pas {{net}} ?",
-      "whyNotText": "Les revenus moins les dépenses font {{net}}. Ces dépenses comprennent {{paidDown}} de capital de crédit : le rembourser a réduit la dette, cet argent compte donc comme épargné.",
       "node": {
         "notSplitSource": "Non réparti par source",
         "takenFromAccounts": "Prélevé sur les comptes",
@@ -189,7 +180,6 @@
       "newLoans": "Crédits souscrits au cours de cette période : {{names}}.",
       "openHistory": "Ouvrir l’historique",
       "openHistoryOf": "Ouvrir l'historique de {{name}}",
-      "split": "Répartir par catégorie",
       "noRate": "Certains montants ne disposent pas de taux de change, le graphique n’est donc pas affiché.",
       "negativeIncome": "Certains revenus de cette période sont négatifs, le graphique n’est donc pas affiché.",
       "linesExceed": "Pour {{month}}, le total des catégories dépasse les montants du mois : le graphique ne serait pas équilibré.",
@@ -274,7 +264,6 @@
       "fx": "Taux de change",
       "fxSub": "{{currency}} {{from}} → {{to}}",
       "property": "Réévaluation immobilière",
-      "propertySub": "évaluation inchangée",
       "moves": "Transactions au sein du patrimoine net",
       "movesSub": "achats, nouveaux emprunts, remboursements anticipés : la valeur nette reste inchangée",
       "unexplained": "Non expliqué",
@@ -310,25 +299,18 @@
       "month": "Mois",
       "netWorth": "Patrimoine net",
       "added": "Vous avez ajouté",
-      "difference": "Différence",
       "netEnd": "Patrimoine net {{amount}}",
       "addedEnd": "Vous avez ajouté {{amount}}",
-      "differenceEnd": "Différence {{amount}}",
       "largest": "Différence la plus importante : {{amount}}, {{month}}",
-      "column": "{{month}} : patrimoine net {{netWorth}}, vous avez ajouté {{added}}, différence {{difference}}",
       "columnGap": "{{month}} : ne peut pas être divisé",
       "grew": "La valeur nette a évolué de",
       "alone": "{{month}} seul",
       "show": "Afficher {{month}}dans le pont",
       "previous": "Mois précédent",
       "next": "Le mois prochain",
-      "netEndWithout": "Patrimoine net {{amount}} sans {{months}}",
-      "differenceSub": "marchés, taux et éléments non expliqués"
+      "netEndWithout": "Patrimoine net {{amount}} sans {{months}}"
     },
     "takeaway": {
-      "onlyYou": "La valeur nette n’a augmenté que du montant que vous avez ajouté : les marchés et les taux ne l’ont jamais fait dépasser ce montant.",
-      "marketsHelped": "Les marchés et les taux ont permis de maintenir la valeur nette au-dessus de ce que vous aviez ajouté tout au long du processus.",
-      "marketsTookMore": "Les marchés et les taux l’ont maintenue au-dessus de ce que vous aviez ajouté jusqu’à {{until}} ; à la fin, ils ont pris plus qu’ils n’ont donné.",
       "balancesOnly": "Seul le patrimoine net est représenté : ce que vous avez ajouté s’affiche dès que vous suivez vos revenus et vos dépenses."
     },
     "milestones": {

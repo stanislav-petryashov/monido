@@ -929,7 +929,6 @@
         },
         "categories": {
           "title": "Categorías",
-          "text": "Las categorías explican los ingresos y gastos sin cambiar los totales de las cuentas. Los gastos obligatorios medios se usan en los cálculos financieros.",
           "empty": "Aún no hay categorías. Añade las tuyas o las estándar.",
           "kind": "Tipo",
           "kindHint": "Obligatorios: vivienda, comida, seguros y similares. Opcionales: todo lo que puede esperar.",
@@ -1025,8 +1024,7 @@
       "subtitle_other": "{{count}} inmuebles, {{total}} a {{month}}, {{share}} de los activos"
     },
     "goals": {
-      "title": "Objetivos",
-      "todoShort": "A los objetivos les faltan {{gap}} al mes"
+      "title": "Objetivos"
     },
     "health": {
       "route": "Salud financiera",

@@ -2,9 +2,10 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { shiftMonth } from '../../domain/dates'
-import { fmtCurrencyCents, fmtDate, fmtMonth, fmtMonthYear, fmtNum } from '../../lib/formatters'
+import { fmtDate, fmtMonth, fmtNum } from '../../lib/formatters'
 import { returnPct } from './text'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
+import { missesDeadline } from '../../domain/goals'
 import type { GoalAllocation } from '../../domain/types'
 import type { GoalLine } from './view'
 
@@ -30,17 +31,16 @@ interface SharesCardProps {
   need: number
   /** The plan's month 0, 'YYYY-MM' */
   month: string
-  currency: string
   fmt: (v: number) => string
   compact: boolean
 }
 
 /**
  * «How the goals share <saving> a month»: one bar a month for SHARE_MONTHS months, split by goal in the plan's order — the
- * chosen goal in ink, the others in two greys — and the table in cents (needed, gets now, later, reached) so its parts add
- * up to the totals as shown; a row selects its goal. Without the saving, one sentence with what each goal needs.
+ * chosen goal in ink, the others in two greys — and the table (needed, now, later, reached and
+ * whether that is late); a row selects its goal. Without the saving, one sentence with what each goal needs.
  */
-export function SharesCard({ lines, selected, onSelect, saving, need, month, currency, fmt, compact: phone, annualReturn }: SharesCardProps) {
+export function SharesCard({ lines, selected, onSelect, saving, need, month, fmt, compact: phone, annualReturn }: SharesCardProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const titleId = useId()
@@ -48,7 +48,6 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, cur
   const compact = phone || width < 480
   const planned = lines.filter(l => l.alloc !== null)
   if (!planned.length) return null
-  const cents = (v: number) => (hidden ? PRIVACY_MASK : fmtCurrencyCents(v, currency))
   if (saving === null) return (
     <section className="card gl-card" aria-labelledby={titleId}>
       <h2 className="card-hd" id={titleId}>{t('goalsPage.shares.titleOff')}</h2>
@@ -65,7 +64,6 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, cur
   const Y = (v: number) => B - (saving > 0 ? (v / saving) * (B - TOP) : 0)
   const every = compact ? 6 : 3
   const rate = returnPct(annualReturn)
-  const gap = need - saving
 
   return (
     <section className="card gl-card" aria-labelledby={titleId}>
@@ -89,7 +87,7 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, cur
                 base += v
                 return (
                   <rect key={l.id} className={tone(l.id)} x={x} y={Y(y0 + v)} width={Math.max(0, bw - 2)} height={Math.max(0, Y(y0) - Y(y0 + v))}>
-                    <title>{t('goalsPage.shares.bar', { name: l.name, amount: hidden ? PRIVACY_MASK : fmt(v), month: fmtMonth(ym) })}</title>
+                    <title>{t('goalsPage.shares.bar', { name: l.name, amount: fmt(v), month: fmtMonth(ym) })}</title>
                   </rect>
                 )
               })}
@@ -122,21 +120,22 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, cur
                     <button type="button" className="gl-shares__name" aria-current={l.id === selected ? 'true' : undefined} onClick={e => { e.stopPropagation(); onSelect(l.id) }}>{l.name}</button>
                     </span>
                   </td>
-                  <td className="num gl-c-ph" data-label={t('goalsPage.shares.need')}>{cents(a.requiredMonthlyBase)}</td>
-                  <td className="num" data-label={t('goalsPage.shares.now')}>{cents(l.steps?.now ?? 0)}</td>
-                  <td className="gl-c-ph gl-shares__then" data-label={t('goalsPage.shares.later')}>{later ? t('goalsPage.shares.laterValue', { month: later.month, amount: hidden ? PRIVACY_MASK : fmt(steady(later)) }) : '—'}</td>
+                  <td className="num gl-c-ph" data-label={t('goalsPage.shares.need')}>{fmt(a.requiredMonthlyBase)}</td>
+                  <td className="num" data-label={t('goalsPage.shares.now')}>{fmt(l.steps?.now ?? 0)}</td>
+                  <td className="gl-c-ph gl-shares__then" data-label={t('goalsPage.shares.later')}>{later ? t('goalsPage.shares.laterValue', { month: later.month, amount: fmt(steady(later)) }) : '—'}</td>
                   <td className={`num ${reachedTone(a)}`} data-label={t('goalsPage.shares.reached')}>{reached
-                    ? (l.isFire ? t('goalsPage.shares.fireReached', { month: fmtMonthYear(reached), rate }) : fmtMonthYear(reached))
+                    ? (missesDeadline(a) ? t('goalsPage.shares.reachedLate', { month: fmtMonth(reached) }) : fmtMonth(reached))
                     : a.status === 'done' ? t('goalsPage.status.done') : '—'}</td>
                 </tr>
               )
             })}
             <tr className="gl-shares__total">
               <td>{t('goalsPage.shares.total')}</td>
-              <td className="num gl-c-ph" data-label={t('goalsPage.shares.need')}>{cents(need)}</td>
-              <td className="num" data-label={t('goalsPage.shares.now')}>{cents(saving)}</td>
+              <td className="num gl-c-ph" data-label={t('goalsPage.shares.need')}>{fmt(need)}</td>
+              <td className="num" data-label={t('goalsPage.shares.now')}>{fmt(saving)}</td>
               <td className="gl-c-ph" />
-              <td className={`num ${gap > 0 ? 'gl-late' : 'gl-ok'}`}>{gap > 0 ? t('goalsPage.shares.short', { amount: cents(gap) }) : t('goalsPage.shares.spare', { amount: cents(-gap) })}</td>
+              {/* what is lacking is said once, beside the goals it concerns (GoalList) */}
+              <td className="num gl-ok">{saving >= need && t('goalsPage.shares.spare', { amount: fmt(saving - need) })}</td>
             </tr>
           </tbody>
         </table>

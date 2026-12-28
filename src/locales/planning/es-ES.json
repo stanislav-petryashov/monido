@@ -123,10 +123,6 @@
     }
   },
   "goalsPage": {
-    "finding": "Ahorras {{saving}} al mes (la media de {{months}}); los objetivos necesitan {{need}} para cumplir sus plazos. {{onTime}} de {{count}} a tiempo.",
-    "findingOff_one": "{{count}} objetivo: {{need}} al mes cumple su plazo. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
-    "findingOff_many": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
-    "findingOff_other": "{{count}} objetivos: {{need}} al mes cumple sus plazos. No se sabe si lo conseguirás: no se registran ingresos y gastos.",
     "findingNone": "Aún no hay objetivos.",
     "add": "Añadir objetivo",
     "back": "Objetivos",
@@ -135,20 +131,12 @@
       "saving": "Ahorras al mes",
       "savingMeta": "la media de {{months}}",
       "need": "se necesitan {{amount}}",
-      "short": "faltan {{amount}}",
-      "spare": "suficiente, sobran {{amount}}",
       "bullet": "Ahorro de {{saving}} frente a los {{need}} que necesitan los objetivos",
       "needOff": "Necesario al mes",
       "needOffMeta": "para cumplir los plazos; cuánto ahorras: sin datos",
-      "amount": "{{current}} de {{target}}, para {{month, month}}",
       "progress": "Ahorrado {{pct}}"
     },
     "status": {
-      "onTrack": "a tiempo para {{month, month}}",
-      "late": "se alcanza en {{month, month}}, {{span}} tarde",
-      "fire": "previsión {{month, month}}, {{span}} tarde",
-      "fireOnTrack": "previsión {{month, month}}, a tiempo",
-      "unreachable": "no se alcanza con el ahorro actual",
       "done": "alcanzado",
       "unknown": "a tiempo o no: sin datos",
       "noRate": "sin tipo de cambio de {{currency}}, fuera del plan",
@@ -163,7 +151,6 @@
       "by": "para {{month, month}}",
       "in": "en {{span}}",
       "overdue": "plazo vencido",
-      "fire": "objetivo de independencia",
       "order": "n.º {{n}} en la cola",
       "update": "Actualizar lo ahorrado",
       "menu": "Acciones del objetivo",
@@ -175,8 +162,7 @@
     "kpi": {
       "figures": "Las cifras del objetivo",
       "saved": "Ahorrado",
-      "savedMeta": "de {{target}}, introducido a mano",
-      "savedFireMeta": "de {{target}} ({{pct}})",
+      "savedMeta": "de {{target}} ({{pct}})",
       "need": "Necesario al mes",
       "needMeta": "quedan {{left}} en {{span}}",
       "needOverdue": "plazo vencido: todo lo que queda",
@@ -191,13 +177,8 @@
       "lateBy": "{{span}} después del plazo",
       "never": "no con el ahorro actual",
       "needFlows": "necesita ingresos y gastos",
-      "forecast": "Previsión al {{rate}} %",
-      "growth": "Crecimiento necesario",
-      "growthMeta": "al año para llegar a {{month, month}}; {{actual}} en todo el historial",
-      "growthNoHistory": "al año para llegar a {{month, month}}"
+      "forecast": "Previsión al {{rate}} %"
     },
-    "progress": "Ahorrado {{current}} de {{target}}",
-    "progressLabel": "Ahorrado {{pct}}",
     "verdict": {
       "late": "Según el plan tendrá {{atDeadline}} para {{deadline, month}}; faltan {{gap}}. Para conseguirlo, ahorra {{meet}} al mes, {{more}} más, o <move>mueve el plazo a {{reached, month}}</move>.",
       "lateNoMove": "Según el plan tendrá {{atDeadline}} para {{deadline, month}}; faltan {{gap}}. Para conseguirlo, ahorra {{meet}} al mes, {{more}} más.",
@@ -210,7 +191,6 @@
       "fireNow": "El ahorro y un {{rate}} % anual dan {{atDeadline}} al final del plazo, el {{pct}} del objetivo."
     },
     "notice": "No se registran ingresos y gastos, así que no se sabe cuánto ahorras ni se puede calcular cuándo se alcanza un objetivo. <settings>Ajustes → General</settings>",
-    "calc": "El ahorro es la media de los meses cerrados: {{months}}. Lo ahorrado se introduce a mano: las aportaciones previstas no lo cambian.",
     "basisRecent": "{{months}}; en los tres últimos, {{recent}} al mes",
     "calcOff": "Lo ahorrado se introduce a mano.",
     "calcFire": "Un {{rate}} % anual es un supuesto del modelo, no una promesa.",
@@ -251,9 +231,7 @@
       "later": "Después",
       "reached": "Se alcanza",
       "laterValue": "desde {{month, month}}: {{amount}}",
-      "fireReached": "{{month}} al {{rate}} %",
       "total": "Total",
-      "short": "faltan {{amount}}",
       "spare": "sobran {{amount}}",
       "note": "La parte de un objetivo alcanzado pasa al siguiente. La previsión de independencia cuenta un {{rate}} % anual; los demás objetivos, sin rentabilidad.",
       "off": "Sin registrar ingresos y gastos no se sabe cuánto se ahorra y no se puede montar la cola de objetivos. Los objetivos necesitan al mes: {{list}}.",
@@ -304,14 +282,10 @@
     "whatIf": {
       "label": "Si ahorráramos al mes",
       "hint": "Escribe una cantidad para ver cada meta con ella; no se guarda nada. Una meta a tiempo no se adelanta con más: ya recibe lo que su plazo necesita.",
-      "active": "Un «y si»: cada meta sigue esta cantidad; no se guarda nada.",
       "reset": "Volver a {{amount}}, lo que ahorras",
       "saving": "Si ahorráramos al mes",
       "savingMeta": "un «y si»; ahorras la media de {{months}}"
     },
-    "findingNoMonths_one": "{{count}} objetivo: {{need}} al mes cumple su plazo. No se sabrá si lo has conseguido hasta que se cierre el primer mes con ingresos y gastos.",
-    "findingNoMonths_many": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
-    "findingNoMonths_other": "{{count}} objetivos: {{need}} al mes cumplen sus plazos. No se sabe si los cumplirán hasta que se cierre el primer mes con ingresos y gastos.",
     "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en el asistente para verlo."
   }
 }

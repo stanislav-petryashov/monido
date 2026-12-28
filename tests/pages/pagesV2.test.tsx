@@ -138,13 +138,13 @@ describe('Goals v2', () => {
 
   it('writes months as numbers and marks no goal with a chip', () => {
     const { container } = renderPage(<Goals />, fireSnapshot())
-    expect(pageText(container)).toContain('reached in May 2028, 5 mo late')
+    expect(pageText(container)).toContain('May 2028')
     expect(container.querySelector('.chip, [data-color]')).toBeNull()
   })
 
   it('says in words whether savings cover the goals, as a warning only when they fall short', () => {
     const { container, unmount } = renderPage(<Goals />, fireSnapshot())
-    expect(container.querySelector('.gl-total .gl-late')).toHaveTextContent('$11,798 short')
+    expect(container.querySelector('.gl-total .gl-late')).toHaveTextContent('a month short: Emergency fund')
     unmount()
     const covered = renderPage(<Goals />, goalsSnapshot({ saving: 14000 }))
     expect(covered.container.querySelector('.gl-total .gl-late')).toBeNull()

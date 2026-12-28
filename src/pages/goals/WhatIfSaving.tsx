@@ -16,7 +16,7 @@ interface WhatIfSavingProps {
 /**
  * "What if we saved X a month": a field under the saving that re-runs the whole goals plan on the page (nothing is saved),
  * and "Back to <actual>" while it holds an amount. A goal on time does not get earlier with more: it already gets what it
- * needs by its deadline, said in the hint.
+ * needs by its deadline.
  */
 export function WhatIfSaving({ actual, value, onChange, fmt }: WhatIfSavingProps) {
   const { t } = useTranslation()
@@ -27,7 +27,7 @@ export function WhatIfSaving({ actual, value, onChange, fmt }: WhatIfSavingProps
       <Field label={t('goalsPage.whatIf.label')}>
         <AmountInput label={t('goalsPage.whatIf.label')} value={value} onChange={onChange} placeholder={fmt(actual)} aria-describedby={hintId} />
       </Field>
-      <p id={hintId} className="gl-whatif__hint">{t(active ? 'goalsPage.whatIf.active' : 'goalsPage.whatIf.hint')}</p>
+      <p id={hintId} className="gl-whatif__hint">{t('goalsPage.whatIf.hint')}</p>
       {active && <button type="button" className="link-button" onClick={() => onChange('')}>{t('goalsPage.whatIf.reset', { amount: fmt(actual) })}</button>}
     </div>
   )

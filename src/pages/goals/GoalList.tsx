@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { ProgressTrack } from '../../components/ui/ProgressTrack'
 import { useTranslation } from 'react-i18next'
+import { lackPerMonth, missesDeadline } from '../../domain/goals'
 import { fmtPct } from '../../lib/formatters'
-import { deadlineOf, statusLine } from './text'
+import { statusLine } from './text'
 import type { GoalLine } from './view'
 
 interface GoalListProps {
@@ -23,13 +24,14 @@ interface GoalListProps {
 }
 
 /**
- * The goals list: the saving a month against what the goals need (a bullet, the shortfall as an assessment), then a row per
- * goal in the plan's order — the name, the share saved with a violet progress fill, "saved of target, by month" and the
- * plan's status. While the saving is unknown the head names only the need, and every status says there is no data.
+ * The goals list: the saving a month against what the goals need (a bullet), what the goals not on time lack and which they
+ * are, then a row per goal in the plan's order — the name, the share saved with a violet progress fill, on time or not. While the saving is unknown the head names only the need, and every status says there is no data.
  */
 export function GoalList({ lines, saving, need, months, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
   const { t } = useTranslation()
-  const gap = saving === null ? null : need - saving
+  const late = lines.filter(l => l.alloc && missesDeadline(l.alloc))
+  // only the goals that miss their deadlines lack money: one on time may wait its turn in the queue
+  const lack = lackPerMonth(lines.flatMap(l => l.alloc ?? []))
   return (
     <section className="card gl-list" aria-label={t('goalsPage.list.label')}>
       {saving === null ? (
@@ -50,10 +52,9 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
               </div>
               <div className="gl-total__ends">
                 <span>{t('goalsPage.list.need', { amount: fmt(need) })}</span>
-                {gap !== null && (gap > 0
-                  ? <span className="gl-late">{t('goalsPage.list.short', { amount: fmt(gap) })}</span>
-                  : <span className="gl-ok">{t('goalsPage.list.spare', { amount: fmt(-gap) })}</span>)}
+                {late.length === 0 && saving >= need && <span className="gl-ok">{t('goalsPage.list.enough', { amount: fmt(saving - need) })}</span>}
               </div>
+              {Math.round(lack) > 0 && <div className="gl-total__ends"><span className="gl-late">{t('goalsPage.list.lack', { amount: fmt(lack), names: late.map(l => l.name).join(', ') })}</span></div>}
             </>
           )}
           {whatIf}
@@ -65,13 +66,9 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
         return (
           <button key={l.id} type="button" className="gl-row" aria-current={l.id === selected ? 'true' : undefined} onClick={() => onSelect(l.id)}>
             <span className="gl-row__name">{l.name}</span>
-            <span className="gl-row__pct num">{fmtPct(pct)}</span>
-            <ProgressTrack pct={pct} className="gl-row__progress" label={t('goalsPage.list.progress', { pct: fmtPct(pct) })} />
-            <span className="gl-row__amt">{t('goalsPage.list.amount', {
-              current: l.item.currentBase === null ? '—' : fmt(l.item.currentBase),
-              target: l.item.targetBase === null ? '—' : fmt(l.item.targetBase),
-              month: deadlineOf(l),
-            })}</span>
+            {/* the button's name takes the percent from the bar, in words, and only once */}
+            <span className="gl-row__pct num" aria-hidden="true">{fmtPct(pct)}</span>
+            <ProgressTrack pct={pct} className="gl-row__progress" label={t('goalsPage.list.progress', { pct: fmtPct(pct) })} valueText={t('goalsPage.list.progress', { pct: fmtPct(pct) })} />
             <span className={`gl-row__st ${status.tone}`}>{status.text}</span>
           </button>
         )

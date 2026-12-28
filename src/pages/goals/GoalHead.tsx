@@ -1,4 +1,3 @@
-import { ProgressTrack } from '../../components/ui/ProgressTrack'
 import { RecordKpis } from '../../components/cards/RecordKpis'
 import type { ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -18,8 +17,6 @@ interface GoalHeadProps {
   saving: number | null
   /** The smallest saving that makes the deadline (savingToMeet); null — none to name */
   meet: number | null
-  /** The closed months the saving is the average of, as words, with the last three months' average when the window is longer */
-  months: string
   fmt: (v: number) => string
   /** «Update saved» and the «···» menu (GoalActions); null — a viewer */
   actions: ReactNode
@@ -30,14 +27,15 @@ interface GoalHeadProps {
 interface Kpi { key: string; label: string; value: string; meta?: string; tone?: Tone }
 
 /**
- * The chosen goal's head: the name and tags (deadline, how far, currency, its place in the plan), «Update saved» and the
- * «···» menu, the KPI strip, the progress, one verdict with the way out, the notice while the saving is unknown and the
- * source line. Independence reads its forecast with the return and the growth it needs instead of the need a month.
+ * The chosen goal's head: the name and tags (deadline, how far, its place in the plan), «Update saved» and the
+ * «···» menu, the KPI strip, one verdict with the way out, the notice while the saving is unknown and the
+ * source line. Independence reads its forecast with the return; the growth it needs is in «Forecasts».
  */
-export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMoveDeadline, annualReturn }: GoalHeadProps) {
+export function GoalHead({ line, fire, saving, meet, fmt, actions, onMoveDeadline, annualReturn }: GoalHeadProps) {
   const { t } = useTranslation()
+  const snapshot = useSnapshot().data
   // unknown savings while income and expenses are tracked: no closed month with them yet, not tracking switched off
-  const tracked = useSnapshot().data?.trackFlows === true
+  const tracked = snapshot?.trackFlows === true
   const a = line.alloc
   const known = saving !== null && a !== null
   const deadline = deadlineOf(line)
@@ -62,24 +60,14 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
   const when = (label: string): Kpi => {
     if (!known) return { key: 'when', label, value: '—', meta: t('goalsPage.kpi.needFlows'), tone: 'gl-mut' }
     if (a.status === 'done') return { key: 'when', label, value: '—', meta: t('goalsPage.status.done') }
-    if (!reached) return { key: 'when', label, value: '—', meta: t('goalsPage.kpi.never'), tone: 'gl-late' }
+    if (!reached) return { key: 'when', label, value: '—', meta: t(a.unreachableReason ? `goalsPage.status.unreachableWhy.${a.unreachableReason}` : 'goalsPage.kpi.never'), tone: 'gl-late' }
     return a.status === 'on_track'
       ? { key: 'when', label, value: fmtMonthYear(reached), meta: t('goalsPage.kpi.onTime'), tone: 'gl-ok' }
       : { key: 'when', label, value: fmtMonthYear(reached), meta: t('goalsPage.kpi.lateBy', { span: lateBy(line, reached) }), tone: 'gl-late' }
   }
-  const kpis: Kpi[] = line.isFire ? [
-    { key: 'saved', label: t('goalsPage.kpi.saved'), value: money(current), meta: t('goalsPage.kpi.savedFireMeta', { target: money(target), pct: fmtPct(pct) }) },
-    gets(),
-    when(t('goalsPage.kpi.forecast', { rate })),
-    {
-      key: 'growth', label: t('goalsPage.kpi.growth'),
-      value: fire?.requiredCagr == null ? '—' : fmtPct(fire.requiredCagr * 100, { sign: true }),
-      meta: fire?.actualCagr == null
-        ? t('goalsPage.kpi.growthNoHistory', { month: deadline })
-        : t('goalsPage.kpi.growthMeta', { month: deadline, actual: fmtPct(fire.actualCagr * 100, { sign: true }) }),
-    },
-  ] : [
-    { key: 'saved', label: t('goalsPage.kpi.saved'), value: money(current), meta: t('goalsPage.kpi.savedMeta', { target: money(target) }) },
+  const saved: Kpi = { key: 'saved', label: t('goalsPage.kpi.saved'), value: money(current), meta: t('goalsPage.kpi.savedMeta', { target: money(target), pct: fmtPct(pct) }) }
+  const kpis: Kpi[] = line.isFire ? [saved, gets(), when(t('goalsPage.kpi.forecast', { rate }))] : [
+    saved,
     !a || a.status === 'done'
       ? { key: 'need', label: t('goalsPage.kpi.need'), value: '—' }
       : a.monthsToDeadline > 0
@@ -128,23 +116,15 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
           <ul className="gl-tags" aria-label={t('goalsPage.head.tags')}>
             <li className="gl-tag">{t('goalsPage.head.by', { month: deadline })}</li>
             <li className="gl-tag">{a && a.monthsToDeadline > 0 ? t('goalsPage.head.in', { span: fmtSpan(a.monthsToDeadline) }) : t('goalsPage.head.overdue')}</li>
-            <li className="gl-tag">{line.item.currency}</li>
-            {line.isFire && <li className="gl-tag">{t('goalsPage.head.fire')}</li>}
+            {/* the figures are in the page's currency: a goal kept in another one says so */}
+            {snapshot && line.item.currency !== snapshot.baseCurrency && <li className="gl-tag">{line.item.currency}</li>}
             {line.order !== null && <li className="gl-tag">{t('goalsPage.head.order', { n: line.order })}</li>}
           </ul>
         </div>
         {actions && <div className="gl-head__actions">{actions}</div>}
       </div>
 
-      <RecordKpis label={t('goalsPage.kpi.figures')} cells={kpis.map(k => ({ key: k.key, label: k.label, value: k.value, meta: k.meta ?? null, tone: k.tone === 'gl-ok' ? 'ok' : k.tone === 'gl-late' ? 'late' : undefined }))} />
-
-      <div className="gl-progress">
-        <div className="progress-label">
-          <span>{t('goalsPage.progress', { current: money(current), target: money(target) })}</span>
-          <b className="num">{fmtPct(pct)}</b>
-        </div>
-        <ProgressTrack pct={pct} size="tall" label={t('goalsPage.progressLabel', { pct: fmtPct(pct) })} />
-      </div>
+      <RecordKpis className={line.isFire ? 'gl-kpis--three' : ''} label={t('goalsPage.kpi.figures')} cells={kpis.map(k => ({ key: k.key, label: k.label, value: k.value, meta: k.meta ?? null, tone: k.tone === 'gl-ok' ? 'ok' : k.tone === 'gl-late' ? 'late' : undefined }))} />
 
       {verdict && <p className="gl-verdict">{verdict}</p>}
       {!a && <p className="gl-notice">{t('goalsPage.noRate', { currency: line.item.currency })}</p>}
@@ -152,7 +132,7 @@ export function GoalHead({ line, fire, saving, meet, months, fmt, actions, onMov
         ? <p className="gl-notice">{t('goalsPage.noticeNoMonths')}</p>
         : <p className="gl-notice"><Trans i18nKey="goalsPage.notice" components={{ settings: <Link to="/settings/general" className="link-accent" /> }} /></p>)}
       <p className="gl-calc">
-        {saving === null ? t('goalsPage.calcOff') : t('goalsPage.calc', { months })}
+        {t('goalsPage.calcOff')}
         {line.isFire && ` ${t('goalsPage.calcFire', { rate })}`}
       </p>
     </section>

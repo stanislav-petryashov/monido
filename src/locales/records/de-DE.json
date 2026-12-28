@@ -869,7 +869,6 @@
         },
         "breakdown": {
           "title": "Aufschlüsselung nach Monat",
-          "text": "Ordnen Sie erfasste Einnahmen und Ausgaben Kategorien zu. Summen ändern Sie unter Monat abschließen oder im Kontoverlauf; der Rest bleibt nicht zugeordnet.",
           "account": "Konto",
           "income": "Einnahmen",
           "expenses": "Ausgaben",

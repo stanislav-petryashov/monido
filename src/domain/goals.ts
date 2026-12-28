@@ -111,6 +111,13 @@ export function fireValues(pv: number, shares: number[], annualReturn: number, m
   return out
 }
 
+/** Whether the plan misses the goal's deadline: reached later, or never */
+export const missesDeadline = (a: Pick<GoalAllocation, 'status'>): boolean => a.status === 'at_risk' || a.status === 'unreachable'
+
+/** What the goals that miss their deadlines lack a month now: each one's need less what the plan gives it */
+export const lackPerMonth = (allocations: GoalAllocation[]): number =>
+  round2(allocations.filter(missesDeadline).reduce((s, a) => s + Math.max(0, a.requiredMonthlyBase - a.allocBase), 0))
+
 /** The plan while the savings are unknown (income and expenses not tracked): what the goals need, no shortfall, no pace. */
 export function unknownSavingsPlan(plan: GoalsPlan): GoalsPlan {
   return {

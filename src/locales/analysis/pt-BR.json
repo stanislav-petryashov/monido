@@ -48,10 +48,6 @@
       "hint": "também dá para escolher um mês no gráfico"
     },
     "finding": {
-      "saved": "{{period}}: foram poupados {{net}}, {{rate}} das receitas.",
-      "savedUsual": "{{period}}: foram poupados {{net}}, {{rate}} das receitas (normalmente {{usualRate}}).",
-      "overspent": "{{period}}: as despesas superaram as receitas em {{net}}.",
-      "overspentUsual": "{{period}}: as despesas superaram as receitas em {{net}}; normalmente se poupa {{usualRate}} das receitas.",
       "expenseUsual": "Despesas como em um mês normal.",
       "expenseBelow": "As despesas estão {{amount}} abaixo de um mês normal.",
       "expenseBelowPerMonth": "As despesas estão {{amount}} por mês abaixo de um mês normal.",
@@ -135,17 +131,12 @@
     },
     "categories": {
       "lead": "Divida as receitas e despesas de cada conta por categoria.",
-      "partial": "{{month}} não está totalmente dividido: {{expense}} de despesas e {{income}} de receitas sem categoria.",
       "unknown": "{{month}}: uma linha não tem taxa de câmbio, então não dá para calcular o que falta dividir."
     },
     "flow": {
       "title": "Para onde foram as receitas",
-      "finding": "Dos {{income}} ganhos, você economizou {{saved}} ({{share}}): {{stayed}} ficou nas contas, {{paidDown}} foi usado para pagar empréstimos, {{invested}} foi investido.",
-      "findingInflows": "Dos {{total}} que entraram, {{income}} foram ganhos; você economizou {{saved}} ({{share}}): {{stayed}} ficou nas contas, {{paidDown}} foi usado para pagar empréstimos, {{invested}} foi investido.",
       "findingOverspent": "Você gastou {{amount}} mais do que ganhou: a diferença saiu do seu dinheiro.",
       "findingOverspentPaid": "Você gastou {{amount}} mais do que ganhou: a diferença saiu do seu dinheiro. Mesmo assim, os pagamentos dos empréstimos reduziram a dívida em {{paidDown}}.",
-      "whyNot": "Por que não {{net}}?",
-      "whyNotText": "Receitas menos despesas dão {{net}}. Essas despesas incluem {{paidDown}} do principal dos empréstimos: pagá-lo reduziu a dívida, então esse dinheiro conta como valor poupado.",
       "node": {
         "notSplitSource": "Não dividido por fonte",
         "takenFromAccounts": "Retirado das contas",
@@ -189,7 +180,6 @@
       "newLoans": "Empréstimos contratados neste período: {{names}}.",
       "openHistory": "Abrir histórico",
       "openHistoryOf": "Abrir o histórico de {{name}}",
-      "split": "Dividir por categoria",
       "noRate": "Alguns valores não têm taxa de câmbio, portanto, o gráfico não é exibido.",
       "negativeIncome": "Algumas receitas neste período são negativas, portanto, o gráfico não é exibido.",
       "linesExceed": "Em {{month}}, as categorias somam mais do que os valores do mês, então o gráfico não fecharia.",
@@ -274,7 +264,6 @@
       "fx": "Taxas de câmbio",
       "fxSub": "{{currency}} {{from}} → {{to}}",
       "property": "Reavaliação imobiliária",
-      "propertySub": "avaliação não alterada",
       "moves": "Movimentações dentro do patrimônio líquido",
       "movesSub": "compras, novos empréstimos, pagamentos antecipados: o patrimônio líquido não se altera",
       "unexplained": "Sem explicação",
@@ -310,25 +299,18 @@
       "month": "Mês",
       "netWorth": "Patrimônio líquido",
       "added": "Você adicionou",
-      "difference": "Diferença",
       "netEnd": "Patrimônio líquido {{amount}}",
       "addedEnd": "Você adicionou {{amount}}",
-      "differenceEnd": "Diferença {{amount}}",
       "largest": "maior diferença: {{amount}}, {{month}}",
-      "column": "{{month}}: patrimônio líquido {{netWorth}}, você adicionou {{added}}, diferença {{difference}}",
       "columnGap": "{{month}}: não pode ser dividido",
       "grew": "O patrimônio líquido sofreu uma variação de",
       "alone": "Apenas {{month}}",
       "show": "Exiba {{month}} na ponte",
       "previous": "Mês anterior",
       "next": "No próximo mês",
-      "netEndWithout": "Patrimônio líquido {{amount}} sem {{months}}",
-      "differenceSub": "mercados, taxas e itens não explicados"
+      "netEndWithout": "Patrimônio líquido {{amount}} sem {{months}}"
     },
     "takeaway": {
-      "onlyYou": "O patrimônio líquido cresceu apenas na medida do que você acrescentou: os mercados e as taxas nunca o elevaram além disso.",
-      "marketsHelped": "Os mercados e as taxas mantiveram o patrimônio líquido acima do que você acrescentou durante todo o tempo.",
-      "marketsTookMore": "Os mercados e as taxas mantiveram o valor acima do que você acrescentou até {{until}}; no final, eles tiraram mais do que deram.",
       "balancesOnly": "Apenas o patrimônio líquido é exibido: o que você adicionou aparece assim que você registrar receitas e despesas."
     },
     "milestones": {

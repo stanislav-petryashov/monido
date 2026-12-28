@@ -48,10 +48,6 @@
       "hint": "也可以在图表上选择月份"
     },
     "finding": {
-      "saved": "{{period}}：储蓄{{net}}，占收入的{{rate}}。",
-      "savedUsual": "{{period}}：储蓄{{net}}，占收入的{{rate}}（通常为{{usualRate}}）。",
-      "overspent": "{{period}}：支出超过收入{{net}}。",
-      "overspentUsual": "{{period}}：支出超过收入{{net}}；通常可储蓄收入的{{usualRate}}。",
       "expenseUsual": "支出与平常月份相当。",
       "expenseBelow": "支出比平常月份少{{amount}}。",
       "expenseBelowPerMonth": "支出每月比平常月份少{{amount}}。",
@@ -127,17 +123,12 @@
     },
     "categories": {
       "lead": "按分类拆分每个账户的收入和支出。",
-      "partial": "{{month}}尚未完全拆分：{{expense}}的支出和{{income}}的收入没有分类。",
       "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。"
     },
     "flow": {
       "title": "收入去向",
-      "finding": "在{{income}}的收入中，你储蓄了{{saved}}（{{share}}）：{{stayed}}留在账户中，{{paidDown}}用于偿还贷款，{{invested}}用于投资。",
-      "findingInflows": "在进账的{{total}}中，收入为{{income}}，你储蓄了{{saved}}（{{share}}）：{{stayed}}留在账户中，{{paidDown}}用于偿还贷款，{{invested}}用于投资。",
       "findingOverspent": "你的支出比收入多{{amount}}：差额取自你的资金。",
       "findingOverspentPaid": "你的支出比收入多{{amount}}：差额取自你的资金。贷款还款仍偿还了{{paidDown}}的债务。",
-      "whyNot": "为什么不是{{net}}？",
-      "whyNotText": "收入减去支出即为{{net}}。这些支出包括{{paidDown}}的贷款本金：偿还本金减少了债务，因此这笔钱应计入储蓄。",
       "node": {
         "notSplitSource": "未按来源拆分",
         "takenFromAccounts": "取自账户",
@@ -181,7 +172,6 @@
       "newLoans": "本期间新增的贷款：{{names}}。",
       "openHistory": "打开历史记录",
       "openHistoryOf": "打开{{name}}的历史记录",
-      "split": "按分类拆分",
       "noRate": "部分金额没有汇率，因此未绘制图表。",
       "negativeIncome": "该期间部分收入为负值，因此未绘制图表。",
       "linesExceed": "对于{{month}}，各分类的总和超过了当月的金额，因此该图表将无法平衡。",
@@ -262,7 +252,6 @@
       "overspent": "支出超过收入",
       "debtPaid": "已偿还债务",
       "property": "房产重估",
-      "propertySub": "估值未变",
       "moves": "净资产内的变动",
       "movesSub": "购买、新贷款、提前还款：净资产不会发生变化",
       "accounts": "账户变动",
@@ -296,25 +285,18 @@
       "month": "月份",
       "netWorth": "净资产",
       "added": "您添加了",
-      "difference": "区别",
       "netEnd": "净资产 {{amount}}",
       "addedEnd": "您添加了{{amount}}",
-      "differenceEnd": "差异 {{amount}}",
       "largest": "最大区别：{{amount}}、{{month}}",
-      "column": "{{month}}：净资产 {{netWorth}}，您添加了 {{added}}，差额 {{difference}}",
       "columnGap": "{{month}}：不可拆分",
       "grew": "净资产的变化由",
       "alone": "仅 {{month}}",
       "show": "在桥接部分显示{{month}}",
       "previous": "上个月",
       "next": "下个月",
-      "netEndWithout": "净资产 {{amount}} 不含 {{months}}",
-      "differenceSub": "市场、汇率及未作说明的"
+      "netEndWithout": "净资产 {{amount}} 不含 {{months}}"
     },
     "takeaway": {
-      "onlyYou": "净资产的增长仅来自您的追加投资：市场波动和汇率变动绝不会使其超过该数值。",
-      "marketsHelped": "市场行情和汇率使净资产始终保持在您所追加金额之上。",
-      "marketsTookMore": "市场和汇率使其一直保持在你投入金额之上，直到{{until}}为止；到最后，它们拿走的比给的还多。",
       "balancesOnly": "仅显示净资产：当您开始记录收支后，您添加的内容才会显示出来。"
     },
     "milestones": {

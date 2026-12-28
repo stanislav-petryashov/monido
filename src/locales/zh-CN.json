@@ -891,7 +891,6 @@
         },
         "categories": {
           "title": "分类",
-          "text": "分类用于说明收入和支出，不会改变账户合计。平均必要支出用于财务计算。",
           "empty": "还没有分类。添加你自己的分类或标准分类。",
           "kind": "类型",
           "kindHint": "必要支出：住房、食品、保险等。可选支出：一切可以推迟的支出。",
@@ -981,8 +980,7 @@
       "subtitle_other": "{{count}}处房产，{{month}}共{{total}}，占资产的{{share}}"
     },
     "goals": {
-      "title": "目标",
-      "todoShort": "目标每月还差{{gap}}"
+      "title": "目标"
     },
     "health": {
       "route": "财务健康",

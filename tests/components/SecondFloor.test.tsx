@@ -60,15 +60,15 @@ describe('SecondFloor: what needs doing on Overview', () => {
     expect(screen.queryByRole('navigation', { name: 'Assets' })).toBeNull()
   })
 
-  it('says goals are short by the gap in the family currency', () => {
+  it('says how many goals are not on time', () => {
     const base = makeSnapshot()
-    const allocations = [{ goal: { name: 'Trip', target_date: '2032-01-31' }, status: 'behind', progressPct: 10 }] as unknown as typeof base.goals.plan.allocations
-    const plan = (surplusBase: number) => ({ ...base.goals, plan: { ...base.goals.plan, allocations, monthlySavingsBase: 100, totalRequiredBase: 100 - surplusBase, surplusBase } })
-    const { unmount } = renderWithSnapshot(<SecondFloor path="/" routes={routes} />, makeSnapshot({ goals: plan(-500) }))
-    expect(screen.getByRole('link', { name: 'Goals are short by $500 a month' })).toHaveAttribute('href', '/goals')
+    const allocations = [{ goal: { name: 'Trip', target_date: '2032-01-31' }, progressPct: 10 }] as unknown as typeof base.goals.plan.allocations
+    const plan = (status: string) => ({ ...base.goals, plan: { ...base.goals.plan, allocations: allocations.map(a => ({ ...a, status })) as typeof allocations } })
+    const { unmount } = renderWithSnapshot(<SecondFloor path="/" routes={routes} />, makeSnapshot({ goals: plan('at_risk') }))
+    expect(screen.getByRole('link', { name: '1 goal is not on time' })).toHaveAttribute('href', '/goals')
     unmount()
-    renderWithSnapshot(<SecondFloor path="/" routes={routes} />, makeSnapshot({ goals: plan(500) }))
-    expect(screen.queryByRole('link', { name: /Goals are short/ })).toBeNull()
+    renderWithSnapshot(<SecondFloor path="/" routes={routes} />, makeSnapshot({ goals: plan('on_track') }))
+    expect(screen.queryByRole('link', { name: /not on time/ })).toBeNull()
   })
 
   it('shows no list at all when there is nothing to do', () => {

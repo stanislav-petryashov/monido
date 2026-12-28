@@ -889,7 +889,6 @@
         },
         "breakdown": {
           "title": "Detalhamento por mês",
-          "text": "Aloque as receitas e despesas registradas em categorias. Altere os totais em Fechar o mês ou no histórico da conta; o restante fica não alocado.",
           "account": "Conta",
           "income": "Receitas",
           "expenses": "Despesas",

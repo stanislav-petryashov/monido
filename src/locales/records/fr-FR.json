@@ -889,7 +889,6 @@
         },
         "breakdown": {
           "title": "Détail par mois",
-          "text": "Affectez les revenus et dépenses enregistrés à des catégories. Modifiez les totaux dans Clôturer le mois ou dans l’historique du compte ; le reste demeure non affecté.",
           "account": "Compte",
           "income": "Revenus",
           "expenses": "Dépenses",

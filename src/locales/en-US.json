@@ -505,11 +505,11 @@
     "open_month_rows_more": "Rows of a month that is not closed are not counted: {{list}} and others. Close the month in the month-close wizard",
     "open_month_entry": "{{month, month}}: {{names}}",
     "short_history": "Less than 12 months of history: real net worth growth over the year is not calculated",
-    "lines_exceed_total": "The lines by category in {{month, month}} exceed the total ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the total",
-    "lines_exceed_total_active": "The lines by category of “{{name}}” in {{month, month}} exceed its active income ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the income",
-    "lines_exceed_total_passive": "The lines by category of “{{name}}” in {{month, month}} exceed its passive income ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the income",
-    "lines_exceed_total_expense": "The lines by category of “{{name}}” in {{month, month}} exceed its expenses ({{lines, amount}} of {{total, amount}}): the breakdown shows more than the expenses",
-    "lines_exceed_total_sources": "Spending by category of other sources in {{month, month}} is more than the expenses left unallocated ({{lines, amount}} of {{total, amount}}): check for spending counted twice",
+    "lines_exceed_total": "The lines by category in {{month, month}} exceed the total ({{lines, amount}} of {{total, amount}}): the categories show more than the total",
+    "lines_exceed_total_active": "The lines by category of “{{name}}” in {{month, month}} exceed its active income ({{lines, amount}} of {{total, amount}}): the categories show more than the income",
+    "lines_exceed_total_passive": "The lines by category of “{{name}}” in {{month, month}} exceed its passive income ({{lines, amount}} of {{total, amount}}): the categories show more than the income",
+    "lines_exceed_total_expense": "The lines by category of “{{name}}” in {{month, month}} exceed its expenses ({{lines, amount}} of {{total, amount}}): the categories show more than the expenses",
+    "lines_exceed_total_sources": "Spending by category of other sources in {{month, month}} is more than the expenses left to split ({{lines, amount}} of {{total, amount}}): check for spending counted twice",
     "orphan_lines": "{{month, month}}: {{count}} lines by category belong to an account that has no income and expenses this month; they are not counted",
     "fx_unknown_currency": "No exchange rate for {{currency}}: “{{name}}” is left out of the totals",
     "fx_unknown_currency_loan_payments": "No exchange rate for {{currency}}: loan payments are left out of the spending by category",
@@ -957,7 +957,6 @@
         },
         "categories": {
           "title": "Categories",
-          "text": "Categories explain income and expenses without changing account totals. Average mandatory expenses are used in financial calculations.",
           "empty": "No categories yet. Add your own or the standard ones.",
           "kind": "Kind",
           "kindHint": "Mandatory: housing, food, insurance and the like. Optional: everything that can wait.",
@@ -976,7 +975,7 @@
           "create": "Add"
         },
         "months": {
-          "needCategories": "Add a category first: a breakdown is entered by category",
+          "needCategories": "Add a category first: amounts are split by category",
           "month": "Month",
           "source": "Source",
           "newTitle": "New source",
@@ -1069,7 +1068,8 @@
     },
     "goals": {
       "title": "Goals",
-      "todoShort": "Goals are short by {{gap}} a month"
+      "todoLate_one": "{{count}} goal is not on time",
+      "todoLate_other": "{{count}} goals are not on time"
     },
     "health": {
       "route": "Financial health",
@@ -1316,12 +1316,12 @@
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
     "goalsQuestion": "Are our goals on schedule?",
-    "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and undistributed amounts are not zero.",
+    "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero.",
     "healthNote": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
     "goalsNote": "Goal progress uses the amounts entered for each goal. Money earmarked on accounts is shown separately and is not added again.",
     "reserveLink": "Available money and emergency fund",
     "forecastLink": "Try a scenario",
-    "categoriesLink": "Break down income and expenses",
+    "categoriesLink": "Split income and expenses by category",
     "goalsAnswer": "Goals requiring attention: {{count}}",
     "goalsUnknown": "Record monthly income and expenses to assess the funding schedule.",
     "recordedOptional": "Data recorded for {{month}}. Categorization is optional.",

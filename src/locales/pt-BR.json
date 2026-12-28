@@ -929,7 +929,6 @@
         },
         "categories": {
           "title": "Categorias",
-          "text": "As categorias explicam receitas e despesas sem alterar os totais das contas. A média das despesas obrigatórias é usada nos cálculos financeiros.",
           "empty": "Ainda não há categorias. Adicione as suas ou as padrão.",
           "kind": "Tipo",
           "kindHint": "Obrigatórias: moradia, alimentação, seguros e afins. Opcionais: tudo o que pode esperar.",
@@ -1025,8 +1024,7 @@
       "subtitle_other": "{{count}} imóveis, {{total}} em {{month}}, {{share}} dos ativos"
     },
     "goals": {
-      "title": "Metas",
-      "todoShort": "Faltam {{gap}} por mês para as metas"
+      "title": "Metas"
     },
     "health": {
       "route": "Saúde financeira",

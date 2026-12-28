@@ -17,7 +17,7 @@ const PAGES: [string, ReactElement, string[]][] = [
   ['Overview', <Overview />, ['Goals and financial health', 'Financial health']],
   ['Assets', <Assets />, ['Assets, June 2031', 'Accounts and property']],
   ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
-  ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Gets now']],
+  ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Saved for it now']],
 ]
 
 beforeEach(stubSnapshotFetch)

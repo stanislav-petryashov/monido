@@ -910,7 +910,6 @@
         },
         "categories": {
           "title": "Kategorien",
-          "text": "Kategorien erklären Einnahmen und Ausgaben, ohne die Kontosummen zu ändern. Die durchschnittlichen notwendigen Ausgaben fließen in die Finanzberechnungen ein.",
           "empty": "Noch keine Kategorien. Fügen Sie eigene oder die Standardkategorien hinzu.",
           "kind": "Art",
           "kindHint": "Notwendig: Wohnen, Lebensmittel, Versicherungen und Ähnliches. Freiwillig: alles, was warten kann.",
@@ -1003,8 +1002,7 @@
       "subtitle_other": "{{count}} Immobilien, {{total}} Ende {{month}}, {{share}} der Vermögenswerte"
     },
     "goals": {
-      "title": "Ziele",
-      "todoShort": "Den Zielen fehlen {{gap}} pro Monat"
+      "title": "Ziele"
     },
     "health": {
       "route": "Finanzielle Gesundheit",

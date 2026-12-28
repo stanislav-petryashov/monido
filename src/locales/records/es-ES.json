@@ -889,7 +889,6 @@
         },
         "breakdown": {
           "title": "Desglose por mes",
-          "text": "Reparte los ingresos y gastos registrados por categorías. Cambia los totales en Cerrar el mes o en el historial de la cuenta; el resto queda sin repartir.",
           "account": "Cuenta",
           "income": "Ingresos",
           "expenses": "Gastos",

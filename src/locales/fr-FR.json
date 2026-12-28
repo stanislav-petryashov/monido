@@ -929,7 +929,6 @@
         },
         "categories": {
           "title": "Catégories",
-          "text": "Les catégories expliquent les revenus et les dépenses sans modifier les totaux des comptes. Les dépenses obligatoires moyennes servent aux calculs financiers.",
           "empty": "Aucune catégorie pour l’instant. Ajoutez les vôtres ou les catégories standard.",
           "kind": "Type",
           "kindHint": "Obligatoires : logement, alimentation, assurances, etc. Facultatives : tout ce qui peut attendre.",
@@ -1025,8 +1024,7 @@
       "subtitle_other": "{{count}} biens, {{total}} en {{month}}, {{share}} des actifs"
     },
     "goals": {
-      "title": "Objectifs",
-      "todoShort": "Il manque {{gap}} par mois aux objectifs"
+      "title": "Objectifs"
     },
     "health": {
       "route": "Santé financière",

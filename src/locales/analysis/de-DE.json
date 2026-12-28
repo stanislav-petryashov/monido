@@ -48,10 +48,6 @@
       "hint": "ein Monat lässt sich auch im Diagramm wählen"
     },
     "finding": {
-      "saved": "{{period}}: {{net}} gespart, {{rate}} der Einnahmen.",
-      "savedUsual": "{{period}}: {{net}} gespart, {{rate}} der Einnahmen (üblich sind {{usualRate}}).",
-      "overspent": "{{period}}: Die Ausgaben lagen {{net}} über den Einnahmen.",
-      "overspentUsual": "{{period}}: Die Ausgaben lagen {{net}} über den Einnahmen; üblicherweise werden {{usualRate}} der Einnahmen gespart.",
       "expenseUsual": "Ausgaben wie in einem üblichen Monat.",
       "expenseBelow": "Die Ausgaben liegen {{amount}} unter einem üblichen Monat.",
       "expenseBelowPerMonth": "Die Ausgaben liegen {{amount}} pro Monat unter einem üblichen Monat.",
@@ -131,17 +127,12 @@
     },
     "categories": {
       "lead": "Teilen Sie die Einnahmen und Ausgaben jedes Kontos nach Kategorie auf.",
-      "partial": "{{month}} ist nicht vollständig aufgeteilt: {{expense}} Ausgaben und {{income}} Einnahmen ohne Kategorie.",
       "unknown": "{{month}}: Eine Zeile hat keinen Wechselkurs, daher lässt sich nicht berechnen, was noch aufzuteilen ist."
     },
     "flow": {
       "title": "Wohin die Einnahmen flossen",
-      "finding": "Von {{income}}, die Sie verdient haben, haben Sie {{saved}} ({{share}}) gespart: {{stayed}} blieb auf den Konten, {{paidDown}} wurde zur Tilgung von Krediten verwendet, {{invested}} wurde investiert.",
-      "findingInflows": "Von den eingegangenen {{total}} waren {{income}} verdient. Gespart haben Sie {{saved}} ({{share}}): {{stayed}} blieb auf den Konten, {{paidDown}} wurde zur Tilgung von Krediten verwendet, {{invested}} wurde investiert.",
       "findingOverspent": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld.",
       "findingOverspentPaid": "Sie haben {{amount}} mehr ausgegeben, als Sie verdient haben: Die Differenz stammte aus Ihrem Geld. Die Kreditraten haben dennoch {{paidDown}} der Schulden getilgt.",
-      "whyNot": "Warum nicht {{net}}?",
-      "whyNotText": "Einnahmen abzüglich Ausgaben ergibt {{net}}. Darin enthalten sind {{paidDown}} Tilgung: Sie hat die Schulden verringert, deshalb zählt dieses Geld als gespart.",
       "node": {
         "notSplitSource": "Nicht nach Quelle aufgeteilt",
         "takenFromAccounts": "Aus den Konten entnommen",
@@ -185,7 +176,6 @@
       "newLoans": "In diesem Zeitraum abgeschlossene Kredite: {{names}}.",
       "openHistory": "Verlauf öffnen",
       "openHistoryOf": "Verlauf von {{name}} öffnen",
-      "split": "Nach Kategorien aufschlüsseln",
       "noRate": "Für einige Beträge liegt kein Wechselkurs vor, daher wird das Diagramm nicht gezeichnet.",
       "negativeIncome": "Einige Einnahmen in diesem Zeitraum sind negativ, daher wird das Diagramm nicht gezeichnet.",
       "linesExceed": "Für {{month}} ergeben die Kategorien zusammen mehr als die Beträge des Monats, deshalb ginge das Diagramm nicht auf.",
@@ -268,7 +258,6 @@
       "fx": "Wechselkurse",
       "fxSub": "{{currency}} {{from}} → {{to}}",
       "property": "Neubewertung von Immobilien",
-      "propertySub": "Bewertung unverändert",
       "moves": "Bewegungen innerhalb des Nettovermögens",
       "movesSub": "Käufe, neue Kredite, vorzeitige Rückzahlungen: Das Nettovermögen ändert sich nicht",
       "unexplained": "Unerklärt",
@@ -303,25 +292,18 @@
       "since": "kumulativ seit {{date}}",
       "month": "Monat",
       "netWorth": "Nettovermögen",
-      "difference": "Unterschied",
       "netEnd": "Nettovermögen {{amount}}",
       "addedEnd": "Sie haben {{amount}} hinzugefügt",
-      "differenceEnd": "Unterschied {{amount}}",
       "largest": "Größter Unterschied: {{amount}}, {{month}}",
-      "column": "{{month}}: Nettovermögen {{netWorth}}, Sie haben {{added}} hinzugefügt, Differenz {{difference}}",
       "columnGap": "{{month}} kann nicht aufgeteilt werden",
       "grew": "Das Nettovermögen hat sich um",
       "alone": "Nur {{month}}",
       "show": "Zeige {{month}} in der Bridge an",
       "previous": "Vormonat",
-      "differenceSub": "Märkte, Kurse und Unerklärtes",
       "next": "Nächsten Monat",
       "netEndWithout": "Nettovermögen {{amount}} ohne {{months}}"
     },
     "takeaway": {
-      "onlyYou": "Das Nettovermögen wuchs nur um den Betrag, den Sie hinzugefügt haben: Märkte und Wechselkurse haben es nie darüber steigen lassen.",
-      "marketsHelped": "Die Märkte und Wechselkurse hielten das Nettovermögen die ganze Zeit über über dem von Ihnen eingetragenen Wert.",
-      "marketsTookMore": "Die Märkte und Kurse hielten es bis {{until}} über dem von Ihnen hinzugefügten Wert; am Ende nahmen sie mehr, als sie gaben.",
       "balancesOnly": "Es wird nur das Nettovermögen dargestellt: Was Sie hinzugefügt haben, wird angezeigt, sobald Sie Einnahmen und Ausgaben erfassen."
     },
     "milestones": {
