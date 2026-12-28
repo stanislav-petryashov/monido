@@ -32,7 +32,7 @@ describe('Holdings list', () => {
 
   it('shows a foreign holding in its own currency, a rate-only move, no change and the % of the start', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`${noa} 299,500.00 EUR`)
+    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`${noa} 299,500 EUR`)
     expect(row('Apartment in Leipzig').querySelector('.holdings__chg')).toHaveTextContent('−$2,024the EUR rate only')
     expect(row('House on Maple Street').querySelector('.holdings__meta')).toHaveTextContent(new RegExp(`^${robin}$`))
     expect(row('House on Maple Street').querySelector('.holdings__chg')).toHaveTextContent('$0no change')

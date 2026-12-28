@@ -5,7 +5,6 @@
       "copyFailed": "无法复制",
       "connect": {
         "unavailable": {
-          "auth_mode": "选择家庭密码或 Telegram 登录后才能使用连接器。",
           "app_url": "服务器必须可通过 https 地址访问，而 APP_URL 不是这样的地址。",
           "fallback": "Telegram 登录尚未关联有管理权限的成员，Claude 的连接器已关闭：请关联一位，或改用家庭密码。"
         },
@@ -105,8 +104,6 @@
         "titleFamily": "允许 Claude 以家庭身份操作？"
       },
       "manual": {
-        "title": "复制包含你数据的问题",
-        "description": "无需连接器或 Telegram 登录。预览关于净资产的问题，然后复制到你自己的 Claude 账户。不会自动发送任何内容；即使在隐藏金额模式下，预览也包含真实金额。",
         "preview": "预览问题"
       },
       "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。"

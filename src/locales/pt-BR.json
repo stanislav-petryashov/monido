@@ -510,7 +510,6 @@
     },
     "loans": {
       "title": "Parcelas de empréstimos",
-      "loan": "Empréstimo",
       "note": "Preenchido pelo cronograma de cada empréstimo. Altere um valor se o banco cobrou outro; zero se nada foi pago.",
       "amount": "Valor",
       "scheduled": "Pelo cronograma: {{amount}}",
@@ -1154,7 +1153,6 @@
     "signIn": {
       "choose": "Forma de login",
       "options": {
-        "none": "Sem autenticação",
         "password": "Senha da família",
         "telegram": "Telegram"
       },
@@ -1164,7 +1162,6 @@
         "demo": "Esta é uma demonstração: login e direitos não são usados.",
         "none": "O login está desativado. Qualquer pessoa com acesso a este endereço tem permissões totais."
       },
-      "locked": "Só muda pelo .env",
       "fallback": "O login no Telegram estava desativado inicialmente: nenhuma conta que gerencia usuários e configurações tem um Telegram vinculado. Vincule um e reative, ou continue usando a senha da família.",
       "password": {
         "title": "Senha da família",
@@ -1291,8 +1288,6 @@
   },
   "notifications": {
     "title": "Notificações",
-    "channels": "Canais de entrega",
-    "channelsHint": "Conecte os serviços que enviam notificações.",
     "recipients": "Destinatários",
     "recipientsHint": "Quem recebe lembretes no Telegram.",
     "schedule": "Agenda",
@@ -1306,7 +1301,6 @@
     "sharedChat": "Chat compartilhado",
     "forMember": "Lembretes: {{name}}",
     "chatSettings": "Configurações do chat",
-    "legacy": "Chat vinculado antes",
-    "connectFirst": "Conecte o bot do Telegram em Canais de entrega. Você já pode preparar a agenda."
+    "legacy": "Chat vinculado antes"
   }
 }

@@ -6,7 +6,7 @@ it('keeps flows folded under a named owner and edits them without leaving the ac
   renderScreen()
   const owner = await screen.findByRole('region', { name: 'Robin' })
   const row = within(owner).getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('tr')!
-  const toggle = within(row).getByRole('button', { expanded: false, name: /Enter amounts/ })
+  const toggle = within(row).getByRole('button', { expanded: false, name: /^Enter: / })
   expect(screen.queryByRole('textbox', { name: 'Expense: Quillmark Bank' })).toBeNull()
   fireEvent.click(toggle)
   const expense = screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })

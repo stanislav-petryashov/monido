@@ -146,7 +146,7 @@ export function BackupView() {
           <div><h3>{t('data.params.csvTitle')}</h3><p className="note note--help">{t('data.params.csvNote')}</p></div>
           <button className="btn btn--ghost" disabled={busy} onClick={downloadCsv}>{t('data.params.csvExport')}</button>
         </div>}
-        {canManage && !demo && <Notice tone="subtle">{t('data.params.backupPrivacy')}</Notice>}
+        {!demo && <Notice tone="subtle">{t('data.params.filesPrivacy')}</Notice>}
         {demo && <a className="link-accent" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>}
       </SettingsSection>
       {!demo && (

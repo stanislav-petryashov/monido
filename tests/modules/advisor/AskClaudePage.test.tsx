@@ -87,7 +87,10 @@ describe('Ask Claude: connect', () => {
   it('shows the missing condition instead of the steps when the connector is unavailable', async () => {
     stub({ available: false, reason: 'auth_mode', mcpUrl: null, connected: [] })
     renderAdmin(<ClaudeSettingsPage />)
-    expect(await screen.findByText('Choose the family password or Telegram sign-in to use the connector.')).toBeInTheDocument()
+    expect(await screen.findByText(/^To connect Claude you need sign-in/)).toBeInTheDocument()
+    // nothing on the site can turn sign-in on: no way to a switched-off setting and no status to check by hand
+    expect(screen.getAllByRole('link').map(l => l.textContent)).toEqual(['How to turn sign-in on'])
+    expect(screen.queryByRole('button', { name: 'Check status' })).toBeNull()
     expect(screen.queryByText(/Add custom connector/)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Disconnect me' })).toBeNull()
   })
@@ -351,7 +354,7 @@ it('keeps its blocks in order: a question to copy, the way to connecting in Sett
   stub(available)
   renderAdmin(<AskClaudePage />)
   expect(await screen.findByRole('link', { name: 'Settings → Connect Claude' })).toHaveAttribute('href', '/settings/claude')
-  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Copy a question with your data', 'Connect Claude', 'How to use'])
+  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['Ask Claude about the family’s money', 'Connect Claude', 'How to use'])
   expect(screen.getByText('How to use').closest('details')).not.toHaveAttribute('open')
 })
 

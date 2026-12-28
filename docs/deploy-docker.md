@@ -52,6 +52,16 @@ location ~ ^/api/backup/(preview|restore)$ {
 
 Cloudflare's proxy caps a request body too (100 MB on the Free and Pro plans), so a larger database cannot be restored through it; restore it on the host instead ([Backup and restore](#backup-and-restore)).
 
+## Turning sign-in on
+
+If the app opens without asking for a password, sign-in was switched off with `AUTH_MODE=none`. In the install folder, delete that line from `.env` and apply the change:
+
+```bash
+docker compose up -d
+```
+
+The sign-in used before comes back. If no family password was ever set, open the address within 15 minutes and set it. The data stays as it was.
+
 ## Resetting the family password
 
 Forgot the password? On the server, in the install folder:

@@ -5,10 +5,10 @@
       "copyFailed": "Could not copy",
       "connect": {
         "unavailable": {
-          "auth_mode": "Choose the family password or Telegram sign-in to use the connector.",
           "app_url": "The server must be reachable at an https address, and APP_URL is not one.",
           "fallback": "Claude’s connector is off while Telegram sign-in has no linked manager: link one, or switch to the family password."
         },
+        "signInOff": "To connect Claude you need sign-in by password or through Telegram. Sign-in is off now.",
         "stepsLabel": "Steps to connect Claude",
         "copyAddress": "Copy address",
         "connected": "Connected now",
@@ -112,8 +112,8 @@
         "grantsFamily": "Claude will read the family’s numbers and enter data as the family: statements, loans, spending and closing a month. You can disconnect in Settings → Connect Claude."
       },
       "manual": {
-        "title": "Copy a question with your data",
-        "description": "No connector or Telegram sign-in needed. Preview the net worth question, then copy it for your own Claude account. Nothing is sent automatically; the preview includes real amounts even in privacy mode.",
+        "heading": "Ask Claude about the family’s money",
+        "text": "Claude is an AI assistant. Look over the ready-made question, copy it and paste it into your chat with Claude. Monido itself sends nothing. The question holds the real amounts, even when they are hidden on screen.",
         "preview": "Preview question"
       },
       "switchNotice": "Switching the sign-in disconnects Claude for everyone: each person connects it again.",

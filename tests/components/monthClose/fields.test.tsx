@@ -7,7 +7,7 @@ import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { renderAdmin, stubPrivacyOn, testClient } from '../../helpers/render'
 import { account, barFigure, base, closable, obstacleLines, renderScreen, stubState } from '../../helpers/monthClose'
 import { typeText } from '../../helpers/adminScreens'
-import { fmtCompactCurrency, fmtCurrencyCents, fmtDay, fmtNum } from '../../../src/lib/formatters'
+import { fmtCompactCurrency, fmtCurrency, fmtDay, fmtNum } from '../../../src/lib/formatters'
 import { ru, withLanguage } from '../../helpers/i18n'
 
 afterEach(() => { resetAuth() })
@@ -19,7 +19,8 @@ describe('Month-close wizard', () => {
     const help = await screen.findByText('What counts as income or expenses?')
     expect(help.closest('details')).not.toHaveAttribute('open')
     expect(await screen.findByRole('button', { name: 'No changes: Quillmark Bank' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Save draft' })).toBeInTheDocument()
+    // the draft saves on its own: no button for it
+    expect(screen.queryByRole('button', { name: /draft/i })).toBeNull()
   })
 
   it('the first close offers to load a statement, a later one does not', async () => {
@@ -29,7 +30,7 @@ describe('Month-close wizard', () => {
     first.unmount()
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
-    await screen.findByRole('button', { name: 'Save draft' })
+    await screen.findByRole('button', { name: 'Close June 2031' })
     expect(screen.queryByRole('link', { name: 'load it through Claude' })).toBeNull()
   })
 
@@ -37,7 +38,7 @@ describe('Month-close wizard', () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderScreen()
-    expect(await screen.findByRole('heading', { level: 2, name: /^Closing / })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: /^Close (May|June|July)$/ })).toBeInTheDocument()
     expect(screen.getByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
@@ -53,11 +54,11 @@ describe('Month-close wizard', () => {
     stubState({ ...base, rows, problems: [] })
     renderScreen()
     const bank = await screen.findByRole('button', { name: 'Income and expenses: Quillmark Bank' })
-    expect(bank).toHaveTextContent(fmtCurrencyCents(0, 'RUB'))
-    expect(screen.getByRole('button', { name: 'Enter amounts: Deposit' })).toHaveAttribute('aria-expanded', 'false')
+    expect(bank).toHaveTextContent(fmtCurrency(0, 'RUB'))
+    expect(screen.getByRole('button', { name: 'Enter: Income and expenses: Deposit' })).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(bank)
     fireEvent.change(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), { target: { value: '7' } })
-    expect(bank).toHaveTextContent('−' + fmtCurrencyCents(7, 'RUB'))
+    expect(bank).toHaveTextContent('−' + fmtCurrency(7, 'RUB'))
   })
 
   it('privacy mode masks last month in the account caption; the input stays unmasked', async () => {
@@ -86,7 +87,7 @@ describe('Month-close wizard', () => {
   it('titles the month being closed and names the ones after it in one line', async () => {
     stubState(base)
     renderScreen()
-    expect(await screen.findByRole('heading', { level: 2, name: 'Closing June' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 2, name: 'Close June' })).toBeInTheDocument()
     expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
   })
 
@@ -96,7 +97,7 @@ describe('Month-close wizard', () => {
     expect(closable(await screen.findByRole('button', { name: 'Close June 2031' }))).toBe(false)
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
-    expect(screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))).toBeInTheDocument()
+    expect(screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrency(5800, 'RUB'))).toBeInTheDocument()
     expect(barFigure()).toBe('0 of 2accounts filled')
   })
 
@@ -118,13 +119,13 @@ describe('Month-close wizard', () => {
     expect(requests[0].url).toBe('/api/month-close/2031-06/draft')
     expect(requests[0].body).toMatchObject({ expectedRevision: base.draftRevision })
     expect((requests[0].body as { rows: { name: string; balance: number }[] }).rows.find(r => r.name === 'Quillmark Bank')?.balance).toBe(9500.5)
-    expect(screen.getByText(/balance change \+300\.00/)).toBeInTheDocument()
+    expect(screen.getByText(/balance change \+300/)).toBeInTheDocument()
   })
 
   it('“No income or expenses this month” fills the three flows with zeros and leaves the balance for the person', async () => {
     stubState(base, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     fireEvent.click(screen.getByRole('button', { name: 'No income or expenses this month' }))
     for (const col of ['Active income', 'Passive income', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
@@ -137,7 +138,7 @@ describe('Month-close wizard', () => {
     expect(screen.queryByRole('columnheader', { name: 'Expense' })).toBeNull()
     expect(screen.queryByRole('button', { name: /No income or expenses/ })).toBeNull()
     expect(screen.queryByLabelText('Expense: Quillmark Bank')).toBeNull()
-    expect(screen.getByText(/balance change \+300\.00/)).toBeInTheDocument()
+    expect(screen.getByText(/balance change \+300/)).toBeInTheDocument()
     expect(screen.queryByText(/income 0 ·/)).toBeNull()
   })
 
@@ -311,9 +312,9 @@ describe('Month-close wizard: one ruled table per member', () => {
     stubState(base)
     renderScreen()
     expect(await screen.findByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('placeholder')
-    fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).not.toHaveAttribute('placeholder')
-    const meta = screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrencyCents(5800, 'RUB'))
+    const meta = screen.getByText(fmtDay('2031-05-31') + ': ' + fmtCurrency(5800, 'RUB'))
     expect(meta.closest('.close-table__meta')).not.toBeNull()
     // the figure is no longer a line of its own
     expect(document.querySelector('.close-table__hint')).toBeNull()
@@ -331,7 +332,7 @@ describe('Month-close wizard: one ruled table per member', () => {
     renderScreen()
     await screen.findByLabelText('Balance: Quillmark Bank')
     const bank = screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('tr')!
-    fireEvent.click(within(bank).getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(within(bank).getByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     expect(within(bank.nextElementSibling as HTMLElement).getAllByText('not filled')).toHaveLength(3)
     expect(within(bank).queryByText(/^Not filled in/)).toBeNull()
     expect(document.querySelector('.close-table__missing')).toBeNull()
@@ -469,7 +470,7 @@ describe('Month-close wizard: the balance next to last month', () => {
   it('a flow shows its amount in short, not a difference', async () => {
     echo(lastMonth)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     const expense = screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })
     type(expense, '25000')
     expect(expense).toHaveValue('25,000')
@@ -510,7 +511,7 @@ describe('Month-close wizard: the balance next to last month', () => {
     stubState(lastMonth)
     renderScreen()
     expect(await screen.findByLabelText('Balance: Quillmark Bank')).not.toHaveAttribute('inputmode')
-    fireEvent.click(screen.getByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
     expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveAttribute('inputmode', 'decimal')
     expect(screen.queryByRole('button', { name: 'Change the sign' })).toBeNull()
   })

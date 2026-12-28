@@ -114,8 +114,8 @@ export function AskClaudePage() {
 function ManualQuestion() {
   const { t } = useTranslation()
   const snapshot = useSnapshot()
-  return <SettingsSection title={t('modules.advisor.manual.title')}>
-    <p>{t('modules.advisor.manual.description')}</p>
+  return <SettingsSection title={t('modules.advisor.manual.heading')}>
+    <p>{t('modules.advisor.manual.text')}</p>
     {snapshot.isPending ? <Loading className="advisor-state" /> : snapshot.isError ? <PageError className="advisor-state" />
       : <CopyPromptButton metric="net_worth" label={t('modules.advisor.manual.preview')} />}
   </SettingsSection>

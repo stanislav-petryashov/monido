@@ -6,7 +6,7 @@ import { accountKey } from '../../domain/accounts'
 import { catchUpProblems, cellHint, cellKey, type CatchUpRow } from '../../domain/catchUp'
 import { shiftMonth } from '../../domain/dates'
 import { balanceCheck } from '../../domain/monthClose'
-import { classLabel, fmtInMonth, fmtMonth, fmtMonthRange, fmtNum } from '../../lib/formatters'
+import { classLabel, fmtInMonth, fmtMoney, fmtMonth, fmtMonthRange, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { parseAmount } from './amount'
 import { EntryTable } from './ui/EntryTable'
@@ -79,7 +79,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
                         <NumberInput label={t('data.close.catchUp.cell', { account: row.name, member: row.member, month: fmtMonth(month) })} value={texts[ri][ci]} decimals={2} signed guessThousands
                           invalid={parseAmount(texts[ri][ci]).invalid}
                           onChange={text => type(ri, ci, text)}
-                          hint={value === null && hint !== undefined ? t('data.close.catchUp.hint', { month: fmtMonth(hintMonth), amount: hidden ? PRIVACY_MASK : fmtNum(hint, 2) }) : undefined} />
+                          hint={value === null && hint !== undefined ? t('data.close.catchUp.hint', { month: fmtMonth(hintMonth), amount: hidden ? PRIVACY_MASK : fmtMoney(hint) }) : undefined} />
                         {warning && <p className="field__check">{warning}</p>}
                       </td>
                     )

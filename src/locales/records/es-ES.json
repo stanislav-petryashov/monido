@@ -165,7 +165,6 @@
           "previous": "Restaurar los valores registrados antes de esta edición."
         },
         "actor": {
-          "family": "Contraseña familiar",
           "demo": "Visitante de la demo"
         },
         "undone": "Cambio deshecho: {{change}}",
@@ -194,7 +193,6 @@
       }
     },
     "params": {
-      "inflation": "Inflación",
       "inflationShown": "Inflación para los cálculos: {{rate}} % anual, en {{currency}}",
       "inflationSaved": "Inflación guardada",
       "backupSaved": "Copia de la base de datos guardada",
@@ -261,16 +259,11 @@
       "backupTitle": "Copia de seguridad de la base de datos",
       "csvTitle": "Tablas CSV",
       "csvNote": "Para consultar y analizar en hojas de cálculo. No sirve para restaurar datos.",
-      "backupPrivacy": "Las copias de seguridad contienen datos personales. Guárdalas en un lugar seguro.",
       "restoreWarning": "Los datos se sustituirán. Antes guardaremos una copia de la base de datos actual. Los datos de inicio de sesión no cambian.",
       "dateFormat": "Formato de fecha",
       "currencySearchShort": "Código o nombre",
-      "return": "Rentabilidad esperada",
-      "returnHint": "La rentabilidad anual que esperas de lo que tiene la meta de independencia financiera. Su previsión crece a ese ritmo y su banda queda tres puntos por encima y por debajo.",
       "returnInput": "Rentabilidad anual",
       "returnShown": "{{rate}} % anual",
-      "returnInUse": "En uso: {{rate}} % anual.",
-      "returnDefault": "Sin fijar: las previsiones usan un {{rate}} % anual.",
       "returnInvalid": "De 0 a {{max}} %",
       "returnSaved": "Rentabilidad esperada guardada"
     },
@@ -628,7 +621,6 @@
       "noConnection": "sin conexión con el servidor",
       "unsaved": "Hay cambios sin guardar",
       "retry": "Reintentar",
-      "saveDraft": "Guardar borrador",
       "old": "Meses anteriores que puedes completar",
       "oldMissing_one": "{{month}}: faltan datos de {{count}} cuenta",
       "oldMissing_many": "{{month}}: faltan datos de {{count}} cuentas",
@@ -657,9 +649,6 @@
       "activeHelp": "Dinero recibido por tu trabajo, como el sueldo neto, las primas o los honorarios.",
       "passiveHelp": "Ingresos procedentes de tus ahorros o bienes, como intereses, dividendos o alquileres.",
       "expenseHelp": "Dinero gastado desde esta cuenta durante el mes. Excluye las transferencias entre tus propias cuentas. Registra las cuotas de préstamos en el apartado de préstamos.",
-      "periodTitle": "Cierre de {{month}}",
-      "periodIntro": "Introduce los saldos a {{date}}. El informe familiar mostrará estos saldos junto con los ingresos y gastos.",
-      "periodIntroBalance": "Introduce los saldos a {{date}} para el informe familiar.",
       "balanceAt": "Saldo a {{date}}",
       "unchangedHelp": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se registrarán cero ingresos y gastos.",
       "unchangedHelpBalance": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se copiará el saldo anterior.",
@@ -758,8 +747,6 @@
       "accountCurrencies": "Monedas de las cuentas",
       "addCurrency": "Añadir una moneda",
       "trackOff": "Cerrar los meses solo con saldos. Los ingresos y gastos introducidos antes se conservan.",
-      "inflationHint": "Para calcular el crecimiento real del patrimonio.",
-      "inflationHelp": "Elige la moneda de los gastos diarios.",
       "imf": "Datos del FMI",
       "inflationMissing": "El crecimiento real del patrimonio no se calcula.",
       "forTotals": "para los totales",
@@ -767,7 +754,6 @@
     },
     "history": {
       "title": "Importar historial",
-      "text": "Trae los meses anteriores a tu inicio: saldos de fin de mes desde una hoja de cálculo, una fila por mes y una columna por cuenta, o una fila por saldo (mes, cuenta, saldo, moneda). Cada mes se cierra completo; los ingresos y gastos quedan vacíos.",
       "endsAt": "La hoja debe terminar en {{month}}, el mes anterior a tu primer mes cerrado.",
       "until": "La hoja puede terminar como muy tarde en {{month}}; el asistente de cierre del mes sigue después.",
       "paste": "Pega la hoja o elige un archivo",

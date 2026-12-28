@@ -530,7 +530,6 @@
     },
     "loans": {
       "title": "Loan payments",
-      "loan": "Loan",
       "note": "Filled in from each loan’s schedule. Change an amount if the bank charged something else; zero if nothing was paid.",
       "amount": "Amount",
       "scheduled": "By schedule: {{amount}}",
@@ -731,7 +730,7 @@
     "close": "Close month",
     "accounts": "Accounts",
     "history": "Change history",
-    "setup": "Setup wizard",
+    "setup": "Step-by-step setup",
     "group": {
       "main": "Main",
       "money": "Money",
@@ -1209,8 +1208,9 @@
   "users": {
     "signIn": {
       "choose": "Sign-in method",
+      "enableWho": "Whoever installed Monido can turn sign-in on.",
+      "enableHow": "How to turn sign-in on",
       "options": {
-        "none": "No authentication",
         "password": "Family password",
         "telegram": "Telegram"
       },
@@ -1218,9 +1218,8 @@
         "password": "Everyone signs in with the family password and has all rights; the switches below apply in the Telegram bot.",
         "telegram": "Each person signs in with their own Telegram account and has their own rights.",
         "demo": "This is a demo: sign-in and rights are not used.",
-        "none": "Sign-in is disabled. Anyone with access to this address has full permissions."
+        "none": "There is no password: anyone who opens this address sees everything and can change it."
       },
-      "locked": "Changes only through .env",
       "fallback": "Telegram sign-in was switched off at start: no account that manages users and settings has a linked Telegram. Link one and switch again, or stay on the family password.",
       "keepPassword": "Stay on the family password",
       "password": {
@@ -1350,8 +1349,6 @@
   },
   "notifications": {
     "title": "Notifications",
-    "channels": "Delivery channels",
-    "channelsHint": "Connect services that send notifications.",
     "recipients": "Recipients",
     "recipientsHint": "Who receives reminders in Telegram.",
     "schedule": "Schedule",
@@ -1366,6 +1363,6 @@
     "forMember": "Reminders: {{name}}",
     "chatSettings": "Chat settings",
     "legacy": "Previously linked chat",
-    "connectFirst": "Connect the Telegram bot under Delivery channels. You can prepare the schedule now."
+    "waitingBot": "Reminders start once you connect the bot."
   }
 }

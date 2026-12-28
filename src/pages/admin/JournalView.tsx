@@ -11,6 +11,7 @@ import type { ChangeEntry } from '../../domain/api'
 import { isRevertible, journalActor, journalLine, journalTableName, journalSummary, journalUndoEffect, journalDetails } from './journal'
 import { useConfirm } from '../../lib/notifyState'
 import { tableQuery, useAdminWrite, useLoadFailedToast } from './adminQuery'
+import { useAuth } from '../../lib/authState'
 import { useCan } from '../../lib/rights'
 import { usePrivacy } from '../../lib/privacy'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
@@ -42,6 +43,7 @@ export function JournalView() {
   const queryClient = useQueryClient()
   const [object, setObject] = useState('')
   const [author, setAuthor] = useState('')
+  const signInOff = useAuth().mode === 'none'
   const [busy, setBusy] = useState<number | null>(null)
 
   async function revert(entry: ChangeEntry) {
@@ -88,7 +90,7 @@ export function JournalView() {
         </Select></Field>
         <Field label={t('data.journal.who')}><Select value={author} onChange={event => setAuthor(event.target.value)}>
           <option value="">{t('ux.allAuthors')}</option>
-          {authors.map(name => <option key={name} value={name}>{journalActor(entries.find(entry => entry.actor === name)!)}</option>)}
+          {authors.map(name => <option key={name} value={name}>{journalActor(entries.find(entry => entry.actor === name)!, signInOff)}</option>)}
         </Select></Field>
         {(object || author) && <button className="btn btn--quiet" onClick={() => { setObject(''); setAuthor('') }}>{t('data.journal.resetFilters')}</button>}
       </div>
@@ -102,7 +104,7 @@ export function JournalView() {
           return <Disclosure key={e.id} className="journal-entry" titleAs="span" title={<>
             <time className="journal-time" dateTime={e.ts} title={fmtDayTime(e.ts)}>{Number.isNaN(date.getTime()) ? e.ts : timeFormat.format(date)}</time>
             <span className="journal-description">{summary(e)}</span>
-            <span className="journal-context"><Chip color={color}>{operation}</Chip><span className="journal-actor">{journalActor(e)}</span></span>
+            <span className="journal-context"><Chip color={color}>{operation}</Chip><span className="journal-actor">{journalActor(e, signInOff)}</span></span>
           </>}>
             {canEdit && isRevertible(e, canManage) && !reverted.has(e.id) && <div className="journal-undo">
               <p><strong>{t('data.journal.undoNotice')}</strong>{journalUndoEffect(e, hidden)}</p>

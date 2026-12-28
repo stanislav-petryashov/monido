@@ -86,7 +86,7 @@ describe('the categories screen on the demo family', () => {
       'Loan payments Car loan, Maple Street mortgage', 'Brisaluna card (Annika)Other source', 'Harborline card (Ryan)Other source',
     ])
     const harborline = within(await table()).getByText('Harborline Checking').closest('tr')!
-    expect(harborline).toHaveTextContent('$3,230.00 of $3,530.00$300.00 left')
+    expect(harborline).toHaveTextContent('$3,230 of $3,530$300 left')
     // every demo account moves every month (the line itself is covered by FlowsScreen.test.tsx)
     expect(screen.queryByText(/^No movement in September/)).toBeNull()
     expect(within(await table()).getByText('Loan payments').closest('tr')).toHaveTextContent('$3,065split by themselves')
@@ -98,7 +98,7 @@ describe('the categories screen on the demo family', () => {
     fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
     const editor = await screen.findByRole('form', { name: HARBORLINE })
     const expenses = within(editor).getByRole('group', { name: 'Expenses' })
-    expect(expenses).toHaveTextContent('Of 3,530.00: 3,230.00 allocated, 300.00 unallocated')
+    expect(expenses).toHaveTextContent('Of 3,530: 3,230 allocated, 300 unallocated')
     fireEvent.click(within(editor).getByRole('button', { name: 'Add expense line' }))
     const lines = within(expenses).getAllByRole('group', { name: /^Expense line/ })
     const last = lines[lines.length - 1]!

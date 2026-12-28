@@ -1,3 +1,4 @@
+import { Disclosure } from '../../components/ui/Disclosure'
 import { Loading } from '../../components/ui/Loading'
 import { useId, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -113,7 +114,7 @@ export function HistoryImport() {
 
   const rule = history.endsAt ? t('data.history.endsAt', { month: fmtMonth(history.endsAt) }) : t('data.history.until', { month: fmtMonth(history.until) })
   return (
-    <SettingsSection title={t('data.history.title')} description={t('data.history.text')}>
+    <SettingsSection title={t('data.history.title')} description={t('data.history.lead')}>
       <div className="history-import">
         {history.imported && (
           <div className="data-task">
@@ -122,6 +123,7 @@ export function HistoryImport() {
           </div>
         )}
         <p className="note note--help">{rule}</p>
+        <Disclosure variant="inline" title={t('data.history.formatTitle')}><p>{t('data.history.format')}</p></Disclosure>
         {/* privacy mode hides the pasted amounts; the sheet stays as it was pasted */}
         {hidden
           ? <p id={textId} className="note note--help">{t(text ? 'data.history.hiddenPasted' : 'data.history.hidden')}</p>

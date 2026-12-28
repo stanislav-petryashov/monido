@@ -35,6 +35,8 @@ export interface RouteDef {
   actionInTitle?: true
   /** The title row's line under the title in place of the data month and rate (`Freshness`) */
   subtitle?: ComponentType
+  /** A dashboard page without amounts: the title row has no data month, rate or currency pills */
+  noAmounts?: true
   badge?: RouteBadge
   /** `false`: a page the menu does not list, reached by a link from outside (the consent screen of Claude's connector) */
   menu?: false

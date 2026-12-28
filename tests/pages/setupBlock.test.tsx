@@ -8,11 +8,11 @@ describe('SetupBlock', () => {
   beforeEach(() => { stubApi(); window.history.replaceState(null, '', '/settings/backup') })
   afterEach(() => { resetAuth() })
 
-  it('describes the wizard and opens /setup', () => {
+  it('describes the setup and opens /setup', () => {
     renderAdmin(<SetupBlock />)
-    expect(screen.getByRole('heading', { name: 'Setup wizard' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Step-by-step setup' })).toBeInTheDocument()
     expect(screen.getByText(/Language, family members and currencies/)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Open wizard' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Open the setup' }))
     expect(window.location.pathname).toBe('/setup')
   })
 
@@ -25,7 +25,7 @@ describe('SetupBlock', () => {
   it('names the edit right for a manager who cannot edit', () => {
     setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, manage: true } } })
     renderAdmin(<SetupBlock />)
-    expect(screen.queryByRole('button', { name: 'Open wizard' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Open the setup' })).toBeNull()
     expect(screen.getByRole('note')).toHaveTextContent('View only: editing is unavailable')
     expect(screen.getByRole('note')).not.toHaveTextContent('manage users and settings')
   })
@@ -33,7 +33,7 @@ describe('SetupBlock', () => {
   it('renders nothing in the demo', () => {
     setAuth({ mode: 'demo' })
     renderAdmin(<SetupBlock />)
-    expect(screen.queryByRole('heading', { name: 'Setup wizard' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Open wizard' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Step-by-step setup' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Open the setup' })).toBeNull()
   })
 })

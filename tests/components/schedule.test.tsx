@@ -70,6 +70,6 @@ describe('EarlyPaymentsTable', () => {
     unmount()
     render(<EarlyPaymentsTable total={500} selectedEPs={[{ rowid: 1, id: 1, loan_name: 'L', payment_date: '2031-02-10', amount: 500, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }]} {...props} />)
     expect(screen.getByText('1 payment, $500, newest first')).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: '$500.00' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: '$500' })).toBeInTheDocument()
   })
 })

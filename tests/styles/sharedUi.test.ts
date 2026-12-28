@@ -47,7 +47,6 @@ describe('shared UI ownership', () => {
     'src/modules/cashflow/BreakdownBlock.tsx',
     'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',
-    'src/pages/admin/MonthCloseView.tsx',
     'src/pages/admin/accounts/MonthTable.tsx',
     'src/pages/admin/loans/EarlyPaymentsTable.tsx',
     'src/pages/admin/loans/ScheduleTable.tsx',
@@ -82,8 +81,6 @@ describe('shared UI ownership', () => {
     const allocation = readFileSync(`${ROOT}/src/components/finance/AllocationMeter.tsx`, 'utf8')
     expect(allocation).toContain('<ProgressTrack ')
     expect(allocation).not.toContain('role="progressbar"')
-    const admin = readCss('src/styles/admin.css')
-    expect(admin.match(/\.close-table tr\s*\{[^}]*display:\s*grid/g)).toHaveLength(1)
     const shell = readCss('src/styles/shell.css')
     // every page's action cluster follows the title on its line (order 2, before the tools); the title row has no per-page layout
     expect(shell).toMatch(/\.title-row__end\s*\{[^}]*order:\s*2/)

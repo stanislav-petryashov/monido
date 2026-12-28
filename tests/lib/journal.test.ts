@@ -187,8 +187,10 @@ describe('human journal and safe details', () => {
   })
 })
 
-it('translates the anonymous family author and keeps cents visible in human amounts', () => {
-  expect(journalActor({ ...base, actor: 'family', source: 'admin' })).toBe('Family password')
+it('translates the anonymous family author and writes whole amounts, with cents only where nothing else changed', () => {
+  expect(journalActor({ ...base, actor: 'family', source: 'admin' })).toBe('Shared family sign-in')
+  expect(journalActor({ ...base, actor: 'family', source: 'admin' }, true)).toBe('No sign-in')
+  expect(journalSummary(entry({ before_json: '{"value":10.1,"currency":"USD"}', after_json: '{"value":25.7,"currency":"USD"}' }))).toContain('10 USD → 26 USD')
   expect(journalSummary(entry({ before_json: '{"value":10.1,"currency":"USD"}', after_json: '{"value":10.2,"currency":"USD"}' }))).toContain('10.1 USD → 10.2 USD')
 })
 

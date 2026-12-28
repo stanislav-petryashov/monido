@@ -7,7 +7,7 @@ import { telegramGroups, telegramPreferences } from './familyTelegram'
 import { sha256Hex } from './secrets'
 import { commitMutation } from './mutations'
 import { getSnapshot } from './snapshot'
-import { GROUPING, type Translate } from '../i18n/core'
+import { formatAmount, type Translate } from '../i18n/core'
 import { monthTitle } from '../i18n/dates'
 import { isMonthChange } from '../domain/capitalChange'
 import type { FinanceSnapshot } from '../domain/types'
@@ -46,7 +46,7 @@ export async function handleFamilyTelegram(update: BotUpdate, { db, token, usern
     const capital = snapshot.capital
     // a balance missing or without a rate leaves the totals it is part of unknown, as on Overview
     const coverage = capital && snapshot.capitalCoverage.find(c => c.month === capital.date.slice(0, 7))
-    const amount = (known: boolean | undefined, v: number) => (known ? new Intl.NumberFormat(lang, { maximumFractionDigits: 0, useGrouping: GROUPING }).format(v) : '—')
+    const amount = (known: boolean | undefined, v: number) => (known ? formatAmount(v, lang) : '—')
     text = capital ? t('familyTelegram.bot.summary', {
       date: snapshot.asOf.capitalDate, currency: snapshot.baseCurrency,
       assets: amount(coverage?.assetsKnown, capital.assets),
@@ -66,14 +66,12 @@ export async function handleFamilyTelegram(update: BotUpdate, { db, token, usern
 function monthLines(t: Translate, s: FinanceSnapshot, fmt: (v: number) => string): string {
   const change = s.capitalChange.at(-1)
   if (!change) return ''
-  // Intl writes a hyphen: the app's minus sign, as on screen
-  const signedFmt = (v: number) => (v < 0 ? `−${fmt(-v)}` : fmt(v))
-  const sign = (v: number) => (v > 0 ? `+${fmt(v)}` : signedFmt(v))
+  const sign = (v: number) => (v > 0 ? `+${fmt(v)}` : fmt(v))
   const milestones = s.milestones.filter(m => m.month === change.month && m.announced).sort((a, b) => Number(b.headline) - Number(a.headline))
   // a gap month has no change to tell; its milestones (a loan paid off) still count
   const told = isMonthChange(change)
-    ? [t('data.close.monthChange', { month: monthTitle(t, change.month), change: sign(change.end - change.start) }), changeText(t, change, signedFmt)]
+    ? [t('data.close.monthChange', { month: monthTitle(t, change.month), change: sign(change.end - change.start) }), changeText(t, change, fmt)]
     : []
-  const lines = [...told, ...milestones.map(m => milestoneText(t, m, v => fmt(v)))]
+  const lines = [...told, ...milestones.map(m => milestoneText(t, m, fmt))]
   return lines.length ? ['', ...lines].join('\n') : ''
 }

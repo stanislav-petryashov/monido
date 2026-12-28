@@ -11,7 +11,6 @@ import { Field } from './ui/Field'
 import { NumberInput } from './ui/NumberInput'
 import { Select } from './ui/Select'
 import { Notice } from '../../components/ui/Notice'
-import { SettingsSection } from './ui/SettingsSection'
 import { useSingleFlight } from './useSingleFlight'
 
 /** Inflation by country, % a year */
@@ -20,28 +19,31 @@ const WRITES = ['parameters', 'currencies'].map(table => tableQuery(table).query
 
 /**
  * The inflation real growth is measured against, and its currency: inflation belongs to the country the family spends
- * in, so it is entered once, in that country's currency. No default: until both are set, there is no real growth.
+ * in, so it is entered once, in that country's currency: the family's own unless another is chosen. No default rate: until
+ * it is set, there is no real growth.
  * The value is the `inflation_rate` parameter (created on the first save); the currency is the `inflation` flag of the
  * currencies table. Every write refreshes the snapshot.
  */
-export function InflationSettings({ parameters, currencies, readOnly }: { parameters: Parameter[]; currencies: Currency[]; readOnly: boolean }) {
+export function InflationSettings({ parameters, currencies, familyCurrency, readOnly }: { parameters: Parameter[]; currencies: Currency[]; familyCurrency: string; readOnly: boolean }) {
   const { t } = useTranslation()
   const send = useSnapshotWrite(WRITES)
   const queryClient = useQueryClient()
   const [run, pending] = useSingleFlight()
   const stored = parameters.find(p => p.key === 'inflation_rate') ?? null
   const flagged = currencies.find(c => Number(c.inflation) === 1) ?? null
-  const saved = { text: stored ? String(stored.value) : '', currency: flagged?.code ?? '' }
+  const saved = { text: stored ? String(stored.value) : '', currency: flagged?.code ?? familyCurrency }
   const [draft, setDraft] = useState<typeof saved | null>(null)
+  const [choosing, setChoosing] = useState(false)
   const shown = draft ?? saved
+  const otherCurrency = choosing || saved.currency !== familyCurrency
   const value = parseDecimal(shown.text)
   const invalid = shown.text !== '' && value === null
   const changed = shown.text !== saved.text || shown.currency !== saved.currency
-  const unchanged = value === stored?.value && shown.currency === saved.currency
+  const unchanged = value === stored?.value && shown.currency === flagged?.code
   const valid = value !== null && currencies.some(c => c.code === shown.currency)
 
   async function save() {
-    if (readOnly || !valid || !changed || unchanged) return
+    if (readOnly || !valid || unchanged) return
     await run(async () => {
       const current = queryClient.getQueryData(tableQuery<Parameter>('parameters').queryKey)?.rows.find(p => p.key === 'inflation_rate') ?? stored
       const rows = queryClient.getQueryData(tableQuery<Currency>('currencies').queryKey)?.rows ?? currencies
@@ -66,34 +68,29 @@ export function InflationSettings({ parameters, currencies, readOnly }: { parame
     })
   }
 
+  if (readOnly) return <p className="note note--help">{stored && flagged ? t('data.params.inflationShown', { rate: fmtNum(stored.value, 3), currency: flagged.code }) : t('data.general.inflationMissingTitle')}</p>
   return (
-    <SettingsSection title={t('data.params.inflation')} description={readOnly ? undefined : t('data.general.inflationHint')}>
-      {readOnly ? (
-        <p className="note note--help">{stored && flagged ? t('data.params.inflationShown', { rate: fmtNum(stored.value, 3), currency: flagged.code }) : '—'}</p>
-      ) : (
-        <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.inflation')}>
-          <fieldset className="general-fieldset" disabled={pending}>
-            <div className="general-fields">
-              <Field label={t('data.params.inflationInput')}>
-                <NumberInput label={t('data.params.inflationInput')} unit={t('common.unit.percent')} value={shown.text}
-                  onChange={text => setDraft({ ...shown, text })} decimals={3} signed invalid={invalid} />
-              </Field>
-              <Field label={t('common.currency')}>
-                <Select value={shown.currency} onChange={e => setDraft({ ...shown, currency: e.target.value })}>
-                  <option value="">—</option>
-                  {currencies.map(c => <option key={c.rowid} value={c.code}>{c.code}</option>)}
-                </Select>
-              </Field>
-            </div>
-            <p className="note note--help">{t('data.general.inflationHelp')} <a className="link-accent" href={IMF_URL} target="_blank" rel="noopener noreferrer">{t('data.general.imf')}</a></p>
-            {!stored || !flagged ? <Notice tone="warning" title={t('data.general.inflationMissingTitle')}>{t('data.general.inflationMissing')}</Notice> : null}
-            <div className="general-actions">
-              {changed && <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>}
-              <button type="submit" className="btn btn--primary" disabled={!valid || !changed || unchanged}>{t('data.common.save')}</button>
-            </div>
-          </fieldset>
-        </form>
-      )}
-    </SettingsSection>
+    <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.inflationInput')}>
+      <fieldset className="general-fieldset" disabled={pending}>
+        <div className="general-fields">
+          <Field label={t('data.params.inflationInput')}>
+            <NumberInput label={t('data.params.inflationInput')} value={shown.text}
+              onChange={text => setDraft({ ...shown, text })} decimals={3} signed invalid={invalid} />
+          </Field>
+          {otherCurrency && <Field label={t('common.currency')}>
+            <Select value={shown.currency} onChange={e => setDraft({ ...shown, currency: e.target.value })}>
+              {currencies.map(c => <option key={c.rowid} value={c.code}>{c.code}</option>)}
+            </Select>
+          </Field>}
+        </div>
+        <p className="note note--help">{t('data.general.inflationMeaning')} <a className="link-accent" href={IMF_URL} target="_blank" rel="noopener noreferrer">{t('data.general.imf')}</a></p>
+        {!otherCurrency && <p className="note"><button type="button" className="link-button" onClick={() => setChoosing(true)}>{t('data.general.otherCurrency')}</button></p>}
+        {!stored || !flagged ? <Notice tone="warning" title={t('data.general.inflationMissingTitle')}>{t('data.general.inflationMissing')}</Notice> : null}
+        {(changed || (stored && !flagged)) && <div className="general-actions">
+          {changed && <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>}
+          <button type="submit" className="btn btn--primary" disabled={!valid || unchanged}>{t('data.common.save')}</button>
+        </div>}
+      </fieldset>
+    </form>
   )
 }

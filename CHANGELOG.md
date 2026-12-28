@@ -23,6 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Accounts and debts" on Overview names the period of the lines and the month of the change once, in the column titles, and draws loans in the same calm colour as accounts.
 - The currency switch no longer writes "(family)"; a tooltip names the main currency.
 - The first setup uses plainer words and shows no notifications over its buttons.
+- Amounts are shown in whole units everywhere, without cents; less than one unit reads "<1 ₽". What you type and what is calculated stay exact.
+- "Close month" has no "Save draft" button: the draft saves by itself, and "Retry" appears only after a failed save. The page opens with one question, how much money was in each account on the month's last day; the bottom line leaves out zeros and says that expenses hold the loan payments.
+- Loan payments of the month are a plain list, and "By schedule" shows only when your amount differs from it.
+- With sign-in switched off, "Family and access" and "Connect Claude" say so in plain words and link to how to turn it on. The change history writes "No sign-in" instead of "Family password".
+- Inflation and expected return are folded under "For calculations" at the end of Settings → General. Inflation takes the family currency by itself; an emptied savings growth goes back to 8%.
+- Settings → Data explains the copy, the import of past months and the step-by-step setup in plain words.
+- Reminders: recipients appear once the Telegram bot is connected.
+- The Advisor page shows no exchange rate or currency switch, as it holds no amounts.
 - Every new account, property and loan needs an owner, also in the import of history. One recorded without an owner earlier keeps working and asks for it when edited.
 - The switches of periods and views look the same on every page.
 - Assets offers only the periods it can compare, and says what to do while there is one closed month. Before, the period buttons were there but could not be pressed.
@@ -64,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A form that refuses a field always says why: now and then only the red border showed.
 - The advisor's stress test (the largest earner's income stops) counts expenses not sorted into categories. It counted only the sorted mandatory ones, so a family that had sorted a small part of its expenses was told the test was passed.
 - "Left for living" in the advisor's answers no longer includes expenses that are not sorted into categories: they may be mandatory.
 - A loan payment is in "Loan payments" by itself on "Income and expenses" and Overview. It counted as not split, so "Split <amount>" asked for money the app already knew about.

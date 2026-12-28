@@ -105,14 +105,6 @@ describe('users', () => {
     expect(screen.queryByText(/switched off at start/)).toBeNull()
   })
 
-  it('a locked mode explains that sign-in settings are read-only', async () => {
-    signIn(MANAGER)
-    stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password', locked: true }))
-    renderAdmin(<UsersView />)
-    expect(await screen.findByText('Changes only through .env')).toBeInTheDocument()
-    expect(screen.queryByText('AUTH_MODE')).toBeNull()
-  })
-
   it('a Telegram sign-in switched off at start is a warning chip', async () => {
     signIn(MANAGER)
     stubUsers(view({ mode: 'password' }), undefined, authView({ mode: 'password', fallback: 'password' }))
@@ -395,29 +387,19 @@ describe('users', () => {
   })
 
   it.each([
-    // [case, mode, locked, a text that shows the view has loaded, the switch offered]
-    ['password mode (offered)', 'password', false, /the switches below apply in the Telegram bot/, true],
-    ['a locked password mode (not offered)', 'password', true, 'Changes only through .env', false],
-    ['telegram mode (not offered)', 'telegram', false, /signs in with their own Telegram account/, false],
-  ] as const)('the switch to Telegram sign-in in %s', async (_, mode, locked, loaded, offered) => {
+    // [case, mode, a text that shows the view has loaded, the switch offered]
+    ['password mode (offered)', 'password', /the switches below apply in the Telegram bot/, true],
+    ['telegram mode (not offered)', 'telegram', /signs in with their own Telegram account/, false],
+  ] as const)('the switch to Telegram sign-in in %s', async (_, mode, loaded, offered) => {
     signIn(MANAGER, null)
-    stubUsers(view({ mode }), undefined, authView({ mode, locked }))
+    stubUsers(view({ mode }), undefined, authView({ mode }))
     renderAdmin(<UsersView />)
     expect(await screen.findByText(loaded)).toBeInTheDocument()
     const select = await screen.findByRole('combobox', { name: 'Sign-in method' })
-    expect(select).toHaveProperty('disabled', locked)
     if (offered) fireEvent.change(select, { target: { value: 'telegram' } })
     if (offered) expect(await screen.findByRole('button', { name: 'Confirm in Telegram' })).toBeInTheDocument()
     else expect(screen.queryByRole('button', { name: 'Confirm in Telegram' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Switch to Telegram sign-in' }) !== null).toBe(offered)
-  })
-
-  it('no way back to the password while the mode is locked', async () => {
-    signIn(MANAGER)
-    stubUsers(view(), undefined, authView({ locked: true }))
-    renderAdmin(<UsersView />)
-    expect(await screen.findByText('Changes only through .env')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Switch to the family password…' })).toBeNull()
   })
 
   it('a Users write refreshes the auth-settings view', async () => {

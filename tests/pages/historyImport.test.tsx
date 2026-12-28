@@ -30,7 +30,7 @@ describe('Settings → Data → Import history', () => {
     const ok = { months: ['2031-03', '2031-04'], balances: 3, closures: 1, newAccounts: 1, problems: [] }
     const calls = stub(base, { 'POST /api/month-close/history/preview': ok, 'POST /api/month-close/history': { months: ok.months, balances: 3 } })
     renderAdmin(<HistoryImport />)
-    expect(await screen.findByText('The sheet must end at April 2031, the month before your first closed one.')).toBeInTheDocument()
+    expect(await screen.findByText('The last month in the spreadsheet: April 2031. The months after it are already entered.')).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Paste the sheet or choose a file'), { target: { value: SHEET } })
     // the recorded account keeps its owner and currency; the new one is the only member's, a bank account
     const names = screen.getAllByRole('textbox', { name: 'Name' }) as HTMLInputElement[]

@@ -59,7 +59,7 @@ describe('the Loans page on 10.11.2026', () => {
     const row = screen.getByRole('button', { name: new RegExp(MORTGAGE.name) })
     expect(row).toHaveTextContent('$371,728')
     expect(row).toHaveTextContent('Ryan, 6.5%')
-    expect(row).toHaveTextContent('$2,569.75/mo')
+    expect(row).toHaveTextContent('$2,570/mo')
     expect(row).toHaveTextContent('until 06/15/2050, 10.6% repaid')
     expect(screen.getByRole('button', { name: /Car loan/ })).toHaveTextContent('$12,333')
     expect(container.querySelector('.re-share')).toHaveTextContent('Payments a month$3,065 (21.8% of income)')
@@ -72,7 +72,7 @@ describe('the Loans page on 10.11.2026', () => {
     render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
     expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026; in the September net worth $372,282'])
-    expect(kpi('Monthly payment')).toEqual(['$2,569.75', '11/15/2026, interest $2,013.53'])
+    expect(kpi('Monthly payment')).toEqual(['$2,570', '11/15/2026, interest $2,014'])
     expect(kpi('Last payment')).toEqual(['06/15/2050', '284 payments left'])
     expect(kpi('Interest ahead')).toEqual(['$356,283', '$728,012 to pay in all'])
     expect(screen.getByText('Repaid $44,272 of $416,000')).toBeInTheDocument()
@@ -110,7 +110,7 @@ describe('the Loans page on 10.11.2026', () => {
     expect(next.querySelector('.ln-payment-balance')).toHaveAttribute('data-label', 'Balance after payment')
     const bankRow = container.querySelector('.ln-eps tbody tr:last-child')!
     expect(bankRow.querySelector('[data-label="Applied to principal"]')).not.toHaveClass('ln-payment-empty')
-    expect(bankRow.querySelector('[data-label="Applied to principal"]')).toHaveTextContent('$4,991.35')
+    expect(bankRow.querySelector('[data-label="Applied to principal"]')).toHaveTextContent('$4,991')
     expect(container.querySelector('.ln-eps tbody tr:first-child [data-label="Applied to principal"]')).toHaveClass('ln-payment-empty')
   })
 
@@ -139,7 +139,7 @@ describe('the early payment previewed in place', () => {
     const editor = await open()
     const [term, payment] = within(editor).getAllByRole('radio').map(r => r.closest('label')!)
     expect(term).toHaveTextContent('Reduce termlast payment 09/15/2049instead of 06/15/2050, 9 payments fewerinterest −$17,410')
-    expect(payment).toHaveTextContent('Reduce paymentpayment $2,532.65instead of $2,569.75, the same terminterest −$3,728')
+    expect(payment).toHaveTextContent('Reduce paymentpayment $2,533instead of $2,570, the same terminterest −$3,728')
     // the limit is the balance on the draft's day: after the 15.11 payment, below today's
     expect(within(editor).getByText('Max: 371,172')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Early payment' })).toHaveClass('btn--ghost')

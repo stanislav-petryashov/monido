@@ -22,23 +22,20 @@ import { OptionPicker } from '../admin/ui/OptionPicker'
 import { CurrentPasswordField } from './CurrentPasswordField'
 import { TokenField } from './BotToken'
 import { useSaveToken } from './useSaveToken'
+import { EnableSignIn } from './EnableSignIn'
 import { SignInSwitch } from './SignInSwitch'
 import { OidcSwitch } from './OidcSwitch'
 import { useCurrentPassword } from './useCurrentPassword'
 import { useSingleFlight } from '../admin/useSingleFlight'
 
-/** The mode sentence, a read-only note, and the warning after a fallback at start. */
-function ModeLine({ mode, locked = false, fallback = null, stored = 'password' }: { mode: UsersView['mode']; locked?: boolean; fallback?: AuthSettingsView['fallback']; stored?: AuthSettingsView['stored'] }) {
+/** The mode sentence, who can turn sign-in on while it is off, and the warning after a fallback at start. */
+function ModeLine({ mode, fallback = null, stored = 'password' }: { mode: UsersView['mode']; fallback?: AuthSettingsView['fallback']; stored?: AuthSettingsView['stored'] }) {
   const { t } = useTranslation()
   if (mode !== 'password' && mode !== 'telegram' && mode !== 'oidc' && mode !== 'demo' && mode !== 'none') return null
   return (
     <>
       <p className="note note--help">{t(`users.signIn.mode.${mode}`)}</p>
-      {locked && (
-        <p className="note note--help">
-          <Chip color="secondary">{t('users.signIn.locked')}</Chip>
-        </p>
-      )}
+      {mode === 'none' && <EnableSignIn />}
       {fallback && <p className="note note--help users-fallback"><Chip color="warning">{t(stored === 'oidc' ? 'users.signIn.fallbackOidc' : 'users.signIn.fallback')}</Chip></p>}
     </>
   )
@@ -224,16 +221,14 @@ function ModePicker({ view, write }: { view: AuthSettingsView; write: AdminWrite
   return (
     <>
       <Field label={t('users.signIn.choose')}>
-        <Select value={choice} disabled={view.locked || view.mode === 'none'} onChange={e => setChoice(e.target.value as AuthSettingsView['mode'])}>
-          {view.mode === 'none' && <option value="none">{t('users.signIn.options.none')}</option>}
+        <Select value={choice} onChange={e => setChoice(e.target.value as AuthSettingsView['mode'])}>
           {SIGN_IN_MODES.map(mode => <option key={mode} value={mode}>{t(`users.signIn.options.${mode}`)}</option>)}
         </Select>
       </Field>
-      {!view.locked && choice === 'telegram' && view.mode !== 'telegram' && <SignInSwitch onCancel={close} />}
-      {!view.locked && choice === 'oidc' && view.mode === 'password' && <OidcSwitch view={view} refused={returned.error} onCancel={close} />}
-      {!view.locked && choice === 'oidc' && view.mode === 'telegram' && <p className="note note--help">{t('users.signIn.oidc.fromTelegram')}</p>}
-      {!view.locked && choice === 'password' && view.mode !== 'password' && <BackDialog view={view} write={write} onClose={close} />}
-
+      {choice === 'telegram' && view.mode !== 'telegram' && <SignInSwitch onCancel={close} />}
+      {choice === 'oidc' && view.mode === 'password' && <OidcSwitch view={view} refused={returned.error} onCancel={close} />}
+      {choice === 'oidc' && view.mode === 'telegram' && <p className="note note--help">{t('users.signIn.oidc.fromTelegram')}</p>}
+      {choice === 'password' && view.mode !== 'password' && <BackDialog view={view} write={write} onClose={close} />}
     </>
   )
 }
@@ -274,10 +269,10 @@ export function SignInSettings({ users }: { users: UsersView }) {
   if (!view) return query.isError ? <ModeLine mode={users.mode} /> : <Loading className="reminder-state" />
   return (
     <>
-      <ModeLine mode={view.mode} locked={view.locked} fallback={view.fallback} stored={view.stored} />
+      <ModeLine mode={view.mode} fallback={view.fallback} stored={view.stored} />
       {view.fallback && !view.locked && <KeepPassword write={write} />}
       {view.mode === 'password' && <PasswordCard view={view} write={write} />}
-      <ModePicker key={view.mode} view={view} write={write} />
+      {!view.locked && view.mode !== 'none' && <ModePicker key={view.mode} view={view} write={write} />}
     </>
   )
 }

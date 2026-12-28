@@ -3,7 +3,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { accountKey, type AccountKey } from '../../domain/accounts'
 import { monthEnd } from '../../domain/dates'
 import type { DraftRow } from '../../domain/monthClose'
-import { fmtDayYear, fmtMonth, fmtMonthOf } from '../../lib/formatters'
+import { fmtDayYear, fmtMonth, fmtMonthName } from '../../lib/formatters'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { Link } from '../../components/ui/Link'
 import { rowLabel } from './closeRows'
@@ -34,11 +34,11 @@ export function CloseProgress({ rows, filledOf, month, flows, loans, first, stat
   return (
     <header className="close-intro">
       <div className="close-intro__head">
-        <h2 className="close-intro__title">{t('data.close.periodTitle', { month: fmtMonthOf(month) })}</h2>
+        <h2 className="close-intro__title">{t('data.close.enterTitle', { month: fmtMonthName(month) })}</h2>
         {action}
       </div>
       <p className="close-intro__description">
-        {t(empty ? 'data.close.firstTime' : first ? 'data.close.hintStart' : flows ? 'data.close.periodIntro' : 'data.close.periodIntroBalance', { date: fmtDayYear(monthEnd(month)) })}
+        {t(empty ? 'data.close.firstTime' : first ? 'data.close.hintStart' : 'data.close.balancesQuestion', { date: fmtDayYear(monthEnd(month)) })}
       </p>
       {!empty && statementsPath && <p className="close-intro__description"><Trans i18nKey="data.close.statement" components={{ ask: <Link to={statementsPath} className="link-accent" /> }} /></p>}
       {later.length > 0 && <p className="close-intro__later">{t('data.close.later', { months: later.map(fmtMonth).join(', ') })}</p>}

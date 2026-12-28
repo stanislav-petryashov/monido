@@ -5,7 +5,7 @@ import { useCan, useCanRunSetup } from '../../lib/rights'
 import { navigate } from '../../lib/router'
 import { SettingsSection } from '../admin/ui/SettingsSection'
 
-/** The "Setup wizard" block of Settings → Data: opens /setup to walk through the family's settings again. Not shown in the demo. */
+/** The "Step-by-step setup" block of Settings → Data: opens /setup to walk through the family's settings again. Not shown in the demo. */
 export function SetupBlock() {
   const { t } = useTranslation()
   const demo = useAuth().mode === 'demo'

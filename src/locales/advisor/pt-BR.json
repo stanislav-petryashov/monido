@@ -5,7 +5,6 @@
       "copyFailed": "Não foi possível copiar",
       "connect": {
         "unavailable": {
-          "auth_mode": "Escolha a senha da família ou o login pelo Telegram para usar o conector.",
           "app_url": "O servidor precisa estar acessível em um endereço https, e APP_URL não é um deles.",
           "fallback": "O conector do Claude está desativado enquanto o login pelo Telegram não tiver um gerente vinculado: vincule um ou mude para a senha da família."
         },
@@ -107,8 +106,6 @@
         "titleFamily": "Permitir que o Claude aja como a família?"
       },
       "manual": {
-        "title": "Copiar uma pergunta com seus dados",
-        "description": "Não precisa de conector nem de login pelo Telegram. Veja a prévia da pergunta sobre o patrimônio líquido e depois copie-a para sua própria conta do Claude. Nada é enviado automaticamente; a prévia inclui valores reais mesmo com os valores ocultos.",
         "preview": "Ver prévia da pergunta"
       },
       "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo."

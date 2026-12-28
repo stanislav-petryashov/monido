@@ -36,7 +36,7 @@ function stub(state: MonthCloseState) {
 }
 
 async function openDialog() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Enter amounts: Quillmark Bank' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
   fireEvent.click((await screen.findAllByRole('button', { name: 'Load a bank statement' }))[0])
   return screen.findByRole('dialog', { name: 'Bank statement: Quillmark Bank' })
 }
@@ -56,7 +56,7 @@ it('fills in the totals and the lines by category only after the button, and lea
   choose(dialog, CSV)
 
   const status = await within(dialog).findByText(/^Income: /)
-  expect(plain(status)).toMatch(/Income: .*5,012\.30.*expenses: .*2,200\.50/)
+  expect(plain(status)).toMatch(/Income: .*5,012.*expenses: .*2,201/)
   expect(plain(dialog)).toContain('1 operation of other months is left out.')
   expect(plain(dialog)).toContain('1 operation equals a loan payment of this month and is not counted')
 
@@ -70,7 +70,7 @@ it('fills in the totals and the lines by category only after the button, and lea
   bank.open = true
   fireEvent(bank, new Event('toggle'))
   fireEvent.change(await within(bank).findByRole('combobox', { name: 'Category in Monido' }), { target: { value: '4' } })
-  expect(plain(status)).toMatch(/expenses: .*1,500\.50/)
+  expect(plain(status)).toMatch(/expenses: .*1,501/)
   expect(writes).toEqual([])
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Fill in the amounts' }))
@@ -89,7 +89,7 @@ it('asks what unsigned amounts are, and says when a file holds no operations', a
   const sign = await within(dialog).findByRole('combobox', { name: 'Which amounts are expenses' })
   expect(within(dialog).getByRole('button', { name: 'Fill in the amounts' })).toBeDisabled()
   fireEvent.change(sign, { target: { value: 'income' } })
-  expect(plain(await within(dialog).findByText(/^Income: /))).toMatch(/expenses: .*20\.50/)
+  expect(plain(await within(dialog).findByText(/^Income: /))).toMatch(/expenses: .*21/)
 })
 
 it('drops the file before as soon as another is chosen, and an older read that ends later', async () => {

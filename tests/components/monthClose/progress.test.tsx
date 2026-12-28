@@ -29,15 +29,15 @@ it('later closes: no starting hint', () => {
 
 it('names the closing period and its actual last day without repeating the action bar count', () => {
   renderHeader([account('Cash')])
-  expect(screen.getByRole('heading', { name: 'Closing February' })).toBeVisible()
-  expect(screen.getByText(/Enter balances as of February 29, 2032/)).toBeVisible()
+  expect(screen.getByRole('heading', { name: 'Close February' })).toBeVisible()
+  expect(screen.getByText('How much money was in each account on February 29, 2032?')).toBeVisible()
   expect(screen.queryByText('Show all missing accounts')).toBeNull()
   expect(screen.queryByText(/accounts filled/)).toBeNull()
 })
 
 it('explains balances only when the household does not track cash flow', () => {
   renderHeader([account('Cash')], false)
-  expect(screen.getByText('Enter balances as of February 29, 2032 for your family report.')).toBeVisible()
+  expect(screen.getByText('How much money was in each account on February 29, 2032?')).toBeVisible()
   expect(screen.getByText('How to enter balances')).toBeVisible()
   expect(screen.queryByText('What counts as income or expenses?')).toBeNull()
 })

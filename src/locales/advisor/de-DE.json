@@ -5,7 +5,6 @@
       "copyFailed": "Kopieren fehlgeschlagen",
       "connect": {
         "unavailable": {
-          "auth_mode": "Wählen Sie das Familienpasswort oder die Telegram-Anmeldung, um den Connector zu nutzen.",
           "app_url": "Der Server muss unter einer https-Adresse erreichbar sein, und APP_URL ist keine.",
           "fallback": "Der Claude-Connector ist aus, solange bei der Telegram-Anmeldung niemand mit dem Recht „Benutzer und Einstellungen verwalten“ verknüpft ist: Verknüpfen Sie jemanden oder wechseln Sie zum Familienpasswort."
         },
@@ -106,8 +105,6 @@
         "titleFamily": "Claude erlauben, als die Familie zu handeln?"
       },
       "manual": {
-        "title": "Frage mit Ihren Daten kopieren",
-        "description": "Kein Connector und keine Telegram-Anmeldung nötig. Sehen Sie sich die Frage zum Nettovermögen an und kopieren Sie sie für Ihr eigenes Claude-Konto. Nichts wird automatisch gesendet; die Vorschau enthält echte Beträge, auch wenn Beträge ausgeblendet sind.",
         "preview": "Frage ansehen"
       },
       "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden."

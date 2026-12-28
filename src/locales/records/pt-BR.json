@@ -165,7 +165,6 @@
           "previous": "Restaurar os valores registrados antes desta edição."
         },
         "actor": {
-          "family": "Senha da família",
           "demo": "Visitante da demonstração"
         },
         "undone": "Alteração desfeita: {{change}}",
@@ -194,7 +193,6 @@
       }
     },
     "params": {
-      "inflation": "Inflação",
       "inflationShown": "Inflação para os cálculos: {{rate}} % ao ano, em {{currency}}",
       "inflationSaved": "Inflação salva",
       "backupSaved": "Cópia do banco de dados salva",
@@ -261,16 +259,11 @@
       "backupTitle": "Backup do banco de dados",
       "csvTitle": "Tabelas CSV",
       "csvNote": "Para ver e analisar em planilhas. Não serve para restaurar dados.",
-      "backupPrivacy": "Os backups contêm dados pessoais. Guarde-os em um lugar seguro.",
       "restoreWarning": "Os dados serão substituídos. Primeiro guardaremos uma cópia do banco de dados atual. Os dados de login continuam os mesmos.",
       "dateFormat": "Formato de data",
       "currencySearchShort": "Código ou nome",
-      "return": "Retorno esperado",
-      "returnHint": "O retorno anual que você espera do que a meta de independência financeira acumula. A previsão dela cresce a esse ritmo, e a faixa fica três pontos acima e abaixo.",
       "returnInput": "Retorno ao ano",
       "returnShown": "{{rate}}% ao ano",
-      "returnInUse": "Em uso: {{rate}}% ao ano.",
-      "returnDefault": "Não definido: as previsões usam {{rate}}% ao ano.",
       "returnInvalid": "De 0 a {{max}}%",
       "returnSaved": "Retorno esperado salvo"
     },
@@ -628,7 +621,6 @@
       "noConnection": "sem conexão com o servidor",
       "unsaved": "Há alterações não salvas",
       "retry": "Tentar de novo",
-      "saveDraft": "Salvar rascunho",
       "old": "Meses anteriores que você pode completar",
       "oldMissing_one": "{{month}}: faltam dados de {{count}} conta",
       "oldMissing_many": "{{month}}: faltam dados de {{count}} contas",
@@ -657,9 +649,6 @@
       "activeHelp": "Dinheiro recebido pelo seu trabalho, como salário líquido, bônus ou honorários.",
       "passiveHelp": "Renda de economias ou bens, como juros, dividendos ou aluguéis.",
       "expenseHelp": "Dinheiro gasto nesta conta durante o mês. Exclua transferências entre suas próprias contas. Registre parcelas de empréstimos na seção de empréstimos.",
-      "periodTitle": "Fechamento de {{month}}",
-      "periodIntro": "Informe os saldos em {{date}}. Eles aparecerão no relatório da família junto com as receitas e despesas.",
-      "periodIntroBalance": "Informe os saldos em {{date}} para o relatório da família.",
       "balanceAt": "Saldo em {{date}}",
       "unchangedHelp": "Selecione “Sem alterações” se o saldo permaneceu igual e não houve movimentações na conta. As receitas e despesas serão registradas como zero.",
       "unchangedHelpBalance": "Selecione “Sem alterações” se o saldo permaneceu igual e não houve movimentações na conta. O saldo anterior será mantido.",
@@ -758,8 +747,6 @@
       "accountCurrencies": "Moedas das contas",
       "addCurrency": "Adicionar uma moeda",
       "trackOff": "Fechar os meses só com saldos. Receitas e despesas informadas antes são mantidas.",
-      "inflationHint": "Para calcular o crescimento real do patrimônio.",
-      "inflationHelp": "Escolha a moeda das despesas do dia a dia.",
       "imf": "Dados do FMI",
       "inflationMissing": "O crescimento real do patrimônio não é calculado.",
       "forTotals": "para os totais",
@@ -767,7 +754,6 @@
     },
     "history": {
       "title": "Importar histórico",
-      "text": "Traga os meses de antes do seu início: saldos de fim de mês de uma planilha, uma linha por mês e uma coluna por conta, ou uma linha por saldo (mês, conta, saldo, moeda). Cada mês é fechado inteiro; receitas e despesas ficam vazias.",
       "endsAt": "A planilha deve terminar em {{month}}, o mês antes do seu primeiro mês fechado.",
       "until": "A planilha pode terminar no máximo em {{month}}; o assistente de fechamento continua depois dele.",
       "paste": "Cole a planilha ou escolha um arquivo",
