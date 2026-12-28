@@ -191,7 +191,115 @@
         "demo_data": "Demo loaded",
         "history_import": "History imported",
         "history_remove": "History removed"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Added the account balance {{name}}",
+          "update": "Changed the account balance {{name}}",
+          "delete": "Deleted the account balance {{name}}"
+        },
+        "monthly_cashflow": {
+          "insert": "Added the account’s income and expenses {{name}}",
+          "update": "Changed the account’s income and expenses {{name}}",
+          "delete": "Deleted the account’s income and expenses {{name}}"
+        },
+        "flow_lines": {
+          "insert": "Added an amount by category {{name}}",
+          "update": "Changed an amount by category {{name}}",
+          "delete": "Deleted an amount by category {{name}}"
+        },
+        "category_spending": {
+          "insert": "Added spending by category {{name}}",
+          "update": "Changed spending by category {{name}}",
+          "delete": "Deleted spending by category {{name}}"
+        },
+        "spending_categories": {
+          "insert": "Added category {{name}}",
+          "update": "Changed category {{name}}",
+          "delete": "Deleted category {{name}}"
+        },
+        "loans": {
+          "insert": "Added loan {{name}}",
+          "update": "Changed loan {{name}}",
+          "delete": "Deleted loan {{name}}"
+        },
+        "loan_early_payments": {
+          "insert": "Added an early payment on loan {{name}}",
+          "update": "Changed an early payment on loan {{name}}",
+          "delete": "Deleted an early payment on loan {{name}}"
+        },
+        "loan_payments": {
+          "insert": "Added a payment on loan {{name}}",
+          "update": "Changed a payment on loan {{name}}",
+          "delete": "Deleted a payment on loan {{name}}"
+        },
+        "account_transfers": {
+          "insert": "Added a deposit or withdrawal of account {{name}}",
+          "update": "Changed a deposit or withdrawal of account {{name}}",
+          "delete": "Deleted a deposit or withdrawal of account {{name}}"
+        },
+        "real_estate": {
+          "insert": "Added the property value {{name}}",
+          "update": "Changed the property value {{name}}",
+          "delete": "Deleted the property value {{name}}"
+        },
+        "goals": {
+          "insert": "Added goal {{name}}",
+          "update": "Changed goal {{name}}",
+          "delete": "Deleted goal {{name}}"
+        },
+        "members": {
+          "insert": "Added member {{name}}",
+          "update": "Changed member {{name}}",
+          "delete": "Deleted member {{name}}"
+        },
+        "currencies": {
+          "insert": "Added currency {{name}}",
+          "update": "Changed currency {{name}}",
+          "delete": "Deleted currency {{name}}"
+        },
+        "other": {
+          "insert": "Added entry {{name}} ({{table}})",
+          "update": "Changed entry {{name}} ({{table}})",
+          "delete": "Deleted entry {{name}} ({{table}})"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} account balance",
+        "assets_other": "{{count}} account balances",
+        "monthly_cashflow_one": "{{count}} income and expenses record",
+        "monthly_cashflow_other": "{{count}} income and expenses records",
+        "flow_lines_one": "{{count}} amount by category",
+        "flow_lines_other": "{{count}} amounts by category",
+        "category_spending_one": "{{count}} spending amount by category",
+        "category_spending_other": "{{count}} spending amounts by category",
+        "spending_categories_one": "{{count}} category",
+        "spending_categories_other": "{{count}} categories",
+        "loans_one": "{{count}} loan",
+        "loans_other": "{{count}} loans",
+        "loan_early_payments_one": "{{count}} early payment",
+        "loan_early_payments_other": "{{count}} early payments",
+        "loan_payments_one": "{{count}} loan payment",
+        "loan_payments_other": "{{count}} loan payments",
+        "account_transfers_one": "{{count}} deposit or withdrawal",
+        "account_transfers_other": "{{count}} deposits and withdrawals",
+        "real_estate_one": "{{count}} property value",
+        "real_estate_other": "{{count}} property values",
+        "goals_one": "{{count}} goal",
+        "goals_other": "{{count}} goals",
+        "members_one": "{{count}} member",
+        "members_other": "{{count}} members",
+        "currencies_one": "{{count}} currency",
+        "currencies_other": "{{count}} currencies",
+        "other_one": "{{count}} entry ({{table}})",
+        "other_other": "{{count}} entries ({{table}})"
+      },
+      "many": {
+        "insert": "Added {{things}}",
+        "update": "Changed {{things}}",
+        "delete": "Deleted {{things}}"
+      },
+      "showAll": "Show all {{count}}"
     },
     "params": {
       "inflationShown": "Inflation: {{rate}}% a year, {{currency}}",
@@ -596,7 +704,7 @@
       "closedToast": "{{month}} closed",
       "reopenedToast": "{{month}} reopened",
       "allClosed": "All months are closed",
-      "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
+      "nextOne": "{{month}} can be closed from {{day}}.",
       "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
       "firstTime": "The first time, enter how much money is in the accounts now.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
@@ -1192,7 +1300,7 @@
     "personalHint": "Personal notifications and sign-in with Telegram.",
     "connectBotFirst": "Connect the Telegram bot below first",
     "personalMessages": "Personal messages",
-    "conversationHint": "Bot commands are /help and /summary: help and a family financial summary.",
+    "conversationHint": "/help lists the commands, /summary sends a family financial summary.",
     "access": "Website access",
     "rename": "Change name",
     "renamed": "Name changed",

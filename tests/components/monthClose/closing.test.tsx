@@ -7,10 +7,20 @@ import { useMonthClose } from '../../../src/pages/admin/useMonthClose'
 import { deferred, jsonResponse } from '../../helpers/http'
 import { ru, withLanguage } from '../../helpers/i18n'
 import { resetAuth } from '../../../src/lib/authState'
-import { renderAdmin, stubPrivacyOn, testClient } from '../../helpers/render'
+import { renderAdmin, snapshotClient, stubPrivacyOn, testClient } from '../../helpers/render'
+import { makeSnapshot } from '../../helpers/snapshot'
+import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
+import type { FinanceSnapshot } from '../../../src/domain/types'
 import { base, renderScreen, stubState, closable } from '../../helpers/monthClose'
 
 afterEach(() => { act(() => { resetAuth() }) })
+
+/** The snapshot in the cache stays: the stubbed server answers every read with the month's state */
+function freshClient(snapshot: FinanceSnapshot) {
+  const client = snapshotClient(snapshot)
+  client.setQueryDefaults(snapshotQueryKey(null), { staleTime: Infinity })
+  return client
+}
 
 describe('Month-close wizard', () => {
   it('lets “Close” be pressed while a save started by leaving a field is still running', async () => {
@@ -41,7 +51,7 @@ describe('Month-close wizard', () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
     const title = await screen.findByRole('heading', { level: 2, name: 'Close June' })
-    const undo = screen.getByRole('button', { name: 'Reopen May 2031' })
+    const undo = screen.getByRole('button', { name: 'Reopen May' })
     expect(title.parentElement).toContainElement(undo)
     expect(undo.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
@@ -79,7 +89,7 @@ describe('Month-close wizard', () => {
     await waitFor(() => expect(screen.getAllByRole('status').some(node => node.textContent?.includes('June 2031 closed'))).toBe(true))
     expect(calls).toEqual(['/api/month-close/2031-06/draft', '/api/month-close/2031-06/close'])
     expect(await screen.findByRole('button', { name: 'Close July 2031' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Reopen June 2031' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Reopen June' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View results' })).toHaveAttribute('href', '/?month=2031-06')
     expect(screen.getByText('Account balances')).toBeInTheDocument()
   })
@@ -182,7 +192,7 @@ describe('Month-close wizard', () => {
     const calls: string[] = []
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } }, url => { calls.push(url); return base })
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
     expect(calls).toEqual([])
   })
@@ -193,6 +203,24 @@ describe('Month-close wizard', () => {
     expect(await screen.findByText(/All months are closed/)).toBeInTheDocument()
     expect(screen.getByText(/from November 1/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
+  })
+
+  it('with every month closed leads to splitting what the last one left without a category, the undo quiet beside it', async () => {
+    const closed = { ...base, queue: [], month: null, rows: [], problems: [], nextOpensOn: '2031-08-01', lastClosed: { month: '2031-06', reopenable: true } }
+    const snapshot = makeSnapshot()
+    const flow = snapshot.cashflow.closedMonth!
+    const split = { ...snapshot, spending: { ...snapshot.spending, months: [] }, income: { ...snapshot.income, months: [] } }
+    const nothing = { ...split, cashflow: { ...split.cashflow, closedMonth: { ...flow, income: 0, expense: 0 }, rows: [] } }
+    stubState(closed)
+    const { unmount } = renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: freshClient(split) })
+    const main = await screen.findByRole('link', { name: /^Split .+ of June$/ })
+    expect(main).toHaveClass('btn--primary')
+    expect(main).toHaveAttribute('href', '/cashflow/categories?month=2031-06')
+    expect(screen.getByRole('button', { name: 'Reopen June' })).toHaveClass('btn--quiet')
+    unmount()
+    renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: freshClient(nothing) })
+    expect(await screen.findByRole('button', { name: 'Reopen June' })).toHaveClass('btn--quiet')
+    expect(document.querySelectorAll('.close-done .btn')).toHaveLength(1)
   })
 
   it('offers old incomplete months as an optional list', async () => {
@@ -256,6 +284,11 @@ describe('Month-close action bar', () => {
     fireEvent.change(input, { target: { value: '5' } })
     fireEvent.blur(input)
     expect(await screen.findByRole('button', { name: 'Retry' })).toHaveClass('btn--quiet')
+    // the failed save is drawn on the phone; why the close is off is only read out
+    expect(screen.getByRole('alert').closest('.close-bar__status')).not.toHaveClass('close-bar__hint')
+    const close = screen.getByRole('button', { name: 'Close June' })
+    expect(close).toHaveAccessibleDescription(/^Fill in every account/)
+    expect(document.querySelector('.close-bar__why')).toHaveClass('close-bar__hint')
   })
 
   it('formats the month totals as money under a label', async () => {
@@ -281,7 +314,7 @@ describe('Month-close action bar', () => {
     renderScreen()
     const input = await screen.findByLabelText('Balance: Quillmark Bank')
     typeText(input, value)
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveTextContent('Unsaved changes may be lost')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
@@ -291,7 +324,7 @@ describe('Month-close action bar', () => {
   it('reopens with a neutral confirmation, not a deletion one', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } }, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May' }))
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByRole('button', { name: 'Reopen month' })).toHaveClass('btn--primary')
     expect(dialog.querySelector('.tabler-icon-trash')).toBeNull()

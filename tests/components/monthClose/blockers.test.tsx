@@ -200,7 +200,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May 2031' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     await screen.findByRole('button', { name: 'Close May 2031' })
     fireEvent.click(screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' }))

@@ -6,7 +6,7 @@ import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
-import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtNum } from '../../lib/formatters'
+import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
@@ -216,7 +216,8 @@ export function MonthCloseView() {
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
   const narrow = useMedia('(max-width: 1199px)')
-  const statementsPath = useClientModules().find(mod => mod.statementsPath)?.statementsPath
+  const modules = useClientModules()
+  const statementsPath = modules.find(mod => mod.statementsPath)?.statementsPath
   const phone = useMedia(PHONE)
   // after a pause of two or more open months: one grid of month-end balances for all but the newest
   const [catchingUp, setCatchingUp] = useState(false)
@@ -348,9 +349,8 @@ export function MonthCloseView() {
   const showObstacles = canEdit && rows.length > 0 && obstacles.some(o => o.id !== 'not-started')
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
   const reopenButton = reopenable && (
-    // beside the title a quiet button; in the card of a finished month an outlined one, flush with the text above it
-    <button className={month ? 'btn btn--quiet close-head__reopen' : 'btn btn--ghost'} disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
-      {t('data.close.reopen', { month: fmtMonth(reopenable) })}
+    <button className={month ? 'btn btn--quiet close-head__reopen' : 'btn btn--quiet'} disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
+      {t('data.close.reopen', { month: fmtMonthOf(reopenable) })}
     </button>
   )
 
@@ -581,10 +581,12 @@ export function MonthCloseView() {
             ]} />
           })}
           {!month && state.nextOpensOn && <p className="note note--help">
-            {t('data.close.nextOne', { month: fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1)), day: fmtDay(state.nextOpensOn) })}
+            {t('data.close.nextOne', { month: capital(fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1))), day: fmtDay(state.nextOpensOn) })}
           </p>}
           {(m.closedResult || (!month && reopenButton)) && <div className="close-done__actions">
             {m.closedResult && <Link to={`/?month=${m.closedResult.month}`} className="btn btn--primary">{t('data.close.viewResults')}</Link>}
+            {/* what the finished month still leaves to do comes first: the undo alone would read as advice to press it */}
+            {!m.closedResult && modules.map(({ key, ClosedMonthTodo }) => ClosedMonthTodo && <ClosedMonthTodo key={key} />)}
             {!month && reopenButton}
           </div>}
         </section>
@@ -720,7 +722,7 @@ export function MonthCloseView() {
           <div className="close-bar__body">
             {totals}
             {canEdit && (
-              <p className="close-bar__status">
+              <p className={m.saveError || alloc.failure ? 'close-bar__status' : 'close-bar__status close-bar__hint'}>
                 {/* "Saved" only once both the draft and the breakdown's lines are through */}
                 {m.saveError
                   ? <span className="close-foot__error" role="alert">{t('data.close.notSaved', { error: m.saveError })}</span>
@@ -733,7 +735,7 @@ export function MonthCloseView() {
             )}
             {canEdit && m.saveError && <p className="close-bar__status">{t('data.close.saveUncertain')}</p>}
             {/* why the close is off, said beside it: a greyed button alone does not tell where to go */}
-            {canEdit && blocked && <p id={whyId} className="close-bar__why">{t(rows.length === 0 ? 'data.close.addFirst' : notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
+            {canEdit && blocked && <p id={whyId} className="close-bar__why close-bar__hint">{t(rows.length === 0 ? 'data.close.addFirst' : notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
           </div>
           {canEdit && (
             <div className="close-bar__actions">
@@ -753,7 +755,7 @@ export function MonthCloseView() {
                 aria-describedby={blocked ? [whyId, showObstacles ? problemsId : ''].filter(Boolean).join(' ') : undefined}
                 onClick={() => { if (!blocked) void close() }}>
                 <span className="btn__well"><IconCheck size={16} stroke={2} aria-hidden="true" /></span>
-                {t('data.close.closeMonth', { month: fmtMonth(month) })}
+                {t('data.close.closeMonth', { month: phone ? fmtMonthName(month) : fmtMonth(month) })}
               </button>
             </div>
           )}

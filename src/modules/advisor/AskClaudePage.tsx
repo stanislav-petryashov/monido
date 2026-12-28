@@ -9,10 +9,12 @@ import '../../styles/admin.css'
 import './advisor.css'
 import { useToast } from '../../lib/notifyState'
 import { copyText } from '../../lib/clipboard'
+import { Card } from '../../components/ui/Card'
+import { fmtCurrency, fmtMonthName } from '../../lib/formatters'
+import { examplePrices, exampleMonth } from './examples'
 import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { useGuide } from './useConnector'
 
-const EXAMPLES = [1, 2, 3, 4]
 const CAN = [1, 2, 3]
 const CANNOT = [1, 2, 3]
 const RULES = [1, 2, 3, 4]
@@ -67,14 +69,11 @@ function GuideBlock() {
   )
 }
 
-/** Example questions, what Claude can and cannot do, its rules, the guide, the disclaimer. */
+/** What Claude can and cannot do, its rules, the guide, the disclaimer. */
 function UseBlock() {
   const { t } = useTranslation()
   return (
     <>
-      <Group title={t('modules.advisor.use.examplesTitle')}>
-        {EXAMPLES.map(n => <li key={n}>{t(`modules.advisor.use.examples.${n}`)}</li>)}
-      </Group>
       <Group title={t('modules.advisor.use.canTitle')}>
         {CAN.map(n => <li key={n}>{t(`modules.advisor.use.can.${n}`)}</li>)}
       </Group>
@@ -91,12 +90,31 @@ function UseBlock() {
   )
 }
 
-/** Advisor: a question to copy and how to use Claude; connecting one's own Claude is in Settings. */
+/** What one can ask, in the family's currency; drawn once the snapshot says which it is. */
+function Examples() {
+  const { t } = useTranslation()
+  const id = useId()
+  const snapshot = useSnapshot().data
+  if (!snapshot) return null
+  const { car, mortgage, currency } = examplePrices(snapshot)
+  return <Card>
+    <h2 id={id} className="card-hd">{t('modules.advisor.use.examplesTitle')}</h2>
+    <ul aria-labelledby={id} className="ask-examples">
+      <li>{t('modules.advisor.use.examples.1', { amount: fmtCurrency(car, currency) })}</li>
+      <li>{t('modules.advisor.use.examples.2', { amount: fmtCurrency(mortgage, currency) })}</li>
+      <li>{t('modules.advisor.use.examples.3')}</li>
+      <li>{t('modules.advisor.use.examples.4', { month: fmtMonthName(exampleMonth(snapshot)) })}</li>
+    </ul>
+  </Card>
+}
+
+/** Advisor: a question to copy, examples of what to ask, and what Claude can do; connecting one's own Claude is in Settings. */
 export function AskClaudePage() {
   const { t } = useTranslation()
   return (
     <div className="ask-page">
       <ManualQuestion />
+      <Examples />
       <DisclosureGroup>
         <Disclosure title={t('modules.advisor.use.title')}>
           <UseBlock />

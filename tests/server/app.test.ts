@@ -147,6 +147,16 @@ describe('API security and input boundary', () => {
     expect((await env.app.fetch(request('/api/admin/change_log'))).status).toBe(200)
     expect((await env.app.fetch(request('/api/admin/fx_rates', 'POST', '{"date":"2031-01-01"}', { 'Content-Type': 'application/json' }))).status).toBe(403)
   })
+  it('returns the last 100 changes with the whole minute of the oldest one', async () => {
+    const env = localEnv()
+    const add = env.DB.sqlite.prepare("INSERT INTO change_log (ts, actor, source, table_name, row_id, op) VALUES (?, 'family', 'admin', 'goals', '1', 'insert')")
+    for (let i = 0; i < 5; i++) add.run('2031-01-01T10:00:00.000Z')
+    for (let i = 0; i < 37; i++) add.run(`2031-01-01T10:01:${10 + i}.000Z`)
+    for (let i = 0; i < 90; i++) add.run('2031-01-01T10:02:00.000Z')
+    const { rows } = await (await env.app.fetch(request('/api/admin/change_log'))).json() as { rows: { ts: string }[] }
+    expect(rows).toHaveLength(127)
+    expect(rows.at(-1)!.ts).toBe('2031-01-01T10:01:10.000Z')
+  })
   it('returns JSON 404 for unknown API routes and 405 for invalid methods', async () => {
     const { env } = fixture()
     expect((await env.app.fetch(request('/api/unknown'))).status).toBe(404)

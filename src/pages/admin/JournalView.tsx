@@ -8,7 +8,7 @@ import { PageError } from '../../components/PageError'
 import { apiSend } from '../../lib/api'
 import { reloadFamilySettings } from '../../lib/familySettings'
 import type { ChangeEntry } from '../../domain/api'
-import { isRevertible, journalActor, journalLine, journalTableName, journalSummary, journalUndoEffect, journalDetails } from './journal'
+import { groupJournal, isRevertible, journalAction, journalActor, journalDetails, journalFields, journalGroupAction, journalLine, journalNames, journalSubject, journalTableName, journalUndoEffect } from './journal'
 import { useConfirm } from '../../lib/notifyState'
 import { tableQuery, useAdminWrite, useLoadFailedToast } from './adminQuery'
 import { useAuth } from '../../lib/authState'
@@ -31,6 +31,9 @@ const journalQuery = queryOptions({ ...tableQuery<ChangeEntry>('change_log'), qu
 /** A revert rewrites a row of any table and adds a journal entry: everything under 'admin' is stale */
 const WRITES = [['admin']]
 
+/** How many names of a group are listed before its full list */
+const NAMES_SHOWN = 8
+
 export function JournalView() {
   const { t } = useTranslation()
   const confirm = useConfirm()
@@ -49,7 +52,7 @@ export function JournalView() {
   async function revert(entry: ChangeEntry) {
     if (!(await confirm({ title: t('data.journal.human.undoTitle'), text: journalUndoEffect(entry, hidden), confirmLabel: t('data.journal.revert'), tone: 'warning' }))) return
     setBusy(entry.id)
-    const ok = await write(() => apiSend(`/api/admin/change_log/${entry.id}/revert`, 'POST'), t('data.journal.human.undone', { change: journalSummary(entry, hidden, true) }), t('data.journal.revertFailed'))
+    const ok = await write(() => apiSend(`/api/admin/change_log/${entry.id}/revert`, 'POST'), t('data.journal.human.undone', { change: journalSubject(entry, hidden) }), t('data.journal.revertFailed'))
     // a family setting changed back: the UI language and the snapshot's default currency follow at once, not on a reload
     if (ok && entry.table_name === 'app_settings') await reloadFamilySettings(queryClient)
     setBusy(null)
@@ -64,20 +67,52 @@ export function JournalView() {
   // Revert eligibility uses the complete history even when the entry that reverted it is filtered out.
   const reverted = new Set(entries.map(e => e.reverts_id).filter((id): id is number => id !== null))
 
-  const summary = (entry: ChangeEntry) => {
-    const original = entry.op === 'revert' ? entries.find(e => e.id === entry.reverts_id) : undefined
-    return original ? t('data.journal.human.undone', { change: journalSummary(original, hidden, true) }) : journalSummary(entry, hidden, true)
-  }
-
   const dateFormat = new Intl.DateTimeFormat(currentLanguage(), { day: 'numeric', month: 'long', year: 'numeric' })
   const timeFormat = new Intl.DateTimeFormat(currentLanguage(), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-  const days = new Map<string, ChangeEntry[]>()
-  for (const entry of visible) {
+  const days = new Map<string, ChangeEntry[][]>()
+  for (const group of groupJournal(visible)) {
+    const entry = group[0]
     const date = new Date(entry.ts)
     const day = Number.isNaN(date.getTime()) ? entry.ts : dateFormat.format(date)
     const rows = days.get(day) ?? []
-    rows.push(entry)
+    rows.push(group)
     days.set(day, rows)
+  }
+
+  /** A row's columns: the time (once for a group), what was done, the kind of action and who did it */
+  const title = (e: ChangeEntry, action: string, nested = false) => {
+    if (nested) return <span className="journal-description">{action}</span>
+    const date = new Date(e.ts)
+    const operation = ['insert', 'update', 'delete', 'revert', 'restore', 'wipe', 'demo_data', 'history_import', 'history_remove'].includes(e.op) ? t(`data.journal.status.${e.op}`) : e.op
+    return <>
+      <time className="journal-time" dateTime={e.ts} title={fmtDayTime(e.ts)}>{Number.isNaN(date.getTime()) ? e.ts : timeFormat.format(date)}</time>
+      <span className="journal-description">{action}</span>
+      <span className="journal-context"><Chip color={operationColor(e.op)}>{operation}</Chip><span className="journal-actor">{journalActor(e, signInOff)}</span></span>
+    </>
+  }
+
+  /** One change: its fields, the undo and the technical details inside */
+  const row = (e: ChangeEntry, nested = false) => {
+    const fields = journalFields(e, hidden)
+    return <Disclosure key={e.id} className="journal-entry" titleAs="span" title={title(e, journalAction(e, entries.find(o => o.id === e.reverts_id), hidden), nested)}>
+      {fields && <p className="journal-fields">{fields}</p>}
+      {canEdit && isRevertible(e, canManage) && !reverted.has(e.id) && <div className="journal-undo">
+        <p><strong>{t('data.journal.undoNotice')}</strong>{journalUndoEffect(e, hidden)}</p>
+        <button className="btn btn--quiet" disabled={busy !== null} onClick={() => revert(e)}>{t('data.journal.revert')}</button>
+      </div>}
+      <Disclosure variant="inline" className="journal-details" title={t('data.journal.human.details')}>
+        <div className="journal-payload"><p>{journalLine(e, hidden)}</p><pre>{journalDetails(e, hidden)}</pre></div>
+      </Disclosure>
+    </Disclosure>
+  }
+
+  /** Several changes of one minute as one row: the names, then every change with its own fields and undo */
+  const groupRow = (group: ChangeEntry[]) => {
+    const names = journalNames(group)
+    return <Disclosure key={group[0].id} className="journal-entry" titleAs="span" title={title(group[0], journalGroupAction(group))}>
+      {names.length > 0 && <p className="journal-fields">{names.slice(0, NAMES_SHOWN).join(', ')}{names.length > NAMES_SHOWN && '…'}</p>}
+      <Disclosure variant="inline" className="journal-all" title={t('data.journal.showAll', { count: group.length })}>{group.map(e => row(e, true))}</Disclosure>
+    </Disclosure>
   }
 
   return (
@@ -97,24 +132,7 @@ export function JournalView() {
       {visible.length === 0 && <p role="status" className="empty">{t('ux.noMatchingChanges')}</p>}
       {[...days].map(([day, rows]) => <section className="journal-day" key={day} aria-label={day}>
         <h2>{day}</h2>
-        {rows.map(e => {
-          const date = new Date(e.ts)
-          const operation = ['insert', 'update', 'delete', 'revert', 'restore', 'wipe', 'demo_data', 'history_import', 'history_remove'].includes(e.op) ? t(`data.journal.status.${e.op}`) : e.op
-          const color = operationColor(e.op)
-          return <Disclosure key={e.id} className="journal-entry" titleAs="span" title={<>
-            <time className="journal-time" dateTime={e.ts} title={fmtDayTime(e.ts)}>{Number.isNaN(date.getTime()) ? e.ts : timeFormat.format(date)}</time>
-            <span className="journal-description">{summary(e)}</span>
-            <span className="journal-context"><Chip color={color}>{operation}</Chip><span className="journal-actor">{journalActor(e, signInOff)}</span></span>
-          </>}>
-            {canEdit && isRevertible(e, canManage) && !reverted.has(e.id) && <div className="journal-undo">
-              <p><strong>{t('data.journal.undoNotice')}</strong>{journalUndoEffect(e, hidden)}</p>
-              <button className="btn btn--quiet" disabled={busy !== null} onClick={() => revert(e)}>{t('data.journal.revert')}</button>
-            </div>}
-            <Disclosure variant="inline" className="journal-details" title={t('data.journal.human.details')}>
-              <div className="journal-payload"><p>{journalLine(e, hidden)}</p><pre>{journalDetails(e, hidden)}</pre></div>
-            </Disclosure>
-          </Disclosure>
-        })}
+        {rows.map(group => (group.length > 1 ? groupRow(group) : row(group[0])))}
       </section>)}
     </div>
   )

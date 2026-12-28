@@ -11,7 +11,7 @@ export function ClaudeSettingsPage() {
   const { t } = useTranslation()
   const { mode, me } = useAuth()
   return (
-    <div className="general-settings">
+    <div className="general-settings claude-settings">
       <SettingsSection title={t('modules.advisor.connect.title')}>
         <ClaudeConnection key={`${mode}:${me?.name}`} />
       </SettingsSection>

@@ -1,6 +1,6 @@
 import { withLanguage, ru } from '../helpers/i18n'
 import type { ChangeEntry } from '../../src/domain/api'
-import { describeChange, isRevertible, journalActor, journalLine, journalSummary, journalUndoEffect, journalDetails } from '../../src/pages/admin/journal'
+import { describeChange, groupJournal, isRevertible, journalAction, journalActor, journalFields, journalGroupAction, journalLine, journalNames, journalSummary, journalUndoEffect, journalDetails } from '../../src/pages/admin/journal'
 
 const base: ChangeEntry = {
   id: 1, ts: '2031-02-17T08:00:00.000Z', actor: 'owner@example.com', source: 'admin',
@@ -260,8 +260,54 @@ it('translates recorded category metadata and unavailable labels in Russian', as
 })
 
 
-it('keeps compact log amounts in their own currency and masks both sides', () => {
+it('keeps the opened row\'s amounts in their own currency and masks both sides', () => {
   const change = { ...base, table_name: 'assets', before_json: '{"name":"Savings","value":100,"currency":"USD"}', after_json: '{"name":"Savings","value":200,"currency":"EUR"}' }
-  expect(journalSummary(change, false, true)).toBe('Savings; Value: 100 USD → 200 EUR; Currency: USD → EUR')
-  expect(journalSummary(change, true, true)).toBe('Savings; Value: ••• → •••; Currency: USD → EUR')
+  expect(journalFields(change)).toBe('Value: 100 USD → 200 EUR; Currency: USD → EUR')
+  expect(journalFields(change, true)).toBe('Value: ••• → •••; Currency: USD → EUR')
+})
+
+describe('journalAction', () => {
+  const insert = (table_name: string, row: object) => entry({ table_name, op: 'insert', before_json: null, after_json: JSON.stringify(row) }) as ChangeEntry
+  it('says what was done with which record, and no fields', () => {
+    expect(journalAction(insert('spending_categories', { name: 'Rent', kind: 'mandatory', flow: 'expense', one_off: 0 }))).toBe('Added category “Rent”')
+    expect(journalAction({ ...insert('goals', { name: 'Trip', target: 9000 }), op: 'delete' })).toBe('Deleted goal “Trip”')
+    expect(journalAction(insert('currencies', { code: 'EUR' }))).toBe('Added currency “EUR”')
+    expect(journalAction(insert('assets', { name: 'Deposit', member: 'Robin', date: '2031-05-31', value: 5 }))).toMatch(/^Added the account balance “Deposit”, Robin, .*2031/)
+  })
+  it('stays a sentence when an old entry holds no name, or its table has no word of its own', () => {
+    expect(journalAction(insert('spending_categories', {}))).toBe('Added category')
+    expect(journalAction(entry({ after_json: 'broken', before_json: null }) as ChangeEntry)).toBe('Changed the account balance')
+    expect(journalAction(insert('parameters', { key: 'k', value: 1 }))).toBe('Added entry (Parameters)')
+    expect(journalAction(entry({ table_name: 'mystery', after_json: null }) as ChangeEntry)).toBe('Changed entry (mystery)')
+  })
+  it('names a category recorded without its name inside the row only', () => {
+    const line = insert('flow_lines', { bank: 'Deposit', category_id: 7, amount: 100 })
+    expect(journalAction(line)).toBe('Added an amount by category “Deposit”')
+    expect(journalFields(line)).toBe('Category #7 (name unavailable); Amount: 100')
+  })
+})
+
+describe('groupJournal', () => {
+  const row = (id: number, over: object = {}) => entry({ id, op: 'insert', table_name: 'spending_categories', before_json: null, after_json: `{"name":"C${id}"}`, ts: '2031-04-09T08:00:10Z', ...over }) as ChangeEntry
+  it('joins only the same minute, author, way in, action and kind, and loses no entry', () => {
+    const entries = [
+      row(9), row(8, { table_name: 'goals' }), row(7, { ts: '2031-04-09T08:00:59Z' }), row(6, { ts: '2031-04-09T08:01:00Z' }),
+      row(5, { actor: 'Noa' }), row(4, { source: 'mcp' }), row(3, { op: 'delete' }), row(2),
+    ]
+    const groups = groupJournal(entries)
+    expect(groups.map(g => g.map(e => e.id))).toEqual([[9, 7, 2], [8], [6], [5], [4], [3]])
+    expect(journalGroupAction(groups[0])).toBe('Added 3 categories')
+    expect(journalNames(groups[0])).toEqual(['C9', 'C7', 'C2'])
+  })
+  it('leaves settings, undos and whole-database entries on their own', () => {
+    const settings = { table_name: 'app_settings', op: 'update' }
+    expect(groupJournal([row(4, settings), row(3, settings), row(2, { op: 'revert' }), row(1, { op: 'revert' })])).toHaveLength(4)
+  })
+  it('counts in the forms of Russian', async () => {
+    await withLanguage('ru-RU', () => {
+      const things = ru('data.journal.things.spending_categories', { count: 37 })
+      expect(journalGroupAction(Array.from({ length: 37 }, (_, i) => row(i)))).toBe(ru('data.journal.many.insert', { things }))
+      expect(things).toMatch(/^37 /)
+    })
+  })
 })

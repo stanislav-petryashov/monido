@@ -148,9 +148,8 @@ const HUMAN_FIELDS: Record<string, string> = {
   category_id: 'data.journal.human.category', kind: 'data.journal.human.kind', flow: 'data.journal.human.flow', one_off: 'modules.cashflow.flows.categories.oneOffLabel',
 }
 
-/** Recognizable entity, date/year and translated changed fields; raw payload stays in the disclosure. */
-export function journalSummary(e: ChangeEntry, mask = false, compact = false): string {
-  if (!['insert', 'update', 'delete'].includes(e.op)) return journalLine(e, mask)
+/** What an insert, an update or a delete is about (the names as recorded, the member, the month) and its fields in words */
+function readChange(e: ChangeEntry, mask: boolean): { names: string[]; category: string; about: string; changes: string } {
   const before = parse(e.before_json)
   const after = parse(e.after_json)
   const row = after ?? before ?? {}
@@ -158,8 +157,7 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
     const label = row.key === 'date_format' ? 'data.params.dateFormat' : row.key === 'language' ? 'data.params.language' : row.key === 'currency' ? 'common.currency' : row.key === 'track_flows' ? 'data.params.trackFlows' : null
     // the tracking switch is stored as '1' / '0': it reads as yes / no
     const value = (v: unknown) => (row.key === 'date_format' && isDateFormat(v) ? { dmy: 'DD.MM.YYYY', mdy: 'MM.DD.YYYY', ymd: 'YYYY.MM.DD' }[v] : row.key === 'track_flows' ? t(v === '0' ? 'data.journal.human.no' : 'data.journal.human.yes') : show(v))
-    const change = label ? `${t(label)}: ${before && after ? `${value(before.value)} → ` : ''}${value(row.value)}` : t('data.journal.human.internalSetting')
-    return compact ? change : `${journalTableName(e.table_name)}; ${t(OP_TITLE[e.op])}; ${change}`
+    return { names: [], category: '', about: '', changes: label ? `${t(label)}: ${before && after ? `${value(before.value)} → ` : ''}${value(row.value)}` : t('data.journal.human.internalSetting') }
   }
   // amounts are whole, but a change of cents only would read "100 → 100": that line keeps them
   const amount = (value: number, key: string) => {
@@ -181,13 +179,75 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
     if (['available', 'enabled', 'one_off'].includes(key)) return t(value ? 'data.journal.human.yes' : 'data.journal.human.no')
     return show(value)
   }
-  const recordedName = ['monthly_cashflow', 'flow_lines'].includes(e.table_name) ? row.bank : e.table_name === 'category_spending' ? row.source : ['loan_payments', 'loan_early_payments'].includes(e.table_name) ? row.loan_name : row.name
-  const category = ['flow_lines', 'category_spending'].includes(e.table_name) && row.category_id != null ? display('category_id', row.category_id) : null
-  const identity = [recordedName, category, row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].filter(v => v != null && v !== '').join(', ')
+  const text = (v: unknown) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '')
+  const recordedName = ['monthly_cashflow', 'flow_lines'].includes(e.table_name) ? row.bank : e.table_name === 'category_spending' ? row.source : ['loan_payments', 'loan_early_payments'].includes(e.table_name) ? row.loan_name : e.table_name === 'currencies' ? row.code : e.table_name === 'fx_manual_rates' ? row.currency : row.name
+  const names = [text(recordedName), text(row.category_name)].filter(Boolean)
+  // a line by category recorded without the category's name says its number
+  const category = ['flow_lines', 'category_spending'].includes(e.table_name) && row.category_id != null && !row.category_name ? display('category_id', row.category_id) : ''
+  const about = [row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].map(text).filter(Boolean).join(', ')
   const keys = Object.keys(row).filter(k => HUMAN_FIELDS[k] && (before && after ? show(before[k]) !== show(after[k]) : row[k] != null && row[k] !== '' && !['name', 'bank', 'source', 'loan_name', 'category_id', 'member', 'valuation_year', 'month', 'date', ...(e.table_name === 'real_estate' ? ['purchase_date', 'purchase_price', 'purchase_currency', 'currency'] : [])].includes(k)))
   const changes = keys.map(k => `${t(HUMAN_FIELDS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
-  return (compact ? [identity || journalTableName(e.table_name), changes] : [journalTableName(e.table_name), identity, t(OP_TITLE[e.op]), changes || t('data.journal.human.detailsBelow')]).filter(Boolean).join('; ')
+  return { names, category, about, changes }
 }
+
+/** Recognizable entity, date/year and translated changed fields; raw payload stays in the disclosure. */
+export function journalSummary(e: ChangeEntry, mask = false): string {
+  if (!isRowChange(e)) return journalLine(e, mask)
+  const { names, category, about, changes } = readChange(e, mask)
+  return [journalTableName(e.table_name), [...names, category, about].filter(Boolean).join(', '), t(OP_TITLE[e.op]), changes || t('data.journal.human.detailsBelow')].filter(Boolean).join('; ')
+}
+
+/** Tables whose records the journal calls by their own word ("Added category …"); a record of any other table is "an entry (table)" */
+const WORDED = new Set(['assets', 'monthly_cashflow', 'flow_lines', 'category_spending', 'spending_categories', 'loans', 'loan_early_payments', 'loan_payments', 'account_transfers', 'real_estate', 'goals', 'members', 'currencies'])
+const word = (table: string) => (WORDED.has(table) ? table : 'other')
+const isRowChange = (e: ChangeEntry) => ['insert', 'update', 'delete'].includes(e.op)
+
+/** What was done, in one line without the fields: "Added category “Rent”"; a family setting says its values, a revert what it undid (`original`) */
+export function journalAction(e: ChangeEntry, original?: ChangeEntry, mask = false): string {
+  if (e.op === 'revert' && original) return t('data.journal.human.undone', { change: journalSubject(original, mask) })
+  if (!isRowChange(e)) return journalLine(e, mask)
+  const { names, about, changes } = readChange(e, mask)
+  if (e.table_name === 'app_settings') return changes
+  const name = [names.length > 0 && t('data.close.quoted', { name: names.join(', ') }), about].filter(Boolean).join(', ')
+  // an old entry may hold no name: the sentence then ends at the noun
+  return t(`data.journal.did.${word(e.table_name)}.${e.op}`, { name, table: journalTableName(e.table_name) }).replace(/\s+/g, ' ').trim()
+}
+
+/** The record a change is about, for "Change undone: …": its name, month and member, else its table */
+export function journalSubject(e: ChangeEntry, mask = false): string {
+  if (!isRowChange(e)) return journalLine(e, mask)
+  const { names, about, changes } = readChange(e, mask)
+  return e.table_name === 'app_settings' ? changes : [...names, about].filter(Boolean).join(', ') || journalTableName(e.table_name)
+}
+
+/** The fields of a change in words, for the opened row; '' when the row already says them (a family setting) or there are none */
+export function journalFields(e: ChangeEntry, mask = false): string {
+  if (!isRowChange(e) || e.table_name === 'app_settings') return ''
+  const { category, changes } = readChange(e, mask)
+  return [category, changes].filter(Boolean).join('; ')
+}
+
+/**
+ * The journal's rows: changes of one kind of record made in the same minute by the same author, the same way and with the
+ * same action are one row, at the newest one's place. Settings and whole-database entries always stand alone.
+ */
+export function groupJournal(entries: readonly ChangeEntry[]): ChangeEntry[][] {
+  const groups = new Map<string, ChangeEntry[]>()
+  for (const e of entries) {
+    const key = isRowChange(e) && e.table_name !== 'app_settings' ? JSON.stringify([e.ts.slice(0, 16), e.actor, e.source, e.op, e.table_name]) : String(e.id)
+    const group = groups.get(key)
+    if (group) group.push(e)
+    else groups.set(key, [e])
+  }
+  return [...groups.values()]
+}
+
+/** The line of a group: "Added 37 categories" */
+export const journalGroupAction = ([first, ...rest]: readonly ChangeEntry[]): string =>
+  t(`data.journal.many.${first.op}`, { things: t(`data.journal.things.${word(first.table_name)}`, { count: rest.length + 1, table: journalTableName(first.table_name) }) })
+
+/** The different recorded names of a group, in its order */
+export const journalNames = (group: readonly ChangeEntry[]): string[] => [...new Set(group.map(e => readChange(e, true).names.join(', ')).filter(Boolean))]
 
 /** The actual row-level effect only: an inserted valuation is removed, never an invented prior valuation. */
 export function journalUndoEffect(e: ChangeEntry, mask = false): string {

@@ -50,7 +50,8 @@ describe('Journal screen', () => {
     stubPrivacyOn()
     stubApi({ change_log: [{ id: 3, ts: '2031-10-05T08:00:00Z', actor: 'me', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":5600}', after_json: '{"value":5800}', reverts_id: null }] })
     renderPage(<DataPage screen={JournalView} />, { dashboard: true })
-    expect(await screen.findByText('Accounts; Value: ••• → •••')).toBeInTheDocument()
+    await expandEntries()
+    expect(screen.getByText('Value: ••• → •••')).toBeInTheDocument()
     expect(screen.queryByText(/5600|5800/)).toBeNull()
   })
 
@@ -58,13 +59,36 @@ describe('Journal screen', () => {
     // midday UTC: the same calendar day in every zone from UTC-12 to UTC+11
     stubApi({ change_log: [{ id: 3, ts: '2031-10-05T12:00:00Z', actor: 'me', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":5600}', after_json: '{"value":5800}', reverts_id: null }] })
     renderPage(<DataPage screen={JournalView} />)
-    expect(await screen.findByText('Accounts; Value: 5,600 → 5,800')).toBeInTheDocument()
+    expect(await screen.findByText('Changed the account balance')).toBeInTheDocument()
+    expect(screen.queryByText('Value: 5,600 → 5,800')).toBeNull()
     expect(screen.getByRole('heading', { name: 'October 5, 2031' })).toBeInTheDocument()
     const time = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date('2031-10-05T12:00:00Z'))
     expect(screen.getByText(time)).toHaveAttribute('dateTime', '2031-10-05T12:00:00Z')
     expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull()
     await expandEntries()
+    expect(screen.getByText('Value: 5,600 → 5,800')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument()
+  })
+
+  it('folds one minute\'s additions into a row that opens to every one of them, each with its own undo', async () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ ...entry, id: 40 - i, op: 'insert', table_name: 'spending_categories', before_json: null, after_json: `{"name":"Cat ${i}","kind":"optional"}` }))
+    const calls: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method === 'POST') { calls.push(String(input)); return jsonResponse({ ok: true }) }
+      return jsonResponse({ rows: many, columns: [] })
+    }))
+    renderPage(<DataPage screen={JournalView} />)
+    expect(await screen.findByText('Added 10 categories')).toBeInTheDocument()
+    expect(document.querySelectorAll('.journal-entry')).toHaveLength(1)
+    await expandEntries()
+    expect(screen.getByText('Cat 0, Cat 1, Cat 2, Cat 3, Cat 4, Cat 5, Cat 6, Cat 7…')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Show all 10'))
+    expect(document.querySelectorAll('.journal-all .journal-entry')).toHaveLength(10)
+    const last = screen.getByText('Added category “Cat 9”').closest('details')!
+    fireEvent.click(last.querySelector('summary')!)
+    fireEvent.click(await within(last).findByRole('button', { name: 'Undo' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Undo' }))
+    await waitFor(() => expect(calls).toEqual(['/api/admin/change_log/31/revert']))
   })
 
   it('filters by object and author while preserving revert eligibility from the full history', async () => {
@@ -149,8 +173,9 @@ describe('The Data section in Russian', () => {
     await withLanguage('ru-RU', async () => {
       stubApi({ change_log: [{ id: 3, ts: '2031-10-05T08:00:00Z', actor: 'me', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":5600}', after_json: '{"value":5800}', reverts_id: null }] })
       renderPage(<DataPage screen={JournalView} />)
-      expect(await screen.findByText(`${ru('data.journal.table.assets')}; ${ru('data.journal.human.value')}: 5 600 → 5 800`)).toBeInTheDocument()
+      expect(await screen.findByText(ru('data.journal.did.assets.update', { name: '' }).trim())).toBeInTheDocument()
       await expandEntries()
+      expect(screen.getByText(`${ru('data.journal.human.value')}: 5 600 → 5 800`)).toBeInTheDocument()
       expect(screen.getByRole('button', { name: ru('data.journal.revert') })).toBeInTheDocument()
     })
   })
@@ -183,9 +208,9 @@ describe('The Data section in Russian', () => {
 it('keeps raw payload behind technical details and explains removal of an added property valuation', async () => {
   stubApi({ change_log: [{ id: 30, ts: '2031-10-05T12:00:00Z', actor: 'Anna', source: 'admin', table_name: 'real_estate', row_id: 5, op: 'insert', before_json: null, after_json: '{"name":"Home","valuation_year":2026,"value":10000000,"currency":"RUB"}', reverts_id: null }] })
   renderPage(<DataPage screen={JournalView} />)
-  const summary = await screen.findByText(/Home, 2026/)
-  expect(summary).toHaveTextContent('Home, 2026; Value: 10,000,000 RUB')
+  expect(await screen.findByText('Added the property value “Home”, 2026')).toBeInTheDocument()
   await expandEntries()
+  expect(screen.getByText('Value: 10,000,000 RUB')).toBeInTheDocument()
   const details = screen.getByText('Technical details').closest('details')!
   expect(details).not.toHaveAttribute('open')
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
@@ -204,8 +229,8 @@ it('shows denomination-correct money and keeps unsupported private payloads hidd
   const base = { id: 50, ts: '2031-10-05T12:00:00Z', actor: 'Anna', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":100,"currency":"USD"}', after_json: '{"value":200,"currency":"EUR"}', reverts_id: null }
   stubApi({ change_log: [base, { ...base, id: 51, table_name: 'availability_assessments', op: 'insert', before_json: null, after_json: '[123456]' }] })
   renderPage(<DataPage screen={JournalView} />, { dashboard: true })
-  expect(await screen.findByText(/Accounts; Value: ••• → •••/)).toBeInTheDocument()
   await expandEntries()
+  expect(screen.getByText(/^Value: ••• → •••/)).toBeInTheDocument()
   for (const details of screen.getAllByText('Technical details')) fireEvent.click(details)
   expect(document.body).not.toHaveTextContent('123456')
 })
@@ -214,7 +239,8 @@ it('labels family settings and shows each recorded currency in visible summaries
   const base = { id: 60, ts: '2031-10-05T12:00:00Z', actor: 'Anna', source: 'admin', table_name: 'assets', row_id: 5, op: 'update', before_json: '{"value":100,"currency":"USD"}', after_json: '{"value":200,"currency":"EUR"}', reverts_id: null }
   stubApi({ change_log: [base, { ...base, id: 61, table_name: 'app_settings', before_json: '{"key":"language","value":"en-US"}', after_json: '{"key":"language","value":"ru-RU"}' }, { ...base, id: 62, table_name: 'app_settings', before_json: '{"key":"auth_epoch","value":3}', after_json: '{"key":"auth_epoch","value":4}' }] })
   renderPage(<DataPage screen={JournalView} />)
-  expect(await screen.findByText(/Accounts; Value: 100 USD → 200 EUR/)).toBeInTheDocument()
+  await expandEntries()
+  expect(screen.getByText(/^Value: 100 USD → 200 EUR/)).toBeInTheDocument()
   expect(screen.getByText('Language: en-US → ru-RU')).toBeInTheDocument()
   expect(screen.getByText('Internal setting updated; see technical details')).toBeInTheDocument()
 })

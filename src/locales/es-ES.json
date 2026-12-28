@@ -1214,8 +1214,6 @@
         "openApp": "Abre «Cerrar el mes» en la aplicación.",
         "test": "Mensaje de prueba: los recordatorios de meses sin cerrar están configurados."
       },
-      "timezoneHint": "Por ejemplo Europe/Madrid o America/Mexico_City",
-      "detect": "Detectar",
       "zoneNow": "{{offset}}, ahora {{time}}"
     }
   },

@@ -195,7 +195,143 @@
         "demo_data": "Демо загружено",
         "history_import": "История импортирована",
         "history_remove": "История удалена"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Добавлен остаток счёта {{name}}",
+          "update": "Изменён остаток счёта {{name}}",
+          "delete": "Удалён остаток счёта {{name}}"
+        },
+        "monthly_cashflow": {
+          "insert": "Добавлены доходы и расходы счёта {{name}}",
+          "update": "Изменены доходы и расходы счёта {{name}}",
+          "delete": "Удалены доходы и расходы счёта {{name}}"
+        },
+        "flow_lines": {
+          "insert": "Добавлена сумма по категории {{name}}",
+          "update": "Изменена сумма по категории {{name}}",
+          "delete": "Удалена сумма по категории {{name}}"
+        },
+        "category_spending": {
+          "insert": "Добавлены расходы по категории {{name}}",
+          "update": "Изменены расходы по категории {{name}}",
+          "delete": "Удалены расходы по категории {{name}}"
+        },
+        "spending_categories": {
+          "insert": "Добавлена категория {{name}}",
+          "update": "Изменена категория {{name}}",
+          "delete": "Удалена категория {{name}}"
+        },
+        "loans": {
+          "insert": "Добавлен кредит {{name}}",
+          "update": "Изменён кредит {{name}}",
+          "delete": "Удалён кредит {{name}}"
+        },
+        "loan_early_payments": {
+          "insert": "Добавлен досрочный платёж по кредиту {{name}}",
+          "update": "Изменён досрочный платёж по кредиту {{name}}",
+          "delete": "Удалён досрочный платёж по кредиту {{name}}"
+        },
+        "loan_payments": {
+          "insert": "Добавлен платёж по кредиту {{name}}",
+          "update": "Изменён платёж по кредиту {{name}}",
+          "delete": "Удалён платёж по кредиту {{name}}"
+        },
+        "account_transfers": {
+          "insert": "Добавлено пополнение или вывод по счёту {{name}}",
+          "update": "Изменено пополнение или вывод по счёту {{name}}",
+          "delete": "Удалено пополнение или вывод по счёту {{name}}"
+        },
+        "real_estate": {
+          "insert": "Добавлена стоимость недвижимости {{name}}",
+          "update": "Изменена стоимость недвижимости {{name}}",
+          "delete": "Удалена стоимость недвижимости {{name}}"
+        },
+        "goals": {
+          "insert": "Добавлена цель {{name}}",
+          "update": "Изменена цель {{name}}",
+          "delete": "Удалена цель {{name}}"
+        },
+        "members": {
+          "insert": "Добавлен участник {{name}}",
+          "update": "Изменён участник {{name}}",
+          "delete": "Удалён участник {{name}}"
+        },
+        "currencies": {
+          "insert": "Добавлена валюта {{name}}",
+          "update": "Изменена валюта {{name}}",
+          "delete": "Удалена валюта {{name}}"
+        },
+        "other": {
+          "insert": "Добавлена запись {{name}} ({{table}})",
+          "update": "Изменена запись {{name}} ({{table}})",
+          "delete": "Удалена запись {{name}} ({{table}})"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} остаток счёта",
+        "assets_few": "{{count}} остатка счетов",
+        "assets_many": "{{count}} остатков счетов",
+        "assets_other": "{{count}} остатка счетов",
+        "monthly_cashflow_one": "{{count}} запись о доходах и расходах",
+        "monthly_cashflow_few": "{{count}} записи о доходах и расходах",
+        "monthly_cashflow_many": "{{count}} записей о доходах и расходах",
+        "monthly_cashflow_other": "{{count}} записи о доходах и расходах",
+        "flow_lines_one": "{{count}} сумма по категории",
+        "flow_lines_few": "{{count}} суммы по категориям",
+        "flow_lines_many": "{{count}} сумм по категориям",
+        "flow_lines_other": "{{count}} суммы по категориям",
+        "category_spending_one": "{{count}} расход по категории",
+        "category_spending_few": "{{count}} расхода по категориям",
+        "category_spending_many": "{{count}} расходов по категориям",
+        "category_spending_other": "{{count}} расхода по категориям",
+        "spending_categories_one": "{{count}} категория",
+        "spending_categories_few": "{{count}} категории",
+        "spending_categories_many": "{{count}} категорий",
+        "spending_categories_other": "{{count}} категории",
+        "loans_one": "{{count}} кредит",
+        "loans_few": "{{count}} кредита",
+        "loans_many": "{{count}} кредитов",
+        "loans_other": "{{count}} кредита",
+        "loan_early_payments_one": "{{count}} досрочный платёж",
+        "loan_early_payments_few": "{{count}} досрочных платежа",
+        "loan_early_payments_many": "{{count}} досрочных платежей",
+        "loan_early_payments_other": "{{count}} досрочных платежа",
+        "loan_payments_one": "{{count}} платёж по кредиту",
+        "loan_payments_few": "{{count}} платежа по кредитам",
+        "loan_payments_many": "{{count}} платежей по кредитам",
+        "loan_payments_other": "{{count}} платежа по кредитам",
+        "account_transfers_one": "{{count}} пополнение или вывод",
+        "account_transfers_few": "{{count}} пополнения и вывода",
+        "account_transfers_many": "{{count}} пополнений и выводов",
+        "account_transfers_other": "{{count}} пополнения и вывода",
+        "real_estate_one": "{{count}} стоимость недвижимости",
+        "real_estate_few": "{{count}} стоимости недвижимости",
+        "real_estate_many": "{{count}} стоимостей недвижимости",
+        "real_estate_other": "{{count}} стоимости недвижимости",
+        "goals_one": "{{count}} цель",
+        "goals_few": "{{count}} цели",
+        "goals_many": "{{count}} целей",
+        "goals_other": "{{count}} цели",
+        "members_one": "{{count}} участник",
+        "members_few": "{{count}} участника",
+        "members_many": "{{count}} участников",
+        "members_other": "{{count}} участника",
+        "currencies_one": "{{count}} валюта",
+        "currencies_few": "{{count}} валюты",
+        "currencies_many": "{{count}} валют",
+        "currencies_other": "{{count}} валюты",
+        "other_one": "{{count}} запись ({{table}})",
+        "other_few": "{{count}} записи ({{table}})",
+        "other_many": "{{count}} записей ({{table}})",
+        "other_other": "{{count}} записи ({{table}})"
+      },
+      "many": {
+        "insert": "Добавлено {{things}}",
+        "update": "Изменено {{things}}",
+        "delete": "Удалено {{things}}"
+      },
+      "showAll": "Показать все {{count}}"
     },
     "params": {
       "inflationShown": "Инфляция: {{rate}}% в год, {{currency}}",
@@ -619,14 +755,14 @@
       "missingMore": "и ещё {{count}}",
       "showMissing": "Показать все незаполненные счета",
       "missingList": "Не хватает: <names>{{names}}</names>",
-      "reopen": "Отменить закрытие: {{month}}",
+      "reopen": "Отменить закрытие {{month}}",
       "reopenTitle": "Отменить закрытие: {{month}}?",
       "reopenText": "Остатки, доходы и расходы этого месяца исчезнут с «Обзора» и вернутся на страницу «Внести месяц».",
       "reopenConfirm": "Отменить закрытие",
       "closedToast": "{{month}} закрыт",
       "reopenedToast": "{{month}} снова открыт",
       "allClosed": "Все месяцы закрыты",
-      "nextOne": "Следующий месяц, {{month}}, можно будет закрыть с {{day}}.",
+      "nextOne": "{{month}} можно будет закрыть с {{day}}.",
       "hintStart": "Начальные остатки: введите то, что на счетах сегодня. Они сохранятся на {{date}}, а при следующем закрытии вы внесёте точные остатки на конец месяца.",
       "firstTime": "В первый раз впишите, сколько денег на счетах сейчас.",
       "hintBalance": "Внесите остаток на конец месяца по каждому счёту. Ноль считается значением, пустое поле означает «не заполнено».",
@@ -1252,7 +1388,7 @@
     "personalHint": "Личные уведомления и вход через Telegram.",
     "connectBotFirst": "Сначала подключите Telegram-бота ниже",
     "personalMessages": "Личные сообщения",
-    "conversationHint": "Команды бота: /help (помощь) и /summary (сводка семейных финансов).",
+    "conversationHint": "/help показывает список команд, /summary присылает сводку семейных финансов.",
     "access": "Доступ к сайту",
     "rename": "Изменить имя",
     "renamed": "Имя изменено",

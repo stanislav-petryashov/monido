@@ -1193,8 +1193,6 @@
         "openApp": "Öffnen Sie „Monat abschließen“ in der App.",
         "test": "Testnachricht: Erinnerungen an noch nicht abgeschlossene Monate sind eingerichtet."
       },
-      "timezoneHint": "Zum Beispiel Europe/Berlin oder America/New_York",
-      "detect": "Ermitteln",
       "zoneNow": "{{offset}}, jetzt {{time}}"
     }
   },

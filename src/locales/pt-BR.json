@@ -1214,8 +1214,6 @@
         "openApp": "Abra “Fechar o mês” no app.",
         "test": "Mensagem de teste: os lembretes sobre meses ainda não fechados estão configurados."
       },
-      "timezoneHint": "Por exemplo America/Sao_Paulo ou Europe/Lisbon",
-      "detect": "Detectar",
       "zoneNow": "{{offset}}, agora {{time}}"
     }
   },
