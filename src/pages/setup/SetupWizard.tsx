@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import '../../styles/setup.css'
 import { Loading } from '../../components/ui/Loading'
+import { ToastContext, type ToastApi } from '../../lib/notifyState'
 import { Stepper } from './Stepper'
 import type { StepProps } from './SetupBar'
 import { forgetFocused, markFocused, useSetupWizard } from './useSetupWizard'
@@ -16,6 +17,14 @@ function CurrentStep({ wizard }: StepProps) {
     case 'members': return <MembersStep wizard={wizard} />
     case 'currencies': return <CurrenciesStep wizard={wizard} />
   }
+}
+
+/** The steps show what was saved themselves, and a toast would cover the header's controls: successes are only read out. */
+function QuietSuccesses({ children }: { children: ReactNode }) {
+  const toast = useContext(ToastContext)
+  const [said, setSaid] = useState('')
+  const quiet = useMemo<ToastApi | null>(() => toast && { error: toast.error, success: (title, text) => setSaid(text ? `${title}: ${text}` : title) }, [toast])
+  return <ToastContext value={quiet}>{children}<p className="sr-only" role="status">{said}</p></ToastContext>
 }
 
 /**
@@ -50,7 +59,7 @@ export function SetupWizard({ again }: { again: boolean }) {
   return (
     <div ref={bodyRef} className="setup-wizard">
       <Stepper wizard={wizard} />
-      <div className="setup-wizard__body form-stack">{ready ? <CurrentStep wizard={wizard} /> : <Loading />}</div>
+      <div className="setup-wizard__body form-stack">{ready ? <QuietSuccesses><CurrentStep wizard={wizard} /></QuietSuccesses> : <Loading />}</div>
     </div>
   )
 }

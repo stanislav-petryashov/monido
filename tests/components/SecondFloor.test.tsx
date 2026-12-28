@@ -51,21 +51,13 @@ describe('SecondFloor: the pages of an area', () => {
 })
 
 describe('SecondFloor: what needs doing on Overview', () => {
-  it('on Overview lists what needs doing: the open month first, then the modules', () => {
+  it('on Overview lists what the modules need done; the month to close is the tile, not a row', () => {
     renderWithSnapshot(<SecondFloor path="/" routes={routes} />, withOpen(['2031-07']))
     const nav = screen.getByRole('navigation', { name: 'To do' })
-    const rows = within(nav).getAllByRole('link')
-    expect(rows[0]).toHaveAttribute('href', '/close')
-    expect(rows[0]).toHaveTextContent('Close July 2031')
+    expect(links(nav)).not.toContain('/close')
     // the fictional family's savings rate is in the red
     expect(within(nav).getByRole('link', { name: 'Savings rate needs work' })).toHaveAttribute('href', '/health')
     expect(screen.queryByRole('navigation', { name: 'Assets' })).toBeNull()
-  })
-
-  it('one row per open month, oldest first', () => {
-    renderWithSnapshot(<SecondFloor path="/" routes={routes} />, withOpen(['2031-07', '2031-08']))
-    const nav = screen.getByRole('navigation', { name: 'To do' })
-    expect(within(nav).getAllByRole('link').slice(0, 2).map(a => a.textContent)).toEqual(['Close July 2031', 'Close August 2031'])
   })
 
   it('says goals are short by the gap in the family currency', () => {

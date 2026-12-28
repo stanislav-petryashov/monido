@@ -20,7 +20,7 @@ const ZONE_TONE: Record<Zone, SemanticColor> = { excellent: 'success', green: 's
 export function StabilityCard() {
   const { t } = useTranslation()
   const health = useHealthScore().data
-  const title = t('modules.health.stability')
+  const title = t('modules.health.route')
   const count = health && zoneCount(health)
   const worst = WORST_FIRST.find(zone => count?.zoned.some(m => m.zone === zone))
   if (!health || !count || !worst) {
@@ -32,7 +32,7 @@ export function StabilityCard() {
     )
   }
   const reserve = health.metrics.emergency_months?.value
-  const reserveLabel = reserve != null && reserve > 0 && reserve < 0.005 ? `<${fmtNum(0.01, 2)}` : fmtNum(reserve, 2)
+  const reserveLabel = reserve != null && reserve > 0 && reserve < 0.05 ? `<${fmtNum(0.1)}` : fmtNum(reserve)
   return (
     <Card className="stability">
       <h3 className="overview__title">{title}</h3>

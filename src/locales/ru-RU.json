@@ -20,7 +20,7 @@
     "noData": "Нет данных",
     "currency": "Валюта",
     "showIn": "Показать в:",
-    "familyCurrency": "{{code}} (семья)",
+    "familyCurrencyHint": "основная валюта семьи",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Ошибка загрузки",
     "reloadPage": "Перезагрузить страницу",
@@ -164,24 +164,21 @@
     "logoutFailed": "Не удалось выйти: сервер не ответил. Вы всё ещё в аккаунте, попробуйте снова",
     "noData": "Данных пока нет",
     "dataFor": "<lead>Данные за </lead><month/>",
-    "monthsAgo_one": "{{value}} мес<tail> назад</tail>",
-    "monthsAgo_few": "{{value}} мес<tail> назад</tail>",
-    "monthsAgo_many": "{{value}} мес<tail> назад</tail>",
-    "monthsAgo_other": "{{value}} мес<tail> назад</tail>",
+    "dataForOpen": "Данные за {{month}}. <close>{{open}} ещё не внесён</close>",
+    "dataForOpenRange": "Данные за {{month}}. <close>{{open}} ещё не внесены</close>",
     "ratesLoading": "Курс…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Сделать",
-    "todoClose": "Закрыть {{month}}",
     "openMonthSub": "{{month}}",
-    "openMonthsSub_one": "{{count}} открыт",
-    "openMonthsSub_few": "{{count}} открыты",
-    "openMonthsSub_many": "{{count}} открыто",
-    "openMonthsSub_other": "{{count}} открыто",
+    "openMonthsSub_one": "{{count}} не внесён",
+    "openMonthsSub_few": "{{count}} не внесены",
+    "openMonthsSub_many": "{{count}} не внесено",
+    "openMonthsSub_other": "{{count}} не внесено",
     "badge": {
-      "openMonths_one": "{{count}} месяц не закрыт",
-      "openMonths_few": "{{count}} месяца не закрыты",
-      "openMonths_many": "{{count}} месяцев не закрыто",
-      "openMonths_other": "{{count}} месяца не закрыто"
+      "openMonths_one": "{{count}} месяц не внесён",
+      "openMonths_few": "{{count}} месяца не внесены",
+      "openMonths_many": "{{count}} месяцев не внесено",
+      "openMonths_other": "{{count}} месяца не внесено"
     },
     "user": {
       "label": "{{name}}, меню учётной записи",
@@ -205,7 +202,13 @@
   "cards": {
     "zone": {
       "known": "Зона: {{zone}}. Пороги: {{thresholds}}",
-      "unknown": "Зона не определена. Пороги: {{thresholds}}"
+      "unknown": "Зона не определена. Пороги: {{thresholds}}",
+      "word": {
+        "red": "плохо",
+        "amber": "слабо",
+        "green": "хорошо",
+        "excellent": "отлично"
+      }
     },
     "compare": {
       "closedMonth": "По расходам за {{month}}",
@@ -769,11 +772,18 @@
         "family": "Вся семья",
         "familyCapital": "Капитал семьи",
         "personalCapital": "Личный капитал",
+        "meaning": "всё, что есть, минус долги",
+        "assets": "Всё, что есть (активы)",
         "cash": "Счета и наличные",
         "investments": "Инвестиции",
         "debts": "Долги",
-        "trend": "Динамика капитала",
-        "asOf": "Остатки на {{date}}",
+        "trend": "Как менялся капитал",
+        "growthYear": "за год {{change}}",
+        "growthAll": "за всё время {{change}}",
+        "growthMonths_one": "за {{count}} месяц {{change}}",
+        "growthMonths_few": "за {{count}} месяца {{change}}",
+        "growthMonths_many": "за {{count}} месяцев {{change}}",
+        "growthMonths_other": "за {{count}} месяца {{change}}",
         "3m": "3 месяца",
         "6m": "6 месяцев",
         "12m": "Год",
@@ -782,13 +792,18 @@
       "ledger": {
         "title": "Счета и долги",
         "name": "Название",
-        "trend": "Динамика",
-        "balance": "Остаток",
+        "balanceMonth": "Остаток, за {{month}}",
         "shortHistory": "Мало данных",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Нет счетов",
         "noLoans": "Нет кредитов",
-        "unchanged": "Без изменений"
+        "unchanged": "Без изменений",
+        "over": {
+          "3m": "За 3 месяца",
+          "6m": "За 6 месяцев",
+          "12m": "За год",
+          "all": "За всё время"
+        }
       },
       "household": {
         "title": "{{month}} семьи",
@@ -802,18 +817,17 @@
         "incomplete": "Для подсчёта расходов нужны данные по всем счетам и курсы валют за месяц."
       },
       "loadError": "Ошибка загрузки данных",
-      "closeCta": "Закрыть {{month}}",
+      "closeCta": "Внести {{month}}",
       "setupPending": "Настройка семьи ещё не завершена. Её сделает участник, который управляет пользователями и настройками и может вносить данные.",
       "setupSkipped": "Завершите настройку приложения",
       "setupSkippedText": "Настройте язык, валюту, участников и первые счета.",
       "setupCta": "Открыть настройку",
       "firstAccounts": "Добавьте счета, чтобы увидеть капитал",
-      "firstAccountsText": "Введите остатки по счетам в «Внести месяц». Для начала подойдут сегодняшние цифры.",
       "firstAccountsCta": "Добавить счета",
-      "hideOffer": "Больше не показывать",
+      "importOld": "Есть старая таблица? <import>Загрузите её</import>",
       "importHint": "Вели балансы на конец месяца в таблице? <import>Импортируйте историю</import>, чтобы не закрывать каждый прошлый месяц вручную.",
       "family": {
-        "title": "Цели и устойчивость семьи",
+        "title": "Цели и финансовое здоровье",
         "goals": "Цели семьи",
         "amount": "{{current}} из {{target}}",
         "deadline": "Срок: {{target}}. При текущем темпе: {{projected}}.",
@@ -1121,11 +1135,22 @@
       "noDataText": "Чтобы посчитать показатели, нужны остатки счетов и доходы с расходами хотя бы за один месяц. Внесите их в",
       "noDataLink": "раздел «Внести месяц»",
       "todoMetric": "{{name}}: нужно поработать",
-      "stability": "Текущая устойчивость",
+      "now": "Сейчас",
       "independence": "Независимость от активного дохода",
       "short": "Здоровье",
       "inOrder": "{{good}} из {{total}} в норме",
-      "worst": "{{zone}}: {{names}}"
+      "worst": "{{zone}}: {{names}}",
+      "plain": {
+        "savings_rate": "Откладываем из дохода",
+        "emergency_months": "На сколько хватит денег, если дохода не будет",
+        "fi_rate": "Расходы, которые покрывают аренда, проценты и дивиденды",
+        "debt_to_asset": "Долги как часть всего, что есть",
+        "real_growth_yoy": "Насколько капитал вырос быстрее цен",
+        "avg_debt_rate": "Банки берут за кредиты в год",
+        "consumer_debt_months": "Сколько месячных доходов нужно, чтобы отдать все кредиты, кроме ипотеки",
+        "debt_payment_ratio": "На кредиты уходит из дохода"
+      },
+      "reserveNote": "Считаем все деньги на банковских счетах. Цель «Финансовая подушка», если она у вас есть, считает только то, что вы записали в неё сами."
     },
     "claude_prompts": {
       "show": "Показать вопрос для Claude: {{title}}",

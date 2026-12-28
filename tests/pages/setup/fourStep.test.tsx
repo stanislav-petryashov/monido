@@ -10,13 +10,13 @@ it('always has four steps and recovers obsolete stored steps', async () => {
   renderWizard({ step: 'finish' as never })
   const list = await screen.findByRole('list', { name: 'Setup steps' })
   expect(within(list).getAllByRole('listitem')).toHaveLength(4)
-  expect(await screen.findByRole('heading', { name: 'Set up your finances' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Set up Monido for your family' })).toBeInTheDocument()
 })
 
 it('saves the base currency on selection and unlocks the previous base before finishing', async () => {
   const fetchMock = stubSetupApi({ currencies: ['USD', 'EUR'] })
   renderWizard({ step: 'currencies' })
-  const select = await screen.findByRole('combobox', { name: 'Currency for totals' })
+  const select = await screen.findByRole('combobox', { name: 'Main currency' })
   fireEvent.change(select, { target: { value: 'EUR' } })
   await waitFor(() => expect(select).toHaveValue('EUR'))
   expect(calls(fetchMock, 'PUT')).toContainEqual(['PUT', '/api/settings', { currency: 'EUR' }])

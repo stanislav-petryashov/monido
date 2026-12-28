@@ -48,7 +48,7 @@ describe('SetupGate', () => {
       expect(screen.getByText('Shell')).toBeInTheDocument()
       return
     }
-    expect(await screen.findByRole('heading', { name: 'Set up your finances' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Set up Monido for your family' })).toBeInTheDocument()
     expect(document.querySelector('main.setup')).not.toBeNull()
     expect(screen.queryByText('Shell')).toBeNull()
   })
@@ -66,7 +66,7 @@ describe('SetupGate', () => {
     await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Where shall we start?'))
     // a move made in this mount, so only the stored key can bring it back after the remount
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Who owns the accounts'))
+    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Who is in the family'))
     try {
       await act(() => applyFamilyLanguage('ru-RU'))
       await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent(ru('data.setup.members.title')))
@@ -81,7 +81,7 @@ describe('SetupGate', () => {
     const original = Element.prototype.scrollIntoView
     Element.prototype.scrollIntoView = scroll
     renderGate('pending', manageAndEdit)
-    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Set up your finances'))
+    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Set up Monido for your family'))
     const option = languageSelect()
     option.focus()
     try {
@@ -111,7 +111,7 @@ describe('SetupGate', () => {
   it('"Exit setup" saves the picked language before it puts skipped', async () => {
     const fetchMock = stubSetupApi()
     renderGate('pending', manageAndEdit)
-    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Set up your finances'))
+    await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent('Set up Monido for your family'))
     try {
       pickRussian()
       await waitFor(() => expect(screen.getByRole('heading', {})).toHaveTextContent(ru('data.setup.welcomeTitle')))

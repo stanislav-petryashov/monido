@@ -603,7 +603,7 @@ export function MonthCloseView() {
 
           {rows.length === 0 ? (!adding && (
             <div className="empty">
-              <p className="mb-2">{t('data.close.addFirst', { month: fmtMonth(month) })}</p>
+              {state.lastClosed && <p className="mb-2">{t('data.close.addFirst', { month: fmtMonth(month) })}</p>}
               {/* nothing to close yet, so adding the accounts is the screen's one main action */}
               {canEdit && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
             </div>

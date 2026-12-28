@@ -51,11 +51,11 @@ describe('dashboard pages in the shell', () => {
   }
 
   it.each([
-    ['/', 'Family goals and stability'],
+    ['/', 'Goals and financial health'],
     ['/assets', 'Accounts and property'],
     ['/cashflow', 'Where the money went'],
     ['/goals', 'Saved'],
-    ['/health', 'Current stability'],
+    ['/health', 'Now'],
   ])('%s', async (path, marker) => {
     await shell(path, marker)
     expect(await axeViolations()).toEqual([])
@@ -69,7 +69,7 @@ describe('dashboard pages in the shell', () => {
 
   it('the account menu open', async () => {
     setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, manage: true } } })
-    await shell('/', 'Family goals and stability')
+    await shell('/', 'Goals and financial health')
     const trigger = screen.getByRole('button', { name: /, account menu$/ })
     fireEvent.click(trigger)
     expect(trigger).toHaveAttribute('aria-expanded', 'true')

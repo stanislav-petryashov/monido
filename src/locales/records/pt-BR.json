@@ -317,11 +317,9 @@
         "needOne": "Adicione pelo menos um titular de conta",
         "name": "Nome"
       },
-      "done": "Configuração concluída",
       "skipped": "Configuração pulada. Você a encontra de novo em Configurações → Dados.",
       "currencies": {
         "title": "Quais moedas você usa?",
-        "text": "Uma moeda para os totais. Outras para suas contas.",
         "ratesHint": "As taxas são baixadas automaticamente. Adicione uma taxa que falte em Configurações → Geral → Taxas manuais.",
         "base": "Moeda dos totais",
         "baseHint": "O patrimônio líquido e os totais usam esta moeda. As moedas das contas não mudam.",

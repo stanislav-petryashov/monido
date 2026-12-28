@@ -40,8 +40,3 @@ export function monthsBetween(from: string, to: string): number {
 export function latestMonth(months: string[]): string | null {
   return months.reduce<string | null>((max, m) => (max === null || m > max ? m : max), null)
 }
-
-/** Whole months from the closed month 'YYYY-MM' to the month of `today`; never below 0. */
-export function monthsBehind(closedMonth: string, today: Date): number {
-  return Math.max(0, monthsBetween(closedMonth, monthOf(isoDate(today))))
-}

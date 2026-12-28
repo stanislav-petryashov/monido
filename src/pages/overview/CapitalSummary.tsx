@@ -4,12 +4,12 @@ import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
-import { monthOf } from '../../domain/dates'
+import { monthOf, monthsBetween } from '../../domain/dates'
 import { selectedDeltas } from '../../domain/overviewBlocks'
 import type { FinanceSnapshot } from '../../domain/types'
 import { buildCapitalHistory, capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtDayYear, fmtInMonth } from '../../lib/formatters'
+import { fmtInMonth, fmtPct } from '../../lib/formatters'
 import { usePrivacy } from '../../lib/privacy'
 import { signed } from '../../lib/pageHelpers'
 import { overviewComposition, overviewHistory } from './capitalBalances'
@@ -35,7 +35,7 @@ const labels: Record<string, string> = { cash: key('cash'), investments: key('in
 
 export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }: Props) {
   const { t } = useTranslation()
-  const { fmt } = useDashboard()
+  const { fmt, fmtCompact } = useDashboard()
   const { hidden } = usePrivacy()
   const [selected, setSelected] = useState<string | null>(null)
   const { history, partial } = useMemo(() => overviewHistory(snapshot, owner), [snapshot, owner])
@@ -51,11 +51,21 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const parts = Object.entries(composition.parts).filter(([type, amount]) => type !== 'other' || amount !== 0)
   const { assets, debts } = composition
   const activeMonth = model.selected.find(m => m.month === selected)?.month ?? model.selected.at(-1)?.month ?? null
+  // between the first and the last known month of the period: the history may be shorter than the button says
+  const known = model.selected.flatMap(m => m.point ?? [])
+  const months = known.length > 1 ? monthsBetween(monthOf(known[0].date), monthOf(known.at(-1)!.date)) : 0
+  let growth: string | null = null
+  if (months > 0) {
+    const start = known[0].netWorth, gained = known.at(-1)!.netWorth - start
+    const amount = signed(gained, fmtCompact)
+    growth = t(key(months === 12 ? 'growthYear' : preset === 'all' ? 'growthAll' : 'growthMonths'), {
+      count: months, change: start > 0 ? `${amount} (${fmtPct(gained / start * 100, { sign: true })})` : amount,
+    })
+  }
   const owners = new Set(snapshot.members)
   // what has no owner is in the family's figures only
   for (const item of [...c.accounts, ...c.realEstate, ...c.loans]) if (item.member) owners.add(item.member)
   return <div className="overview-capital">
-    <p className="note overview-capital__date">{t(key('asOf'), { date: fmtDayYear(c.date) })}</p>
     <div className="overview-capital__filters">
       <SegmentedPills appearance="owners" ariaLabel={t('data.accounts.ownerFilter')}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
@@ -69,11 +79,12 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
       <Card className="overview-capital__balance">
         <h2 className="overview__title">{t(key(owner === null ? 'familyCapital' : 'personalCapital'))}</h2>
         <strong className="overview-capital__total">{money(net)}</strong>
+        <p className="note">{t(key('meaning'))}</p>
         {change !== null && <p className="note">{signed(change, fmt)} {fmtInMonth(month)}</p>}
         {partial.has(month) && <p className="note">{t('pages.overview.netWorthIncomplete')}</p>}
         <dl className="overview-capital__composition">
           <div className="overview-capital__subtotal overview-capital__assets">
-            <dt>{t('pages.netWorth.historyPanel.assets')}</dt>
+            <dt>{t(key('assets'))}</dt>
             <dd>{money(assets)}</dd>
             {!hidden && assets !== null && assets > 0 && parts.every(([, v]) => v !== null && v >= 0) && <dd aria-hidden="true" className="overview-capital__bar">
               {parts.filter(([, v]) => v).map(([type, value]) => <i key={type} style={{ flex: value ?? 0, backgroundColor: colors[type] }} />)}
@@ -85,7 +96,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
       </Card>
       <Card className="overview-capital__chart">
         <h2 className="overview__title">{t(key('trend'))}</h2>
-        <p className="note">{t('pages.netWorth.historyPanel.capital')}, {snapshot.baseCurrency}</p>
+        {growth && <p className="note">{growth}</p>}
         {model.selected.some(m => m.point)
           ? <Suspense fallback={<div style={{ height: 240 }} aria-busy="true" />}><AreaChart overview model={model} visibleSeries={['capital']} selectedMonth={activeMonth} onSelectMonth={setSelected} height={240} /></Suspense>
           : <p className="note">{t('pages.netWorth.historyPanel.missingMonth')}</p>}

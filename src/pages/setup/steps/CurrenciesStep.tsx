@@ -40,7 +40,6 @@ export function CurrenciesStep({ wizard }: StepProps) {
   return (
     <form className="form-stack" onSubmit={submit} onKeyDown={keepAddFieldEnter}>
       <Heading className="setup-card__title" tabIndex={-1}>{t('data.setup.currencies.title')}</Heading>
-      <p className="setup-card__intro">{t('data.setup.currencies.text')}</p>
       <AdminReadNotice queries={[settings, rows.query]} />
       {ready && !failed ? (
         <fieldset className="setup-fields form-stack" disabled={save.isPending || finishing} aria-label={t('data.setup.currencies.title')}>

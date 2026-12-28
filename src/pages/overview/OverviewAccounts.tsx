@@ -7,7 +7,7 @@ import type { FinanceSnapshot } from '../../domain/types'
 import { capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
 import { useDashboard } from '../../lib/dashboardState'
 import { EntryTable } from '../admin/ui/EntryTable'
-import { fmtInMonth, fmtMonth } from '../../lib/formatters'
+import { fmtMonth, fmtMonthName } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import '../../styles/overview-ledger.css'
@@ -82,25 +82,22 @@ export function OverviewAccounts({ snapshot, owner, preset }: { snapshot: Financ
   if (!snapshot.capital) return null
   const end = monthOf(snapshot.capital.date)
   return <section className="card card--p overview-ledger" aria-labelledby="overview-ledger-title">
-    <header>
-      <h2 className="overview__title" id="overview-ledger-title">{t('pages.overview.ledger.title')}</h2>
-      <span className="overview-ledger__scope"><span>{owner === null ? t('pages.overview.balances.family') : owner}</span><span>{t(`pages.overview.balances.${preset}`)}</span></span>
-    </header>
+    <h2 className="overview__title" id="overview-ledger-title">{t('pages.overview.ledger.title')}</h2>
     <div className="overview-ledger__books">{GROUPS.map(group => {
       const list = rows[group].filter(r => owner === null || r.member === owner)
       const groupName = t(group === 'accounts' ? 'routes.accounts' : 'modules.loans.title')
       return <div key={group}><h3>{groupName}</h3>
         {!list.length ? <p className="ledger-muted">{t(group === 'accounts' ? 'pages.overview.ledger.noAccounts' : 'pages.overview.ledger.noLoans')}</p> :
           <EntryTable label={groupName} reading><thead><tr>
-            <th scope="col">{t('pages.overview.ledger.name')}</th><th scope="col">{t('pages.overview.ledger.trend')}</th><th scope="col">{t('pages.overview.ledger.balance')}</th>
+            <th scope="col">{t('pages.overview.ledger.name')}</th><th scope="col">{t(`pages.overview.ledger.over.${preset}`)}</th><th scope="col">{t('pages.overview.ledger.balanceMonth', { month: fmtMonthName(end) })}</th>
           </tr></thead><tbody>{list.map(r => {
             const key = accountKey(r.name, r.member)
             const values = months.map(m => m === end ? r.balance : history.get(m)?.[group].get(key) ?? null)
             return <tr key={key}>
               <th scope="row">{r.name}{owner === null && <small>{r.member || t('pages.netWorth.noMember')}</small>}</th>
-              <td className={group === 'loans' ? 'ledger-loan' : 'ledger-account'}><BalanceTrend months={months} values={values} /></td>
+              <td className="ledger-trend"><BalanceTrend months={months} values={values} /></td>
               <td className="ledger-amount"><strong>{r.balance === null ? t('common.noData') : fmt(r.balance)}</strong>
-                {r.delta !== null && <small>{hidden ? PRIVACY_MASK : r.delta === 0 ? t('pages.overview.ledger.unchanged') : <>{signed(r.delta, fmt)} {fmtInMonth(end)}</>}</small>}
+                {r.delta !== null && <small>{hidden ? PRIVACY_MASK : r.delta === 0 ? t('pages.overview.ledger.unchanged') : signed(r.delta, fmt)}</small>}
               </td></tr>
           })}</tbody></EntryTable>}
       </div>

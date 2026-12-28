@@ -109,7 +109,8 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
                 {/* the sr-only count below already tells a screen reader what the sub-line shows */}
                 {subLine(r) && <span className="tile__sub" aria-hidden="true">{subLine(r)}</span>}
                 {r.badge && badges[r.badge] > 0 && <>
-                  <span className="tile__count" aria-hidden="true">{fmtNum(badges[r.badge], 0)}</span>
+                  {/* one month is named by the sub-line; a number is for several */}
+                  {badges[r.badge] > 1 && <span className="tile__count" aria-hidden="true">{fmtNum(badges[r.badge], 0)}</span>}
                   {' '}<span className="sr-only">{t(`nav.badge.${r.badge}`, { count: badges[r.badge] })}</span>
                 </>}
               </Link>{r === openTile && floor}</Fragment>

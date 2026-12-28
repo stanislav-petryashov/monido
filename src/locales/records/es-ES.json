@@ -317,11 +317,9 @@
         "needOne": "Añade al menos un titular de cuenta",
         "name": "Nombre"
       },
-      "done": "Configuración terminada",
       "skipped": "Configuración omitida. La encontrarás de nuevo en Ajustes → Datos.",
       "currencies": {
         "title": "¿Qué monedas usas?",
-        "text": "Una moneda para los totales. Otras para tus cuentas.",
         "ratesHint": "Los tipos de cambio se descargan automáticamente. Añade un tipo que falte en Ajustes → General → Tipos manuales.",
         "base": "Moneda de los totales",
         "baseHint": "El patrimonio neto y los totales usan esta moneda. Las monedas de las cuentas no cambian.",

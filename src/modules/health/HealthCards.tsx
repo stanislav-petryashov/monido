@@ -36,7 +36,7 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
     <>
       {snapshot && <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow'])} />}
       {[false, true].map(independence => <section key={String(independence)}>
-      {sortedKeys(health).some(key => isIndependenceMetric(key) === independence) && <SectionLabel>{t(independence ? 'modules.health.independence' : 'modules.health.stability')}</SectionLabel>}
+      {sortedKeys(health).some(key => isIndependenceMetric(key) === independence) && <SectionLabel>{t(independence ? 'modules.health.independence' : 'modules.health.now')}</SectionLabel>}
       {!independence && stabilitySummary}
       <div className="status-grid">
         {sortedKeys(health).filter(key => isIndependenceMetric(key) === independence).map(key => {
@@ -46,6 +46,7 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
             <StatusCard
               key={key}
               label={t(`modules.health.label.${key}`)}
+              plain={t(`modules.health.plain.${key}`)}
               value={view.formattedValue}
               zone={metric.zone}
               thresholds={zoneThresholds(key)}
@@ -53,6 +54,7 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
               unit={unitSuffix(key)}
               advice={view.rec}
               promptKey={key}
+              about={key === 'emergency_months' ? t('modules.health.reserveNote') : undefined}
               note={key === 'real_growth_yoy' && noInflation
                 ? <Trans i18nKey="modules.health.noInflation" components={{ params: <Link to="/settings/general" className="link-accent" /> }} />
                 : undefined}

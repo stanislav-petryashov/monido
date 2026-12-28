@@ -957,6 +957,7 @@ summary:focus-visible {
 .status.card { background:none; border-radius:0; padding:var(--sp-2) var(--sp-3); }
 .status + .status { border-top:1px solid var(--rule); }
 .status__label { min-width:0; color:var(--text-1); font-size:var(--fs-md); font-weight:500; line-height:1.5; }
+.status__plain { display:block;color:var(--text-2);font-size:var(--fs-sm);font-weight:400; }
 .status__value { margin:0; text-align:right; color:var(--text-1); }
 .status__unit { font-size:var(--fs-sm); font-weight:400; color:var(--text-2); letter-spacing:0; white-space:nowrap; }
 .status__rating { font-size:var(--fs-help);line-height:1.5;text-align:right; }
@@ -977,6 +978,7 @@ summary:focus-visible {
 .health-summary { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
 .zones { padding-top: var(--sp-1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-05); }
 .zones__col { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; }
+.zones__word { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.5; margin-bottom: var(--sp-05); overflow-wrap: anywhere; }
 .zones__seg { height: 6px; border-radius: var(--r-control); background: var(--track); }
 .zones__seg--on { position: relative; }
 .zones__seg--on::before {

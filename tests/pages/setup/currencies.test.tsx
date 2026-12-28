@@ -12,7 +12,7 @@ it('lists seeded currencies, names the base and protects it from removal', async
   stubSetupApi({ currencies: ['USD', 'EUR', 'RUB'] })
   renderWizard({ step: 'currencies' })
   await open()
-  expect(await screen.findByRole('combobox', { name: 'Currency for totals' })).toHaveValue('USD')
+  expect(await screen.findByRole('combobox', { name: 'Main currency' })).toHaveValue('USD')
   expect(screen.getByRole('option', { name: /USD \(US Dollar\)/ })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Remove: USD' })).toBeNull()
   expect(screen.getAllByRole('button', { name: /Remove:/ })).toHaveLength(2)
@@ -43,7 +43,7 @@ it('completes on empty-field Enter without rewriting the currency', async () => 
 it('a failed currency save keeps the old selection and its removal protection', async () => {
   const mock = stubSetupApi({ currencies: ['USD', 'EUR'], answer: { 'PUT /api/settings': () => jsonResponse({ error: { code: 'save_failed' } }, 500) } })
   renderWizard({ step: 'currencies' })
-  const select = await screen.findByRole('combobox', { name: 'Currency for totals' })
+  const select = await screen.findByRole('combobox', { name: 'Main currency' })
   fireEvent.change(select, { target: { value: 'EUR' } })
   await screen.findByRole('alert')
   expect(select).toHaveValue('USD')
@@ -55,7 +55,7 @@ it('does not finish or allow removal during a base-currency save', async () => {
   const pending = deferred<Response>()
   const mock = stubSetupApi({ currencies: ['USD', 'EUR'], answer: { 'PUT /api/settings': () => pending.promise } })
   renderWizard({ step: 'currencies' })
-  fireEvent.change(await screen.findByRole('combobox', { name: 'Currency for totals' }), { target: { value: 'EUR' } })
+  fireEvent.change(await screen.findByRole('combobox', { name: 'Main currency' }), { target: { value: 'EUR' } })
   await waitFor(() => expect(finish()).toBeDisabled())
   expect(screen.getByRole('button', { name: 'Remove: EUR' })).toBeDisabled()
   fireEvent.click(finish())
@@ -90,7 +90,7 @@ it('waits for an added currency before allowing completion', async () => {
   await readyButton('Finish setup')
 })
 
-const tracking = () => screen.findByRole('switch', { name: 'Track income and expenses when closing the month' })
+const tracking = () => screen.findByRole('switch', { name: 'Record income and expenses every month' })
 
 it('shows the tracking switch on, with its hint', async () => {
   stubSetupApi()

@@ -229,7 +229,7 @@
       "ratePositive": "A rate is a number above zero, for example 92.5",
       "currencyCode": "A code is three Latin letters, for example RUB",
       "language": "Language",
-      "languageHint": "For the whole family and the Telegram bot.",
+      "languageHint": "One language for the whole family.",
       "familySaved": "Saved",
       "csvExport": "Export CSV",
       "csvSaved": "CSV files saved",
@@ -254,7 +254,7 @@
       "keptDownload": "Download pre-restore copy",
       "restoreResultDate": "Restored on {{date}}",
       "trackFlowsTitle": "Income and expenses",
-      "trackFlows": "Track income and expenses",
+      "trackFlows": "Record income and expenses",
       "manualRatesTitle": "Manual exchange rates",
       "manualRatesHelp": "Rates download automatically. Add your own if you need a different rate or a currency is unsupported.",
       "addRate": "Add a rate",
@@ -277,7 +277,7 @@
       "backupPreparing": "Preparing the copy…"
     },
     "setup": {
-      "intro": "Choose a language, add account owners and currencies.",
+      "intro": "Choose a language, add your family and currencies.",
       "introAgain": "Review your current settings at each step.",
       "steps": "Setup steps",
       "stepOf": "Step {{n}} of {{count}}: {{title}}",
@@ -297,13 +297,13 @@
       "step": {
         "welcome": "Welcome",
         "data": "Data",
-        "members": "Account owners",
+        "members": "Family",
         "currencies": "Currencies"
       },
       "data": {
         "title": "Where shall we start?",
         "own": "My own data",
-        "ownText": "An empty project for your accounts and people.",
+        "ownText": "Start from scratch: your own accounts and your own family.",
         "keep": "Keep my data",
         "keepText": "Review your current settings. All data will be kept.",
         "test": "Test data",
@@ -314,19 +314,17 @@
         "importHint": "Kept month-end balances in a spreadsheet? After the setup, bring them in under Settings → Data → Import history."
       },
       "members": {
-        "title": "Who owns the accounts?",
-        "text": "Add account owners. They don’t have to sign in or keep the records.",
-        "needOne": "Add at least one account owner",
+        "title": "Who is in the family?",
+        "text": "Add everyone who has accounts. They don’t have to sign in or keep the records.",
+        "needOne": "Add at least one person",
         "name": "Name"
       },
-      "done": "Setup finished",
       "skipped": "Setup skipped. Find it again in Settings → Data.",
       "currencies": {
         "title": "Which currencies do you use?",
-        "text": "One currency for totals. Others for your accounts.",
         "ratesHint": "Rates are downloaded automatically. Add a missing rate in Settings → General → Manual rates.",
-        "base": "Currency for totals",
-        "baseHint": "Net worth and totals use this currency. Account currencies stay unchanged.",
+        "base": "Main currency",
+        "baseHint": "Totals are shown in the main currency. Account currencies stay unchanged.",
         "accounts": "Account currencies",
         "add": "Add a currency",
         "ratesTitle": "How conversion works"
@@ -337,7 +335,7 @@
         "run": "Open wizard",
         "note": "Data is kept unless you choose the sample family."
       },
-      "welcomeTitle": "Set up your finances",
+      "welcomeTitle": "Set up Monido for your family",
       "flowsHint": "Off, a month is closed with account balances only. You can change this later in Settings → General.",
       "complete": "Finish setup"
     },
@@ -607,6 +605,7 @@
       "allClosed": "All months are closed",
       "nextOne": "The next one is {{month}}; it can be closed from {{day}}.",
       "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
+      "firstTime": "The first time, enter how much money is in the accounts now.",
       "hintBalance": "Enter the balance at the end of the month for each account. Zero is a value; an empty field means “not filled in”.",
       "stray_one": "This month already has {{count}} entry that was not made through the wizard: it is shown in the fields and will be replaced by what is entered here when the month is closed.",
       "stray_other": "This month already has {{count}} entries that were not made through the wizard: they are shown in the fields and will be replaced by what is entered here when the month is closed.",
@@ -747,7 +746,7 @@
       "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>."
     },
     "general": {
-      "trackFlows": "Track income and expenses when closing the month",
+      "trackFlows": "Record income and expenses every month",
       "languageHint": "Shared by the family and Telegram.",
       "base": "Currency for totals",
       "baseHint": "Account currencies and balances stay unchanged.",

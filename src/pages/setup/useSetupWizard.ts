@@ -74,7 +74,7 @@ export function useSetupWizard({ again }: { again: boolean }): SetupWizard {
     setCurrent(key)
   }
 
-  async function leave(state: 'done' | 'skipped', target: string, done: string): Promise<void> {
+  async function leave(state: 'done' | 'skipped', target: string, done?: string): Promise<void> {
     try {
       await save.mutateAsync(state)
     } catch (e) {
@@ -87,7 +87,7 @@ export function useSetupWizard({ again }: { again: boolean }): SetupWizard {
     forgetFocused()
     navigate(target)
     if (state === 'done') void refreshSnapshot(queryClient)
-    toast.success(done)
+    if (done) toast.success(done)
   }
 
   return {
@@ -105,7 +105,7 @@ export function useSetupWizard({ again }: { again: boolean }): SetupWizard {
     jump: key => {
       if (list.indexOf(key) >= 0 && list.indexOf(key) < at) void confirmNavigation().then(allowed => { if (allowed) go(key) })
     },
-    finish: target => leave('done', target, t('data.setup.done')),
+    finish: target => leave('done', target),
     skip: () => leave('skipped', '/', t('data.setup.skipped')),
   }
 }

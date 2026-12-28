@@ -20,7 +20,7 @@ describe('MembersStep', () => {
     const members = deferred<Response>()
     stubSetupApi({ members: [], answer: { '/api/admin/members': () => members.promise } })
     renderWizard({ step: 'members' })
-    await screen.findByRole('heading', { name: 'Who owns the accounts?' })
+    await screen.findByRole('heading', { name: 'Who is in the family?' })
     expect(step().getByRole('status')).toHaveTextContent('Loading…')
     members.resolve(jsonResponse({ columns: ['name'], rows: [] }))
     await waitFor(() => expect(step().queryByRole('status')).toBeNull())
@@ -29,10 +29,10 @@ describe('MembersStep', () => {
   it('has no remove control and disables Next with the reason until a member exists', async () => {
     stubSetupApi({ members: [] })
     renderWizard({ step: 'members' })
-    await screen.findByRole('heading', { name: 'Who owns the accounts?' })
+    await screen.findByRole('heading', { name: 'Who is in the family?' })
     expect(screen.queryAllByRole('button', { name: /Remove/ })).toEqual([])
     expect(next()).toBeDisabled()
-    await waitFor(() => expect(next()).toHaveAccessibleDescription('Add at least one account owner'))
+    await waitFor(() => expect(next()).toHaveAccessibleDescription('Add at least one person'))
   })
 
   it('adding writes at once and enables Next', async () => {
@@ -45,7 +45,7 @@ describe('MembersStep', () => {
       },
     })
     renderWizard({ step: 'members' })
-    await screen.findByRole('heading', { name: 'Who owns the accounts?' })
+    await screen.findByRole('heading', { name: 'Who is in the family?' })
     await add(' Robin ')
     expect(await step().findByText('Robin')).toBeInTheDocument()
     expect(calls(fetchMock, 'POST')).toEqual([['POST', '/api/admin/members', { name: 'Robin' }]])
@@ -72,6 +72,15 @@ describe('MembersStep', () => {
     expect(next()).toBeEnabled()
   })
 
+  it('an added name is read out, with no toast over the header', async () => {
+    stubSetupApi({ members: ['Robin'] })
+    renderWizard({ step: 'members' })
+    await screen.findByText('Robin')
+    await add('Noa')
+    expect(await screen.findByText('Member added: Noa')).toHaveClass('sr-only')
+    expect(document.querySelector('.toast')).toBeNull()
+  })
+
   it('a duplicate missing from a stale list reads the list again and shows the name', async () => {
     let members: { rowid: number; name: string }[] = []
     const fetchMock = stubSetupApi({
@@ -82,7 +91,7 @@ describe('MembersStep', () => {
       },
     })
     renderWizard({ step: 'members' })
-    await screen.findByRole('heading', { name: 'Who owns the accounts?' })
+    await screen.findByRole('heading', { name: 'Who is in the family?' })
     expect(step().queryByText('Noa')).toBeNull()
     // added meanwhile in another tab
     members = [{ rowid: 1, name: 'Noa' }]
@@ -110,7 +119,7 @@ describe('MembersStep', () => {
     // fireEvent returns false when the default (the form's implicit submit) was prevented
     expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(false)
     await waitFor(() => expect(calls(fetchMock, 'POST')).toEqual([['POST', '/api/admin/members', { name: 'Noa' }]]))
-    expect(heading()).toHaveTextContent('Who owns the accounts?')
+    expect(heading()).toHaveTextContent('Who is in the family?')
   })
 
   it('Enter in the empty add field submits the step', async () => {
@@ -128,7 +137,7 @@ describe('MembersStep', () => {
 })
 
 describe('MembersStep with a failed read', () => {
-  it('says so instead of "Add at least one account owner", and Try again reads the list', async () => {
+  it('says so instead of "Add at least one person", and Try again reads the list', async () => {
     let up = false
     stubSetupApi({
       members: ['Robin'],
@@ -136,7 +145,7 @@ describe('MembersStep with a failed read', () => {
     })
     renderWizard({ step: 'members' })
     expect(await screen.findByText('Failed to load')).toBeInTheDocument()
-    expect(screen.queryByText('Add at least one account owner')).toBeNull()
+    expect(screen.queryByText('Add at least one person')).toBeNull()
     expect(next()).toBeDisabled()
     up = true
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
