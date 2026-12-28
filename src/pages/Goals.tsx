@@ -9,6 +9,7 @@ import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
 import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtMonthRange } from '../lib/formatters'
+import { localToday } from '../lib/localToday'
 import { PHONE, useMedia } from '../lib/media'
 import { useFamilyCurrency } from '../lib/familySettings'
 import { usePrivacy } from '../lib/privacy'
@@ -140,7 +141,7 @@ export function Goals() {
                 actions={canEdit ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
                 onMoveDeadline={canEdit && line.alloc ? m2 => setEditing({ id: line.id, month: m2 }) : null} />
             )}
-            <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(planToday(snapshot))} currency={snapshot.baseCurrency}
+            <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(localToday())} currency={snapshot.baseCurrency}
               known={saving !== null} fmt={fmt} compact={phone} />
             {line.isFire && <Forecasts data={data} snapshot={snapshot} fmt={fmt} />}
             <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need}
