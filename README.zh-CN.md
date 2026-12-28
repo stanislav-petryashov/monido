@@ -12,7 +12,7 @@
 
 [试用在线演示](https://demo.monido.dev)：一个虚构的家庭，一份 15 分钟的私有副本，无需安装；登录页面上会显示密码。
 
-![您拥有和欠下的一切， 汇成一个数字。 全家的账户、投资、房产和贷款，任何币种。][Screens/zh-CN/hero]
+![你拥有和欠下的一切， 汇成一个数字。 全家的账户、投资、房产和贷款，任何币种。][Screens/zh-CN/hero]
 
 ## Monido 能回答的问题
 
@@ -34,7 +34,7 @@ docker compose up -d
 
 在 15 分钟内打开 http://127.0.0.1:8080 并设置家庭密码。服务器设置（端口、地址）写在可选的 `.env` 中（[`.env.example`](.env.example)，[完整指南](docs/deploy-docker.md#installation)）。更新方法：`docker compose pull`，然后 `docker compose up -d`。遇到问题？请看[故障排除](docs/deploy-docker.md#troubleshooting)。
 
-**在服务器上或从其他设备访问：**该端口仅在 `127.0.0.1` 上公开，因此上述地址仅在运行 Docker 的机器上有效，其他地方无效。 若要从另一台计算机、手机或互联网访问 Monido，请在其前端部署一个支持 HTTPS 的反向代理（Caddy、nginx、Traefik）。[反向代理与 HTTPS](docs/deploy-docker.md#reverse-proxy-and-https) 提供了 Caddy 的示例以及代理所需的配置（`APP_URL`、`CLIENT_IP_HEADER`）。
+**在服务器上或从其他设备访问：**该端口仅在 `127.0.0.1` 上公开，因此上述地址仅在运行 Docker 的机器上有效，其他地方无效。若要从另一台计算机、手机或互联网访问 Monido，请在其前端部署一个支持 HTTPS 的反向代理（Caddy、nginx、Traefik）。[反向代理与 HTTPS](docs/deploy-docker.md#reverse-proxy-and-https) 提供了 Caddy 的示例以及代理所需的配置（`APP_URL`、`CLIENT_IP_HEADER`）。
 
 **运行需求：** 一个容器（Node 和 SQLite，不需要单独的数据库服务器），支持 amd64 和 arm64，所以树莓派或 NAS 就够用；空闲时内存占用不到 60 MB（在演示和一台家用安装上用 `docker stats` 测得，版本 1.2 到 1.4），镜像大小 250 MB。
 
@@ -64,22 +64,22 @@ docker compose up -d
 
 Monido 与最接近的托管净资产追踪工具 Kubera，以及 Actual Budget 和 Ghostfolio 的对比：
 
-|             | Monido                                          | Kubera                                      | 实际预算                                                  | Ghostfolio                   |
-| ----------- | ----------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ---------------------------- |
-| 价格与许可       | Free, MIT                                       | 每年 250 美元（Essentials 套餐），2,500 美元（Black 套餐） | Free, MIT                                             | 支持自主托管，采用 AGPLv3 许可；提供付费云端套餐 |
-| 自主托管、开源     | ✓                                               | ✗ 托管服务                                      | ✓                                                     | ✓                            |
-| 银行同步        | ✗ 设计使然：系统不会连接您的银行账户；月末余额更新需几分钟，对账单可通过 Claude 处理 | ✓ Plaid、Yodlee、MX、万事达卡                      | ✓ SimpleFIN、Enable Banking、GoCardless、Akahu、Pluggy.ai | ✗                            |
-| 多币种         | ✓                                               | ✓                                           | ✗                                                     | ✓                            |
-| 按家庭成员计算，所有权 | ✓ 每个账户仅限一名所有者，每人仅限一个登录账号                        | 部分内容：所有权标签仅用黑色显示                            | ✗ 共享预算文件                                              | ✗ 每个用户一个投资组合                 |
-| 投资表现        | 部分内容：每个账户的年化收益率，不包含实时价格                         | ✓ IRR                                       | ✗                                                     | ✓ 实时价格、基准指数                  |
-| 贷款与提前还款     | ✓ 还款计划、提前还款对比                                   | 部分内容：债务、快进情景                                | 部分：余额                                                 | 部分：负债                        |
-| 房地产         | ✓ 估值、股权                                         | ✓ 按地址估值                                     | 部分：预算外账户                                              | 部分：手动资产                      |
-| 财务健康指标      | ✓ 包含阈值和计算公式                                     | ?                                           | ✗                                                     | 部分内容：投资组合风险规则、应急基金           |
-| AI 助手       | 可选：您自己的克劳德（Claude）                              | ✓ Claude、ChatGPT、Grok                       | ✗ 仅限社区 MCP 服务器                                        | ✓ MCP，实验性                    |
-| 导入和导出       | ✓ CSV导出、历史数据导入、通过Claude生成对账单                    | ✓ 文件导入、电子表格导出                               | ✓ QIF、OFX、QFX、CAMT.053、CSV；导出                         | ✓ 活动                         |
-| 移动端         | Installable web app (PWA)                       | Installable web app (PWA)                   | 可安装的网页应用（PWA）；iOS 应用处于测试阶段                            | Installable web app (PWA)    |
+| | Monido | Kubera | Actual Budget | Ghostfolio |
+| --- | --- | --- | --- | --- |
+| 价格和许可 | 免费，MIT | 每年 250 美元（Essentials），2,500 美元（Black） | 免费，MIT | 自托管免费，AGPLv3；有付费云端套餐 |
+| 自托管、开源 | ✓ | ✗ 托管服务 | ✓ | ✓ |
+| 银行同步 | ✗ 有意为之：不与你的银行建立任何连接；录入月末余额只需几分钟，CSV 账单在你的设备上读取，其他账单通过 Claude 导入 | ✓ Plaid、Yodlee、MX、Mastercard | ✓ SimpleFIN、Enable Banking、GoCardless、Akahu、Pluggy.ai | ✗ |
+| 多币种 | ✓ | ✓ | ✗ | ✓ |
+| 按家庭成员、归属 | ✓ 每个账户都有持有人，每人单独登录 | 部分：归属标签仅限 Black | ✗ 共享的预算文件 | ✗ 每个用户一个投资组合 |
+| 投资表现 | 部分：每个账户的年收益率，无实时行情 | ✓ IRR | ✗ | ✓ 实时行情、基准 |
+| 贷款和提前还款 | ✓ 还款计划、提前还款方案对比 | 部分：债务、Fast Forward 情景 | 部分：余额 | 部分：负债 |
+| 房产 | ✓ 估值、房产净值 | ✓ 按地址估值 | 部分：预算外账户 | 部分：手动录入的资产 |
+| 财务健康指标 | ✓ 带阈值和公式 | ✗ 趋势（Recap）、预测（Fast Forward） | ✗ | 部分：投资组合风险规则、应急资金 |
+| AI 助手 | 可选：你自己的 Claude | ✓ Claude、ChatGPT、Grok | ✗ 仅有社区 MCP 服务器 | ✓ MCP，实验性 |
+| 导入和导出 | ✓ CSV 导出，历史和 CSV 账单导入，通过 Claude 导入账单 | ✓ 文件导入、电子表格导出 | ✓ QIF、OFX、QFX、CAMT.053、CSV；导出 | ✓ 交易记录 |
+| 移动端 | 可安装的网页应用（PWA） | 可安装的网页应用（PWA） | 可安装的网页应用（PWA）；iOS 应用处于测试阶段 | 可安装的网页应用（PWA） |
 
-截至 2026 年 11 月的竞争对手功能信息，来源于其官方网站和文档；欢迎通过 [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) 提交更正。
+其他产品的功能截至 2026 年 11 月，来自各自的网站和文档；欢迎通过 [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) 提交更正。
 
 ## 功能
 
@@ -96,7 +96,7 @@ Monido 与最接近的托管净资产追踪工具 Kubera，以及 Actual Budget 
 
 ## 项目状态
 
-Monido 是一个新兴项目：其公开历史始于 2026 年 11 月，仅有一名维护者，且发布频率较高（参见 [发布记录](https://github.com/stanislav-petryashov/monido/releases) 和 [变更日志](CHANGELOG.md)）。大部分代码由 Claude Code 编写；维护者负责指导并审核更改。 除非在持续集成（CI）中通过全部检查（代码检查、死代码检查、测试套件、构建及大小限制），否则任何更改都不会被合并；每个公式都记录在[财务规则](docs/finance-rules.md)中，并附有[示例计算](docs/use-cases/README.md)供您手动核对。 更新不会影响您的数据：每次启动时都会检查现有数据库，绝不会在您不知情的情况下进行修改，您还可以在更新前[下载一份副本](docs/deploy-docker.md#backup-and-restore)。七种语言中有五种是待审核的机器翻译版本。后续计划详见[路线图](https://github.com/stanislav-petryashov/monido/discussions/27)。
+Monido 还很年轻：公开历史始于 2026 年 11 月，只有一名维护者，发布频繁（见[版本发布](https://github.com/stanislav-petryashov/monido/releases)和[变更日志](CHANGELOG.md)）。大部分代码由 Claude Code 编写；维护者负责指导并审核更改。只有在 CI 中通过全部检查（代码检查、死代码检查、测试套件、构建和体积预算）的更改才会被合并；每个公式都写在[财务规则](docs/finance-rules.md)中，并附有可以手动核对的[实际示例](docs/use-cases/README.md)。更新会保留你的数据：每次启动时都会检查现有数据库，绝不会在你不知情的情况下修改它，你还可以在更新前[下载一份副本](docs/deploy-docker.md#backup-and-restore)。七种语言中有五种是等待审校的机器翻译。后续计划详见[路线图](https://github.com/stanislav-petryashov/monido/discussions/27)。
 
 ## 获取方式
 
@@ -107,15 +107,11 @@ Monido 是一个新兴项目：其公开历史始于 2026 年 11 月，仅有一
 
 ## 语言
 
-界面支持英语、俄语、德语、西班牙语、法语、巴西葡萄牙语和简体中文。德语、西班牙语、法语、葡萄牙语和中文的文本是机器翻译，正在等待母语使用者审校。欢迎提出修正：见[翻译指南](docs/translating.md)。本 README 译自英文版，两者不一致时以英文版为准。
-
-[![Translation status](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-翻译在 [Weblate](https://hosted.weblate.org/engage/monido/) 上管理：选择你的语言，修改或批准字符串，这些修改会以拉取请求的形式回到本仓库。
+界面支持英语、俄语、德语、西班牙语、法语、巴西葡萄牙语和简体中文。德语、西班牙语、法语、葡萄牙语和中文的文本是机器翻译，还没有母语使用者审校过。要修正某处翻译，请提交拉取请求或 [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose)：见[翻译指南](docs/translating.md)。
 
 ## 文档
 
-- [实际示例](docs/use-cases/README.md)：七个家庭理财问题，包含虚构数据、验证结果和局限（以下文档均为英文）。
+- [实际示例](docs/use-cases/README.md)：七个家庭理财问题，包含虚构数据、验证结果和局限。
 - [用户指南](docs/user-guide.md)：各个页面、月度更新和设置。
 - [配置](docs/configuration.md)：环境变量、登录模式和可选的集成。
 - [部署](docs/deploy-docker.md)：Docker、反向代理后的 HTTPS、更新和备份、公开演示。
@@ -124,7 +120,7 @@ Monido 是一个新兴项目：其公开历史始于 2026 年 11 月，仅有一
 - [财务规则](docs/finance-rules.md)：每项指标如何计算和评估。
 - [数据库结构](docs/schema.md)：当前的表和兼容性规则。
 - [设计系统](docs/design-system.md)：界面的令牌、组件和规则。
-- [维护](docs/maintaining.md)：第一次公开发布和如何发布新版本。
+- [维护](docs/maintaining.md)：发布新版本和仓库的设置。
 
 ## 参与贡献
 

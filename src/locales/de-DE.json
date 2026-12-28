@@ -20,6 +20,7 @@
     "noData": "Keine Daten",
     "currency": "Währung",
     "showIn": "Anzeigen in:",
+    "familyCurrencyHint": "die Hauptwährung der Familie",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Laden fehlgeschlagen",
     "reloadPage": "Seite neu laden",
@@ -39,9 +40,10 @@
       "text": "Ungespeicherte Änderungen gehen beim Verlassen womöglich verloren.",
       "discard": "Änderungen verwerfen"
     },
-    "overQuarter": "im Quartal",
+    "overQuarter": "über 3 Monate",
     "overAll": "seit {{month}}",
-    "showFewer": "Weniger anzeigen"
+    "showFewer": "Weniger anzeigen",
+    "slow": "Das dauert länger als üblich. Prüfen Sie die Internetverbindung oder versuchen Sie es erneut."
   },
   "auth": {
     "serverDown": "Der Server ist nicht verfügbar. Laden Sie die Seite später neu.",
@@ -154,8 +156,11 @@
     "closeMenu": "Menü schließen",
     "places": "Bereiche",
     "logout": "Abmelden",
+    "logoutFailed": "Abmelden fehlgeschlagen: Der Server hat nicht geantwortet. Sie sind weiterhin angemeldet; versuchen Sie es erneut.",
     "noData": "Noch keine Daten",
     "dataFor": "<lead>Daten für </lead><month/>",
+    "dataForOpen": "Daten für {{month}}. <close>{{open}} ist noch nicht abgeschlossen</close>",
+    "dataForOpenRange": "Daten für {{month}}. <close>{{open}} sind noch nicht abgeschlossen</close>",
     "ratesLoading": "Kurs…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Zu erledigen",
@@ -175,8 +180,7 @@
       "askManager": "Für mehr Rechte fragen Sie ein Familienmitglied, das Benutzer verwaltet."
     },
     "more": "Mehr",
-    "bottomBar": "Hauptbereiche",
-    "logoutFailed": "Abmelden fehlgeschlagen: Der Server hat nicht geantwortet. Sie sind weiterhin angemeldet; versuchen Sie es erneut."
+    "bottomBar": "Hauptbereiche"
   },
   "theme": {
     "label": "Design",
@@ -265,7 +269,25 @@
       "11": "Nov.",
       "12": "Dez."
     },
-    "dayOfYear": "{{day}}. {{month}} {{year}}"
+    "dayOfYear": "{{day}}. {{month}} {{year}}",
+    "monthTo": {
+      "1": "Januar",
+      "2": "Februar",
+      "3": "März",
+      "4": "April",
+      "5": "Mai",
+      "6": "Juni",
+      "7": "Juli",
+      "8": "August",
+      "9": "September",
+      "10": "Oktober",
+      "11": "November",
+      "12": "Dezember"
+    },
+    "byMonth": "bis {{monthTo}} {{year}}",
+    "fromMonth": "ab {{monthOf}} {{year}}",
+    "untilMonth": "bis {{monthOf}} {{year}}",
+    "inMonthYear": "{{inMonth}} {{year}}"
   },
   "units": {
     "months_one": "{{value}} Mon.",
@@ -470,21 +492,21 @@
     "empty_data_cashflow": "Keine Daten zu Einnahmen und Ausgaben",
     "missing_balance": "Kein Saldo für „{{name}}“ ({{member}}) im Monat {{month}}",
     "missing_cashflow": "Keine Einnahmen und Ausgaben für „{{name}}“ ({{member}}) im Monat {{month}}",
-    "open_month_rows": "Zeilen eines nicht abgeschlossenen Monats werden nicht gezählt: {{list}}. Schließen Sie den Monat im Monatsabschluss-Assistenten ab",
-    "open_month_rows_more": "Zeilen eines nicht abgeschlossenen Monats werden nicht gezählt: {{list}} und weitere. Schließen Sie den Monat im Monatsabschluss-Assistenten ab",
+    "open_month_rows": "Zeilen eines nicht abgeschlossenen Monats werden nicht gezählt: {{list}}. Schließen Sie den Monat unter „Monat abschließen“ ab",
+    "open_month_rows_more": "Zeilen eines nicht abgeschlossenen Monats werden nicht gezählt: {{list}} und weitere. Schließen Sie den Monat unter „Monat abschließen“ ab",
     "open_month_entry": "{{month, month}}: {{names}}",
     "short_history": "Weniger als 12 Monate Verlauf: Das reale Wachstum des Nettovermögens im Jahr wird nicht berechnet",
-    "lines_exceed_total": "Die Zeilen nach Kategorie für {{month, month}} übersteigen die Summe ({{lines, amount}} von {{total, amount}}): Die Aufschlüsselung zeigt mehr als die Summe",
-    "lines_exceed_total_active": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen die aktiven Einnahmen ({{lines, amount}} von {{total, amount}}): Die Aufschlüsselung zeigt mehr als die Einnahmen",
-    "lines_exceed_total_passive": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen das passive Einkommen ({{lines, amount}} von {{total, amount}}): Die Aufschlüsselung zeigt mehr als die Einnahmen",
-    "lines_exceed_total_expense": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen die Ausgaben ({{lines, amount}} von {{total, amount}}): Die Aufschlüsselung zeigt mehr als die Ausgaben",
-    "lines_exceed_total_sources": "Die Ausgaben nach Kategorie aus anderen Quellen für {{month, month}} übersteigen die nicht zugeordneten Ausgaben ({{lines, amount}} von {{total, amount}}): Prüfen Sie, ob Ausgaben doppelt gezählt sind",
+    "lines_exceed_total": "Die Zeilen nach Kategorie für {{month, month}} übersteigen die Summe ({{lines, amount}} von {{total, amount}}): Die Kategorien zeigen mehr als die Summe",
+    "lines_exceed_total_active": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen die aktiven Einnahmen ({{lines, amount}} von {{total, amount}}): Die Kategorien zeigen mehr als die Einnahmen",
+    "lines_exceed_total_passive": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen das passive Einkommen ({{lines, amount}} von {{total, amount}}): Die Kategorien zeigen mehr als die Einnahmen",
+    "lines_exceed_total_expense": "Die Zeilen nach Kategorie von „{{name}}“ für {{month, month}} übersteigen die Ausgaben ({{lines, amount}} von {{total, amount}}): Die Kategorien zeigen mehr als die Ausgaben",
+    "lines_exceed_total_sources": "Die Ausgaben nach Kategorie aus anderen Quellen für {{month, month}} übersteigen die noch aufzuteilenden Ausgaben ({{lines, amount}} von {{total, amount}}): Prüfen Sie, ob Ausgaben doppelt gezählt sind",
     "orphan_lines": "{{month, month}}: {{count}} Zeilen nach Kategorie gehören zu einem Konto, das in diesem Monat keine Einnahmen und Ausgaben hat; sie werden nicht gezählt",
     "fx_unknown_currency": "Kein Wechselkurs für {{currency}}: „{{name}}“ ist in den Summen nicht enthalten",
     "fx_unknown_currency_loan_payments": "Kein Wechselkurs für {{currency}}: Kreditraten sind in den Ausgaben nach Kategorie nicht enthalten",
+    "fx_unknown_currency_inflation": "Kein Wechselkurs für {{currency}}: Das reale Wachstum gegenüber der Inflation lässt sich nicht berechnen",
     "fx_fallback": "Kein Kurs für {{currency}} zum {{date}}; der Kurs vom {{used}} wurde verwendet",
-    "loan_balance_differs": "„{{name}}“: Die Bank zeigt am {{date}} eine Restschuld von {{bank, amount}} {{currency}}, der Tilgungsplan {{scheduled, amount}} {{currency}}; eine Differenz von {{diff, amount}}, mehr als die tolerierten {{tolerance, amount}}. Womöglich fehlt eine Sondertilgung oder eine Neuberechnung der Bank",
-    "fx_unknown_currency_inflation": "Kein Wechselkurs für {{currency}}: Das reale Wachstum gegenüber der Inflation lässt sich nicht berechnen"
+    "loan_balance_differs": "„{{name}}“: Die Bank zeigt am {{date}} eine Restschuld von {{bank, amount}} {{currency}}, der Tilgungsplan {{scheduled, amount}} {{currency}}; eine Differenz von {{diff, amount}}, mehr als die tolerierten {{tolerance, amount}}. Womöglich fehlt eine Sondertilgung oder eine Neuberechnung der Bank"
   },
   "monthClose": {
     "problem": {
@@ -514,6 +536,9 @@
     "problemAccountMember": "„{{name}}“ ({{member}}): {{problem}}"
   },
   "errors": {
+    "catch_up_incomplete": "Einige Monate in der Tabelle haben noch leere Salden: Füllen Sie jede Zelle aus und schließen Sie die Monate dann ab.",
+    "catch_up_unavailable": "Die nachzuholenden Monate haben sich geändert: Laden Sie die Seite neu.",
+    "invalid_catch_up": "Die übermittelten Salden stimmen nicht mit der Nachholtabelle überein: Laden Sie die Seite neu und versuchen Sie es erneut.",
     "http": "Anfrage fehlgeschlagen (HTTP {{status}})",
     "unauthorized": "Nicht angemeldet",
     "unsupported_media_type": "Erwartet: application/json",
@@ -553,6 +578,8 @@
     "bot_not_configured": "Der Telegram-Bot ist noch nicht bereit. Versuchen Sie es in einer Minute erneut",
     "demo_expired": "Ihre Demo-Sitzung ist beendet",
     "demo_full": "Die Demo-Datenbank ist voll. Beginnen Sie neu, um sie zurückzusetzen",
+    "demo_account_limit": "Sie können in der Demo bis zu 10 Konten hinzufügen. Starten Sie neu, um es mit einer neuen Familie erneut zu versuchen.",
+    "demo_too_many_requests": "Zu viele Anfragen auf einmal. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
     "demo_restart_cooldown": "Sie haben die Demo gerade neu geöffnet. Versuchen Sie es in einigen Sekunden erneut",
     "cross_origin": "Schreibzugriffe von anderen Ursprüngen sind verboten",
     "host_not_allowed": "Diese Adresse ist ohne Anmeldung nicht erlaubt. Öffnen Sie die App unter localhost oder ihrer IP-Adresse oder setzen Sie APP_URL auf diese Adresse und starten Sie neu",
@@ -566,6 +593,10 @@
     "unknown_goal": "Das Ziel wurde nicht gefunden",
     "user_exists": "Dieses Mitglied hat bereits ein Benutzerkonto",
     "user_not_found": "Dieses Benutzerkonto gibt es nicht mehr",
+    "oidc_unavailable": "Die Anmeldung über den Identitätsanbieter ist nicht eingerichtet: Überprüfen Sie die OIDC_*-Variablen und die APP_URL",
+    "oidc_wrong_host": "Öffnen Sie Monido unter {{appUrl}}, um sich über den Identitätsanbieter anzumelden",
+    "invite_invalid": "Diese Einladung wurde bereits verwendet, ist abgelaufen oder wurde ersetzt. Fordern Sie eine neue an",
+    "identity_not_found": "Für dieses Mitglied ist kein Anbieterkonto verknüpft",
     "last_manager": "Mindestens ein Benutzerkonto, das sich anmelden kann, muss das Recht zum Verwalten behalten",
     "expected_object": "Ein Objekt wurde erwartet",
     "no_valid_columns": "Keine gültigen Spalten",
@@ -600,9 +631,11 @@
     "invalid_name": "Der Name muss 1 bis 60 Zeichen lang sein, ohne Steuer- oder Formatzeichen",
     "invalid_kind": "Die Art muss notwendig oder freiwillig sein",
     "invalid_items": "Erwartet wird eine Liste mit höchstens 100 Einträgen",
-    "loan_payments_by_wizard": "Kreditraten werden beim Abschluss eines Monats im Monatsabschluss-Assistenten eingegeben, nicht hier bearbeitet",
+    "loan_payments_by_wizard": "Kreditraten werden unter „Monat abschließen“ eingegeben, nicht hier bearbeitet",
     "early_payment_after_payoff": "Der Kredit wäre vor einer Sondertilgung getilgt: Diese Zahlung hätte nichts mehr zu verringern",
-    "closed_month_row": "Dieser Eintrag gehört zu einem abgeschlossenen Monat. Korrigieren Sie den Wert auf der Seite Konten oder öffnen Sie den Monat im Monatsabschluss-Assistenten wieder",
+    "early_payment_over_balance": "Die Zahlung ist höher als die Restschuld des Kredits an ihrem Datum ({{max, amount}})",
+    "principal_credit_over_amount": "Die Tilgung darf nicht höher sein als die Rate selbst",
+    "closed_month_row": "Dieser Eintrag gehört zu einem abgeschlossenen Monat. Korrigieren Sie den Wert auf der Seite Konten oder öffnen Sie den Monat unter „Monat abschließen“ wieder",
     "month_conflict": "Der Monat ist bereits abgeschlossen oder hat bereits Einträge. Laden Sie die Seite neu",
     "invalid_month": "Ungültiger Monat",
     "month_out_of_order": "Dieser Monat kann noch nicht ausgefüllt werden: Monate werden der Reihe nach abgeschlossen. Laden Sie die Seite neu",
@@ -611,9 +644,9 @@
     "invalid_draft": "{{detail}}",
     "month_has_problems": "Der Monat kann nicht abgeschlossen werden: {{problems, problems}}",
     "reopen_not_last": "Nur der letzte abgeschlossene Monat kann wieder geöffnet werden. Laden Sie die Seite neu",
-    "reopen_before_wizard": "Dieser Monat wurde vor dem Monatsabschluss-Assistenten erfasst: Bearbeiten Sie seine Werte auf der Seite Konten",
-    "reopen_imported": "Importierte Monate werden nicht einzeln wieder geöffnet: Entferne den importierten Verlauf unter Einstellungen → Daten",
-    "history_has_problems": "Die Tabelle hat Fehler: Prüfe sie noch einmal",
+    "reopen_before_wizard": "Dieser Monat wurde erfasst, bevor Monate in der App abgeschlossen wurden: Bearbeiten Sie seine Werte auf der Seite Konten",
+    "reopen_imported": "Importierte Monate werden nicht einzeln wieder geöffnet: Entfernen Sie den importierten Verlauf unter Einstellungen → Daten",
+    "history_has_problems": "Die Tabelle hat Fehler: Prüfen Sie sie noch einmal",
     "no_imported_history": "Es gibt keinen importierten Verlauf zum Entfernen",
     "invalid_account": "Ungültig: {{field}}",
     "invalid_loan": "Ungültig: {{field}}",
@@ -627,9 +660,11 @@
     "advisor": {
       "request_expired": "Diese Verbindungsanfrage ist abgelaufen oder wurde bereits beantwortet. Beginnen Sie die Verbindung in Claude erneut",
       "request_elsewhere": "Diese Verbindung wurde in einem anderen Browser begonnen. Beginnen Sie die Verbindung in Claude erneut, in diesem Browser",
+      "connector_unavailable": "Claude kann sich noch nicht mit diesem Server verbinden: Unter Einstellungen → Claude verbinden steht, was fehlt",
       "invalid_request": "Die Verbindungsanfrage von Claude ist unvollständig. Beginnen Sie die Verbindung in Claude erneut",
       "unknown_client": "Dieser Server kennt die App nicht, die sich verbinden möchte. Beginnen Sie die Verbindung in Claude erneut",
       "invalid_redirect_uri": "Die App, die sich verbinden möchte, will ihre Antwort an eine Adresse senden, die sie nicht registriert hat. Es wurde nichts gesendet",
+      "draft_not_found": "Die Vorschau wurde nicht gefunden: Sie ist abgelaufen oder wurde bereits gespeichert. Erstellen Sie die Vorschau erneut",
       "draft_stale": "Die Zahlen der Familie haben sich seit der Vorschau geändert. Bereiten Sie die Vorschau erneut vor",
       "month_conflict": "Ein Monat kann nicht zweimal abgeschlossen werden: Er wurde inzwischen abgeschlossen. Lesen Sie den Entwurf erneut",
       "unknown_account": "Das Konto ist nicht im Entwurf des Monats. Prüfen Sie Name und Inhaber oder fügen Sie es als neues Konto hinzu",
@@ -669,27 +704,16 @@
     "backup_media_type": "Erwartet wird eine Sicherungsdatei (application/octet-stream)",
     "confirm_required": "Bestätigen Sie das Löschen aller Daten",
     "availability_reconcile": "Löschen Sie die Bestätigungen der Kontoverfügbarkeit, bevor Sie die Währung ändern oder dieses Konto oder diesen Bezug löschen.",
-    "last_valuation": "Dies ist die letzte Bewertung der Immobilie: Löschen Sie stattdessen die Immobilie.",
+    "last_valuation": "Dies ist der letzte Werteintrag der Immobilie: Löschen Sie stattdessen die Immobilie.",
+    "account_by_route": "Ein Konto wird auf dem Bildschirm „Konten“ umbenannt, wodurch sich die Salden, Bewegungen und Zeilen entsprechend verschieben: Benennen Sie es dort wieder um.",
     "loan_by_route": "Ein Kredit wird auf der Seite Kredite umbenannt und gelöscht, wobei seine Raten mitgenommen werden, nicht hier",
-    "property_by_route": "Eine Immobilie wird auf der Seite Immobilien umbenannt, wobei jede Bewertung und ihre Kredite mitgenommen werden, nicht hier",
+    "property_by_route": "Eine Immobilie wird auf der Seite Immobilien umbenannt, wobei alle ihre Werteinträge und Kredite mitgenommen werden, nicht hier",
+    "property_exists": "Eine Immobilie mit diesem Namen gibt es bereits: Wählen Sie einen anderen Namen",
+    "reserved_name": "Dieser Name ist bereits vergeben: Wählen Sie einen anderen.",
+    "backup_in_progress": "Eine Datenbankkopie wird bereits heruntergeladen. Bitte warten Sie, bis der Vorgang abgeschlossen ist.",
     "property_mismatch": "Eine Immobilie mit diesem Namen hat bereits andere Kaufdaten oder einen anderen Inhaber. Wählen Sie einen anderen Namen oder laden Sie die Seite neu",
     "flows_not_tracked": "Einnahmen und Ausgaben werden nicht erfasst: Der Monat wird nur mit Salden abgeschlossen. Schalten Sie die Erfassung unter Einstellungen → Allgemein ein",
     "account_transfers_by_route": "Einzahlungen und Entnahmen werden beim Abschluss eines Monats oder im Monat des Kontos eingegeben, nicht hier bearbeitet",
-    "demo_account_limit": "Sie können in der Demo bis zu 10 Konten hinzufügen. Starten Sie neu, um es mit einer neuen Familie erneut zu versuchen.",
-    "demo_too_many_requests": "Zu viele Anfragen auf einmal. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
-    "early_payment_over_balance": "Die Zahlung ist höher als die zum Zeitpunkt der Zahlung fällige Darlehenssumme ({{max, amount}})",
-    "principal_credit_over_amount": "Der getilgte Kapitalbetrag darf nicht höher sein als die Rate selbst.",
-    "account_by_route": "Ein Konto wird auf dem Bildschirm „Konten“ umbenannt, wodurch sich die Salden, Bewegungen und Zeilen entsprechend verschieben: Benennen Sie es dort wieder um.",
-    "property_exists": "Eine Eigenschaft mit diesem Namen existiert bereits: Wählen Sie einen anderen Namen.",
-    "reserved_name": "Dieser Name ist bereits vergeben: Wählen Sie einen anderen.",
-    "backup_in_progress": "Eine Datenbankkopie wird bereits heruntergeladen. Bitte warten Sie, bis der Vorgang abgeschlossen ist.",
-    "catch_up_unavailable": "Die nachzuholenden Monate haben sich geändert: Laden Sie die Seite neu.",
-    "invalid_catch_up": "Die übermittelten Salden stimmen nicht mit der Nachholtabelle überein: Laden Sie die Seite neu und versuchen Sie es erneut.",
-    "catch_up_incomplete": "Einige Monate in der Tabelle haben noch leere Salden: Füllen Sie jede Zelle aus und schließen Sie die Monate dann ab.",
-    "oidc_unavailable": "Die Anmeldung über den Identitätsanbieter ist nicht eingerichtet: Überprüfen Sie die OIDC_*-Variablen und die APP_URL",
-    "oidc_wrong_host": "Öffnen Sie Monido unter {{appUrl}}, um sich über den Identitätsanbieter anzumelden",
-    "invite_invalid": "Diese Einladung wurde bereits verwendet, ist abgelaufen oder wurde ersetzt. Fordern Sie eine neue an",
-    "identity_not_found": "Für dieses Mitglied ist kein Anbieterkonto verknüpft",
     "oidc_failed": "Der Identitätsanbieter hat die Anfrage abgelehnt. Überprüfen Sie die Einstellungen beim Anbieter und versuchen Sie es erneut"
   },
   "routes": {
@@ -697,7 +721,7 @@
     "close": "Monat abschließen",
     "accounts": "Konten",
     "history": "Änderungsverlauf",
-    "setup": "Einrichtungsassistent",
+    "setup": "Einrichtung Schritt für Schritt",
     "group": {
       "main": "Start",
       "money": "Geld",
@@ -716,23 +740,44 @@
         "family": "Ganze Familie",
         "familyCapital": "Familienvermögen",
         "personalCapital": "Persönliches Nettovermögen",
+        "meaning": "alles, was Sie haben, minus Schulden",
+        "assets": "Alles, was Sie haben (Vermögenswerte)",
         "cash": "Konten und Bargeld",
         "investments": "Anlagen",
         "debts": "Schulden",
         "trend": "Entwicklung des Nettovermögens",
+        "growthYear": "über das Jahr {{change}}",
+        "growthAll": "über den Gesamtzeitraum {{change}}",
+        "growthMonths_one": "über {{count}} Monat {{change}}",
+        "growthMonths_other": "über {{count}} Monate {{change}}",
         "3m": "3 Monate",
         "6m": "6 Monate",
         "12m": "Jahr",
-        "all": "Gesamtzeitraum"
+        "all": "Gesamtzeitraum",
+        "savedIn": "Zurückgelegt {{inMonth}}",
+        "overspentIn": "Mehr ausgegeben als eingenommen {{inMonth}}",
+        "savedYear": "{{amount}} in 12 Monaten",
+        "savings": "Ersparnisse",
+        "savingsOf": "Konten, Bargeld und Anlagen"
       },
       "ledger": {
         "title": "Konten und Schulden",
         "name": "Bezeichnung",
+        "balanceMonth": "Saldo, Änderung im {{month}}",
         "shortHistory": "Zu wenige Daten",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Keine Konten",
         "noLoans": "Keine Kredite",
-        "unchanged": "Unverändert"
+        "unchanged": "Unverändert",
+        "over": {
+          "3m": "Über 3 Monate",
+          "6m": "Über 6 Monate",
+          "12m": "Über das Jahr",
+          "all": "Über den Gesamtzeitraum"
+        },
+        "nextPayment": "Nächste Rate",
+        "nextOn": "{{day}}, {{name}}",
+        "ends": "Letzte Rate"
       },
       "household": {
         "title": "{{month}} im Familienbudget",
@@ -751,15 +796,19 @@
       "setupSkipped": "Schließen Sie die Einrichtung der App ab",
       "setupSkippedText": "Legen Sie Sprache, Währung, Mitglieder und erste Konten fest.",
       "setupCta": "Einrichtung öffnen",
-      "importHint": "Monatsend-Salden in einer Tabelle geführt? <import>Importiere deinen Verlauf</import>, statt jeden vergangenen Monat von Hand abzuschließen.",
+      "firstAccounts": "Fügen Sie Ihre Konten hinzu, um Ihr Nettovermögen zu sehen",
+      "firstAccountsCta": "Konten hinzufügen",
+      "importOld": "Haben Sie eine alte Tabelle? <import>Importieren Sie sie</import>",
+      "importHint": "Monatsend-Salden in einer Tabelle geführt? <import>Importieren Sie Ihren Verlauf</import>, statt jeden vergangenen Monat von Hand abzuschließen.",
       "family": {
-        "title": "Familienziele und Stabilität",
+        "title": "Ziele und finanzielle Gesundheit",
         "goals": "Familienziele",
-        "amount": "{{current}} von {{target}}"
+        "amount": "{{current}} von {{target}}",
+        "short": "Um jedes Ziel rechtzeitig zu erreichen, fehlen {{amount}} pro Monat."
       },
       "toMonth": "{{amount}} gegenüber {{month}}",
       "savingsRate": "Sparquote {{rate}}",
-      "cushionOf": "von {{target}} laut Ziel",
+      "cushionOf": "Ziel {{target}}",
       "netTwelve": "Nach Ausgaben übrig (12 Monate)",
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
       "changeLane": "pro Monat",
@@ -823,9 +872,10 @@
       "findingFx": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "findingLossOnlyFx": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "periodLabel": "Zeitraum",
+      "firstMonth": "Die Änderung über einen Monat, 3 Monate und ein Jahr erscheint hier, sobald Sie einen zweiten Monat abschließen.",
       "period": {
         "month": "Monat",
-        "quarter": "Quartal",
+        "quarter": "3 Monate",
         "year": "Jahr",
         "all": "Gesamter Zeitraum"
       },
@@ -874,7 +924,8 @@
       "startNoRate": "kein Kurs zu Beginn",
       "incomplete": "Einige Werte der Vermögenswerte sind für diesen Zeitraum nicht verfügbar.",
       "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar.",
-      "comparisonUnavailable": "Vergleich nicht verfügbar"
+      "comparisonUnavailable": "Vergleich nicht verfügbar",
+      "compositionHidden": "Konten und Immobilien mit einem Wert von null oder weniger erscheinen nicht in den Balken: {{count}}. Die Summen zählen sie mit, und sie stehen in der Liste unten."
     },
     "accounts": {
       "noRate": "ohne Kurs: {{count}}"
@@ -917,7 +968,7 @@
           "create": "Hinzufügen"
         },
         "months": {
-          "needCategories": "Fügen Sie zuerst eine Kategorie hinzu: Eine Aufschlüsselung wird nach Kategorie eingegeben",
+          "needCategories": "Fügen Sie zuerst eine Kategorie hinzu: Beträge werden nach Kategorie aufgeteilt",
           "month": "Monat",
           "source": "Quelle",
           "newTitle": "Neue Quelle",
@@ -943,19 +994,37 @@
         "defaults": {
           "housing": "Wohnen",
           "utilities": "Nebenkosten",
+          "communications": "Telefon und Internet",
           "groceries": "Lebensmittel",
           "transport": "Mobilität",
+          "car": "Auto",
           "health": "Gesundheit",
           "children": "Kinder",
+          "pets": "Haustiere",
           "insurance": "Versicherungen",
+          "taxes": "Steuern und Bußgelder",
           "cafes": "Cafés",
           "entertainment": "Freizeit",
+          "subscriptions": "Abos",
           "shopping": "Einkäufe",
+          "clothing": "Kleidung und Schuhe",
+          "electronics": "Elektronik",
+          "home": "Haushalt und Reparaturen",
+          "beauty": "Kosmetik und Pflege",
+          "sport": "Sport",
+          "education": "Bildung",
           "travel": "Reisen",
+          "gifts": "Geschenke",
+          "charity": "Spenden",
+          "bank_fees": "Bankgebühren",
           "other": "Sonstiges",
           "salary": "Gehalt",
           "business": "Geschäft",
+          "side_job": "Nebenjob",
           "bonus": "Prämie",
+          "tax_refund": "Steuererstattung",
+          "cashback": "Cashback",
+          "other_income": "Sonstige Einnahmen",
           "dividends": "Dividenden",
           "interest": "Zinsen",
           "rent": "Miete",
@@ -971,7 +1040,7 @@
       "title": "Kredite",
       "calculatedNote": "Kreditsalden, Zinsen und Ablösebeträge werden aus dem Tilgungsplan berechnet. Gleichen Sie sie mit Ihrer Bank ab; die tatsächlichen Beträge können abweichen.",
       "owedOn": "Geschuldet am {{date}}",
-      "inCapital": "im Nettovermögen von {{month}}: {{amount}}"
+      "inCapital": "{{amount}} Ende {{month}}"
     },
     "real_estate": {
       "title": "Immobilien",
@@ -979,20 +1048,22 @@
       "added": "Immobilie hinzugefügt",
       "saved": "Immobilie gespeichert",
       "deleted": "Immobilie gelöscht",
-      "valuationAdded": "Bewertung hinzugefügt",
-      "valuationSaved": "Bewertung gespeichert",
-      "valuationDeleted": "Bewertung gelöscht",
+      "valuationAdded": "Wert hinzugefügt",
+      "valuationSaved": "Wert gespeichert",
+      "valuationDeleted": "Wert gelöscht",
       "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen"
     },
     "goals": {
-      "title": "Ziele"
+      "title": "Ziele",
+      "todoLate_one": "{{count}} Ziel ist nicht rechtzeitig",
+      "todoLate_other": "{{count}} Ziele sind nicht rechtzeitig"
     },
     "health": {
       "route": "Finanzielle Gesundheit",
       "moreOn": "Mehr auf der Seite {{page}}",
       "label": {
         "savings_rate": "Sparquote",
-        "emergency_months": "Alle liquiden Vermögenswerte / Ausgaben",
+        "emergency_months": "Notgroschen",
         "fi_rate": "Durch passives Einkommen gedeckt",
         "debt_to_asset": "Schulden zu Vermögenswerten",
         "real_growth_yoy": "Reales Wachstum im Jahr",
@@ -1004,8 +1075,36 @@
       "noDataText": "Für die Kennzahlen braucht es Kontosalden sowie Einnahmen und Ausgaben für mindestens einen Monat. Geben Sie sie ein unter",
       "noDataLink": "Monat abschließen",
       "todoMetric": "{{name}}: Verbesserungsbedarf",
+      "now": "Jetzt",
       "independence": "Unabhängigkeit durch passives Einkommen",
-      "short": "Gesundheit"
+      "short": "Gesundheit",
+      "plain": {
+        "savings_rate": "Wie viel der Einnahmen Sie zurücklegen",
+        "emergency_months": "Wie lange das Geld ohne Einnahmen reichen würde",
+        "fi_rate": "Ausgaben, die durch Miete, Zinsen und Dividenden gedeckt sind",
+        "debt_to_asset": "Schulden als Teil von allem, was Sie haben",
+        "real_growth_yoy": "Wie viel schneller das Nettovermögen wuchs als die Preise",
+        "avg_debt_rate": "Was die Banken im Jahr für die Kredite verlangen",
+        "consumer_debt_months": "Wie viele Monatseinnahmen nötig sind, um alle Kredite außer Hypotheken zu tilgen",
+        "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
+      },
+      "reserveNote": "Hier zählt alles Geld auf Bankkonten. Ein Ziel „Notgroschen“, falls Sie eines haben, zählt nur, was Sie selbst darin erfasst haben.",
+      "all": "Alle Kennzahlen",
+      "question": {
+        "reserve": "Gibt es eine Reserve?",
+        "debts": "Belasten die Schulden?",
+        "growth": "Wächst das Geld?",
+        "withoutIncome": "so lange reicht das Geld ohne Einnahmen",
+        "debt_payment_ratio": "Die Kreditraten nehmen {{value}} der Einnahmen.",
+        "debt_to_asset": "Die Schulden machen {{value}} von allem aus, was Sie besitzen.",
+        "avg_debt_rate": "Die Banken verlangen {{value}} im Jahr.",
+        "consumer": "Um alles außer Hypotheken zu tilgen, braucht es die Einnahmen von {{value}}.",
+        "noDebts": "Keine Schulden.",
+        "saving": "Sie legen {{value}} der Einnahmen zurück.",
+        "overspent": "Sie geben mehr aus, als Sie einnehmen.",
+        "aheadOfPrices": "Über das Jahr wuchs das Nettovermögen um {{value}} schneller als die Preise.",
+        "behindPrices": "Über das Jahr blieb das Nettovermögen um {{value}} hinter den Preisen zurück."
+      }
     },
     "claude_prompts": {
       "show": "Frage für Claude anzeigen: {{title}}",
@@ -1110,6 +1209,8 @@
   "users": {
     "signIn": {
       "choose": "Anmeldeart",
+      "enableWho": "Die Anmeldung kann einschalten, wer Monido installiert hat.",
+      "enableHow": "So schalten Sie die Anmeldung ein",
       "options": {
         "password": "Familienpasswort",
         "telegram": "Telegram"
@@ -1118,9 +1219,10 @@
         "password": "Alle melden sich mit dem Familienpasswort an und haben alle Rechte; die Schalter unten gelten im Telegram-Bot.",
         "telegram": "Jede Person meldet sich mit ihrem eigenen Telegram-Konto an und hat ihre eigenen Rechte.",
         "demo": "Dies ist eine Demo: Anmeldung und Rechte werden nicht verwendet.",
-        "none": "Die Anmeldung ist deaktiviert. Jeder mit Zugriff auf diese Adresse hat volle Rechte."
+        "none": "Es gibt kein Passwort: Wer diese Adresse öffnet, sieht alles und kann es ändern."
       },
-      "fallback": "Die Telegram-Anmeldung war zu Beginn deaktiviert: Kein Konto, das Nutzer und Einstellungen verwaltet, ist mit Telegram verknüpft. Verknüpfen Sie eines und schalten Sie es wieder um, oder bleiben Sie beim Familienpasswort.",
+      "fallback": "Die Telegram-Anmeldung war zu Beginn deaktiviert: Kein Konto, das Benutzer und Einstellungen verwaltet, ist mit Telegram verknüpft. Verknüpfen Sie eines und schalten Sie es wieder um, oder bleiben Sie beim Familienpasswort.",
+      "keepPassword": "Beim Familienpasswort bleiben",
       "password": {
         "title": "Familienpasswort",
         "set": "Festgelegt",
@@ -1134,6 +1236,7 @@
       },
       "bot": {
         "title": "Telegram-Bot",
+        "none": "Nicht verbunden. Der Bot sendet Erinnerungen und meldet Personen mit Telegram an.",
         "token": "Bot-Token",
         "tokenHint": "Öffnen Sie in Telegram @BotFather, senden Sie /newbot und kopieren Sie das Token, das Sie erhalten. Es wird auf dem Server gespeichert und nie wieder angezeigt.",
         "check": "Prüfen und speichern",
@@ -1142,6 +1245,7 @@
         "replace": "Token ersetzen",
         "disconnect": "Bot trennen",
         "disconnectTitle": "Den Telegram-Bot trennen?",
+        "disconnectText": "Die Erinnerungen hören auf, und niemand kann zu Telegram eingeladen werden, bis wieder ein Bot verbunden ist.",
         "envNote": "Das Token ist über <code>TELEGRAM_BOT_TOKEN</code> in der <code>.env</code> des Servers gesetzt. Entfernen Sie diese Zeile und starten Sie den Server neu, um es hier zu verwalten.",
         "saved": "Bot verbunden: {{username}}",
         "replacedNote": "Nach dem Ersetzen des Bots öffnet jedes Mitglied den neuen Bot in Telegram und tippt auf Start, sonst kann er ihm nicht schreiben.",
@@ -1186,9 +1290,9 @@
         "title": "Zum Familienpasswort wechseln",
         "keep": "Gespeichertes Passwort behalten",
         "set": "Neues Passwort festlegen",
+        "confirmText": "Alle anderen werden abgemeldet und melden sich von nun an mit dem Passwort an. Claude wird für alle getrennt: Verbinden Sie es nach dem Wechsel erneut.",
         "done": "Alle melden sich jetzt mit dem Familienpasswort an"
-      },
-      "keepPassword": "Bleiben Sie beim Familienpasswort"
+      }
     },
     "columns": {
       "telegram": "Telegram"
@@ -1213,12 +1317,12 @@
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate",
     "goalsQuestion": "Liegen unsere Ziele im Plan?",
-    "qualityNote": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht zugeordnete Beträge sind nicht null.",
-    "healthNote": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie viel Reserve nötig ist, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
+    "qualityNote": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
+    "healthNote": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
     "goalsNote": "Der Fortschritt der Ziele beruht auf den für jedes Ziel eingetragenen Beträgen. Auf Konten zweckgebundenes Geld wird separat gezeigt und nicht erneut addiert.",
-    "reserveLink": "Verfügbares Geld und Reserve",
+    "reserveLink": "Verfügbares Geld und Notgroschen",
     "forecastLink": "Szenario durchspielen",
-    "categoriesLink": "Einnahmen und Ausgaben aufschlüsseln",
+    "categoriesLink": "Einnahmen und Ausgaben nach Kategorie aufteilen",
     "goalsAnswer": "Ziele, die Aufmerksamkeit brauchen: {{count}}",
     "goalsUnknown": "Erfassen Sie monatliche Einnahmen und Ausgaben, um den Finanzierungsplan zu bewerten.",
     "recordedOptional": "Daten für {{month}} erfasst. Die Zuordnung zu Kategorien ist optional.",
@@ -1239,6 +1343,7 @@
     "bot": {
       "paired": "Diese Gruppe ist verbunden. Aktivieren Sie ihre Benachrichtigungen oder Befehle in den Einstellungen unter Familie und Zugriff.",
       "invalidPairing": "Dieser Kopplungscode ist ungültig oder abgelaufen. Erstellen Sie einen neuen in den Einstellungen unter Familie und Zugriff.",
+      "help": "/summary: zuletzt erfasste Vermögenswerte, Kredite und Nettovermögen. In Gruppen richten Sie Befehle mit @ und dem Benutzernamen an diesen Bot.",
       "noData": "Noch kein erfasster Stand des Nettovermögens.",
       "summary": "Erfasste Salden zum {{date}} ({{currency}})\nVermögenswerte: {{assets}}\nKredite: {{liabilities}}\nNettovermögen: {{netWorth}}"
     }
@@ -1258,6 +1363,7 @@
     "sharedChat": "Gemeinsamer Chat",
     "forMember": "Erinnerungen: {{name}}",
     "chatSettings": "Chat-Einstellungen",
-    "legacy": "Zuvor verknüpfter Chat"
+    "legacy": "Zuvor verknüpfter Chat",
+    "waitingBot": "Die Erinnerungen beginnen, sobald Sie den Bot verbinden."
   }
 }

@@ -8,6 +8,7 @@
           "app_url": "El servidor debe ser accesible en una dirección https, y APP_URL no lo es.",
           "fallback": "El conector de Claude está desactivado mientras el inicio de sesión con Telegram no tenga un administrador vinculado: vincula uno o cambia a la contraseña familiar."
         },
+        "signInOff": "Para conectar Claude hace falta el inicio de sesión con contraseña o a través de Telegram. Ahora el inicio de sesión está desactivado.",
         "stepsLabel": "Pasos para conectar Claude",
         "copyAddress": "Copiar dirección",
         "connected": "Conectado ahora",
@@ -18,6 +19,7 @@
         "disconnectText": "Claude pierde el acceso en tu nombre. Puedes volver a conectarlo cuando quieras.",
         "disconnectConfirm": "Desconectar",
         "disconnectFailed": "No se ha podido desconectar",
+        "lost": "Si Claude dice que ha perdido el acceso, vuelve a conectarlo: Personalizar, Conectores y, después, reconectar. Si no funciona, elimina el conector y añádelo de nuevo con la dirección de arriba.",
         "check": "Comprobar estado",
         "checkFailed": "No se ha podido comprobar la conexión",
         "checkFailedHint": "El servidor no responde. El estado anterior puede estar desactualizado. Comprueba tu conexión e inténtalo de nuevo.",
@@ -52,6 +54,7 @@
         "teamHelp": "En Team y Enterprise, el propietario del espacio de trabajo añade primero el conector. Después cada miembro concede el acceso por separado.",
         "helpLink": "Guía de conexión de Claude",
         "successFamily": "Claude está conectado para la familia",
+        "successFamilyHint": "Claude introduce datos en nombre de la familia: extractos, préstamos y gastos. Activa Monido en los conectores de tu chat y haz tu primera pregunta.",
         "grantedFamily_one": "Conectado para la familia, {{count}} aplicación, última aprobación {{date}}",
         "grantedFamily_many": "Conectado para la familia, {{count}} aplicaciones, última aprobación {{date}}",
         "grantedFamily_other": "Conectado para la familia, {{count}} aplicaciones, última aprobación {{date}}",
@@ -79,6 +82,7 @@
         "cannotTitle": "Qué no puede hacer",
         "cannot": {
           "1": "Mover dinero ni ver tus cuentas bancarias.",
+          "2": "Cambiar nada salvo lo que tú confirmes: extractos, préstamos nuevos, gastos por categoría y el cierre de un mes.",
           "3": "Hacer más de lo que permiten tus derechos."
         },
         "rulesTitle": "Las reglas que sigue",
@@ -100,15 +104,23 @@
         "unnamed": "Aplicación sin nombre",
         "sendsTo": "Envía la respuesta a",
         "check": "Continúa solo si acabas de iniciar esto en Claude. Cualquier aplicación puede elegir cualquier nombre.",
+        "grants": "Claude leerá las cifras de la familia y, si puedes editar datos, guardará en nombre de {{member}} lo que confirmes: extractos, préstamos nuevos, gastos por categoría y el cierre de un mes. Puedes desconectarlo en Ajustes → Conectar Claude.",
         "allow": "Permitir",
         "deny": "Denegar",
+        "back": "Abrir «Conectar Claude»",
         "failed": "No se ha podido enviar tu respuesta",
-        "titleFamily": "¿Permitir que Claude actúe en nombre de la familia?"
+        "titleFamily": "¿Permitir que Claude actúe en nombre de la familia?",
+        "grantsFamily": "Claude leerá las cifras de la familia e introducirá datos en nombre de la familia: extractos, préstamos, gastos y el cierre de un mes. Puedes desconectarlo en Ajustes → Conectar Claude."
       },
       "manual": {
+        "heading": "Preguntar a Claude por el dinero de la familia",
+        "text": "Claude es un asistente de IA. Revisa la pregunta ya preparada, cópiala y pégala en tu chat con Claude. Monido no envía nada por su cuenta. La pregunta lleva los importes reales, aunque estén ocultos en la pantalla.",
         "preview": "Previsualizar pregunta"
       },
-      "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo."
+      "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo.",
+      "inSettings": {
+        "text": "Claude puede leer por sí mismo las cifras de la familia y responder en tu chat. Se conecta en <settings>Ajustes → Conectar Claude</settings>."
+      }
     }
   }
 }

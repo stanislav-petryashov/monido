@@ -107,11 +107,7 @@ Monido is young: its public history starts in November 2026, it has one maintain
 
 ## Languages
 
-The interface is in English, Russian, German, Spanish, French, Brazilian Portuguese and Simplified Chinese. The German, Spanish, French, Portuguese and Chinese texts are machine translations waiting for native speakers to review them. Corrections are welcome: see [Translating](docs/translating.md).
-
-[![Translation status](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-Translations are managed on [Weblate](https://hosted.weblate.org/engage/monido/): pick your language, fix or approve strings, and the changes come back to this repository as a pull request.
+The interface is in English, Russian, German, Spanish, French, Brazilian Portuguese and Simplified Chinese. The German, Spanish, French, Portuguese and Chinese texts are machine translations that no native speaker has reviewed yet. To correct one, open a pull request or an [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose): see [Translating](docs/translating.md).
 
 ## Documentation
 

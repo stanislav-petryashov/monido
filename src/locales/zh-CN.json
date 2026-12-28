@@ -20,6 +20,7 @@
     "noData": "无数据",
     "currency": "货币",
     "showIn": "显示货币：",
+    "familyCurrencyHint": "家庭的主要货币",
     "labelValue": "{{label}}：{{value}}",
     "loadError": "加载失败",
     "reloadPage": "重新加载页面",
@@ -39,9 +40,10 @@
       "text": "离开时未保存的更改可能会丢失。",
       "discard": "放弃更改"
     },
-    "overQuarter": "本季度",
+    "overQuarter": "近 3 个月",
     "overAll": "自{{month}}以来",
-    "showFewer": "收起"
+    "showFewer": "收起",
+    "slow": "加载时间比平时长。请检查网络连接或重试。"
   },
   "auth": {
     "serverDown": "服务器不可用。请稍后刷新页面。",
@@ -76,7 +78,7 @@
     "passwordMismatch": "两次输入的密码不一致",
     "oidc": {
       "subtitle": "用你在{{provider}}的个人账号登录。",
-      "button": "使用 {{provider}} 登录",
+      "button": "使用{{provider}}登录",
       "invited": "你在{{provider}}的账号已关联。家庭切换到这种登录方式后，你将用它登录。",
       "error": {
         "oidc_not_linked": "该账号未关联到家庭中的任何人。请向管理 Monido 的人索取邀请。",
@@ -135,7 +137,7 @@
     },
     "login": {
       "restarted": "演示已重新启动。请重新登录",
-      "headline": "一个家庭的资金流，从头到尾。",
+      "headline": "一个家庭的钱，从头到尾。",
       "factFamilies": "家庭，每种语言一个",
       "factMinutes": "分钟的私人副本",
       "factInstall": "需要安装",
@@ -153,8 +155,11 @@
     "closeMenu": "关闭菜单",
     "places": "页面",
     "logout": "退出登录",
+    "logoutFailed": "无法退出登录：服务器未响应。你仍处于登录状态；请重试",
     "noData": "暂无数据",
     "dataFor": "<lead>数据：</lead><month/>",
+    "dataForOpen": "{{month}}的数据。<close>{{open}}尚未结算</close>",
+    "dataForOpenRange": "{{month}}的数据。<close>{{open}}尚未结算</close>",
     "ratesLoading": "汇率…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "待办",
@@ -172,8 +177,7 @@
       "askManager": "如需更多权限，请询问管理用户的家庭成员。"
     },
     "more": "更多",
-    "bottomBar": "主要栏目",
-    "logoutFailed": "无法注销：服务器未响应。您仍处于登录状态；请重试"
+    "bottomBar": "主要栏目"
   },
   "theme": {
     "label": "主题",
@@ -262,7 +266,25 @@
       "11": "11月",
       "12": "12月"
     },
-    "dayOfYear": "{{year}}年{{month}}{{day}}日"
+    "dayOfYear": "{{year}}年{{month}}{{day}}日",
+    "monthTo": {
+      "1": "1月",
+      "2": "2月",
+      "3": "3月",
+      "4": "4月",
+      "5": "5月",
+      "6": "6月",
+      "7": "7月",
+      "8": "8月",
+      "9": "9月",
+      "10": "10月",
+      "11": "11月",
+      "12": "12月"
+    },
+    "byMonth": "{{year}}年{{monthTo}}前",
+    "fromMonth": "从{{year}}年{{monthOf}}起",
+    "untilMonth": "到{{year}}年{{monthOf}}",
+    "inMonthYear": "{{year}}年{{inMonth}}"
   },
   "units": {
     "months_other": "{{value}}个月",
@@ -462,21 +484,21 @@
     "empty_data_cashflow": "没有收支数据",
     "missing_balance": "{{month}}没有“{{name}}”（{{member}}）的余额",
     "missing_cashflow": "{{month}}没有“{{name}}”（{{member}}）的收入和支出",
-    "open_month_rows": "未结算月份的行不计入：{{list}}。请在月度结算向导中结算该月份",
-    "open_month_rows_more": "未结算月份的行不计入：{{list}}等。请在月度结算向导中结算该月份",
+    "open_month_rows": "未结算月份的行不计入：{{list}}。请在“月度结算”中结算该月份",
+    "open_month_rows_more": "未结算月份的行不计入：{{list}}等。请在“月度结算”中结算该月份",
     "open_month_entry": "{{month, month}}：{{names}}",
     "short_history": "历史不足 12 个月：不计算净资产的年实际增长",
-    "lines_exceed_total": "{{month, month}}按分类的明细行超过合计（{{lines, amount}}/{{total, amount}}）：拆分显示的金额多于合计",
-    "lines_exceed_total_active": "“{{name}}”{{month, month}}按分类的明细行超过其主动收入（{{lines, amount}}/{{total, amount}}）：拆分显示的金额多于收入",
-    "lines_exceed_total_passive": "“{{name}}”{{month, month}}按分类的明细行超过其被动收入（{{lines, amount}}/{{total, amount}}）：拆分显示的金额多于收入",
-    "lines_exceed_total_expense": "“{{name}}”{{month, month}}按分类的明细行超过其支出（{{lines, amount}}/{{total, amount}}）：拆分显示的金额多于支出",
-    "lines_exceed_total_sources": "{{month, month}}其他来源按分类的支出多于未分配的支出（{{lines, amount}}/{{total, amount}}）：请检查是否有重复计算的支出",
+    "lines_exceed_total": "{{month, month}}按分类的明细行超过合计（{{lines, amount}}/{{total, amount}}）：分类显示的金额多于合计",
+    "lines_exceed_total_active": "“{{name}}”{{month, month}}按分类的明细行超过其主动收入（{{lines, amount}}/{{total, amount}}）：分类显示的金额多于收入",
+    "lines_exceed_total_passive": "“{{name}}”{{month, month}}按分类的明细行超过其被动收入（{{lines, amount}}/{{total, amount}}）：分类显示的金额多于收入",
+    "lines_exceed_total_expense": "“{{name}}”{{month, month}}按分类的明细行超过其支出（{{lines, amount}}/{{total, amount}}）：分类显示的金额多于支出",
+    "lines_exceed_total_sources": "{{month, month}}其他来源按分类的支出多于待拆分的支出（{{lines, amount}}/{{total, amount}}）：请检查是否有重复计算的支出",
     "orphan_lines": "{{month, month}}：{{count}}条按分类的明细行属于本月没有收入和支出的账户；它们不计入",
     "fx_unknown_currency": "没有{{currency}}的汇率：“{{name}}”不计入合计",
     "fx_unknown_currency_loan_payments": "没有{{currency}}的汇率：贷款还款不计入按分类的支出",
+    "fx_unknown_currency_inflation": "没有{{currency}}的汇率：无法计算扣除通货膨胀后的实际增长",
     "fx_fallback": "没有{{date}}的{{currency}}汇率；已使用{{used}}的汇率",
-    "loan_balance_differs": "“{{name}}”：银行显示{{date}}剩余{{bank, amount}} {{currency}}，还款计划为{{scheduled, amount}} {{currency}}；相差{{diff, amount}}，超出允许的{{tolerance, amount}}。可能缺少一笔提前还款或银行重新计算",
-    "fx_unknown_currency_inflation": "{{currency}} 无需提供汇率：无法计算扣除通胀后的实际增长率"
+    "loan_balance_differs": "“{{name}}”：银行显示{{date}}剩余{{bank, amount}} {{currency}}，还款计划为{{scheduled, amount}} {{currency}}；相差{{diff, amount}}，超出允许的{{tolerance, amount}}。可能缺少一笔提前还款或银行重新计算"
   },
   "monthClose": {
     "problem": {
@@ -506,6 +528,9 @@
     "problemAccountMember": "“{{name}}”（{{member}}）：{{problem}}"
   },
   "errors": {
+    "catch_up_incomplete": "表格中有些月份的余额仍为空：请填满每个单元格，然后结算。",
+    "catch_up_unavailable": "需要补录的月份已变化：请刷新页面。",
+    "invalid_catch_up": "发送的余额与补录表格不符：请刷新页面并重试。",
     "http": "请求失败（HTTP {{status}}）",
     "unauthorized": "未登录",
     "unsupported_media_type": "需要 application/json",
@@ -545,6 +570,8 @@
     "bot_not_configured": "Telegram 机器人尚未就绪。请一分钟后重试",
     "demo_expired": "你的演示会话已结束",
     "demo_full": "演示数据库已满。请重新开始以重置",
+    "demo_account_limit": "在演示中最多可添加 10 个账户。重新开始以使用新的家庭进行尝试",
+    "demo_too_many_requests": "同时请求过多。请稍等片刻后再试",
     "demo_restart_cooldown": "你刚刚重新打开过演示。请几秒后重试",
     "cross_origin": "禁止跨域写入",
     "host_not_allowed": "未登录时不允许使用此地址。请通过 localhost 或其 IP 地址打开应用，或将 APP_URL 设为此地址并重启",
@@ -558,6 +585,10 @@
     "unknown_goal": "未找到该目标",
     "user_exists": "此成员已有用户账号",
     "user_not_found": "此账号已不存在",
+    "oidc_unavailable": "尚未配置通过身份提供商登录的功能：请检查 OIDC_* 变量和 APP_URL",
+    "oidc_wrong_host": "在{{appUrl}}打开 Monido，通过身份提供商登录",
+    "invite_invalid": "此邀请已被使用、已过期或已被替换。请索取新的邀请",
+    "identity_not_found": "该成员未关联身份提供商账号",
     "last_manager": "至少要有一个可登录的账号保留管理权限",
     "expected_object": "需要一个对象",
     "no_valid_columns": "没有有效的列",
@@ -592,9 +623,11 @@
     "invalid_name": "名称必须为 1 到 60 个字符，且不含控制字符或格式字符",
     "invalid_kind": "类型必须是必要支出或可选支出",
     "invalid_items": "需要一个最多 100 项的列表",
-    "loan_payments_by_wizard": "贷款还款在月度结算向导中结算月份时录入，不在这里编辑",
+    "loan_payments_by_wizard": "贷款还款在“月度结算”中录入，不在这里编辑",
     "early_payment_after_payoff": "贷款会在提前还款之前还清：这笔还款已无可减少",
-    "closed_month_row": "此记录属于已结算的月份。请在“账户”页面修正数值，或在月度结算向导中重新打开该月份",
+    "early_payment_over_balance": "还款金额超过了贷款在该日期的余额（{{max, amount}}）",
+    "principal_credit_over_amount": "计入本金的金额不能超过还款本身",
+    "closed_month_row": "此记录属于已结算的月份。请在“账户”页面修正数值，或在“月度结算”中重新打开该月份",
     "month_conflict": "该月份已结算或已有记录。请刷新页面",
     "invalid_month": "无效的月份",
     "month_out_of_order": "暂时还不能填写此月份：月份需按顺序结算。请刷新页面",
@@ -603,7 +636,7 @@
     "invalid_draft": "{{detail}}",
     "month_has_problems": "无法结算月份：{{problems, problems}}",
     "reopen_not_last": "只能重新打开最近一个已结算的月份。请刷新页面",
-    "reopen_before_wizard": "此月份是在使用月度结算向导之前录入的：请在“账户”页面编辑其数值",
+    "reopen_before_wizard": "此月份是在应用内开始结算月份之前录入的：请在“账户”页面编辑其数值",
     "reopen_imported": "导入的月份不能逐个重新打开：请在“设置 → 数据”中删除已导入的历史",
     "history_has_problems": "表格有问题：请再检查一次",
     "no_imported_history": "没有可删除的已导入历史",
@@ -619,9 +652,11 @@
     "advisor": {
       "request_expired": "此连接请求已过期或已得到答复。请在 Claude 中重新开始连接",
       "request_elsewhere": "此连接是在另一个浏览器中发起的。请在此浏览器中，从 Claude 重新开始连接",
+      "connector_unavailable": "Claude 暂时无法连接此服务器：“设置 → 连接 Claude”中说明了还缺什么",
       "invalid_request": "来自 Claude 的连接请求不完整。请在 Claude 中重新开始连接",
       "unknown_client": "此服务器不认识请求连接的应用。请在 Claude 中重新开始连接",
       "invalid_redirect_uri": "请求连接的应用要求将应答发送到它未注册的地址。未发送任何内容",
+      "draft_not_found": "未找到预览：它已过期或已保存。请重新准备预览",
       "draft_stale": "预览之后家庭的数字已发生变化。请重新准备预览",
       "month_conflict": "一个月份不能结算两次：它在此期间已被结算。请重新读取草稿",
       "unknown_account": "该账户不在本月草稿中。请检查其名称和持有人，或将其作为新账户添加",
@@ -658,27 +693,16 @@
     "backup_media_type": "需要备份文件（application/octet-stream）",
     "confirm_required": "请确认删除所有数据",
     "availability_reconcile": "更改货币或删除此账户或引用之前，请先清除账户可用资金确认。",
-    "last_valuation": "这是该房产的最后一次估值：请改为删除该房产。",
+    "last_valuation": "这是该房产的最后一条价值记录：请改为删除该房产。",
+    "account_by_route": "账户在“账户”页面重命名，这样会同时转移其余额、收支和明细行：请在那里把它改回原名",
     "loan_by_route": "贷款在“贷款”页面重命名和删除，这样会同时转移其还款，而不是在这里",
-    "property_by_route": "房产在“房产”页面重命名，这样会同时转移其所有估值和贷款，而不是在这里",
+    "property_by_route": "房产在“房产”页面重命名，这样会同时转移其所有价值记录和贷款，而不是在这里",
+    "property_exists": "已存在同名房产：请选择其他名称",
+    "reserved_name": "此名称已被预留：请选择另一个",
+    "backup_in_progress": "数据库副本正在下载中。请等待下载完成",
     "property_mismatch": "同名房产已有其他购买信息或其他持有人。请换一个名称，或刷新页面",
     "flows_not_tracked": "未跟踪收入和支出：月份仅用余额结算。请在“设置 → 常规”中开启跟踪",
     "account_transfers_by_route": "转入和转出在月度结算或账户的月份中录入，不在这里编辑",
-    "demo_account_limit": "在演示中最多可添加 10 个账户。重新开始以使用新的家庭进行尝试",
-    "demo_too_many_requests": "同时请求过多。请稍等片刻后再试",
-    "early_payment_over_balance": "该笔付款金额超过了截至该日期的贷款欠款（{{max, amount}}）",
-    "principal_credit_over_amount": "已偿还的本金不得超过当期还款额本身",
-    "account_by_route": "账户可在“账户”界面中重命名，该操作会同步调整其余额、流量和行项目：请在该界面将其重命名为原名",
-    "property_exists": "已存在同名属性：请选择其他名称",
-    "reserved_name": "此名称已被预留：请选择另一个",
-    "backup_in_progress": "数据库副本正在下载中。请等待下载完成",
-    "catch_up_unavailable": "需要补录的月份已变化：请刷新页面。",
-    "invalid_catch_up": "发送的余额与补录表格不符：请刷新页面并重试。",
-    "catch_up_incomplete": "表格中有些月份的余额仍为空：请填满每个单元格，然后结算。",
-    "oidc_unavailable": "尚未配置通过身份提供商登录的功能：请检查 OIDC_* 变量和 APP_URL",
-    "oidc_wrong_host": "在 {{appUrl}} 打开 Monido，通过身份提供商登录",
-    "invite_invalid": "此邀请已被使用、已过期或已被替换。请索取新的邀请",
-    "identity_not_found": "该成员未关联身份提供商账号",
     "oidc_failed": "身份提供商拒绝了该请求。请检查提供商的设置并重试"
   },
   "routes": {
@@ -686,7 +710,7 @@
     "close": "月度结算",
     "accounts": "账户",
     "history": "变更历史",
-    "setup": "设置向导",
+    "setup": "分步设置",
     "group": {
       "main": "主页",
       "money": "资金",
@@ -705,23 +729,43 @@
         "family": "全家",
         "familyCapital": "家庭净资产",
         "personalCapital": "个人净资产",
+        "meaning": "你拥有的一切，减去负债",
+        "assets": "你拥有的一切（资产）",
         "cash": "账户及现金",
         "investments": "投资",
         "debts": "负债",
         "trend": "净资产趋势",
+        "growthYear": "近一年{{change}}",
+        "growthAll": "全部时间{{change}}",
+        "growthMonths_other": "近{{count}}个月{{change}}",
         "3m": "3个月",
         "6m": "6个月",
         "12m": "1年",
-        "all": "全部时间"
+        "all": "全部时间",
+        "savedIn": "{{inMonth}}存下",
+        "overspentIn": "{{inMonth}}支出超过收入",
+        "savedYear": "12 个月共{{amount}}",
+        "savings": "储蓄",
+        "savingsOf": "账户、现金和投资"
       },
       "ledger": {
-        "title": "账户与债务",
+        "title": "账户和负债",
         "name": "名称",
+        "balanceMonth": "余额，{{month}}变化",
         "shortHistory": "数据不足",
         "trendRange": "{{from}}：{{start}}，{{to}}：{{end}}",
         "noAccounts": "暂无账户",
         "noLoans": "暂无贷款",
-        "unchanged": "无变化"
+        "unchanged": "无变化",
+        "over": {
+          "3m": "近 3 个月",
+          "6m": "近 6 个月",
+          "12m": "近一年",
+          "all": "全部时间"
+        },
+        "nextPayment": "下一笔还款",
+        "nextOn": "{{day}}，{{name}}",
+        "ends": "最后一笔还款"
       },
       "household": {
         "title": "家庭{{month}}回顾",
@@ -730,7 +774,7 @@
         "spent": "本月支出",
         "drivers": "净资产变动原因",
         "categories": "分类支出",
-        "all": "所有类别（{{total}}）",
+        "all": "所有分类（{{total}}）",
         "less": "收起",
         "incomplete": "计算本月支出需要所有账户的支出记录和当月汇率。"
       },
@@ -739,31 +783,35 @@
       "setupPending": "家庭的设置尚未完成。将由一位能管理用户和设置并能录入数据的成员完成。",
       "setupSkipped": "完成应用设置",
       "setupSkippedText": "设置语言、货币、成员和最初的账户。",
-      "setupCta": "打开设置",
+      "setupCta": "打开分步设置",
+      "firstAccounts": "添加账户，查看你的净资产",
+      "firstAccountsCta": "添加账户",
+      "importOld": "有旧的电子表格？<import>导入它</import>",
       "importHint": "在电子表格中记录过月末余额？<import>导入历史</import>，无需手动结算每个过去的月份。",
       "family": {
-        "title": "家庭目标与财务稳定性",
+        "title": "目标和财务健康",
         "goals": "家庭目标",
-        "amount": "{{current}} / {{target}}"
+        "amount": "{{current}} / {{target}}",
+        "short": "要按期完成所有目标，每月还差{{amount}}。"
       },
       "toMonth": "相比{{month}} {{amount}}",
       "savingsRate": "储蓄率{{rate}}",
-      "cushionOf": "目标为{{target}}",
+      "cushionOf": "目标{{target}}",
       "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
       "changeLane": "每月",
       "windowLabel_other": "截至{{month}}的{{count}}个月"
     },
     "netWorth": {
-      "empty": "在月度结算中录入账户余额",
+      "empty": "在“月度结算”中录入账户余额",
       "noMember": "无成员",
       "history": "历史",
       "historyHint_other": "{{count}}个月，自{{start}}起",
-      "growthOver_other": "年增长（{{months}}个月内）",
+      "growthOver_other": "年增长（按{{months}}个月计算）",
       "doubling": "净资产翻倍时间"
     },
     "cashflow": {
-      "empty": "在月度结算中录入收入和支出",
+      "empty": "在“月度结算”中录入收入和支出",
       "spending": {
         "enter": "录入按分类的支出"
       },
@@ -808,9 +856,10 @@
       "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "periodLabel": "期间",
+      "firstMonth": "结算第二个月后，这里会显示一个月、3 个月和一年的变化。",
       "period": {
         "month": "月",
-        "quarter": "季度",
+        "quarter": "3 个月",
         "year": "年",
         "all": "全部时间"
       },
@@ -856,7 +905,8 @@
       "startNoRate": "期初无汇率",
       "incomplete": "本期间部分资产价值不可用。",
       "incompleteHistory": "部分净资产历史不可用。",
-      "comparisonUnavailable": "无法比较"
+      "comparisonUnavailable": "无法比较",
+      "compositionHidden": "价值为零或负数的账户和房产不显示在条形上：{{count}}个。合计已包含它们，可在下方列表中找到。"
     },
     "accounts": {
       "noRate": "无汇率：{{count}}"
@@ -898,7 +948,7 @@
           "create": "添加"
         },
         "months": {
-          "needCategories": "请先添加分类：拆分按分类录入",
+          "needCategories": "请先添加分类：金额按分类拆分",
           "month": "月份",
           "source": "来源",
           "newTitle": "新来源",
@@ -924,19 +974,37 @@
         "defaults": {
           "housing": "住房",
           "utilities": "水电燃气",
+          "communications": "话费和网络",
           "groceries": "食品杂货",
           "transport": "交通",
+          "car": "汽车",
           "health": "医疗健康",
           "children": "子女",
+          "pets": "宠物",
           "insurance": "保险",
+          "taxes": "税费和罚款",
           "cafes": "餐饮",
           "entertainment": "娱乐",
+          "subscriptions": "订阅",
           "shopping": "购物",
+          "clothing": "服装鞋帽",
+          "electronics": "电子产品",
+          "home": "家居和维修",
+          "beauty": "美容",
+          "sport": "运动",
+          "education": "教育",
           "travel": "旅行",
+          "gifts": "礼物",
+          "charity": "慈善",
+          "bank_fees": "银行手续费",
           "other": "其他",
           "salary": "工资",
           "business": "经营收入",
+          "side_job": "副业",
           "bonus": "奖金",
+          "tax_refund": "退税",
+          "cashback": "返现",
+          "other_income": "其他收入",
           "dividends": "股息",
           "interest": "利息",
           "rent": "租金",
@@ -952,7 +1020,7 @@
       "title": "贷款",
       "calculatedNote": "贷款余额、利息和结清金额根据还款计划计算。请与银行核对；实际金额可能不同。",
       "owedOn": "{{date}}欠款",
-      "inCapital": "在{{month}}的净资产中：{{amount}}"
+      "inCapital": "截至{{month}}底为{{amount}}"
     },
     "real_estate": {
       "title": "房产",
@@ -960,20 +1028,21 @@
       "added": "房产已添加",
       "saved": "房产已保存",
       "deleted": "房产已删除",
-      "valuationAdded": "估值已添加",
-      "valuationSaved": "估值已保存",
-      "valuationDeleted": "估值已删除",
+      "valuationAdded": "价值已添加",
+      "valuationSaved": "价值已保存",
+      "valuationDeleted": "价值已删除",
       "noConversion": "没有可用于换算房产价值的汇率"
     },
     "goals": {
-      "title": "目标"
+      "title": "目标",
+      "todoLate_other": "{{count}}个目标无法按期完成"
     },
     "health": {
       "route": "财务健康",
       "moreOn": "更多内容见{{page}}页面",
       "label": {
         "savings_rate": "储蓄率",
-        "emergency_months": "全部流动资产 / 支出",
+        "emergency_months": "应急资金",
         "fi_rate": "被动收入覆盖率",
         "debt_to_asset": "负债资产比",
         "real_growth_yoy": "年实际增长",
@@ -985,8 +1054,36 @@
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
       "todoMetric": "{{name}}需改进",
+      "now": "现在",
       "independence": "被动收入独立性",
-      "short": "健康"
+      "short": "健康",
+      "plain": {
+        "savings_rate": "收入中存下了多少",
+        "emergency_months": "没有任何收入时，钱能撑多久",
+        "fi_rate": "租金、利息和股息覆盖的支出",
+        "debt_to_asset": "负债占你所拥有一切的比例",
+        "real_growth_yoy": "净资产增长比物价快多少",
+        "avg_debt_rate": "银行每年对贷款收取多少",
+        "consumer_debt_months": "还清房贷以外的所有贷款需要几个月的收入",
+        "debt_payment_ratio": "收入中有多少用于还贷"
+      },
+      "reserveNote": "这里计入银行账户中的所有资金。如果你有“应急资金”目标，它只计入你们自己记在其中的金额。",
+      "all": "全部指标",
+      "question": {
+        "reserve": "有储备吗？",
+        "debts": "负债压力大吗？",
+        "growth": "钱在增长吗？",
+        "withoutIncome": "没有收入时钱能撑这么久",
+        "debt_payment_ratio": "还贷占收入的{{value}}。",
+        "debt_to_asset": "负债占你所拥有一切的{{value}}。",
+        "avg_debt_rate": "银行每年收取{{value}}。",
+        "consumer": "还清房贷以外的全部贷款需要{{value}}的收入。",
+        "noDebts": "没有负债。",
+        "saving": "你存下了收入的{{value}}。",
+        "overspent": "你花的比赚的多。",
+        "aheadOfPrices": "近一年，净资产增长比物价快{{value}}。",
+        "behindPrices": "近一年，净资产增长比物价慢{{value}}。"
+      }
     },
     "claude_prompts": {
       "show": "显示给 Claude 的问题：{{title}}",
@@ -1090,6 +1187,8 @@
   "users": {
     "signIn": {
       "choose": "登录方式",
+      "enableWho": "安装 Monido 的人可以开启登录。",
+      "enableHow": "如何开启登录",
       "options": {
         "password": "家庭密码",
         "telegram": "Telegram"
@@ -1098,9 +1197,10 @@
         "password": "所有人都用家庭密码登录，并拥有全部权限；下方开关适用于 Telegram 机器人。",
         "telegram": "每个人用自己的 Telegram 账号登录，并拥有各自的权限。",
         "demo": "这是演示：不使用登录和权限。",
-        "none": "登录已停用。任何能访问此地址的人都拥有完全权限。"
+        "none": "没有密码：任何打开此地址的人都能看到并修改所有内容。"
       },
-      "fallback": "Telegram 登录功能在开始时已被关闭：没有任何管理用户和设置的账户关联了 Telegram。请先关联一个账户再重新切换，或者继续使用家庭密码登录。",
+      "fallback": "Telegram 登录在启动时被关闭：没有关联了 Telegram 的、可管理用户和设置的账号。请关联一个后重新切换，或继续使用家庭密码。",
+      "keepPassword": "继续使用家庭密码",
       "password": {
         "title": "家庭密码",
         "set": "已设置",
@@ -1114,6 +1214,7 @@
       },
       "bot": {
         "title": "Telegram 机器人",
+        "none": "未连接。机器人会发送提醒，并让大家通过 Telegram 登录。",
         "token": "机器人令牌",
         "tokenHint": "在 Telegram 中打开 @BotFather，发送 /newbot，然后复制它给你的令牌。令牌保存在服务器上，不会再次显示。",
         "check": "检查并保存",
@@ -1122,6 +1223,7 @@
         "replace": "替换令牌",
         "disconnect": "断开机器人",
         "disconnectTitle": "断开 Telegram 机器人？",
+        "disconnectText": "在重新连接机器人之前，提醒会停止，也无法邀请任何人使用 Telegram。",
         "envNote": "令牌由服务器 <code>.env</code> 中的 <code>TELEGRAM_BOT_TOKEN</code> 设置。删除该行并重启服务器后才能在这里管理。",
         "saved": "机器人已连接：{{username}}",
         "replacedNote": "替换机器人后，每位成员都需要在 Telegram 中打开新机器人并点击“开始”，否则它无法给他们发消息。",
@@ -1166,9 +1268,9 @@
         "title": "切换到家庭密码",
         "keep": "保留已保存的密码",
         "set": "设置新密码",
+        "confirmText": "其他所有人都会被退出登录，此后使用密码登录。所有人的 Claude 都会断开：切换后请重新连接。",
         "done": "现在所有人都用家庭密码登录"
-      },
-      "keepPassword": "请使用家庭密码"
+      }
     },
     "columns": {
       "telegram": "Telegram"
@@ -1192,12 +1294,12 @@
   "financialQuestions": {
     "months_other": "{{count}}个月",
     "goalsQuestion": "我们的目标是否按计划进行？",
-    "qualityNote": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未分配的金额不等于零。",
-    "healthNote": "这些指标采用应用的通用准则。所需的安全垫取决于必要开支、受抚养人和收入的稳定性。",
+    "qualityNote": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。",
+    "healthNote": "这些指标采用应用的通用准则。需要多少应急资金取决于必要开支、受抚养人和收入的稳定性。",
     "goalsNote": "目标进度使用为每个目标录入的金额。账户中预留的资金单独显示，不会重复计入。",
-    "reserveLink": "可用资金和安全垫",
+    "reserveLink": "可用资金和应急资金",
     "forecastLink": "试算情景",
-    "categoriesLink": "拆分收入和支出",
+    "categoriesLink": "按分类拆分收入和支出",
     "goalsAnswer": "需要关注的目标：{{count}}",
     "goalsUnknown": "记录月收入和支出，以评估资金计划。",
     "recordedOptional": "已记录{{month}}的数据。分类为可选。",
@@ -1218,6 +1320,7 @@
     "bot": {
       "paired": "此群组已连接。请在“家庭和访问”设置中启用其通知或命令。",
       "invalidPairing": "此配对码无效或已过期。请在“家庭和访问”设置中创建新的配对码。",
+      "help": "/summary：最近记录的资产、负债和净资产。在群组中，请用 @ 加机器人的用户名来发送命令。",
       "noData": "还没有记录的净资产快照。",
       "summary": "截至{{date}}的记录余额（{{currency}}）\n资产：{{assets}}\n负债：{{liabilities}}\n净资产：{{netWorth}}"
     }
@@ -1237,6 +1340,7 @@
     "sharedChat": "共享聊天",
     "forMember": "提醒：{{name}}",
     "chatSettings": "聊天设置",
-    "legacy": "之前关联的聊天"
+    "legacy": "之前关联的聊天",
+    "waitingBot": "连接机器人后开始发送提醒。"
   }
 }

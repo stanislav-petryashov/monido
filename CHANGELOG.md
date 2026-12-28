@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- German, Spanish, French, Brazilian Portuguese and Chinese are complete again: every new text of this version is translated. Translations now live in this repository only, no longer on Weblate; corrections are welcome as a pull request or an issue.
 - A goal's form offers to count the money on the bank accounts as already saved, less what the other goals hold.
 - "Close month" loads a bank's CSV statement into an account's income and expenses, without Claude: the operations are read on your device, grouped by the bank's category, and only the totals and categories you confirm are filled in. Transfers between own accounts, declined operations and loan payments come marked as not counted.
 
@@ -70,6 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- About 300 older machine translations in German, Spanish, French, Brazilian Portuguese and Chinese that said something else than the English.
+- The net worth history sent you to Settings → Parameters, which no longer exists, for the yearly inflation: it is in Settings → General.
 - "Today" on Loans and Goals is the date on your device: after midnight it no longer shows yesterday.
 
 ## [1.27.0] - 2026-12-27

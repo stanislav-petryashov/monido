@@ -20,8 +20,10 @@
     "whyHolders": "en {{accounts}}",
     "healthLink": "comparar en Salud financiera",
     "goalsLink": "el progreso de los objetivos se introduce aparte",
+    "waitHow": "Las cuentas bancarias cuentan como disponibles por sí solas. Una cuenta con dinero apartado o que no estaba disponible la última vez, una inversión u otro tipo de cuenta necesita una respuesta cada mes: si el dinero está disponible de inmediato y cuánto está apartado. Las sugerencias vienen del mes pasado.",
     "missingRate": "El cálculo necesita el tipo de cambio de la moneda de la cuenta para este mes.",
     "accountsTitle": "Cuentas de {{month}}",
+    "accountsMeta": "contadas {{confirmed}} de {{total}}; importes en la moneda de la cuenta",
     "captionBefore": "{{month}}: disponible, apartado {{amount}}",
     "captionBeforeUnavailable": "{{month}}: no disponible",
     "captionNegative": "una deuda: no cuenta en el dinero para gastar",
@@ -29,11 +31,12 @@
     "status": {
       "confirmed": "Confirmada",
       "unavailable": "No disponible",
-      "unknown": "Pendiente de confirmar",
+      "unknown": "Falta una respuesta",
       "stale": "El saldo ha cambiado",
       "negative": "Saldo negativo",
       "missingFx": "Sin tipo de cambio",
-      "invalid": "Hay que cuadrar lo apartado"
+      "invalid": "Hay que cuadrar lo apartado",
+      "assumed": "Disponible"
     },
     "change": "Cambiar",
     "changeName": "Cambiar {{name}}",
@@ -56,11 +59,20 @@
     "clear": "Borrar confirmación",
     "invalid": "Los importes apartados no pueden ser negativos ni superar juntos este saldo.",
     "allLiquid": "Todos los activos líquidos",
-    "reserveLink": "Comparar la reserva asignada",
+    "reserveLink": "Dinero apartado para el fondo",
     "enterAmount": "Introduce un importe o 0",
     "useValues": "Usar los valores de {{month}}",
-    "captionInvalid": "los importes de este mes no encajan con el saldo: vuelve a confirmar",
-    "noCoverage": "Los meses de gastos habituales necesitan tres meses cerrados consecutivos con gastos conocidos y positivos que terminen en el mes del saldo."
+    "captionInvalid": "los importes de este mes no encajan con el saldo: responde de nuevo",
+    "noCoverage": "Los meses de gastos habituales necesitan tres meses cerrados consecutivos con gastos conocidos y positivos que terminen en el mes del saldo.",
+    "freeShort": "Todo tu dinero a mano es menos que un fondo de emergencia de {{months}} de gastos ({{goal}}). Por ahora trátalo como ese fondo, no como dinero libre.",
+    "waitingFor_one": "Falta la respuesta de {{count}} cuenta",
+    "waitingFor_many": "Falta la respuesta de {{count}} cuentas",
+    "waitingFor_other": "Falta la respuesta de {{count}} cuentas",
+    "question": "{{name}}: ¿puedes sacar este dinero de inmediato?",
+    "howCounted": "Cómo se calcula",
+    "captionKeep": "{{amount}} no se debe tocar: {{why}}",
+    "answer": "Responder",
+    "answerName": "Responder: {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -99,7 +111,7 @@
         "rangeStart": "Inicio del intervalo",
         "rangeEnd": "Fin del intervalo",
         "capitalReal": "En dinero de hoy",
-        "no-inflation": "Indica la inflación anual en Ajustes → Parámetros para verla.",
+        "no-inflation": "Indica la inflación anual en Ajustes → General para verla.",
         "other-currency": "Se muestra cuando el panel está en {{currency}}, la moneda de la inflación.",
         "realCaption": "En dinero de hoy: cada mes llevado a los precios del último mes con una única tasa de inflación del {{rate}} anual."
       },
@@ -125,7 +137,9 @@
       "bullet": "Ahorro de {{saving}} frente a los {{need}} que necesitan los objetivos",
       "needOff": "Necesario al mes",
       "needOffMeta": "para cumplir los plazos; cuánto ahorras: sin datos",
-      "progress": "Ahorrado {{pct}}"
+      "progress": "Ahorrado {{pct}}",
+      "lack": "Faltan {{amount}} al mes: {{names}}",
+      "enough": "alcanza, sobran {{amount}}"
     },
     "status": {
       "done": "alcanzado",
@@ -133,9 +147,11 @@
       "noRate": "sin tipo de cambio de {{currency}}, fuera del plan",
       "unreachableWhy": {
         "no_savings": "no se alcanza: no se ahorró nada en los últimos meses cerrados",
-        "taken_ahead": "no se alcanza: las metas con plazo más cercano se llevan todo el ahorro",
+        "taken_ahead": "no se alcanza: los objetivos con plazo más cercano se llevan todo el ahorro",
         "over_horizon": "no se alcanza en 100 años con el ahorro actual"
-      }
+      },
+      "makes": "llega a tiempo",
+      "misses": "no llega a tiempo"
     },
     "head": {
       "tags": "Sobre el objetivo",
@@ -157,7 +173,7 @@
       "need": "Necesario al mes",
       "needMeta": "quedan {{left}} en {{span}}",
       "needOverdue": "plazo vencido: todo lo que queda",
-      "gets": "Recibe ahora",
+      "gets": "Se le destina ahora",
       "getsLater": "desde {{month, month}}: {{amount}}",
       "getsLaterNext": "desde {{month, month}}: {{amount}}, luego {{next}}",
       "getsUntil": "hasta {{month, month}}",
@@ -168,7 +184,7 @@
       "lateBy": "{{span}} después del plazo",
       "never": "no con el ahorro actual",
       "needFlows": "necesita ingresos y gastos",
-      "forecast": "Previsión al {{rate}} %"
+      "forecast": "Previsión (crecimiento del {{rate}} % anual)"
     },
     "verdict": {
       "late": "Según el plan tendrá {{atDeadline}} para {{deadline, month}}; faltan {{gap}}. Para conseguirlo, ahorra {{meet}} al mes, {{more}} más, o <move>mueve el plazo a {{reached, month}}</move>.",
@@ -182,6 +198,7 @@
       "fireNow": "El ahorro y un {{rate}} % anual dan {{atDeadline}} al final del plazo, el {{pct}} del objetivo."
     },
     "notice": "No se registran ingresos y gastos, así que no se sabe cuánto ahorras ni se puede calcular cuándo se alcanza un objetivo. <settings>Ajustes → General</settings>",
+    "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en «Cerrar el mes» para verlo.",
     "basisRecent": "{{months}}; en los tres últimos, {{recent}} al mes",
     "calcOff": "Lo ahorrado se introduce a mano.",
     "calcFire": "Un {{rate}} % anual es un supuesto del modelo, no una promesa.",
@@ -206,7 +223,7 @@
       "keyOnTime": "a tiempo",
       "keyTarget": "objetivo {{amount}}",
       "keyToday": "hoy, {{date}}",
-      "keyForecast": "previsión al {{rate}} %: {{month}}",
+      "keyForecast": "previsión (crecimiento del {{rate}} % anual): {{month}}",
       "never": "no se alcanza",
       "keyRange": "rentabilidad del {{low}}–{{high}} %: {{early}} – {{late}}"
     },
@@ -218,7 +235,7 @@
       "bar": "{{name}}: {{amount}}, {{month}}",
       "goal": "Objetivo",
       "need": "Necesario al mes",
-      "now": "Recibe ahora",
+      "now": "Ahora",
       "later": "Después",
       "reached": "Se alcanza",
       "laterValue": "desde {{month, month}}: {{amount}}",
@@ -226,7 +243,8 @@
       "spare": "sobran {{amount}}",
       "note": "La parte de un objetivo alcanzado pasa al siguiente. La previsión de independencia cuenta un {{rate}} % anual; los demás objetivos, sin rentabilidad.",
       "off": "Sin registrar ingresos y gastos no se sabe cuánto se ahorra y no se puede montar la cola de objetivos. Los objetivos necesitan al mes: {{list}}.",
-      "offItem": "{{amount}} para {{name}}"
+      "offItem": "{{amount}} para {{name}}",
+      "reachedLate": "{{month}}, con retraso"
     },
     "form": {
       "editTitle": "Editar objetivo",
@@ -236,7 +254,7 @@
       "current": "Ya ahorrado",
       "currentHint": "a {{date}}",
       "currency": "Moneda",
-      "month": "Plazo",
+      "month": "Plazo (mes y año)",
       "monthWas": "era {{month}}",
       "fire": "Objetivo de independencia financiera",
       "fireTaken": "El objetivo de independencia financiera ya está fijado: «{{name}}»",
@@ -246,7 +264,8 @@
       "needAmount": "Introduce el importe del objetivo",
       "needMonth": "Introduce el mes",
       "saved": "Objetivo guardado",
-      "added": "Objetivo añadido"
+      "added": "Objetivo añadido",
+      "useLiquid": "Contar el dinero de las cuentas bancarias: {{amount}}"
     },
     "preview": {
       "title": "Qué pasa",
@@ -272,11 +291,17 @@
     "askAdvisor": "Preguntar al Asesor",
     "whatIf": {
       "label": "Si ahorráramos al mes",
-      "hint": "Escribe una cantidad para ver cada meta con ella; no se guarda nada. Una meta a tiempo no se adelanta con más: ya recibe lo que su plazo necesita.",
+      "hint": "Es una prueba: no se guarda nada.",
       "reset": "Volver a {{amount}}, lo que ahorras",
       "saving": "Si ahorráramos al mes",
       "savingMeta": "un «y si»; ahorras la media de {{months}}"
     },
-    "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en el asistente para verlo."
+    "onTime_one": "{{onTime}} de {{count}} objetivo llega a tiempo.",
+    "onTime_many": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
+    "onTime_other": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
+    "oneOnTime": "El objetivo llega a tiempo.",
+    "oneLate": "El objetivo no llega a tiempo.",
+    "onTimeOff": "No se sabe si los objetivos llegan a tiempo: no se registran ingresos y gastos.",
+    "onTimeNoMonths": "Se verá si los objetivos llegan a tiempo cuando se cierre un mes con ingresos y gastos."
   }
 }

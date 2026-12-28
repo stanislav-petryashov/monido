@@ -39,7 +39,7 @@
     "period": {
       "group": "Periodo",
       "month": "Mes",
-      "quarter": "Trimestre",
+      "quarter": "3 meses",
       "year": "Año",
       "all": "Todo",
       "earlier": "Mes anterior",
@@ -48,16 +48,17 @@
       "hint": "también puedes elegir un mes en el gráfico"
     },
     "finding": {
-      "expenseUsual": "Gastos como en un mes normal.",
-      "expenseBelow": "Los gastos están {{amount}} por debajo de un mes normal.",
-      "expenseBelowPerMonth": "Los gastos están {{amount}} al mes por debajo de un mes normal.",
-      "expenseAbove": "Los gastos están {{amount}} por encima de un mes normal.",
-      "expenseAboveTop": "Los gastos están {{amount}} por encima de un mes normal, sobre todo {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Los gastos están {{amount}} al mes por encima de un mes normal.",
-      "expenseAbovePerMonthTop": "Los gastos están {{amount}} al mes por encima de un mes normal, sobre todo {{category}} {{delta}}."
+      "expenseUsual": "Los gastos son los habituales.",
+      "expenseBelow": "Los gastos están {{amount}} por debajo de lo habitual.",
+      "expenseBelowPerMonth": "Los gastos están {{amount}} al mes por debajo de lo habitual.",
+      "expenseAbove": "Los gastos están {{amount}} por encima de lo habitual.",
+      "expenseAboveTop": "Los gastos están {{amount}} por encima de lo habitual, sobre todo {{category}} {{delta}}.",
+      "expenseAbovePerMonth": "Los gastos están {{amount}} al mes por encima de lo habitual.",
+      "expenseAbovePerMonthTop": "Los gastos están {{amount}} al mes por encima de lo habitual, sobre todo {{category}} {{delta}}."
     },
     "split": "Repartir {{amount}} de {{month}}",
     "kpi": {
+      "partialMonths": "Ingresos y gastos registrados durante {{count}} de {{total}} meses",
       "income": "Entradas",
       "expense": "Salidas",
       "saved": "Ahorrado",
@@ -66,11 +67,10 @@
       "usual": "normalmente {{usual}}, {{delta}}",
       "average": "{{avg}} al mes de media",
       "averageUsual": "{{avg}} al mes de media, normalmente {{usual}}, {{delta}}",
-      "rateUsual_one": "normalmente {{rate}}, mediana de {{count}} mes antes de {{month}}",
-      "rateUsual_many": "normalmente {{rate}}, mediana de {{count}} meses antes de {{month}}",
-      "rateUsual_other": "normalmente {{rate}}, mediana de {{count}} meses antes de {{month}}",
-      "rateNone": "la parte de los ingresos que queda",
-      "partialMonths": "Ingresos y gastos registrados durante {{count}} de {{total}} meses"
+      "rateUsual_one": "normalmente {{rate}} (en el mes anterior a {{month}})",
+      "rateUsual_many": "normalmente {{rate}} (en los {{count}} meses anteriores a {{month}})",
+      "rateUsual_other": "normalmente {{rate}} (en los {{count}} meses anteriores a {{month}})",
+      "rateNone": "la parte de los ingresos que queda"
     },
     "chart": {
       "label": "Ingresos y gastos por mes: {{from}} – {{to}}",
@@ -101,22 +101,23 @@
       "noCompare": "Sin comparación: no hay categorías antes del periodo.",
       "empty": "Los gastos de {{period}} no están repartidos por categorías.",
       "track": "Gastos obligatorios, préstamos, opcionales y sin repartir",
-      "meta_one": "{{total}}; lo normal es la mediana de {{count}} mes antes del periodo",
-      "meta_many": "{{total}}; lo normal es la mediana de {{count}} meses antes del periodo",
-      "meta_other": "{{total}}; lo normal es la mediana de {{count}} meses antes del periodo",
-      "noRate": "Una línea no tiene tipo de cambio: su importe y las proporciones no se cuentan."
+      "meta_one": "{{total}}; lo habitual: como en el mes anterior",
+      "meta_many": "{{total}}; lo habitual: como en los {{count}} meses anteriores",
+      "meta_other": "{{total}}; lo habitual: como en los {{count}} meses anteriores",
+      "noRate": "Una línea no tiene tipo de cambio: su importe y las proporciones no se cuentan.",
+      "usualHint": "Lo habitual es la mediana: la mitad de esos meses fue más alta y la otra mitad, más baja."
     },
     "category": {
       "summary": "{{name}}: {{amount}} en {{period}}.",
       "summaryPerMonth": "{{name}}: {{amount}} en {{period}} ({{perMonth}} al mes).",
-      "usual_one": "Normalmente {{usual}}: la mediana de {{count}} mes antes del periodo.",
-      "usual_many": "Normalmente {{usual}}: la mediana de {{count}} meses antes del periodo.",
-      "usual_other": "Normalmente {{usual}}: la mediana de {{count}} meses antes del periodo.",
+      "usual_one": "Normalmente {{usual}} (en el mes anterior).",
+      "usual_many": "Normalmente {{usual}} (en los {{count}} meses anteriores).",
+      "usual_other": "Normalmente {{usual}} (en los {{count}} meses anteriores).",
       "top": "El máximo fue en {{month}}: {{amount}}.",
       "from": "De dónde vino {{month}}",
-      "edit": "Cambiar el reparto de {{month}}",
+      "edit": "Cambiar las categorías de {{month}}",
       "chart": "{{name}} por mes",
-      "otherSource": "otra fuente"
+      "otherSource": "otro origen"
     },
     "income": {
       "title": "De dónde vino",
@@ -130,13 +131,17 @@
       "track": "Ingresos activos y pasivos"
     },
     "categories": {
-      "lead": "Reparte los ingresos y gastos de cada cuenta por categorías.",
-      "unknown": "{{month}}: una línea no tiene tipo de cambio, así que no se puede calcular lo que queda por repartir."
+      "lead": "Reparte tus ingresos y gastos por categorías.",
+      "unknown": "{{month}}: una línea no tiene tipo de cambio, así que no se puede calcular lo que queda por repartir.",
+      "left": "{{month}}: quedan por repartir {{expense}} de gastos y {{income}} de ingresos.",
+      "leftExpense": "{{month}}: quedan por repartir {{expense}} de gastos.",
+      "leftIncome": "{{month}}: quedan por repartir {{income}} de ingresos.",
+      "done": "{{month}}: todo está repartido."
     },
     "flow": {
       "title": "Adónde fueron los ingresos",
-      "findingOverspent": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero.",
-      "findingOverspentPaid": "Has gastado {{amount}} más de lo que has ganado: la diferencia se ha deducido de tu dinero. Aun así, las cuotas de los préstamos redujeron la deuda en {{paidDown}}.",
+      "findingOverspent": "Has gastado {{amount}} más de lo que has ganado: la diferencia ha salido de tu dinero.",
+      "findingOverspentPaid": "Has gastado {{amount}} más de lo que has ganado: la diferencia ha salido de tu dinero. Aun así, las cuotas de préstamos redujeron la deuda en {{paidDown}}.",
       "node": {
         "stayed": "Quedó en las cuentas",
         "paidDown": "Deuda amortizada",
@@ -147,16 +152,23 @@
         "notSplit": "Sin repartir por categorías"
       },
       "newLoans": "Préstamos contratados en este periodo: {{names}}.",
-      "noRate": "Algunas cantidades no tienen tipo de cambio, por lo que no se muestra el gráfico.",
+      "noRate": "Algunos importes no tienen tipo de cambio, por lo que no se muestra el gráfico.",
       "negativeIncome": "Algunos ingresos de este periodo son negativos, por lo que no se muestra el gráfico.",
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
-      "linesExceedFix": "Corregir el reparto de {{month}}",
-      "empty": "No se recibió nada durante {{period}}."
+      "linesExceedFix": "Corregir las categorías de {{month}}",
+      "empty": "No se recibió nada durante {{period}}.",
+      "keptMoved": "«Conservado» es {{amount}} mayor en el gráfico: ese dinero salió de tus cuentas o inversiones y sigue siendo tuyo.",
+      "who": "De quién son los ingresos",
+      "finding": "De {{income}} de ingresos has conservado {{saved}} y has gastado {{spent}}.",
+      "why": "¿Por qué no {{net}}?",
+      "whyText": "Los ingresos menos los gastos dan {{net}}. Las cuotas de préstamos cuentan enteras como gastos, pero {{paidDown}} de ellas han reducido tu deuda: ese dinero sigue siendo tuyo, así que está conservado, no gastado.",
+      "keptTotal": "Conservado",
+      "spentTotal": "Gastado"
     }
   },
   "capitalChange": {
-    "title": "¿Qué ha cambiado nuestro patrimonio neto?",
-    "meta": "{{period}}: {{change}}",
+    "title": "Qué ha cambiado nuestro patrimonio neto",
+    "meta": "{{change}} en {{period}}",
     "label": "Patrimonio neto de principio a fin, por causa",
     "start": "Patrimonio neto en {{date}}",
     "end": "Patrimonio neto en {{date}}",
@@ -181,49 +193,50 @@
       "upProperty": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es la revalorización inmobiliaria: {{amount}}.",
       "upUnexplained": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es un cambio que los registros no explican: {{amount}}.",
       "upAccounts": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es el cambio en tus cuentas: {{amount}}.",
-      "flat": "En {{period}}, el patrimonio neto apenas ha variado: {{change}}. Tu parte {{added}}, mercados y tipos de cambio {{markets}}.",
-      "added": "{{amount}} lo habéis añadido vosotros mismos.",
-      "tookOut": "Has retirado {{amount}}: los gastos superaron los ingresos.",
-      "flatBalances": "En {{period}}, el patrimonio neto apenas varió: {{change}}."
+      "flat": "En {{period}}, el patrimonio neto apenas ha variado: {{change}}. Tú has ahorrado {{added}}; precios y tipos de cambio, {{markets}}.",
+      "added": "Tú has ahorrado {{amount}}.",
+      "tookOut": "Has gastado {{amount}} de más: los gastos superaron los ingresos.",
+      "flatBalances": "En {{period}}, el patrimonio neto apenas varió: {{change}}.",
+      "addedPaid": "Contando la deuda amortizada, tú has ahorrado {{amount}}."
     },
-    "yardstick_one": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses.",
-    "yardstick_many": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses.",
-    "yardstick_other": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses.",
-    "yardstickLargest_one": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses; este es el más importante.",
-    "yardstickLargest_many": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses; este es el más importante.",
-    "yardstickLargest_other": "Los mercados y los tipos de cambio entraron en terreno negativo en {{count}} de {{total}} meses; este es el más importante.",
+    "yardstick_one": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses.",
+    "yardstick_many": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses.",
+    "yardstick_other": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses.",
+    "yardstickLargest_one": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses, y en este más que en ningún otro.",
+    "yardstickLargest_many": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses, y en este más que en ningún otro.",
+    "yardstickLargest_other": "Los precios y los tipos de cambio redujeron el patrimonio neto en {{count}} de {{total}} meses, y en este más que en ningún otro.",
     "groups": {
-      "added": "Has añadido",
-      "tookOut": "Has retirado",
+      "added": "Has ahorrado tú",
+      "tookOut": "Has gastado de más",
       "accounts": "Cuentas y deudas",
-      "markets": "Mercados y tipos de cambio"
+      "markets": "Precios y tipos de cambio"
     },
     "rows": {
-      "saved": "Ahorros procedentes de los ingresos",
+      "saved": "Ahorrado de los ingresos",
       "savedSub": "ingresos menos gastos",
-      "overspent": "Gastos superiores a los ingresos",
+      "overspent": "Gastado por encima de los ingresos",
       "debtPaid": "Deuda amortizada",
-      "debtPaidSub": "capital del préstamo programado",
-      "earlyHint": "más {{amount}} al principio, de las cuentas: véase más abajo",
-      "earlyInterest": "Interés en las amortizaciones anticipadas",
+      "debtPaidSub": "cuotas programadas, sin intereses",
+      "earlyHint": "más {{amount}} de amortización anticipada, desde las cuentas: ver abajo",
+      "earlyInterest": "Intereses de las amortizaciones anticipadas",
       "investments": "Inversiones",
       "investmentsSub": "precios, dividendos",
       "fx": "Tipos de cambio",
       "fxSub": "{{currency}} {{from}} → {{to}}",
-      "property": "Revalorización de los bienes inmuebles",
+      "property": "Revalorización de inmuebles",
       "moves": "Movimientos dentro del patrimonio neto",
       "movesSub": "compras, nuevos préstamos, amortizaciones anticipadas: el patrimonio neto no varía",
       "unexplained": "Sin explicar",
       "accounts": "Variación en las cuentas",
-      "fxSubPer": "una {{base}}: {{from}} → {{to}} {{currency}}"
+      "fxSubPer": "un {{base}}: {{from}} → {{to}} {{currency}}"
     },
     "unexplained": {
-      "count_one": "Cuenta {{count}}",
+      "count_one": "{{count}} cuenta",
       "count_many": "{{count}} cuentas",
       "count_other": "{{count}} cuentas",
       "candidates": "Estas cuentas pueden explicarlo; sus variaciones no cuadran con la fila.",
-      "no_transfer": "Depósitos y retiradas no introducidos",
-      "no_record": "modificado sin ingresos ni gastos registrados",
+      "no_transfer": "aportaciones y retiradas sin introducir",
+      "no_record": "cambió sin ingresos ni gastos registrados",
       "rounding": "La diferencia se debe al redondeo y a los tipos de cambio de los distintos días: los ingresos y los gastos se convierten al tipo de cambio del primer día."
     },
     "moves": {
@@ -233,27 +246,34 @@
       "early": "Amortización anticipada: {{name}}",
       "accounts": "Desde o hacia tus cuentas"
     },
-    "investmentsNote": "Una cuenta de inversión sin sus ingresos y retiradas se contabiliza en «Sin explicar».",
+    "investmentsNote": "Una cuenta de inversión sin sus aportaciones y retiradas cuenta en «Sin explicar».",
     "gap": {
       "no_previous": "{{month}} es el primer mes del historial: la explicación comienza con el siguiente.",
       "no_balance": "{{month}} aún no se puede explicar: falta un saldo.",
       "no_rate": "{{month}} aún no se puede explicar: falta un tipo de cambio."
     },
+    "balancesHint": "Los resultados de ahorro e inversión se muestran una vez que se registran los ingresos y los gastos.",
     "history": {
+      "label": "Patrimonio neto frente a lo que has ahorrado tú, de {{from}} a {{to}}",
       "since": "acumulado desde {{date}}",
-      "label": "Patrimonio neto frente a lo que has añadido, {{from}} a {{to}}",
       "month": "Mes",
       "netWorth": "Patrimonio neto",
-      "added": "Has añadido",
-      "largest": "Diferencia más notable: {{amount}}, {{month}}",
-      "columnGap": "{{month}}: no se puede dividir",
+      "added": "Has ahorrado tú",
+      "largest": "mayor diferencia: {{amount}}, {{month}}",
+      "columnGap": "{{month}}: no se puede desglosar",
       "grew": "El patrimonio neto varió en",
       "alone": "Solo {{month}}",
-      "show": "Mostrar {{month}} en el puente",
+      "show": "Mostrar {{month}} arriba",
       "previous": "Mes anterior",
-      "next": "El mes que viene"
+      "next": "Mes siguiente",
+      "marketsRest": "Precios, tipos de cambio y sin explicar",
+      "figures": "{{month}}. Patrimonio neto: {{netWorth}}. Has ahorrado tú: {{added}}. {{rest}}: {{difference}}",
+      "title": "Quién ha sumado: tú o los precios",
+      "ownChart": "Tú: lo ahorrado y la deuda amortizada",
+      "pricesChart": "Precios y tipos de cambio",
+      "note": "El gráfico de abajo está ampliado, por eso sus subidas y bajadas parecen mayores de lo que son. Incluye también las revalorizaciones de inmuebles y lo que los registros no explican.",
+      "balancesOnly": "Lo que has sumado tú se verá cuando registres ingresos y gastos."
     },
-    "balancesHint": "Los resultados de ahorro e inversión se muestran una vez que se registran los ingresos y los gastos.",
     "milestones": {
       "title": "Hitos",
       "item": "{{month}}: {{text}}",

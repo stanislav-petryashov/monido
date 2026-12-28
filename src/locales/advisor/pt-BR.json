@@ -6,8 +6,9 @@
       "connect": {
         "unavailable": {
           "app_url": "O servidor precisa estar acessível em um endereço https, e APP_URL não é um deles.",
-          "fallback": "O conector do Claude está desativado enquanto o login pelo Telegram não tiver um gerente vinculado: vincule um ou mude para a senha da família."
+          "fallback": "O conector do Claude está desativado enquanto o login pelo Telegram não tiver um administrador vinculado: vincule um ou mude para a senha da família."
         },
+        "signInOff": "Para conectar o Claude, é preciso ter login por senha ou pelo Telegram. O login está desativado agora.",
         "stepsLabel": "Passos para conectar o Claude",
         "copyAddress": "Copiar endereço",
         "connected": "Conectados agora",
@@ -18,6 +19,7 @@
         "disconnectText": "O Claude perde o acesso em seu nome. Você pode conectar de novo a qualquer momento.",
         "disconnectConfirm": "Desconectar",
         "disconnectFailed": "Não foi possível desconectar",
+        "lost": "Se o Claude disser que perdeu o acesso, conecte de novo: Customize, Connectors e depois reconectar. Se não der certo, exclua o conector e adicione-o de novo com o endereço acima.",
         "check": "Verificar status",
         "checkFailed": "Não foi possível verificar a conexão",
         "checkFailedHint": "O servidor não está respondendo. O status anterior pode estar desatualizado. Verifique sua conexão e tente de novo.",
@@ -52,6 +54,7 @@
         "teamHelp": "No Team e no Enterprise, o dono do workspace adiciona o conector primeiro. Depois, cada membro concede o acesso separadamente.",
         "helpLink": "Guia de conexão do Claude",
         "successFamily": "O Claude está conectado para a família",
+        "successFamilyHint": "O Claude registra dados em nome da família: extratos, empréstimos e despesas. Ative o Monido nos conectores do seu chat e faça sua primeira pergunta.",
         "grantedFamily_one": "Conectado para a família, {{count}} app, última aprovação {{date}}",
         "grantedFamily_many": "Conectado para a família, {{count}} apps, última aprovação {{date}}",
         "grantedFamily_other": "Conectado para a família, {{count}} apps, última aprovação {{date}}",
@@ -79,6 +82,7 @@
         "cannotTitle": "O que ele não pode fazer",
         "cannot": {
           "1": "Movimentar dinheiro ou ver suas contas bancárias.",
+          "2": "Alterar qualquer coisa além do que você confirmar: extratos, novos empréstimos, despesas por categoria e o fechamento de um mês.",
           "3": "Fazer mais do que seus direitos permitem."
         },
         "rulesTitle": "As regras que ele segue",
@@ -100,15 +104,23 @@
         "unnamed": "App sem nome",
         "sendsTo": "Envia a resposta para",
         "check": "Continue só se você acabou de iniciar isto no Claude. Qualquer app pode escolher qualquer nome.",
+        "grants": "O Claude vai ler os números da família e, se você puder editar dados, salvar o que você confirmar como {{member}}: extratos, novos empréstimos, despesas por categoria e o fechamento de um mês. Você pode desconectar em Configurações → Conectar o Claude.",
         "allow": "Permitir",
         "deny": "Negar",
+        "back": "Abrir Conectar o Claude",
         "failed": "Não foi possível enviar sua resposta",
-        "titleFamily": "Permitir que o Claude aja como a família?"
+        "titleFamily": "Permitir que o Claude aja como a família?",
+        "grantsFamily": "O Claude vai ler os números da família e registrar dados em nome da família: extratos, empréstimos, despesas e o fechamento de um mês. Você pode desconectar em Configurações → Conectar o Claude."
       },
       "manual": {
+        "heading": "Perguntar ao Claude sobre o dinheiro da família",
+        "text": "O Claude é um assistente de IA. Confira a pergunta pronta, copie e cole no seu chat com o Claude. O Monido em si não envia nada. A pergunta traz os valores reais, mesmo quando eles estão ocultos na tela.",
         "preview": "Ver prévia da pergunta"
       },
-      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo."
+      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo.",
+      "inSettings": {
+        "text": "O Claude pode ler os números da família por conta própria e responder no seu chat. A conexão fica em <settings>Configurações → Conectar o Claude</settings>."
+      }
     }
   }
 }

@@ -8,6 +8,7 @@
           "app_url": "服务器必须可通过 https 地址访问，而 APP_URL 不是这样的地址。",
           "fallback": "Telegram 登录尚未关联有管理权限的成员，Claude 的连接器已关闭：请关联一位，或改用家庭密码。"
         },
+        "signInOff": "连接 Claude 需要通过密码或 Telegram 登录。目前登录已关闭。",
         "stepsLabel": "连接 Claude 的步骤",
         "copyAddress": "复制地址",
         "connected": "当前已连接",
@@ -18,6 +19,7 @@
         "disconnectText": "Claude 将失去代表你的访问权限。你可以随时重新连接。",
         "disconnectConfirm": "断开",
         "disconnectFailed": "无法断开",
+        "lost": "如果 Claude 提示失去了访问权限，请重新连接：依次打开“自定义”和“连接器”，然后重新连接。如果不行，请删除连接器，再用上方的地址重新添加。",
         "check": "检查状态",
         "checkFailed": "无法检查连接",
         "checkFailedHint": "服务器没有响应。之前的状态可能已过时。请检查你的网络后重试。",
@@ -52,6 +54,7 @@
         "teamHelp": "对于 Team 和 Enterprise，由工作区所有者先添加连接器。然后每位成员分别授予访问权限。",
         "helpLink": "Claude 连接指南",
         "successFamily": "Claude 已为家庭连接",
+        "successFamilyHint": "Claude 以家庭身份录入数据：账单、贷款和支出。在聊天的连接器中启用 Monido，然后提出你的第一个问题。",
         "grantedFamily_other": "已为家庭连接，{{count}}个应用，最近批准于{{date}}",
         "anotherApp": "连接其他应用",
         "confirmFamilyHint": "在 Monido 窗口中，核对返回地址，然后允许访问。如果要求登录，请输入家庭密码。",
@@ -77,6 +80,7 @@
         "cannotTitle": "它不能做什么",
         "cannot": {
           "1": "转移资金或查看你的银行账户。",
+          "2": "更改你确认内容以外的任何数据。你可以确认的有：账单、新贷款、按分类的支出和结算月份。",
           "3": "超出你的权限行事。"
         },
         "rulesTitle": "它遵循的规则",
@@ -98,15 +102,23 @@
         "unnamed": "未命名应用",
         "sendsTo": "将答复发送到",
         "check": "仅当你刚刚在 Claude 中发起此操作时才继续。任何应用都可以使用任意名称。",
+        "grants": "Claude 将读取家庭的数据，并在你有权编辑数据时，以{{member}}的身份保存你确认的内容：账单、新贷款、按分类的支出和结算月份。你可以在“设置 → 连接 Claude”中断开连接。",
         "allow": "允许",
         "deny": "拒绝",
+        "back": "打开“连接 Claude”",
         "failed": "无法发送你的答复",
-        "titleFamily": "允许 Claude 以家庭身份操作？"
+        "titleFamily": "允许 Claude 以家庭身份操作？",
+        "grantsFamily": "Claude 将读取家庭的数据，并以家庭身份录入数据：账单、贷款、支出和结算月份。你可以在“设置 → 连接 Claude”中断开连接。"
       },
       "manual": {
+        "heading": "向 Claude 询问家庭的财务",
+        "text": "Claude 是一个 AI 助手。看一下准备好的问题，复制后粘贴到你与 Claude 的聊天中。Monido 本身不会发送任何内容。问题中包含真实金额，即使它们在屏幕上被隐藏。",
         "preview": "预览问题"
       },
-      "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。"
+      "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。",
+      "inSettings": {
+        "text": "Claude 可以自己读取家庭的数据，并在你的聊天中回答。连接入口在<settings>设置 → 连接 Claude</settings>。"
+      }
     }
   }
 }

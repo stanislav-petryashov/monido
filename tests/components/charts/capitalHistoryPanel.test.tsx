@@ -139,7 +139,7 @@ it('offers net worth in today\'s money as a fourth series, off at first, dashed 
 it('says why there is no line in today\'s money: no inflation, or the dashboard in another currency', () => {
   const { unmount } = renderWithSnapshot(<Example real={{ unavailable: 'no-inflation' }} />)
   expect(screen.getByRole('button', { name: 'In today’s money' })).toBeDisabled()
-  expect(screen.getByText(/Set the yearly inflation in Settings → Parameters/)).toBeInTheDocument()
+  expect(screen.getByText(/Set the yearly inflation in Settings → General/)).toBeInTheDocument()
   unmount()
   renderWithSnapshot(<Example real={{ unavailable: 'other-currency', currency: 'RUB' }} />)
   expect(screen.getByText('Shown when the dashboard is in RUB, the inflation’s currency.')).toBeInTheDocument()

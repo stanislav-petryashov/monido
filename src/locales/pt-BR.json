@@ -20,6 +20,7 @@
     "noData": "Sem dados",
     "currency": "Moeda",
     "showIn": "Mostrar em:",
+    "familyCurrencyHint": "a moeda principal da família",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Falha ao carregar",
     "reloadPage": "Recarregar a página",
@@ -39,9 +40,10 @@
       "text": "As alterações não salvas podem se perder quando você sair.",
       "discard": "Descartar alterações"
     },
-    "overQuarter": "no trimestre",
+    "overQuarter": "em 3 meses",
     "overAll": "desde {{month}}",
-    "showFewer": "Mostrar menos"
+    "showFewer": "Mostrar menos",
+    "slow": "Isto está demorando mais que o normal. Verifique a conexão com a internet ou tente de novo."
   },
   "auth": {
     "serverDown": "O servidor está indisponível. Atualize a página mais tarde.",
@@ -155,8 +157,11 @@
     "closeMenu": "Fechar o menu",
     "places": "Seções",
     "logout": "Sair",
+    "logoutFailed": "Não foi possível sair: o servidor não respondeu. Você ainda está conectado; tente novamente",
     "noData": "Ainda sem dados",
     "dataFor": "<lead>Dados de </lead><month/>",
+    "dataForOpen": "Dados de {{month}}. <close>Ainda falta fechar {{open}}</close>",
+    "dataForOpenRange": "Dados de {{month}}. <close>Ainda falta fechar {{open}}</close>",
     "ratesLoading": "Câmbio…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "A fazer",
@@ -178,8 +183,7 @@
       "askManager": "Para ter mais direitos, peça a um membro da família que gerencia usuários."
     },
     "more": "Mais",
-    "bottomBar": "Seções principais",
-    "logoutFailed": "Não foi possível sair: o servidor não respondeu. Você ainda está conectado; tente novamente"
+    "bottomBar": "Seções principais"
   },
   "theme": {
     "label": "Tema",
@@ -268,7 +272,25 @@
       "11": "nov",
       "12": "dez"
     },
-    "dayOfYear": "{{day}} de {{month}} de {{year}}"
+    "dayOfYear": "{{day}} de {{month}} de {{year}}",
+    "monthTo": {
+      "1": "janeiro",
+      "2": "fevereiro",
+      "3": "março",
+      "4": "abril",
+      "5": "maio",
+      "6": "junho",
+      "7": "julho",
+      "8": "agosto",
+      "9": "setembro",
+      "10": "outubro",
+      "11": "novembro",
+      "12": "dezembro"
+    },
+    "byMonth": "até {{monthTo}} de {{year}}",
+    "fromMonth": "a partir de {{monthOf}} de {{year}}",
+    "untilMonth": "até {{monthOf}} de {{year}}",
+    "inMonthYear": "{{inMonth}} de {{year}}"
   },
   "units": {
     "months_one": "{{value}} mês",
@@ -311,7 +333,7 @@
     "assets": {
       "title": "Ativos",
       "meaning": "O valor de tudo o que a família possui.",
-      "formula": "Saldos de todas as contas no fim do mês + a avaliação mais recente dos imóveis, convertidos à taxa dessa data."
+      "formula": "Saldos de todas as contas no fim do mês + o valor mais recente dos imóveis, convertidos à taxa dessa data."
     },
     "liabilities": {
       "title": "Empréstimos",
@@ -478,21 +500,21 @@
     "empty_data_cashflow": "Sem dados de receitas e despesas",
     "missing_balance": "Sem saldo para “{{name}}” ({{member}}) em {{month}}",
     "missing_cashflow": "Sem receitas e despesas para “{{name}}” ({{member}}) em {{month}}",
-    "open_month_rows": "Linhas de um mês que não está fechado não são contadas: {{list}}. Feche o mês no assistente de fechamento do mês",
-    "open_month_rows_more": "Linhas de um mês que não está fechado não são contadas: {{list}} e outras. Feche o mês no assistente de fechamento do mês",
+    "open_month_rows": "Linhas de um mês que não está fechado não são contadas: {{list}}. Feche o mês em “Fechar o mês”",
+    "open_month_rows_more": "Linhas de um mês que não está fechado não são contadas: {{list}} e outras. Feche o mês em “Fechar o mês”",
     "open_month_entry": "{{month, month}}: {{names}}",
     "short_history": "Menos de 12 meses de histórico: o crescimento real do patrimônio líquido no ano não é calculado",
-    "lines_exceed_total": "As linhas por categoria em {{month, month}} passam do total ({{lines, amount}} de {{total, amount}}): o detalhamento mostra mais que o total",
-    "lines_exceed_total_active": "As linhas por categoria de “{{name}}” em {{month, month}} passam da receita ativa dela ({{lines, amount}} de {{total, amount}}): o detalhamento mostra mais que a receita",
-    "lines_exceed_total_passive": "As linhas por categoria de “{{name}}” em {{month, month}} passam da renda passiva dela ({{lines, amount}} de {{total, amount}}): o detalhamento mostra mais que a receita",
-    "lines_exceed_total_expense": "As linhas por categoria de “{{name}}” em {{month, month}} passam das despesas dela ({{lines, amount}} de {{total, amount}}): o detalhamento mostra mais que as despesas",
-    "lines_exceed_total_sources": "As despesas por categoria de outras origens em {{month, month}} passam das despesas não alocadas ({{lines, amount}} de {{total, amount}}): verifique se há despesas contadas duas vezes",
+    "lines_exceed_total": "As linhas por categoria em {{month, month}} passam do total ({{lines, amount}} de {{total, amount}}): as categorias mostram mais que o total",
+    "lines_exceed_total_active": "As linhas por categoria de “{{name}}” em {{month, month}} passam da receita ativa dela ({{lines, amount}} de {{total, amount}}): as categorias mostram mais que a receita",
+    "lines_exceed_total_passive": "As linhas por categoria de “{{name}}” em {{month, month}} passam da renda passiva dela ({{lines, amount}} de {{total, amount}}): as categorias mostram mais que a receita",
+    "lines_exceed_total_expense": "As linhas por categoria de “{{name}}” em {{month, month}} passam das despesas dela ({{lines, amount}} de {{total, amount}}): as categorias mostram mais que as despesas",
+    "lines_exceed_total_sources": "As despesas por categoria de outras origens em {{month, month}} passam das despesas que falta dividir ({{lines, amount}} de {{total, amount}}): verifique se há despesas contadas duas vezes",
     "orphan_lines": "{{month, month}}: {{count}} linhas por categoria pertencem a uma conta sem receitas e despesas neste mês; elas não são contadas",
     "fx_unknown_currency": "Sem taxa de câmbio para {{currency}}: “{{name}}” fica fora dos totais",
     "fx_unknown_currency_loan_payments": "Sem taxa de câmbio para {{currency}}: as parcelas de empréstimos ficam fora das despesas por categoria",
+    "fx_unknown_currency_inflation": "Não há taxa de câmbio para {{currency}}: o crescimento real em relação à inflação não pode ser calculado",
     "fx_fallback": "Sem taxa de {{currency}} para {{date}}; foi usada a taxa de {{used}}",
-    "loan_balance_differs": "“{{name}}”: o banco mostra {{bank, amount}} {{currency}} restantes em {{date}}, o cronograma {{scheduled, amount}} {{currency}}; uma diferença de {{diff, amount}}, acima da tolerância de {{tolerance, amount}}. Pode estar faltando uma amortização antecipada ou um recálculo do banco",
-    "fx_unknown_currency_inflation": "Não há taxa de câmbio para {{currency}}: o crescimento real em relação à inflação não pode ser calculado"
+    "loan_balance_differs": "“{{name}}”: o banco mostra {{bank, amount}} {{currency}} restantes em {{date}}, o cronograma {{scheduled, amount}} {{currency}}; uma diferença de {{diff, amount}}, acima da tolerância de {{tolerance, amount}}. Pode estar faltando uma amortização antecipada ou um recálculo do banco"
   },
   "monthClose": {
     "problem": {
@@ -522,6 +544,9 @@
     "problemAccountMember": "“{{name}}” ({{member}}): {{problem}}"
   },
   "errors": {
+    "catch_up_incomplete": "Alguns meses na tabela ainda têm saldos em branco: preencha todas as células e depois feche os meses.",
+    "catch_up_unavailable": "Os meses a colocar em dia mudaram: atualize a página.",
+    "invalid_catch_up": "Os saldos enviados não correspondem à tabela de meses em atraso: atualize a página e tente novamente.",
     "http": "A solicitação falhou (HTTP {{status}})",
     "unauthorized": "Sessão não iniciada",
     "unsupported_media_type": "Esperado application/json",
@@ -561,6 +586,8 @@
     "bot_not_configured": "O bot do Telegram ainda não está pronto. Tente de novo em um minuto",
     "demo_expired": "Sua sessão de demonstração terminou",
     "demo_full": "O banco de dados da demonstração está cheio. Comece de novo para redefini-lo",
+    "demo_account_limit": "Você pode adicionar até 10 contas na demonstração. Recomece para tentar novamente com uma nova família",
+    "demo_too_many_requests": "Muitas solicitações de uma vez. Aguarde um momento e tente novamente",
     "demo_restart_cooldown": "Você acabou de abrir a demo de novo. Tente de novo em alguns segundos",
     "cross_origin": "Gravações de outra origem são proibidas",
     "host_not_allowed": "Este endereço não é permitido sem login. Abra o app em localhost ou no endereço IP dele, ou defina APP_URL com este endereço e reinicie",
@@ -574,6 +601,10 @@
     "unknown_goal": "A meta não foi encontrada",
     "user_exists": "Este membro já tem uma conta de usuário",
     "user_not_found": "Esta conta de usuário não existe mais",
+    "oidc_unavailable": "O login por meio do provedor de identidade não está configurado: verifique as variáveis OIDC_* e APP_URL",
+    "oidc_wrong_host": "Acesse o Monido em {{appUrl}} para fazer login por meio do provedor de identidade",
+    "invite_invalid": "Este convite já foi usado, expirou ou foi substituído. Solicite um novo",
+    "identity_not_found": "Este membro não tem nenhuma conta de provedor vinculada",
     "last_manager": "Pelo menos uma conta que pode entrar precisa manter o direito de gerenciar",
     "expected_object": "Esperado um objeto",
     "no_valid_columns": "Nenhuma coluna válida",
@@ -608,9 +639,11 @@
     "invalid_name": "O nome precisa ter de 1 a 60 caracteres, sem caracteres de controle ou de formatação",
     "invalid_kind": "O tipo precisa ser obrigatório ou opcional",
     "invalid_items": "Esperada uma lista de no máximo 100 itens",
-    "loan_payments_by_wizard": "As parcelas de empréstimos são informadas quando um mês é fechado no assistente de fechamento do mês, não editadas aqui",
+    "loan_payments_by_wizard": "As parcelas de empréstimos são informadas em “Fechar o mês”, não editadas aqui",
     "early_payment_after_payoff": "O empréstimo seria quitado antes de uma amortização antecipada: esse pagamento não teria mais nada a reduzir",
-    "closed_month_row": "Este lançamento faz parte de um mês fechado. Corrija o valor na tela Contas ou reabra o mês no assistente de fechamento do mês",
+    "early_payment_over_balance": "O pagamento é maior do que o empréstimo deve na data dele ({{max, amount}})",
+    "principal_credit_over_amount": "O principal abatido não pode ser maior que o próprio pagamento",
+    "closed_month_row": "Este lançamento faz parte de um mês fechado. Corrija o valor na tela Contas ou reabra o mês em “Fechar o mês”",
     "month_conflict": "O mês já está fechado ou já tem lançamentos. Atualize a página",
     "invalid_month": "Mês inválido",
     "month_out_of_order": "Este mês ainda não pode ser preenchido: os meses são fechados em ordem. Atualize a página",
@@ -619,7 +652,7 @@
     "invalid_draft": "{{detail}}",
     "month_has_problems": "O mês não pode ser fechado: {{problems, problems}}",
     "reopen_not_last": "Só o último mês fechado pode ser reaberto. Atualize a página",
-    "reopen_before_wizard": "Este mês foi informado antes do assistente de fechamento do mês: edite os valores dele na tela Contas",
+    "reopen_before_wizard": "Este mês foi informado antes de os meses passarem a ser fechados no app: edite os valores dele na tela Contas",
     "reopen_imported": "Meses importados não são reabertos um a um: remova o histórico importado em Configurações → Dados",
     "history_has_problems": "A planilha tem problemas: verifique-a de novo",
     "no_imported_history": "Não há histórico importado para remover",
@@ -635,9 +668,11 @@
     "advisor": {
       "request_expired": "Esta solicitação de conexão expirou ou já foi respondida. Comece a conectar de novo no Claude",
       "request_elsewhere": "Esta conexão foi iniciada em outro navegador. Comece a conectar de novo no Claude, neste navegador",
+      "connector_unavailable": "O Claude ainda não consegue se conectar a este servidor: Configurações → Conectar o Claude mostra o que falta",
       "invalid_request": "A solicitação de conexão do Claude está incompleta. Comece a conectar de novo no Claude",
       "unknown_client": "Este servidor não conhece o app que pede para se conectar. Comece a conectar de novo no Claude",
       "invalid_redirect_uri": "O app que pede para se conectar quer a resposta enviada para um endereço que ele não registrou. Nada foi enviado",
+      "draft_not_found": "A prévia não foi encontrada: ela expirou ou já foi salva. Prepare a prévia de novo",
       "draft_stale": "Os números da família mudaram desde a prévia. Prepare a prévia de novo",
       "month_conflict": "Um mês não pode ser fechado duas vezes: ele foi fechado enquanto isso. Leia o rascunho de novo",
       "unknown_account": "A conta não está no rascunho do mês. Confira o nome e o titular dela ou adicione-a como uma conta nova",
@@ -680,27 +715,16 @@
     "backup_media_type": "Esperado um arquivo de backup (application/octet-stream)",
     "confirm_required": "Confirme a exclusão de todos os dados",
     "availability_reconcile": "Limpe as confirmações de disponibilidade das contas antes de mudar a moeda ou excluir esta conta ou referência.",
-    "last_valuation": "Esta é a última avaliação do imóvel: exclua o imóvel em vez disso.",
+    "last_valuation": "Este é o último registro de valor do imóvel: exclua o imóvel em vez disso.",
+    "account_by_route": "Uma conta é renomeada na tela Contas, que também move os saldos, as receitas e despesas e as linhas dela: renomeie-a de volta lá",
     "loan_by_route": "Um empréstimo é renomeado e excluído na tela Empréstimos, que também move as parcelas dele, não aqui",
-    "property_by_route": "Um imóvel é renomeado na tela Imóveis, que também move todas as avaliações e os empréstimos dele, não aqui",
+    "property_by_route": "Um imóvel é renomeado na tela Imóveis, que também move todos os registros de valor e os empréstimos dele, não aqui",
+    "property_exists": "Já existe um imóvel com este nome: escolha outro nome",
+    "reserved_name": "Este nome está reservado: escolha outro",
+    "backup_in_progress": "Uma cópia do banco de dados já está sendo baixada. Aguarde até que o processo seja concluído",
     "property_mismatch": "Um imóvel com este nome já tem outros dados de compra ou outro titular. Escolha outro nome ou atualize a página",
     "flows_not_tracked": "Receitas e despesas não são acompanhadas: o mês fecha só com saldos. Ative o acompanhamento em Configurações → Geral",
     "account_transfers_by_route": "Aportes e resgates são informados ao fechar um mês ou no mês da conta, não editados aqui",
-    "demo_account_limit": "Você pode adicionar até 10 contas na demonstração. Recomece para tentar novamente com uma nova família",
-    "demo_too_many_requests": "Muitas solicitações de uma vez. Aguarde um momento e tente novamente",
-    "early_payment_over_balance": "O pagamento é superior ao valor devido do empréstimo na data {{max, amount}}",
-    "principal_credit_over_amount": "O principal quitado não pode ser superior ao próprio valor da parcela",
-    "account_by_route": "A renomeação de uma conta é feita na tela “Contas”, o que transfere seus saldos, movimentos e linhas: renomeie-a novamente nessa tela",
-    "property_exists": "Já existe uma propriedade com esse nome: escolha outro nome",
-    "reserved_name": "Este nome está reservado: escolha outro",
-    "backup_in_progress": "Uma cópia do banco de dados já está sendo baixada. Aguarde até que o processo seja concluído",
-    "catch_up_unavailable": "Os meses a colocar em dia mudaram: atualize a página.",
-    "invalid_catch_up": "Os saldos enviados não correspondem à tabela de meses em atraso: atualize a página e tente novamente.",
-    "catch_up_incomplete": "Alguns meses na tabela ainda têm saldos em branco: preencha todas as células e depois feche os meses.",
-    "oidc_unavailable": "O login por meio do provedor de identidade não está configurado: verifique as variáveis OIDC_* e APP_URL",
-    "oidc_wrong_host": "Acesse o Monido em {{appUrl}} para fazer login por meio do provedor de identidade",
-    "invite_invalid": "Este convite já foi usado, expirou ou foi substituído. Solicite um novo",
-    "identity_not_found": "Este membro não tem nenhuma conta de provedor vinculada",
     "oidc_failed": "O provedor de identidade recusou a solicitação. Verifique as configurações no provedor e tente novamente"
   },
   "routes": {
@@ -708,7 +732,7 @@
     "close": "Fechar o mês",
     "accounts": "Contas",
     "history": "Histórico de alterações",
-    "setup": "Assistente de configuração",
+    "setup": "Configuração passo a passo",
     "group": {
       "main": "Principal",
       "money": "Dinheiro",
@@ -727,23 +751,45 @@
         "family": "Toda a família",
         "familyCapital": "Patrimônio familiar",
         "personalCapital": "Patrimônio pessoal",
+        "meaning": "tudo o que você tem, menos as dívidas",
+        "assets": "Tudo o que você tem (ativos)",
         "cash": "Contas e dinheiro",
         "investments": "Investimentos",
         "debts": "Dívidas",
         "trend": "Evolução do patrimônio",
+        "growthYear": "no ano {{change}}",
+        "growthAll": "em todo o período {{change}}",
+        "growthMonths_one": "em {{count}} mês {{change}}",
+        "growthMonths_many": "em {{count}} meses {{change}}",
+        "growthMonths_other": "em {{count}} meses {{change}}",
         "3m": "3 meses",
         "6m": "6 meses",
         "12m": "Um ano",
-        "all": "Todo o período"
+        "all": "Todo o período",
+        "savedIn": "Guardado {{inMonth}}",
+        "overspentIn": "Gasto acima das receitas {{inMonth}}",
+        "savedYear": "{{amount}} em 12 meses",
+        "savings": "Economias",
+        "savingsOf": "contas, dinheiro em espécie e investimentos"
       },
       "ledger": {
         "title": "Contas e dívidas",
         "name": "Nome",
+        "balanceMonth": "Saldo, variação de {{month}}",
         "shortHistory": "Poucos dados",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Nenhuma conta",
         "noLoans": "Nenhum empréstimo",
-        "unchanged": "Sem alteração"
+        "unchanged": "Sem alteração",
+        "over": {
+          "3m": "Em 3 meses",
+          "6m": "Em 6 meses",
+          "12m": "No ano",
+          "all": "Em todo o período"
+        },
+        "nextPayment": "Próxima parcela",
+        "nextOn": "{{day}}, {{name}}",
+        "ends": "Última parcela"
       },
       "household": {
         "title": "{{month}} em família",
@@ -762,15 +808,19 @@
       "setupSkipped": "Concluir a configuração do app",
       "setupSkippedText": "Configure o idioma, a moeda, os membros e as primeiras contas.",
       "setupCta": "Abrir a configuração",
+      "firstAccounts": "Adicione suas contas para ver seu patrimônio líquido",
+      "firstAccountsCta": "Adicionar contas",
+      "importOld": "Tem uma planilha antiga? <import>Importe-a</import>",
       "importHint": "Anotava os saldos de fim de mês numa planilha? <import>Importe seu histórico</import> em vez de fechar cada mês passado à mão.",
       "family": {
-        "title": "Metas e estabilidade da família",
+        "title": "Metas e saúde financeira",
         "goals": "Metas da família",
-        "amount": "{{current}} de {{target}}"
+        "amount": "{{current}} de {{target}}",
+        "short": "Para cumprir todas as metas no prazo, faltam {{amount}} por mês."
       },
       "toMonth": "{{amount}} em relação a {{month}}",
       "savingsRate": "taxa de poupança {{rate}}",
-      "cushionOf": "de {{target}} da meta",
+      "cushionOf": "meta {{target}}",
       "netTwelve": "Sobra após as despesas (12 meses)",
       "netWorthIncomplete": "Faltam alguns saldos ou taxas de câmbio deste mês, então o patrimônio líquido dele não é mostrado.",
       "changeLane": "por mês",
@@ -815,10 +865,10 @@
         "required": "{{value}} necessário até o prazo da meta"
       },
       "beyond": {
-        "title": "Crescimento além da poupança por ano (todo o histórico)",
-        "note_one": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} mês)",
-        "note_many": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} meses)",
-        "note_other": "Crescimento do patrimônio líquido descontada a sua própria poupança ({{used}} de {{count}} meses)",
+        "title": "Crescimento além do valor poupado por ano (todo o histórico)",
+        "note_one": "Crescimento do patrimônio líquido sem contar o que você poupou ({{used}} de {{count}} mês)",
+        "note_many": "Crescimento do patrimônio líquido sem contar o que você poupou ({{used}} de {{count}} meses)",
+        "note_other": "Crescimento do patrimônio líquido sem contar o que você poupou ({{used}} de {{count}} meses)",
         "tooFew": "Precisa de {{min}} meses com saldos, receitas e despesas; até agora, {{used}}",
         "collapsed": "Não definido: em um dos meses usados, o patrimônio líquido perdeu tudo o que tinha (−100% ou pior no mês)",
         "needCashflow": "Aparece quando receitas e despesas são acompanhadas"
@@ -838,9 +888,10 @@
       "findingFx": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "findingLossOnlyFx": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "periodLabel": "Período",
+      "firstMonth": "A variação em um mês, em 3 meses e em um ano aparece aqui quando você fechar o segundo mês.",
       "period": {
         "month": "Mês",
-        "quarter": "Trimestre",
+        "quarter": "3 meses",
         "year": "Ano",
         "all": "Todo o período"
       },
@@ -892,7 +943,8 @@
       "startNoRate": "sem câmbio no início",
       "incomplete": "Alguns valores de ativos não estão disponíveis para este período.",
       "incompleteHistory": "Parte do histórico do patrimônio não está disponível.",
-      "comparisonUnavailable": "comparação indisponível"
+      "comparisonUnavailable": "comparação indisponível",
+      "compositionHidden": "Contas e imóveis que valem zero ou menos não aparecem nas barras: {{count}}. Os totais contam com eles, e eles estão na lista abaixo."
     },
     "accounts": {
       "noRate": "sem câmbio: {{count}}"
@@ -936,7 +988,7 @@
           "create": "Adicionar"
         },
         "months": {
-          "needCategories": "Adicione uma categoria primeiro: o detalhamento é informado por categoria",
+          "needCategories": "Adicione uma categoria primeiro: os valores são divididos por categoria",
           "month": "Mês",
           "source": "Origem",
           "newTitle": "Nova origem",
@@ -962,19 +1014,37 @@
         "defaults": {
           "housing": "Moradia",
           "utilities": "Contas da casa",
+          "communications": "Telefone e internet",
           "groceries": "Mercado",
           "transport": "Transporte",
+          "car": "Carro",
           "health": "Saúde",
           "children": "Filhos",
+          "pets": "Animais de estimação",
           "insurance": "Seguros",
+          "taxes": "Impostos e multas",
           "cafes": "Cafés e restaurantes",
           "entertainment": "Lazer",
+          "subscriptions": "Assinaturas",
           "shopping": "Compras",
+          "clothing": "Roupas e calçados",
+          "electronics": "Eletrônicos",
+          "home": "Casa e reformas",
+          "beauty": "Beleza",
+          "sport": "Esporte",
+          "education": "Educação",
           "travel": "Viagens",
+          "gifts": "Presentes",
+          "charity": "Doações",
+          "bank_fees": "Tarifas bancárias",
           "other": "Outros",
           "salary": "Salário",
           "business": "Negócio",
+          "side_job": "Renda extra",
           "bonus": "Bônus",
+          "tax_refund": "Restituição de impostos",
+          "cashback": "Cashback",
+          "other_income": "Outras receitas",
           "dividends": "Dividendos",
           "interest": "Juros",
           "rent": "Aluguel",
@@ -990,7 +1060,7 @@
       "title": "Empréstimos",
       "calculatedNote": "Os saldos, os juros e os valores de quitação dos empréstimos são calculados pelo cronograma. Confira com seu banco; os valores reais podem ser diferentes.",
       "owedOn": "Saldo devedor em {{date}}",
-      "inCapital": "no patrimônio líquido de {{month}}: {{amount}}"
+      "inCapital": "{{amount}} no fim de {{month}}"
     },
     "real_estate": {
       "title": "Imóveis",
@@ -998,20 +1068,23 @@
       "added": "Imóvel adicionado",
       "saved": "Imóvel salvo",
       "deleted": "Imóvel excluído",
-      "valuationAdded": "Avaliação adicionada",
-      "valuationSaved": "Avaliação salva",
-      "valuationDeleted": "Avaliação excluída",
+      "valuationAdded": "Valor adicionado",
+      "valuationSaved": "Valor salvo",
+      "valuationDeleted": "Valor excluído",
       "noConversion": "Sem taxa de câmbio para converter o valor de um imóvel"
     },
     "goals": {
-      "title": "Metas"
+      "title": "Metas",
+      "todoLate_one": "{{count}} meta está fora do prazo",
+      "todoLate_many": "{{count}} metas estão fora do prazo",
+      "todoLate_other": "{{count}} metas estão fora do prazo"
     },
     "health": {
       "route": "Saúde financeira",
       "moreOn": "Mais na página {{page}}",
       "label": {
         "savings_rate": "Taxa de poupança",
-        "emergency_months": "Todos os ativos líquidos / despesas",
+        "emergency_months": "Reserva de emergência",
         "fi_rate": "Coberto pela renda passiva",
         "debt_to_asset": "Dívida sobre ativos",
         "real_growth_yoy": "Crescimento real no ano",
@@ -1023,8 +1096,36 @@
       "noDataText": "Para calcular os indicadores, são necessários os saldos das contas e as receitas e despesas de pelo menos um mês. Informe-os em",
       "noDataLink": "Fechar o mês",
       "todoMetric": "{{name}} precisa melhorar",
+      "now": "Agora",
       "independence": "Independência pela renda passiva",
-      "short": "Saúde"
+      "short": "Saúde",
+      "plain": {
+        "savings_rate": "Quanto das receitas você guarda",
+        "emergency_months": "Quanto tempo o dinheiro duraria sem nenhuma receita",
+        "fi_rate": "Despesas cobertas por aluguéis, juros e dividendos",
+        "debt_to_asset": "As dívidas como parte de tudo o que você tem",
+        "real_growth_yoy": "Quanto o patrimônio líquido cresceu mais rápido que os preços",
+        "avg_debt_rate": "Quanto os bancos cobram pelos empréstimos em um ano",
+        "consumer_debt_months": "Quantos meses de receitas são necessários para quitar todos os empréstimos, menos os financiamentos imobiliários",
+        "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
+      },
+      "reserveNote": "Aqui entra todo o dinheiro nas contas bancárias. Uma meta “Reserva de emergência”, se você tiver uma, conta só o que você registrou nela.",
+      "all": "Todos os indicadores",
+      "question": {
+        "reserve": "Existe uma reserva?",
+        "debts": "As dívidas pesam?",
+        "growth": "O dinheiro está crescendo?",
+        "withoutIncome": "é quanto tempo o dinheiro dura sem receitas",
+        "debt_payment_ratio": "As parcelas dos empréstimos levam {{value}} das receitas.",
+        "debt_to_asset": "As dívidas são {{value}} de tudo o que você tem.",
+        "avg_debt_rate": "Os bancos cobram {{value}} ao ano.",
+        "consumer": "Quitar tudo, menos os financiamentos imobiliários, exige as receitas de {{value}}.",
+        "noDebts": "Sem dívidas.",
+        "saving": "Você guarda {{value}} das receitas.",
+        "overspent": "Você gasta mais do que ganha.",
+        "aheadOfPrices": "No ano, o patrimônio líquido cresceu {{value}} mais rápido que os preços.",
+        "behindPrices": "No ano, o patrimônio líquido ficou {{value}} atrás dos preços."
+      }
     },
     "claude_prompts": {
       "show": "Mostrar a pergunta para o Claude: {{title}}",
@@ -1130,6 +1231,8 @@
   "users": {
     "signIn": {
       "choose": "Forma de login",
+      "enableWho": "Quem instalou o Monido pode ativar o login.",
+      "enableHow": "Como ativar o login",
       "options": {
         "password": "Senha da família",
         "telegram": "Telegram"
@@ -1138,9 +1241,10 @@
         "password": "Todos entram com a senha da família e têm todos os direitos; as opções abaixo valem no bot do Telegram.",
         "telegram": "Cada pessoa entra com a própria conta do Telegram e tem os próprios direitos.",
         "demo": "Esta é uma demonstração: login e direitos não são usados.",
-        "none": "O login está desativado. Qualquer pessoa com acesso a este endereço tem permissões totais."
+        "none": "Não há senha: qualquer pessoa que abrir este endereço vê tudo e pode alterar."
       },
-      "fallback": "O login no Telegram estava desativado inicialmente: nenhuma conta que gerencia usuários e configurações tem um Telegram vinculado. Vincule um e reative, ou continue usando a senha da família.",
+      "fallback": "O login pelo Telegram foi desativado na inicialização: nenhuma conta que gerencia usuários e configurações tem um Telegram vinculado. Vincule um e mude de novo, ou continue com a senha da família.",
+      "keepPassword": "Continuar com a senha da família",
       "password": {
         "title": "Senha da família",
         "set": "Definida",
@@ -1154,6 +1258,7 @@
       },
       "bot": {
         "title": "Bot do Telegram",
+        "none": "Não conectado. O bot envia lembretes e faz o login das pessoas pelo Telegram.",
         "token": "Token do bot",
         "tokenHint": "No Telegram, abra o @BotFather, envie /newbot e copie o token que ele lhe der. Ele fica guardado no servidor e nunca é mostrado de novo.",
         "check": "Verificar e salvar",
@@ -1162,6 +1267,7 @@
         "replace": "Substituir o token",
         "disconnect": "Desconectar o bot",
         "disconnectTitle": "Desconectar o bot do Telegram?",
+        "disconnectText": "Os lembretes param e ninguém pode ser convidado para o Telegram até que um bot seja conectado de novo.",
         "envNote": "O token é definido por <code>TELEGRAM_BOT_TOKEN</code> no <code>.env</code> do servidor. Remova essa linha e reinicie o servidor para gerenciá-lo aqui.",
         "saved": "Bot conectado: {{username}}",
         "replacedNote": "Depois de substituir o bot, cada membro abre o novo bot no Telegram e toca em Iniciar; caso contrário, ele não consegue lhes escrever.",
@@ -1206,9 +1312,9 @@
         "title": "Mudar para a senha da família",
         "keep": "Manter a senha guardada",
         "set": "Definir uma nova senha",
+        "confirmText": "Todos os outros são desconectados e passam a entrar com a senha. O Claude é desconectado para todos: conecte-o de novo depois da troca.",
         "done": "Agora todos entram com a senha da família"
-      },
-      "keepPassword": "Mantenha a senha da família"
+      }
     },
     "columns": {
       "telegram": "Telegram"
@@ -1234,12 +1340,12 @@
     "months_many": "{{count}} meses",
     "months_other": "{{count}} meses",
     "goalsQuestion": "Nossas metas estão em dia?",
-    "qualityNote": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não distribuídos não são zero.",
-    "healthNote": "Os indicadores usam referências gerais do app. A reserva necessária depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
+    "qualityNote": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero.",
+    "healthNote": "Os indicadores usam referências gerais do app. O tamanho da reserva de emergência de que você precisa depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
     "goalsNote": "O progresso das metas usa os valores informados em cada meta. O dinheiro separado nas contas aparece à parte e não é somado de novo.",
-    "reserveLink": "Dinheiro disponível e colchão",
+    "reserveLink": "Dinheiro disponível e reserva de emergência",
     "forecastLink": "Testar um cenário",
-    "categoriesLink": "Detalhar receitas e despesas",
+    "categoriesLink": "Dividir receitas e despesas por categoria",
     "goalsAnswer": "Metas que pedem atenção: {{count}}",
     "goalsUnknown": "Registre as receitas e despesas mensais para avaliar o cronograma de aportes.",
     "recordedOptional": "Dados registrados para {{month}}. A categorização é opcional.",
@@ -1260,6 +1366,7 @@
     "bot": {
       "paired": "Este grupo está conectado. Ative as notificações ou os comandos dele nas configurações de Família e acesso.",
       "invalidPairing": "Este código de pareamento é inválido ou expirou. Crie um novo nas configurações de Família e acesso.",
+      "help": "/summary: últimos ativos, empréstimos e patrimônio líquido registrados. Em grupos, envie os comandos a este bot usando @ e o nome de usuário dele.",
       "noData": "Ainda não há patrimônio registrado.",
       "summary": "Saldos registrados em {{date}} ({{currency}})\nAtivos: {{assets}}\nEmpréstimos: {{liabilities}}\nPatrimônio líquido: {{netWorth}}"
     }
@@ -1279,6 +1386,7 @@
     "sharedChat": "Chat compartilhado",
     "forMember": "Lembretes: {{name}}",
     "chatSettings": "Configurações do chat",
-    "legacy": "Chat vinculado antes"
+    "legacy": "Chat vinculado antes",
+    "waitingBot": "Os lembretes começam quando você conectar o bot."
   }
 }

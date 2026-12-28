@@ -83,7 +83,7 @@ export interface FinanceRows {
   closedMonths: ClosedMonth[]
   /** Accounts the wizard closed: one closed last month is not missing this month */
   closures: AccountClosure[]
-  /** The family tracks income and expenses (Settings → Parameters); false — the snapshot reads no flows, as if none were entered */
+  /** The family tracks income and expenses (Settings → General); false — the snapshot reads no flows, as if none were entered */
   trackFlows: boolean
   /** Codes of the project's currencies, sorted */
   currencies: string[]

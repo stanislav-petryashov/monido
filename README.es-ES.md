@@ -20,7 +20,7 @@ Controla tu patrimonio neto y tus ingresos y gastos, por tu cuenta o en familia.
 - **¿Nos hemos hecho más ricos este año, o solo se han movido los precios y los tipos de cambio?** El patrimonio neto a lo largo del tiempo y su crecimiento real descontada la inflación en la moneda en la que gastas. [Ejemplo](docs/use-cases/wealth-change.md), [fórmula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **¿Cuánto hemos ahorrado nosotros y cuánto ha crecido por sí solo?** El ahorro y la tasa de ahorro de cada mes, y el crecimiento por encima de ellos. [Ejemplo](docs/use-cases/monthly-savings.md), [fórmula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **¿Cuánto aguantaríamos sin ingresos?** El fondo de emergencia en meses de gastos. [Ejemplo](docs/use-cases/emergency-reserve.md), [fórmula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **¿Cuándo alcanzaremos nuestros objetivos y podemos permitirnos esto?** Fechas de los objetivos según lo que de verdad ahorráis; con el Asesor opcional de Claude, una compra o un préstamo se evalúa frente a vuestras propias cifras. [Objetivos](docs/use-cases/savings-goal.md), [Una decisión en familia](docs/use-cases/family-decision.md)
+- **¿Cuándo alcanzaremos nuestros objetivos y podemos permitirnos esto?** Fechas de los objetivos según lo que de verdad ahorras; con el Asesor opcional de Claude, una compra o un préstamo se evalúa frente a tus propias cifras. [Objetivos](docs/use-cases/savings-goal.md), [Una decisión en familia](docs/use-cases/family-decision.md)
 
 ## Inicio rápido
 
@@ -62,22 +62,22 @@ Te encaja si puedes ejecutar un contenedor en un servidor doméstico, un NAS o u
 
 No es un libro de cuentas diario, un presupuesto por sobres ni un seguimiento de cartera con cotizaciones en tiempo real, y nunca se conecta a un banco ni mueve dinero. Para un registro movimiento a movimiento o presupuestos, mira Firefly III o Actual Budget; para cotizaciones de inversiones en tiempo real, Ghostfolio.
 
-Comparación de Monido con Kubera, el gestor de patrimonio neto alojado más similar, y con Actual Budget y Ghostfolio:
+Cómo se compara Monido con Kubera, el servicio alojado de seguimiento del patrimonio neto más parecido, y con Actual Budget y Ghostfolio:
 
-|                                      | Monido                                                                                                                                                    | Kubera                                                   | Presupuesto real                                                  | Ghostfolio                                                             |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Precio y licencia                    | Free, MIT                                                                                                                                                 | 250 $ al año (Essentials), 2.500 $ (Black)               | Free, MIT                                                         | Se puede alojar en un servidor propio, AGPLv3; plan de pago en la nube |
-| Autohospedado, de código abierto     | ✓                                                                                                                                                         | ✗ servicio alojado                                       | ✓                                                                 | ✓                                                                      |
-| Sincronización bancaria              | ✗ Por diseño: no hay conexión con tu banco; los saldos a fin de mes tardan unos minutos en aparecer, y los extractos pueden procesarse a través de Claude | ✓ Plaid, Yodlee, MX, Mastercard                          | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai         | ✗                                                                      |
-| Multidivisa                          | ✓                                                                                                                                                         | ✓                                                        | ✗                                                                 | ✓                                                                      |
-| Por miembro de la familia, propiedad | ✓ un titular por cada cuenta, un inicio de sesión por persona                                                                                             | Incompleto: etiquetas de propiedad solo en negro         | ✗ archivos de presupuesto compartidos                             | ✗ una cartera por usuario                                              |
-| Rendimiento de las inversiones       | Incompleto: rentabilidad anual por cuenta, sin cotizaciones en tiempo real                                                                                | ✓ TIR                                                    | ✗                                                                 | ✓ precios en tiempo real, índices de referencia                        |
-| Préstamos y amortización anticipada  | ✓ calendarios de pago, pagos anticipados comparados                                                                                                       | Parcial: deudas, escenarios de «Fast Forward»            | Parcial: saldos                                                   | Parcial: pasivo                                                        |
-| Bienes inmuebles                     | ✓ valoraciones, patrimonio neto                                                                                                                           | ✓ valorado por dirección                                 | Parcial: una cuenta fuera de presupuesto                          | Parcial: un activo manual                                              |
-| Indicadores de salud financiera      | ✓ con umbrales y fórmulas                                                                                                                                 | ?                                                        | ✗                                                                 | Parcial: normas de riesgo de la cartera, fondo de emergencia           |
-| Asistente de IA                      | Opcional: tu propio Claude                                                                                                                                | ✓ Claude, ChatGPT, Grok                                  | ✗ Solo servidores MCP de la comunidad                             | ✓ MCP, experimental                                                    |
-| Importación y exportación            | ✓ Exportación a CSV, importación del historial, extractos a través de Claude                                                                              | ✓ importación de archivos, exportación a hoja de cálculo | ✓ QIF, OFX, QFX, CAMT.053, CSV; exportar                          | ✓ actividades                                                          |
-| Móvil                                | Installable web app (PWA)                                                                                                                                 | Installable web app (PWA)                                | Aplicación web instalable (PWA); aplicación para iOS en fase beta | Installable web app (PWA)                                              |
+| | Monido | Kubera | Actual Budget | Ghostfolio |
+| --- | --- | --- | --- | --- |
+| Precio y licencia | Gratis, MIT | 250 $ al año (Essentials), 2500 $ (Black) | Gratis, MIT | Gratis si lo alojas tú, AGPLv3; plan de pago en la nube |
+| Autoalojado, de código abierto | ✓ | ✗ servicio alojado | ✓ | ✓ |
+| Sincronización bancaria | ✗ por diseño: nada se conecta a tu banco; los saldos de fin de mes llevan unos minutos, los extractos CSV se cargan en tu dispositivo y los demás, a través de Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
+| Varias monedas | ✓ | ✓ | ✗ | ✓ |
+| Por miembro de la familia, titularidad | ✓ un titular para cada cuenta, inicio de sesión por persona | Parcial: etiquetas de titularidad solo en Black | ✗ archivos de presupuesto compartidos | ✗ una cartera por usuario |
+| Rentabilidad de las inversiones | Parcial: rentabilidad anual por cuenta, sin cotizaciones en tiempo real | ✓ TIR | ✗ | ✓ cotizaciones en tiempo real, índices de referencia |
+| Préstamos y amortización anticipada | ✓ cuadros de amortización, comparación de amortizaciones anticipadas | Parcial: deudas, escenarios de Fast Forward | Parcial: saldos | Parcial: pasivos |
+| Inmuebles | ✓ valoraciones, capital propio | ✓ valorados por dirección | Parcial: una cuenta fuera del presupuesto | Parcial: un activo manual |
+| Indicadores de salud financiera | ✓ con umbrales y fórmulas | ✗ tendencias (Recap), proyecciones (Fast Forward) | ✗ | Parcial: reglas de riesgo de la cartera, fondo de emergencia |
+| Asistente de IA | Opcional: tu propio Claude | ✓ Claude, ChatGPT, Grok | ✗ solo servidores MCP de la comunidad | ✓ MCP, experimental |
+| Importación y exportación | ✓ exportación a CSV, importación del historial y de extractos CSV, extractos a través de Claude | ✓ importación de archivos, exportación a hoja de cálculo | ✓ QIF, OFX, QFX, CAMT.053, CSV; exportación | ✓ actividades |
+| Móvil | Aplicación web instalable (PWA) | Aplicación web instalable (PWA) | Aplicación web instalable (PWA); aplicación para iOS en beta | Aplicación web instalable (PWA) |
 
 Características de la competencia a fecha de noviembre de 2026, extraídas de sus propios sitios web y documentación; se agradece cualquier corrección como [incidencia](https://github.com/stanislav-petryashov/monido/issues/new/choose).
 
@@ -96,8 +96,7 @@ Tus datos se quedan en la base de datos SQLite de tu servidor. El propio servido
 
 ## Estado del proyecto
 
-Monido es un proyecto joven: su historial público comienza en noviembre de 2026, cuenta con un único mantenedor y se publican versiones con frecuencia (véanse [Versiones](https://github.com/stanislav-petryashov/monido/releases) y el [registro de cambios](CHANGELOG.md)). La mayor parte del código está escrito con Claude Code; el mantenedor dirige y revisa los cambios. No se fusiona nada a menos que se supere la comprobación completa en la integración continua (lint, comprobación de código muerto, el conjunto de pruebas, la compilación y los límites de tamaño), y cada fórmula está descrita en [Reglas financieras](docs/finance-rules.md) con [ejemplos prácticos](docs/use-cases/README.md) que puedes comprobar manualmente. Las actualizaciones conservan tus datos: cada vez que se inicia el programa se comprueba la base de datos existente y nunca se modifica a tus espaldas, y puedes [descargar una copia](docs/deploy-docker.md#backup-and-restore) antes de actualizar. Cinco de los siete idiomas
-son traducciones automáticas pendientes de revisión. Lo que vendrá a continuación se detalla en la [hoja de ruta](https://github.com/stanislav-petryashov/monido/discussions/27).
+Monido es joven: su historial público empieza en noviembre de 2026, tiene un solo mantenedor y publica versiones a menudo (ver [Versiones](https://github.com/stanislav-petryashov/monido/releases) y el [registro de cambios](CHANGELOG.md)). La mayor parte del código está escrito con Claude Code; el mantenedor dirige y revisa los cambios. Nada se fusiona sin pasar la comprobación completa en CI (lint, código muerto, pruebas, compilación y límites de tamaño), y cada fórmula figura en [Reglas financieras](docs/finance-rules.md) con [ejemplos prácticos](docs/use-cases/README.md) comprobables a mano. Las actualizaciones conservan tus datos: la base de datos se comprueba en cada arranque y nunca cambia a tus espaldas, y puedes [descargar una copia](docs/deploy-docker.md#backup-and-restore) antes de actualizar. Cinco de los siete idiomas son traducciones automáticas pendientes de revisión. Lo siguiente está en la [hoja de ruta](https://github.com/stanislav-petryashov/monido/discussions/27).
 
 ## Dónde conseguirlo
 
@@ -108,15 +107,11 @@ son traducciones automáticas pendientes de revisión. Lo que vendrá a continua
 
 ## Idiomas
 
-La interfaz está en inglés, ruso, alemán, español, francés, portugués de Brasil y chino simplificado. Los textos en alemán, español, francés, portugués y chino son traducciones automáticas que esperan la revisión de hablantes nativos. Este README es una traducción del inglés; si difieren, la referencia es el README en inglés. Las correcciones son bienvenidas: consulta [Cómo traducir](docs/translating.md).
-
-[![Estado de la traducción](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-Las traducciones se gestionan en [Weblate](https://hosted.weblate.org/engage/monido/): elige tu idioma, corrige o aprueba textos, y los cambios vuelven a este repositorio como una pull request.
+La interfaz está en inglés, ruso, alemán, español, francés, portugués de Brasil y chino simplificado. Los textos en alemán, español, francés, portugués y chino son traducciones automáticas que ningún hablante nativo ha revisado todavía. Para corregir alguna, abre una pull request o una [incidencia](https://github.com/stanislav-petryashov/monido/issues/new/choose): consulta [Cómo traducir](docs/translating.md).
 
 ## Documentación
 
-- [Ejemplos prácticos](docs/use-cases/README.md): siete preguntas domésticas con datos ficticios, resultados de verificación y límites. Toda la documentación está en inglés.
+- [Ejemplos prácticos](docs/use-cases/README.md): siete preguntas domésticas con datos ficticios, resultados de verificación y límites.
 - [Guía de usuario](docs/user-guide.md): las páginas, la actualización mensual y los ajustes.
 - [Configuración](docs/configuration.md): variables de entorno, modos de inicio de sesión e integraciones opcionales.
 - [Despliegue](docs/deploy-docker.md): Docker, HTTPS detrás de un proxy inverso, actualizaciones y copias de seguridad, la demo pública.
@@ -125,13 +120,13 @@ Las traducciones se gestionan en [Weblate](https://hosted.weblate.org/engage/mon
 - [Reglas financieras](docs/finance-rules.md): cómo se calcula y se valora cada métrica.
 - [Esquema de la base de datos](docs/schema.md): las tablas actuales y las reglas de compatibilidad.
 - [Sistema de diseño](docs/design-system.md): tokens, componentes y reglas de la interfaz.
-- [Mantenimiento](docs/maintaining.md): la primera versión pública y cómo publicar una versión.
+- [Mantenimiento](docs/maintaining.md): cómo publicar una versión y los ajustes del repositorio.
 
 ## Contribuir
 
 Puedes contribuir con código, documentación más clara, correcciones de traducción, mejoras de accesibilidad, comprobaciones de los cálculos o informes de una instalación autoalojada real.
 
-Empieza por [CONTRIBUTING.md](CONTRIBUTING.md) para la configuración y las pautas de contribución. [Abre una issue](https://github.com/stanislav-petryashov/monido/issues/new/choose) para informar de un problema; haz preguntas y comenta ideas, también antes de un cambio grande, en [Discussions](https://github.com/stanislav-petryashov/monido/discussions). Las issues con la etiqueta [good first issue](https://github.com/stanislav-petryashov/monido/labels/good%20first%20issue) son una forma pequeña y acotada de empezar. ¿Te interesa ayudar a mantener una parte a largo plazo? Cuéntanos qué parte usas y en cuál te gustaría trabajar.
+Empieza por [CONTRIBUTING.md](CONTRIBUTING.md) para la configuración y las pautas de contribución. [Abre una incidencia](https://github.com/stanislav-petryashov/monido/issues/new/choose) para informar de un problema; haz preguntas y comenta ideas, también antes de un cambio grande, en [Discussions](https://github.com/stanislav-petryashov/monido/discussions). Las incidencias con la etiqueta [good first issue](https://github.com/stanislav-petryashov/monido/labels/good%20first%20issue) son una forma pequeña y acotada de empezar. ¿Te interesa ayudar a mantener una parte a largo plazo? Cuéntanos qué parte usas y en cuál te gustaría trabajar.
 
 Si Monido te resulta útil, una estrella o una recomendación a alguien que lo necesite ayuda al proyecto.
 

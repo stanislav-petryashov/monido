@@ -64,27 +64,27 @@ Ele não é um registro diário de transações, um orçamento por envelopes nem
 
 Como o Monido se compara ao Kubera, o rastreador de patrimônio líquido hospedado mais semelhante, e ao Actual Budget e ao Ghostfolio:
 
-|                                               | Monido                                                                                                                                      | Kubera                                              | Orçamento real                                                      | Ghostfolio                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Preço e licença                               | Free, MIT                                                                                                                                   | US$ 250 por ano (Essentials), US$ 2.500 (Black)     | Free, MIT                                                           | Opção gratuita para hospedagem própria, AGPLv3; plano pago na nuvem |
-| Auto-hospedado, código aberto                 | ✓                                                                                                                                           | ✗ serviço hospedado                                 | ✓                                                                   | ✓                                                                   |
-| Sincronização bancária                        | ✗ por padrão: nada se conecta ao seu banco; os saldos de fim de mês demoram alguns minutos, e os extratos podem ser processados pelo Claude | ✓ Plaid, Yodlee, MX, Mastercard                     | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai           | ✗                                                                   |
-| Multimoeda                                    | ✓                                                                                                                                           | ✓                                                   | ✗                                                                   | ✓                                                                   |
-| Por membro da família, participação acionária | ✓ um titular para cada conta, login individual por pessoa                                                                                   | Parcial: tags de propriedade apenas em preto        | ✗ arquivos de orçamento compartilhados                              | ✗ uma carteira por usuário                                          |
-| Desempenho dos investimentos                  | Parcial: retorno anual por conta, sem cotações em tempo real                                                                                | ✓ IRR                                               | ✗                                                                   | ✓ preços em tempo real, índices de referência                       |
-| Empréstimos e pagamento antecipado            | ✓ cronogramas, comparação de pagamentos antecipados                                                                                         | Parcial: dívidas, cenários do Fast Forward          | Parcial: saldos                                                     | Parcial: passivos                                                   |
-| Imóveis                                       | ✓ avaliações, patrimônio líquido                                                                                                            | ✓ avaliado por endereço                             | Parcial: uma conta fora do orçamento                                | Parcial: um ativo manual                                            |
-| Indicadores de saúde financeira               | ✓ com limites e fórmulas                                                                                                                    | ?                                                   | ✗                                                                   | Parcial: regras de risco da carteira, fundo de emergência           |
-| Assistente de IA                              | Opcional: seu próprio Claude                                                                                                                | ✓ Claude, ChatGPT, Grok                             | ✗ apenas servidores MCP da comunidade                               | ✓ MCP, experimental                                                 |
-| Importação e exportação                       | ✓ Exportação para CSV, importação de histórico, extratos por meio do Claude                                                                 | ✓ importação de arquivos, exportação para planilhas | ✓ QIF, OFX, QFX, CAMT.053, CSV; exportar                            | ✓ atividades                                                        |
-| Celular                                       | Installable web app (PWA)                                                                                                                   | Installable web app (PWA)                           | Aplicativo web instalável (PWA); aplicativo para iOS em versão beta | Installable web app (PWA)                                           |
+| | Monido | Kubera | Actual Budget | Ghostfolio |
+| --- | --- | --- | --- | --- |
+| Preço e licença | Gratuito, MIT | US$ 250 por ano (Essentials), US$ 2.500 (Black) | Gratuito, MIT | Gratuito para auto-hospedar, AGPLv3; plano pago na nuvem |
+| Auto-hospedado, código aberto | ✓ | ✗ serviço hospedado | ✓ | ✓ |
+| Sincronização bancária | ✗ de propósito: nada se conecta ao seu banco; os saldos de fim de mês levam alguns minutos, os extratos em CSV são carregados no seu dispositivo, os outros pelo Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
+| Várias moedas | ✓ | ✓ | ✗ | ✓ |
+| Por membro da família, titularidade | ✓ um titular para cada conta, login por pessoa | Parcial: marcadores de titularidade só no plano Black | ✗ arquivos de orçamento compartilhados | ✗ uma carteira por usuário |
+| Desempenho dos investimentos | Parcial: retorno anual por conta, sem cotações ao vivo | ✓ IRR | ✗ | ✓ cotações ao vivo, índices de referência |
+| Empréstimos e amortização antecipada | ✓ cronogramas, comparação de amortizações antecipadas | Parcial: dívidas, cenários do Fast Forward | Parcial: saldos | Parcial: passivos |
+| Imóveis | ✓ valor dos imóveis, valor líquido | ✓ avaliados pelo endereço | Parcial: uma conta fora do orçamento | Parcial: um ativo manual |
+| Indicadores de saúde financeira | ✓ com limites e fórmulas | ✗ tendências (Recap), projeções (Fast Forward) | ✗ | Parcial: regras de risco da carteira, reserva de emergência |
+| Assistente de IA | Opcional: seu próprio Claude | ✓ Claude, ChatGPT, Grok | ✗ apenas servidores MCP da comunidade | ✓ MCP, experimental |
+| Importação e exportação | ✓ exportação em CSV, importação do histórico e de extratos em CSV, extratos pelo Claude | ✓ importação de arquivos, exportação para planilha | ✓ QIF, OFX, QFX, CAMT.053, CSV; exportação | ✓ atividades |
+| Celular | App web instalável (PWA) | App web instalável (PWA) | App web instalável (PWA); app para iOS em beta | App web instalável (PWA) |
 
-Recursos dos concorrentes em novembro de 2026, extraídos de seus próprios sites e documentação; correções são bem-vindas como um [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose).
+Recursos dos concorrentes em novembro de 2026, extraídos de seus próprios sites e documentação; correções são bem-vindas em uma [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose).
 
 ## Recursos
 
 - **Patrimônio líquido, receitas e despesas:** histórico mensal, distribuição por titular, moeda e tipo de ativo, categorias de receitas e despesas, taxas de poupança; para começar, bastam os saldos.
-- **Empréstimos e imóveis:** cronogramas de empréstimos, comparação de pagamentos antecipados e avaliações de imóveis.
+- **Empréstimos e imóveis:** cronogramas de empréstimos, comparação de amortizações antecipadas e o valor dos imóveis.
 - **Metas e independência financeira:** progresso, previsões, alternativas e o cálculo por trás de cada data.
 - **Saúde financeira:** indicadores com seus limites e dados de entrada; dados ausentes aparecem como ausentes, nunca são lidos como zero.
 - **Para a família:** registros compartilhados, login com a senha da família ou individual pelo Telegram, direitos por membro, lembretes no Telegram.
@@ -108,15 +108,11 @@ está no [roteiro](https://github.com/stanislav-petryashov/monido/discussions/27
 
 ## Idiomas
 
-A interface está em inglês, russo, alemão, espanhol, francês, português do Brasil e chinês simplificado. Os textos em alemão, espanhol, francês, português e chinês são traduções automáticas que aguardam revisão por falantes nativos. Correções são bem-vindas: veja [Tradução](docs/translating.md). Este README é uma tradução do README em inglês, que é a referência em caso de diferença.
-
-[![Status da tradução](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-As traduções são gerenciadas no [Weblate](https://hosted.weblate.org/engage/monido/): escolha seu idioma, corrija ou aprove textos, e as alterações voltam a este repositório como um pull request.
+A interface está em inglês, russo, alemão, espanhol, francês, português do Brasil e chinês simplificado. Os textos em alemão, espanhol, francês, português e chinês são traduções automáticas que nenhum falante nativo revisou ainda. Para corrigir um deles, abra um pull request ou uma [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose): veja [Tradução](docs/translating.md).
 
 ## Documentação
 
-- [Exemplos práticos](docs/use-cases/README.md): sete perguntas domésticas com dados fictícios, resultados de verificação e limitações (toda a documentação está em inglês).
+- [Exemplos práticos](docs/use-cases/README.md): sete perguntas domésticas com dados fictícios, resultados de verificação e limitações.
 - [Guia do usuário](docs/user-guide.md): as páginas, a atualização mensal e as configurações.
 - [Configuração](docs/configuration.md): variáveis de ambiente, modos de login e integrações opcionais.
 - [Implantação](docs/deploy-docker.md): Docker, HTTPS atrás de um proxy reverso, atualizações e backups, a demo pública.
@@ -125,7 +121,7 @@ As traduções são gerenciadas no [Weblate](https://hosted.weblate.org/engage/m
 - [Regras financeiras](docs/finance-rules.md): como cada métrica é calculada e avaliada.
 - [Esquema do banco de dados](docs/schema.md): as tabelas atuais e as regras de compatibilidade.
 - [Design system](docs/design-system.md): tokens, componentes e regras da interface.
-- [Manutenção](docs/maintaining.md): a primeira versão pública e como publicar uma versão.
+- [Manutenção](docs/maintaining.md): como publicar uma versão e as configurações do repositório.
 
 ## Como contribuir
 
