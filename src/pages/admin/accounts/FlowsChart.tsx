@@ -34,7 +34,7 @@ interface FlowsChartProps {
 /**
  * «Income and expenses by month», for an account that has any: income columns up and expense columns down from one zero
  * line, the month's «left» (income less expense) as a violet line; a month without a flow row is a gap; the meta sums the
- * window, which starts where the balance card's does. A plain SVG with classes.
+ * window, which starts where the balance card's does. Not drawn for a single month: the KPIs say it. A plain SVG with classes.
  */
 export function FlowsChart({ name, currency, flows, lastMonth, window, firstMonth, compact: phone }: FlowsChartProps) {
   const { ref: svgRef, width } = useChartFrame(FRAMES[phone ? 'compact' : 'wide'].W)
@@ -49,6 +49,7 @@ export function FlowsChart({ name, currency, flows, lastMonth, window, firstMont
   const start = window === '12' && year > first ? year : first
   const months: string[] = []
   for (let m = start; m <= lastMonth; m = shiftMonth(m, 1)) months.push(m)
+  if (months.length < 2) return null
   /** A month without a flow row is a gap: no column, the «left» line broken there */
   const rows = months.map(m => byMonth.get(m) ?? null)
   const known = rows.filter(r => r !== null)

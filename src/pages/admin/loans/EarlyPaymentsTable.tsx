@@ -22,7 +22,7 @@ interface EarlyPaymentsTableProps {
 
 /**
  * A loan's early payments, newest first: date, amount, what it reduced with the bank's new payment and principal
- * credit under it when they are entered, note, «···». The editor opens in place (EarlyPaymentEditor). On a phone each payment groups its amount, strategy and note.
+ * credit under it when they are entered, note, «···». The editor opens in place (EarlyPaymentEditor). Without any, the title says so in one line. On a phone each payment groups its amount, strategy and note.
  */
 export function EarlyPaymentsTable({ selectedEPs, currency, total, adding, editing, actions }: EarlyPaymentsTableProps) {
   const { t } = useTranslation()
@@ -34,9 +34,9 @@ export function EarlyPaymentsTable({ selectedEPs, currency, total, adding, editi
     <section className="admin-panel admin-chart ln-payment-section" aria-labelledby={titleId}>
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t('data.loans.ep.title')}</h2>
-        {selectedEPs.length > 0 && <span className="acc-card__meta">{t('data.loans.ep.meta', { count: selectedEPs.length, total: masked(total, currency) })}</span>}
+        {(selectedEPs.length > 0 || !adding) && <span className="acc-card__meta">{selectedEPs.length > 0 ? t('data.loans.ep.meta', { count: selectedEPs.length, total: masked(total, currency) }) : t('data.loans.ep.empty')}</span>}
       </div>
-      {selectedEPs.length === 0 && !adding ? <p className="empty">{t('data.loans.ep.empty')}</p> : (
+      {(selectedEPs.length > 0 || adding) && (
         <div className="admin-table-scroll" role="region" aria-label={t('data.loans.ep.title')} tabIndex={0}>
       <table className="page-table re-vals ln-eps" role="table">
           <thead role="rowgroup">

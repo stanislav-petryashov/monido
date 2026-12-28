@@ -107,7 +107,7 @@ describe('Records and Settings screens', () => {
       currencies: [{ rowid: 1, code: 'EUR' }],
       members: [{ rowid: 1, name: 'Robin' }],
     })
-    expect(await screenOnly(<DataPage screen={AccountsView} />, () => screen.findByRole('heading', { name: 'Income and expenses by month' }))).toEqual([])
+    expect(await screenOnly(<DataPage screen={AccountsView} />, () => screen.findByRole('heading', { name: 'Brisaluna Bank' }))).toEqual([])
   })
 
   it('Close month: the wizard', async () => {

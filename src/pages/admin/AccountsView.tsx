@@ -30,6 +30,7 @@ import { useAdminRows } from './useAdminRows'
 import { useRecordSelection } from './useRecordSelection'
 import { amountText, parseAmount } from './amount'
 import { AmountInput } from './ui/AmountInput'
+import { MonthInput } from './ui/MonthInput'
 import { Field } from './ui/Field'
 import { AccountFields } from './AccountForm'
 import { EMPTY_ACCOUNT, requiredAccountFields, withListDefaults } from './accountValues'
@@ -45,7 +46,7 @@ import { MonthHeatmap } from './accounts/MonthHeatmap'
 import { MonthTable, type MonthRecord } from './accounts/MonthTable'
 import { AccountFindings, UsualRange } from './accounts/UsualRange'
 import { AccountList, OwnerChips } from './accounts/AccountList'
-import { listOrder, listType, ownersOf, type ListAccount } from './accounts/listOrder'
+import { FILTER_FROM, listOrder, listType, ownersOf, type ListAccount } from './accounts/listOrder'
 import { onEscape } from './ui/onEscape'
 
 type BankAccount = AccountRef
@@ -134,7 +135,9 @@ export function AccountsView() {
   }), [accounts, assets.rows, closedThrough, capital])
   const [who, setWho] = useState<string | null>(null)
   const [search, setSearch] = useState('')
-  const needle = search.trim().toLocaleLowerCase()
+  // a list short enough to read whole has no filter and no search, nor what was typed or picked while it was longer
+  const filterable = listItems.length >= FILTER_FROM
+  const needle = filterable ? search.trim().toLocaleLowerCase() : ''
   const filteredItems = listItems.filter(a => !needle || a.acc.bank.toLocaleLowerCase().includes(needle) || a.acc.member.toLocaleLowerCase().includes(needle))
   // the chosen owner has no account left (deleted, renamed to another owner): back to everyone
   if (who !== null && !listItems.some(a => a.acc.member === who)) setWho(null)
@@ -371,14 +374,14 @@ export function AccountsView() {
       <datalist id={namesId}>{[...new Set(accounts.map(a => a.bank))].map(n => <option key={n} value={n} />)}</datalist>
 
       <AccountList
-        ownerFilter={ownersOf(listItems, familyOrder).length > 1 ? <OwnerChips accounts={listItems} members={familyOrder} who={who} onChange={setWho} /> : null}
+        ownerFilter={filterable && ownersOf(listItems, familyOrder).length > 1 ? <OwnerChips accounts={listItems} members={familyOrder} who={who} onChange={setWho} /> : null}
         label={t('data.accounts.list')}
         accounts={filteredItems}
-        query={search}
+        query={filterable ? search : null}
         onQuery={setSearch}
         members={familyOrder}
         baseCurrency={capital ? snapshot?.baseCurrency ?? null : null}
-        who={who}
+        who={filterable ? who : null}
         selected={sel ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
         empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
@@ -413,7 +416,7 @@ export function AccountsView() {
                     { label: t('data.common.delete'), danger: true, onSelect: () => void deleteAccount(sel) },
                   ] : []} />
                 {stats && lastMonth && <>
-                  <AccountKpis stats={stats} month={lastMonth} currency={sel.currency} ret={accountRet}
+                  <AccountKpis stats={stats} month={lastMonth} flow={stats.hasFlows ? series.flows.find(f => f.month === lastMonth) ?? null : null} currency={sel.currency} ret={accountRet}
                     base={capital && snapshot && monthOf(capital.date) === lastMonth ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null} />
                   {stats.range && <UsualRange range={stats.range} currency={sel.currency} />}
                   <AccountFindings findings={stats.findings} currency={sel.currency} />
@@ -443,7 +446,7 @@ export function AccountsView() {
                   {shownMonthFields.map(({ label, key }) => (
                     <Field key={key} label={label}>
                       {key === 'ym'
-                        ? <input type="month" value={mForm.ym} disabled className="admin-input" onChange={() => undefined} />
+                        ? <MonthInput label={label} value={monthEnd(mForm.ym)} finished disabled onChange={() => undefined} />
                         : <AmountInput label={label} signed={key === 'balance' || key === 'deposited'} autoFocus={key === 'balance'} value={mForm[key]} onChange={text => setMForm(f => ({ ...f, [key]: text }))}
                             errorLine invalid={key === 'balance' && needBalance} submitted={key === 'balance' && needBalance} invalidMessage={key === 'balance' && needBalance ? t('data.accounts.needBalance') : undefined} />}
                     </Field>

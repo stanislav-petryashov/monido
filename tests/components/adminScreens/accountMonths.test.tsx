@@ -84,7 +84,7 @@ describe('Accounts: the monthly table', () => {
     renderPage(<DataPage screen={AccountsView} />)
     fireEvent.click(await correctButton('April 2031'))
     expect(screen.getByLabelText('Balance')).toHaveValue('1,000')
-    expect(screen.getByLabelText('Month')).toHaveValue('2031-04')
+    expect(screen.getByLabelText('Month')).toHaveValue('04/2031')
   })
 
   it('a viewer sees the table without the pencil', async () => {

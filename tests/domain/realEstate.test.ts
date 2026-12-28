@@ -1,4 +1,4 @@
-import { equitySteps, latestValuation, propertyEquity, propertyGain, propertyTotal, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
+import { equitySteps, latestValuation, repaidOnly, propertyEquity, propertyGain, propertyTotal, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
 
 const purchase = { price: 200000, date: '2027-06-15', currency: 'EUR' }
 const vals = [
@@ -110,5 +110,17 @@ describe('propertyTotal', () => {
     expect(propertyTotal([Infinity])).toBeNull()
     expect(propertyTotal([0, 0])).toBe(0)
     expect(propertyTotal([10, 20])).toBe(30)
+  })
+})
+
+describe('repaidOnly', () => {
+  const steps = (value: number, loans = [mortgage]) => equitySteps(house, { value, currency: 'USD' }, loans)!
+  it('three figures while only the repayments moved the equity', () => {
+    expect(repaidOnly(steps(520000))).toEqual({ start: 104000, repaid: 43718.47, end: 147718.47 })
+  })
+  it('is null once the value changed, a loan came later or nothing was repaid', () => {
+    expect(repaidOnly(steps(568000))).toBeNull()
+    expect(repaidOnly(steps(520000, [{ ...mortgage, issueDate: '2025-09-15' }]))).toBeNull()
+    expect(repaidOnly(steps(520000, [{ ...mortgage, balance: mortgage.principal }]))).toBeNull()
   })
 })

@@ -52,7 +52,8 @@ export function MonthInput({ label, invalid: externalInvalid = false, invalidMes
   // the error tone: a passed deadline, or a month that is not over in a field of finished months
   const wrong = ahead !== null && (finished ? ahead >= 0 : ahead < 0)
   const refused = !error && !!invalidMessage
-  const note = error ? null
+  // nothing to say about a month that cannot be changed, unless a save refused it
+  const note = error || (disabled && !externalInvalid) ? null
     : refused ? invalidMessage
     : ahead === null ? null
     : finished ? (wrong ? t('data.common.monthNotFinished') : null)

@@ -495,7 +495,6 @@
         "tags": "Details zum Kredit",
         "rate": "{{rate}} pro Jahr",
         "issued": "ausgezahlt am {{date}}",
-        "payDay": "Rate am Tag {{day}}",
         "collateral": "Sicherheit: <link/>",
         "collateralText": "Sicherheit: {{name}}",
         "menu": "Aktionen für den Kredit",
@@ -506,7 +505,6 @@
         "balanceOn": "Saldo am {{date}}",
         "balance": "Saldo",
         "afterPayment": "nach der Rate vom {{date}}",
-        "inCapital": "{{amount}} Ende {{month}}",
         "payment": "Monatliche Rate",
         "paymentMeta": "{{date}}, Zinsen {{interest}}",
         "paymentNone": "Rate",
@@ -520,9 +518,7 @@
         "totalPaid": "Insgesamt gezahlt",
         "ofInterest": "davon Zinsen {{amount}}",
         "earlier": "Früher getilgt um",
-        "scheduledUntil": "der Tilgungsplan lief bis {{date}}",
-        "progress": "{{repaid}} von {{principal}} getilgt",
-        "progressLabel": "{{share}} des Kredits getilgt"
+        "scheduledUntil": "der Tilgungsplan lief bis {{date}}"
       },
       "form": {
         "renames_one": "Der neue Name gilt auch für die {{count}} Sondertilgung des Kredits",
@@ -530,8 +526,6 @@
       },
       "list": "Kredite",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/Mon.",
         "until": "bis {{date}}, {{share}} getilgt",
         "closed": "getilgt am {{date}}",
         "payments": "Raten pro Monat",
@@ -1118,7 +1112,6 @@
       "kpi": {
         "figures": "Das Konto in Zahlen",
         "balance": "Saldo, {{month}}",
-        "monthEnd": "am Monatsende",
         "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
         "month": "Im Monat",
         "year": "Im Jahr",

@@ -64,9 +64,10 @@ describe('ScheduleTable', () => {
 
 describe('EarlyPaymentsTable', () => {
   const props = { currency: 'USD', adding: null, editing: null, actions: null }
-  it('says what an early payment would show when there are none, and counts them when there are', () => {
+  it('says in one line that there are none, and counts them when there are', () => {
     const { unmount } = render(<EarlyPaymentsTable selectedEPs={[]} total={0} {...props} />)
-    expect(screen.getByText(/No early payments yet\. Choose “Early payment”/)).toBeInTheDocument()
+    expect(screen.getByText('none yet')).toBeInTheDocument()
+    expect(screen.queryByRole('table')).toBeNull()
     unmount()
     render(<EarlyPaymentsTable total={500} selectedEPs={[{ rowid: 1, id: 1, loan_name: 'L', payment_date: '2031-02-10', amount: 500, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }]} {...props} />)
     expect(screen.getByText('1 payment, $500, newest first')).toBeInTheDocument()

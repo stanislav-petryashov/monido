@@ -501,7 +501,6 @@
         "tags": "Detalhes do empréstimo",
         "rate": "{{rate}} ao ano",
         "issued": "contratado em {{date}}",
-        "payDay": "pagamento no dia {{day}}",
         "collateral": "garantia: <link/>",
         "collateralText": "garantia: {{name}}",
         "menu": "Ações do empréstimo",
@@ -512,7 +511,6 @@
         "balanceOn": "Saldo em {{date}}",
         "balance": "Saldo",
         "afterPayment": "após a parcela de {{date}}",
-        "inCapital": "{{amount}} no fim de {{month}}",
         "payment": "Parcela mensal",
         "paymentMeta": "{{date}}, juros {{interest}}",
         "paymentNone": "Parcela",
@@ -527,9 +525,7 @@
         "totalPaid": "Total pago",
         "ofInterest": "dos quais juros {{amount}}",
         "earlier": "Quitado com antecedência de",
-        "scheduledUntil": "o cronograma ia até {{date}}",
-        "progress": "Pago {{repaid}} de {{principal}}",
-        "progressLabel": "{{share}} do empréstimo pago"
+        "scheduledUntil": "o cronograma ia até {{date}}"
       },
       "form": {
         "renames_one": "O novo nome também vale para a amortização antecipada do empréstimo",
@@ -538,8 +534,6 @@
       },
       "list": "Empréstimos",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/mês",
         "until": "até {{date}}, {{share}} pago",
         "closed": "quitado em {{date}}",
         "payments": "Parcelas por mês",
@@ -1146,7 +1140,6 @@
       "kpi": {
         "figures": "A conta em números",
         "balance": "Saldo, {{month}}",
-        "monthEnd": "no fim do mês",
         "atRate": "≈ {{amount}} à taxa de {{date}}",
         "month": "No mês",
         "year": "No ano",

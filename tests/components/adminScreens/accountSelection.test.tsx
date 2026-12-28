@@ -9,7 +9,9 @@ import { accountMenu } from '../../helpers/adminScreens'
 
 describe('Accounts screen: the selection follows the refreshed list', () => {
   it('after an atomic rename succeeds, selection follows the refreshed account', async () => {
-    const assets = [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Quillmark Bank', value: 100, currency: 'RUB', member: 'Robin' }]
+    const assets = [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Quillmark Bank', value: 100, currency: 'RUB', member: 'Robin' },
+      // six accounts: the list has its search
+      ...[2, 3, 4, 5, 6].map(rowid => ({ rowid, date: '2031-05-31', class: 'bank', name: `Spare ${rowid}`, value: 1, currency: 'RUB', member: 'Robin' }))]
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input)
       if (url === '/api/accounts/update' && init?.method === 'POST') { Object.assign(assets[0], JSON.parse(String(init.body)).values); return jsonResponse({ saved: true }) }
@@ -28,6 +30,7 @@ describe('Accounts screen: the selection follows the refreshed list', () => {
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search accounts' }), { target: { value: 'no match' } })
     expect(screen.getByText('Selected account is outside the results')).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search accounts' }), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: /Quillmark Bank/ }))
     await accountMenu('Account settings')
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Pine Bank' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))

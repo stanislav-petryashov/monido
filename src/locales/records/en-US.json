@@ -433,7 +433,7 @@
         "deleted": "Early payment deleted",
         "meta_one": "{{count}} payment, {{total}}, newest first",
         "meta_other": "{{count}} payments, {{total}}, newest first",
-        "empty": "No early payments yet. Choose “Early payment” to calculate interest savings.",
+        "empty": "none yet",
         "actions": "Actions",
         "choose": "What to reduce, and what it gives",
         "lastPayment": "last payment {{date}}",
@@ -495,7 +495,6 @@
         "tags": "Loan details",
         "rate": "{{rate}} a year",
         "issued": "issued {{date}}",
-        "payDay": "payment on day {{day}}",
         "collateral": "collateral: <link/>",
         "collateralText": "collateral: {{name}}",
         "menu": "Loan actions",
@@ -506,7 +505,6 @@
         "balanceOn": "Balance on {{date}}",
         "balance": "Balance",
         "afterPayment": "after the payment of {{date}}",
-        "inCapital": "{{amount}} at the end of {{month}}",
         "payment": "Monthly payment",
         "paymentMeta": "{{date}}, interest {{interest}}",
         "paymentNone": "Payment",
@@ -520,9 +518,7 @@
         "totalPaid": "Total paid",
         "ofInterest": "of which interest {{amount}}",
         "earlier": "Repaid early by",
-        "scheduledUntil": "the schedule ran to {{date}}",
-        "progress": "Repaid {{repaid}} of {{principal}}",
-        "progressLabel": "{{share}} of the loan repaid"
+        "scheduledUntil": "the schedule ran to {{date}}"
       },
       "form": {
         "renames_one": "The new name goes to the loan’s {{count}} early payment too",
@@ -530,12 +526,10 @@
       },
       "list": "Loans",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/mo",
-        "until": "until {{date}}, {{share}} repaid",
+        "until": "{{rate}}, until {{date}}",
         "closed": "closed {{date}}",
         "payments": "Payments a month",
-        "paymentsShare": "{{payment}} ({{share}} of income)",
+        "paymentsShare": "{{payment}}, {{share}} of income",
         "paymentsTrack": "Each loan’s payment in the monthly total",
         "ends": "When they end",
         "endsNext": "from {{month}} only {{payment}} a month is left",
@@ -555,7 +549,8 @@
         "cut": "Early payments cut off {{span}}",
         "ofInterest": "−{{amount}} of interest",
         "early_one": "{{count}} early payment",
-        "early_other": "{{count}} early payments"
+        "early_other": "{{count}} early payments",
+        "ofPrincipal": "{{amount}} of the {{principal}} debt"
       }
     },
     "close": {
@@ -1041,21 +1036,23 @@
         "ofPrice": "{{pct}} of the price {{price}}",
         "perYear": "Average per year",
         "overYears_one": "over {{count}} year: {{from}} → {{to}}",
-        "overYears_other": "over {{count}} years: {{from}} → {{to}}"
+        "overYears_other": "over {{count}} years: {{from}} → {{to}}",
+        "unchanged": "the purchase price, unchanged since"
       },
       "eq": {
         "figures": "Equity and the loan",
         "equity": "Equity",
-        "equityMeta": "value − loan balance on {{date}}",
+        "equityMeta": "value minus the loan on {{date}}",
         "madeOf": "What the value {{value}} is made of",
         "barLabel": "The value: equity {{equity}}, loan {{loan}}",
         "equityShare": "equity {{pct}}",
         "loanShare": "loan {{pct}}",
-        "equityMeta_mortgage": "value − mortgage balance on {{date}}",
+        "equityMeta_mortgage": "value minus the mortgage on {{date}}",
         "loanShare_mortgage": "mortgage {{pct}}",
         "barLabel_mortgage": "The value: equity {{equity}}, mortgage {{loan}}",
         "debt": "Loan",
-        "debt_mortgage": "Mortgage"
+        "debt_mortgage": "Mortgage",
+        "openLoan": "Open the loan"
       },
       "chart": {
         "title": "Value by year",
@@ -1084,7 +1081,9 @@
         "end": "Now ({{month}})",
         "endShort": "Now",
         "repaidLoan": "Repaid {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Mortgage repaid: {{from}} → {{to}}"
+        "repaid_mortgage": "Mortgage repaid: {{from}} → {{to}}",
+        "story": "At purchase the equity was {{start}}. {{repaid}} of the loan has been repaid since; the equity is now {{end}}.",
+        "story_mortgage": "At purchase the equity was {{start}}. {{repaid}} of the mortgage has been repaid since; the equity is now {{end}}."
       },
       "tableMeta_one": "{{count}} entry, newest first, in {{currency}}",
       "tableMeta_other": "{{count}} entries, newest first, in {{currency}}",
@@ -1101,7 +1100,8 @@
       "firstValuation": "First value: from it the property enters the assets. It is in the purchase currency.",
       "enterAny": "Enter a value",
       "equityOf": "equity {{equity}}",
-      "staleValue": "No value for {{year}} yet. We use the {{valued}} one."
+      "staleValue": "No value for {{year}} yet. We use the {{valued}} one.",
+      "menuValue": "Edit the {{year}} value"
     }
   },
   "ux": {
@@ -1118,7 +1118,6 @@
       "kpi": {
         "figures": "The account in figures",
         "balance": "Balance, {{month}}",
-        "monthEnd": "at the month end",
         "atRate": "≈ {{amount}} at the rate of {{date}}",
         "month": "Over the month",
         "year": "Over the year",
@@ -1127,7 +1126,9 @@
         "returnSince": "earned {{gain}} since {{month}} {{year}}",
         "returnShort_one": "earned {{gain}} in {{count}} month; the yearly rate needs 6",
         "returnShort_other": "earned {{gain}} in {{count}} months; the yearly rate needs 6",
-        "returnUnknown": "enter what was put in or taken out in Close month"
+        "returnUnknown": "enter what was put in or taken out in Close month",
+        "income": "Came in, {{month}}",
+        "expense": "Went out, {{month}}"
       },
       "range": {
         "title": "Over 12 months: from <b>{{min}}</b> to <b>{{max}}</b>"

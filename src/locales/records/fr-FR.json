@@ -501,7 +501,6 @@
         "tags": "Détails du crédit",
         "rate": "{{rate}} par an",
         "issued": "octroyé le {{date}}",
-        "payDay": "paiement le {{day}} du mois",
         "collateral": "garantie : <link/>",
         "collateralText": "garantie : {{name}}",
         "menu": "Actions sur le crédit",
@@ -512,7 +511,6 @@
         "balanceOn": "Solde au {{date}}",
         "balance": "Solde",
         "afterPayment": "après l’échéance du {{date}}",
-        "inCapital": "{{amount}} fin {{month}}",
         "payment": "Mensualité",
         "paymentMeta": "{{date}}, intérêts {{interest}}",
         "paymentNone": "Échéance",
@@ -527,9 +525,7 @@
         "totalPaid": "Total payé",
         "ofInterest": "dont intérêts {{amount}}",
         "earlier": "Remboursé en avance de",
-        "scheduledUntil": "l’échéancier allait jusqu’au {{date}}",
-        "progress": "Remboursé {{repaid}} sur {{principal}}",
-        "progressLabel": "{{share}} du crédit remboursé"
+        "scheduledUntil": "l’échéancier allait jusqu’au {{date}}"
       },
       "form": {
         "renames_one": "Le nouveau nom s’applique aussi au {{count}} remboursement anticipé du crédit",
@@ -538,8 +534,6 @@
       },
       "list": "Crédits",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/mois",
         "until": "jusqu’au {{date}}, {{share}} remboursé",
         "closed": "clôturé le {{date}}",
         "payments": "Mensualités",
@@ -1146,7 +1140,6 @@
       "kpi": {
         "figures": "Le compte en chiffres",
         "balance": "Solde, {{month}}",
-        "monthEnd": "en fin de mois",
         "atRate": "≈ {{amount}} au taux du {{date}}",
         "month": "Sur le mois",
         "year": "Sur l’année",

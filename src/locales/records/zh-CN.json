@@ -489,7 +489,6 @@
         "tags": "贷款详情",
         "rate": "年利率{{rate}}",
         "issued": "发放于{{date}}",
-        "payDay": "每月{{day}}日还款",
         "collateral": "抵押物：<link/>",
         "collateralText": "抵押物：{{name}}",
         "menu": "贷款操作",
@@ -500,7 +499,6 @@
         "balanceOn": "{{date}}的余额",
         "balance": "余额",
         "afterPayment": "{{date}}还款后",
-        "inCapital": "截至{{month}}底为{{amount}}",
         "payment": "月供",
         "paymentMeta": "{{date}}，利息{{interest}}",
         "paymentNone": "还款",
@@ -513,17 +511,13 @@
         "totalPaid": "已还总额",
         "ofInterest": "其中利息{{amount}}",
         "earlier": "提前还清",
-        "scheduledUntil": "原计划至{{date}}",
-        "progress": "已还{{repaid}}/{{principal}}",
-        "progressLabel": "已还贷款的{{share}}"
+        "scheduledUntil": "原计划至{{date}}"
       },
       "form": {
         "renames_other": "新名称也会应用到该贷款的{{count}}笔提前还款"
       },
       "list": "贷款",
       "listing": {
-        "meta": "{{member}}，{{rate}}",
-        "perMonth": "{{amount}}/月",
         "until": "至{{date}}，已还{{share}}",
         "closed": "结清于{{date}}",
         "payments": "每月还款",
@@ -1090,7 +1084,6 @@
       "kpi": {
         "figures": "账户数据",
         "balance": "余额，{{month}}",
-        "monthEnd": "月末",
         "atRate": "按{{date}}汇率 ≈ {{amount}}",
         "month": "本月",
         "year": "本年",

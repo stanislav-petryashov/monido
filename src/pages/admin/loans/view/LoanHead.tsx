@@ -24,13 +24,12 @@ interface LoanHeadProps {
 }
 
 /**
- * The loan's head: the name, the tags — owner, type, currency, rate, issue day, payment day, the collateral as a link to
+ * The loan's head: the name, the tags — owner, type, currency, rate, issue day, the collateral as a link to
  * Real estate, «Closed <date>» for a closed loan — the one primary and the «···» menu.
  */
 export function LoanHead({ loan, members, collateral, early, menu, children }: LoanHeadProps) {
   const { t } = useTranslation()
   const type = LOAN_TYPE_LABEL[String(loan.type ?? '')]
-  const day = Number(loan.payment_day)
   return (
     <>
       <div className="acc-head re-head ln-head">
@@ -42,7 +41,6 @@ export function LoanHead({ loan, members, collateral, early, menu, children }: L
             <li className="acc-tag">{loan.currency}</li>
             <li className="acc-tag">{t('data.loans.head.rate', { rate: fmtPct(Number(loan.rate), { digits: 2 }) })}</li>
             {loan.issue_date && <li className="acc-tag">{t('data.loans.head.issued', { date: fmtDayNumeric(String(loan.issue_date)) })}</li>}
-            {day >= 1 && day <= 31 && <li className="acc-tag">{t('data.loans.head.payDay', { day })}</li>}
             {loan.secured_by && (
               <li className="acc-tag">
                 {collateral

@@ -46,14 +46,15 @@ interface AccountListProps {
   selected: string | null
   onSelect: (key: string) => void
   empty: string
-  query: string
+  /** The search; null — a list short enough to read without one */
+  query: string | null
   onQuery: (query: string) => void
 }
 
 /**
  * The accounts screen's list: the groups by type, each with its tone and its subtotal in the snapshot's currency (an
  * account without a rate is named, not counted as 0); a row — the owner's avatar, the name, the last closed month's
- * balance in its currency, «owner, currency», the month's change. Keeps `side-list` / `side-list__item`: the record
+ * balance in its currency on the right, «owner, currency», the month's change. Keeps `side-list` / `side-list__item`: the record
  * pane hides and refocuses through them.
  */
 export function AccountList({ label, accounts, members, baseCurrency, who, selected, onSelect, empty, query, onQuery, ownerFilter }: AccountListProps) {
@@ -63,7 +64,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
 
   const row = (a: ListAccount) => (
     <button key={a.key} type="button" aria-current={a.key === selected ? 'true' : undefined}
-      className="side-list__item record-row record-row--account" onClick={() => onSelect(a.key)}>
+      className="side-list__item record-row" onClick={() => onSelect(a.key)}>
       {/* no owner: a blank in the avatar's place keeps the names in one column */}
       {a.acc.member ? <OwnerAvatar member={a.acc.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
       <span className="record-row__name">{a.acc.bank}</span>
@@ -80,7 +81,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
   return (
     <div className="side-list acc-list" role="group" aria-label={label}>
       {ownerFilter}
-      <div className="acc-search"><Field label={t('data.accounts.search')}><input className="admin-input" type="search" value={query} onChange={e => onQuery(e.target.value)} /></Field></div>
+      {query !== null && <div className="acc-search"><Field label={t('data.accounts.search')}><input className="admin-input" type="search" value={query} onChange={e => onQuery(e.target.value)} /></Field></div>}
       {LIST_TYPES.map(type => {
         const rows = shown.filter(a => listType(a.acc) === type)
         if (rows.length === 0) return null
@@ -92,7 +93,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
           <div key={type} className="acc-group">
             <div className="acc-group__hd">
               <span className="acc-group__title"><i className={`asset-swatch asset-tone--${TONES[type][0]}`} aria-hidden="true" />{t(`pages.assets.type.${type}`)}</span>
-              {baseCurrency && <span className="num">{money(subtotal, baseCurrency)}{query.trim() && `, ${t('data.accounts.filtered')}`}{noRate > 0 && `, ${t('pages.accounts.noRate', { count: noRate })}`}{older > 0 && `, ${t('data.accounts.olderBalance', { count: older })}`}</span>}
+              {baseCurrency && <span className="num">{money(subtotal, baseCurrency)}{query?.trim() && `, ${t('data.accounts.filtered')}`}{noRate > 0 && `, ${t('pages.accounts.noRate', { count: noRate })}`}{older > 0 && `, ${t('data.accounts.olderBalance', { count: older })}`}</span>}
             </div>
             {rows.map(row)}
           </div>

@@ -1,8 +1,8 @@
 import { useId, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { monthOf, monthsBetween } from '../../../../domain/dates'
-import type { EarlyPaymentsEffect, LoanEarlyPayment } from '../../../../domain/loans'
-import { fmtDayNumeric, fmtSpan } from '../../../../lib/formatters'
+import { repaidShare, type EarlyPaymentsEffect, type LoanEarlyPayment } from '../../../../domain/loans'
+import { fmtDayNumeric, fmtPct, fmtSpan } from '../../../../lib/formatters'
 import { useMoney } from '../../../../lib/privacy'
 import { yearOf } from './money'
 
@@ -29,7 +29,7 @@ const Mark = ({ name, date, className = '', style }: { name: string; date: strin
 /**
  * «The loan's term»: one bar from the issue to the last payment, what has passed in violet with a dot per early payment,
  * what is left in the track's grey and what the early payments cut off hatched; under it the same parts as rows with
- * their length and money. Amounts are masked in privacy mode; the bar stays.
+ * their length, money and share of the principal. Amounts are masked in privacy mode; the bar stays.
  */
 export function LoanTimeline({ currency, principal, owed, issue, today, end, payments, effect }: LoanTimelineProps) {
   const { t } = useTranslation()
@@ -49,9 +49,10 @@ export function LoanTimeline({ currency, principal, owed, issue, today, end, pay
   const beside = (x: number) => (x > 50 ? { right: `${100 - x}%` } : { left: `${x}%` })
   const T = 'data.loans.term'
   const endName = t(cut ? `${T}.without` : ended ? `${T}.repaid` : `${T}.last`)
-  const rows = [
-    today >= issue && { tone: 'passed', text: t(`${T}.passed`, { span: passed }), value: t(`${T}.ofDebt`, { amount: money(principal - owed) }) },
-    !ended && { tone: 'left', text: t(`${T}.left`, { span: left }), value: t(`${T}.ofDebt`, { amount: money(owed) }) },
+  const share = repaidShare(owed, principal)
+  const rows: { tone: string; text: string; value: string; share?: number | null }[] = [
+    today >= issue && { tone: 'passed', text: t(`${T}.passed`, { span: passed }), value: t(`${T}.ofPrincipal`, { amount: money(principal - owed), principal: money(principal) }), share },
+    !ended && { tone: 'left', text: t(`${T}.left`, { span: left }), value: t(`${T}.ofDebt`, { amount: money(owed) }), share: share ? 100 - share : null },
     cut && { tone: 'cut', text: t(`${T}.cut`, { span: fmtSpan(cut.monthsSaved) }), value: t(`${T}.ofInterest`, { amount: money(cut.interestSaved) }) },
     effect && { tone: 'early', text: t(`${T}.early`, { count: payments.length }), value: money(effect.total) },
   ].filter(r => !!r)
@@ -78,7 +79,7 @@ export function LoanTimeline({ currency, principal, owed, issue, today, end, pay
         </div>
       </div>
       <dl className="ln-time__rows">
-        {rows.map(r => <div key={r.tone}><dt><i className={`ln-time__mark ln-time__mark--${r.tone}`} />{r.text}</dt><dd className="num">{r.value}</dd></div>)}
+        {rows.map(r => <div key={r.tone}><dt><i className={`ln-time__mark ln-time__mark--${r.tone}`} />{r.text}</dt><dd className="num">{r.value}{r.share != null && <>{' '}<span className="ln-time__share">{fmtPct(r.share)}</span></>}</dd></div>)}
       </dl>
     </section>
   )

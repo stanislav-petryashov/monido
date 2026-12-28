@@ -70,7 +70,7 @@ const toValuation = (v: ValuationRow): Valuation => ({ year: Number(v.valuation_
 /**
  * The Real estate screen: the list of properties beside the chosen one — its head with «Enter the <year> valuation» and
  * the «···» menu, the missing-valuation notice, the KPIs and, with a linked loan, the equity row; the value by year, the
- * equity waterfall, the valuations with their editor in place. On a phone (useRecordPane) the list and the property are
+ * equity waterfall, the valuations with their editor in place; the chart and the table wait for a value to compare. On a phone (useRecordPane) the list and the property are
  * two screens. The figures are the domain's (realEstate.ts) over the rows and the snapshot's capital.
  */
 export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
@@ -263,6 +263,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const held = shownName ? capital?.realEstate.find(r => r.name === shownName) : undefined
   const equity = shownName && capital ? propertyEquity(capital, shownName) : null
   const steps = equity && purchase && held ? equitySteps(purchase, { value: held.value, currency: held.currency }, equity.loans) : null
+  /** One valuation, the price itself (or in another currency than the price): no history to draw or list yet */
+  const noHistory = vals.length === 1 && !gain?.amount
   /** The year a new valuation is for: the closed month's, or the next after a valuation of it or later */
   const enterYear = latest && latest.year >= currentYear ? latest.year + 1 : currentYear
   /** That year has not begun: the button names no year, and the form leaves it to be typed (a missed earlier one) */
@@ -310,6 +312,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
 
   const menu: MenuItem[] = canEdit && propInfo ? [
     { label: t('modules.real_estate.menuEdit'), onSelect: startEditProperty },
+    // the only valuation has no table row to edit it from
+    ...(noHistory ? [{ label: t('modules.real_estate.menuValue', { year: vals[0].valuation_year }), onSelect: () => startEditValuation(tableRows[0]) }] : []),
     equity
       ? { label: t('modules.real_estate.menuLoan', { name: equity.loans[0].name }), onSelect: () => navigate(recordHref('/loans', equity.loans[0].name)) }
       : { label: t('modules.real_estate.menuLink'), onSelect: () => navigate('/loans') },
@@ -372,7 +376,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             )}
           </section>
 
-          {latest && (
+          {latest && !noHistory && (
             <section className="admin-panel admin-chart" aria-labelledby="re-chart-title">
               <div className="card-hd--row acc-card__hd">
                 <h2 className="card-hd" id="re-chart-title">{t('modules.real_estate.chart.title')}</h2>
@@ -391,7 +395,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
 
           {steps && month && <EquityWaterfall steps={steps} currency={purchase.currency} month={month} compact={phone} mortgage={!!equity && securedByMortgage(equity.loans)} />}
 
-          <ValuationsTable
+          {(!noHistory || addingValuation || editingRowid !== null) && <ValuationsTable
             valuations={tableRows}
             currency={latest?.currency ?? purchase.currency}
             actions={canEdit ? { edit: startEditValuation, remove: v => void deleteValuation(v.rowid) } : null}
@@ -404,7 +408,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
               rowid: editingRowid,
               editor: <ValuationEditor data={editData} setData={setEditData} currencies={currencies} saving={saving} submitDisabled={!referencesReady} compare={null}
                 saveLabel={t('data.common.save')} onSave={() => void runSave(saveEditValuation)} onCancel={() => void discard(cancelEditors)} />,
-            } : null} />
+            } : null} />}
         </div>
       ) : (
         <div className="empty record-empty">{listed.length > 0 ? t('modules.real_estate.pick') : t('modules.real_estate.addFirst')}</div>

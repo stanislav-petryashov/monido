@@ -501,7 +501,6 @@
         "tags": "Detalles del préstamo",
         "rate": "{{rate}} anual",
         "issued": "concedido el {{date}}",
-        "payDay": "pago el día {{day}}",
         "collateral": "garantía: <link/>",
         "collateralText": "garantía: {{name}}",
         "menu": "Acciones del préstamo",
@@ -512,7 +511,6 @@
         "balanceOn": "Saldo a {{date}}",
         "balance": "Saldo",
         "afterPayment": "tras la cuota del {{date}}",
-        "inCapital": "{{amount}} a finales de {{month}}",
         "payment": "Cuota mensual",
         "paymentMeta": "{{date}}, intereses {{interest}}",
         "paymentNone": "Cuota",
@@ -527,9 +525,7 @@
         "totalPaid": "Total pagado",
         "ofInterest": "de los cuales intereses {{amount}}",
         "earlier": "Amortizado con antelación",
-        "scheduledUntil": "el cuadro llegaba hasta el {{date}}",
-        "progress": "Amortizado {{repaid}} de {{principal}}",
-        "progressLabel": "{{share}} del préstamo amortizado"
+        "scheduledUntil": "el cuadro llegaba hasta el {{date}}"
       },
       "form": {
         "renames_one": "El nuevo nombre se aplica también a {{count}} amortización anticipada del préstamo",
@@ -538,8 +534,6 @@
       },
       "list": "Préstamos",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/mes",
         "until": "hasta el {{date}}, {{share}} amortizado",
         "closed": "cerrado el {{date}}",
         "payments": "Cuotas al mes",
@@ -1146,7 +1140,6 @@
       "kpi": {
         "figures": "La cuenta en cifras",
         "balance": "Saldo, {{month}}",
-        "monthEnd": "a final de mes",
         "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
         "month": "En el mes",
         "year": "En el año",

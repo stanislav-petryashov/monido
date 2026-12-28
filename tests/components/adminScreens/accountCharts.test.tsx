@@ -158,8 +158,12 @@ describe('FlowsChart', () => {
   it('does not invert columns while its measured container is temporarily narrower than the label lanes', () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
     vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(24)
-    const { container } = renderWithClient(<FlowsChart name="Narrow" currency="USD" flows={[{ month: LAST, income: 100, expense: 50 }]} lastMonth={LAST} window="12" firstMonth={null} compact />)
+    const { container } = renderWithClient(<FlowsChart name="Narrow" currency="USD" flows={[{ month: shiftMonth(LAST, -1), income: 100, expense: 50 }, { month: LAST, income: 100, expense: 50 }]} lastMonth={LAST} window="12" firstMonth={null} compact />)
     expect(Number(container.querySelector('rect.acc-flows__inc')!.getAttribute('width'))).toBeGreaterThan(0)
+  })
+  it('is not drawn for a single month', () => {
+    const { container } = renderWithClient(<FlowsChart name="One" currency="USD" flows={[{ month: LAST, income: 100, expense: 50 }]} lastMonth={LAST} window="12" firstMonth={null} compact={false} />)
+    expect(container).toBeEmptyDOMElement()
   })
   it('keeps year labels apart in a narrow thirty-year history without dropping flows', () => {
     const flows = series(360, () => 1).map(({ month }) => ({ month, income: 100, expense: 50 }))

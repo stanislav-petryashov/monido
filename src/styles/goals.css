@@ -84,8 +84,10 @@
 .gl-shares-wrap { margin-top: var(--sp-15); overflow-x: auto; }
 .gl-shares tbody tr:not(.gl-shares__total) { cursor: pointer; }
 .gl-shares tr.gl-shares__sel td { background: var(--primary-16); }
-.gl-shares tr.gl-shares__sel td:first-child { padding-left: var(--sp-1); border-radius: var(--r-control) 0 0 var(--r-control); }
-.gl-shares tr.gl-shares__sel td:last-child { padding-right: var(--sp-1); border-radius: 0 var(--r-control) var(--r-control) 0; }
+.gl-shares :is(th, td):first-child { padding-left: var(--sp-1); }
+.gl-shares :is(th, td):last-child { padding-right: var(--sp-1); }
+.gl-shares tr.gl-shares__sel td:first-child { border-radius: var(--r-control) 0 0 var(--r-control); }
+.gl-shares tr.gl-shares__sel td:last-child { border-radius: 0 var(--r-control) var(--r-control) 0; }
 .gl-shares__goal { display: flex; align-items: baseline; }
 .gl-shares__name { padding: 0; border: 0; background: none; color: var(--text-1); font: inherit; text-align: left; }
 .gl-shares__then { color: var(--text-2); }

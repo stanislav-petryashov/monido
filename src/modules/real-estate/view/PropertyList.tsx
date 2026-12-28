@@ -18,7 +18,7 @@ export interface ListProperty {
   value: number | undefined
   /** Its year; null — none */
   year: number | null
-  /** The latest valuation's change against the one before (the first: against the price); null — none */
+  /** The latest valuation's change against the one before (the first: against the price); null — none; 0 is not shown */
   change: number | null
   /** Its value in the snapshot's currency there; null — not in the snapshot, or no rate */
   valueBase: number | null
@@ -43,8 +43,8 @@ interface PropertyListProps {
 
 /**
  * The Real estate list: «Properties» with their total in the snapshot's currency, a row per property — the owner's
- * avatar, the name, the latest valuation, «owner, currency, value for <year>», the latest valuation's change and, for
- * a property with a linked loan, its equity. Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
+ * avatar (while any property has an owner), the name and the latest valuation, «owner, currency», the latest valuation's
+ * change when there is one and, for a property with a linked loan, its equity. Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
  */
 export function PropertyList({ label, properties, members, baseCurrency, selected, onSelect, empty }: PropertyListProps) {
   const { t } = useTranslation()
@@ -53,6 +53,7 @@ export function PropertyList({ label, properties, members, baseCurrency, selecte
   const total = propertyTotal(properties.map(p => p.valueBase))
   const missingSnapshot = properties.some(p => p.missing === 'snapshot')
   const missingConversion = properties.some(p => p.missing === 'conversion')
+  const owned = properties.some(p => p.member)
   return (
     <div className="side-list acc-list" role="group" aria-label={label}>
       <div className="acc-group__hd">
@@ -61,12 +62,12 @@ export function PropertyList({ label, properties, members, baseCurrency, selecte
       </div>
       {properties.map(p => (
         <button key={p.name} type="button" aria-current={p.name === selected ? 'true' : undefined}
-          className="side-list__item record-row record-row--property" onClick={() => onSelect(p.name)}>
-          {p.member ? <OwnerAvatar member={p.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
+          className={owned ? 'side-list__item record-row' : 'side-list__item record-row record-row--plain'} onClick={() => onSelect(p.name)}>
+          {p.member ? <OwnerAvatar member={p.member} members={members} /> : owned && <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
           <span className="record-row__name">{p.name}</span>
           <span className="record-row__bal num">{p.value === undefined ? '' : money(p.value, p.currency)}</span>
-          <span className="record-row__meta"><MetaList items={[p.member, p.currency, p.year !== null && t('modules.real_estate.valuationOf', { year: p.year })]} /></span>
-          {p.change !== null && p.year !== null && <span className="record-row__chg num">{t('modules.real_estate.changeFor', { change: signedMoney(p.change, p.currency), year: p.year })}</span>}
+          <span className="record-row__meta"><MetaList items={[p.member, p.currency]} /></span>
+          {!!p.change && p.year !== null && <span className="record-row__chg num">{t('modules.real_estate.changeFor', { change: signedMoney(p.change, p.currency), year: p.year })}</span>}
           {p.equity && baseCurrency && (
             <span className="re-row__eq">{t('modules.real_estate.equityOf', { equity: p.equity.equityBase === null ? '—' : money(p.equity.equityBase, baseCurrency) })}</span>
           )}

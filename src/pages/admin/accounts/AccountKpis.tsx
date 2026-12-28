@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { AccountReturn } from '../../../domain/accountReturn'
 import type { AccountStats } from '../../../domain/accountStats'
 import { shiftMonth } from '../../../domain/dates'
-import { fmtDayYear, fmtMonth, fmtPct, fmtMonthOf } from '../../../lib/formatters'
+import { fmtDayYear, fmtMonth, fmtPct, fmtMonthName, fmtMonthOf } from '../../../lib/formatters'
 import { signed } from '../../../lib/pageHelpers'
 import { useMoney } from '../../../lib/privacy'
 
@@ -11,6 +11,8 @@ interface AccountKpisProps {
   stats: AccountStats
   /** The month the figures are of: the last closed one */
   month: string
+  /** The month's income and expense; null — no flow row, or the account keeps only its balance */
+  flow: { income: number; expense: number } | null
   /** The account's currency */
   currency: string
   /**
@@ -24,10 +26,10 @@ interface AccountKpisProps {
 
 /**
  * The KPI strip under the account's head: the balance at the month end (a foreign account also in the snapshot's
- * currency at its rate), the change over the month and over the year with % against the month compared, and an
- * investment account's return. Every amount is masked in privacy mode.
+ * currency at its rate), the change over the month and over the year with % against the month compared, each only when
+ * there is such a month — until the year is there, what came in and went out in the month — and an investment account's return. Every amount is masked in privacy mode.
  */
-export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisProps) {
+export function AccountKpis({ stats, month, flow, currency, base, ret }: AccountKpisProps) {
   const { t } = useTranslation()
   const masked = useMoney()
   const money = (v: number, cur = currency) => masked(v, cur)
@@ -38,15 +40,19 @@ export function AccountKpis({ stats, month, currency, base, ret }: AccountKpisPr
   }
   const change = (v: number | null) => (v === null ? '—' : signed(v, money))
   const foreign = base !== null && base.valueBase !== null && base.currency !== currency
-  const cells = [
+  const cells: { key: string; label: string; value: string; meta: string | null }[] = [
     {
       key: 'balance', label: t('pages.accounts.kpi.balance', { month: fmtMonth(month) }),
       value: stats.last === null ? '—' : money(stats.last),
-      meta: foreign ? t('pages.accounts.kpi.atRate', { amount: money(base.valueBase!, base.currency), date: fmtDayYear(base.date) }) : t('pages.accounts.kpi.monthEnd'),
+      meta: foreign ? t('pages.accounts.kpi.atRate', { amount: money(base.valueBase!, base.currency), date: fmtDayYear(base.date) }) : null,
     },
-    { key: 'month', label: t('pages.accounts.kpi.month'), value: change(stats.monthChange), meta: since(stats.monthPct, 1) },
-    { key: 'year', label: t('pages.accounts.kpi.year'), value: change(stats.yearChange), meta: since(stats.yearPct, 12) },
   ]
+  if (stats.monthChange !== null) cells.push({ key: 'month', label: t('pages.accounts.kpi.month'), value: change(stats.monthChange), meta: since(stats.monthPct, 1) })
+  if (stats.yearChange !== null) cells.push({ key: 'year', label: t('pages.accounts.kpi.year'), value: change(stats.yearChange), meta: since(stats.yearPct, 12) })
+  else if (flow) cells.push(
+    { key: 'income', label: t('pages.accounts.kpi.income', { month: fmtMonthName(month) }), value: money(flow.income), meta: null },
+    { key: 'expense', label: t('pages.accounts.kpi.expense', { month: fmtMonthName(month) }), value: money(flow.expense), meta: null },
+  )
   if (ret !== undefined) {
     cells.push({
       key: 'return', label: t('pages.accounts.kpi.return'),

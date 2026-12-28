@@ -64,8 +64,10 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
     <section className="admin-panel" aria-labelledby={titleId}>
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t('data.accounts.history')}</h2>
-        {history.length > 0 && <span className="acc-card__meta">{all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP })}
-          {phone && <>, {t('pages.accounts.table.amountsIn', { currency })}</>}</span>}
+        {history.length > 0 && <span className="acc-card__meta">{[
+          history.length > 1 && (all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP })),
+          phone && t('pages.accounts.table.amountsIn', { currency }),
+        ].filter(Boolean).join(', ')}</span>}
       </div>
       {editor}
       {balanceOnly && <Notice as="p" tone="subtle">{t('pages.accounts.table.noFlows')}</Notice>}
