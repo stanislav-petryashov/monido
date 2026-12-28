@@ -1,4 +1,4 @@
-import { classLabel, fmtCompact, fmtCompactCurrency, fmtCurrency, fmtCurrencyCents, fmtDay, fmtDayNumeric, fmtDayYear, fmtDayTime, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtMonthRange, fmtNum, fmtPct, fmtDate, fmtMonths, fmtMonthShort, fmtMonthYear, fmtSpan, fmtYears } from '../../src/lib/formatters'
+import { classLabel, fmtCompact, fmtCompactCurrency, fmtCurrency, fmtDay, fmtDayNumeric, fmtDayYear, fmtDayTime, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtMonthRange, fmtNum, fmtPct, fmtDate, fmtMonths, fmtMonthShort, fmtMonthYear, fmtSpan, fmtYears } from '../../src/lib/formatters'
 import { applyFamilyLanguage, t } from '../../src/i18n/client'
 import { ru, withLanguage } from '../helpers/i18n'
 
@@ -25,7 +25,6 @@ describe('fmtCurrency', () => {
     for (const v of [NaN, Infinity]) {
       expect(fmtCurrency(v, 'USD')).toBe('—')
       expect(fmtCompactCurrency(v, 'USD')).toBe('—')
-      expect(fmtCurrencyCents(v, 'USD')).toBe('—')
     }
   })
 
@@ -42,9 +41,10 @@ describe('fmtCurrency', () => {
     expect(fmtCurrency(0, 'USD')).toBe('$0')
     expect(fmtCurrency(-0.004, 'USD')).toBe('$0')
   })
-  it('never shows an amount that is not zero as zero: one that rounds to 0 keeps its cents', () => {
-    expect(fmtCurrency(0.37, 'USD')).toBe('$0.37')
-    expect(fmtCurrency(-0.4, 'USD')).toBe('−$0.40')
+  it('never shows an amount that is not zero as zero: one that rounds to 0 reads as less than one', async () => {
+    expect(fmtCurrency(0.37, 'USD')).toBe('<$1')
+    expect(fmtCurrency(-0.4, 'USD')).toBe('>−$1')
+    await withLanguage('ru-RU', () => expect(fmtCurrency(0.4, 'RUB')).toBe('<1\u00a0₽'))
     expect(fmtCurrency(0.5, 'USD')).toBe('$1')
   })
   it('tells apart currencies that share a sign: the family may hold both', () => {
@@ -167,11 +167,12 @@ describe('fmtDayYear', () => {
 })
 
 describe('fmtMoney', () => {
-  it('always shows two decimals with thousands separators', () => {
-    expect(fmtMoney(48210.7)).toBe('48,210.70')
-    expect(fmtMoney(0)).toBe('0.00')
-    expect(fmtMoney(-0.002)).toBe('0.00')
-    expect(fmtMoney(-2300)).toBe('−2,300.00')
+  it('writes a whole amount with thousands separators and no currency', () => {
+    expect(fmtMoney(48210.7)).toBe('48,211')
+    expect(fmtMoney(0)).toBe('0')
+    expect(fmtMoney(-0.002)).toBe('0')
+    expect(fmtMoney(0.4)).toBe('<1')
+    expect(fmtMoney(-2300)).toBe('−2,300')
   })
 
   it('shows a dash when there is no number', () => {
@@ -273,19 +274,6 @@ it('keeps tiny percent signs and genuine zero with localized thresholds', async 
 })
 
 
-describe('fmtCurrencyCents', () => {
-  it('keeps cents, negative values and zero in the requested currency', () => {
-    expect(fmtCurrencyCents(12345, 'USD')).toBe('$12,345.00')
-    expect(fmtCurrencyCents(-12.34, 'GBP')).toBe('−£12.34')
-    expect(fmtCurrencyCents(0, 'USD')).toBe('$0.00')
-  })
-  it('uses Russian currency placement and separators', async () => {
-    await withLanguage('ru-RU', () => {
-      expect(fmtCurrencyCents(12345.67, 'RUB').replace(/\u00a0/g, ' ')).toBe('12 345,67 ₽')
-    })
-  })
-})
-
 describe('month and year counts in a language whose unit has a plural', () => {
   afterEach(async () => { await applyFamilyLanguage('en-US') })
 
@@ -328,7 +316,7 @@ describe('thousands in Spanish', () => {
   it('groups four-digit amounts as the input mask does (1.234), not only from five digits', async () => {
     await applyFamilyLanguage('es-ES')
     expect(fmtNum(1234)).toBe('1.234')
-    expect(fmtMoney(1234.5)).toBe('1.234,50')
+    expect(fmtMoney(1234.5)).toBe('1.235')
     expect(fmtCurrency(1234, 'EUR')).toBe('1.234\u00a0€')
   })
 })

@@ -25,6 +25,16 @@ export function formatNumber(value: number, lng: string, digits: number, { fixed
     .toLocaleString(lng, { minimumFractionDigits: fixed ? digits : 0, maximumFractionDigits: digits, useGrouping: GROUPING }).replace('-', '−')
 }
 
+/**
+ * An amount as every screen and message shows it: whole, no cents. One that rounds to zero without being zero reads '<1'
+ * ('>−1' below zero), never '0'. `format` writes a whole number of zero or more, with its currency sign where it has one.
+ */
+export function formatAmount(value: number, lng: string, format = (whole: number) => formatNumber(whole, lng, 0)): string {
+  const whole = Math.round(Math.abs(value))
+  if (whole === 0 && Math.abs(value) >= 0.005) return `${value < 0 ? '>−' : '<'}${format(1)}`
+  return `${value < 0 && whole > 0 ? '−' : ''}${format(whole)}`
+}
+
 /** A month-close problem: `monthClose.problem.<code>` with its fields listed (or, for a loan payment, the loan's name); `mask` stands for its amounts (privacy). */
 export function problemText(t: Translate, { code, fields, name, flow, lines, total }: ProblemParam['problem'], mask?: string): string {
   return t(`monthClose.problem.${code}`, {
@@ -44,7 +54,7 @@ function problemList(t: Translate, problems: readonly ProblemParam[]): string {
 
 /**
  * An i18next instance for `lang` with English as the fallback; shared by the browser and the server.
- * Interpolation formatters: `{{v, decimal}}`, `{{v, amount}}` (a sum, up to two decimals), `{{ym, month}}`, `{{ym, inMonth}}`, `{{ym, byMonth}}` / `fromMonth` / `untilMonth` / `inMonthYear` (the month with its year after a preposition), `{{date, day}}`, `{{list, problems}}`.
+ * Interpolation formatters: `{{v, decimal}}`, `{{v, amount}}` (the exact sums of a problem to fix, up to two decimals: rounded ones could read as equal), `{{ym, month}}`, `{{ym, inMonth}}`, `{{ym, byMonth}}` / `fromMonth` / `untilMonth` / `inMonthYear` (the month with its year after a preposition), `{{date, day}}`, `{{list, problems}}`.
  */
 export async function createI18n(lang: Language): Promise<i18n> {
   // copies: i18next keeps the objects it is given and merges added messages into them (the client's locale chunks), and the

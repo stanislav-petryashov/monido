@@ -1,10 +1,9 @@
 import { formatDateParts } from '../domain/dateFormat'
 import { currentDateFormat } from './dateFormat'
 import { currentLanguage, t } from '../i18n/client'
-import { formatNumber, GROUPING } from '../i18n/core'
+import { formatAmount, formatNumber, GROUPING } from '../i18n/core'
 import { dayOfMonth, inMonth, monthIndex, monthShort, monthTitle } from '../i18n/dates'
 import type { AccountClass } from '../domain/accounts'
-import { roundTo } from '../domain/fx'
 
 // Numbers and month names follow the UI language (src/i18n/client.ts)
 
@@ -14,7 +13,7 @@ const numberFormats = new Map<string, Intl.NumberFormat | null>()
 /** Narrow signs that more than one currency writes: the dollars, the yen and the yuan, the Nordic crowns, the pounds */
 const SHARED_SIGNS = ['$', '¥', 'kr', '£']
 
-function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', currency: string, digits = 2): Intl.NumberFormat | null {
+function numberFormat(kind: 'whole' | 'compact' | 'plain-compact', currency: string, digits = 2): Intl.NumberFormat | null {
   const language = currentLanguage()
   const key = `${language}|${kind}|${currency}|${digits}`
   if (!numberFormats.has(key)) {
@@ -23,7 +22,6 @@ function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', cur
     try {
       const build = (currencyDisplay: 'narrowSymbol' | 'symbol') => new Intl.NumberFormat(language,
         kind === 'whole' ? { style: 'currency', currency, currencyDisplay, minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: GROUPING }
-          : kind === 'cents' ? { style: 'currency', currency, currencyDisplay, minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: GROUPING }
           : kind === 'compact' ? { ...compact, style: 'currency', currency, currencyDisplay }
             : compact)
       const narrow = build('narrowSymbol')
@@ -38,28 +36,18 @@ function numberFormat(kind: 'whole' | 'cents' | 'compact' | 'plain-compact', cur
 }
 
 /**
- * A whole amount with the currency's sign in the UI language: '$1,235', '−£40', '2 718 $' in Russian.
- * An amount that is not zero never reads as zero: one that rounds to 0 keeps its cents ('$0.37' left on a loan).
- * A code Intl rejects is written after the number.
+ * A whole amount with the currency's sign in the UI language: '$1,235', '−£40', '2 718 $' in Russian; one below a unit reads
+ * '<$1' (formatAmount). A code Intl rejects is written after the number.
  */
 export function fmtCurrency(value: number, currency: string): string {
   if (!Number.isFinite(value)) return '—'
-  const rounded = Math.round(value)
-  if (rounded === 0 && roundTo(value, 2) !== 0) return fmtCurrencyCents(value, currency)
-  const abs = Math.abs(rounded)
   const format = numberFormat('whole', currency)
-  // a code Intl rejects is written after the number
-  const formatted = format ? format.format(abs) : `${abs.toLocaleString(currentLanguage(), { useGrouping: GROUPING })} ${currency}`
-  return rounded < 0 ? `−${formatted}` : formatted
+  return formatAmount(value, currentLanguage(), whole => format ? format.format(whole) : `${formatNumber(whole, currentLanguage(), 0)} ${currency}`)
 }
 
-/** An amount to the cent with the currency's sign: '$2,569.75', '2 569,75 $' in Russian; a code Intl rejects is written after the number. */
+/** The same as fmtCurrency: no screen shows cents. Left for its callers. */
 export function fmtCurrencyCents(value: number, currency: string): string {
-  if (!Number.isFinite(value)) return '—'
-  const cents = roundTo(value, 2)
-  const format = numberFormat('cents', currency)
-  const formatted = format ? format.format(Math.abs(cents)) : `${fmtMoney(Math.abs(cents))} ${currency}`
-  return cents < 0 ? `−${formatted}` : formatted
+  return fmtCurrency(value, currency)
 }
 
 /**
@@ -198,11 +186,8 @@ export function fmtSpan(months: number): string {
   return [y > 0 && t('units.years', { count: y, value: y }), (m > 0 || y === 0) && t('units.months', { count: m, value: m })].filter(Boolean).join(' ')
 }
 
-/** An amount in the account currency with two decimals: '12,345.60'; typographic minus; no number → '—'. */
+/** A whole amount with no unit: '12,346'; typographic minus; one below a unit reads '<1' (formatAmount); no number → '—'. */
 export function fmtMoney(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return '—'
-  const rounded = Number(value.toFixed(2))
-  return (rounded === 0 ? 0 : rounded)
-    .toLocaleString(currentLanguage(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: GROUPING })
-    .replace('-', '−')
+  return formatAmount(value, currentLanguage())
 }

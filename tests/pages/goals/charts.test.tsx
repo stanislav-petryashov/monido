@@ -84,14 +84,14 @@ describe('how the goals share the saving', () => {
     expect([...bars[17].querySelectorAll('rect title')].some(t => /^Financial independence by 55: \$1,934, May 2028$/.test(t.textContent ?? ''))).toBe(true)
   })
 
-  it('the table in cents adds up: needed 13 939,25, gets now 2 140,76, 11 798,49 short', () => {
+  it('the table shows whole amounts: needed 13 939, gets now 2 141, 11 798 short', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     const rows = [...shares().querySelectorAll('tbody tr')].map(r => [...r.querySelectorAll('td')].map(c => c.textContent))
     expect(rows).toEqual([
-      ['Trip to Japan', '$933.33', '$933.33', '—', 'May 2027'],
-      ['Emergency fund (6 months)', '$2,384.62', '$1,207.43', 'from June 2027: $2,141', 'May 2028'],
-      ['Financial independence by 55', '$10,621.30', '$0.00', 'from May 2028: $2,141', 'May 2046 at 8%'],
-      ['Total', '$13,939.25', '$2,140.76', '', '$11,798.49 short'],
+      ['Trip to Japan', '$933', '$933', '—', 'May 2027'],
+      ['Emergency fund (6 months)', '$2,385', '$1,207', 'from June 2027: $2,141', 'May 2028'],
+      ['Financial independence by 55', '$10,621', '$0', 'from May 2028: $2,141', 'May 2046 at 8%'],
+      ['Total', '$13,939', '$2,141', '', '$11,798 short'],
     ])
   })
 

@@ -47,7 +47,7 @@ const LEFT_OUT = ['otherMonths', 'otherCurrency', 'unread'] as const
 export function StatementDialog({ account, currency, month, categories, loanPayments, replaces, onApply, onCancel }: StatementDialogProps) {
   const { t } = useTranslation()
   const masked = useMoney()
-  const money = (v: number) => masked(v, currency, { cents: true })
+  const money = (v: number) => masked(v, currency)
   const word = (key: keyof StatementWords) => t(`data.statement.words.${key}`)
   const words: StatementWords = { amount: word('amount'), expense: word('expense'), text: word('text'), category: word('category'), ownTransfer: word('ownTransfer'), failed: word('failed') }
   const [file, setFile] = useState<{ name: string; table: StatementTable | null } | null>(null)

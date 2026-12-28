@@ -369,17 +369,17 @@ describe('Breakdown screen', () => {
     const table = await screen.findByRole('table', { name: 'Breakdown by month' })
     const rows = within(table).getAllByRole('row').slice(1)
     expect(rows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin USD', '$6,000.00 of $6,890.00$890.00 left', '$2,100.00 of $5,280.00$3,180.00 left'],
-      ['Wallet EUR', '€0.00 of €0.00No activity', '€0.00 of €300.00€300.00 left'],
-      ['Brisaluna CardOther source', '—', '1,200.50 EUR, 300.00 USD'],
-      ['CashOther source', '—', '80.00 EUR'],
+      ['RQuillmark Bank Robin USD', '$6,000 of $6,890$890 left', '$2,100 of $5,280$3,180 left'],
+      ['Wallet EUR', '€0 of €0No activity', '€0 of €300€300 left'],
+      ['Brisaluna CardOther source', '—', '1,201 EUR, 300 USD'],
+      ['CashOther source', '—', '80 EUR'],
     ])
     await openMonth('2031-08')
     const augustRows = within(screen.getByRole('table', { name: 'Breakdown by month' })).getAllByRole('row').slice(1)
     expect(augustRows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin USD', '$6,500.00 of —Total not entered', '$0.00 of $5,000.00$5,000.00 left'],
+      ['RQuillmark Bank Robin USD', '$6,500 of —Total not entered', '$0 of $5,000$5,000 left'],
       ['Old Bank the account is not in this month', '—', '—'],
-      ['Brisaluna CardOther source', '—', '900.00 EUR'],
+      ['Brisaluna CardOther source', '—', '900 EUR'],
     ])
     expect(within(augustRows[1]!).getByText('the account is not in this month')).toBeInTheDocument()
     // a closed month carries no mark
@@ -406,7 +406,7 @@ describe('Breakdown screen', () => {
     const dialog = await screen.findByRole('form', { name: 'Break down: Quillmark Bank (Robin), September 2031' })
     // in place: inside the month's table, under its account's row
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toContainElement(dialog)
-    expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890.00: 6,000.00 allocated, 890.00 unallocated')
+    expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890: 6,000 allocated, 890 unallocated')
     expect(within(dialog).getByLabelText('Amount: Income line 1')).toHaveValue('6,000')
     // the editor has the one Save; the only other filled buttons are the ones that add
     expect(within(dialog).getAllByRole('button', { name: 'Save' })).toHaveLength(1)
@@ -650,7 +650,7 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
-    expect(screen.getByText('1,200.50 EUR, 300.00 USD')).toBeInTheDocument()
+    expect(screen.getByText('1,201 EUR, 300 USD')).toBeInTheDocument()
     expect(screen.getByRole('table', { name: 'Breakdown by month' })).toHaveTextContent('Quillmark Bank Robin USD')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
@@ -681,8 +681,8 @@ it('shows allocation progress and remaining money without inventing completion f
   renderAdmin(<FlowsScreen />)
   const income = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
   expect(Number(income.getAttribute('aria-valuenow'))).toBeCloseTo(6000 / 6890 * 100)
-  expect(income).toHaveAttribute('aria-valuetext', '$6,000.00 of $6,890.00')
-  expect(screen.getByText('$890.00 left')).toBeInTheDocument()
+  expect(income).toHaveAttribute('aria-valuetext', '$6,000 of $6,890')
+  expect(screen.getByText('$890 left')).toBeInTheDocument()
   expect(screen.queryByRole('progressbar', { name: 'Income: Wallet' })).toBeNull()
   expect(screen.getByText('No activity')).toBeInTheDocument()
   await openMonth('2031-08')
@@ -703,7 +703,7 @@ it('masks allocation details and accessible amount text without hiding relative 
   renderAdmin(<PrivacyContext.Provider value={{ hidden: true, toggle: vi.fn() }}><FlowsScreen /></PrivacyContext.Provider>)
   const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
   expect(meter).toHaveAttribute('aria-valuetext', '••• of •••')
-  expect(meter.parentElement).not.toHaveTextContent('6,000.00')
+  expect(meter.parentElement).not.toHaveTextContent('6,000')
   expect(meter.parentElement).toHaveTextContent('••• left')
   expect(meter.outerHTML).not.toContain('6890')
 })
