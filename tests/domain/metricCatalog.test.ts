@@ -123,7 +123,7 @@ describe('metric catalog', () => {
   })
 
   it('shows the inflation the metric was really computed with, and its currency', () => {
-    expect(METRICS.real_growth_yoy.facts(makeSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', netWorthNow: null, netWorthYearAgo: null } })))
+    expect(METRICS.real_growth_yoy.facts(makeSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', year: null, netWorthNow: null, netWorthYearAgo: null } })))
       .toContainEqual({ label: 'metrics.fact.inflationUsedIn', labelParams: { currency: 'RUB' }, value: 8.7, kind: 'pct' })
     // no default inflation: without one the fact has no value
     expect(METRICS.real_growth_yoy.facts(makeSnapshot({ inflation: null })))

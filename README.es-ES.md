@@ -92,7 +92,7 @@ Características de la competencia a fecha de noviembre de 2026, extraídas de s
 
 ## Privacidad e IA
 
-Tus datos se quedan en la base de datos SQLite de tu servidor. El propio servidor solo envía fuera una petición de tipos de cambio (a Frankfurter, o a tu propia instancia) y, una vez al día, el nombre de la imagen para buscar actualizaciones (`UPDATE_CHECK=off` lo desactiva); solo contacta con Telegram si lo activas. El núcleo no lleva IA: el Asesor de Claude está apagado hasta que conectas tu propia cuenta de Claude, y entonces tu conversación y las cifras que Claude pide van a Anthropic a través de esa cuenta, nunca a través de la aplicación.
+Tus datos se quedan en la base de datos SQLite de tu servidor. El propio servidor solo envía fuera una petición de tipos de cambio (a Frankfurter, o a tu propia instancia), una vez al mes una petición de la inflación oficial del país de tu moneda (al Banco Mundial) y, una vez al día, el nombre de la imagen para buscar actualizaciones (`UPDATE_CHECK=off` lo desactiva); solo contacta con Telegram si lo activas. El núcleo no lleva IA: el Asesor de Claude está apagado hasta que conectas tu propia cuenta de Claude, y entonces tu conversación y las cifras que Claude pide van a Anthropic a través de esa cuenta, nunca a través de la aplicación.
 
 ## Estado del proyecto
 

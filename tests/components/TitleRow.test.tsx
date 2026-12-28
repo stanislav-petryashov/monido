@@ -1,4 +1,4 @@
-import { createRef, type ComponentProps } from 'react'
+import { type ComponentProps } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { TitleRow } from '../../src/components/layout/TitleRow'
 import { Freshness } from '../../src/components/layout/Freshness'
@@ -17,7 +17,7 @@ type Props = Partial<ComponentProps<typeof TitleRow>>
 
 /** The row as AppShell draws it: the data line as the subtitle; no snapshot in the cache is the loading state */
 const renderRow = (snapshot?: FinanceSnapshot, props: Props = {}) =>
-  renderWithSnapshot(<TitleRow title="Overview" subtitle={<Freshness />} drawerOpen={false} onMenu={() => {}} menuButtonRef={createRef()} {...props} />, snapshot)
+  renderWithSnapshot(<TitleRow title="Overview" subtitle={<Freshness />} {...props} />, snapshot)
 const subtitle = () => document.querySelector('.title-row__subtitle')
 
 beforeEach(() => {
@@ -40,20 +40,6 @@ describe('TitleRow', () => {
   it('does not reserve a page-action cluster when there are no actions', () => {
     renderRow(makeSnapshot())
     expect(document.querySelector('.title-row__end')).toBeNull()
-  })
-
-  it('has the hamburger that opens the drawer, before the title', () => {
-    const onMenu = vi.fn()
-    const ref = createRef<HTMLButtonElement>()
-    renderRow(makeSnapshot(), { onMenu, menuButtonRef: ref, drawerOpen: true })
-    const menu = screen.getByRole('button', { name: 'Open menu' })
-    expect(menu).toBe(ref.current)
-    expect(menu).toHaveClass('title-row__menu')
-    expect(menu).toHaveAttribute('aria-expanded', 'true')
-    expect(menu).toHaveAttribute('aria-controls', 'app-sidebar')
-    expect(menu.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    fireEvent.click(menu)
-    expect(onMenu).toHaveBeenCalledTimes(1)
   })
 
   it('renders the primary action before the currency pills, after the eye; no period pills', () => {

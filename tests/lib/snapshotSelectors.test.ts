@@ -143,8 +143,8 @@ describe('goalMetrics', () => {
     expect(goalMetrics(makeSnapshot({ goals: { ...base.goals, fire: { ...base.goals.fire!, requiredCagr: null } } })).requiredCagrPct).toBeNull()
   })
   it('gives the real return for the inflation and its currency, and none without them', () => {
-    const m = goalMetrics(makeSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', netWorthNow: null, netWorthYearAgo: null } }))
-    expect(m.inflation).toEqual({ ratePct: 8.7, currency: 'RUB', netWorthNow: null, netWorthYearAgo: null })
+    const m = goalMetrics(makeSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', year: null, netWorthNow: null, netWorthYearAgo: null } }))
+    expect(m.inflation).toEqual({ ratePct: 8.7, currency: 'RUB', year: null, netWorthNow: null, netWorthYearAgo: null })
     expect(m.realReturnPct).toBeCloseTo((1.08 / 1.087 - 1) * 100)
     // the parameter alone is not enough: the inflation needs its currency
     const none = goalMetrics(makeSnapshot({ parameters: { inflation_rate: 8.7 }, inflation: null }))

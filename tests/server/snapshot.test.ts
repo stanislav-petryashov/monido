@@ -138,7 +138,7 @@ describe('getSnapshot', () => {
     const s = await getSnapshot(db, { now: new Date('2031-09-23T09:00:00Z'), fetchImpl })
     expect(s.capital?.netWorth).toBe(200)
     expect(s.warnings.map(w => w.code)).not.toContain('fx_unknown_currency')
-    for (const [input] of fetchImpl.mock.calls) expect(new URL(String(input)).searchParams.get('quotes')).not.toContain('ARS')
+    for (const [input] of fetchImpl.mock.calls) expect(new URL(String(input)).searchParams.get('quotes') ?? '').not.toContain('ARS')
   })
 
   it('downloads a currency an account uses even when it left the project list', async () => {

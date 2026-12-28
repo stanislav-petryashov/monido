@@ -196,7 +196,7 @@
       }
     },
     "params": {
-      "inflationShown": "Inflation pour les calculs : {{rate}} % par an, en {{currency}}",
+      "inflationShown": "Inflation : {{rate}} % par an, {{currency}}",
       "inflationSaved": "Inflation enregistrée",
       "backupSaved": "Copie de la base de données enregistrée",
       "backupFailed": "Impossible de copier la base de données",
@@ -266,7 +266,7 @@
       "restoreWarning": "Les données seront remplacées. Nous conserverons d’abord une copie de la base de données actuelle. Les identifiants de connexion restent les mêmes.",
       "dateFormat": "Format de date",
       "currencySearchShort": "Code ou nom",
-      "returnMeaning": "Sert à la prévision de l’objectif « Indépendance financière ». Si le champ est vide, nous prenons {{rate}} %.",
+      "returnMeaning": "Sert à la prévision de l’objectif « Indépendance financière ». Sans chiffre de votre part, nous prenons {{rate}} %.",
       "returnInput": "Croissance de l’épargne, % par an",
       "returnShown": "Croissance de l’épargne : {{rate}} % par an",
       "returnInvalid": "De 0 à {{max}} %",
@@ -769,15 +769,15 @@
       "accountCurrencies": "Devises des comptes",
       "addCurrency": "Ajouter une devise",
       "trackOff": "Clôturer les mois avec les soldes seulement. Les revenus et dépenses déjà saisis sont conservés.",
-      "calculations": "Pour les calculs",
-      "calculationsNow": "inflation {{inflation}}, croissance de l’épargne {{growth}}",
-      "inflationUnset": "non renseignée",
       "inflationMeaning": "De combien le coût de la vie augmente en un an.",
       "otherCurrency": "Autre devise",
-      "imf": "Inflation par pays (FMI)",
-      "inflationMissing": "La croissance réelle du patrimoine net n’est pas calculée.",
+      "inflationMissing": "Monido réessaiera tout seul. Vous pouvez aussi définir votre propre chiffre.",
       "forTotals": "principale",
-      "inflationMissingTitle": "L’inflation n’est pas définie"
+      "inflationMissingTitle": "Le chiffre officiel de l’inflation n’est pas disponible",
+      "figuresTitle": "Inflation et croissance de l’épargne",
+      "ownFigure": "Définir mon propre chiffre",
+      "officialFigure": "Utiliser le chiffre officiel",
+      "inflationOfficial": "Le chiffre officiel de {{year}}, fourni par la Banque mondiale. Il se met à jour tout seul."
     },
     "history": {
       "title": "Importer l’historique",

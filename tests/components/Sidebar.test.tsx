@@ -193,7 +193,7 @@ describe('Sidebar', () => {
   })
 
   it('choosing a second-floor row closes the drawer, like a tile', () => {
-    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: query === '(max-width: 1199px)', addEventListener() {}, removeEventListener() {} })))
+    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: query === '(max-width: 640px)', addEventListener() {}, removeEventListener() {} })))
     const onClose = vi.fn()
     render(<Sidebar routes={routes} path="/accounts" open onClose={onClose} />)
     const section = screen.getByRole('navigation', { name: 'Assets' })
@@ -221,6 +221,18 @@ describe('Sidebar', () => {
     const toggle = () => screen.getByRole('button', { name: 'Compact menu' })
     const menu = () => screen.getByRole('complementary', { name: 'Menu' })
 
+    it('starts as icons in a window under 1024px, and a click keeps it open there', () => {
+      stubStorage('local')
+      vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: query === '(max-width: 1023px)', addEventListener() {}, removeEventListener() {} })))
+      const { unmount } = render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />)
+      expect(menu()).toHaveClass('sidebar--compact')
+      fireEvent.click(toggle())
+      expect(menu()).not.toHaveClass('sidebar--compact')
+      unmount()
+      render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />)
+      expect(menu()).not.toHaveClass('sidebar--compact')
+    })
+
     it('starts expanded and shrinks to icons on the toggle, keeping every accessible name', () => {
       stubStorage('local')
       render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />, withOpen(['2031-07', '2031-08']))
@@ -247,7 +259,7 @@ describe('Sidebar', () => {
       render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />)
       expect(menu()).toHaveClass('sidebar--compact')
       fireEvent.click(toggle())
-      expect(store.has(SIDEBAR_STORAGE_KEY)).toBe(false)
+      expect(store.get(SIDEBAR_STORAGE_KEY)).toBe('wide')
     })
 
     it('works with a blocked storage', () => {

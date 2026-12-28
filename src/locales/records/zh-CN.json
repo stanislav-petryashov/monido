@@ -192,7 +192,7 @@
       }
     },
     "params": {
-      "inflationShown": "用于计算的通货膨胀率：每年{{rate}}%，以{{currency}}计",
+      "inflationShown": "通货膨胀率：每年{{rate}}%，{{currency}}",
       "inflationSaved": "通货膨胀率已保存",
       "backupSaved": "数据库副本已保存",
       "backupFailed": "无法创建数据库副本",
@@ -262,7 +262,7 @@
       "restoreWarning": "数据将被替换。我们会先保留当前数据库的副本。登录信息保持不变。",
       "dateFormat": "日期格式",
       "currencySearchShort": "代码或名称",
-      "returnMeaning": "用于“财务自由”目标的预测。留空则按{{rate}}%计算。",
+      "returnMeaning": "用于“财务自由”目标的预测。如果你没有自己设置，则按{{rate}}%计算。",
       "returnInput": "储蓄增长，每年 %",
       "returnShown": "储蓄增长：每年{{rate}}%",
       "returnInvalid": "0 到{{max}}%",
@@ -731,15 +731,15 @@
       "accountCurrencies": "账户货币",
       "addCurrency": "添加货币",
       "trackOff": "仅用余额结算月份。之前录入的收入和支出会保留。",
-      "calculations": "用于计算",
-      "calculationsNow": "通货膨胀率{{inflation}}，储蓄增长{{growth}}",
-      "inflationUnset": "未设置",
       "inflationMeaning": "生活成本一年上涨多少。",
       "otherCurrency": "其他货币",
-      "imf": "各国通货膨胀率（IMF）",
-      "inflationMissing": "不计算净资产的实际增长。",
+      "inflationMissing": "Monido 会自动重试。你也可以自己设置数值。",
       "forTotals": "主要",
-      "inflationMissingTitle": "未设置通货膨胀率"
+      "inflationMissingTitle": "暂时没有官方通货膨胀率",
+      "figuresTitle": "通货膨胀和储蓄增长",
+      "ownFigure": "自己设置数值",
+      "officialFigure": "使用官方数值",
+      "inflationOfficial": "{{year}}年的官方数值，来自世界银行。会自动更新。"
     },
     "history": {
       "title": "导入历史",

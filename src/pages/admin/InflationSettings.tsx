@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { apiSend } from '../../lib/api'
 import { refreshSnapshot } from '../../lib/useFinanceData'
 import { fmtNum } from '../../lib/formatters'
+import type { Inflation } from '../../domain/types'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
 import { saveParameter, type Currency, type Parameter } from './shared'
 import { parseDecimal } from './amount'
@@ -13,18 +14,15 @@ import { Select } from './ui/Select'
 import { Notice } from '../../components/ui/Notice'
 import { useSingleFlight } from './useSingleFlight'
 
-/** Inflation by country, % a year */
-const IMF_URL = 'https://www.imf.org/external/datamapper/PCPIPCH'
 const WRITES = ['parameters', 'currencies'].map(table => tableQuery(table).queryKey)
 
 /**
- * The inflation real growth is measured against, and its currency: inflation belongs to the country the family spends
- * in, so it is entered once, in that country's currency: the family's own unless another is chosen. No default rate: until
- * it is set, there is no real growth.
- * The value is the `inflation_rate` parameter (created on the first save); the currency is the `inflation` flag of the
+ * The inflation real growth is measured against. The server takes the official figure of the family currency's country
+ * (`official`, from the snapshot); the family may set its own instead, in the currency of the country it spends in.
+ * Its own value is the `inflation_rate` parameter (created on the first save); the currency is the `inflation` flag of the
  * currencies table. Every write refreshes the snapshot.
  */
-export function InflationSettings({ parameters, currencies, familyCurrency, readOnly }: { parameters: Parameter[]; currencies: Currency[]; familyCurrency: string; readOnly: boolean }) {
+export function InflationSettings({ parameters, currencies, familyCurrency, official, readOnly }: { parameters: Parameter[]; currencies: Currency[]; familyCurrency: string; /** undefined while the snapshot loads or failed */ official: Inflation | null | undefined; readOnly: boolean }) {
   const { t } = useTranslation()
   const send = useSnapshotWrite(WRITES)
   const queryClient = useQueryClient()
@@ -34,11 +32,11 @@ export function InflationSettings({ parameters, currencies, familyCurrency, read
   const saved = { text: stored ? String(stored.value) : '', currency: flagged?.code ?? familyCurrency }
   const [draft, setDraft] = useState<typeof saved | null>(null)
   const [choosing, setChoosing] = useState(false)
+  const [editing, setEditing] = useState(false)
   const shown = draft ?? saved
   const otherCurrency = choosing || saved.currency !== familyCurrency
   const value = parseDecimal(shown.text)
   const invalid = shown.text !== '' && value === null
-  const changed = shown.text !== saved.text || shown.currency !== saved.currency
   const unchanged = value === stored?.value && shown.currency === flagged?.code
   const valid = value !== null && currencies.some(c => c.code === shown.currency)
 
@@ -64,11 +62,38 @@ export function InflationSettings({ parameters, currencies, familyCurrency, read
           throw error
         }
       }, t('data.params.inflationSaved'), t('data.common.saveFailed'))
-      if (done) setDraft(null)
+      if (done) close()
     })
   }
 
-  if (readOnly) return <p className="note note--help">{stored && flagged ? t('data.params.inflationShown', { rate: fmtNum(stored.value, 3), currency: flagged.code }) : t('data.general.inflationMissingTitle')}</p>
+  function close() {
+    setDraft(null)
+    setChoosing(false)
+    setEditing(false)
+  }
+
+  /** Forgets the family's own figure and its currency: the server fills in the official one */
+  async function restoreOfficial() {
+    if (readOnly || !stored) return
+    await run(async () => {
+      const done = await send(async () => {
+        await apiSend(`/api/admin/parameters/${stored.rowid}`, 'DELETE')
+        if (flagged) await apiSend(`/api/admin/currencies/${flagged.rowid}`, 'PUT', { inflation: 0 })
+      }, t('data.params.inflationSaved'), t('data.common.saveFailed'))
+      if (done) close()
+    })
+  }
+
+  const own = stored && flagged ? { ratePct: stored.value, currency: flagged.code } : null
+  const inUse = own ?? official
+  if (readOnly || !editing) return (
+    <div>
+      {inUse ? <p>{t('data.params.inflationShown', { rate: fmtNum(inUse.ratePct, 3), currency: inUse.currency })}</p>
+        : official === null && <Notice tone="warning" title={t('data.general.inflationMissingTitle')}>{t('data.general.inflationMissing')}</Notice>}
+      {!own && official?.year && <p className="note note--help">{t('data.general.inflationOfficial', { year: official.year })}</p>}
+      {!readOnly && <button type="button" className="link-button" aria-label={`${t('data.general.ownFigure')}: ${t('data.params.inflationInput')}`} onClick={() => setEditing(true)}>{t('data.general.ownFigure')}</button>}
+    </div>
+  )
   return (
     <form onSubmit={e => { e.preventDefault(); void save() }} aria-label={t('data.params.inflationInput')}>
       <fieldset className="general-fieldset" disabled={pending}>
@@ -83,13 +108,13 @@ export function InflationSettings({ parameters, currencies, familyCurrency, read
             </Select>
           </Field>}
         </div>
-        <p className="note note--help">{t('data.general.inflationMeaning')} <a className="link-accent" href={IMF_URL} target="_blank" rel="noopener noreferrer">{t('data.general.imf')}</a></p>
+        <p className="note note--help">{t('data.general.inflationMeaning')}</p>
         {!otherCurrency && <p className="note"><button type="button" className="link-button" onClick={() => setChoosing(true)}>{t('data.general.otherCurrency')}</button></p>}
-        {!stored || !flagged ? <Notice tone="warning" title={t('data.general.inflationMissingTitle')}>{t('data.general.inflationMissing')}</Notice> : null}
-        {(changed || (stored && !flagged)) && <div className="general-actions">
-          {changed && <button type="button" className="btn btn--ghost" onClick={() => setDraft(null)}>{t('common.cancel')}</button>}
+        <div className="general-actions">
+          {stored && <button type="button" className="btn btn--ghost" onClick={() => void restoreOfficial()}>{t('data.general.officialFigure')}</button>}
+          <button type="button" className="btn btn--ghost" onClick={close}>{t('common.cancel')}</button>
           <button type="submit" className="btn btn--primary" disabled={!valid || unchanged}>{t('data.common.save')}</button>
-        </div>}
+        </div>
       </fieldset>
     </form>
   )

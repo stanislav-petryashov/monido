@@ -196,7 +196,7 @@
       }
     },
     "params": {
-      "inflationShown": "Inflación para los cálculos: {{rate}} % anual, en {{currency}}",
+      "inflationShown": "Inflación: {{rate}} % anual, {{currency}}",
       "inflationSaved": "Inflación guardada",
       "backupSaved": "Copia de la base de datos guardada",
       "backupFailed": "No se ha podido hacer una copia de la base de datos",
@@ -266,7 +266,7 @@
       "restoreWarning": "Los datos se sustituirán. Antes guardaremos una copia de la base de datos actual. Los datos de inicio de sesión no cambian.",
       "dateFormat": "Formato de fecha",
       "currencySearchShort": "Código o nombre",
-      "returnMeaning": "Se usa en la previsión del objetivo «Independencia financiera». Si lo dejas vacío, tomamos un {{rate}} %.",
+      "returnMeaning": "Se usa en la previsión del objetivo «Independencia financiera». Si no pones tu propia cifra, tomamos un {{rate}} %.",
       "returnInput": "Crecimiento del ahorro, % anual",
       "returnShown": "Crecimiento del ahorro: {{rate}} % anual",
       "returnInvalid": "De 0 a {{max}} %",
@@ -769,15 +769,15 @@
       "accountCurrencies": "Monedas de las cuentas",
       "addCurrency": "Añadir una moneda",
       "trackOff": "Cerrar los meses solo con saldos. Los ingresos y gastos introducidos antes se conservan.",
-      "calculations": "Para los cálculos",
-      "calculationsNow": "inflación {{inflation}}, crecimiento del ahorro {{growth}}",
-      "inflationUnset": "sin indicar",
       "inflationMeaning": "Cuánto se encarece la vida en un año.",
       "otherCurrency": "Otra moneda",
-      "imf": "Inflación por países (FMI)",
-      "inflationMissing": "El crecimiento real del patrimonio neto no se calcula.",
+      "inflationMissing": "Monido volverá a intentarlo por su cuenta. También puedes poner tu propia cifra.",
       "forTotals": "principal",
-      "inflationMissingTitle": "No se ha fijado la inflación"
+      "inflationMissingTitle": "La cifra oficial de inflación no está disponible",
+      "figuresTitle": "Inflación y crecimiento del ahorro",
+      "ownFigure": "Poner mi propia cifra",
+      "officialFigure": "Usar la cifra oficial",
+      "inflationOfficial": "La cifra oficial de {{year}}, del Banco Mundial. Se actualiza sola."
     },
     "history": {
       "title": "Importar historial",

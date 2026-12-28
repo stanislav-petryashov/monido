@@ -92,7 +92,7 @@ Monido 与最接近的托管净资产追踪工具 Kubera，以及 Actual Budget 
 
 ## 隐私和 AI
 
-你的数据保存在你服务器上的 SQLite 数据库中。服务器本身只对外发送汇率请求（发往 Frankfurter 或你自己的实例），以及每天一次发送镜像名称以检查更新（`UPDATE_CHECK=off` 可以关闭）；只有在你开启 Telegram 后才会连接 Telegram。核心中没有 AI：在你连接自己的 Claude 账户之前，Claude 顾问是关闭的；连接之后，你的对话和 Claude 请求的数字会通过这个账户发送给 Anthropic，从不经过应用本身。
+你的数据保存在你服务器上的 SQLite 数据库中。服务器本身只对外发送汇率请求（发往 Frankfurter 或你自己的实例）、每月一次请求你的货币所属国家的官方通货膨胀率（发往世界银行），以及每天一次发送镜像名称以检查更新（`UPDATE_CHECK=off` 可以关闭）；只有在你开启 Telegram 后才会连接 Telegram。核心中没有 AI：在你连接自己的 Claude 账户之前，Claude 顾问是关闭的；连接之后，你的对话和 Claude 请求的数字会通过这个账户发送给 Anthropic，从不经过应用本身。
 
 ## 项目状态
 

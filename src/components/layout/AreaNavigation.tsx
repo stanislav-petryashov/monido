@@ -5,7 +5,7 @@ import { navigate } from '../../lib/router'
 import { Select } from '../../pages/admin/ui/Select'
 
 /** The drawer width of shell.css: while the menu is a closed drawer (or the phone sheet) the area's pages are drawn under its title; wider, the always-visible menu's second floor lists them */
-const DRAWER = '(max-width: 1199px)'
+const DRAWER = '(max-width: 1023px)'
 
 /** Task areas use enabled route metadata; pages retain their own providers and leave guards. */
 export function AreaNavigation({ path, routes }: { path: string; routes: RouteDef[] }) {

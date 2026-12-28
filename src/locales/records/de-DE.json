@@ -194,7 +194,7 @@
       }
     },
     "params": {
-      "inflationShown": "Inflation für Berechnungen: {{rate}} % pro Jahr, in {{currency}}",
+      "inflationShown": "Inflation: {{rate}} % pro Jahr, {{currency}}",
       "inflationSaved": "Inflation gespeichert",
       "backupSaved": "Datenbankkopie gespeichert",
       "backupFailed": "Datenbankkopie konnte nicht erstellt werden",
@@ -264,7 +264,7 @@
       "restoreWarning": "Die Daten werden ersetzt. Zuerst bewahren wir eine Kopie der aktuellen Datenbank auf. Die Anmeldedaten bleiben gleich.",
       "dateFormat": "Datumsformat",
       "currencySearchShort": "Code oder Name",
-      "returnMeaning": "Wird für die Prognose des Ziels „Finanzielle Unabhängigkeit“ verwendet. Bleibt das Feld leer, rechnen wir mit {{rate}} %.",
+      "returnMeaning": "Wird für die Prognose des Ziels „Finanzielle Unabhängigkeit“ verwendet. Ohne eigenen Wert rechnen wir mit {{rate}} %.",
       "returnInput": "Wachstum der Ersparnisse, % pro Jahr",
       "returnShown": "Wachstum der Ersparnisse: {{rate}} % pro Jahr",
       "returnInvalid": "Von 0 bis {{max}} %",
@@ -750,15 +750,15 @@
       "accountCurrencies": "Kontowährungen",
       "addCurrency": "Währung hinzufügen",
       "trackOff": "Monate nur mit Salden abschließen. Bisher eingegebene Einnahmen und Ausgaben bleiben erhalten.",
-      "calculations": "Für Berechnungen",
-      "calculationsNow": "Inflation {{inflation}}, Wachstum der Ersparnisse {{growth}}",
-      "inflationUnset": "nicht festgelegt",
       "inflationMeaning": "Um wie viel das Leben in einem Jahr teurer wird.",
       "otherCurrency": "Andere Währung",
-      "imf": "Inflation nach Land (IWF)",
-      "inflationMissing": "Das reale Wachstum des Nettovermögens wird nicht berechnet.",
+      "inflationMissing": "Monido versucht es von selbst erneut. Sie können auch einen eigenen Wert festlegen.",
       "forTotals": "Hauptwährung",
-      "inflationMissingTitle": "Inflation ist nicht festgelegt"
+      "inflationMissingTitle": "Der offizielle Inflationswert ist nicht verfügbar",
+      "figuresTitle": "Inflation und Wachstum der Ersparnisse",
+      "ownFigure": "Eigenen Wert festlegen",
+      "officialFigure": "Offiziellen Wert verwenden",
+      "inflationOfficial": "Der offizielle Wert für {{year}} von der Weltbank. Er aktualisiert sich von selbst."
     },
     "history": {
       "title": "Verlauf importieren",

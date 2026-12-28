@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { PHONE } from '../../src/lib/media'
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { AppShell } from '../../src/components/layout/AppShell'
 import { t } from '../../src/i18n/client'
@@ -118,6 +119,7 @@ describe('AppShell', () => {
       const more = screen.getByRole('button', { name: 'More' })
       fireEvent.click(more)
       expect(more).toHaveAttribute('aria-expanded', 'true')
+      expect(document.querySelector('.shell__main')).toHaveAttribute('inert')
       fireEvent.keyDown(document, { key: 'Escape' })
       expect(more).toHaveAttribute('aria-expanded', 'false')
       expect(more).toHaveFocus()
@@ -147,20 +149,19 @@ describe('AppShell', () => {
       await waitFor(() => expect(heading).toHaveFocus())
     })
 
-    it('gives the focus to the menu button when the bar is gone: the window grew while the menu was open', async () => {
+    it('closes the menu when the window grows past a phone while it is open', async () => {
       const media = { matches: true, listeners: [] as ((e: { matches: boolean }) => void)[] }
       vi.stubGlobal('matchMedia', vi.fn((query: string) => ({
-        matches: query.includes('max-width') ? media.matches : false,
-        addEventListener: (_: string, listener: (e: { matches: boolean }) => void) => { if (query.includes('max-width')) media.listeners.push(listener) },
+        get matches() { return query === PHONE && media.matches },
+        addEventListener: (_: string, listener: (e: { matches: boolean }) => void) => { if (query === PHONE) media.listeners.push(listener) },
         removeEventListener() {},
       })))
-      renderApp()
+      const { container } = renderApp()
       await screen.findByRole('heading', { level: 1, name: title('/') })
       fireEvent.click(screen.getByRole('button', { name: 'More' }))
+      expect(container.querySelector('.shell__main')).toHaveAttribute('inert')
       act(() => { media.matches = false; media.listeners.forEach(l => l({ matches: false })) })
-      expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
-      fireEvent.keyDown(document, { key: 'Escape' })
-      expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus()
+      expect(container.querySelector('.shell__main')).not.toHaveAttribute('inert')
     })
 
     it('has no bottom bar on a wide screen', async () => {
@@ -169,44 +170,5 @@ describe('AppShell', () => {
       await screen.findByRole('heading', { level: 1, name: title('/') })
       expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
     })
-  })
-
-  describe('between the phone and the wide screen', () => {
-    /** matchMedia answering `(max-width: N)` and `(min-width: N)` queries for a window `width` pixels wide */
-    const viewport = (width: number) => vi.stubGlobal('matchMedia', vi.fn((query: string) => {
-      const max = /max-width:\s*(\d+)px/.exec(query)
-      const min = /min-width:\s*(\d+)px/.exec(query)
-      const matches = max ? width <= Number(max[1]) : min ? width >= Number(min[1]) : false
-      return { matches, media: query, addEventListener() {}, removeEventListener() {} }
-    }))
-    afterEach(() => vi.unstubAllGlobals())
-
-    it('at 900px the hamburger sits in the title row: opening it focuses the first tile, Escape gives the focus back', async () => {
-      viewport(900)
-      renderApp()
-      await screen.findByRole('heading', { level: 1, name: title('/') })
-      const hamburger = screen.getByRole('button', { name: 'Open menu' })
-      expect(hamburger).toHaveClass('title-row__menu')
-      expect(hamburger.closest('.title-row')).not.toBeNull()
-      expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
-      fireEvent.click(hamburger)
-      const tiles = within(document.getElementById('app-sidebar')!).getAllByRole('link').filter(a => a.classList.contains('tile'))
-      expect(tiles[0]).toHaveFocus()
-      fireEvent.keyDown(document, { key: 'Escape' })
-      expect(hamburger).toHaveFocus()
-    })
-  })
-
-  it('the open drawer is announced by the hamburger and makes the page inert', async () => {
-    const { container } = renderApp()
-    await screen.findByRole('heading', { level: 1, name: title('/') })
-    const hamburger = screen.getByRole('button', { name: 'Open menu' })
-    expect(hamburger).toHaveAttribute('aria-expanded', 'false')
-    expect(hamburger).toHaveAttribute('aria-controls', 'app-sidebar')
-    fireEvent.click(hamburger)
-    expect(hamburger).toHaveAttribute('aria-expanded', 'true')
-    expect(container.querySelector('.shell__main')).toHaveAttribute('inert')
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(container.querySelector('.shell__main')).not.toHaveAttribute('inert')
   })
 })

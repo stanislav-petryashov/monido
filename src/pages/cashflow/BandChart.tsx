@@ -101,7 +101,8 @@ export function BandChart({ months, period, selected, onPick, fmt, fmtCompact, c
           <pattern id={`${uid}-saved`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line className="cfband__hatch" x1="0" y1="0" x2="0" y2="6" /></pattern>
           <pattern id={`${uid}-over`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line className="cfband__hatch cfband__hatch--over" x1="0" y1="0" x2="0" y2="6" /></pattern>
         </defs>
-        {i0 >= 0 && <rect className="cfband__period" x={round1(L + step * i0)} y={T - 16} width={round1(step * (i1 - i0 + 1))} height={H - T - 4} rx={6} />}
+        {/* a lone month would tint the whole chart */}
+        {i0 >= 0 && months.length > 1 && <rect className="cfband__period" x={round1(L + step * i0)} y={T - 16} width={round1(step * (i1 - i0 + 1))} height={H - T - 4} rx={6} />}
         {ticks.map((v, j) => (
           <g key={v}>
             <line className="cfband__grid" x1={L} x2={round1(W - R)} y1={round1(Y(v))} y2={round1(Y(v))} />

@@ -117,10 +117,7 @@
         "text": "Claude es un asistente de IA. Revisa la pregunta ya preparada, cópiala y pégala en tu chat con Claude. Monido no envía nada por su cuenta. La pregunta lleva los importes reales, aunque estén ocultos en la pantalla.",
         "preview": "Previsualizar pregunta"
       },
-      "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo.",
-      "inSettings": {
-        "text": "Claude puede leer por sí mismo las cifras de la familia y responder en tu chat. Se conecta en <settings>Ajustes → Conectar Claude</settings>."
-      }
+      "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo."
     }
   }
 }

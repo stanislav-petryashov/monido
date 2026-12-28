@@ -1,4 +1,3 @@
-import { createRef } from 'react'
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { TitleRow } from '../../../src/components/layout/TitleRow'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
@@ -17,7 +16,7 @@ function demo(left: number, installUrl: string | null = INSTALL) {
   setAuth({ mode: 'demo', authenticated: true, demo: { hint: 'demo-family', expiresAt: NOW + left, installUrl, expired: false, restarted: false, families: [], launches: 0 } })
 }
 
-const renderRow = () => renderWithSnapshot(<TitleRow title="Overview" drawerOpen={false} onMenu={() => {}} menuButtonRef={createRef()} />, emptySnapshot())
+const renderRow = () => renderWithSnapshot(<TitleRow title="Overview" />, emptySnapshot())
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))

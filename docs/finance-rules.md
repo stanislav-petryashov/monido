@@ -8,7 +8,7 @@ How Monido calculates each figure and judges it: the formulas, the zones and the
 
 **Database:** SQLite; the schema is in [schema.md](schema.md)  
 **Currency:** the snapshot is in the display currency chosen on the dashboard (any project currency); accounts, flows and properties may be in any currency, and each amount is converted at the rate of its own date (a balance at its month end, a flow at its month start; goals at today's rate). Rates come from Frankfurter, with the family's manual rates (Settings → General) on top  
-**Inflation:** the `parameters` table → `inflation_rate` (% a year), in its own currency: the `currencies` row with `inflation = 1`, the currency the family spends in. There is no default: without both the rate and the currency, real growth is `—` and is left out of the score  
+**Inflation:** the family's own figure (`parameters` → `inflation_rate`, % a year, in the `currencies` row with `inflation = 1`, the currency the family spends in); without one, the latest official yearly consumer-price inflation (World Bank, `FP.CPI.TOTL.ZG`, at most three years old) of the family currency's country, rounded to 0.1. Without either, real growth is `—` and is left out of the score  
 **Default analysis period:** the last closed month and the 3- and 12-month windows before it  
 **Family members:** the names in `members` (e.g. Robin, Noa); an account, loan or property has an owner; one recorded without one before this was required counts in the family's figures and under "No member". A member named `Shared` (created by migration 0002 for joint accounts) is the joint owner: the advisor does not count its income as anyone's salary
 

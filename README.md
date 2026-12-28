@@ -92,7 +92,7 @@ Competitor features as of November 2026, from their own websites and documentati
 
 ## Privacy and AI
 
-Your data stays in the SQLite database on your server. The server itself sends out only a request for exchange rates (to Frankfurter, or to your own instance) and, once a day, the image name to check for updates (`UPDATE_CHECK=off` stops it); Telegram is contacted only if you turn it on. The core has no AI in it: the Claude advisor is off until you connect your own Claude account, and then your conversation and the numbers Claude asks for go to Anthropic through that account, never through the app.
+Your data stays in the SQLite database on your server. The server itself sends out only a request for exchange rates (to Frankfurter, or to your own instance), once a month a request for the official inflation of your currency's country (to the World Bank) and, once a day, the image name to check for updates (`UPDATE_CHECK=off` stops it); Telegram is contacted only if you turn it on. The core has no AI in it: the Claude advisor is off until you connect your own Claude account, and then your conversation and the numbers Claude asks for go to Anthropic through that account, never through the app.
 
 ## Project status
 

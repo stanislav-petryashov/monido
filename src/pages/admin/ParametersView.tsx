@@ -10,9 +10,7 @@ import { InflationSettings } from './InflationSettings'
 import { ExpectedReturnSettings } from './ExpectedReturnSettings'
 import { FamilySettings } from './FamilySettings'
 import { useFamilyCurrency, useFamilySettings, useSaveFamilySetting } from '../../lib/familySettings'
-import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
-import { expectedReturn } from '../../domain/goals'
-import { fmtPct } from '../../lib/formatters'
+import { useSnapshot } from '../../lib/useFinanceData'
 import { Switch } from '../../components/ui/Switch'
 import { useCan } from '../../lib/rights'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
@@ -44,7 +42,7 @@ function GeneralParameters() {
   const canEdit = useCan('edit')
   const rates = useAdminRows('fx_manual_rates')
   const params = parameters.rows
-  const inflation = params.find(p => p.key === 'inflation_rate')
+  const snapshot = useSnapshot().data
   const currencies = [...currencyRows.rows].sort((a, b) => a.code.localeCompare(b.code))
 
   return (
@@ -59,23 +57,16 @@ function GeneralParameters() {
       </FamilySettings>}
       {settings.data && <TrackFlowsSetting on={settings.data.trackFlows} />}
       {parameters.query.data !== undefined && currencyRows.query.data !== undefined && settings.data !== undefined && (
-        <DisclosureGroup>
-          <Disclosure title={t('data.general.calculations')} hint={t('data.general.calculationsNow', {
-            inflation: inflation && currencies.some(c => Number(c.inflation) === 1) ? fmtPct(inflation.value, { digits: 3 }) : t('data.general.inflationUnset'),
-            growth: fmtPct(expectedReturn(Object.fromEntries(params.map(p => [p.key, p.value]))) * 100),
-          })}>
-            <div className="form-stack">
-              <InflationSettings parameters={params} currencies={currencies} familyCurrency={familyCurrency} readOnly={!canEdit} />
-              <ExpectedReturnSettings parameters={params} readOnly={!canEdit} />
-            </div>
-          </Disclosure>
-        </DisclosureGroup>
+        <SettingsSection title={t('data.general.figuresTitle')}>
+          <InflationSettings parameters={params} currencies={currencies} familyCurrency={familyCurrency} official={snapshot?.inflation} readOnly={!canEdit} />
+          <ExpectedReturnSettings parameters={params} readOnly={!canEdit} />
+        </SettingsSection>
       )}
     </div>
   )
 }
 
-/** Settings → General: language and currency, currencies and rates, and the figures for calculations, folded. */
+/** Settings → General: language and currency, currencies and rates, inflation and savings growth. */
 export function ParametersView() {
   return <div className="parameters-content"><GeneralParameters /></div>
 }

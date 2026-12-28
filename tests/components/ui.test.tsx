@@ -7,7 +7,6 @@ import { PasswordInput } from '../../src/components/ui/PasswordInput'
 import { Switch } from '../../src/components/ui/Switch'
 import { Notice } from '../../src/components/ui/Notice'
 import { Ring } from '../../src/components/ui/Ring'
-import { createRef } from 'react'
 import { TitleRow } from '../../src/components/layout/TitleRow'
 import { requestPageFocus } from '../../src/lib/pageFocus'
 import { renderWithSnapshot } from '../helpers/render'
@@ -97,7 +96,7 @@ describe('Switch', () => {
 
 describe('TitleRow', () => {
   const row = (props: { subtitle?: string } = {}) =>
-    renderWithSnapshot(<TitleRow title="Overview" drawerOpen={false} onMenu={() => {}} menuButtonRef={createRef()} {...props} />)
+    renderWithSnapshot(<TitleRow title="Overview" {...props} />)
 
   it('renders the title as the focus target h1 and takes a page focus requested before it mounted', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))

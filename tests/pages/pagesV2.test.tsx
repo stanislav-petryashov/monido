@@ -123,7 +123,7 @@ describe('Goals v2', () => {
   })
 
   it('names the inflation and its currency in the real-return note, or says it is not set', () => {
-    const { container, unmount } = renderPage(<Goals />, fireSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', netWorthNow: null, netWorthYearAgo: null } }))
+    const { container, unmount } = renderPage(<Goals />, fireSnapshot({ inflation: { ratePct: 8.7, currency: 'RUB', year: null, netWorthNow: null, netWorthYearAgo: null } }))
     expect(pageText(container)).toMatch(/8\.7%.*\(RUB\)/)
     unmount()
     const none = renderPage(<Goals />, fireSnapshot({ inflation: null }))

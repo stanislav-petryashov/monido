@@ -196,7 +196,7 @@
       }
     },
     "params": {
-      "inflationShown": "Inflação para os cálculos: {{rate}} % ao ano, em {{currency}}",
+      "inflationShown": "Inflação: {{rate}}% ao ano, {{currency}}",
       "inflationSaved": "Inflação salva",
       "backupSaved": "Cópia do banco de dados salva",
       "backupFailed": "Não foi possível fazer uma cópia do banco de dados",
@@ -266,7 +266,7 @@
       "restoreWarning": "Os dados serão substituídos. Primeiro guardaremos uma cópia do banco de dados atual. Os dados de login continuam os mesmos.",
       "dateFormat": "Formato de data",
       "currencySearchShort": "Código ou nome",
-      "returnMeaning": "Usado na previsão da meta “Independência financeira”. Se ficar em branco, usamos {{rate}}%.",
+      "returnMeaning": "Usado na previsão da meta “Independência financeira”. Se você não definir a sua taxa, usamos {{rate}}%.",
       "returnInput": "Crescimento das economias, % ao ano",
       "returnShown": "Crescimento das economias: {{rate}}% ao ano",
       "returnInvalid": "De 0 a {{max}}%",
@@ -769,15 +769,15 @@
       "accountCurrencies": "Moedas das contas",
       "addCurrency": "Adicionar uma moeda",
       "trackOff": "Fechar os meses só com saldos. Receitas e despesas informadas antes são mantidas.",
-      "calculations": "Para os cálculos",
-      "calculationsNow": "inflação {{inflation}}, crescimento das economias {{growth}}",
-      "inflationUnset": "não definida",
       "inflationMeaning": "Quanto a vida fica mais cara em um ano.",
       "otherCurrency": "Outra moeda",
-      "imf": "Inflação por país (FMI)",
-      "inflationMissing": "O crescimento real do patrimônio líquido não é calculado.",
+      "inflationMissing": "O Monido vai tentar de novo sozinho. Você também pode definir a sua própria taxa.",
       "forTotals": "principal",
-      "inflationMissingTitle": "A inflação não está definida"
+      "inflationMissingTitle": "A taxa oficial de inflação não está disponível",
+      "figuresTitle": "Inflação e crescimento das economias",
+      "ownFigure": "Definir minha própria taxa",
+      "officialFigure": "Usar a taxa oficial",
+      "inflationOfficial": "A taxa oficial de {{year}}, do Banco Mundial. Ela se atualiza sozinha."
     },
     "history": {
       "title": "Importar histórico",
