@@ -1134,7 +1134,7 @@
           "cushion": "- 应急资金：{{value}}个月的支出",
           "loans": "- 贷款：{{list}}{{more}}",
           "loan": "{{name}} {{balance}}，利率{{rate}}%",
-          "noRate": "（无利率）",
+          "noRate": "（无汇率）",
           "loansMore": "；另有{{n}}笔",
           "goals": "- 目标：{{list}}",
           "surplus": "目标存入富余{{value}}/月",

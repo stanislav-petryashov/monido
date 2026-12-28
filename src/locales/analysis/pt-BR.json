@@ -197,7 +197,7 @@
       "added": "Vocês mesmos guardaram {{amount}}.",
       "tookOut": "Você gastou {{amount}} a mais: as despesas ficaram acima das receitas.",
       "flatBalances": "Em {{period}}, o patrimônio líquido quase não mudou: {{change}}.",
-      "addedPaid": "Com a dívida quitada, vocês mesmos guardaram {{amount}}."
+      "addedPaid": "Com a dívida amortizada, vocês mesmos guardaram {{amount}}."
     },
     "yardstick_one": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses.",
     "yardstick_many": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses.",
