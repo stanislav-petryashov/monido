@@ -121,7 +121,6 @@ describe('what the page draws', () => {
   it('counts the month\'s confirmations without the negative accounts; a confirmed account without a rate is confirmed', () => {
     const progress = confirmationProgress(aggregateAvailability('2024-03', [usd, { ...eur, valueBase: null }, pension, debt], [assessments[0], assessments[1]]))
     expect(progress).toMatchObject({ total: 3, confirmed: 2, waiting: [pension] })
-    expect(progress.accounts.map(a => a.confirmed)).toEqual([true, true, false])
   })
   it('orders the card: available at once, then not available, then the rest, keeping the order inside each', () => {
     const extra: AccountValue = { ...pension, name: 'New' }

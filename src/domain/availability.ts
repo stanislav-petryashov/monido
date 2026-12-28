@@ -92,10 +92,11 @@ export function availabilityParts(aggregate: Aggregate): { total: number; availa
   return { total, available: aggregate.available, availableShare: share(aggregate.available), parts: parts.map(p => ({ ...p, share: share(p.amount) })) }
 }
 
-/** The month's confirmation so far: accounts to confirm (non-negative), the ones confirmed or counted without it (`assumed`), and those still waiting, in list order. */
-export function confirmationProgress(aggregate: Aggregate): { total: number; confirmed: number; accounts: { account: AccountValue; confirmed: boolean }[]; waiting: AccountValue[] } {
-  const accounts = aggregate.accounts.filter(({ status }) => status !== 'negative').map(({ account, status }) => ({ account, confirmed: status === 'confirmed' || status === 'missingFx' }))
-  return { total: accounts.length, confirmed: accounts.filter(a => a.confirmed).length, accounts, waiting: accounts.filter(a => !a.confirmed).map(a => a.account) }
+/** The month's confirmation so far: how many accounts to confirm (non-negative), how many confirmed or counted without it (`assumed`), and those still waiting, in list order. */
+export function confirmationProgress(aggregate: Aggregate): { total: number; confirmed: number; waiting: AccountValue[] } {
+  const accounts = aggregate.accounts.filter(({ status }) => status !== 'negative')
+  const waiting = accounts.filter(({ status }) => status !== 'confirmed' && status !== 'missingFx').map(({ account }) => account)
+  return { total: accounts.length, confirmed: accounts.length - waiting.length, waiting }
 }
 
 /** The accounts card's order: the latest answer available at once first, then not available, then the rest (no answer, a negative balance); the given order within each group. */

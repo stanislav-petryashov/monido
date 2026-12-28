@@ -102,20 +102,19 @@ describe('the hero, confirmed', () => {
 
 describe('the hero, waiting', () => {
   beforeEach(() => { stored = confirmed().filter(a => a.name !== 'Pension') })
-  it('shows a dash, how many are confirmed and a segment per account', async () => {
+  it('says how many answers it waits for and asks about the first account', async () => {
     await draw()
     const h = within(hero())
-    expect(h.getByText('—')).toBeInTheDocument()
-    expect(h.getByText(/Answer for the accounts that wait to calculate the total\. 2 of 3 counted\./)).toBeInTheDocument()
-    expect([...hero().querySelectorAll('.avail-wait__segs > i')].map(i => i.classList.contains('is-on'))).toEqual([true, true, false])
-    expect(h.getByRole('button', { name: 'Confirm June (1 account)' })).toHaveClass('btn--primary')
+    expect(h.getByText('Waiting for an answer on 1 account')).toBeInTheDocument()
+    expect(h.getByText('Pension: can you take this money at once?')).toBeInTheDocument()
+    expect(h.getByRole('button', { name: 'Answer' })).toHaveClass('btn--primary')
   })
   it('the button opens the first unconfirmed account, focuses its editor and steps back from primary', async () => {
     await draw()
-    fireEvent.click(within(hero()).getByRole('button', { name: /Confirm June \(/ }))
-    const editor = within(row('Pension')).getByRole('form', { name: 'Confirm Pension' })
+    fireEvent.click(within(hero()).getByRole('button', { name: 'Answer' }))
+    const editor = within(row('Pension')).getByRole('form', { name: 'Answer: Pension' })
     expect(editor.contains(document.activeElement)).toBe(true)
-    expect(within(hero()).getByRole('button', { name: /Confirm June \(/ })).toHaveClass('btn--ghost')
+    expect(within(hero()).getByRole('button', { name: 'Answer' })).toHaveClass('btn--ghost')
   })
   it('viewers get no button', async () => {
     state.canEdit = false
@@ -126,20 +125,17 @@ describe('the hero, waiting', () => {
 
 describe('the account rows', () => {
   const chip = (name: string) => row(name).querySelector('.chip')!
-  const bar = (name: string) => [...row(name).querySelectorAll<HTMLElement>('.avail-mb > i')].map(i => i.className.replace('avail-part--', ''))
   const caption = (name: string) => row(name).querySelector('.avail-row__caption')!.textContent
-  it('draws each account in its currency with its own bar, caption and chip', async () => {
+  it('draws each account in its currency with its caption and chip', async () => {
     await draw()
     expect(row('Checking').querySelector('.avail-row__meta')?.textContent).toBe('Robin Bank USD')
     expect(row('Checking').querySelector('.lane__avatar')).toHaveTextContent('R')
-    expect(bar('Checking')).toEqual(['commitments', 'free'])
-    expect(caption('Checking')).toBe('free $8,000; set aside $2,000: commitments')
+    expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments')
     expect(chip('Checking')).toHaveTextContent('Confirmed')
     expect(chip('Checking')).toHaveAttribute('data-color', 'success')
     expect(within(row('Savings')).getByText('€5,000')).toBeInTheDocument()
-    expect(caption('Savings')).toBe('free €0; set aside €5,000: cushion, goals')
-    expect(bar('Pension')).toEqual(['unavailable'])
-    expect(caption('Pension')).toBe('not available at once')
+    expect(caption('Savings')).toBe('€5,000 is not to be touched: cushion, goals')
+    expect(caption('Pension')).toBe('')
     expect(chip('Pension')).toHaveTextContent('Not available')
     expect(chip('Pension')).toHaveAttribute('data-color', 'secondary')
     expect(screen.getByText('counted 3 of 3; amounts in the account\'s currency')).toBeInTheDocument()
@@ -161,21 +157,20 @@ describe('the account rows', () => {
     expect(caption('Savings')).toBe('not counted until the month\'s exchange rate is known')
     expect(document.querySelector('.avail-flow')).toBeNull()
   })
-  it('base EUR with USD accounts: the bar and minis in EUR, the rows in each account\'s currency', async () => {
+  it('base EUR with USD accounts: the minis in EUR, the rows in each account\'s currency', async () => {
     const usd = (a: AccountValue): AccountValue => ({ ...a, valueBase: a.valueBase === null ? null : a.value * (a.currency === 'USD' ? 0.9 : 1) })
     await draw(snap([checking, { ...savings, valueBase: 5000 }, pension].map(usd), { baseCurrency: 'EUR' }))
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('€7,200')
     expect(within(hero()).getByText('€32,000 in all')).toBeInTheDocument()
     expect(within(row('Checking')).getByText('$10,000')).toBeInTheDocument()
-    expect(caption('Checking')).toBe('free $8,000; set aside $2,000: commitments')
+    expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments')
   })
-  it('last month\'s answer: "needs confirmation", its values as placeholders when the balance changed, prefilled when not', async () => {
+  it('last month\'s answer: "needs an answer", its values as placeholders when the balance changed, prefilled when not', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 4800, reserve: 4000, goals: 800 })]
     const view = await draw()
-    expect(chip('Savings')).toHaveTextContent('Needs confirmation')
+    expect(chip('Savings')).toHaveTextContent('Needs an answer')
     expect(caption('Savings')).toBe('in May: available, set aside €4,800')
-    expect(bar('Savings')).toEqual([])
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm Savings' }))
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Answer: Savings' }))
     const cushion = within(row('Savings')).getByRole('textbox', { name: 'Cushion (EUR)' })
     expect(cushion).toHaveValue('')
     expect(cushion).toHaveAttribute('placeholder', '4,000')
@@ -183,14 +178,14 @@ describe('the account rows', () => {
     view.unmount()
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', reserve: 4000, goals: 1000 })]
     await draw()
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm Savings' }))
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Answer: Savings' }))
     expect(within(row('Savings')).getByRole('textbox', { name: 'Cushion (EUR)' })).toHaveValue('4,000')
     expect(within(row('Savings')).getByText(/the same in May/)).toBeInTheDocument()
   })
   it('this month\'s answer that no longer fits says so in its own caption', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { reserve: 6000 })]
     await draw()
-    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent("this month's amounts do not fit the balance: confirm again")
+    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent("this month's amounts do not fit the balance: answer again")
   })
   it('a balance changed after this month\'s confirmation says so', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { balance: 4000, reserve: 4000 })]
@@ -206,14 +201,14 @@ describe('a bank account without an answer', () => {
     await draw()
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$15,500')
     expect(row('Savings').querySelector('.chip')).toHaveTextContent('Available')
-    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €5,000')
+    expect(row('Savings').querySelector('.avail-row__caption')).toBeEmptyDOMElement()
     expect(within(row('Savings')).getByRole('button', { name: 'Change Savings' })).toBeInTheDocument()
   })
 })
 
 describe('the editor in the row', () => {
   beforeEach(() => { stored = confirmed().filter(a => a.name === 'Checking') })
-  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: new RegExp(`^(Confirm|Change) ${name}$`) }))
+  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: new RegExp(`^(Answer:|Change) ${name}$`) }))
   const field = (name: string, label: string) => within(row(name)).getByRole('textbox', { name: label })
   const availableNow = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: 'Available at once' }))
   it('hides the fields when the money is not available at once', async () => {
@@ -247,11 +242,11 @@ describe('the editor in the row', () => {
     expect(within(row('Savings')).getByRole('form')).toBeInTheDocument()
     failPut = null
     fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
-    await waitFor(() => expect(within(row('Pension')).getByRole('form', { name: 'Confirm Pension' })).toBeInTheDocument())
+    await waitFor(() => expect(within(row('Pension')).getByRole('form', { name: 'Answer: Pension' })).toBeInTheDocument())
     expect(within(row('Savings')).queryByRole('form')).toBeNull()
     expect(writes.at(-1)!.body).toEqual(of(savings, { reserve: 4000 }))
     await waitFor(() => expect(row('Savings').querySelector('.chip')).toHaveTextContent('Confirmed'))
-    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('free €1,000; set aside €4,000: cushion')
+    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('€4,000 is not to be touched: cushion')
   })
   it('a new bank account starts as available at once, another kind as not available', async () => {
     await draw()
@@ -313,7 +308,7 @@ describe('the editor in the row', () => {
     fireEvent.change(field('Checking', 'Cushion (USD)'), { target: { value: '100' } })
     stored = [...stored.filter(a => a.name !== 'Checking'), of(checking, { commitments: 3000 })]
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'availability'] }) })
-    await waitFor(() => expect(row('Checking').querySelector('.avail-row__caption')).toHaveTextContent('set aside $3,000'))
+    await waitFor(() => expect(row('Checking').querySelector('.avail-row__caption')).toHaveTextContent('$3,000 is not to be touched'))
     expect(field('Checking', 'Cushion (USD)')).toHaveValue('100')
     expect(field('Checking', 'Commitments (USD)')).toHaveValue('2,500')
   })
