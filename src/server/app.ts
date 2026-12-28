@@ -377,9 +377,10 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
     const actor = c.get('actor')
     return guard(c.req, { tag: 'admin', conflict: 'data_conflict', failure: method === 'GET' ? 'load_failed' : 'save_failed' }, async () => {
       if (method === 'GET' && rowid === null) {
-        const limit = table === 'change_log' ? ' LIMIT 100' : ''
+        // the last 100 changes and the rest of the oldest one's minute: the page counts a minute's changes as one row
+        const recent = table === 'change_log' ? ' WHERE substr(ts, 1, 16) >= COALESCE((SELECT substr(ts, 1, 16) FROM change_log ORDER BY id DESC LIMIT 1 OFFSET 99), \'\')' : ''
         const [dataResult, columns] = await Promise.all([
-          db.prepare(`SELECT *, rowid FROM ${table} ORDER BY rowid DESC${limit}`).all(),
+          db.prepare(`SELECT *, rowid FROM ${table}${recent} ORDER BY rowid DESC`).all(),
           tableColumns(db, table),
         ])
         const page: AdminRows<Record<string, unknown>> = { rows: dataResult.results, columns: columns.map(col => col.name) }
