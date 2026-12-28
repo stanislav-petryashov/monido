@@ -27,7 +27,11 @@ function parseInput(body: unknown): HistoryInput {
     return { month: text(x.month), values }
   })
   if (b.flows === undefined) return { accounts, months }
-  const list = (v: unknown) => (Array.isArray(v) ? v.map(x => (x ?? {}) as Record<string, unknown>) : [])
+  const list = (v: unknown) => {
+    if (v === undefined) return []
+    if (!Array.isArray(v)) throw new InputError('invalid_json')
+    return v.map(x => (x ?? {}) as Record<string, unknown>)
+  }
   const number = (v: unknown) => (typeof v === 'number' ? v : Number.NaN)
   return {
     accounts, months,

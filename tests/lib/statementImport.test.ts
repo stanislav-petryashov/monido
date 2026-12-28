@@ -48,6 +48,10 @@ describe('groupEntries', () => {
     expect(groupsOf(paid, { links: { [key]: 4 } })[0]).toMatchObject({ initial: '4', known: true })
     expect(groupsOf(paid, { links: { [key]: 99 } })[0].known).toBe(false)
     expect(groupsOf(paid, { links: { [key]: loanChoice('Gone') } })[0].known).toBe(false)
+    // a loan in another currency cannot take these payments
+    const loan = { month: '2031-06', name: 'Car', amount: 1 }
+    expect(groupsOf(paid, { links: { [key]: loanChoice('Car') }, loans: [{ ...loan, currency: 'EUR' }] })[0].known).toBe(false)
+    expect(groupsOf(paid, { links: { [key]: loanChoice('Car') }, loans: [{ ...loan, currency: 'USD' }] })[0].initial).toBe(loanChoice('Car'))
     expect(groupsOf(paid, { links: { [key]: OWN } })[0].initial).toBe(OWN)
   })
 

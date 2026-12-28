@@ -105,17 +105,17 @@ export function groupEntries(entries: Entry[], ctx: GroupContext): Group[] {
     const key = `${e.currency}|${income ? 'in' : 'out'}|${byPayee ? 'p' : 'c'}|${norm(name)}`
     const group = groups.get(key)
     if (group) { group.entries.push(e); continue }
-    const found = known(key, byPayee ? null : name, income, ctx)
+    const found = known(key, byPayee ? null : name, income, e.currency, ctx)
     groups.set(key, { key, name, income, cash, currency: e.currency, rate: ctx.rates[e.currency] ?? 1, entries: [e], initial: found ?? (cash ? OWN : NONE), known: found !== null })
   }
   return [...groups.values()]
 }
 
 /** The earlier answer, else the category named like the bank's; money back into an expense category is a refund */
-function known(key: string, category: string | null, income: boolean, ctx: GroupContext): Choice | null {
+function known(key: string, category: string | null, income: boolean, currency: string, ctx: GroupContext): Choice | null {
   const link = ctx.links[key]
   if (typeof link === 'number' && ctx.categories.some(c => c.id === link && c.kind !== 'loan_payment')) return String(link)
-  if (link === OWN || (typeof link === 'string' && ctx.loans.some(l => loanChoice(l.name) === link))) return link
+  if (link === OWN || (typeof link === 'string' && ctx.loans.some(l => l.currency === currency && loanChoice(l.name) === link))) return link
   if (category === null) return null
   const open = ctx.categories.filter(c => c.kind !== 'loan_payment')
   // a bank's name may hold a comma itself ("Phone, internet"), so the list is searched as text

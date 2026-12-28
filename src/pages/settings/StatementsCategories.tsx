@@ -16,7 +16,7 @@ interface StatementsCategoriesProps {
   entries: Entry[]
   months: ReadonlySet<string>
   categories: SpendingCategory[]
-  loans: string[]
+  loans: { name: string; currency: string }[]
   choices: Record<string, Choice>
   /** Questions left without an answer */
   skipped: string[]
@@ -56,7 +56,7 @@ export function StatementsCategories({ groups: all, entries: read, months, categ
       {offered(g.income).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
       {/* money back from a shop lowers the expense */}
       {g.income && <optgroup label={t('data.statements.refund')}>{offered(false).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>}
-      {!g.income && loans.map(name => <option key={name} value={loanChoice(name)}>{t('data.statements.loan', { name })}</option>)}
+      {!g.income && [...new Set(loans.filter(l => l.currency === g.currency).map(l => l.name))].map(name => <option key={name} value={loanChoice(name)}>{t('data.statements.loan', { name })}</option>)}
     </>
   )
   const row = (g: Group) => (

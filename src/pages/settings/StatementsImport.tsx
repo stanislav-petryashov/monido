@@ -160,7 +160,7 @@ function Steps({ state, context, categories, onClose, onLoaded }: StepsProps) {
           onFiles={setFiles} onBack={() => void confirmDiscard().then(ok => { if (ok) onClose() })} onNext={() => go('categories')} />
       )}
       {step === 'categories' && (
-        <StatementsCategories groups={groups} entries={entries} months={monthSet} categories={categories} loans={[...new Set(context.loans.map(l => l.name))]}
+        <StatementsCategories groups={groups} entries={entries} months={monthSet} categories={categories} loans={context.loans}
           choices={choices} skipped={skipped} onChoice={(key, choice) => setChoices(all => ({ ...all, [key]: choice }))} onSkip={key => setSkipped(all => [...all, key])}
           onBack={() => go('files')} onNext={() => { setProblems(null); go('check'); void check() }} />
       )}

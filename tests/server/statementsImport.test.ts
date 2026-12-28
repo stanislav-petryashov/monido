@@ -59,6 +59,7 @@ describe('past months from statements', () => {
   it('a refused import writes neither rows nor answers', async () => {
     await expect(importHistory(db, { ...body, flows: body.flows.slice(1) }, actor, NOW)).rejects.toMatchObject({ code: 'history_has_problems' })
     await expect(importHistory(db, { ...body, links: { a: { b: 1 } } }, actor, NOW)).rejects.toMatchObject({ code: 'invalid_value' })
+    await expect(importHistory(db, { ...body, loans: {} }, actor, NOW)).rejects.toMatchObject({ code: 'invalid_json' })
     expect(counts()).toMatchObject({ assets: 1, monthly_cashflow: 1 })
     expect((await getStatementContext(db, NOW)).links).toEqual({})
   })
