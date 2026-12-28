@@ -536,3 +536,6 @@
 body:has(.close-intro) .title-row__title:not(:focus) {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
 }
+/* folded rows inside the settings card: their text on the card's edge, the hover running past it */
+.general-settings > .disclosure-group { margin-inline: calc(-1 * var(--sp-3)); }
+@media (max-width: 640px) { .general-settings > .disclosure-group { margin-inline: calc(-1 * var(--sp-2)); } }
