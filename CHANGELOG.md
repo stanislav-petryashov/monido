@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-28
+
+A major version because Claude's connector lost the six tools of family voting (see Removed). Updating is the usual one: the database is not changed and nothing needs to be set up.
+
 ### Added
 
 - German, Spanish, French, Brazilian Portuguese and Chinese are complete again: every new text of this version is translated. Translations now live in this repository only, no longer on Weblate; corrections are welcome as a pull request or an issue.
@@ -67,7 +71,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The "No member" button of the owner filter on Overview. What has no owner still counts in the family's figures.
 - "Income beyond salary" on Financial health: it said nearly the same as the share of expenses covered by passive income. Its weight in the health score goes to that share, so the score may change slightly.
-- Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies.
+- Family proposals and voting: sending a scenario to the family, voting in Telegram or on the site, the vote right and the proposal settings. Claude still weighs a purchase, a loan or a goal. Earlier proposals and votes stay in the database and its copies. The connector no longer has `preview_proposal`, `propose_to_family`, `get_proposal`, `list_proposals`, `revise_proposal` and `withdraw_proposal`.
 
 ### Fixed
 
@@ -624,7 +628,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v1.27.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/stanislav-petryashov/monido/compare/v1.27.0...v2.0.0
 [1.27.0]: https://github.com/stanislav-petryashov/monido/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/stanislav-petryashov/monido/compare/v1.25.0...v1.26.0
 [1.25.0]: https://github.com/stanislav-petryashov/monido/compare/v1.24.0...v1.25.0
