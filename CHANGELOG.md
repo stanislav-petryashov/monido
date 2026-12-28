@@ -72,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A form that refuses a field always says why: now and then only the red border showed.
 - The advisor's stress test (the largest earner's income stops) counts expenses not sorted into categories. It counted only the sorted mandatory ones, so a family that had sorted a small part of its expenses was told the test was passed.
 - "Left for living" in the advisor's answers no longer includes expenses that are not sorted into categories: they may be mandatory.
 - A loan payment is in "Loan payments" by itself on "Income and expenses" and Overview. It counted as not split, so "Split <amount>" asked for money the app already knew about.
