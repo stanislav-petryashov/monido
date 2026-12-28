@@ -162,7 +162,6 @@
     "dataFor": "<lead>Данные за </lead><month/>",
     "dataForOpen": "Данные за {{month}}. <close>{{open}} ещё не внесён</close>",
     "dataForOpenRange": "Данные за {{month}}. <close>{{open}} ещё не внесены</close>",
-    "ratesLoading": "Курс…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Сделать",
     "openMonthSub": "{{month}}",
@@ -198,10 +197,11 @@
   "cards": {
     "zone": {
       "known": "Зона: {{zone}}. Пороги: {{thresholds}}",
-      "unknown": "Зона не определена. Пороги: {{thresholds}}"
+      "unknown": "Зона не определена. Пороги: {{thresholds}}",
+      "upTo": "до {{value}}",
+      "from": "от {{value}}"
     },
     "compare": {
-      "closedMonth": "По расходам за {{month}}",
       "typical": "По средним расходам за 3 мес",
       "typicalShort": "по средним за 3 мес"
     }
@@ -299,14 +299,14 @@
     "months_few": "{{value}} мес",
     "months_many": "{{value}} мес",
     "months_other": "{{value}} мес",
-    "monthsOfIncome_one": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_few": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_many": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_other": "{{value}} мес. <unit>дохода</unit>",
+    "monthsOfIncome_one": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_few": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_many": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_other": "{{value}} мес <unit>дохода</unit>",
     "health": {
       "pct": "%",
       "months": " мес",
-      "monthsOfIncome": " мес. дохода"
+      "monthsOfIncome": " мес дохода"
     },
     "years_one": "{{value}} год",
     "years_few": "{{value}} года",
@@ -753,7 +753,8 @@
     "availableMoney": "Доступные деньги",
     "settings": "Настройки",
     "familyAccess": "Семья и доступ",
-    "data": "Данные"
+    "data": "Данные",
+    "closeShort": "Месяц"
   },
   "pages": {
     "overview": {
@@ -781,7 +782,11 @@
         "overspentIn": "Потратили больше дохода {{inMonth}}",
         "savedYear": "за 12 месяцев {{amount}}",
         "savings": "Накопили",
-        "savingsOf": "счета, наличные и инвестиции"
+        "savingsOf": "счета, наличные и инвестиции",
+        "chartAfter": "График появится после {{month}}",
+        "chartNeeds": "Для линии нужны два закрытых месяца. {{month}} можно закрыть с {{day}}.",
+        "chartNeedsOpen": "Для линии нужны два закрытых месяца. {{month}} уже можно закрыть.",
+        "chartImport": "Вели остатки в таблице? <import>Загрузите историю</import>, и график будет сразу."
       },
       "ledger": {
         "title": "Счета и долги",
@@ -811,7 +816,8 @@
         "categories": "Расходы по категориям",
         "all": "Все категории ({{total}})",
         "less": "Свернуть",
-        "incomplete": "Для подсчёта расходов нужны данные по всем счетам и курсы валют за месяц."
+        "incomplete": "Для подсчёта расходов нужны данные по всем счетам и курсы валют за месяц.",
+        "split": "Не разложено, <split>Разложить</split>"
       },
       "loadError": "Ошибка загрузки данных",
       "closeCta": "Внести {{month}}",
@@ -822,12 +828,12 @@
       "firstAccounts": "Добавьте счета, чтобы увидеть капитал",
       "firstAccountsCta": "Добавить счета",
       "importOld": "Есть старая таблица? <import>Загрузите её</import>",
-      "importHint": "Вели балансы на конец месяца в таблице? <import>Импортируйте историю</import>, чтобы не закрывать каждый прошлый месяц вручную.",
       "family": {
-        "title": "Цели и финансовое здоровье",
         "goals": "Цели семьи",
         "amount": "{{current}} из {{target}}",
-        "short": "Чтобы успеть ко всем целям, не хватает {{amount}} в месяц."
+        "short": "Чтобы успеть ко всем целям, не хватает {{amount}} в месяц.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "Чтобы успеть, не хватает {{amount}} в месяц."
       },
       "toMonth": "{{amount}} к {{month}}",
       "savingsRate": "норма сбережений {{rate}}",
@@ -895,7 +901,6 @@
       }
     },
     "assets": {
-      "fullList": "Полный список активов",
       "finding": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; сильнее всего упал «{{loser}}»: {{loss}}.",
       "findingGainOnly": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; ничего не упало.",
       "findingLossOnly": "Ничего не выросло; сильнее всего упал актив «{{loser}}»: {{loss}}.",
@@ -903,7 +908,6 @@
       "findingFx": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; сильнее всего упал «{{loser}}»: {{loss}}, только из-за курса.",
       "findingLossOnlyFx": "Ничего не выросло; сильнее всего упал актив «{{loser}}»: {{loss}}, только из-за курса.",
       "periodLabel": "Период",
-      "firstMonth": "Здесь появятся изменения за месяц, 3 месяца и год, когда вы закроете второй месяц.",
       "period": {
         "month": "Месяц",
         "quarter": "3 месяца",
@@ -929,11 +933,7 @@
         "member": "По владельцу",
         "currency": "По валюте"
       },
-      "holdings_one": "{{count}} позиция",
-      "holdings_few": "{{count}} позиции",
-      "holdings_many": "{{count}} позиций",
-      "holdings_other": "{{count}} позиции",
-      "liquid": "Доступно сразу <b>{{amount}}</b>, {{share}} активов на банковских счетах. Брокерские можно вывести за несколько дней, недвижимость продать за месяцы.",
+      "liquid": "Сразу доступны <b>{{amount}}</b> на банковских счетах.",
       "historyTitle_one": "Активы за {{count}} месяц",
       "historyTitle_few": "Активы за {{count}} месяца",
       "historyTitle_many": "Активы за {{count}} месяцев",
@@ -944,25 +944,30 @@
       "historyTitleYears_other": "Активы за {{count}} года",
       "historySince": "с {{month}} {{year}}",
       "historyEvent": "{{month}}: {{change}}, самый большой месяц",
-      "historyMore": "Подробная история: проценты, отдельные ряды, любые даты",
+      "historyMore": "Вся история",
       "holdingsTitle": "Счета и имущество",
       "cols": {
-        "holding": "Счёт или имущество, владелец",
-        "value": "Стоимость, доля",
         "change": "Изменение {{period}}"
       },
-      "shareOf": "{{share}} активов",
       "fxOnly": "только курс {{currency}}",
       "noChange": "без изменений",
       "opened": "появился за период",
       "closed": "закрыт за период",
-      "liquidAny": "Доступно сразу <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "Сразу доступны <b>{{amount}}</b>.",
       "noRate": "нет курса",
       "startNoRate": "нет курса на начало",
       "incomplete": "Некоторые значения активов за этот период недоступны.",
       "incompleteHistory": "Некоторые данные истории капитала недоступны.",
       "comparisonUnavailable": "сравнение недоступно",
-      "compositionHidden": "Счета и имущество с нулём или минусом на полосках не видны: {{count}}. В суммах они учтены, а найти их можно в списке ниже."
+      "compositionHidden": "Счета и имущество с нулём или минусом на полосках не видны: {{count}}. В суммах они учтены, а найти их можно в списке ниже.",
+      "liquidBroker": "Деньги с брокерских счетов выводят несколько дней.",
+      "liquidEstate": "Недвижимость продают месяцами.",
+      "one": {
+        "real_estate": "Недвижимость",
+        "broker": "Брокерский счёт",
+        "bank": "Банковский счёт",
+        "other": "Другое"
+      }
     },
     "accounts": {
       "noRate": "без курса: {{count}}"
@@ -1094,10 +1099,8 @@
     },
     "goals": {
       "title": "Цели",
-      "todoLate_one": "{{count}} цель не успевает к сроку",
-      "todoLate_few": "{{count}} цели не успевают к сроку",
-      "todoLate_many": "{{count}} целей не успевают к сроку",
-      "todoLate_other": "{{count}} цели не успевают к сроку"
+      "lateOne": "Цель «{{name}}» не успевает к сроку",
+      "lateMany": "Не успевают к сроку: {{names}}"
     },
     "health": {
       "route": "Финансовое здоровье",
@@ -1115,7 +1118,6 @@
       "noData": "Недостаточно данных для оценки",
       "noDataText": "Чтобы посчитать показатели, нужны остатки счетов и доходы с расходами хотя бы за один месяц. Внесите их в",
       "noDataLink": "раздел «Внести месяц»",
-      "todoMetric": "{{name}}: нужно поработать",
       "now": "Сейчас",
       "independence": "Независимость от активного дохода",
       "short": "Здоровье",
@@ -1145,10 +1147,19 @@
         "overspent": "Тратите больше, чем зарабатываете.",
         "aheadOfPrices": "За год капитал вырос быстрее цен на {{value}}.",
         "behindPrices": "За год капитал отстал от цен на {{value}}."
+      },
+      "todo": {
+        "savings_rate": "Откладываете {{value}} дохода: {{zone}}",
+        "savings_rate_overspent": "Тратите больше, чем зарабатываете: {{zone}}",
+        "emergency_months": "Запас на {{value}}: {{zone}}",
+        "debt_to_asset": "Долги {{value}} от всего, что есть: {{zone}}",
+        "real_growth_yoy": "Рост капитала за год с поправкой на цены {{value}}: {{zone}}",
+        "avg_debt_rate": "Банки берут {{value}} в год: {{zone}}",
+        "consumer_debt_months": "Долги без ипотеки на {{value}} дохода: {{zone}}",
+        "debt_payment_ratio": "На кредиты уходит {{value}} дохода: {{zone}}"
       }
     },
     "claude_prompts": {
-      "show": "Показать вопрос для Claude: {{title}}",
       "hint": "Вопрос для Claude",
       "dialog": {
         "title": "Вопрос для Claude: {{title}}",
@@ -1202,7 +1213,8 @@
           "surplus": "профицит взносов на цели {{value}}/мес",
           "shortfall": "не хватает {{value}}/мес взносов на цели"
         }
-      }
+      },
+      "ask": "Спросить Claude"
     },
     "advisor": {
       "title": "Советник",
@@ -1225,7 +1237,7 @@
       "startDay": "С какого числа",
       "hour": "Во сколько",
       "timezone": "Часовой пояс",
-      "zoneError": "Не знаю такого часового пояса. Выберите из списка, например Europe/Moscow",
+      "zoneError": "Не знаю такого часового пояса. Выберите другой из списка",
       "repeats": "Повторяется каждый день, пока месяц не закрыт",
       "sent": "Отправлено",
       "sendFailed": "Не удалось отправить",
@@ -1244,9 +1256,7 @@
         "openApp": "Откройте «Внести месяц» в приложении.",
         "test": "Пробное сообщение: напоминания о незакрытых месяцах настроены."
       },
-      "timezoneHint": "Например, Europe/Moscow или Asia/Yekaterinburg",
-      "detect": "Определить",
-      "zoneNow": "{{offset}}, сейчас {{time}}"
+      "zoneNow": "Там сейчас {{time}}"
     }
   },
   "users": {
@@ -1398,7 +1408,7 @@
     "recipients": "Получатели",
     "recipientsHint": "Кому отправлять напоминания в Telegram.",
     "schedule": "Расписание",
-    "scheduleHint": "Для всех получателей. Время указано в выбранном часовом поясе.",
+    "scheduleHint": "Для всех получателей.",
     "remind": "Напоминать о незакрытых месяцах",
     "test": "Проверить доставку",
     "testHint": "Пробное сообщение получит только выбранный адресат.",

@@ -12,8 +12,8 @@ interface GoalListProps {
   saving: number | null
   /** What the goals need a month to make their deadlines */
   need: number
-  /** The months the saving is the average of, as words ("July–September 2026") */
-  months: string
+  /** Which months the saving is of, as words ("the average of July–September 2026") */
+  basis: string
   selected: string | null
   onSelect: (id: string) => void
   fmt: (v: number) => string
@@ -25,13 +25,15 @@ interface GoalListProps {
 
 /**
  * The goals list: the saving a month against what the goals need (a bullet), what the goals not on time lack and which they
- * are, then a row per goal in the plan's order — the name, the share saved with a violet progress fill, on time or not. While the saving is unknown the head names only the need, and every status says there is no data.
+ * are, then a row per goal in the plan's order — the name, the share saved with a violet progress fill, on time or not (several goals only). While the saving is unknown the head names only the need, and every status says there is no data.
  */
-export function GoalList({ lines, saving, need, months, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
+export function GoalList({ lines, saving, need, basis, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
   const { t } = useTranslation()
   const late = lines.filter(l => l.alloc && missesDeadline(l.alloc))
   // only the goals that miss their deadlines lack money: one on time may wait its turn in the queue
   const lack = lackPerMonth(lines.flatMap(l => l.alloc ?? []))
+  // one goal's lateness and shortfall are on the goal itself, beside the list
+  const single = lines.length === 1
   return (
     <section className="card gl-list" aria-label={t('goalsPage.list.label')}>
       {saving === null ? (
@@ -44,7 +46,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
         <div className="gl-total">
           <div className="gl-total__l">{t(hypothetical ? 'goalsPage.whatIf.saving' : 'goalsPage.list.saving')}</div>
           <div className="gl-total__v num">{fmt(saving)}</div>
-          <div className="gl-total__m">{t(hypothetical ? 'goalsPage.whatIf.savingMeta' : 'goalsPage.list.savingMeta', { months })}</div>
+          <div className="gl-total__m">{basis}</div>
           {need > 0 && (
             <>
               <div className="gl-track" role="img" aria-label={t('goalsPage.list.bullet', { saving: fmt(saving), need: fmt(need) })}>
@@ -54,7 +56,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
                 <span>{t('goalsPage.list.need', { amount: fmt(need) })}</span>
                 {late.length === 0 && saving >= need && <span className="gl-ok">{t('goalsPage.list.enough', { amount: fmt(saving - need) })}</span>}
               </div>
-              {Math.round(lack) > 0 && <div className="gl-total__ends"><span className="gl-late">{t('goalsPage.list.lack', { amount: fmt(lack), names: late.map(l => l.name).join(', ') })}</span></div>}
+              {!single && Math.round(lack) > 0 && <div className="gl-total__ends"><span className="gl-late">{t('goalsPage.list.lack', { amount: fmt(lack), names: late.map(l => l.name).join(', ') })}</span></div>}
             </>
           )}
           {whatIf}
@@ -69,7 +71,7 @@ export function GoalList({ lines, saving, need, months, selected, onSelect, fmt,
             {/* the button's name takes the percent from the bar, in words, and only once */}
             <span className="gl-row__pct num" aria-hidden="true">{fmtPct(pct)}</span>
             <ProgressTrack pct={pct} className="gl-row__progress" label={t('goalsPage.list.progress', { pct: fmtPct(pct) })} valueText={t('goalsPage.list.progress', { pct: fmtPct(pct) })} />
-            <span className={`gl-row__st ${status.tone}`}>{status.text}</span>
+            {!single && <span className={`gl-row__st ${status.tone}`}>{status.text}</span>}
           </button>
         )
       })}

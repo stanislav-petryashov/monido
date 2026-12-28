@@ -101,6 +101,14 @@ export function propertyEquity(capital: Pick<CapitalSnapshot, 'realEstate' | 'se
   }
 }
 
+/** The equity's story while only the loans' repayment moved it (the value never changed, nothing was borrowed later): three figures say it; null — something else did, or nothing was repaid */
+export function repaidOnly(steps: EquityStep[]): { start: number; repaid: number; end: number } | null {
+  const start = steps[0], end = steps.at(-1)
+  if (start?.kind !== 'start' || end?.kind !== 'end' || steps.some(s => s.kind === 'borrowed' || (s.kind === 'value' && s.amount !== 0))) return null
+  const repaid = round2(end.amount - start.amount)
+  return repaid > 0 ? { start: start.amount, repaid, end: end.amount } : null
+}
+
 /** Whether every loan linked to a property is a mortgage: the page then names them so («Mortgage»), else «Loan» */
 export const securedByMortgage = (loans: Pick<SecuredLoan, 'type'>[]): boolean => loans.length > 0 && loans.every(l => l.type === 'mortgage')
 

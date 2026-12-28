@@ -132,6 +132,9 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
   }
 }
 
+/** What an emergency fund is counted in months of: the year's average monthly expenses (`avg12m`, loan payments included); null — no month with flows. One yardstick for health, the advisor and Available money. */
+export const fundExpense = (year: SavingsSummary): number | null => (year.months > 0 ? year.expensePerMonth : null)
+
 /** Income and expenses per member, in name order; null — a row of theirs has no rate */
 export function flowsByMember(rows: CashflowRowBase[]): { member: string; income: number | null; expense: number | null }[] {
   return [...groupBy(rows, r => r.member)].sort(([a], [b]) => a.localeCompare(b)).map(([member, group]) => {

@@ -1,6 +1,6 @@
 // The advisor's input: the scenario a family member asks about, and the family's numbers it is weighed against.
 import { NAME_MAX } from './names'
-import { AVERAGE_MONTHS, averagedRows } from './cashflow'
+import { AVERAGE_MONTHS, averagedRows, fundExpense } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
 import { goalsInBase } from './goals'
@@ -188,7 +188,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     expensePerMonth: year.expensePerMonth,
     recent: { months: avg.months, incomePerMonth: avg.incomePerMonth, expensePerMonth: avg.expensePerMonth },
     closed: s.cashflow.closedMonth && { income: s.cashflow.closedMonth.income, expense: s.cashflow.closedMonth.expense },
-    fundExpense: s.cashflow.avg12m.months > 0 ? s.cashflow.avg12m.expensePerMonth : null,
+    fundExpense: fundExpense(year),
     loanPaymentsPerMonth: round2(loanPaymentsBase(s.capital?.loans ?? [])),
     mandatory: s.spending.mandatory,
     optionalPerMonth: round2(optional / divisor),

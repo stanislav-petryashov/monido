@@ -17,13 +17,9 @@ export interface ListLoan {
   rate: number
   /** Owed today (balanceToday), the principal for a loan not issued yet; null — closed by today */
   balance: number | null
-  /** The next payment; null — none left */
-  payment: number | null
   issueDate: string
   /** The schedule's last payment; null — no schedule */
   last: string | null
-  /** % of the principal repaid; null — unknown */
-  repaid: number | null
   /** Status closed: the day, '' — none stored; null — open */
   closed: string | null
 }
@@ -57,9 +53,8 @@ interface LoanListProps {
 
 /**
  * The Loans list: «Owed on <today>» with the family total and the closed month's figure under it, a row per loan — the
- * owner, the name, the balance today; «owner, rate» and the payment a month; «until <last payment>, N% repaid» (a
- * closed loan dimmed, «closed <date>», no balance) — then the payments a month as one track and, with two or more paying
- * loans, «When they end». Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
+ * owner's avatar, the name, the balance today; «rate, until <last payment>» (a closed loan dimmed, «closed <date>», no
+ * balance) — then the payments a month and, with two or more paying loans, their track and «When they end». Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
  */
 export function LoanList({ label, loans, members, totals, selected, onSelect, empty }: LoanListProps) {
   const { t } = useTranslation()
@@ -86,11 +81,9 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           <OwnerAvatar member={l.member} members={members} />
           <span className="record-row__name">{l.name}</span>
           <span className="record-row__bal num">{l.balance === null ? '' : money(l.balance, l.currency)}</span>
-          <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: fmtPct(l.rate, { digits: 2 }) })}</span>
-          <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: show(l.payment, l.currency) }) : ''}</span>
-          <span className="ln-row__end"><MetaList items={[
+          <span className="record-row__meta"><MetaList items={[
             l.closed !== null && (l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')),
-            l.balance !== null && l.last && t('data.loans.listing.until', { date: fmtDayNumeric(l.last), share: l.repaid === null ? '—' : fmtPct(l.repaid) }),
+            l.balance !== null && (l.last ? t('data.loans.listing.until', { rate: fmtPct(l.rate, { digits: 2 }), date: fmtDayNumeric(l.last) }) : fmtPct(l.rate, { digits: 2 })),
           ]} /></span>
         </button>
       ))}
@@ -102,9 +95,9 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
             <b className="num">{totals.share === null ? money(totals.payment, totals.currency)
               : t('data.loans.listing.paymentsShare', { payment: money(totals.payment, totals.currency), share: fmtPct(totals.share) })}</b>
           </div>
-          <div className="re-track" role="img" aria-label={t('data.loans.listing.paymentsTrack')}>
+          {paying.length >= 2 && <div className="re-track" role="img" aria-label={t('data.loans.listing.paymentsTrack')}>
             {paying.map(p => <i key={p.name} className={tone(p.name)} style={{ width: `${(p.payment! / paymentSum) * 100}%` }} title={p.name} />)}
-          </div>
+          </div>}
           {running.length >= 2 && (
             <div className="ln-ends">
               <div className="re-share__l">

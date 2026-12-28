@@ -68,9 +68,8 @@ it('keeps chart intent through uncached currency loading, error and retry, with 
 
 
 it('prints a dash, not NaN, when history is too short for growth', async () => {
-  const { container } = renderPage(<Assets />, makeSnapshot({ history: [] }))
+  const { container } = renderPage(<Assets />, makeSnapshot({ history: makeSnapshot().history.slice(-2) }))
   fireEvent.click(screen.getByText('History'))
-  expect(await screen.findByText('No closed monthly balances yet.')).toBeInTheDocument()
   expect(pageText(container)).not.toMatch(/NaN|Infinity|undefined/)
   expect(screen.queryByText('Net worth doubling time')).toBeNull()
 })

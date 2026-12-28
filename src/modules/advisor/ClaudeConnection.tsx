@@ -1,7 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loading } from '../../components/ui/Loading'
-import { Chip } from '../../components/ui/Chip'
 import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
 import { Link } from '../../components/ui/Link'
 import { Notice } from '../../components/ui/Notice'
@@ -79,45 +78,42 @@ export function ClaudeConnection() {
     if (await confirm({ title: t('modules.advisor.connect.disconnectTitle'), text: t(family ? 'modules.advisor.connect.disconnectFamilyText' : 'modules.advisor.connect.disconnectText'), confirmLabel: t('modules.advisor.connect.disconnectConfirm'), tone: 'danger' })) disconnect.mutate()
   }
 
-  const familySummary = family && mine ? <>
-    <h3 className="setup-card__title">{t('modules.advisor.connect.successFamily')}</h3>
-    <p role="status"><Chip color="success">{t('modules.advisor.connect.grantedFamily', { count: mine.clients, date: fmtDayYear(mine.lastIssuedAt.slice(0, 10)) })}</Chip></p>
-    <p className="note">{t('modules.advisor.connect.successFamilyHint')}</p>
-    <div className="form-actions form-actions--start"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" className="btn btn--primary">{t('modules.advisor.connect.openClaude')}</a></div>
-    <h3 className="setup-card__title">{t('modules.advisor.connect.anotherApp')}</h3>
-  </> : null
+  /** Adding Monido in Claude and waiting for the approval */
+  const steps = <>
+    <p className="progress-label" aria-live="polite">{t(stage === 'add' ? 'modules.advisor.connect.stageAdd' : 'modules.advisor.connect.stageConfirm')}</p>
+    <ProgressTrack pct={stage === 'add' ? 0 : 50} label={t('modules.advisor.connect.stepsLabel')} valueText={t(stage === 'add' ? 'modules.advisor.connect.add' : stage === 'paused' ? 'modules.advisor.connect.unconfirmed' : 'modules.advisor.connect.waiting')} />
+    <h3 className="advisor-step">{t(stage === 'add' ? 'modules.advisor.connect.add' : 'modules.advisor.connect.confirm')}</h3>
+    {stage === 'add' ? <>
+      <p className="note">{t('modules.advisor.connect.addHint')}</p>
+      <Field label={t('modules.advisor.connect.address')}><input className="admin-input" readOnly value={view.mcpUrl} onFocus={e => e.target.select()} /></Field>
+      <form onSubmit={e => {
+        e.preventDefault()
+        window.open(CONNECTORS_URL, '_blank', 'noopener,noreferrer')
+        setStage('waiting')
+        void connector.refetch()
+      }}><SetupBar primary={t('modules.advisor.connect.openConnectors')} left={<button type="button" className="btn btn--ghost" onClick={() => void copy()}>{t('modules.advisor.connect.copyAddress')}</button>} /></form>
+    </> : <>
+      <p className="note">{t(family ? 'modules.advisor.connect.confirmFamilyHint' : me?.name ? 'modules.advisor.connect.confirmMemberHint' : 'modules.advisor.connect.confirmHint', { member: me?.name })}</p>
+      <p role="status">{t(stage === 'paused' ? 'modules.advisor.connect.unconfirmed' : 'modules.advisor.connect.waiting')}</p>
+      {stage === 'paused' && <Notice tone="subtle">{t('modules.advisor.connect.waitHint')}</Notice>}
+      <div className="form-actions form-actions--start">{check}<button type="button" className="btn btn--ghost" onClick={() => setStage('add')}>{t('modules.advisor.connect.stop')}</button></div>
+      <a href={CONNECTORS_URL} target="_blank" rel="noopener noreferrer" className="link-accent">{t('modules.advisor.connect.openConnectors')}</a>
+    </>}
+  </>
 
   return <div className="form-stack">
-    {familySummary}
-    {mine && !family ? <>
-      <h3 className="setup-card__title">{t('modules.advisor.connect.success')}</h3>
-      <p role="status"><Chip color="success">{t('modules.advisor.connect.granted', { member: mine.member })}</Chip></p>
-      <p className="note">{t('modules.advisor.connect.successHint')}</p>
+    {mine ? <>
+      <h3 className="advisor-step">{t(family ? 'modules.advisor.connect.successFamily' : 'modules.advisor.connect.success')}</h3>
+      <p className="note" role="status">{family
+        ? <>{t('modules.advisor.connect.grantedFamily', { count: mine.clients, date: fmtDayYear(mine.lastIssuedAt.slice(0, 10)) })} {t('modules.advisor.connect.successFamilyHint')}</>
+        : t('modules.advisor.connect.successHint')}</p>
       <div className="form-actions form-actions--start"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" className="btn btn--primary">{t('modules.advisor.connect.openClaude')}</a></div>
-      <p className="field__hint">{t('modules.advisor.connect.grantOnly')}</p>
     </> : <>
       {hadAccess && !mine && <Notice tone="warning" title={t('modules.advisor.connect.revoked')}>{t('modules.advisor.connect.revokedHint')}</Notice>}
-      <p className="progress-label" aria-live="polite">{t(stage === 'add' ? 'modules.advisor.connect.stageAdd' : 'modules.advisor.connect.stageConfirm')}</p>
-      <ProgressTrack pct={stage === 'add' ? 0 : 50} label={t('modules.advisor.connect.stepsLabel')} valueText={t(stage === 'add' ? 'modules.advisor.connect.add' : stage === 'paused' ? 'modules.advisor.connect.unconfirmed' : 'modules.advisor.connect.waiting')} />
-      <h3 className="setup-card__title">{t(stage === 'add' ? 'modules.advisor.connect.add' : 'modules.advisor.connect.confirm')}</h3>
-      {stage === 'add' ? <>
-        <p className="note">{t('modules.advisor.connect.addHint')}</p>
-        <Field label={t('modules.advisor.connect.address')}><input className="admin-input" readOnly value={view.mcpUrl} onFocus={e => e.target.select()} /></Field>
-        <form onSubmit={e => {
-          e.preventDefault()
-          window.open(CONNECTORS_URL, '_blank', 'noopener,noreferrer')
-          setStage('waiting')
-          void connector.refetch()
-        }}><SetupBar primary={t('modules.advisor.connect.openConnectors')} left={<button type="button" className="btn btn--ghost" onClick={() => void copy()}>{t('modules.advisor.connect.copyAddress')}</button>} /></form>
-      </> : <>
-        <p className="note">{t(family ? 'modules.advisor.connect.confirmFamilyHint' : me?.name ? 'modules.advisor.connect.confirmMemberHint' : 'modules.advisor.connect.confirmHint', { member: me?.name })}</p>
-        <p role="status">{t(stage === 'paused' ? 'modules.advisor.connect.unconfirmed' : 'modules.advisor.connect.waiting')}</p>
-        {stage === 'paused' && <Notice tone="subtle">{t('modules.advisor.connect.waitHint')}</Notice>}
-        <div className="form-actions form-actions--start">{check}<button type="button" className="btn btn--ghost" onClick={() => setStage('add')}>{t('modules.advisor.connect.stop')}</button></div>
-        <a href={CONNECTORS_URL} target="_blank" rel="noopener noreferrer" className="link-accent">{t('modules.advisor.connect.openConnectors')}</a>
-      </>}
+      {steps}
     </>}
     <DisclosureGroup>
+      {mine && family && <Disclosure title={t('modules.advisor.connect.anotherApp')} titleAs="h3"><div className="form-stack">{steps}</div></Disclosure>}
       <Disclosure title={t(mine ? 'modules.advisor.connect.access' : 'modules.advisor.connect.help')} titleAs="h3">
         <div className="form-stack">
           <div>

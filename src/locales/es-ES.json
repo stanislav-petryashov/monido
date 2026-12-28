@@ -161,7 +161,6 @@
     "dataFor": "<lead>Datos de </lead><month/>",
     "dataForOpen": "Datos de {{month}}. <close>{{open}} aún no está cerrado</close>",
     "dataForOpenRange": "Datos de {{month}}. <close>{{open}} aún no están cerrados</close>",
-    "ratesLoading": "Tipo…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Pendiente",
     "openMonthSub": "{{month}}",
@@ -195,10 +194,11 @@
   "cards": {
     "zone": {
       "known": "Zona: {{zone}}. Umbrales: {{thresholds}}",
-      "unknown": "Zona sin determinar. Umbrales: {{thresholds}}"
+      "unknown": "Zona sin determinar. Umbrales: {{thresholds}}",
+      "upTo": "hasta {{value}}",
+      "from": "desde {{value}}"
     },
     "compare": {
-      "closedMonth": "Según los gastos de {{month}}",
       "typical": "Según los gastos medios de 3 meses",
       "typicalShort": "con la media de 3 meses"
     }
@@ -742,7 +742,8 @@
     "availableMoney": "Dinero disponible",
     "settings": "Ajustes",
     "familyAccess": "Familia y acceso",
-    "data": "Datos"
+    "data": "Datos",
+    "closeShort": "Mes"
   },
   "pages": {
     "overview": {
@@ -769,7 +770,11 @@
         "overspentIn": "Gastado por encima de los ingresos {{inMonth}}",
         "savedYear": "{{amount}} en 12 meses",
         "savings": "Ahorros",
-        "savingsOf": "cuentas, efectivo e inversiones"
+        "savingsOf": "cuentas, efectivo e inversiones",
+        "chartAfter": "El gráfico aparecerá después de {{month}}",
+        "chartNeeds": "Para trazar una línea hacen falta dos meses cerrados. Podrás cerrar {{month}} a partir del {{day}}.",
+        "chartNeedsOpen": "Para trazar una línea hacen falta dos meses cerrados. Ya puedes cerrar {{month}}.",
+        "chartImport": "¿Llevabas los saldos en una hoja de cálculo? <import>Importa tu historial</import> y el gráfico aparecerá al instante."
       },
       "ledger": {
         "title": "Cuentas y deudas",
@@ -799,7 +804,8 @@
         "categories": "Gastos por categoría",
         "all": "Todas las categorías ({{total}})",
         "less": "Ver menos",
-        "incomplete": "Para calcular el gasto del mes se necesitan los gastos de todas las cuentas y los tipos de cambio del mes."
+        "incomplete": "Para calcular el gasto del mes se necesitan los gastos de todas las cuentas y los tipos de cambio del mes.",
+        "split": "Sin repartir, <split>Repartir por categorías</split>"
       },
       "loadError": "No se han podido cargar los datos",
       "closeCta": "Cerrar {{month}}",
@@ -810,12 +816,12 @@
       "firstAccounts": "Añade tus cuentas para ver tu patrimonio neto",
       "firstAccountsCta": "Añadir cuentas",
       "importOld": "¿Tienes una hoja de cálculo antigua? <import>Impórtala</import>",
-      "importHint": "¿Llevabas los saldos de fin de mes en una hoja de cálculo? <import>Importa tu historial</import> en lugar de cerrar cada mes pasado a mano.",
       "family": {
-        "title": "Objetivos y salud financiera",
         "goals": "Objetivos de la familia",
         "amount": "{{current}} de {{target}}",
-        "short": "Para llegar a tiempo a todos los objetivos necesitas {{amount}} más al mes."
+        "short": "Para llegar a tiempo a todos los objetivos necesitas {{amount}} más al mes.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "Para llegar a tiempo necesitas {{amount}} más al mes."
       },
       "toMonth": "{{amount}} respecto a {{month}}",
       "savingsRate": "tasa de ahorro {{rate}}",
@@ -879,7 +885,6 @@
       }
     },
     "assets": {
-      "fullList": "Lista completa de activos",
       "finding": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}.",
       "findingGainOnly": "{{gainer}} es lo que más sumó, {{gain}}; nada bajó.",
       "findingLossOnly": "Nada creció; {{loser}} es lo que más perdió, {{loss}}.",
@@ -887,7 +892,6 @@
       "findingFx": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}, solo por el tipo de cambio.",
       "findingLossOnlyFx": "Nada creció; {{loser}} es lo que más perdió, {{loss}}, solo por el tipo de cambio.",
       "periodLabel": "Periodo",
-      "firstMonth": "El cambio en un mes, en 3 meses y en un año aparecerá aquí cuando cierres un segundo mes.",
       "period": {
         "month": "Mes",
         "quarter": "3 meses",
@@ -913,10 +917,7 @@
         "member": "Por titular",
         "currency": "Por moneda"
       },
-      "holdings_one": "{{count}} posición",
-      "holdings_many": "{{count}} posiciones",
-      "holdings_other": "{{count}} posiciones",
-      "liquid": "Disponible de inmediato <b>{{amount}}</b>, {{share}}: las cuentas bancarias. Las inversiones tardan días; los inmuebles, meses.",
+      "liquid": "<b>{{amount}}</b> están disponibles de inmediato, en las cuentas bancarias.",
       "historyTitle_one": "Activos en {{count}} mes",
       "historyTitle_many": "Activos en {{count}} meses",
       "historyTitle_other": "Activos en {{count}} meses",
@@ -925,25 +926,30 @@
       "historyTitleYears_other": "Activos en {{count}} años",
       "historySince": "desde {{month}} de {{year}}",
       "historyEvent": "{{month}}: {{change}}, el mes de mayor cambio",
-      "historyMore": "Historial detallado: porcentajes, series separadas, cualquier fecha",
+      "historyMore": "Todo el historial",
       "holdingsTitle": "Cuentas e inmuebles",
       "cols": {
-        "holding": "Cuenta o inmueble, titular",
-        "value": "Valor, peso",
         "change": "Cambio {{period}}"
       },
-      "shareOf": "{{share}} de los activos",
       "fxOnly": "solo el tipo de {{currency}}",
       "noChange": "sin cambios",
       "opened": "nueva en el periodo",
       "closed": "cerrada en el periodo",
-      "liquidAny": "Disponible de inmediato <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "<b>{{amount}}</b> están disponibles de inmediato.",
       "noRate": "sin tipo de cambio",
       "startNoRate": "sin tipo al inicio",
       "incomplete": "Algunos valores de activos no están disponibles para este periodo.",
       "incompleteHistory": "Parte del historial del patrimonio no está disponible.",
       "comparisonUnavailable": "comparación no disponible",
-      "compositionHidden": "Las cuentas y los inmuebles con valor cero o negativo no se ven en las barras: {{count}}. Los totales sí los cuentan, y están en la lista de abajo."
+      "compositionHidden": "Las cuentas y los inmuebles con valor cero o negativo no se ven en las barras: {{count}}. Los totales sí los cuentan, y están en la lista de abajo.",
+      "liquidBroker": "Retirar el dinero de las cuentas de inversión lleva días.",
+      "liquidEstate": "Vender un inmueble lleva meses.",
+      "one": {
+        "real_estate": "Inmueble",
+        "broker": "Cuenta de inversión",
+        "bank": "Cuenta bancaria",
+        "other": "Otro"
+      }
     },
     "accounts": {
       "noRate": "sin tipo de cambio: {{count}}"
@@ -1074,9 +1080,8 @@
     },
     "goals": {
       "title": "Objetivos",
-      "todoLate_one": "{{count}} objetivo no llega a tiempo",
-      "todoLate_many": "{{count}} objetivos no llegan a tiempo",
-      "todoLate_other": "{{count}} objetivos no llegan a tiempo"
+      "lateOne": "El objetivo «{{name}}» no llega a tiempo",
+      "lateMany": "Objetivos que no llegan a tiempo: {{names}}"
     },
     "health": {
       "route": "Salud financiera",
@@ -1094,7 +1099,6 @@
       "noData": "No hay datos suficientes para una valoración",
       "noDataText": "Para calcular los indicadores se necesitan los saldos de las cuentas y los ingresos y gastos de al menos un mes. Introdúcelos en",
       "noDataLink": "Cerrar el mes",
-      "todoMetric": "{{name}}: mejorable",
       "now": "Ahora",
       "independence": "Independencia por ingresos pasivos",
       "short": "Salud",
@@ -1124,10 +1128,19 @@
         "overspent": "Gastas más de lo que ganas.",
         "aheadOfPrices": "En un año, el patrimonio neto creció un {{value}} más que los precios.",
         "behindPrices": "En un año, el patrimonio neto quedó un {{value}} por detrás de los precios."
+      },
+      "todo": {
+        "savings_rate": "Ahorras el {{value}} de los ingresos: {{zone}}",
+        "savings_rate_overspent": "Gastas más de lo que ganas: {{zone}}",
+        "emergency_months": "Reserva de {{value}}: {{zone}}",
+        "debt_to_asset": "Las deudas son el {{value}} de todo lo que tienes: {{zone}}",
+        "real_growth_yoy": "Patrimonio neto frente a los precios en el año {{value}}: {{zone}}",
+        "avg_debt_rate": "Los bancos cobran un {{value}} al año: {{zone}}",
+        "consumer_debt_months": "Las deudas sin hipotecas equivalen a {{value}} de ingresos: {{zone}}",
+        "debt_payment_ratio": "Las cuotas de préstamos se llevan el {{value}} de los ingresos: {{zone}}"
       }
     },
     "claude_prompts": {
-      "show": "Mostrar la pregunta para Claude: {{title}}",
       "hint": "Pregunta para Claude",
       "dialog": {
         "title": "Pregunta para Claude: {{title}}",
@@ -1181,7 +1194,8 @@
           "surplus": "excedente sobre las aportaciones a objetivos {{value}}/mes",
           "shortfall": "faltan {{value}}/mes para las aportaciones a objetivos"
         }
-      }
+      },
+      "ask": "Preguntar a Claude"
     },
     "advisor": {
       "title": "Asesor",
@@ -1204,7 +1218,7 @@
       "startDay": "Desde el día",
       "hour": "A las",
       "timezone": "Zona horaria",
-      "zoneError": "Zona horaria desconocida. Elige una de la lista, por ejemplo Europe/Madrid",
+      "zoneError": "Zona horaria desconocida. Elige otra de la lista",
       "repeats": "Se repite cada día hasta que se cierra el mes",
       "sent": "Enviado",
       "sendFailed": "No se ha podido enviar",
@@ -1222,9 +1236,7 @@
         "openApp": "Abre «Cerrar el mes» en la aplicación.",
         "test": "Mensaje de prueba: los recordatorios de meses sin cerrar están configurados."
       },
-      "timezoneHint": "Por ejemplo Europe/Madrid o America/Mexico_City",
-      "detect": "Detectar",
-      "zoneNow": "{{offset}}, ahora {{time}}"
+      "zoneNow": "Hora actual allí: {{time}}"
     }
   },
   "users": {
@@ -1375,7 +1387,7 @@
     "recipients": "Destinatarios",
     "recipientsHint": "Quién recibe los recordatorios en Telegram.",
     "schedule": "Horario",
-    "scheduleHint": "Para todos los destinatarios, en la zona horaria elegida.",
+    "scheduleHint": "Para todos los destinatarios.",
     "remind": "Recordar los meses sin cerrar",
     "test": "Comprobar la entrega",
     "testHint": "Solo el destinatario seleccionado recibe el mensaje de prueba.",

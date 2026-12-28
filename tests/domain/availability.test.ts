@@ -45,45 +45,13 @@ describe('availability', () => {
   })
 })
 
-import { reserveSpendingBaseline } from '../../src/domain/availability'
-import type { FinanceSnapshot, CashflowRowBase } from '../../src/domain/types'
-const spendingRow = (month: string, expenseBase: number | null): CashflowRowBase => ({ month, bank: 'Cash', member: '', currency: 'USD', active: 0, passive: 0, expense: expenseBase ?? 1, activeBase: 0, passiveBase: 0, expenseBase })
-const baselineSnapshot = (rows: CashflowRowBase[]) => ({
-  asOf: { capitalDate: '2024-03-31', closedMonth: '2024-03' }, trackFlows: true, income: { months: [] }, warnings: [],
-  cashflow: { rows, closedMonth: { month: '2024-03' } },
-  analysisMonths: rows.map(r => ({ month: r.month, capital: true, cashflow: true })),
-}) as unknown as FinanceSnapshot
-describe('reserve spending baseline', () => {
-  it('uses exactly three consecutive complete closed months including debt expenses once', () => {
-    expect(reserveSpendingBaseline(baselineSnapshot([spendingRow('2024-01', 10), spendingRow('2024-02', 20), spendingRow('2024-03', 30)]))).toEqual({ perMonth: 20, months: ['2024-01', '2024-02', '2024-03'] })
-  })
-  it('blocks gaps, insufficient history, unknown FX, incomplete cashflow and zero spending', () => {
-    const complete = [spendingRow('2024-01', 10), spendingRow('2024-02', 20), spendingRow('2024-03', 30)]
-    for (const rows of [complete.slice(1), [complete[0], complete[2]], [complete[0], complete[1], spendingRow('2024-03', null)], complete.map(r => ({ ...r, expenseBase: 0 }))]) expect(reserveSpendingBaseline(baselineSnapshot(rows))).toBeNull()
-    const later = baselineSnapshot(complete)
-    later.asOf.capitalDate = '2024-04-30'
-    expect(reserveSpendingBaseline(later)).toBeNull()
-  })
-})
-
-it('reserve coverage rejects incomplete or missing historical month completeness metadata', () => {
-  const rows = [spendingRow('2024-01', 10), spendingRow('2024-02', 20), spendingRow('2024-03', 30)]
-  const snapshot = baselineSnapshot(rows)
-  snapshot.analysisMonths = [{ month: '2024-01', capital: true, cashflow: true }, { month: '2024-02', capital: true, cashflow: false }, { month: '2024-03', capital: true, cashflow: true }]
-  expect(reserveSpendingBaseline(snapshot)).toBeNull()
-  snapshot.analysisMonths.splice(1, 1)
-  expect(reserveSpendingBaseline(snapshot)).toBeNull()
-  snapshot.analysisMonths.push({ month: '2024-02', capital: true, cashflow: true })
-  expect(reserveSpendingBaseline(snapshot)?.perMonth).toBe(20)
-})
-
 it('rounds converted earmarks to currency precision', () => {
   const account = { name: 'A', member: '', class: 'bank' as const, currency: 'EUR', value: 100, valueBase: 33.33 }
   const assessment = { month: '2031-06', name: 'A', member: '', currency: 'EUR', balance: 100, available: true, reserve: 25, goals: 0, commitments: 0 }
   expect(aggregateAvailability('2031-06', [account], [assessment]).reserve).toBe(8.33)
 })
 
-import { accountParts, availabilityParts, cardOrder, confirmationProgress } from '../../src/domain/availability'
+import { accountParts, availabilityParts, cardOrder, confirmationProgress, cushionView } from '../../src/domain/availability'
 describe('what the page draws', () => {
   const usd: AccountValue = { name: 'Checking', member: 'A', class: 'bank', currency: 'USD', value: 1000, valueBase: 1000 }
   const eur: AccountValue = { name: 'Euro', member: 'B', class: 'bank', currency: 'EUR', value: 100, valueBase: 110 }
@@ -126,5 +94,31 @@ describe('what the page draws', () => {
     const extra: AccountValue = { ...pension, name: 'New' }
     const ordered = cardOrder(aggregateAvailability('2024-03', [pension, extra, debt, usd, eur], assessments)).accounts.map(r => r.account.name)
     expect(ordered).toEqual(['Checking', 'Euro', '401k', 'New', 'Overdraft'])
+  })
+})
+
+describe('cushionView', () => {
+  const cash = (value: number, name = 'Cash') => ({ name, member: '', class: 'bank' as const, currency: 'USD', value, valueBase: value })
+  const answer = (account: ReturnType<typeof cash>, over: object) => ({ month: '2024-03', name: account.name, member: '', currency: 'USD', balance: account.value, available: true, reserve: 0, goals: 0, commitments: 0, ...over })
+  const year = (months: number, expensePerMonth: number) => ({ months, expensePerMonth, incomePerMonth: 0, passivePerMonth: 0, netPerMonth: 0, ratePct: null })
+  const view = (accounts: ReturnType<typeof cash>[], answers: ReturnType<typeof answer>[], spending: ReturnType<typeof year>) =>
+    cushionView(availabilityParts(aggregateAvailability('2024-03', accounts, answers, true))!, spending)
+
+  it('calls nothing free under three months of expenses, from the first closed month on', () => {
+    expect(view([cash(500)], [], year(1, 1000))).toEqual({ perMonth: 1000, goal: 3000, months: 0.5, short: true, split: false, free: false })
+    expect(view([cash(3000)], [], year(1, 1000))).toMatchObject({ short: false, split: false, free: true })
+  })
+  it('counts the cushion set aside, not the money promised to goals and payments', () => {
+    expect(view([cash(4000)], [answer(cash(4000), { reserve: 3000 })], year(12, 1000))).toMatchObject({ months: 4, short: false, split: true, free: true })
+    expect(view([cash(4000)], [answer(cash(4000), { goals: 1500, commitments: 500 })], year(12, 1000))).toMatchObject({ months: 2, short: true, split: true, free: false })
+  })
+  it('leaves out an account that is not available at once', () => {
+    expect(view([cash(1000), cash(9000, 'Deposit')], [answer(cash(9000, 'Deposit'), { available: false })], year(12, 1000))).toMatchObject({ months: 1, short: true, split: true, free: false })
+  })
+  it('says nothing in months without known expenses: free is only what the family left after setting some aside', () => {
+    for (const spending of [year(0, 0), year(2, 0)]) {
+      expect(view([cash(500)], [], spending)).toEqual({ perMonth: null, goal: null, months: null, short: false, split: false, free: false })
+      expect(view([cash(500)], [answer(cash(500), { reserve: 100 })], spending)).toMatchObject({ short: false, split: true, free: true })
+    }
   })
 })

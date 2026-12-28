@@ -10,6 +10,7 @@ import { fmtCompact, fmtDate, fmtDayNumeric, fmtMonthYear } from '../../lib/form
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { deadlineOf, returnPct } from './text'
 import type { GoalLine } from './view'
+import { useWithCurrency } from '../../lib/withCurrency'
 
 interface AccumulationChartProps {
   /** The family's expected yearly return as a fraction (snapshot.expectedReturn) */
@@ -43,6 +44,7 @@ const LABEL_W = 140
  */
 export function AccumulationChart({ line, fire, month, today, currency, known, fmt, compact: phone, annualReturn }: AccumulationChartProps) {
   const { t } = useTranslation()
+  const withCurrency = useWithCurrency()
   const { hidden } = usePrivacy()
   const titleId = useId()
   const { ref, width } = useChartFrame(phone ? 340 : 780)
@@ -100,7 +102,7 @@ export function AccumulationChart({ line, fire, month, today, currency, known, f
     <section className="card gl-card" aria-labelledby={titleId}>
       <div className="card-hd--row gl-card__hd">
         <h2 className="card-hd" id={titleId}>{t(line.isFire ? 'goalsPage.chart.fireTitle' : 'goalsPage.chart.title')}</h2>
-        <span className="gl-card__meta">{t(line.isFire ? 'goalsPage.chart.fireMeta' : 'goalsPage.chart.meta', { currency })}</span>
+        <span className="gl-card__meta">{withCurrency(t(line.isFire ? 'goalsPage.chart.fireMeta' : 'goalsPage.chart.meta'), currency)}</span>
       </div>
       <svg ref={ref} className="gl-chart" viewBox={`0 0 ${W} ${H}`} role="img"
         aria-label={t(line.isFire ? 'goalsPage.chart.fireLabel' : 'goalsPage.chart.label', { name: line.name })}>

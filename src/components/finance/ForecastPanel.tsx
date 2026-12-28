@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { forecastCash, historicalBudget, type ForecastInput } from '../../domain/financialAnalysis'
 import type { FinanceSnapshot } from '../../domain/types'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonth } from '../../lib/formatters'
+import { fmtDayNumeric, fmtMonth } from '../../lib/formatters'
 import { Disclosure } from '../ui/Disclosure'
 import { QuestionAnswer } from './QuestionPanel'
 import { ThemedChart } from '../charts/ThemedChart'
@@ -34,7 +34,7 @@ function ForecastDraft({ snapshot }: { snapshot: FinanceSnapshot }) {
   const [horizon, setHorizon] = useState<3 | 6 | 12>(6)
   const month = snapshot.asOf.closedMonth
   const canImport = availability.query.isSuccess && availability.aggregate.free !== null && availability.aggregate.reserve !== null && snapshot.asOf.capitalDate?.slice(0, 7) === month
-  const source = () => ({ date: snapshot.asOf.capitalDate ?? '—', currency: snapshot.baseCurrency, starting: fmt(availability.aggregate.free! + availability.aggregate.reserve!), reserve: fmt(availability.aggregate.reserve!), goals: fmt(availability.aggregate.goals!), commitments: fmt(availability.aggregate.commitments!) })
+  const source = () => ({ date: fmtDayNumeric(snapshot.asOf.capitalDate), currency: snapshot.baseCurrency, starting: fmt(availability.aggregate.free! + availability.aggregate.reserve!), reserve: fmt(availability.aggregate.reserve!), goals: fmt(availability.aggregate.goals!), commitments: fmt(availability.aggregate.commitments!) })
   const amounts = Object.fromEntries(FIELDS.map(key => [key, fields[key].trim() === '' ? NaN : Number(fields[key])])) as Omit<ForecastInput, 'month' | 'horizon'>
   const result = month ? forecastCash({ ...amounts, month, horizon }) : null
   const renderField = (key: typeof FIELDS[number]) => {
@@ -50,7 +50,7 @@ function ForecastDraft({ snapshot }: { snapshot: FinanceSnapshot }) {
   }
   return <QuestionAnswer id="forecast"
     answer={result ? t('financialQuestions.forecast.answer', { amount: fmt(result.minimum) }) : t(FIELDS.every(key => fields[key].trim() !== '') ? 'financialQuestions.forecast.invalidInputs' : 'financialQuestions.forecast.needInputs')}>
-    <p className="note">{t('financialQuestions.forecast.assumptions', { currency: snapshot.baseCurrency, month: month ? fmtMonth(month) : '—' })}</p>
+    {month && <p className="note">{t('financialQuestions.forecast.assumptions', { currency: snapshot.baseCurrency, month })}</p>}
     <div className="financial-links">
       {canImport && <button type="button" className="btn btn--ghost" onClick={() => { setFields({ ...fields, starting: String(availability.aggregate.free! + availability.aggregate.reserve!), reserve: String(availability.aggregate.reserve!) }); setImported(source()) }}>{t('financialQuestions.forecast.useConfirmed')}</button>}
       <Link to="/available-money" className="link-accent">{t('financialQuestions.reserveLink')}</Link>

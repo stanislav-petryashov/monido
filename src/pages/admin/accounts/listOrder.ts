@@ -5,6 +5,9 @@ export const LIST_TYPES = ['bank', 'broker', 'other'] as const
 type ListType = typeof LIST_TYPES[number]
 export const listType = (acc: AccountRef): ListType => (acc.class === 'crypto' ? 'other' : acc.class)
 
+/** From this many accounts the list has its owner filter and search */
+export const FILTER_FROM = 6
+
 export interface ListAccount {
   key: string
   acc: AccountRef

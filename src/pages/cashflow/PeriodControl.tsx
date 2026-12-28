@@ -22,7 +22,7 @@ interface PeriodControlProps {
 
 /**
  * The page's one period: Month / Quarter / Year / All time and "‹ month ›" stepping the period's last month through the
- * months with flows; "›" is disabled at the last closed month (its title names the open one). All time has no steps.
+ * months with flows; "›" is disabled at the last closed month (its title names the open one). All time and a single month have no steps.
  */
 export function PeriodControl({ kind, end, months, all, last, onKind, onMonth }: PeriodControlProps) {
   const { t } = useTranslation()
@@ -30,7 +30,7 @@ export function PeriodControl({ kind, end, months, all, last, onKind, onMonth }:
   return (
     <div className="cf-period">
       <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.period.group')} items={ASSET_PERIODS} active={kind} onSelect={onKind} label={p => t(`cashflowPage.period.${p}`)} />
-      {kind === 'all' ? <span className="cf-period__range">{periodLabel(months)}</span> : (
+      {kind === 'all' || all.length < 2 ? <span className="cf-period__range">{periodLabel(months)}</span> : (
         <div className="cf-period__step">
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.earlier')} disabled={i <= 0} onClick={() => onMonth(all[i - 1])}>
             <IconChevronLeft size={18} stroke={2} aria-hidden="true" />
@@ -42,7 +42,6 @@ export function PeriodControl({ kind, end, months, all, last, onKind, onMonth }:
           </button>
         </div>
       )}
-      <span className="cf-period__hint">{t('cashflowPage.period.hint')}</span>
     </div>
   )
 }

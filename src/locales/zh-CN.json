@@ -159,7 +159,6 @@
     "dataFor": "<lead>数据：</lead><month/>",
     "dataForOpen": "{{month}}的数据。<close>{{open}}尚未结算</close>",
     "dataForOpenRange": "{{month}}的数据。<close>{{open}}尚未结算</close>",
-    "ratesLoading": "汇率…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "待办",
     "openMonthSub": "{{month}}",
@@ -189,10 +188,11 @@
   "cards": {
     "zone": {
       "known": "区间：{{zone}}。阈值：{{thresholds}}",
-      "unknown": "区间未确定。阈值：{{thresholds}}"
+      "unknown": "区间未确定。阈值：{{thresholds}}",
+      "upTo": "{{value}}以下",
+      "from": "{{value}}以上"
     },
     "compare": {
-      "closedMonth": "基于{{month}}的支出",
       "typical": "基于 3 个月的平均支出",
       "typicalShort": "按 3 个月平均"
     }
@@ -720,7 +720,8 @@
     "availableMoney": "可用资金",
     "settings": "设置",
     "familyAccess": "家庭和访问",
-    "data": "数据"
+    "data": "数据",
+    "closeShort": "月结"
   },
   "pages": {
     "overview": {
@@ -745,7 +746,11 @@
         "overspentIn": "{{inMonth}}支出超过收入",
         "savedYear": "12 个月共{{amount}}",
         "savings": "储蓄",
-        "savingsOf": "账户、现金和投资"
+        "savingsOf": "账户、现金和投资",
+        "chartAfter": "图表将在{{month}}之后出现",
+        "chartNeeds": "折线需要两个已结算的月份。{{month}}可从{{day}}起结算。",
+        "chartNeedsOpen": "折线需要两个已结算的月份。{{month}}现在就可以结算。",
+        "chartImport": "之前用表格记录余额？<import>导入历史数据</import>，图表马上就有。"
       },
       "ledger": {
         "title": "账户和负债",
@@ -775,7 +780,8 @@
         "categories": "分类支出",
         "all": "所有分类（{{total}}）",
         "less": "收起",
-        "incomplete": "计算本月支出需要所有账户的支出记录和当月汇率。"
+        "incomplete": "计算本月支出需要所有账户的支出记录和当月汇率。",
+        "split": "未拆分，<split>按分类拆分</split>"
       },
       "loadError": "数据加载失败",
       "closeCta": "结算{{month}}",
@@ -786,12 +792,12 @@
       "firstAccounts": "添加账户，查看你的净资产",
       "firstAccountsCta": "添加账户",
       "importOld": "有旧的电子表格？<import>导入它</import>",
-      "importHint": "在电子表格中记录过月末余额？<import>导入历史</import>，无需手动结算每个过去的月份。",
       "family": {
-        "title": "目标和财务健康",
         "goals": "家庭目标",
         "amount": "{{current}} / {{target}}",
-        "short": "要按期完成所有目标，每月还差{{amount}}。"
+        "short": "要按期完成所有目标，每月还差{{amount}}。",
+        "amountBy": "{{amount}}，{{by}}",
+        "shortOne": "要按期完成，每月还差{{amount}}。"
       },
       "toMonth": "相比{{month}} {{amount}}",
       "savingsRate": "储蓄率{{rate}}",
@@ -847,7 +853,6 @@
       }
     },
     "assets": {
-      "fullList": "完整资产列表",
       "finding": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}。",
       "findingGainOnly": "{{gainer}}增加最多，{{gain}}；没有下降的。",
       "findingLossOnly": "没有增长的；{{loser}}减少最多，{{loss}}。",
@@ -855,7 +860,6 @@
       "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "periodLabel": "期间",
-      "firstMonth": "结算第二个月后，这里会显示一个月、3 个月和一年的变化。",
       "period": {
         "month": "月",
         "quarter": "3 个月",
@@ -881,31 +885,35 @@
         "member": "按持有人",
         "currency": "按货币"
       },
-      "holdings_other": "{{count}}个资产项",
-      "liquid": "可立即动用 <b>{{amount}}</b>，{{share}}：银行账户。证券需要几天，房产需要几个月。",
+      "liquid": "银行账户中有 <b>{{amount}}</b> 可立即动用。",
       "historyTitle_other": "{{count}}个月的资产",
       "historyTitleYears_other": "{{count}}年的资产",
       "historySince": "自{{year}}年{{month}}起",
       "historyEvent": "{{month}}：{{change}}，变化最大的月份",
-      "historyMore": "详细历史：百分比、单独的系列、任意日期",
+      "historyMore": "全部历史",
       "holdingsTitle": "账户和房产",
       "cols": {
-        "holding": "账户或房产，持有人",
-        "value": "价值，占比",
         "change": "{{period}}变化"
       },
-      "shareOf": "占资产的{{share}}",
       "fxOnly": "仅{{currency}}汇率",
       "noChange": "无变化",
       "opened": "本期间新增",
       "closed": "本期间注销",
-      "liquidAny": "可立即动用 <b>{{amount}}</b>，{{share}}。",
+      "liquidAny": "<b>{{amount}}</b> 可立即动用。",
       "noRate": "无汇率",
       "startNoRate": "期初无汇率",
       "incomplete": "本期间部分资产价值不可用。",
       "incompleteHistory": "部分净资产历史不可用。",
       "comparisonUnavailable": "无法比较",
-      "compositionHidden": "价值为零或负数的账户和房产不显示在条形上：{{count}}个。合计已包含它们，可在下方列表中找到。"
+      "compositionHidden": "价值为零或负数的账户和房产不显示在条形上：{{count}}个。合计已包含它们，可在下方列表中找到。",
+      "liquidBroker": "证券账户里的钱需要几天才能取出。",
+      "liquidEstate": "房产需要几个月才能卖出。",
+      "one": {
+        "real_estate": "房产",
+        "broker": "证券账户",
+        "bank": "银行账户",
+        "other": "其他"
+      }
     },
     "accounts": {
       "noRate": "无汇率：{{count}}"
@@ -1034,7 +1042,8 @@
     },
     "goals": {
       "title": "目标",
-      "todoLate_other": "{{count}}个目标无法按期完成"
+      "lateOne": "目标“{{name}}”赶不上截止日期",
+      "lateMany": "赶不上截止日期的目标：{{names}}"
     },
     "health": {
       "route": "财务健康",
@@ -1052,7 +1061,6 @@
       "noData": "数据不足，无法评估",
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
-      "todoMetric": "{{name}}需改进",
       "now": "现在",
       "independence": "被动收入独立性",
       "short": "健康",
@@ -1082,10 +1090,19 @@
         "overspent": "你花的比赚的多。",
         "aheadOfPrices": "近一年，净资产增长比物价快{{value}}。",
         "behindPrices": "近一年，净资产增长比物价慢{{value}}。"
+      },
+      "todo": {
+        "savings_rate": "你存下了收入的{{value}}：{{zone}}",
+        "savings_rate_overspent": "你的支出超过收入：{{zone}}",
+        "emergency_months": "储备够用{{value}}：{{zone}}",
+        "debt_to_asset": "负债占你拥有的一切的{{value}}：{{zone}}",
+        "real_growth_yoy": "净资产一年来相对物价{{value}}：{{zone}}",
+        "avg_debt_rate": "银行每年收{{value}}的利息：{{zone}}",
+        "consumer_debt_months": "房贷以外的负债相当于{{value}}的收入：{{zone}}",
+        "debt_payment_ratio": "贷款还款占收入的{{value}}：{{zone}}"
       }
     },
     "claude_prompts": {
-      "show": "显示给 Claude 的问题：{{title}}",
       "hint": "给 Claude 的问题",
       "dialog": {
         "title": "给 Claude 的问题：{{title}}",
@@ -1139,7 +1156,8 @@
           "surplus": "目标存入富余{{value}}/月",
           "shortfall": "目标存入每月缺{{value}}"
         }
-      }
+      },
+      "ask": "问 Claude"
     },
     "advisor": {
       "title": "顾问",
@@ -1162,7 +1180,7 @@
       "startDay": "起始日",
       "hour": "时间",
       "timezone": "时区",
-      "zoneError": "未知时区。请从列表中选择，例如 Asia/Shanghai",
+      "zoneError": "未知时区。请从列表中选择其他时区",
       "repeats": "每天重复，直到该月份结算",
       "sent": "已发送",
       "sendFailed": "无法发送",
@@ -1178,9 +1196,7 @@
         "openApp": "在应用中打开“月度结算”。",
         "test": "测试消息：未结算月份的提醒已设置。"
       },
-      "timezoneHint": "例如 Asia/Shanghai 或 America/New_York",
-      "detect": "检测",
-      "zoneNow": "{{offset}}，当前{{time}}"
+      "zoneNow": "当地现在{{time}}"
     }
   },
   "users": {
@@ -1329,7 +1345,7 @@
     "recipients": "接收人",
     "recipientsHint": "谁在 Telegram 中接收提醒。",
     "schedule": "计划",
-    "scheduleHint": "适用于所有接收人，按所选时区。",
+    "scheduleHint": "适用于所有接收人。",
     "remind": "提醒未结算的月份",
     "test": "检查送达",
     "testHint": "只有所选接收人会收到测试消息。",

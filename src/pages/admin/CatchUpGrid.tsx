@@ -13,6 +13,7 @@ import { EntryTable } from './ui/EntryTable'
 import { NumberInput } from './ui/NumberInput'
 import type { CatchUpCells } from './useCatchUp'
 import { MetaList } from '../../components/ui/MetaList'
+import { useSeveralCurrencies } from '../../lib/useFinanceData'
 
 interface CatchUpGridProps {
   state: CatchUpState
@@ -31,6 +32,7 @@ interface CatchUpGridProps {
  */
 export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: CatchUpGridProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const { hidden } = usePrivacy()
   const titleId = useId()
   // what each cell holds as typed (canonical text), so an unfinished number stays as it was typed; untouched cells show the
@@ -62,7 +64,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
                 <tr key={key}>
                   <th scope="row" className="td-name catch-up__account">
                     {row.name}
-                    <span className="note"><MetaList items={[row.member, row.currency, classLabel(row.class)]} /></span>
+                    <span className="note"><MetaList items={[row.member, several && row.currency, classLabel(row.class)]} /></span>
                   </th>
                   {state.months.map((month, ci) => {
                     const value = row.cells[ci]

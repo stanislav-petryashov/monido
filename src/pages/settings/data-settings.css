@@ -21,7 +21,8 @@
 
 /* Import history: the paste, the accounts of the sheet, what the check found */
 .history-import { display: grid; gap: var(--sp-2); min-width: 0; }
-.history-import__text { width: 100%; min-height: 8rem; resize: vertical; }
+/* a browser's 8-space tab is narrower than a word: a sheet's columns would run together */
+.history-import__text { tab-size: 20; width: 100%; min-height: 8rem; resize: vertical; }
 .history-import__decimal { display: grid; gap: var(--sp-1); max-width: 32rem; }
 .history-import__table { overflow-x: auto; }
 .history-import__table td:first-child { color: var(--text-2); overflow-wrap: anywhere; }

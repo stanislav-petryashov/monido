@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { FlowsScreen } from '../../../src/modules/cashflow/FlowsScreen'
+import { CategoriesLead } from '../../../src/modules/cashflow/CategoriesLead'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
 import { demoFamilyData, DEMO_TODAY } from '../../helpers/demoFamily'
@@ -60,7 +61,35 @@ describe('the categories screen on the demo family', () => {
     // the cells say how much of each closed month's expenses is split, as progress; no status fills
     expect(screen.getByRole('button', { name: /^September 2026:/ })).toHaveTextContent('89.1% of expenses')
     expect(screen.getByRole('button', { name: /^March 2026:/ })).toHaveTextContent('83.9% of expenses')
-    expect(screen.getByText('89.1% of expenses split, 98% of income; not split $1,144, $280')).toBeInTheDocument()
+    // a month with nothing recorded is only named; its state is in the button's name
+    expect(screen.getByRole('button', { name: 'December 2026: Upcoming' })).toHaveTextContent(/^DecemberDec$/)
+  })
+
+  it('what is left to split is said once, under the title, for the month shown', async () => {
+    stub()
+    const client = testClient()
+    client.setQueryData(snapshotQueryKey(null), snapshot)
+    renderAdmin(<><p data-testid="lead"><CategoriesLead /></p><FlowsScreen /></>, { client })
+    await table()
+    expect(screen.getByTestId('lead')).toHaveTextContent('September 2026: $1,144 of expenses and $280 of income left to split.')
+    fireEvent.click(screen.getByRole('button', { name: /^July 2026:/ }))
+    expect(screen.getByTestId('lead')).toHaveTextContent(/^July 2026: /)
+    expect(window.location.search).toBe('?month=2026-07')
+    fireEvent.click(screen.getByRole('button', { name: /^October 2026:/ }))
+    expect(screen.getByTestId('lead')).toHaveTextContent('Split your income and expenses by category.')
+  })
+
+  it('an account split in full offers Edit, one with something left Split; the years only when there are two', async () => {
+    const own = (a: (typeof spending.accounts)[number]) => a.month === '2026-09' && a.bank === 'Harborline Checking'
+    const full = { ...spending, accounts: spending.accounts.filter(a => a.month >= '2026-01')
+      .map(a => (own(a) ? { ...a, allocated: { active: a.totals!.active ?? 0, passive: a.totals!.passive ?? 0, expense: a.totals!.expense ?? 0 } } : a)),
+    sources: spending.sources.filter(s => s.month >= '2026-01') }
+    stub(undefined, () => full)
+    render()
+    await table()
+    expect(screen.getByRole('button', { name: 'Edit: Harborline Checking (Ryan), September 2026' })).toHaveClass('btn--quiet')
+    expect(screen.queryByRole('button', { name: HARBORLINE })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Year' })).toBeNull()
   })
 
   it('a month with income categories and no expense lines says income only', async () => {

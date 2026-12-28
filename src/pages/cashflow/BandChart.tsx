@@ -9,7 +9,7 @@ import { signed } from '../../lib/pageHelpers'
 import { COMPACT_LEFT, labelLane } from '../overview/chartFrame'
 
 interface BandChartProps {
-  /** The window's months, oldest first, ending at the period's end; a month with null totals (no rate) is a gap */
+  /** The window's months (two or more), oldest first, ending at the period's end; a month with null totals (no rate) is a gap */
   months: MonthFlow[]
   /** The period's months: shaded, their saved bars in the primary colour */
   period: string[]
@@ -101,8 +101,7 @@ export function BandChart({ months, period, selected, onPick, fmt, fmtCompact, c
           <pattern id={`${uid}-saved`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line className="cfband__hatch" x1="0" y1="0" x2="0" y2="6" /></pattern>
           <pattern id={`${uid}-over`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line className="cfband__hatch cfband__hatch--over" x1="0" y1="0" x2="0" y2="6" /></pattern>
         </defs>
-        {/* a lone month would tint the whole chart */}
-        {i0 >= 0 && months.length > 1 && <rect className="cfband__period" x={round1(L + step * i0)} y={T - 16} width={round1(step * (i1 - i0 + 1))} height={H - T - 4} rx={6} />}
+        {i0 >= 0 && <rect className="cfband__period" x={round1(L + step * i0)} y={T - 16} width={round1(step * (i1 - i0 + 1))} height={H - T - 4} rx={6} />}
         {ticks.map((v, j) => (
           <g key={v}>
             <line className="cfband__grid" x1={L} x2={round1(W - R)} y1={round1(Y(v))} y2={round1(Y(v))} />
@@ -149,7 +148,7 @@ export function BandChart({ months, period, selected, onPick, fmt, fmtCompact, c
         <li><i className="cfband__swatch cfband__swatch--income" />{t('cashflowPage.chart.income')}</li>
         <li><i className="cfband__swatch cfband__swatch--expense" />{t('cashflowPage.chart.expenses')}</li>
         <li><i className="cfband__swatch cfband__swatch--saved" />{t('cashflowPage.chart.saved')}</li>
-        <li><i className="cfband__swatch cfband__swatch--over" />{t('cashflowPage.chart.overspent')}</li>
+        {worst >= 0 && <li><i className="cfband__swatch cfband__swatch--over" />{t('cashflowPage.chart.overspent')}</li>}
         <li><i className="cfband__swatch cfband__swatch--now" />{t(period.length > 1 ? 'cashflowPage.chart.selectedPeriod' : 'cashflowPage.chart.selectedMonth')}</li>
       </ul>
     </div>

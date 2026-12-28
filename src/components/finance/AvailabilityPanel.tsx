@@ -2,8 +2,7 @@ import { Loading } from '../ui/Loading'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue, FinanceSnapshot } from '../../domain/types'
-import { availabilityParts, confirmationProgress, reserveSpendingBaseline } from '../../domain/availability'
-import { CUSHION_GOAL_MONTHS } from '../../domain/health'
+import { availabilityParts, confirmationProgress, cushionView } from '../../domain/availability'
 import { Link } from '../ui/Link'
 import { Card } from '../ui/Card'
 import { Disclosure } from '../ui/Disclosure'
@@ -19,7 +18,7 @@ import '../../styles/availability.css'
 
 const keyOf = (a: { name: string; member: string }) => `${a.name}\u0000${a.member}`
 
-/** Available money: the free amount and where the money sits, then the month's accounts with the confirmation in place, then the stored confirmations. */
+/** Available money: the amount at hand or free and where the money sits, then the month's accounts with the confirmation in place, then the stored confirmations. */
 export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
@@ -58,21 +57,21 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   }
 
   return <>
-    <AvailabilityHero month={month} baseCurrency={snapshot.baseCurrency} parts={parts} progress={progress} perMonth={reserveSpendingBaseline(snapshot)?.perMonth ?? null}
-      goalMonths={CUSHION_GOAL_MONTHS} blockedNote={blockedNote} links={links} money={money}
+    <AvailabilityHero month={month} baseCurrency={snapshot.baseCurrency} parts={parts} progress={progress} cushion={parts && cushionView(parts, snapshot.cashflow.avg12m)}
+      blockedNote={blockedNote} links={links} money={money}
       editing={open !== null} onConfirm={editable && progress.waiting.length > 0 ? () => show(keyOf(progress.waiting[0])) : undefined} />
     <section className="card card--p avail-accounts" aria-labelledby="avail-accounts-title">
       <div className="avail-accounts__head">
         <h2 id="avail-accounts-title" className="card-hd">{t('availability.accountsTitle', { month: fmtMonth(month) })}</h2>
-        <span className="avail-accounts__meta">{t('availability.accountsMeta', { confirmed: progress.confirmed, total: progress.total })}</span>
+        {progress.waiting.length > 0 && <span className="avail-accounts__meta">{t('availability.accountsMeta', { confirmed: progress.confirmed, total: progress.total })}</span>}
       </div>
       <ul className="avail-rows">
-        {aggregate.accounts.map(({ account, assessment, status, assumed }) => {
+        {aggregate.accounts.map(({ account, assessment, status }) => {
           const key = keyOf(account)
           const isOpen = editable && open === key
           // an untouched editor starts again from what the server holds now (another device saved meanwhile)
           const stored = assessment ? [assessment.month, assessment.currency, assessment.balance, assessment.available, assessment.reserve, assessment.goals, assessment.commitments].join('|') : ''
-          return <AccountRow key={key} account={account} assessment={assessment} status={status} assumed={assumed} month={month} members={snapshot.members} money={money} open={isOpen}
+          return <AccountRow key={key} account={account} assessment={assessment} status={status} month={month} members={snapshot.members} money={money} open={isOpen}
             onAction={editable && account.value >= 0 ? () => show(isOpen ? null : key) : undefined}>
             {isOpen && <AssessmentEditor key={typedOver ?? stored} account={account} prior={assessment} chained={chained} month={month} balanceDate={snapshot.asOf.capitalDate!} pending={save.isPending} error={save.error} money={money}
               onDirty={d => { setDirty(d); setTypedOver(was => d ? was ?? stored : null) }} onCancel={() => show(null)} onSave={value => save.mutate(value, { onSuccess: () => saved(account) })} />}

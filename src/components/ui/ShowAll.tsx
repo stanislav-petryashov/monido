@@ -17,7 +17,7 @@ export function ShowAll({ expanded, onToggle, controls, label, className }: Show
   const ref = useRef<HTMLButtonElement>(null)
   return (
     <button
-      ref={ref} type="button" className={`btn btn--quiet${className ? ` ${className}` : ''}`} aria-expanded={expanded} aria-controls={controls}
+      ref={ref} type="button" className={`btn btn--quiet btn--flush${className ? ` ${className}` : ''}`} aria-expanded={expanded} aria-controls={controls}
       onClick={() => {
         onToggle()
         // the list above just got shorter: keep the button under the pointer's eye

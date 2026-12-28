@@ -4,8 +4,10 @@ import { StatusCard, type StatusCardProps } from '../../components/cards/StatusC
 import { Link } from '../../components/ui/Link'
 import { WarningsBanner } from '../../components/WarningsBanner'
 import { SectionLabel } from '../../components/ui/SectionLabel'
-import { HEALTH_KEYS, isIndependenceMetric, isInverse, zoneThresholds } from '../../domain/health'
+import { HEALTH_KEYS, isIndependenceMetric, isInverse, moneyToGreen, zoneThresholds } from '../../domain/health'
 import type { HealthKey, HealthReport, Zone } from '../../domain/types'
+import { useDashboard } from '../../lib/dashboardState'
+import { fmtMonths, fmtPct } from '../../lib/formatters'
 import { healthCardView } from '../../lib/healthCard'
 import { unitSuffix } from '../../lib/metricText'
 import { calculationWarnings } from '../../lib/snapshotSelectors'
@@ -26,11 +28,18 @@ const sortedKeys = (health: HealthReport): HealthKey[] => {
 /** A card for each computed metric, the worst zone first (stable within a zone). Short labels (`modules.health.label.*`); the full title and meaning are in the Claude question. */
 export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras; stabilitySummary?: ReactNode }) {
   const { t } = useTranslation()
+  const { fmt } = useDashboard()
   const health = useHealthScore().data
   // real growth needs the inflation and its currency (no default): without them its card says where to set them
   const snapshot = useSnapshot().data
   const noInflation = snapshot?.inflation === null
   if (!health) return null
+  // the sum missing to the green zone says more than the advice's percent or months
+  const moneyAdvice = (key: HealthKey) => {
+    const amount = snapshot ? moneyToGreen(snapshot, key) : null
+    const goal = zoneThresholds(key)[1]
+    return amount === null ? undefined : t(`modules.health.gap.${key}`, { amount: fmt(amount), goal: key === 'emergency_months' ? fmtMonths(goal) : fmtPct(goal) })
+  }
 
   return (
     <>
@@ -49,10 +58,11 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
               plain={t(`modules.health.plain.${key}`)}
               value={view.formattedValue}
               zone={metric.zone}
+              ungraded={metric.zone === null && metric.value !== null ? t('modules.health.notYet') : undefined}
               thresholds={zoneThresholds(key)}
               inverse={isInverse(key)}
               unit={unitSuffix(key)}
-              advice={view.rec}
+              advice={moneyAdvice(key) ?? view.rec}
               promptKey={key}
               about={key === 'emergency_months' ? t('modules.health.reserveNote') : undefined}
               note={key === 'real_growth_yoy' && noInflation

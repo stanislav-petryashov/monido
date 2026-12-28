@@ -37,3 +37,10 @@ export function monthCoverage(data: SpendingRecords, closure?: Closure): MonthCo
     return { month, status, selectable }
   })
 }
+
+/** The month the screen shows: the one asked for, else the last closed one with something left to split, else the last closed one */
+export function shownMonth(coverage: MonthCoverage[], asked: string | null): MonthCoverage | undefined {
+  const closed = coverage.filter(item => item.selectable && item.status !== 'notClosed')
+  return coverage.find(item => item.month === asked) ?? closed.find(item => item.status === 'unallocated') ?? closed[0]
+    ?? coverage.find(item => item.selectable) ?? coverage[0]
+}

@@ -26,7 +26,7 @@ describe('BottomBar', () => {
 
   it('uses the short name of a place where the full one does not fit', () => {
     render('/')
-    expect(links().map(a => a.textContent)).toEqual(['Overview', 'Close month', 'Assets', 'Income'])
+    expect(links().map(a => a.textContent)).toEqual(['Overview', 'Month', 'Assets', 'Income'])
     expect(t(matchRoute('/health', routesFor({ demo: false }))!.bottomBarTitle!)).toBe('Health')
   })
 
@@ -45,7 +45,7 @@ describe('BottomBar', () => {
     render('/', () => {}, ['2031-07', '2031-08'])
     const close = links().find(a => a.getAttribute('href') === '/close')!
     expect(close.querySelector('.bottom-bar__badge')).toHaveTextContent('2')
-    expect(close).toHaveAccessibleName('Close month 2 months not closed')
+    expect(close).toHaveAccessibleName('Month 2 months not closed')
   })
 
   it('opens the full menu from More', () => {

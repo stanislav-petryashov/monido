@@ -51,7 +51,7 @@ describe('dashboard pages in the shell', () => {
   }
 
   it.each([
-    ['/', 'Goals and financial health'],
+    ['/', 'Accounts and debts'],
     ['/assets', 'Accounts and property'],
     ['/cashflow', 'Where the money went'],
     ['/goals', 'Saved'],
@@ -69,7 +69,7 @@ describe('dashboard pages in the shell', () => {
 
   it('the account menu open', async () => {
     setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, manage: true } } })
-    await shell('/', 'Goals and financial health')
+    await shell('/', 'Accounts and debts')
     const trigger = screen.getByRole('button', { name: /, account menu$/ })
     fireEvent.click(trigger)
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
@@ -107,7 +107,7 @@ describe('Records and Settings screens', () => {
       currencies: [{ rowid: 1, code: 'EUR' }],
       members: [{ rowid: 1, name: 'Robin' }],
     })
-    expect(await screenOnly(<DataPage screen={AccountsView} />, () => screen.findByRole('heading', { name: 'Income and expenses by month' }))).toEqual([])
+    expect(await screenOnly(<DataPage screen={AccountsView} />, () => screen.findByRole('heading', { name: 'Brisaluna Bank' }))).toEqual([])
   })
 
   it('Close month: the wizard', async () => {

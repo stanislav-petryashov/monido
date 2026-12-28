@@ -1,5 +1,5 @@
 /* The Loans screen (LoansView): the list's family total, the closed rows, the payments track and «When they end»; the
-   payoff line, the progress and the early payments' effect under the KPIs; the balance chart and its key; the early
+   payoff line, the disclaimer under the KPIs; the balance chart and its key; the early
    payments' editor with the two strategies; the schedule near today; the loan form. The list, the head, the KPI strip,
    the tables and the editor frame are the Accounts and Real estate screens' (accounts.css, real-estate.css). Imported
    by LoanList. Loans have no hue of their own: two neutral ink tones. */
@@ -13,8 +13,7 @@
 .ln-total__v { max-width: 100%; margin: var(--sp-05) 0; overflow-x: auto; color: var(--text-1); font-size: var(--fs-2xl); line-height: 1.2; white-space: nowrap; }
 .ln-total__v:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .ln-total__m { color: var(--text-3); font-size: var(--fs-meta); }
-.ln-row__end { grid-column: 2 / -1; color: var(--text-2); font-size: var(--fs-meta); }
-.ln-row--closed :is(.record-row__name, .record-row__bal, .ln-row__end) { color: var(--text-3); }
+.ln-row--closed :is(.record-row__name, .record-row__bal) { color: var(--text-3); }
 .ln-ends { margin-top: var(--sp-2); }
 .ln-ends__bar { fill: var(--tone); }
 
@@ -24,16 +23,17 @@
 /* the head's lines: the payoff with «Close loan», the reopening, the closing-day correction */
 .ln-payoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15); margin: var(--sp-2) 0 0; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--track); font-size: var(--fs-sm); }
 
-/* under the KPIs: the share repaid (progress is a permitted violet), the effect in neutral text, the disclaimer */
-.ln-progress { display: grid; gap: var(--sp-05); margin-top: var(--sp-2); }
+/* under the KPIs: the disclaimer */
 .ln-calc { margin: var(--sp-15) 0 0; color: var(--text-3); font-size: var(--fs-meta); }
 
 /* the balance chart: viewBox units, as Real estate's */
 
 /* the tables: the current schedule row is here-and-now, the past rows quiet */
 .ln-sched tr.is-current td { background: var(--primary-16); }
-.ln-sched tr.is-current td:first-child { padding-left: var(--sp-1); border-radius: var(--r-control) 0 0 var(--r-control); }
-.ln-sched tr.is-current td:last-child { padding-right: var(--sp-1); border-radius: 0 var(--r-control) var(--r-control) 0; }
+.ln-sched :is(th, td):first-child { padding-left: var(--sp-1); }
+.ln-sched :is(th, td):last-child { padding-right: var(--sp-1); }
+.ln-sched tr.is-current td:first-child { border-radius: var(--r-control) 0 0 var(--r-control); }
+.ln-sched tr.is-current td:last-child { border-radius: 0 var(--r-control) var(--r-control) 0; }
 .ln-sched tr.is-past td { color: var(--text-3); }
 .ln-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-1); margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); }
 .ln-eps td { white-space: nowrap; }
@@ -134,6 +134,7 @@
 .ln-time__ends { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); }
 .ln-time__rows { margin: var(--sp-15) 0 0; font-size: var(--fs-sm); }
 .ln-time__rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding: var(--sp-1) 0; border-top: 1px solid var(--rule); }
+.ln-time__share { display: inline-block; min-width: 4.5ch; margin-inline-start: var(--sp-15); color: var(--text-3); }
 .ln-time__rows dd { margin: 0; text-align: end; }
 .ln-time__mark { display: inline-block; width: 10px; height: 10px; margin-inline-end: var(--sp-1); border-radius: var(--r-mark); }
 .ln-time__mark--passed { background: var(--primary); }

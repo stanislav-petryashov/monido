@@ -3,7 +3,7 @@ import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, owedOn, payoffDate, repaidShare, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
+import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, owedOn, payoffDate, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
 import { useReferenceLists } from './shared'
 import { useRecordSelection } from './useRecordSelection'
 import { apiSend } from '../../lib/api'
@@ -46,7 +46,7 @@ const PAYMENTS = tableQuery<StoredPayment>('loan_early_payments')
 const WRITES = [LOANS.queryKey, PAYMENTS.queryKey]
 /**
  * The Loans screen: the list of loans with the family total owed today, the payments a month and when they end, beside
- * the chosen loan — its head with «Early payment» and the «···» menu, the KPI strip, progress; the term as a bar with what the early payments
+ * the chosen loan — its head with «Early payment» and the «···» menu, the KPI strip; the term as a bar with the share repaid and what the early payments
  * cut off it; the early payments with their editor in place; the schedule near today. On a phone
  * (useRecordPane) the list and the loan are two screens. The figures are the domain's (loans.ts) over the rows.
  */
@@ -305,11 +305,10 @@ export function LoansView() {
   const listed: ListLoan[] = items.map(({ loan, schedule: rows }) => {
     const isClosed = loan.status === 'closed'
     const owed = owedOn(loan, rows, today)
-    const idx = currentPaymentIndex(rows, today)
     return {
       name: loan.name, member: loan.member, currency: loan.currency, rate: Number(loan.rate),
-      balance: scheduleReady ? owed : null, payment: !scheduleReady || idx === -1 ? null : rows[idx].scheduledPayment, issueDate: String(loan.issue_date ?? ''),
-      last: scheduleReady && rows.length > 0 ? rows[rows.length - 1].date : null, repaid: !scheduleReady || owed === null ? null : repaidShare(owed, Number(loan.principal)),
+      balance: scheduleReady ? owed : null, issueDate: String(loan.issue_date ?? ''),
+      last: scheduleReady && rows.length > 0 ? rows[rows.length - 1].date : null,
       closed: isClosed ? (loan.closed_date ? String(loan.closed_date).slice(0, 10) : '') : null,
     }
   })
@@ -319,7 +318,6 @@ export function LoansView() {
     { label: t('data.loans.editTitle'), onSelect: startEditLoan },
     { label: t('data.loans.head.delete'), danger: true, onSelect: () => void deleteLoan() },
   ] : []
-  const held = selectedLoan ? capital?.loans.find(l => l.name === selectedLoan.name) : undefined
 
   return (
     <>
@@ -381,10 +379,9 @@ export function LoansView() {
                   )}
                 </LoanHead>
                 {scheduleReady && schedule.length > 0 && (
-                  <LoanKpis currency={selectedLoan.currency} principal={Number(selectedLoan.principal)} balance={owedToday ?? 0} notIssued={notIssued}
+                  <LoanKpis currency={selectedLoan.currency} balance={owedToday ?? 0} notIssued={notIssued}
                     repaid={repaid} repaidOn={payoff ?? storedClosed} today={todayIso}
                     paidOn={currentIdx > 0 ? schedule[currentIdx - 1].date : null}
-                    capital={held && capital ? { month: monthOf(capital.date), balance: held.balance } : null}
                     next={currentIdx === -1 ? null : { date: schedule[currentIdx].date, payment: schedule[currentIdx].scheduledPayment, interest: schedule[currentIdx].interest }}
                     summary={summary} effect={effect} />
                 )}

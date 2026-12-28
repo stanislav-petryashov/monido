@@ -64,7 +64,7 @@ it('keeps an account observed only inside the window in every available period',
   }
 })
 
-it('keeps the group change unavailable while showing a known holding after a missing start closes', async () => {
+it('shows a known holding after a missing start closes', async () => {
   const { buildSnapshot } = await import('../../src/domain/snapshot')
   const { fireEvent, within } = await import('@testing-library/react')
   const bank = (month: string, name: string, value: number) => ({ date: `2031-${month}-28`, class: 'bank' as const, name, value, currency: 'USD', member: 'Robin' })
@@ -79,9 +79,6 @@ it('keeps the group change unavailable while showing a known holding after a mis
   renderPage(<Assets />, snapshot)
   fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: '3 months' }))
   const row = screen.getByRole('link', { name: 'B' }).closest('li')!
-  const head = row.closest('.holdings__group')!.querySelector('.holdings__head')!
-  expect(head.querySelectorAll('.holdings__n')[0]).toHaveTextContent('$120')
-  expect(head.querySelectorAll('.holdings__n')[1]).toHaveTextContent(/^—$/)
   expect(row.querySelector('.holdings__val')).toHaveTextContent('$120')
   expect(row.querySelector('.holdings__chg')).toHaveTextContent('+$20')
 })

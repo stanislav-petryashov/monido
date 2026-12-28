@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { EquityStep } from '../../../domain/realEstate'
+import { repaidOnly, type EquityStep } from '../../../domain/realEstate'
 import { fmtDayNumeric, fmtMonth, fmtNum } from '../../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../lib/privacy'
 import { WaterfallSvg, type WaterfallStep } from '../../../components/charts/WaterfallSvg'
@@ -20,7 +20,8 @@ interface EquityWaterfallProps {
 
 /**
  * «How the equity grew»: equity at purchase (a tick) → borrowed later → the value's change (the base real-estate tone) →
- * repaid principal (the lighter tone) → equity now (the primary tick), as the Assets change waterfall draws it.
+ * repaid principal (the lighter tone) → equity now (the primary tick), as the Assets change waterfall draws it. While
+ * only repayments moved the equity, a sentence; while nothing did, no card.
  */
 export function EquityWaterfall({ steps, currency, month, compact, mortgage }: EquityWaterfallProps) {
   const context = mortgage ? 'mortgage' : undefined
@@ -32,6 +33,14 @@ export function EquityWaterfall({ steps, currency, month, compact, mortgage }: E
   const start = steps[0], end = steps[steps.length - 1]
   if (start?.kind !== 'start' || end?.kind !== 'end') return null
   const middle = steps.slice(1, -1)
+  const story = repaidOnly(steps)
+  if (story) return (
+    <section className="admin-panel" aria-labelledby={titleId}>
+      <h2 className="card-hd" id={titleId}>{t('modules.real_estate.wf.title')}</h2>
+      <p>{t('modules.real_estate.wf.story', { start: money(story.start, currency), repaid: money(story.repaid, currency), end: money(story.end, currency), context })}</p>
+    </section>
+  )
+  if (middle.every(s => s.amount === 0)) return null
   const maxChange = Math.max(0, ...middle.map(step => Math.abs(step.amount))) || 1
   const several = middle.filter(s => s.kind === 'repaid').length > 1
   /** The «from» of a name: the number alone, its currency follows with «to» */

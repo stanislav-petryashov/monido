@@ -1,6 +1,7 @@
-import { historicalBudget } from './financialAnalysis'
+import { emergencyMonths, fundExpense } from './cashflow'
 import { round2 } from './fx'
-import type { AccountValue, FinanceSnapshot } from './types'
+import { CUSHION_GOAL_MONTHS } from './health'
+import type { AccountValue, SavingsSummary } from './types'
 
 /** Monthly confirmation in the account's own currency; earmarks and a "not available" are never carried forward implicitly. */
 export interface AvailabilityAssessment {
@@ -51,13 +52,6 @@ export function aggregateAvailability(month: string | null, accounts: readonly A
     commitments: blocked ? null : totals.commitments, free: blocked ? null : totals.free, unknown, stale, incomplete: !complete, accounts: rows }
 }
 
-/** The reserve's yardstick: `historicalBudget`'s expense when its three months end in the capital month. */
-export function reserveSpendingBaseline(snapshot: FinanceSnapshot): { perMonth: number; months: string[] } | null {
-  const budget = historicalBudget(snapshot)
-  if (!budget || budget.months[2] !== snapshot.asOf.capitalDate?.slice(0, 7) || !(budget.expense > 0)) return null
-  return { perMonth: budget.expense, months: budget.months }
-}
-
 type Aggregate = ReturnType<typeof aggregateAvailability>
 export type AvailabilityPartKey = 'unavailable' | 'reserve' | 'goals' | 'commitments' | 'free'
 export type AccountParts = { reserve: number; goals: number; commitments: number; setAside: number; free: number }
@@ -90,6 +84,36 @@ export function availabilityParts(aggregate: Aggregate): { total: number; availa
     { key: 'free' as const, amount: aggregate.free, accounts: holders(p => p.free) },
   ]
   return { total, available: aggregate.available, availableShare: share(aggregate.available), parts: parts.map(p => ({ ...p, share: share(p.amount) })) }
+}
+
+/** What the money at once may be called, beside the emergency fund */
+export interface CushionView {
+  /** The usual monthly expenses, the health list's own (`fundExpense`); null — unknown or zero: nothing is said in months */
+  perMonth: number | null
+  /** CUSHION_GOAL_MONTHS of them; null with `perMonth` */
+  goal: number | null
+  /** The months the money at once lasts, what is promised to goals and payments left out; null with `perMonth` */
+  months: number | null
+  /** That money is under the goal: all of it is the cushion */
+  short: boolean
+  /** Something is set aside or not available at once: there are parts to draw */
+  split: boolean
+  /** The rest may be called free: enough for the cushion or, while expenses are unknown, what the family itself left after setting some aside */
+  free: boolean
+}
+
+export function cushionView(drawn: NonNullable<ReturnType<typeof availabilityParts>>, year: SavingsSummary): CushionView {
+  const amount = (key: AvailabilityPartKey) => drawn.parts.find(p => p.key === key)!.amount
+  const own = round2(amount('reserve') + amount('free'))
+  const spending = fundExpense(year)
+  const perMonth = spending !== null && spending > 0 ? spending : null
+  const goal = perMonth === null ? null : round2(perMonth * CUSHION_GOAL_MONTHS)
+  const short = goal !== null && own < goal
+  const setAside = drawn.available > amount('free')
+  return {
+    perMonth, goal, short, months: perMonth === null ? null : emergencyMonths(own, perMonth),
+    split: setAside || amount('unavailable') > 0, free: goal === null ? setAside : !short,
+  }
 }
 
 /** The month's confirmation so far: how many accounts to confirm (non-negative), how many confirmed or counted without it (`assumed`), and those still waiting, in list order. */

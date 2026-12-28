@@ -3,7 +3,7 @@
    and the stored confirmations `.avail-history`. The parts' fills are `.avail-part--*`: not available at once hatched in the
    ink, the earmarks the three bank blues, free the primary. */
 .avail-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-3); align-items: start; margin-bottom: var(--sp-2); }
-.avail-hero__big { margin: var(--sp-05) 0; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.avail-hero__big { margin: var(--sp-05) 0; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
 .avail-hero__lead { margin-top: var(--sp-15); color: var(--text-1); font-size: var(--fs-sm); line-height: 1.55; }
 /* the hero's two facts, side by side at every width */
 .kpis--facts.avail-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -33,7 +33,7 @@
 .avail-wait { display: grid; gap: var(--sp-15); }
 .avail-wait .card-hd { margin: 0; }
 .avail-wait .btn { justify-self: start; }
-.avail-wait .avail-hero__lead { margin-top: 0; }
+:is(.avail-wait, .avail-hero__say) .avail-hero__lead { margin-top: 0; }
 
 .avail-rows { margin-top: var(--sp-1); }
 .avail-row { display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.2fr) 150px auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }

@@ -27,6 +27,11 @@ function stub(view: RemindersView, onWrite?: (url: string, method: string, body:
 }
 
 const renderBlock = () => renderAdmin(<RemindersBlock />)
+/** The fields of the schedule are on the screen only while reminders are on */
+const turnOn = async () => fireEvent.click(await screen.findByRole('switch', { name: 'Remind about unclosed months' }))
+
+/** Moscow in Russian, by Node's own full Intl data */
+const moscow = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', timeZoneName: 'shortGeneric' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName')!.value
 
 describe('Reminders block without manage', () => {
   afterEach(() => resetAuth())
@@ -49,11 +54,11 @@ describe('Reminders block', () => {
   it('offers days 1–15 only and saves the schedule', async () => {
     const calls = stub(base, (_u, _m, body) => ({ ...base, settings: { ...base.settings, ...(body as object) } }))
     renderBlock()
+    await turnOn()
     const day = await screen.findByRole('combobox', { name: 'From day' })
     expect(within(day).getAllByRole('option').map(o => o.textContent)).toEqual(Array.from({ length: 15 }, (_, i) => String(i + 1)))
     fireEvent.change(day, { target: { value: '5' } })
     fireEvent.change(screen.getByRole('combobox', { name: 'At' }), { target: { value: '9' } })
-    fireEvent.click(screen.getByRole('switch', { name: 'Remind about unclosed months' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toHaveLength(1))
     expect(calls[0]).toMatchObject({ url: '/api/reminders', method: 'PUT', body: { enabled: true, startDay: 5, hour: 9 } })
@@ -62,21 +67,60 @@ describe('Reminders block', () => {
   it('suggests the browser’s time zone before anything was saved', async () => {
     stub(base)
     renderBlock()
+    await turnOn()
     expect(await screen.findByRole('combobox', { name: 'Time zone' })).toHaveValue(Intl.DateTimeFormat().resolvedOptions().timeZone)
   })
-  it('Detect fills the field with the device zone and shows its offset and time', async () => {
-    stub(base)
-    renderBlock()
+  it('names a zone by its place and offset; an abbreviation or an unknown zone falls back to what is stored', async () => {
+    stub({ ...base, settings: { ...base.settings, enabled: true, timezone: 'Nowhere/Land' } })
+    const { unmount } = renderBlock()
     const zone = await screen.findByRole('combobox', { name: 'Time zone' })
-    fireEvent.change(zone, { target: { value: 'Europe/Berlin' } })
-    const real = Intl.DateTimeFormat.prototype.resolvedOptions
-    const spy = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockImplementation(function (this: Intl.DateTimeFormat) {
-      return { ...real.call(this), timeZone: 'Asia/Yekaterinburg' }
+    const label = (value: string) => zone.querySelector(`option[value="${value}"]`)?.textContent
+    expect(label('America/New_York')).toMatch(/^New York, UTC\u2212[45]$/)
+    expect(label('America/St_Johns')).toMatch(/, UTC\u2212[23]:30$/)
+    expect(label('UTC')).toBe('UTC')
+    expect(label('Nowhere/Land')).toBe('Nowhere/Land')
+    expect(zone).toHaveValue('Nowhere/Land')
+    unmount()
+    await withLanguage('ru-RU', async () => {
+      renderBlock()
+      const field = await screen.findByRole('combobox', { name: ru('modules.reminders.timezone') })
+      expect(field.querySelector('option[value="Europe/Moscow"]')?.textContent).toBe(`${moscow}, UTC+3`)
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Detect' }))
-    spy.mockRestore()
-    expect(zone).toHaveValue('Asia/Yekaterinburg')
-    expect(screen.getByText(/^UTC\+5, now \d{2}:\d{2}$/)).toBeInTheDocument()
+  })
+  it('takes the translated place from the long name where the browser answers with the English city, as Chromium does', async () => {
+    const real = Intl.DateTimeFormat.prototype.formatToParts
+    const spy = vi.spyOn(Intl.DateTimeFormat.prototype, 'formatToParts').mockImplementation(function (this: Intl.DateTimeFormat, date) {
+      const { timeZone, timeZoneName } = this.resolvedOptions()
+      const parts = real.call(this, date)
+      return timeZoneName === 'shortGeneric' ? parts.map(p => (p.type === 'timeZoneName' ? { ...p, value: timeZone.split('/').at(-1)!.replaceAll('_', ' ') } : p)) : parts
+    })
+    try {
+      stub({ ...base, settings: { ...base.settings, enabled: true, timezone: 'Europe/Moscow' } })
+      await withLanguage('ru-RU', async () => {
+        renderBlock()
+        const field = await screen.findByRole('combobox', { name: ru('modules.reminders.timezone') })
+        const label = (value: string) => field.querySelector(`option[value="${value}"]`)?.textContent
+        expect(label('Europe/Moscow')).toBe(`${moscow}, UTC+3`)
+        // both are Eastern America: the later one says its city
+        expect(label('America/New_York')).toMatch(/ \(New York\), UTC\u2212[45]$/)
+      })
+    } finally { spy.mockRestore() }
+  })
+  it('off, shows the switch alone and keeps the saved schedule when it is switched off', async () => {
+    const saved = { ...base.settings, enabled: true, startDay: 7, hour: 21, timezone: 'Asia/Tokyo' }
+    const calls = stub({ ...base, linked: true, settings: saved }, (_u, _m, body) => ({ ...base, linked: true, settings: { ...saved, ...(body as object) } }))
+    renderBlock()
+    expect(await screen.findByRole('combobox', { name: 'From day' })).toHaveValue('7')
+    await turnOn()
+    expect(screen.queryByRole('combobox')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(calls).toHaveLength(1))
+    expect(calls[0].body).toEqual({ enabled: false, startDay: 7, hour: 21, timezone: 'Asia/Tokyo' })
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Save' })).toBeNull())
+    expect(screen.queryByText('Reminders are off')).toBeNull()
+    await turnOn()
+    expect(screen.getByRole('combobox', { name: 'At' })).toHaveValue('21')
+    expect(screen.getByRole('combobox', { name: 'Time zone' })).toHaveValue('Asia/Tokyo')
   })
   it('keeps the time of the zone current while the page stays open', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
@@ -84,28 +128,16 @@ describe('Reminders block', () => {
     try {
       stub(base)
       renderBlock()
+      await turnOn()
       const zone = await screen.findByRole('combobox', { name: 'Time zone' })
       fireEvent.change(zone, { target: { value: 'Asia/Tashkent' } })
-      expect(screen.getByText('UTC+5, now 17:00')).toBeInTheDocument()
+      expect(screen.getByText('Now 17:00 there')).toBeInTheDocument()
       act(() => { vi.advanceTimersByTime(60_000) })
-      expect(screen.getByText('UTC+5, now 17:01')).toBeInTheDocument()
+      expect(screen.getByText('Now 17:01 there')).toBeInTheDocument()
     } finally {
       vi.useRealTimers()
     }
   })
-  it('keeps the example under an invalid zone and writes a negative offset with a minus sign', async () => {
-    stub(base)
-    renderBlock()
-    const zone = await screen.findByRole('combobox', { name: 'Time zone' })
-    fireEvent.change(zone, { target: { value: 'Mars/Olympus' } })
-    expect(screen.getByText('For example Europe/Berlin or America/New_York')).toBeInTheDocument()
-    fireEvent.change(zone, { target: { value: 'America/St_Johns' } })
-    expect(screen.getByText(/^UTC\u2212[23]:30, now /)).toBeInTheDocument()
-  })
-
-
-
-
   it('says when the last reminder went out and when the next one is due', async () => {
     stub({ ...base, linked: true, openMonths: ['2031-09'], next: { date: '2031-10-04', hour: 10, minute: 0 }, settings: { ...base.settings, enabled: true, timezone: 'Europe/Moscow', lastSentAt: '2031-10-03T07:05:00Z' } })
     renderBlock()
@@ -143,11 +175,12 @@ describe('Reminders block', () => {
 
 
 
-  it('sends the chosen time zone and refuses one it does not know, without asking the server', async () => {
-    const calls = stub(base, (_u, _m, body) => ({ ...base, settings: { ...base.settings, ...(body as object) } }))
+  it('refuses to save a broken stored zone until another is chosen, but lets reminders be switched off', async () => {
+    const broken = { ...base, linked: true, settings: { ...base.settings, enabled: true, timezone: 'Nowhere/Land' } }
+    const calls = stub(broken)
     renderBlock()
     const zone = await screen.findByRole('combobox', { name: 'Time zone' })
-    fireEvent.change(zone, { target: { value: 'Moscow' } })
+    fireEvent.change(screen.getByRole('combobox', { name: 'At' }), { target: { value: '9' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(await screen.findByText(/Unknown time zone/)).toBeInTheDocument()
     expect(zone).toHaveAttribute('aria-invalid', 'true')
@@ -156,12 +189,17 @@ describe('Reminders block', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toHaveLength(1))
     expect(calls[0].body).toMatchObject({ timezone: 'Asia/Tokyo' })
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Save' })).toBeNull())
+    await turnOn()
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(calls).toHaveLength(2))
+    expect(calls[1].body).toMatchObject({ enabled: false, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
   })
 
   it('names the zone next to the time of the next reminder and marks unsaved changes', async () => {
     stub({ ...base, linked: true, next: { date: '2031-10-04', hour: 10, minute: 0 }, settings: { ...base.settings, enabled: true, timezone: 'Europe/Moscow' } })
     renderBlock()
-    expect(await screen.findByText(/Next: October 4 at 10:00 \(Europe\/Moscow\)/)).toBeInTheDocument()
+    expect(await screen.findByText(/Next: October 4 at 10:00 \(Moscow Time, UTC\+3\)/)).toBeInTheDocument()
     expect(screen.queryByText('The schedule has unsaved changes')).toBeNull()
     fireEvent.change(screen.getByRole('combobox', { name: 'At' }), { target: { value: '12' } })
     expect(screen.getByText('The schedule has unsaved changes')).toBeInTheDocument()
@@ -180,7 +218,7 @@ describe('Reminders block', () => {
   })
 
   it('keeps the settings when a later read fails', async () => {
-    stub({ ...base, linked: true })
+    stub({ ...base, linked: true, settings: { ...base.settings, enabled: true } })
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     renderAdmin(<RemindersBlock />, { client })
     expect(await screen.findByRole('combobox', { name: 'Time zone' })).toBeInTheDocument()
@@ -200,22 +238,18 @@ describe('Reminders block', () => {
     expect(await screen.findByText('Could not load the reminder settings')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
   })
-
-  it('says that reminders are off', async () => {
-    stub({ ...base, linked: true })
-    renderBlock()
-    expect(await screen.findByText('Reminders are off')).toBeInTheDocument()
-  })
 })
 
  it('allows preparing the schedule before connecting a bot and cancels a draft', async () => {
    const calls = stub({ ...base, configured: false })
    renderBlock()
-   const day = await screen.findByRole('combobox', { name: 'From day' })
-   expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
-   fireEvent.change(day, { target: { value: '7' } })
+   await turnOn()
+   fireEvent.change(await screen.findByRole('combobox', { name: 'From day' }), { target: { value: '7' } })
    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-   expect(day).toHaveValue('3')
+   expect(screen.queryByRole('combobox')).toBeNull()
+   await turnOn()
+   expect(screen.getByRole('combobox', { name: 'From day' })).toHaveValue('3')
+   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
    expect(calls).toEqual([])
  })

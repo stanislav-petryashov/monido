@@ -98,7 +98,7 @@ export function Assets() {
           </>}
           <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>
         </div>
-      ) : capital && snapshot.history.length < 2 && <div className="assets-period"><p className="note">{t('pages.assets.firstMonth')}</p></div>}
+      ) : null}
       <div className={changes ? 'assets-top' : undefined}>
         <section className="card card--p" aria-label={t('metrics.assets.title')}>
           <div className="figure-label">{`${t('metrics.assets.title')}${monthSuffix}`}</div>
@@ -113,9 +113,6 @@ export function Assets() {
           )}
           {!totalKnown && capital && <p className="note">{t('pages.assets.incomplete')}</p>}
           {finding && <p className="assets-top__finding">{finding}</p>}
-          {capital && total !== null && (
-            <button type="button" className="btn btn--quiet" onClick={() => { const heading = document.getElementById('assets-holdings'); heading?.scrollIntoView?.(); heading?.focus() }}>{t('pages.assets.fullList')}</button>
-          )}
           {!capital && <p className="empty">{t('pages.netWorth.empty')}</p>}
         </section>
         {capital && changes && <ChangeWaterfall changes={changes} endMonth={monthOf(capital.date)} fmt={fmt} />}
@@ -140,8 +137,6 @@ export function Assets() {
             holdings={holdings}
             total={total}
             totalKnown={totalKnown}
-            scopeKnown={scopeKnown}
-            changeScopeKnown={changeScopeKnown}
             recordOf={recordOf}
             fmt={fmt}
             members={snapshot.members}
@@ -151,7 +146,8 @@ export function Assets() {
         </>
       )}
 
-      <DisclosureGroup>
+      {/* one month has no history to draw */}
+      {snapshot.history.length > 1 && <DisclosureGroup>
         <Disclosure title={t('pages.netWorth.history')} hint={historyHint} anchor="history" focusable initiallyOpen={historyOpen} onToggle={setHistoryOpen}>
           <ErrorBoundary fallback={<PageError />}>
             <Suspense fallback={<Loading className="reminder-state" />}>
@@ -160,7 +156,7 @@ export function Assets() {
             </Suspense>
           </ErrorBoundary>
         </Disclosure>
-      </DisclosureGroup>
+      </DisclosureGroup>}
     </div>
   )
 }

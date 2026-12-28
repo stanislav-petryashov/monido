@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, zoneOf, isInverse, zoneThresholds } from '../../src/domain/health'
+import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, moneyToGreen, zoneOf, isInverse, zoneThresholds } from '../../src/domain/health'
 import type { CapitalSnapshot, HealthKey, MonthTotals, Zone } from '../../src/domain/types'
 
 /** The fund counted in the month's own expenses unless the test names another */
@@ -73,6 +73,36 @@ describe('computeHealth', () => {
     const h = computeHealth({ capital: { ...capital, liabilities: 0, loans: [] }, month, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics.avg_debt_rate).toEqual({ value: 0, zone: 'excellent' })
     expect(h.metrics.consumer_debt_months).toEqual({ value: 0, zone: 'excellent' })
+  })
+})
+
+describe('no passive income yet', () => {
+  const at = (passive: number) => computeHealth({ capital, month: { ...month, passive }, realGrowthYoy, coverage: KNOWN }).metrics.fi_rate
+
+  it('is a known zero without a grade; the first income is graded', () => {
+    expect(at(0)).toEqual({ value: 0, zone: null })
+    expect(at(36)).toEqual({ value: 1, zone: 'red' })
+  })
+})
+
+describe('moneyToGreen', () => {
+  const of = (key: HealthKey, zone: Zone | null, over: { income?: number; net?: number; liquid?: number; expense?: number } = {}) => moneyToGreen({
+    health: { composite: 0, metrics: { [key]: { value: 1, zone } } } as never,
+    capital: { ...capital, liquid: over.liquid ?? 1000, monthDelta: null, yoyDelta: null },
+    cashflow: { closedMonth: { ...month, income: over.income ?? 4000, net: over.net ?? 100 }, avg12m: { expensePerMonth: over.expense ?? 2000 } } as never,
+  }, key)
+
+  it('is the monthly shortfall to 15% of income and the sum short of three months of expenses', () => {
+    expect(of('savings_rate', 'red')).toBe(500)
+    expect(of('savings_rate', 'red', { net: -300 })).toBe(900)
+    expect(of('emergency_months', 'amber')).toBe(5000)
+  })
+
+  it('says nothing for a good or unknown metric, a gap under one unit, or a metric money does not measure', () => {
+    expect(of('savings_rate', 'green')).toBeNull()
+    expect(of('savings_rate', null)).toBeNull()
+    expect(of('emergency_months', 'amber', { liquid: 5999.5 })).toBeNull()
+    expect(of('avg_debt_rate', 'red')).toBeNull()
   })
 })
 

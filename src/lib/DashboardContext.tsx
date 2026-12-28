@@ -14,7 +14,6 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const setPeriod = (p: PeriodKey) => { setPeriodState(p); storePeriod(p) }
   const snapshotView = useSnapshot(s => ({ rates: s.rates, baseCurrency: s.baseCurrency }))
   const rates = snapshotView.data?.rates ?? undefined
-  const ratesLoading = snapshotView.isLoading
 
   // Snapshot amounts are already in the snapshot's currency: the client only formats them (or masks them in privacy mode).
   const base = snapshotView.data?.baseCurrency ?? view ?? 'USD'
@@ -24,7 +23,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   return (
     <DashboardContext.Provider value={{
-      period, rates, ratesLoading, fmt, fmtCompact, fmtPlain, setPeriod,
+      period, rates, fmt, fmtCompact, fmtPlain, setPeriod,
     }}>
       {children}
     </DashboardContext.Provider>

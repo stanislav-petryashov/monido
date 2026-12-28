@@ -134,10 +134,13 @@ describe('Assets page', () => {
     expect(container.querySelector('.assets-top__finding')).toHaveTextContent(`Lumiora Bank (${DEMO_FAMILIES['en-US'].members[0]}) lost the most`)
   })
 
-  it('with one closed month says when the change appears', () => {
+  it('with one closed month has no period, no chart and no history', () => {
     const whole = makeSnapshot()
     renderPage(<Assets />, makeSnapshot({ history: whole.history.slice(-1) }))
-    expect(screen.getByText('The change over a month, 3 months and a year appears here once you close a second month.')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Composition' })).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
+    expect(screen.queryByText(/^Assets over/)).toBeNull()
+    expect(screen.queryByText('History')).toBeNull()
   })
 
   it('falls back to the first period with a start', () => {

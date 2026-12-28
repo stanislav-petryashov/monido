@@ -18,30 +18,40 @@ const cell = (label: string) => {
 
 describe('AccountKpis', () => {
   it('shows the balance, the month and the year change with %', () => {
-    renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="USD" base={USD} />)
+    renderWithClient(<AccountKpis flow={null} stats={stats} month="2031-05" currency="USD" base={USD} />)
     expect(within(screen.getByLabelText('The account in figures')).getAllByRole('term').map(t => t.textContent))
       .toEqual(['Balance, May 2031', 'Over the month', 'Over the year'])
-    expect(cell('Balance, May 2031')).toEqual(['$10,520', 'at the month end'])
+    expect(cell('Balance, May 2031')).toEqual(['$10,520'])
     expect(cell('Over the month')).toEqual(['+$1,720', '+19.5% since the end of April 2031'])
     expect(cell('Over the year')).toEqual(['+$920', '+9.6% since the end of May 2030'])
     expect(screen.getByText('+$1,720')).not.toHaveClass('asset-up')
   })
 
   it('a foreign account adds its value in the snapshot currency at the snapshot\'s rate and date', () => {
-    renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />)
+    renderWithClient(<AccountKpis flow={null} stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />)
     expect(cell('Balance, May 2031')).toEqual(['€10,520', '≈ $12,121 at the rate of May 31, 2031'])
     expect(cell('Over the month')[0]).toBe('+€1,720')
   })
 
-  it('says «—» for a change it cannot know', () => {
-    renderWithClient(<AccountKpis stats={accountStats(balances.slice(-1), [], '2031-05')} month="2031-05" currency="USD" base={{ ...USD, valueBase: null }} />)
-    expect(cell('Over the month')).toEqual(['—'])
-    expect(cell('Over the year')).toEqual(['—'])
+  const terms = () => screen.getAllByRole('term').map(t => t.textContent)
+  it('leaves out a change it cannot know; until a year is there gives what came in and went out in the month', () => {
+    const first = accountStats(balances.slice(-1), [], '2031-05')
+    const { unmount } = renderWithClient(<AccountKpis flow={{ income: 300, expense: 120 }} stats={first} month="2031-05" currency="USD" base={{ ...USD, valueBase: null }} />)
+    expect(terms()).toEqual(['Balance, May 2031', 'Came in, May', 'Went out, May'])
+    expect(cell('Came in, May')).toEqual(['$300'])
+    expect(cell('Went out, May')).toEqual(['$120'])
+    unmount()
+    renderWithClient(<AccountKpis flow={null} stats={first} month="2031-05" currency="USD" base={USD} />)
+    expect(terms()).toEqual(['Balance, May 2031'])
+  })
+  it('a year of history keeps its two changes, without the month\'s flow', () => {
+    renderWithClient(<AccountKpis flow={{ income: 300, expense: 120 }} stats={stats} month="2031-05" currency="USD" base={USD} />)
+    expect(terms()).toEqual(['Balance, May 2031', 'Over the month', 'Over the year'])
   })
 
   it('masks every amount in privacy mode, the percentages stay', () => {
     stubPrivacyOn()
-    const { container } = renderWithClient(<AccountKpis stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />, { dashboard: true })
+    const { container } = renderWithClient(<AccountKpis flow={null} stats={stats} month="2031-05" currency="EUR" base={{ ...USD, valueBase: 12121 }} />, { dashboard: true })
     expect(container.textContent).not.toMatch(/\d,\d{3}/)
     expect(cell('Balance, May 2031')).toEqual(['•••', '≈ ••• at the rate of May 31, 2031'])
     expect(cell('Over the month')).toEqual(['•••', '+19.5% since the end of April 2031'])

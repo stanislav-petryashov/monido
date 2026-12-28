@@ -27,10 +27,8 @@
         "authSetup": "Wählen Sie unter „Familie und Zugriff“ eine Anmeldung und kehren Sie dann hierher zurück.",
         "autoReady": "Diese Seite prüft die Bereitschaft automatisch, wenn sich Einstellungen ändern.",
         "success": "Claude ist mit Ihrem Profil verbunden",
-        "granted": "Zugriff erteilt: {{member}}",
         "successHint": "Claude nutzt die Rechte Ihres Profils. Aktivieren Sie Monido in den Connectors Ihres Chats und stellen Sie Ihre erste Frage.",
         "openClaude": "Claude öffnen",
-        "grantOnly": "Der Server hat bestätigt, dass der Zugriff erteilt wurde. Eine erfolgreiche Abfrage der Familiendaten wurde hier nicht geprüft.",
         "revoked": "Der Zugriff ist nicht mehr aktiv",
         "revokedHint": "Verbinden Sie Claude erneut. Der Zugriff wurde womöglich widerrufen, ist abgelaufen oder endete durch eine Änderung der Anmeldung oder des Passworts.",
         "stageAdd": "Schritt 1 von 2: Zu Claude hinzufügen",
@@ -53,10 +51,10 @@
         "oauthHelp": "Wenn Claude nach Autorisierungseinstellungen fragt, wählen Sie Jetzt anmelden → Automatisch registrieren. Eine Client-ID oder ein Client Secret müssen Sie nicht eingeben.",
         "teamHelp": "Bei Team und Enterprise fügt zuerst der Workspace-Inhaber den Connector hinzu. Danach erteilt jedes Mitglied den Zugriff einzeln.",
         "helpLink": "Anleitung zum Verbinden von Claude",
-        "successFamily": "Claude ist für die Familie verbunden",
-        "successFamilyHint": "Claude gibt Daten im Namen der Familie ein: Kontoauszüge, Kredite und Ausgaben. Aktivieren Sie Monido in den Connectors Ihres Chats und stellen Sie Ihre erste Frage.",
-        "grantedFamily_one": "Für die Familie verbunden, {{count}} App, zuletzt bestätigt {{date}}",
-        "grantedFamily_other": "Für die Familie verbunden, {{count}} Apps, zuletzt bestätigt {{date}}",
+        "successFamily": "Claude ist verbunden",
+        "successFamilyHint": "Claude gibt Daten im Namen der Familie ein: Kontoauszüge, Kredite und Ausgaben.",
+        "grantedFamily_one": "{{count}} App, zuletzt bestätigt {{date}}.",
+        "grantedFamily_other": "{{count}} Apps, zuletzt bestätigt {{date}}.",
         "anotherApp": "Weitere App verbinden",
         "confirmFamilyHint": "Prüfen Sie im Monido-Fenster die Rücksprungadresse und erlauben Sie dann den Zugriff. Wenn eine Anmeldung verlangt wird, geben Sie das Familienpasswort ein.",
         "family": "Die Familie",
@@ -64,13 +62,13 @@
         "disconnectFamilyText": "Wer das Familienpasswort kennt, kann Claude erneut verbinden. Um den Zugriff endgültig zu beenden, ändern Sie das Passwort."
       },
       "use": {
-        "title": "So nutzen Sie es",
-        "examplesTitle": "Fragen Sie Claude zum Beispiel",
+        "title": "Was Claude kann und welche Regeln dabei gelten",
+        "examplesTitle": "Was Sie fragen können",
         "examples": {
-          "1": "„Können wir uns ein Auto für 30.000 leisten?“",
-          "2": "„Was würde eine Hypothek über 250.000 zu 6,5 % auf 20 Jahre für uns bedeuten?“",
+          "1": "„Können wir uns ein Auto für {{amount}} leisten?“",
+          "2": "„Was würde eine Hypothek über {{amount}} zu 6,5 % auf 20 Jahre für uns bedeuten?“",
           "3": "„Wie lange würde unser Notgroschen reichen, wenn einer von uns sein Einkommen verliert?“",
-          "4": "„Ordnen Sie diesen Kartenauszug nach Kategorien und speichern Sie ihn.“"
+          "4": "„Ordnen Sie unseren Kartenauszug für {{month}} unseren Kategorien zu und speichern Sie ihn“"
         },
         "canTitle": "Was Claude kann",
         "can": {

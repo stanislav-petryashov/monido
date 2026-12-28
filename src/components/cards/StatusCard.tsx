@@ -17,6 +17,8 @@ export interface StatusCardProps {
   value: ReactNode
   /** null — the metric could not be computed */
   zone: Zone | null
+  /** Said in place of a zone for a value that is known but not graded (no passive income yet); the scale is then left out */
+  ungraded?: string
   thresholds: readonly [number, number, number]
   inverse: boolean
   unit: string
@@ -37,23 +39,23 @@ export interface StatusCardProps {
 }
 
 /** A metric's value and assessment stay visible; its explanation opens in place. */
-export function StatusCard({ label, plain, value, zone, thresholds, inverse, unit, advice, promptKey, id, target, rows, link, note, about }: StatusCardProps) {
+export function StatusCard({ label, plain, value, zone, ungraded, thresholds, inverse, unit, advice, promptKey, id, target, rows, link, note, about }: StatusCardProps) {
   const { t } = useTranslation()
   const color = zone ? ZONE_COLOR[zone] : 'secondary'
   return <details className="card card--p status status-compact" id={id} tabIndex={target ? -1 : undefined} open={target || zone === 'red' || zone === 'amber' || !!note || undefined}>
     <summary>
       <span className="status__label">{label}{plain && <small className="status__plain">{plain}</small>}</span>
       <strong className="status__value status-compact__value">{value}</strong>
-      <span className="status__rating" data-color={color} style={{ color: `var(--${color}-text)` }}>{zone ? zoneTitle(zone) : t('common.noData')}</span>
+      <span className="status__rating" data-color={color} style={{ color: `var(--${color}-text)` }}>{zone ? zoneTitle(zone) : ungraded ?? t('common.noData')}</span>
       <DisclosureChevron size={16} />
     </summary>
     <div className="status-compact__body">
-      <div className="status__scale"><ZoneBar zone={zone} thresholds={thresholds} inverse={inverse} unit={unit} /></div>
+      {!ungraded && <div className="status__scale"><ZoneBar zone={zone} thresholds={thresholds} inverse={inverse} unit={unit} /></div>}
       <div className="status__notes">
         {rows?.map(r => <StatRow key={r.label} label={r.label} value={r.value} />)}
         {advice && <p className="status__advice">{advice}</p>}
         {note && <p className="status__advice">{note}</p>}
-        {about && <p className="status__advice">{about}</p>}
+        {about && <p className="note">{about}</p>}
         {link && <Link to={link.to} className="link-accent status__link">{link.label}</Link>}
         {promptKey && <CopyPromptButton metric={promptKey} />}
       </div>

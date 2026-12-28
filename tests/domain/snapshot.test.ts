@@ -49,6 +49,32 @@ describe('requiredRateCurrencies', () => {
   })
 })
 
+describe('buildSnapshot: whether currencies differ', () => {
+  const several = (o: Partial<FinanceRows>, base = 'USD', family = 'USD') =>
+    build(rows({ assets: [bank('2031-03-31', 'A', 1000)], cashflow: [flow('2031-03-01', 'A', 300, 200)], ...o }), base, rateAt, family).severalCurrencies
+
+  it('one currency in every record is not several, however many the settings list', () => {
+    expect(several({})).toBe(false)
+    expect(several({ assets: [bank('2031-03-31', 'A', 1000, 'RUB')], cashflow: [] }, 'RUB', 'RUB')).toBe(false)
+    expect(several({ assets: [], cashflow: [] })).toBe(false)
+  })
+
+  it.each<[string, Partial<FinanceRows>]>([
+    ['an account', { assets: [bank('2031-03-31', 'A', 1000), bank('2031-03-31', 'B', 10, 'EUR')] }],
+    ['an account of an open month', { assets: [bank('2031-03-31', 'A', 1000), bank('2031-04-30', 'B', 10, 'EUR')], closedMonths: [{ month: '2031-03', source: 'migration' }] }],
+    ['a loan', { loans: [{ ...loanRow(), currency: 'EUR' }] }],
+    ['a property', { realEstate: [{ name: 'Flat', purchase_date: '2020-01-01', purchase_price: 1, purchase_currency: 'EUR', valuation_year: 2031, value: 1, currency: 'USD', member: null }] }],
+    ['a goal', { goals: [{ id: 'g', name: 'G', target: 1, current: 0, target_date: '2040-01-31', emoji: null, currency: 'EUR' }] }],
+  ])('%s in a second currency makes them several', (_, o) => {
+    expect(several(o)).toBe(true)
+  })
+
+  it('a family or a shown currency other than the accounts’ counts too', () => {
+    expect(several({}, 'EUR', 'EUR')).toBe(true)
+    expect(several({}, 'RUB', 'USD')).toBe(true)
+  })
+})
+
 describe('buildSnapshot: what changed net worth', () => {
   const broker = (date: string, value: number): AssetInput => ({ date, class: 'broker', name: 'Broker', value, currency: 'USD', member: 'Robin' })
   const base = rows({

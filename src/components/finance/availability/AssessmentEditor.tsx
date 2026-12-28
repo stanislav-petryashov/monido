@@ -6,6 +6,7 @@ import { fmtDayYear, fmtInMonth, fmtMonth, fmtNum, fmtMonthName } from '../../..
 import { amountText, parseAmount } from '../../../pages/admin/amount'
 import { NumberInput } from '../../../pages/admin/ui/NumberInput'
 import { SegmentedPills } from '../../ui/SegmentedPills'
+import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 // the fields' own look (.admin-input, its hint and error lines) lives with the Records screens' forms
 import '../../../styles/admin.css'
 
@@ -39,6 +40,7 @@ interface AssessmentEditorProps {
  */
 export function AssessmentEditor({ account, prior, month, balanceDate, pending, error, money, onSave, onCancel, onDirty, chained = false }: AssessmentEditorProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const ref = useRef<HTMLFormElement>(null)
   const settled = useRef(!chained)
   const prefill = prior && prior.currency === account.currency && prior.balance === account.value ? prior : undefined
@@ -84,7 +86,7 @@ export function AssessmentEditor({ account, prior, month, balanceDate, pending, 
     </button>}
     {available && <div className="avail-ed__fields">
       {FIELDS.map(f => <label key={f} className="avail-ed__field"><span>{t(`availability.${f}`)}</span>
-        <NumberInput label={`${t(`availability.${f}`)} (${account.currency})`} value={amounts[f]} onChange={text => setAmounts(a => ({ ...a, [f]: text }))} decimals={2} guessThousands
+        <NumberInput label={several ? `${t(`availability.${f}`)} (${account.currency})` : t(`availability.${f}`)} value={amounts[f]} onChange={text => setAmounts(a => ({ ...a, [f]: text }))} decimals={2} guessThousands
           invalid={parsed[f].invalid || missing[f]} errorLine={!missing[f]} hint={missing[f] ? t('availability.enterAmount') : undefined} placeholder={prior && !prefill ? fmtNum(prior[f], 2) : '0'} />
       </label>)}
       <div className={`avail-ed__left${free < 0 ? ' is-bad' : ''}`} aria-live="polite">

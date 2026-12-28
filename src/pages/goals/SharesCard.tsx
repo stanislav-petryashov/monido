@@ -140,7 +140,7 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, fmt
           </tbody>
         </table>
       </div>
-      <p className="gl-calc">{t('goalsPage.shares.note', { rate })}</p>
+      <p className="gl-calc">{t('goalsPage.shares.note')}{lines.some(l => l.isFire) && ` ${t('goalsPage.shares.noteFire', { rate })}`}</p>
     </section>
   )
 }

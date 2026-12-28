@@ -27,10 +27,8 @@
         "authSetup": "Escolha um login em Família e acesso e depois volte aqui.",
         "autoReady": "Esta página verifica automaticamente se está tudo pronto quando as configurações mudam.",
         "success": "O Claude está conectado ao seu perfil",
-        "granted": "Acesso concedido: {{member}}",
         "successHint": "O Claude usa as permissões do seu perfil. Ative o Monido nos conectores do seu chat e faça sua primeira pergunta.",
         "openClaude": "Abrir o Claude",
-        "grantOnly": "O servidor confirmou que o acesso foi concedido. Uma solicitação bem-sucedida de dados da família não foi verificada aqui.",
         "revoked": "O acesso não está mais ativo",
         "revokedHint": "Conecte o Claude de novo. O acesso pode ter sido revogado, expirado ou encerrado por uma mudança do login ou da senha.",
         "stageAdd": "Passo 1 de 2: Adicionar ao Claude",
@@ -53,11 +51,11 @@
         "oauthHelp": "Se o Claude pedir configurações de autorização, escolha Sign in now → Register automatically. Não é preciso informar Client ID nem Client Secret.",
         "teamHelp": "No Team e no Enterprise, o dono do workspace adiciona o conector primeiro. Depois, cada membro concede o acesso separadamente.",
         "helpLink": "Guia de conexão do Claude",
-        "successFamily": "O Claude está conectado para a família",
-        "successFamilyHint": "O Claude registra dados em nome da família: extratos, empréstimos e despesas. Ative o Monido nos conectores do seu chat e faça sua primeira pergunta.",
-        "grantedFamily_one": "Conectado para a família, {{count}} app, última aprovação {{date}}",
-        "grantedFamily_many": "Conectado para a família, {{count}} apps, última aprovação {{date}}",
-        "grantedFamily_other": "Conectado para a família, {{count}} apps, última aprovação {{date}}",
+        "successFamily": "O Claude está conectado",
+        "successFamilyHint": "O Claude registra dados em nome da família: extratos, empréstimos e despesas.",
+        "grantedFamily_one": "{{count}} app, última aprovação {{date}}.",
+        "grantedFamily_many": "{{count}} apps, última aprovação {{date}}.",
+        "grantedFamily_other": "{{count}} apps, última aprovação {{date}}.",
         "anotherApp": "Conectar outro app",
         "confirmFamilyHint": "Na janela do Monido, confira o endereço de retorno e depois permita o acesso. Se o login for solicitado, informe a senha da família.",
         "family": "A família",
@@ -65,13 +63,13 @@
         "disconnectFamilyText": "Quem souber a senha da família pode conectar o Claude de novo. Para encerrar o acesso de vez, troque a senha."
       },
       "use": {
-        "title": "Como usar",
-        "examplesTitle": "Experimente perguntar ao Claude",
+        "title": "O que o Claude faz e que regras ele segue",
+        "examplesTitle": "O que perguntar",
         "examples": {
-          "1": "“Temos condições de comprar um carro de 30.000?”",
-          "2": "“Como um financiamento imobiliário de 250.000 em 20 anos a 6,5% afetaria nossas finanças?”",
+          "1": "“Temos condições de comprar um carro de {{amount}}?”",
+          "2": "“Como um financiamento imobiliário de {{amount}} em 20 anos a 6,5% afetaria nossas finanças?”",
           "3": "“Quanto tempo nossa reserva de emergência duraria se um de nós perdesse a renda?”",
-          "4": "“Classifique e salve este extrato do cartão por categoria.”"
+          "4": "“Classifique nosso extrato do cartão de {{month}} nas nossas categorias e salve”"
         },
         "canTitle": "O que o Claude pode fazer",
         "can": {

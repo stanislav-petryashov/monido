@@ -11,12 +11,17 @@ export interface HealthCardView {
   rec: string | undefined
 }
 
-function formatValue(h: HealthDef, v: number): ReactNode {
+/** A health value as the row of Financial health writes it, without the unit's words («25 mo», «12%»). */
+export function healthValueText(key: HealthKey, value: number): string {
+  const h = METRICS[key].health
+  return h.unit === 'months' ? fmtMonths(value) : fmtPct(value, { sign: h.signed })
+}
+
+function formatValue(key: HealthKey, h: HealthDef, v: number): ReactNode {
   if (h.ofIncome) {
     return createElement(Trans, { i18nKey: 'units.monthsOfIncome', count: Number(v.toFixed(1)), values: { value: fmtNum(v) }, components: { unit: createElement('span', { className: 'status__unit' }) } })
   }
-  if (h.unit === 'months') return fmtMonths(v)
-  return fmtPct(v, { sign: h.signed })
+  return healthValueText(key, v)
 }
 
 /** A health card's value and the advice for a bad zone — from the catalog. */
@@ -24,7 +29,7 @@ export function healthCardView(key: HealthKey, metric: { value: number | null; z
   const h = METRICS[key].health
   const { value, zone } = metric
   return {
-    formattedValue: value === null ? '—' : formatValue(h, value),
+    formattedValue: value === null ? '—' : formatValue(key, h, value),
     rec: metricAdvice(key, zone),
   }
 }

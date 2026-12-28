@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { CashFlow } from '../../../src/pages/CashFlow'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { spendingQuery } from '../../../src/modules/cashflow/spendingWrites'
@@ -26,7 +26,7 @@ describe('where the money went', () => {
   it('rows grouped mandatory / loans / by choice, largest first, against usual with the change in ink', () => {
     renderPage()
     const groups = [...document.querySelectorAll('.cf-group')].map(g => g.textContent)
-    expect(groups.map(g => g!.replace(/\$.*/, ''))).toEqual(['Mandatory', 'Loans', 'By choice'])
+    expect(groups).toEqual(['Mandatory$4,19039.9%', 'Loans$3,06529.2%', 'By choice$2,11020.1%', 'Not split, Split$1,14410.9%'])
     const names = [...document.querySelectorAll('button.cf-row .cf-row__name')].map(n => n.textContent)
     expect(names.slice(0, 6)).toEqual(['Groceries', 'Insurance', 'Housing', 'Health', 'Transport', 'Utilities'])
     expect(names[6]).toBe('Loan payments')
@@ -37,19 +37,23 @@ describe('where the money went', () => {
     expect(rowTexts().length).toBe(12)
   })
 
-  it('the unsplit remainder ends the list with its accounts and the way to split it', () => {
+  it('the unsplit remainder ends the list with the way to split it', () => {
     renderPage()
-    const row = document.querySelector('.cf-list > .cf-row--static')!
-    expect(row).toHaveTextContent('Not split$1,1443 accountsSplit')
-    expect(within(row as HTMLElement).getByRole('link', { name: 'Split' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
+    const row = [...document.querySelectorAll<HTMLElement>('.cf-list > *')].at(-1)!
+    expect(within(row).getByRole('link', { name: 'Split' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
     expect(screen.queryByText(/Mandatory spending/)).toBeNull()
     expect(screen.getByText('$10,509; usual: as in the 6 months before')).toBeInTheDocument()
   })
 
-  it('categories + not split = the month expenses in the legend', () => {
+  it('the bars are of the largest category; with nothing to compare with there is no comparison column', () => {
     renderPage()
-    const legend = [...document.querySelectorAll('.cf-legend li')].map(l => l.textContent)
-    expect(legend).toEqual(['Mandatory $4,190 39.9%', 'Loans $3,065 29.2%', 'By choice $2,110 20.1%', 'Not split $1,144 10.9%'])
+    const bar = (name: RegExp) => expenses().getByRole('button', { name }).querySelector<HTMLElement>('.cf-row__bar > i')!.style.width
+    expect(bar(/^Loan payments/)).toBe('100%')
+    expect(parseFloat(bar(/^Groceries/))).toBeCloseTo((1070 / 3065) * 100, 0)
+    cleanup()
+    renderPage('?m=2025-10')
+    expect(document.querySelector('.cf-row__usual')).toBeNull()
+    expect(expenses().getByRole('button', { name: /^Groceries/ })).toHaveTextContent(/^Groceries\$[\d,]+$/)
   })
 
   it('the quarter compares its average month', () => {
@@ -120,12 +124,18 @@ describe('where it came from', () => {
   it('active / passive, the sources, the unsplit income and the members adding up to the totals', () => {
     renderPage()
     const card = income()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550passive $1,543 (10.9%)')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550Passive $1,543 (10.9%)')
     expect(card.getByText('Salary')).toBeInTheDocument()
     const rows = [...document.querySelectorAll('.cf-who tbody tr')].map(r => r.textContent)
     expect(rows).toEqual(['RRyan$7,240$6,100', 'AAnnika$6,853$4,409'])
     expect(card.getByText("Loan payments count to the loan's owner.")).toBeInTheDocument()
     expect(card.queryByText(/One-off income/)).toBeNull()
+  })
+
+  it('passive income is named only when there is some', () => {
+    const none = { ...snapshot, cashflow: { ...snapshot.cashflow, rows: snapshot.cashflow.rows.map(r => ({ ...r, passive: 0, passiveBase: 0 })) } }
+    renderWithSnapshot(<CashFlow />, none)
+    expect(document.querySelector('.cf-ap')).toHaveTextContent(/^Active \$[\d,]+$/)
   })
 
   it('the one-off line appears for December 2025', () => {

@@ -70,11 +70,17 @@ describe('Accounts screen', () => {
     members: [{ rowid: 1, name: 'Robin' }],
   }, { answer })
 
-  it('shows the income and expenses chart for an account that has flows', async () => {
-    stubAccounts()
+  it('shows the income and expenses chart for an account that has two months of flows', async () => {
+    const flow = { bank: 'Brisaluna Bank', member: 'Robin', active_income: 0, passive_income: 500, expense: 1350, currency: 'EUR' }
+    const balance = { class: 'bank', name: 'Brisaluna Bank', value: 5800, currency: 'EUR', member: 'Robin' }
+    stubApi({
+      assets: [{ ...balance, rowid: 1, date: '2031-04-30' }, { ...balance, rowid: 2, date: '2031-05-31' }],
+      monthly_cashflow: [{ ...flow, rowid: 1, date: '2031-04-01' }, { ...flow, rowid: 2, date: '2031-05-01' }],
+      currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }],
+    })
     renderPage(<DataPage screen={AccountsView} />)
     expect(await screen.findByRole('heading', { name: 'Income and expenses by month' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Brisaluna Bank: income and expenses by month, May 2031 – May 2031' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Brisaluna Bank: income and expenses by month, April 2031 – May 2031' })).toBeInTheDocument()
   })
 
   it('defaults a new account to the family currency and keeps an existing account currency', async () => {
@@ -97,7 +103,7 @@ describe('Accounts screen', () => {
     expect(await screen.findByRole('button', { name: 'Account actions' })).toBeInTheDocument()
     fireEvent.click(await correctButton('May 2031'))
     expect(screen.getByLabelText('Balance')).toHaveValue('5,800')
-    expect(screen.getByDisplayValue('2031-05')).toBeDisabled()
+    expect(screen.getByDisplayValue('05/2031')).toBeDisabled()
   })
 
   it('puts “Add account” in the page header, next to the title', async () => {
@@ -717,25 +723,36 @@ describe('Accounts screen: the grouped list and the head', () => {
     ],
     members: [{ rowid: 1, name: 'Annika' }, { rowid: 2, name: 'Ryan' }],
   }
+  const euro = (rowid: number, name: string, member: string) => row(rowid, '2031-05-31', name, member, 10, 'bank', 'EUR')
+  /** Six accounts: the list gets its filter and search */
+  const many = { ...tables, assets: [...tables.assets, euro(8, 'Zinnia Bank', 'Annika'), euro(9, 'Zinnia Cash', 'Annika')] }
   const items = () => [...document.querySelectorAll('.record-row')].map(b => b.querySelector('.record-row__name')!.textContent)
 
+  it('a short list has no owner filter and no search', async () => {
+    stubApi({ ...many, assets: many.assets.slice(0, -1) }, { answer: lastClosed('2031-05') })
+    renderPage(<DataPage screen={AccountsView} />)
+    await waitFor(() => expect(items()).toHaveLength(5))
+    expect(screen.queryByRole('searchbox')).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Whose accounts' })).toBeNull()
+  })
+
   it('owner chips sit beside search and filter the list; a skipped account is not taken for closed', async () => {
-    stubApi(tables, { answer: lastClosed('2031-05') })
+    stubApi(many, { answer: lastClosed('2031-05') })
     renderPage(<DataPage screen={AccountsView} />)
     const chips = await screen.findByRole('group', { name: 'Whose accounts' })
     expect(within(header()).getByRole('button', { name: 'Add account' })).toBeInTheDocument()
     expect(chips.closest('.acc-list')).not.toBeNull()
-    expect(within(chips).getAllByRole('button').map(b => b.textContent)).toEqual(['All (4)', 'AAnnika (2)', 'RRyan (2)'])
-    expect(within(chips).getByRole('button', { name: 'All (4)' })).toHaveAttribute('aria-pressed', 'true')
+    expect(within(chips).getAllByRole('button').map(b => b.textContent)).toEqual(['All (6)', 'AAnnika (4)', 'RRyan (2)'])
+    expect(within(chips).getByRole('button', { name: 'All (6)' })).toHaveAttribute('aria-pressed', 'true')
     // without the snapshot's base values the order within a type is the owners' and the names'
-    await waitFor(() => expect(items()).toEqual(['Old Savings', 'Rheinau Bank', 'Harborline Checking', 'Kestrel Brokerage']))
+    await waitFor(() => expect(items()).toEqual(['Old Savings', 'Rheinau Bank', 'Zinnia Bank', 'Zinnia Cash', 'Harborline Checking', 'Kestrel Brokerage']))
     expect(screen.queryByText(/^Closed/)).toBeNull()
     fireEvent.click(within(chips).getByRole('button', { name: /Ryan/ }))
     expect(items()).toEqual(['Harborline Checking', 'Kestrel Brokerage'])
   })
 
   it('the owner filter goes back to everyone when that owner has no account left', async () => {
-    const own = { ...tables, assets: [...tables.assets] }
+    const own = { ...many }
     stubApi(own, { answer: lastClosed('2031-05') })
     const client = testClient()
     renderPage(<DataPage screen={AccountsView} />, { client })
@@ -744,7 +761,7 @@ describe('Accounts screen: the grouped list and the head', () => {
     expect(items()).toEqual(['Harborline Checking', 'Kestrel Brokerage'])
     own.assets = own.assets.filter(r => r.member !== 'Ryan')
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'assets'] }) })
-    await waitFor(() => expect(items()).toEqual(['Old Savings', 'Rheinau Bank']))
+    await waitFor(() => expect(items()).toEqual(['Old Savings', 'Rheinau Bank', 'Zinnia Bank', 'Zinnia Cash']))
   })
 
   it('«Edit <month>» in the head brings the month editor into view with the cursor in the balance', async () => {
@@ -796,7 +813,7 @@ describe('Accounts screen: the grouped list and the head', () => {
     renderPage(<DataPage screen={AccountsView} />)
     fireEvent.click(await screen.findByRole('button', { name: /Rheinau Bank/ }))
     expect(await screen.findByText('Balance, May 2031')).toBeInTheDocument()
-    expect(screen.getByText('Balance, May 2031').parentElement).toHaveTextContent('at the month end')
+    expect(screen.getByText('Balance, May 2031').parentElement).not.toHaveTextContent('≈')
     expect(screen.queryByText(/at the rate of/)).toBeNull()
   })
 

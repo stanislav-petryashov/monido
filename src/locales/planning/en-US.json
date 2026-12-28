@@ -1,7 +1,7 @@
 {
   "availability": {
-    "heroLabel": "How much you can spend",
-    "freeLabel": "Free ({{month}})",
+    "heroLabel": "Money on the accounts",
+    "freeLabel": "Free, {{month}}",
     "freeLead": "What you can spend without touching the cushion, goals and committed payments.",
     "freeLeadMonths": "What you can spend without touching the cushion, goals and committed payments: {{months}} of usual expenses.",
     "unavailable": "Not available at once",
@@ -23,20 +23,18 @@
     "waitHow": "Bank accounts count as available by themselves. An account with money set aside or not available last time, an investment or another kind of account needs an answer each month: is the money available at once, and how much of it is set aside. Suggestions come from last month.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
     "accountsTitle": "Accounts for {{month}}",
-    "accountsMeta": "counted {{confirmed}} of {{total}}; amounts in the account's currency",
+    "accountsMeta": "counted {{confirmed}} of {{total}}",
     "captionBefore": "{{month}}: available, set aside {{amount}}",
     "captionBeforeUnavailable": "{{month}}: not available",
     "captionNegative": "a debt: not counted in the money to spend",
     "captionMissingFx": "not counted until the month's exchange rate is known",
     "status": {
-      "confirmed": "Confirmed",
       "unavailable": "Not available",
       "unknown": "Needs an answer",
       "stale": "Balance changed",
       "negative": "Negative balance",
       "missingFx": "No exchange rate",
-      "invalid": "Earmarks need reconciliation",
-      "assumed": "Available"
+      "invalid": "Earmarks need reconciliation"
     },
     "change": "Change",
     "changeName": "Change {{name}}",
@@ -63,15 +61,22 @@
     "enterAmount": "Enter an amount or 0",
     "useValues": "Use {{month}}'s values",
     "captionInvalid": "this month's amounts do not fit the balance: answer again",
-    "noCoverage": "Months of usual expenses need three consecutive closed months of known, positive spending ending at the balance month.",
-    "freeShort": "All your money at hand is less than an emergency fund of {{months}} of expenses ({{goal}}). Treat it as that fund for now, not as spare money.",
+    "noCoverage": "How many months this money covers is not known: there are no expenses for the closed months.",
     "waitingFor_one": "Waiting for an answer on {{count}} account",
     "waitingFor_other": "Waiting for an answer on {{count}} accounts",
     "question": "{{name}}: can you take this money at once?",
     "howCounted": "How this is counted",
     "captionKeep": "{{amount}} is not to be touched: {{why}}",
     "answer": "Answer",
-    "answerName": "Answer: {{name}}"
+    "answerName": "Answer: {{name}}",
+    "onAccountsLabel": "On the accounts, {{month}}",
+    "atOnceLabel": "Available at once, {{month}}",
+    "shortAll": "This is all you have in reserve: it covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
+    "shortSplit": "The money that is available at once and not promised to goals or payments covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
+    "spendingNote": "A month of expenses is counted as in Financial health: {{amount}}.",
+    "notSetAside": "Not set aside",
+    "setAside": "Set part aside",
+    "setAsideName": "Set part aside: {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -121,7 +126,12 @@
     "health": {
       "noInflation": "Real growth needs the inflation and its currency: set them in <params>Settings → General</params>.",
       "byZone": "Metrics by zone",
-      "zoneCount": "{{zone}}: {{count}}"
+      "zoneCount": "{{zone}}: {{count}}",
+      "gap": {
+        "savings_rate": "You are {{amount}} a month short of {{goal}} of income.",
+        "emergency_months": "You are {{amount}} short of a reserve for {{goal}}."
+      },
+      "notYet": "Not yet"
     }
   },
   "goalsPage": {
@@ -138,7 +148,8 @@
       "needOffMeta": "to make the deadlines; how much you save: no data",
       "progress": "Saved {{pct}}",
       "lack": "{{amount}} a month short: {{names}}",
-      "enough": "enough, {{amount}} to spare"
+      "enough": "enough, {{amount}} to spare",
+      "savingMetaOne": "for {{months}}"
     },
     "status": {
       "done": "reached",
@@ -168,7 +179,7 @@
     "kpi": {
       "figures": "The goal's figures",
       "saved": "Saved",
-      "savedMeta": "of {{target}} ({{pct}})",
+      "savedMeta": "of {{target}}",
       "need": "Needed a month",
       "needMeta": "{{left}} left over {{span}}",
       "needOverdue": "deadline passed: all that is left",
@@ -183,11 +194,13 @@
       "lateBy": "{{span}} after the deadline",
       "never": "not at the current savings",
       "needFlows": "needs income and expenses",
-      "forecast": "Forecast ({{rate}}% growth a year)"
+      "forecast": "Forecast ({{rate}}% growth a year)",
+      "getsOne": "Saving a month",
+      "getsShort": "{{amount}} short"
     },
     "verdict": {
-      "late": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more, or <move>move the deadline to {{reached, month}}</move>.",
-      "lateNoMove": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month, {{more}} more.",
+      "late": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month or <move>move the deadline to {{reached, month}}</move>.",
+      "lateNoMove": "On the plan it holds {{atDeadline}} by {{deadline, month}}, {{gap}} short. To make it, save {{meet}} a month.",
       "overdue": "The deadline ({{deadline, month}}) has passed; on the plan the goal is reached in {{reached, month}}.",
       "overdueNever": "The deadline ({{deadline, month}}) has passed; at the current savings the goal is not reached.",
       "onTrackFirst": "It gets all it needs: {{amount}} a month until {{month, month}}. It is first in the queue: its deadline is the nearest.",
@@ -210,8 +223,8 @@
     "chart": {
       "title": "How it accumulates",
       "fireTitle": "When it is reached",
-      "meta": "by month, from what is saved today, in {{currency}}",
-      "fireMeta": "with the contributions the goals' queue leaves, in {{currency}}",
+      "meta": "by month, from what is saved today",
+      "fireMeta": "with the contributions the goals' queue leaves",
       "label": "How “{{name}}” accumulates on the plan",
       "fireLabel": "The savings forecast for “{{name}}”",
       "deadline": "deadline {{month}}",
@@ -240,10 +253,11 @@
       "laterValue": "from {{month, month}}: {{amount}}",
       "total": "Total",
       "spare": "{{amount}} to spare",
-      "note": "A reached goal's share passes to the next one. The independence forecast counts {{rate}}% a year; the other goals, no return.",
+      "note": "A reached goal's share passes to the next one.",
       "off": "Without income and expenses tracked, how much is saved is unknown and the goals' queue cannot be built. The goals need a month: {{list}}.",
       "offItem": "{{amount}} for {{name}}",
-      "reachedLate": "{{month}}, late"
+      "reachedLate": "{{month}}, late",
+      "noteFire": "The independence forecast counts {{rate}}% a year; the other goals, no return."
     },
     "form": {
       "editTitle": "Edit goal",
@@ -297,9 +311,8 @@
     },
     "onTime_one": "{{onTime}} of {{count}} goal is on time.",
     "onTime_other": "{{onTime}} of {{count}} goals are on time.",
-    "oneOnTime": "The goal is on time.",
-    "oneLate": "The goal is not on time.",
     "onTimeOff": "Whether the goals are on time is unknown: income and expenses are not tracked.",
-    "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed."
+    "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed.",
+    "onAccounts": "The bank accounts hold {{amount}} now."
   }
 }

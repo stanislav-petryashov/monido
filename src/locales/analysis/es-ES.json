@@ -4,13 +4,13 @@
       "question": "¿Cubrirá el dinero disponible los próximos meses?",
       "answer": "Saldo más bajo en este escenario: {{amount}}",
       "needInputs": "Introduce el dinero disponible y los ingresos y gastos mensuales para calcular el escenario.",
-      "assumptions": "Escenario mensual desde {{month}}, en {{currency}}. Los ingresos y gastos sugeridos usan tres meses completos; se excluyen los ingresos puntuales conocidos. Revisa todos los supuestos.",
+      "assumptions": "Escenario mensual desde {{month, month}}, en {{currency}}. Los ingresos y gastos sugeridos usan tres meses completos; se excluyen los ingresos puntuales conocidos. Revisa todos los supuestos.",
       "settings": "Supuestos y escenario de estrés",
-      "starting": "Fondos iniciales tras objetivos y facturas comprometidas",
+      "starting": "Fondos iniciales",
       "income": "Ingresos mensuales esperados",
-      "expense": "Gastos mensuales, incluidas las cuotas de préstamos",
+      "expense": "Gastos mensuales con préstamos",
       "reserve": "Mínimo de reserva",
-      "goalContribution": "Aportaciones mensuales adicionales a objetivos",
+      "goalContribution": "Aportaciones mensuales a objetivos",
       "incomeLossPct": "Reducción de ingresos, %",
       "lossMonths": "Meses con ingresos reducidos",
       "expenseIncreasePct": "Aumento de gastos, %",
@@ -44,8 +44,7 @@
       "all": "Todo",
       "earlier": "Mes anterior",
       "later": "Mes siguiente",
-      "notClosed": "{{month}} aún no está cerrado",
-      "hint": "también puedes elegir un mes en el gráfico"
+      "notClosed": "{{month}} aún no está cerrado"
     },
     "finding": {
       "expenseUsual": "Los gastos son los habituales.",
@@ -81,7 +80,8 @@
       "selectedMonth": "mes seleccionado",
       "selectedPeriod": "periodo seleccionado",
       "strip": "ahorrado en el mes",
-      "column": "{{month}}: ingresos {{income}}, gastos {{expense}}, ahorrado {{net}}"
+      "column": "{{month}}: ingresos {{income}}, gastos {{expense}}, ahorrado {{net}}",
+      "later": "El gráfico por meses aparecerá cuando cierres {{month}}."
     },
     "expenses": {
       "title": "Adónde fue el dinero",
@@ -90,9 +90,6 @@
       "optional": "Opcionales",
       "unallocated": "Sin repartir",
       "split": "Repartir",
-      "accounts_one": "{{count}} cuenta",
-      "accounts_many": "{{count}} cuentas",
-      "accounts_other": "{{count}} cuentas",
       "usual": "normalmente {{usual}}",
       "perMonth": "{{perMonth}}/mes",
       "perMonthUsual": "{{perMonth}}/mes, normalmente {{usual}}",
@@ -122,7 +119,7 @@
     "income": {
       "title": "De dónde vino",
       "active": "Activos",
-      "passive": "pasivos",
+      "passive": "Pasivos",
       "coverage": "Las categorías de ingresos empiezan en {{start}}: {{count}} de {{of}} meses del periodo.",
       "oneOff": "Los ingresos puntuales de {{amount}} ({{names}}) no se cuentan en las previsiones.",
       "who": "Quién",
@@ -140,8 +137,8 @@
     },
     "flow": {
       "title": "Adónde fueron los ingresos",
-      "findingOverspent": "Has gastado {{amount}} más de lo que has ganado: la diferencia ha salido de tu dinero.",
-      "findingOverspentPaid": "Has gastado {{amount}} más de lo que has ganado: la diferencia ha salido de tu dinero. Aun así, las cuotas de préstamos redujeron la deuda en {{paidDown}}.",
+      "findingOverspent": "Has gastado {{spent}}, {{net}} más que tus ingresos de {{income}}: la diferencia ha salido de tu dinero.",
+      "findingOverspentPaid": "Has gastado {{spent}} y has amortizado {{paidDown}} de deuda, en total {{net}} más que tus ingresos de {{income}}: la diferencia ha salido de tu dinero.",
       "node": {
         "stayed": "Quedó en las cuentas",
         "paidDown": "Deuda amortizada",
@@ -149,7 +146,12 @@
         "mandatory": "Obligatorios",
         "optional": "Opcionales",
         "interest": "Intereses de los préstamos",
-        "notSplit": "Sin repartir por categorías"
+        "notSplit": "Sin repartir por categorías",
+        "saved": "Ahorrado",
+        "overspent": "Gasto de más",
+        "spent": "Gastado",
+        "fromAccounts": "Sacado de las cuentas",
+        "fromInvestments": "Retirado de las inversiones"
       },
       "newLoans": "Préstamos contratados en este periodo: {{names}}.",
       "noRate": "Algunos importes no tienen tipo de cambio, por lo que no se muestra el gráfico.",
@@ -157,13 +159,9 @@
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
       "linesExceedFix": "Corregir las categorías de {{month}}",
       "empty": "No se recibió nada durante {{period}}.",
-      "keptMoved": "«Conservado» es {{amount}} mayor en el gráfico: ese dinero salió de tus cuentas o inversiones y sigue siendo tuyo.",
       "who": "De quién son los ingresos",
-      "finding": "De {{income}} de ingresos has conservado {{saved}} y has gastado {{spent}}.",
-      "why": "¿Por qué no {{net}}?",
-      "whyText": "Los ingresos menos los gastos dan {{net}}. Las cuotas de préstamos cuentan enteras como gastos, pero {{paidDown}} de ellas han reducido tu deuda: ese dinero sigue siendo tuyo, así que está conservado, no gastado.",
-      "keptTotal": "Conservado",
-      "spentTotal": "Gastado"
+      "finding": "De {{income}} de ingresos has gastado {{spent}} y has ahorrado {{net}}.",
+      "findingPaid": "De {{income}} de ingresos has gastado {{spent}}, has ahorrado {{net}} y has amortizado {{paidDown}} de deuda."
     }
   },
   "capitalChange": {

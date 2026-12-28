@@ -1,7 +1,7 @@
 {
   "availability": {
-    "heroLabel": "Wie viel Sie ausgeben können",
-    "freeLabel": "Frei ({{month}})",
+    "heroLabel": "Geld auf den Konten",
+    "freeLabel": "Frei, {{month}}",
     "freeLead": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten.",
     "freeLeadMonths": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten: {{months}} üblicher Ausgaben.",
     "unavailable": "Nicht sofort verfügbar",
@@ -23,20 +23,18 @@
     "waitHow": "Bankkonten zählen von selbst als verfügbar. Ein Konto mit zurückgelegtem Geld, ein Konto, das beim letzten Mal nicht verfügbar war, eine Anlage oder eine andere Kontoart braucht jeden Monat eine Antwort: Ist das Geld sofort verfügbar, und wie viel davon ist zurückgelegt? Die Vorschläge stammen aus dem letzten Monat.",
     "missingRate": "Die Berechnung braucht den Wechselkurs der Kontowährung für diesen Monat.",
     "accountsTitle": "Konten für {{month}}",
-    "accountsMeta": "{{confirmed}} von {{total}} gezählt; Beträge in der Währung des Kontos",
+    "accountsMeta": "{{confirmed}} von {{total}} gezählt",
     "captionBefore": "{{month}}: verfügbar, zurückgelegt {{amount}}",
     "captionBeforeUnavailable": "{{month}}: nicht verfügbar",
     "captionNegative": "eine Schuld: zählt nicht zum ausgebbaren Geld",
     "captionMissingFx": "zählt nicht, bis der Wechselkurs des Monats bekannt ist",
     "status": {
-      "confirmed": "Bestätigt",
       "unavailable": "Nicht verfügbar",
       "unknown": "Antwort nötig",
       "stale": "Saldo geändert",
       "negative": "Negativer Saldo",
       "missingFx": "Kein Wechselkurs",
-      "invalid": "Zweckbindungen müssen abgeglichen werden",
-      "assumed": "Verfügbar"
+      "invalid": "Zweckbindungen müssen abgeglichen werden"
     },
     "change": "Ändern",
     "changeName": "{{name}} ändern",
@@ -63,15 +61,22 @@
     "enterAmount": "Geben Sie einen Betrag oder 0 ein",
     "useValues": "Werte von {{month}} übernehmen",
     "captionInvalid": "die Beträge dieses Monats passen nicht zum Saldo: erneut antworten",
-    "noCoverage": "Für Monate üblicher Ausgaben braucht es drei aufeinanderfolgende abgeschlossene Monate mit bekannten, positiven Ausgaben bis zum Monat des Saldos.",
-    "freeShort": "Ihr gesamtes verfügbares Geld ist weniger als ein Notgroschen für {{months}} Ausgaben ({{goal}}). Behandeln Sie es vorerst als diesen Notgroschen, nicht als freies Geld.",
+    "noCoverage": "Für wie viele Monate dieses Geld reicht, ist nicht bekannt: Für die abgeschlossenen Monate gibt es keine Ausgaben.",
     "waitingFor_one": "Warten auf eine Antwort zu {{count}} Konto",
     "waitingFor_other": "Warten auf eine Antwort zu {{count}} Konten",
     "question": "{{name}}: Können Sie dieses Geld sofort nehmen?",
     "howCounted": "So wird gezählt",
     "captionKeep": "{{amount}} dürfen nicht angetastet werden: {{why}}",
     "answer": "Antworten",
-    "answerName": "Antworten: {{name}}"
+    "answerName": "Antworten: {{name}}",
+    "onAccountsLabel": "Auf den Konten, {{month}}",
+    "atOnceLabel": "Sofort verfügbar, {{month}}",
+    "shortAll": "Das ist Ihre gesamte Rücklage: Sie reicht für {{months}} Ausgaben. Freies Geld gibt es noch nicht: Ein Notgroschen für {{goalMonths}} sind {{goal}}.",
+    "shortSplit": "Das Geld, das sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist, reicht für {{months}} Ausgaben. Freies Geld gibt es noch nicht: Ein Notgroschen für {{goalMonths}} sind {{goal}}.",
+    "spendingNote": "Ein Monat Ausgaben wird wie in „Finanzielle Gesundheit“ gerechnet: {{amount}}.",
+    "notSetAside": "Nicht zurückgelegt",
+    "setAside": "Teil zurücklegen",
+    "setAsideName": "Teil zurücklegen: {{name}}"
   },
   "pages": {
     "netWorth": {
@@ -121,7 +126,12 @@
     "health": {
       "noInflation": "Für das reale Wachstum braucht es die Inflation und ihre Währung: Legen Sie sie unter <params>Einstellungen → Allgemein</params> fest.",
       "byZone": "Kennzahlen nach Zone",
-      "zoneCount": "{{zone}}: {{count}}"
+      "zoneCount": "{{zone}}: {{count}}",
+      "gap": {
+        "savings_rate": "Bis {{goal}} der Einnahmen fehlen {{amount}} pro Monat.",
+        "emergency_months": "Bis zu einer Rücklage für {{goal}} fehlen {{amount}}."
+      },
+      "notYet": "Noch nicht"
     }
   },
   "goalsPage": {
@@ -138,7 +148,8 @@
       "needOffMeta": "um die Fristen zu halten; wie viel Sie sparen: keine Daten",
       "progress": "Gespart {{pct}}",
       "lack": "{{amount}} pro Monat fehlen: {{names}}",
-      "enough": "reicht, {{amount}} übrig"
+      "enough": "reicht, {{amount}} übrig",
+      "savingMetaOne": "für {{months}}"
     },
     "status": {
       "done": "erreicht",
@@ -168,7 +179,7 @@
     "kpi": {
       "figures": "Die Zahlen des Ziels",
       "saved": "Gespart",
-      "savedMeta": "von {{target}} ({{pct}})",
+      "savedMeta": "von {{target}}",
       "need": "Nötig pro Monat",
       "needMeta": "{{left}} fehlen, noch {{span}}",
       "needOverdue": "Frist abgelaufen: alles, was fehlt",
@@ -183,11 +194,13 @@
       "lateBy": "{{span}} nach der Frist",
       "never": "nicht mit den aktuellen Ersparnissen",
       "needFlows": "braucht Einnahmen und Ausgaben",
-      "forecast": "Prognose ({{rate}} % Wachstum pro Jahr)"
+      "forecast": "Prognose ({{rate}} % Wachstum pro Jahr)",
+      "getsOne": "Monatlich gespart",
+      "getsShort": "es fehlen {{amount}}"
     },
     "verdict": {
-      "late": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat, {{more}} mehr, oder <move>verschieben Sie die Frist auf {{reached, month}}</move>.",
-      "lateNoMove": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat, {{more}} mehr.",
+      "late": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat oder <move>verschieben Sie die Frist auf {{reached, month}}</move>.",
+      "lateNoMove": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat.",
       "overdue": "Die Frist ({{deadline, month}}) ist abgelaufen; nach Plan wird das Ziel im {{reached, month}} erreicht.",
       "overdueNever": "Die Frist ({{deadline, month}}) ist abgelaufen; mit den aktuellen Ersparnissen wird das Ziel nicht erreicht.",
       "onTrackFirst": "Es bekommt alles, was es braucht: {{amount}} pro Monat bis {{month, month}}. Es steht an erster Stelle: Seine Frist ist die nächste.",
@@ -210,8 +223,8 @@
     "chart": {
       "title": "Wie es sich ansammelt",
       "fireTitle": "Wann es erreicht wird",
-      "meta": "nach Monat, ausgehend vom heute Gesparten, in {{currency}}",
-      "fireMeta": "mit den Beiträgen, die die Reihenfolge der Ziele übrig lässt, in {{currency}}",
+      "meta": "nach Monat, ausgehend vom heute Gesparten",
+      "fireMeta": "mit den Beiträgen, die die Reihenfolge der Ziele übrig lässt",
       "label": "Wie sich „{{name}}“ nach Plan ansammelt",
       "fireLabel": "Die Prognose der Ersparnisse für „{{name}}“",
       "deadline": "Frist {{month}}",
@@ -240,10 +253,11 @@
       "laterValue": "ab {{month, month}}: {{amount}}",
       "total": "Summe",
       "spare": "{{amount}} übrig",
-      "note": "Der Anteil eines erreichten Ziels geht an das nächste. Die Unabhängigkeitsprognose rechnet mit {{rate}} % pro Jahr, die übrigen Ziele ohne Rendite.",
+      "note": "Der Anteil eines erreichten Ziels geht an das nächste.",
       "off": "Ohne erfasste Einnahmen und Ausgaben ist unbekannt, wie viel gespart wird, und die Reihenfolge der Ziele lässt sich nicht bilden. Die Ziele brauchen pro Monat: {{list}}.",
       "offItem": "{{amount}} für {{name}}",
-      "reachedLate": "{{month}}, nach der Frist"
+      "reachedLate": "{{month}}, nach der Frist",
+      "noteFire": "Die Unabhängigkeitsprognose rechnet mit {{rate}} % pro Jahr, die übrigen Ziele ohne Rendite."
     },
     "form": {
       "editTitle": "Ziel bearbeiten",
@@ -297,9 +311,8 @@
     },
     "onTime_one": "{{onTime}} von {{count}} Ziel ist rechtzeitig.",
     "onTime_other": "{{onTime}} von {{count}} Zielen sind rechtzeitig.",
-    "oneOnTime": "Das Ziel ist rechtzeitig.",
-    "oneLate": "Das Ziel ist nicht rechtzeitig.",
     "onTimeOff": "Ob die Ziele rechtzeitig sind, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
-    "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist."
+    "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
+    "onAccounts": "Auf den Bankkonten liegen jetzt {{amount}}."
   }
 }

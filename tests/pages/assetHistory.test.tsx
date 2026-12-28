@@ -72,7 +72,7 @@ describe('Assets history card', () => {
 
   it('opens the History disclosure from its link', () => {
     renderPage(<Assets />, withHistory())
-    const link = within(card()).getByRole('link', { name: /Detailed history/ })
+    const link = within(card()).getByRole('link', { name: 'Full history' })
     expect(link).toHaveAttribute('href', '#history')
     fireEvent.click(link)
     const details = document.getElementById('history') as HTMLDetailsElement

@@ -195,7 +195,143 @@
         "demo_data": "Демо загружено",
         "history_import": "История импортирована",
         "history_remove": "История удалена"
-      }
+      },
+      "did": {
+        "assets": {
+          "insert": "Добавлен остаток счёта {{name}}",
+          "update": "Изменён остаток счёта {{name}}",
+          "delete": "Удалён остаток счёта {{name}}"
+        },
+        "monthly_cashflow": {
+          "insert": "Добавлены доходы и расходы счёта {{name}}",
+          "update": "Изменены доходы и расходы счёта {{name}}",
+          "delete": "Удалены доходы и расходы счёта {{name}}"
+        },
+        "flow_lines": {
+          "insert": "Добавлена сумма по категории {{name}}",
+          "update": "Изменена сумма по категории {{name}}",
+          "delete": "Удалена сумма по категории {{name}}"
+        },
+        "category_spending": {
+          "insert": "Добавлены расходы по категории {{name}}",
+          "update": "Изменены расходы по категории {{name}}",
+          "delete": "Удалены расходы по категории {{name}}"
+        },
+        "spending_categories": {
+          "insert": "Добавлена категория {{name}}",
+          "update": "Изменена категория {{name}}",
+          "delete": "Удалена категория {{name}}"
+        },
+        "loans": {
+          "insert": "Добавлен кредит {{name}}",
+          "update": "Изменён кредит {{name}}",
+          "delete": "Удалён кредит {{name}}"
+        },
+        "loan_early_payments": {
+          "insert": "Добавлен досрочный платёж по кредиту {{name}}",
+          "update": "Изменён досрочный платёж по кредиту {{name}}",
+          "delete": "Удалён досрочный платёж по кредиту {{name}}"
+        },
+        "loan_payments": {
+          "insert": "Добавлен платёж по кредиту {{name}}",
+          "update": "Изменён платёж по кредиту {{name}}",
+          "delete": "Удалён платёж по кредиту {{name}}"
+        },
+        "account_transfers": {
+          "insert": "Добавлено пополнение или вывод по счёту {{name}}",
+          "update": "Изменено пополнение или вывод по счёту {{name}}",
+          "delete": "Удалено пополнение или вывод по счёту {{name}}"
+        },
+        "real_estate": {
+          "insert": "Добавлена стоимость недвижимости {{name}}",
+          "update": "Изменена стоимость недвижимости {{name}}",
+          "delete": "Удалена стоимость недвижимости {{name}}"
+        },
+        "goals": {
+          "insert": "Добавлена цель {{name}}",
+          "update": "Изменена цель {{name}}",
+          "delete": "Удалена цель {{name}}"
+        },
+        "members": {
+          "insert": "Добавлен участник {{name}}",
+          "update": "Изменён участник {{name}}",
+          "delete": "Удалён участник {{name}}"
+        },
+        "currencies": {
+          "insert": "Добавлена валюта {{name}}",
+          "update": "Изменена валюта {{name}}",
+          "delete": "Удалена валюта {{name}}"
+        },
+        "other": {
+          "insert": "Добавлена запись {{name}} ({{table}})",
+          "update": "Изменена запись {{name}} ({{table}})",
+          "delete": "Удалена запись {{name}} ({{table}})"
+        }
+      },
+      "things": {
+        "assets_one": "{{count}} остаток счёта",
+        "assets_few": "{{count}} остатка счетов",
+        "assets_many": "{{count}} остатков счетов",
+        "assets_other": "{{count}} остатка счетов",
+        "monthly_cashflow_one": "{{count}} запись о доходах и расходах",
+        "monthly_cashflow_few": "{{count}} записи о доходах и расходах",
+        "monthly_cashflow_many": "{{count}} записей о доходах и расходах",
+        "monthly_cashflow_other": "{{count}} записи о доходах и расходах",
+        "flow_lines_one": "{{count}} сумма по категории",
+        "flow_lines_few": "{{count}} суммы по категориям",
+        "flow_lines_many": "{{count}} сумм по категориям",
+        "flow_lines_other": "{{count}} суммы по категориям",
+        "category_spending_one": "{{count}} расход по категории",
+        "category_spending_few": "{{count}} расхода по категориям",
+        "category_spending_many": "{{count}} расходов по категориям",
+        "category_spending_other": "{{count}} расхода по категориям",
+        "spending_categories_one": "{{count}} категория",
+        "spending_categories_few": "{{count}} категории",
+        "spending_categories_many": "{{count}} категорий",
+        "spending_categories_other": "{{count}} категории",
+        "loans_one": "{{count}} кредит",
+        "loans_few": "{{count}} кредита",
+        "loans_many": "{{count}} кредитов",
+        "loans_other": "{{count}} кредита",
+        "loan_early_payments_one": "{{count}} досрочный платёж",
+        "loan_early_payments_few": "{{count}} досрочных платежа",
+        "loan_early_payments_many": "{{count}} досрочных платежей",
+        "loan_early_payments_other": "{{count}} досрочных платежа",
+        "loan_payments_one": "{{count}} платёж по кредиту",
+        "loan_payments_few": "{{count}} платежа по кредитам",
+        "loan_payments_many": "{{count}} платежей по кредитам",
+        "loan_payments_other": "{{count}} платежа по кредитам",
+        "account_transfers_one": "{{count}} пополнение или вывод",
+        "account_transfers_few": "{{count}} пополнения и вывода",
+        "account_transfers_many": "{{count}} пополнений и выводов",
+        "account_transfers_other": "{{count}} пополнения и вывода",
+        "real_estate_one": "{{count}} стоимость недвижимости",
+        "real_estate_few": "{{count}} стоимости недвижимости",
+        "real_estate_many": "{{count}} стоимостей недвижимости",
+        "real_estate_other": "{{count}} стоимости недвижимости",
+        "goals_one": "{{count}} цель",
+        "goals_few": "{{count}} цели",
+        "goals_many": "{{count}} целей",
+        "goals_other": "{{count}} цели",
+        "members_one": "{{count}} участник",
+        "members_few": "{{count}} участника",
+        "members_many": "{{count}} участников",
+        "members_other": "{{count}} участника",
+        "currencies_one": "{{count}} валюта",
+        "currencies_few": "{{count}} валюты",
+        "currencies_many": "{{count}} валют",
+        "currencies_other": "{{count}} валюты",
+        "other_one": "{{count}} запись ({{table}})",
+        "other_few": "{{count}} записи ({{table}})",
+        "other_many": "{{count}} записей ({{table}})",
+        "other_other": "{{count}} записи ({{table}})"
+      },
+      "many": {
+        "insert": "Добавлено {{things}}",
+        "update": "Изменено {{things}}",
+        "delete": "Удалено {{things}}"
+      },
+      "showAll": "Показать все {{count}}"
     },
     "params": {
       "inflationShown": "Инфляция: {{rate}}% в год, {{currency}}",
@@ -439,7 +575,7 @@
         "meta_few": "{{count}} платежа, {{total}}, новые сверху",
         "meta_many": "{{count}} платежей, {{total}}, новые сверху",
         "meta_other": "{{count}} платежа, {{total}}, новые сверху",
-        "empty": "Досрочных платежей пока нет. Выберите «Досрочный платёж», чтобы рассчитать экономию процентов.",
+        "empty": "пока не было",
         "actions": "Действия",
         "choose": "Что сократить и что это даст",
         "lastPayment": "последний платёж {{date}}",
@@ -475,8 +611,8 @@
         "early": "Досрочный",
         "closing": "Остаток на конец",
         "empty": "Нет данных для графика. Проверьте сумму, ставку, срок и дату выдачи кредита",
-        "next": "следующий {{date}}, {{currency}}",
-        "lastOn": "последний платёж {{date}}, {{currency}}",
+        "next": "следующий {{date}}",
+        "lastOn": "последний платёж {{date}}",
         "near_one": "Ближайшие платежи (всего {{count}} платёж)",
         "near_few": "Ближайшие платежи (всего {{count}} платежа)",
         "near_many": "Ближайшие платежи (всего {{count}} платежей)",
@@ -507,7 +643,6 @@
         "tags": "Сведения о кредите",
         "rate": "{{rate}} годовых",
         "issued": "выдан {{date}}",
-        "payDay": "платёж {{day}}-го",
         "collateral": "залог: <link/>",
         "collateralText": "залог: {{name}}",
         "menu": "Действия с кредитом",
@@ -518,7 +653,6 @@
         "balanceOn": "Остаток на {{date}}",
         "balance": "Остаток",
         "afterPayment": "после платежа {{date}}",
-        "inCapital": "на конец {{month}} было {{amount}}",
         "payment": "Платёж в месяц",
         "paymentMeta": "{{date}}, из них проценты {{interest}}",
         "paymentNone": "Платёж",
@@ -534,9 +668,7 @@
         "totalPaid": "Всего выплачено",
         "ofInterest": "из них проценты {{amount}}",
         "earlier": "Погашен раньше на",
-        "scheduledUntil": "по графику был до {{date}}",
-        "progress": "Погашено {{repaid}} из {{principal}}",
-        "progressLabel": "Погашено {{share}} суммы кредита"
+        "scheduledUntil": "по графику был до {{date}}"
       },
       "form": {
         "renames_one": "Новое имя получит и {{count}} досрочный платёж кредита",
@@ -546,12 +678,10 @@
       },
       "list": "Кредиты",
       "listing": {
-        "meta": "{{member}}, {{rate}}",
-        "perMonth": "{{amount}}/мес",
-        "until": "до {{date}}, погашено {{share}}",
+        "until": "{{rate}}, до {{date}}",
         "closed": "закрыт {{date}}",
         "payments": "Платежи в месяц",
-        "paymentsShare": "{{payment}} ({{share}} дохода)",
+        "paymentsShare": "{{payment}}, {{share}} дохода",
         "paymentsTrack": "Платёж каждого кредита в месячной сумме",
         "ends": "Когда закончатся",
         "endsNext": "с {{month}} останется {{payment}} в месяц",
@@ -573,7 +703,8 @@
         "early_one": "{{count}} досрочный платёж",
         "early_few": "{{count}} досрочных платежа",
         "early_many": "{{count}} досрочных платежей",
-        "early_other": "{{count}} досрочного платежа"
+        "early_other": "{{count}} досрочного платежа",
+        "ofPrincipal": "{{amount}} из {{principal}} долга"
       }
     },
     "close": {
@@ -624,14 +755,14 @@
       "missingMore": "и ещё {{count}}",
       "showMissing": "Показать все незаполненные счета",
       "missingList": "Не хватает: <names>{{names}}</names>",
-      "reopen": "Отменить закрытие: {{month}}",
+      "reopen": "Отменить закрытие {{month}}",
       "reopenTitle": "Отменить закрытие: {{month}}?",
       "reopenText": "Остатки, доходы и расходы этого месяца исчезнут с «Обзора» и вернутся на страницу «Внести месяц».",
       "reopenConfirm": "Отменить закрытие",
       "closedToast": "{{month}} закрыт",
       "reopenedToast": "{{month}} снова открыт",
       "allClosed": "Все месяцы закрыты",
-      "nextOne": "Следующий месяц, {{month}}, можно будет закрыть с {{day}}.",
+      "nextOne": "{{month}} можно будет закрыть с {{day}}.",
       "hintStart": "Начальные остатки: введите то, что на счетах сегодня. Они сохранятся на {{date}}, а при следующем закрытии вы внесёте точные остатки на конец месяца.",
       "firstTime": "В первый раз впишите, сколько денег на счетах сейчас.",
       "hintBalance": "Внесите остаток на конец месяца по каждому счёту. Ноль считается значением, пустое поле означает «не заполнено».",
@@ -1031,10 +1162,6 @@
           "deleteText": "Эти строки относятся к счёту, которого уже нет в месяце, поэтому нигде не учитываются.",
           "deleted": "Строки удалены",
           "split": "разложено",
-          "headExpenses": "разложено {{pct}} расходов",
-          "headIncome": "{{pct}} доходов",
-          "headLeft": "не разложено {{amounts}}",
-          "headDone": "всё разложено",
           "loansAuto": "раскладываются сами",
           "noMovement": "Без движения {{month}}: {{names}}.",
           "addSource": "Добавить другой источник",
@@ -1093,25 +1220,27 @@
         "overYears_one": "за {{count}} год: {{from}} → {{to}}",
         "overYears_few": "за {{count}} года: {{from}} → {{to}}",
         "overYears_many": "за {{count}} лет: {{from}} → {{to}}",
-        "overYears_other": "за {{count}} года: {{from}} → {{to}}"
+        "overYears_other": "за {{count}} года: {{from}} → {{to}}",
+        "unchanged": "цена покупки, с тех пор не менялась"
       },
       "eq": {
         "figures": "Своя доля и кредит",
         "equity": "Своя доля",
-        "equityMeta": "стоимость − остаток кредита на {{date}}",
+        "equityMeta": "стоимость минус кредит на {{date}}",
         "madeOf": "Из чего состоит стоимость {{value}}",
         "barLabel": "Стоимость: своя доля {{equity}}, кредит {{loan}}",
         "equityShare": "своя доля {{pct}}",
         "loanShare": "кредит {{pct}}",
-        "equityMeta_mortgage": "стоимость − остаток ипотеки на {{date}}",
+        "equityMeta_mortgage": "стоимость минус ипотека на {{date}}",
         "loanShare_mortgage": "ипотека {{pct}}",
         "barLabel_mortgage": "Стоимость: своя доля {{equity}}, ипотека {{loan}}",
         "debt": "Кредит",
-        "debt_mortgage": "Ипотека"
+        "debt_mortgage": "Ипотека",
+        "openLoan": "Открыть кредит"
       },
       "chart": {
         "title": "Стоимость по годам",
-        "meta": "с покупки, в {{currency}}",
+        "meta": "с покупки",
         "label": "Стоимость объекта {{name}} по годам с покупки",
         "purchase": "покупка {{price}}, {{date}}",
         "purchaseShort": "покупка {{price}}",
@@ -1136,12 +1265,14 @@
         "end": "Сейчас ({{month}})",
         "endShort": "Сейчас",
         "repaidLoan": "Погашено {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Погашено ипотеки: {{from}} → {{to}}"
+        "repaid_mortgage": "Погашено ипотеки: {{from}} → {{to}}",
+        "story": "При покупке своя доля была {{start}}. С тех пор погасили {{repaid}} кредита, сейчас {{end}}.",
+        "story_mortgage": "При покупке своя доля была {{start}}. С тех пор погасили {{repaid}} ипотеки, сейчас {{end}}."
       },
-      "tableMeta_one": "{{count}} запись, новые сверху, в {{currency}}",
-      "tableMeta_few": "{{count}} записи, новые сверху, в {{currency}}",
-      "tableMeta_many": "{{count}} записей, новые сверху, в {{currency}}",
-      "tableMeta_other": "{{count}} записи, новые сверху, в {{currency}}",
+      "tableMeta_one": "{{count}} запись, новые сверху",
+      "tableMeta_few": "{{count}} записи, новые сверху",
+      "tableMeta_many": "{{count}} записей, новые сверху",
+      "tableMeta_other": "{{count}} записи, новые сверху",
       "vsPrevious": "К прошлой стоимости",
       "actions": "Действия",
       "equalsPrice": "= цене покупки",
@@ -1157,7 +1288,8 @@
       "firstValuation": "Первая стоимость: с неё объект попадёт в активы. Валюта та же, что у покупки.",
       "enterAny": "Указать стоимость",
       "equityOf": "своя доля {{equity}}",
-      "staleValue": "Стоимости за {{year}} год пока нет. Считаем по {{valued}} году."
+      "staleValue": "Стоимости за {{year}} год пока нет. Считаем по {{valued}} году.",
+      "menuValue": "Изменить стоимость за {{year}}"
     }
   },
   "ux": {
@@ -1174,7 +1306,6 @@
       "kpi": {
         "figures": "Счёт в цифрах",
         "balance": "Остаток, {{month}}",
-        "monthEnd": "на конец месяца",
         "atRate": "≈ {{amount}} по курсу на {{date}}",
         "month": "За месяц",
         "year": "За год",
@@ -1185,7 +1316,9 @@
         "returnShort_few": "заработано {{gain}} за {{count}} месяца; годовая доходность от 6 месяцев",
         "returnShort_many": "заработано {{gain}} за {{count}} месяцев; годовая доходность от 6 месяцев",
         "returnShort_other": "заработано {{gain}} за {{count}} месяца; годовая доходность от 6 месяцев",
-        "returnUnknown": "укажите пополнения и выводы при закрытии месяца"
+        "returnUnknown": "укажите пополнения и выводы при закрытии месяца",
+        "income": "Пришло за {{month}}",
+        "expense": "Ушло за {{month}}"
       },
       "range": {
         "title": "За 12 месяцев: от <b>{{min}}</b> до <b>{{max}}</b>"
@@ -1255,7 +1388,7 @@
     "personalHint": "Личные уведомления и вход через Telegram.",
     "connectBotFirst": "Сначала подключите Telegram-бота ниже",
     "personalMessages": "Личные сообщения",
-    "conversationHint": "Команды бота: /help (помощь) и /summary (сводка семейных финансов).",
+    "conversationHint": "/help показывает список команд, /summary присылает сводку семейных финансов.",
     "access": "Доступ к сайту",
     "rename": "Изменить имя",
     "renamed": "Имя изменено",

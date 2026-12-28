@@ -14,7 +14,7 @@ vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsS
 vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const PAGES: [string, ReactElement, string[]][] = [
-  ['Overview', <Overview />, ['Goals and financial health', 'Financial health']],
+  ['Overview', <Overview />, ['Accounts and debts', 'Financial health']],
   ['Assets', <Assets />, ['Assets, June 2031', 'Accounts and property']],
   ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
   ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Saved for it now']],
@@ -95,7 +95,7 @@ describe('CashFlow spending by category', () => {
     // the reserved category is titled by its translation key, not by the stored name
     expect(card().getByRole('button', { name: /^Loan payments/ })).toBeInTheDocument()
     expect(card().queryByText('loan_payments')).toBeNull()
-    expect(document.querySelector('.cf-list > .cf-row--static')).toHaveTextContent('Not split$571')
+    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Not split, Split$571')
     expect(screen.queryByText(/Mandatory spending:/)).toBeNull()
   })
   it('a line without a rate: the sums are unknown, not zero — dashes, no track, and the card says why', () => {
@@ -111,7 +111,7 @@ describe('CashFlow spending by category', () => {
     expect(card().getByText('A line has no exchange rate: its amount and the shares are not counted.')).toBeInTheDocument()
     expect(card().queryByRole('img', { name: /Mandatory, loans/ })).toBeNull()
     expect(card().getByRole('button', { name: /^Housing/ })).toHaveTextContent('—')
-    expect(document.querySelector('.cf-list > .cf-row--static')).toHaveTextContent('Not split—')
+    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Not split, Split—')
     expect(card().getByRole('button', { name: /^Cafes/ })).toHaveTextContent('$300')
   })
   it('has no Not split row when the categories cover the month', () => {
@@ -159,7 +159,7 @@ describe('CashFlow income by source', () => {
   })
   it('without income lines in the month: active and passive, and the card says the income is not split', () => {
     renderPage(<CashFlow />, withIncome([month({ month: '2031-05' })]))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 (6.1%)')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320Passive $410 (6.1%)')
     expect(card().getByText('Income of the period is not split by category.')).toBeInTheDocument()
   })
 })
@@ -202,7 +202,7 @@ describe('module-dependent blocks', () => {
 
   it('CashFlow without health still shows passive income and no emergency fund', () => {
     renderPage(<CashFlow />, flowsSnapshot({ health: null }))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('passive $410')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Passive $410')
     expect(screen.queryByText(/Emergency fund/)).toBeNull()
   })
 

@@ -27,10 +27,8 @@
         "authSetup": "Choose a sign-in in Family and access, then return here.",
         "autoReady": "This page checks readiness automatically after settings change.",
         "success": "Claude is connected to your profile",
-        "granted": "Access granted: {{member}}",
         "successHint": "Claude uses your profile’s permissions. Enable Monido in the connectors for your chat and ask your first question.",
         "openClaude": "Open Claude",
-        "grantOnly": "The server has confirmed access was granted. A successful request for family data has not been checked here.",
         "revoked": "Access is no longer active",
         "revokedHint": "Connect Claude again. Access may have been revoked, expired, or ended by a change of the sign-in or the password.",
         "stageAdd": "Step 1 of 2: Add to Claude",
@@ -53,10 +51,10 @@
         "oauthHelp": "If Claude asks for authorization settings, choose Sign in now → Register automatically. You do not need to enter a Client ID or Client Secret.",
         "teamHelp": "For Team and Enterprise, the workspace owner adds the connector first. Each member then grants access separately.",
         "helpLink": "Claude connection guide",
-        "successFamily": "Claude is connected for the family",
-        "successFamilyHint": "Claude enters data as the family: statements, loans and spending. Enable Monido in the connectors for your chat and ask your first question.",
-        "grantedFamily_one": "Connected for the family, {{count}} app, last approved {{date}}",
-        "grantedFamily_other": "Connected for the family, {{count}} apps, last approved {{date}}",
+        "successFamily": "Claude is connected",
+        "successFamilyHint": "Claude enters data on behalf of the family: statements, loans and spending.",
+        "grantedFamily_one": "{{count}} app, last approved {{date}}.",
+        "grantedFamily_other": "{{count}} apps, last approved {{date}}.",
         "anotherApp": "Connect another app",
         "confirmFamilyHint": "In the Monido window, check the return address, then allow access. If asked to sign in, enter the family password.",
         "family": "The family",
@@ -64,13 +62,13 @@
         "disconnectFamilyText": "Anyone who knows the family password can connect Claude again. To end access for good, change the password."
       },
       "use": {
-        "title": "How to use",
-        "examplesTitle": "Try asking Claude",
+        "title": "What Claude can do and the rules it follows",
+        "examplesTitle": "What to ask",
         "examples": {
-          "1": "“Can we afford a car for 30,000?”",
-          "2": "“What would a 20-year mortgage of 250,000 at 6.5% do to us?”",
+          "1": "“Can we afford a car for {{amount}}?”",
+          "2": "“What would a 20-year mortgage of {{amount}} at 6.5% do to us?”",
           "3": "“How long would our emergency fund last if one of us lost their income?”",
-          "4": "“Sort and save this card statement by category.”"
+          "4": "“Sort our card statement for {{month}} into our categories and save it”"
         },
         "canTitle": "What Claude can do",
         "can": {

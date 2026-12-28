@@ -79,7 +79,7 @@
 .form-actions--row { margin-top: 0; flex-wrap: nowrap; justify-content: flex-start; }
 .form-actions--end { justify-content: flex-end; }
 /* a button beside a 40px field is as tall as the field (a touchscreen's 44px .btn still wins on height) */
-:is(.tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 40px; }
+:is(.tag-list__add, .currency-combo__row) > .btn { min-height: 40px; }
 .param-input { width: 220px; min-width: 0; }
 /* A form in a window (FormDialog): creating an account, a loan, a property, an early payment */
 .form-dialog { width: min(35rem, calc(100vw - 2 * var(--sp-2))); }
@@ -130,6 +130,7 @@
 .breakdown-table th:first-child { width: 42%; }
 .admin-table.breakdown-table td { padding-block: var(--sp-2); }
 .breakdown-table .td-num { width: 26%; vertical-align: top; }
+.admin-table.breakdown-table .td-num { text-align: left; }
 .breakdown-table .td-actions { vertical-align: top; }
 
 @media (max-width: 900px) { .settings-section { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } }
@@ -248,6 +249,7 @@
 .close-done__title { margin: 0; color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; }
 .close-done__figures { width: 100%; margin: 0; }
 .close-done .note { margin: 0; }
+.close-done__actions > .btn--quiet:first-child { margin-left: calc(var(--sp-2) * -1); }
 .close-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); margin-top: var(--sp-1); }
 .close-bar__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-1); }
 .close-foot__error { color: var(--error-text); }
@@ -260,7 +262,7 @@
 .close-old { margin-top: var(--sp-3); color: var(--text-2); font-size: var(--fs-sm); }
 .close-old ul { margin: var(--sp-1) 0 var(--sp-1) var(--sp-3); list-style: disc; }
 @media (max-width: 640px) {
-  .close-head__reopen { margin-left: 0; }
+  .close-head__reopen { margin-left: calc(-1px - var(--sp-2)); }
 }
 /* below 1200px the totals and the save state take a row of their own under the figure and the actions */
 @media (max-width: 1199px) {
@@ -274,8 +276,6 @@
 .reminder-state { color: var(--text-2); font-size: var(--fs-sm); margin: 0 0 var(--sp-15); }
 .reminder-form { margin-bottom: var(--sp-15); }
 .reminder-zone { display: grid; gap: var(--sp-05); align-content: start; }
-.reminder-zone__row { display: flex; gap: var(--sp-1); align-items: flex-end; }
-.reminder-zone__row .field { flex: 1; min-width: 0; }
 
 /* ── A finger instead of a cursor: icon buttons and small buttons are at least 44px ── */
 @media (pointer: coarse) {
@@ -394,7 +394,6 @@
 .close-entry-help { color: var(--text-2); font-size: var(--fs-sm); }
 
 /* Allocation records keep account identity above two comparable directions on small screens. */
-.breakdown-table thead th.td-num { text-align: left; }
 @media (max-width: 640px) {
   .breakdown-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-15); }
   .admin-table.breakdown-table td { width: auto; }
@@ -412,7 +411,7 @@
 .close-entry-help p { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
 @media (pointer: coarse) {
-  :is(.tag-list__add, .currency-combo__row, .reminder-zone__row) > .btn { min-height: 44px; }
+  :is(.tag-list__add, .currency-combo__row) > .btn { min-height: 44px; }
 }
 /* Dialogs are portaled outside workspace: let their labels determine each option's basis. */
 .form-dialog__panel { container: form / inline-size; }
@@ -427,17 +426,20 @@
 
 /* Keep long account names inside their rows. */
 .close-table__account, .close-table__meta { min-width: 0; overflow-wrap: anywhere; }
-/* a phone: the figure and the save state on one row, "Close" under them (with "Retry" beside it after a failed save), the reload across last; above the menu bar */
+/* a phone: the figure and "Close" on one row; the save state and why the close is off are read out, not drawn. A failed save puts its error,
+   the reload and "Retry" over them; above the menu bar */
 @media (max-width: 640px) {
-  .close-view .close-bar { bottom: var(--bottom-bar-height); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 var(--sp-1); padding: var(--sp-1); }
-  .close-bar__fig { display: flex; align-items: baseline; gap: var(--sp-1); grid-column: 1; grid-row: 1; }
+  .close-view .close-bar { bottom: calc(var(--bottom-bar-height) + var(--sp-1)); grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-1); padding: var(--sp-1); }
+  .close-bar__fig { grid-column: 1; grid-row: 4; padding-left: var(--sp-1); }
   .close-bar__value { font-size: var(--fs-lg); }
-  .close-bar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(.close-bar__label, .close-bar__hint) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .close-bar__actions { display: contents; }
-  .close-bar__body { grid-column: 2; grid-row: 1; text-align: right; }
-  .close-bar__retry { grid-column: 1; grid-row: 2; }
-  .close-bar__close { grid-column: 2; grid-row: 2; order: 2; }
-  .close-bar__reload { grid-column: 1 / -1; grid-row: 3; order: 1; }
+  .close-bar__body { grid-column: 1 / -1; grid-row: 1; padding-inline: var(--sp-1); }
+  .close-bar__close { grid-column: 2; grid-row: 4; }
+  .close-bar__close > .btn__well { display: none; }
+  :is(.close-bar__retry, .close-bar__reload) { margin-bottom: var(--sp-1); }
+  .close-bar__retry { grid-column: 1 / -1; grid-row: 3; }
+  .close-bar__reload { grid-column: 1 / -1; grid-row: 2; }
   .close-bar__totals { display: none; }
 }
 

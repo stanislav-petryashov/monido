@@ -18,8 +18,8 @@ interface ZoneBarProps {
 export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarProps) {
   const { t } = useTranslation()
   const labelsWith = (end: string) => inverse
-    ? [`≥ ${c}${end}`, `${b}–${c}`, `${a}–${b}`, `< ${a}${end}`]
-    : [`≤ ${a}${end}`, `${a}–${b}`, `${b}–${c}`, `> ${c}${end}`]
+    ? [t('cards.zone.from', { value: `${c}${end}` }), `${b}–${c}${end}`, `${a}–${b}${end}`, t('cards.zone.upTo', { value: `${a}${end}` })]
+    : [t('cards.zone.upTo', { value: `${a}${end}` }), `${a}–${b}${end}`, `${b}–${c}${end}`, t('cards.zone.from', { value: `${c}${end}` })]
   // a word (" mo of income") does not fit a quarter of a card and the value above names it; a sign does
   const labels = labelsWith(unit.startsWith(' ') ? '' : unit)
   const thresholdText = labelsWith(unit).join(', ')

@@ -17,6 +17,12 @@
 .journal-undo { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); padding: var(--sp-15) var(--sp-2); border-radius: var(--r-control); background: var(--warning-16); color: var(--warning-text); font-size: var(--fs-help); line-height: 20px; }
 .journal-undo strong { display: block; font-weight: 500; margin-bottom: var(--sp-05); }
 .journal-undo .btn { color: inherit; flex-shrink: 0; }
+.journal-fields { color: var(--text-2); font-size: var(--fs-sm); line-height: 22px; overflow-wrap: anywhere; }
+.journal-entry > .disclosure__body > .journal-fields + * { margin-top: var(--sp-1); }
+.journal-all > summary { color: var(--primary-text); font-size: var(--fs-sm); }
+.journal-all .journal-entry:first-child { border-top: 0; }
+.journal-all .journal-entry .disclosure__title { grid-template-columns: minmax(0, 1fr); }
+.journal-all .journal-entry > .disclosure__body { padding-left: 0; }
 .journal-details { margin-top: var(--sp-1); }
 .journal-details > summary { font-size: var(--fs-help); font-weight: 500; }
 .journal-payload { padding: var(--sp-2); border-radius: var(--r-control); background: var(--track); color: var(--text-1); font-size: var(--fs-help); line-height: 20px; overflow-wrap: anywhere; }

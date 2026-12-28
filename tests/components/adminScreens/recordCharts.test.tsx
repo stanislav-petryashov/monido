@@ -17,7 +17,7 @@ const stubAccounts = () => stubApi({
 })
 
 describe('Accounts record views', () => {
-  it('shows the latest balance under the name, the balance chart in the account currency and the currency in the headers', async () => {
+  it('shows the latest balance under the name, the balance chart in the account currency and the currency beside the heading', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
     const item = await screen.findByRole('button', { name: /Brisaluna Bank/ })
@@ -28,7 +28,8 @@ describe('Accounts record views', () => {
     expect(screen.getByRole('heading', { name: 'Month by month' })).toBeInTheDocument()
     // no income or expenses kept for the account: no flows chart
     expect(screen.queryByRole('heading', { name: 'Income and expenses by month' })).toBeNull()
-    expect(screen.getByRole('columnheader', { name: 'Balance, EUR' })).toBeInTheDocument()
+    expect(screen.getByRole('columnheader', { name: 'Balance' })).toBeInTheDocument()
+    expect(screen.getByText(/amounts in EUR/)).toBeInTheDocument()
   })
 
   it('writes the history amounts in whole units with grouped thousands', async () => {

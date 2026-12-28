@@ -197,14 +197,15 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 
 ## Where the income went (`incomeFlow`)
 
-**What it answers:** where a period's income went and how much the family really kept, for the family or one of its people, as one bar: kept + spent = income + what was taken, to the cent. Moves inside net worth (early repayments, purchases, sales, new loans) are not in it: "What changed our net worth" covers them.
+**What it answers:** where a period's income went, for the family or one of its people: income = spent + saved + paid down debt, in the whole units shown. Moves inside net worth (early repayments, purchases, sales, new loans) are not in it: "What changed our net worth" covers them.
 **Figures** (the period's months with cash flow, in the base currency):
 - **Income** = Σ active + passive of the cash-flow rows.
 - **Principal** = per loan and month, the scheduled principal rounded to cents × the rate of the payment (the month's first day, as every flow), rounded once, at most the recorded payment: a foreign loan's currency move is not interest ("What changed our net worth" counts principal at the month-end rate and puts the move under exchange rates); **interest** = payment − principal, at least 0.
 - **Invested** = net deposits into investment accounts (`account_transfers`, deposits − withdrawals) at the flows' rate (the month's first day).
-- **Saved** = income − all expenses + principal = **Stayed on accounts** (income − expenses − invested) + **Paid down debt** (principal) + **Invested**. The page's KPI "Saved" stays income − expenses; the card explains the principal between them ("Why not <net>?") and, when money was moved in from accounts or investments, says how much larger that makes the picture's Kept.
+- **Saved** = income − all expenses, the same figure as the page's KPI; below zero it is **Overspent**. **Paid down debt** = principal. **Spent** = expenses − principal: the interest is spending, the principal is not. Saved and paid down debt are rounded, spent takes the rounding unit, so the sentence adds up as displayed.
+- When money moved to or from investments, Saved is also shown as **Stayed on accounts** (saved − invested; below zero **Taken from accounts**) and **Invested** (below zero **Taken from investments**).
 - **Mandatory** and **Optional** = the categories of those kinds over the months with category lines, the loan-payment category left out (loans are counted above); **Not split by category** = expenses − loan payments − those categories.
-- **Taken**: a kept part that would be negative (withdrawals from investments, spending above income, deposits above what was left) is not drawn; its amount was taken from the family's accounts or investments and lengthens the bar. Shares are of income + taken.
+- **Shares** are of income. The bar is saved + paid down debt + spent; an overspent period has no saved segment, so there the bar is longer than the income and the shares add up to more than 100%.
 - **One person**: the flows of their accounts, their loans' payments and principal, their deposits and the categories of their accounts. Spending recorded without an account (a card, cash) names nobody, so in a person's picture it stays in Not split, and the people's groups can add up to less than the family's.
 **No picture:** a missing rate anywhere in the period, or a month whose categories add up to more than its amounts (expenses − loan payments − non-loan categories below −0.01, and half a cent more for each line): the card names that month with the way to fix its split.
 
@@ -267,6 +268,8 @@ Each kind and level fires once (added this year: once a year); a month that pass
 | 10 < x ≤ 25 | 🟢 Good | Steady growth of passive income |
 | > 25 | 🟢 Excellent | Good progress; from 50% the home stretch |
 
+At exactly 0 the report gives no zone (`{ value: 0, zone: null }`): no passive income yet is a stage, not a failure, and the page says "Not yet".
+
 ## Important caveats
 
 1. **Currencies:** the data is stored in each account's own currency (any of the project's currencies). The snapshot gives every amount in the display currency, each at the rate of its own date, so a change in net worth includes exchange-rate moves; comparing raw amounts in different currencies without conversion distorts the picture.
@@ -276,7 +279,7 @@ Each kind and level fires once (added this year: once a year); a month that pass
 ## Question-led planning and analysis
 
 - Availability confirmations describe existing account money in its native currency, signed by account identity, month, currency and balance. They do not add money to capital or goal progress. Available money partitions into reserve, goal funds, known commitments and free remainder; totals are rounded in display currency. A bank account counts as available without a confirmation while its last one, if any, said the money is available and set nothing aside, in the same currency. For the rest, an unknown/stale confirmation, missing current account or unavailable FX prevents a confirmed aggregate. Negative account balances are excluded from spendable funds and retain existing signed capital accounting.
-- Reserve coverage uses three consecutive complete closed months of all-in expenses, with actual loan payments counted once. It does not claim coverage of a verified essential-only budget. Incomplete historical account-months block the answer.
+- Available money counts months of expenses as the emergency-fund indicator does: the average all-in expenses of up to twelve closed months, with actual loan payments counted once (`fundExpense`). It does not claim coverage of a verified essential-only budget. The money available at once, without what is earmarked for goals and commitments, is called free only from three months of these expenses up; with no known expenses it is called free only once the family has set something aside, and no months are stated.
 - The capital bridge ("What changed our net worth", `capitalChange`) uses adjacent complete months and splits the change into saved from income, scheduled debt principal, investments, exchange rates, property revaluation, neutral moves and the unexplained rest, as above. It is not the Modified Dietz return. Historical completeness is checked before unknown FX amounts can be zero-omitted from totals.
 - Category changes compare the last closed month with the previous 3/6/12 months. Missing categories are zero only in fully allocated months. A recurring pattern means positive observations in at least three of the last four complete months, not guaranteed recurrence. The user creates categories explicitly through the existing income/expense allocation flow.
 - Income can be allocated to salary, freelance work, interest, coupons, dividends and rent using existing named active/passive categories. One-off receipts remain explicit. Transfers, loan principal and gross disposal proceeds must not be entered as earned income; investment cash receipts are distinct from total investment performance.

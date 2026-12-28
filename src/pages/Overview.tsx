@@ -73,13 +73,7 @@ export function Overview() {
           text={!demo && <Trans i18nKey="pages.overview.importOld" components={{ import: <Link to="/settings/data" className="link-accent" /> }} />} />
       ) : <Card><p className="empty empty--tile">{t('pages.netWorth.empty')}</p></Card>}
       {milestone && <p className="note">{milestoneText(t, milestone, fmtIn)}</p>}
-      {canEdit && !demo && snapshot.history.length > 0 && snapshot.history.length < 3 && (
-        <p className="note"><Trans i18nKey="pages.overview.importHint" components={{ import: <Link to="/settings/data" className="link-accent" /> }} /></p>
-      )}
-      {familyCards.length > 0 && <section aria-labelledby="overview-family-title">
-        <h2 className="overview__title" id="overview-family-title">{t('pages.overview.family.title')}</h2>
-        <div className="overview-family-cards">{familyCards.map(c => createElement(c.Card, { key: c.order }))}</div>
-      </section>}
+      {familyCards.length > 0 && <div className="overview-family-cards">{familyCards.map(c => createElement(c.Card, { key: c.order }))}</div>}
       {owner === null && <HouseholdReview snapshot={snapshot} />}
       <OverviewAccounts snapshot={snapshot} owner={owner} preset={preset} />
     </div>

@@ -160,7 +160,6 @@
     "dataFor": "<lead>Data for </lead><month/>",
     "dataForOpen": "Data for {{month}}. <close>{{open}} is not closed yet</close>",
     "dataForOpenRange": "Data for {{month}}. <close>{{open}} are not closed yet</close>",
-    "ratesLoading": "Rate…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "To do",
     "openMonthSub": "{{month}}",
@@ -192,10 +191,11 @@
   "cards": {
     "zone": {
       "known": "Zone: {{zone}}. Thresholds: {{thresholds}}",
-      "unknown": "Zone not determined. Thresholds: {{thresholds}}"
+      "unknown": "Zone not determined. Thresholds: {{thresholds}}",
+      "upTo": "up to {{value}}",
+      "from": "from {{value}}"
     },
     "compare": {
-      "closedMonth": "Based on expenses for {{month}}",
       "typical": "Based on average expenses over 3 mo",
       "typicalShort": "on the 3 mo average"
     }
@@ -731,7 +731,8 @@
     "availableMoney": "Available money",
     "settings": "Settings",
     "familyAccess": "Family and access",
-    "data": "Data"
+    "data": "Data",
+    "closeShort": "Month"
   },
   "pages": {
     "overview": {
@@ -757,7 +758,11 @@
         "overspentIn": "Spent above income {{inMonth}}",
         "savedYear": "{{amount}} over 12 months",
         "savings": "Savings",
-        "savingsOf": "accounts, cash and investments"
+        "savingsOf": "accounts, cash and investments",
+        "chartAfter": "The chart appears after {{month}}",
+        "chartNeeds": "A line needs two closed months. {{month}} can be closed from {{day}}.",
+        "chartNeedsOpen": "A line needs two closed months. {{month}} can be closed now.",
+        "chartImport": "Kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once."
       },
       "ledger": {
         "title": "Accounts and debts",
@@ -787,7 +792,8 @@
         "categories": "Spending by category",
         "all": "All categories ({{total}})",
         "less": "Show fewer",
-        "incomplete": "The monthly total needs expenses for every account and the exchange rates for that month."
+        "incomplete": "The monthly total needs expenses for every account and the exchange rates for that month.",
+        "split": "Not split, <split>Split by category</split>"
       },
       "loadError": "Failed to load data",
       "closeCta": "Close {{month}}",
@@ -798,12 +804,12 @@
       "firstAccounts": "Add your accounts to see your net worth",
       "firstAccountsCta": "Add accounts",
       "importOld": "Have an old spreadsheet? <import>Import it</import>",
-      "importHint": "Kept month-end balances in a spreadsheet? <import>Import your history</import> instead of closing every past month by hand.",
       "family": {
-        "title": "Goals and financial health",
         "goals": "Family goals",
         "amount": "{{current}} of {{target}}",
-        "short": "To meet every goal in time you need {{amount}} more a month."
+        "short": "To meet every goal in time you need {{amount}} more a month.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "To make it in time you need {{amount}} more a month."
       },
       "toMonth": "{{amount}} to {{month}}",
       "savingsRate": "savings rate {{rate}}",
@@ -863,7 +869,6 @@
       }
     },
     "assets": {
-      "fullList": "Full asset list",
       "finding": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}.",
       "findingGainOnly": "{{gainer}} added the most, {{gain}}; nothing fell.",
       "findingLossOnly": "Nothing grew; {{loser}} lost the most, {{loss}}.",
@@ -871,7 +876,6 @@
       "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "periodLabel": "Period",
-      "firstMonth": "The change over a month, 3 months and a year appears here once you close a second month.",
       "period": {
         "month": "Month",
         "quarter": "3 months",
@@ -897,34 +901,37 @@
         "member": "By owner",
         "currency": "By currency"
       },
-      "holdings_one": "{{count}} holding",
-      "holdings_other": "{{count}} holdings",
-      "liquid": "Available at once <b>{{amount}}</b>, {{share}}: the bank accounts. Brokerage takes days, real estate months.",
+      "liquid": "<b>{{amount}}</b> is available at once, in the bank accounts.",
       "historyTitle_one": "Assets over {{count}} month",
       "historyTitle_other": "Assets over {{count}} months",
       "historyTitleYears_one": "Assets over {{count}} year",
       "historyTitleYears_other": "Assets over {{count}} years",
       "historySince": "since {{month}} {{year}}",
       "historyEvent": "{{month}}: {{change}}, the biggest month",
-      "historyMore": "Detailed history: percentages, separate series, any dates",
+      "historyMore": "Full history",
       "holdingsTitle": "Accounts and property",
       "cols": {
-        "holding": "Account or property, owner",
-        "value": "Value, share",
         "change": "Change {{period}}"
       },
-      "shareOf": "{{share}} of assets",
       "fxOnly": "the {{currency}} rate only",
       "noChange": "no change",
       "opened": "new in the period",
       "closed": "closed in the period",
-      "liquidAny": "Available at once <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "<b>{{amount}}</b> is available at once.",
       "noRate": "no exchange rate",
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
       "incompleteHistory": "Some capital history is unavailable.",
       "comparisonUnavailable": "comparison unavailable",
-      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below."
+      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below.",
+      "liquidBroker": "Brokerage money takes days to withdraw.",
+      "liquidEstate": "Real estate takes months to sell.",
+      "one": {
+        "real_estate": "Real estate",
+        "broker": "Brokerage account",
+        "bank": "Bank account",
+        "other": "Other"
+      }
     },
     "accounts": {
       "noRate": "without a rate: {{count}}"
@@ -1054,8 +1061,8 @@
     },
     "goals": {
       "title": "Goals",
-      "todoLate_one": "{{count}} goal is not on time",
-      "todoLate_other": "{{count}} goals are not on time"
+      "lateOne": "The goal “{{name}}” is not on time",
+      "lateMany": "Goals not on time: {{names}}"
     },
     "health": {
       "route": "Financial health",
@@ -1073,7 +1080,6 @@
       "noData": "Not enough data for an assessment",
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",
       "noDataLink": "Close month",
-      "todoMetric": "{{name}} needs work",
       "now": "Now",
       "independence": "Passive-income independence",
       "short": "Health",
@@ -1103,10 +1109,19 @@
         "overspent": "You spend more than you earn.",
         "aheadOfPrices": "Over the year net worth grew {{value}} faster than prices.",
         "behindPrices": "Over the year net worth fell {{value}} behind prices."
+      },
+      "todo": {
+        "savings_rate": "You put aside {{value}} of income: {{zone}}",
+        "savings_rate_overspent": "You spend more than you earn: {{zone}}",
+        "emergency_months": "A reserve for {{value}}: {{zone}}",
+        "debt_to_asset": "Debts are {{value}} of all you own: {{zone}}",
+        "real_growth_yoy": "Real growth over the year {{value}}: {{zone}}",
+        "avg_debt_rate": "Banks charge {{value}} a year: {{zone}}",
+        "consumer_debt_months": "Debts except mortgages are {{value}} of income: {{zone}}",
+        "debt_payment_ratio": "Loan payments take {{value}} of income: {{zone}}"
       }
     },
     "claude_prompts": {
-      "show": "Show the question for Claude: {{title}}",
       "hint": "Question for Claude",
       "dialog": {
         "title": "Question for Claude: {{title}}",
@@ -1160,7 +1175,8 @@
           "surplus": "goal contributions surplus {{value}}/mo",
           "shortfall": "{{value}}/mo short of goal contributions"
         }
-      }
+      },
+      "ask": "Ask Claude"
     },
     "advisor": {
       "title": "Advisor",
@@ -1183,7 +1199,7 @@
       "startDay": "From day",
       "hour": "At",
       "timezone": "Time zone",
-      "zoneError": "Unknown time zone. Choose one from the list, for example Europe/Moscow",
+      "zoneError": "Unknown time zone. Choose another one from the list",
       "repeats": "Repeats every day until the month is closed",
       "sent": "Sent",
       "sendFailed": "Could not send",
@@ -1200,9 +1216,7 @@
         "openApp": "Open “Close month” in the app.",
         "test": "Test message: reminders about months not closed yet are set up."
       },
-      "timezoneHint": "For example Europe/Berlin or America/New_York",
-      "detect": "Detect",
-      "zoneNow": "{{offset}}, now {{time}}"
+      "zoneNow": "Now {{time}} there"
     }
   },
   "users": {
@@ -1352,7 +1366,7 @@
     "recipients": "Recipients",
     "recipientsHint": "Who receives reminders in Telegram.",
     "schedule": "Schedule",
-    "scheduleHint": "For all recipients, in the selected time zone.",
+    "scheduleHint": "For all recipients.",
     "remind": "Remind about unclosed months",
     "test": "Check delivery",
     "testHint": "Only the selected recipient receives the test message.",

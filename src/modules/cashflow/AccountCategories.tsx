@@ -47,7 +47,7 @@ export function AccountCategories({ account, lastMonth }: AccountDetailProps) {
     <section className="admin-panel admin-chart" aria-labelledby={titleId}>
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t(`${P}.title`)}</h2>
-        <span className="acc-card__meta">{t(`${P}.meta`)}</span>
+        {months.length > 1 && <span className="acc-card__meta">{t(`${P}.meta`)}</span>}
       </div>
       <div className="acc-where">
         {SIDES.map(key => {

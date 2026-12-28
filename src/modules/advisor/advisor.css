@@ -1,6 +1,11 @@
 /* ── Advisor: connecting Claude, how to use it, the consent screen ── */
 .advisor-subhead { margin: var(--sp-3) 0 var(--sp-1); color: var(--text-1); font-size: var(--fs-md); font-weight: 600; }
 .settings-section__panel > .advisor-subhead:first-child { margin-top: 0; }
+/* Settings → Connect Claude: the state and the steps speak at the size of the other settings, the folded rows are flush with them */
+.claude-settings .advisor-step { margin: 0; color: var(--text-1); font-size: var(--fs-section); line-height: 1.5; font-weight: 600; }
+.claude-settings .disclosure-group { margin: 0; background: transparent; }
+.claude-settings .disclosure-group > .disclosure { border-top: 1px solid var(--rule); }
+.claude-settings .disclosure-group .disclosure__body, .claude-settings .disclosure-group .disclosure > summary { padding-inline: 0; }
 .advisor-list { margin: 0 0 var(--sp-2); padding-inline-start: var(--sp-3); list-style: disc; color: var(--text-1); font-size: var(--fs-sm); }
 ol.advisor-list { list-style: decimal; }
 .advisor-list li { margin-bottom: var(--sp-05); }
@@ -28,6 +33,11 @@ ol.advisor-list { list-style: decimal; }
 .ask-page .settings-section__panel>p,.ask-page .settings-section__panel>.reminder-state,.ask-page .settings-section__panel>.advisor-state{line-height:1.6;color:var(--text-2)}
 .ask-page .settings-section__panel>.btn{align-self:flex-start;min-height:44px}
 .ask-page .field__hint{line-height:1.6}
+.ask-page > .card{margin-block:var(--sp-2)}
+.ask-examples{margin:0;padding:0;list-style:none;font-size:var(--fs-md);line-height:1.5}
+.ask-examples li{padding-block:var(--sp-15);overflow-wrap:anywhere}
+.ask-examples li:last-child{padding-bottom:0}
+.ask-examples li+li{border-top:1px solid var(--rule)}
 .ask-guide-section+.ask-guide-section{border-top:1px solid var(--rule);padding-top:var(--sp-2);margin-top:var(--sp-3)}
 .ask-guide-section .advisor-subhead{margin:0 0 var(--sp-15)}
 .ask-guide-section .advisor-list{margin:0;max-width:none;line-height:1.6}
