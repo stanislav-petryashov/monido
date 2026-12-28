@@ -28,9 +28,9 @@ export function usePrivacy(): PrivacyState { return useContext(PrivacyContext) }
 
 /**
  * An amount as a screen draws it, PRIVACY_MASK in privacy mode: whole units, with the sign of `currency` when given
- * (`fmtCurrency`, else `fmtMoney`). `cents` is accepted and changes nothing: no screen shows cents.
+ * (`fmtCurrency`, else `fmtMoney`).
  */
-export function useMoney(): (value: number, currency?: string, options?: { cents?: boolean }) => string {
+export function useMoney(): (value: number, currency?: string) => string {
   const { hidden } = usePrivacy()
   return (value, currency) => hidden ? PRIVACY_MASK : currency === undefined ? fmtMoney(value) : fmtCurrency(value, currency)
 }

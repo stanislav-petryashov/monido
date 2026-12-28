@@ -197,7 +197,7 @@
       "fireNow": "The savings and {{rate}}% a year give {{atDeadline}} by the deadline, {{pct}} of the goal."
     },
     "notice": "Income and expenses are not tracked, so how much you save is unknown and when a goal is reached cannot be computed. <settings>Settings → General</settings>",
-    "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in the wizard to see it.",
+    "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in Close month to see it.",
     "basisRecent": "{{months}}; over the last three of them, {{recent}} a month",
     "calcOff": "The saved amount is entered by hand.",
     "calcFire": "{{rate}}% a year is a model assumption, not a promise.",
