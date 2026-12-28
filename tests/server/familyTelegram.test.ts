@@ -128,7 +128,7 @@ describe('family Telegram', () => {
         { month, kind: 'emergencyFund', level: 6, params: { months: 6 }, headline: false, celebrated: true, announced: true },
       ],
     })
-    expect(text).toMatch(/: −38,000 for the month\.\nYou added 96,000\. Markets and rates took 134,000\.\nCar loan paid off\.\nEmergency fund: above 6 months of expenses for the first time\.$/)
+    expect(text).toMatch(/: −38,000 for the month\.\nYou added 96,000\. Prices and rates took away 134,000\.\nCar loan paid off\.\nEmergency fund: above 6 months of expenses for the first time\.$/)
     expect(await send({ capitalChange: [{ ...change, form: 'balances', rows: { accounts: -38_000, debtPaid: 0 } }], milestones: [] })).toMatch(/Accounts changed by −38,000\.$/)
     // a gap month has no change to tell, its milestones still count; an imported month's are never sent
     const gap = await send({ capitalChange: [{ month, reason: 'no_rate' }], milestones: [{ month, kind: 'loanPaidOff', params: { name: 'Car loan' }, headline: true, celebrated: true, announced: true }] })

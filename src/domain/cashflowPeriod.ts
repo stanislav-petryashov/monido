@@ -156,28 +156,23 @@ export function categorySources(records: Pick<SpendingRecords, 'accounts' | 'sou
 export const periodMembers = (rows: CashflowRowBase[], months: string[]) =>
   flowsByMember(rows.filter(r => months.includes(r.month)))
 
-/** A sentence of the page's finding: a translation key and its params (amounts and rates as numbers, formatted by the page) */
-export interface FindingPart { key: string; params: Record<string, string | number> }
+/** The page's finding: a translation key and its params (amounts as numbers, formatted by the page) */
+export interface Finding { key: string; params: Record<string, string | number> }
 
 const F = 'cashflowPage.finding'
 
 /**
- * The finding under the title: what was saved (or overspent) and its rate against the usual rate; then the expenses
- * against the usual month — per month for a longer period, with the category that grew most when they grew.
+ * The finding under the title: the expenses against the usual month — per month for a longer period, with the category
+ * that grew most when they grew. Null — no usual month to compare with. What was saved is the page's own figures.
  */
-export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null): FindingPart[] {
-  const overspent = Math.round(flows.net) < 0
-  const parts: FindingPart[] = [overspent
-    ? { key: `${F}.overspent${usual ? 'Usual' : ''}`, params: { net: -flows.net, ...(usual ? { usualRate: usual.rate ?? 0 } : {}) } }
-    : { key: `${F}.saved${usual ? 'Usual' : ''}`, params: { net: flows.net, rate: flows.rate ?? 0, ...(usual ? { usualRate: usual.rate ?? 0 } : {}) } }]
-  if (!usual) return parts
+export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null): Finding | null {
+  if (!usual) return null
   const diff = round2(flows.perMonth.expense - usual.expense)
   const each = flows.months > 1 ? 'PerMonth' : ''
-  if (Math.round(diff) === 0) parts.push({ key: `${F}.expenseUsual`, params: {} })
-  else if (diff < 0) parts.push({ key: `${F}.expenseBelow${each}`, params: { amount: -diff } })
-  else if (grew && grew.delta !== null && Math.round(grew.delta) > 0) parts.push({ key: `${F}.expenseAbove${each}Top`, params: { amount: diff, category: grew.name, delta: grew.delta } })
-  else parts.push({ key: `${F}.expenseAbove${each}`, params: { amount: diff } })
-  return parts
+  if (Math.round(diff) === 0) return { key: `${F}.expenseUsual`, params: {} }
+  if (diff < 0) return { key: `${F}.expenseBelow${each}`, params: { amount: -diff } }
+  if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, category: grew.name, delta: grew.delta } }
+  return { key: `${F}.expenseAbove${each}`, params: { amount: diff } }
 }
 
 /** The chart's window around the period: 13 months for a month or a quarter, 24 for a year, the whole history for all time */
@@ -201,7 +196,7 @@ export interface CashflowPeriodView {
   members: ReturnType<typeof periodMembers>
   /** The chart's months, oldest first, ending at the period's end; a month with a rateless row has null totals */
   chart: MonthFlow[]
-  finding: FindingPart[]
+  finding: Finding | null
 }
 
 /** Everything the page shows for a period ending at `month` (the last closed one when it is not a month with flows); null — no flows */
@@ -228,7 +223,7 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
     last, end, months, all, calendarMonths, flows, usual, expenses, income: categoryUsual(s.income.months, months),
     members: periodMembers(rows, months),
     chart: trend(rows.filter(r => window.includes(r.month))),
-    finding: flows ? cashflowFinding(flows, usual, grew) : [],
+    finding: flows ? cashflowFinding(flows, usual, grew) : null,
   }
 }
 
@@ -249,7 +244,8 @@ export function unsplitTotals(s: FinanceSnapshot): { month: string; expense: num
     return v === null ? null : Math.max(0, round2(v))
   }
   const expense = left(s.spending.months, flow ? flow.expense - loans : null), income = left(s.income.months, flow?.income ?? null)
-  const open = (v: number | null) => v === null || v > 0.005
+  // the page shows whole amounts: less than half a unit is nothing left to split
+  const open = (v: number | null) => v === null || Math.round(v) > 0
   return open(expense) || open(income) ? { month, expense, income } : null
 }
 

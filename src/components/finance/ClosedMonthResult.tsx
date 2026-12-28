@@ -36,7 +36,7 @@ export default function ClosedMonthResult({ month, snapshot, yearHref }: { month
     {capital && <MonthRecapTable recap={monthRecap(snapshot, month)} fmt={fmt} fmtIn={fmtIn} />}
     <p className="result__links">
       {year && <Link to={year} className="link-accent">{t('data.close.yearResults')}</Link>}
-      <Link to={`/cashflow?m=${month}`} className="link-accent">{t('data.close.changeLink')}</Link>
+      <Link to={`/cashflow?m=${month}#capital-change`} className="link-accent">{t('data.close.changeLink')}</Link>
       {snapshot.trackFlows && <Link to={`/cashflow/categories?month=${month}`} className="link-accent">{t('pages.cashflow.spending.enter')}</Link>}
     </p>
   </section>

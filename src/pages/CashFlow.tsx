@@ -18,6 +18,7 @@ import { useDashboard } from '../lib/dashboardState'
 import { PHONE, useMedia } from '../lib/media'
 import { useHashFocus } from '../lib/pageFocus'
 import { useMoney } from '../lib/privacy'
+import { signed } from '../lib/pageHelpers'
 import { useCan } from '../lib/rights'
 import { useSnapshot } from '../lib/useFinanceData'
 import { spendingQuery } from '../modules/cashflow/spendingWrites'
@@ -70,14 +71,20 @@ export function CashFlow() {
 
   if (snapshotQuery.isLoading) return <PageSkeleton />
   if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
-  // "What changed our net worth" for a period; a month picked in its history becomes the page's period and the bridge comes into view
-  const bridgeInView = () => document.getElementById('cc-title')?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  const capital = (cv: CapitalChangeView) => (
-    <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones, cv.months)}>
-      <CapitalHistory history={cv.history} period={cv.months} band={state.kind === 'month' || state.kind === 'quarter'}
-        onPick={m => { setState({ kind: 'month', month: m === cv.last ? null : m, category: null }); bridgeInView() }}
-        fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
-    </CapitalBridge>
+  // "What changed our net worth" for a period, closed under its total unless it is all the page has; a month picked in its
+  // history becomes the page's period and the block's start comes into view
+  const bridgeInView = () => document.getElementById('capital-change')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const capital = (cv: CapitalChangeView, initiallyOpen = false) => (
+    <Disclosure title={t('capitalChange.title')} anchor="capital-change" focusable initiallyOpen={initiallyOpen}
+      hint={'rows' in cv.change ? t('capitalChange.meta', { period: periodLabel(cv.months), change: signed(cv.change.end - cv.change.start, fmt) }) : undefined}>
+      <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones, cv.months)}>
+        <Disclosure variant="inline" title={t('capitalChange.history.compare')}>
+          <CapitalHistory history={cv.history} period={cv.months} band={state.kind === 'month' || state.kind === 'quarter'}
+            onPick={m => { setState({ kind: 'month', month: m === cv.last ? null : m, category: null }); bridgeInView() }}
+            fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
+        </Disclosure>
+      </CapitalBridge>
+    </Disclosure>
   )
 
   // with no flows to show: the period over the closed months and what changed net worth by balances
@@ -91,7 +98,7 @@ export function CashFlow() {
             <PeriodControl kind={state.kind} end={cv.end} months={cv.months} all={cv.all} last={cv.last}
               onKind={kind => setState({ kind, category: null })} onMonth={m => setState({ month: m === cv.last ? null : m })} />
           </section>
-          {capital(cv)}
+          <DisclosureGroup>{capital(cv, true)}</DisclosureGroup>
         </>}
       </div>
     )
@@ -143,7 +150,7 @@ export function CashFlow() {
         <BandChart months={view.chart} period={view.months} selected={view.end} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} compact={compact} />
       </section>
 
-      <IncomeFlowCard periodName={name} end={view.end} fmt={fmt} compact={compact} splitTo={canEdit ? m => `/cashflow/categories?month=${m}` : null}
+      <IncomeFlowCard periodName={name} fmt={fmt} compact={compact} splitTo={canEdit ? m => `/cashflow/categories?month=${m}` : null}
         flows={{ source: incomeFlow(view, snapshot.flowExtras, categorised, 'source'), person: incomeFlow(view, snapshot.flowExtras, categorised, 'person') }}
         onOpenCategory={id => {
           // the category already open does not change the state, so the effect would not run: scroll now
@@ -159,9 +166,8 @@ export function CashFlow() {
           people={view.members} members={snapshot.members} splitTo={splitTo} fmt={fmt} />}
       </div>
 
-      {(() => { const cv = capitalChangeView(snapshot.capitalChange, state.kind, view.end); return cv && capital(cv) })()}
-
       <DisclosureGroup>
+        {(() => { const cv = capitalChangeView(snapshot.capitalChange, state.kind, view.end); return cv && capital(cv) })()}
         <Disclosure title={t('financialQuestions.forecast.question')} anchor="forecast"><ForecastPanel snapshot={snapshot} /></Disclosure>
       </DisclosureGroup>
     </div>

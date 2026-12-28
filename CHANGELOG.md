@@ -31,6 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings → Data explains the copy, the import of past months and the step-by-step setup in plain words.
 - Reminders: recipients appear once the Telegram bot is connected.
 - The Advisor page shows no exchange rate or currency switch, as it holds no amounts.
+- "What changed our net worth" on Income and expenses is a closed row with the change in its title. The chart opens by a link inside, and one sentence over it says what you saved, what prices and rates did and what the records do not explain. Before, it could say that markets and rates kept net worth up when they did not.
+- "Where the income went" says in one sentence what was saved, how much debt was paid off and what both make together.
+- "Split by category" is the one name for filing income and expenses under categories. Before, the screens said "break down", "allocate" and "split".
+- Goals: the list says "on time" or "not on time", and what the late goals lack a month is said once. The menu says how many goals are not on time, and the table "How the goals share" fits its card.
+- Goals, Categories and Income and expenses show whole amounts, and rows that would read 0 are left out of "What changed our net worth".
+- "Add standard categories" moves to the menu of the Categories list once a family has five categories of its own.
 - Every new account, property and loan needs an owner, also in the import of history. One recorded without an owner earlier keeps working and asks for it when edited.
 - The switches of periods and views look the same on every page.
 - Assets offers only the periods it can compare, and says what to do while there is one closed month. Before, the period buttons were there but could not be pressed.

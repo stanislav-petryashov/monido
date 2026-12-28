@@ -57,7 +57,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
               <span className="cf-row__value num">{money(r.value)}</span>
             </li>
           ))}
-          {(unallocated === null || unallocated > 0.005) && (
+          {(unallocated === null || Math.round(unallocated) > 0) && (
             <li className="cf-row cf-row--static cf-row--short">
               <span className="cf-row__name">{t('cashflowPage.expenses.unallocated')}{splitTo && <>{', '}<Link to={splitTo} className="link-accent">{t('cashflowPage.expenses.split')}</Link></>}</span>
               <span className="cf-row__bar cf-row__bar--unallocated" aria-hidden="true"><i style={{ width: `${share(unallocated)}%` }} /></span>

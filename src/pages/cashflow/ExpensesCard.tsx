@@ -70,7 +70,7 @@ export function ExpensesCard({ expenses, flows, months, since, accounts, splitTo
     <section className="card card--p cf-card" aria-labelledby="cf-expenses" onKeyDown={onKeyDown}>
       <div className="card-hd--row cf-card__head">
         <h2 className="card-hd" id="cf-expenses">{t('cashflowPage.expenses.title')}</h2>
-        {expenses.months.length > 0 && <span className="cf-meta">{expenses.usualMonths > 0
+        {expenses.months.length > 0 && <span className="cf-meta" title={expenses.usualMonths > 0 ? t('cashflowPage.expenses.usualHint') : undefined}>{expenses.usualMonths > 0
           ? t('cashflowPage.expenses.meta', { total: money(expenses.total), count: expenses.usualMonths })
           : money(expenses.total)}</span>}
       </div>
@@ -92,7 +92,7 @@ export function ExpensesCard({ expenses, flows, months, since, accounts, splitTo
           {GROUPS.filter(g => sum(g.kind) !== 0).map(g => (
             <li key={g.key}><span className="cf-legend__name"><i className={`cf-swatch cf-kind--${g.key}`} />{t(`cashflowPage.expenses.${g.key}`)}</span>{' '}<b className="num">{money(sum(g.kind))}</b>{' '}<span className="cf-legend__share">{known && fmtPct(share(sum(g.kind)))}</span></li>
           ))}
-          {(unallocated === null || unallocated > 0.005) && <li><span className="cf-legend__name"><i className="cf-swatch cf-kind--unallocated" />{t('cashflowPage.expenses.unallocated')}</span>{' '}<b className="num">{money(unallocated)}</b>{' '}<span className="cf-legend__share">{known && fmtPct(share(unallocated))}</span></li>}
+          {(unallocated === null || Math.round(unallocated) > 0) && <li><span className="cf-legend__name"><i className="cf-swatch cf-kind--unallocated" />{t('cashflowPage.expenses.unallocated')}</span>{' '}<b className="num">{money(unallocated)}</b>{' '}<span className="cf-legend__share">{known && fmtPct(share(unallocated))}</span></li>}
         </ul>
         <div className="cf-list">
           {GROUPS.map(g => {
@@ -117,7 +117,7 @@ export function ExpensesCard({ expenses, flows, months, since, accounts, splitTo
               </Fragment>
             )
           })}
-          {(unallocated === null || unallocated > 0.005) && (
+          {(unallocated === null || Math.round(unallocated) > 0) && (
             <div className="cf-row cf-row--static">
               <span className="cf-row__name">{t('cashflowPage.expenses.unallocated')}</span>
               <span className="cf-row__bar cf-row__bar--unallocated" aria-hidden="true"><i style={{ width: `${share(unallocated)}%` }} /></span>

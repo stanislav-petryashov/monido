@@ -43,7 +43,7 @@ describe('where the money went', () => {
     expect(row).toHaveTextContent('Not split$1,1443 accountsSplit')
     expect(within(row as HTMLElement).getByRole('link', { name: 'Split' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
     expect(screen.queryByText(/Mandatory spending/)).toBeNull()
-    expect(screen.getByText('$10,509; usual is the median of 6 months before the period')).toBeInTheDocument()
+    expect(screen.getByText('$10,509; usual: as in the 6 months before')).toBeInTheDocument()
   })
 
   it('categories + not split = the month expenses in the legend', () => {
@@ -72,14 +72,14 @@ describe('where the money went', () => {
 })
 
 describe('a category opened', () => {
-  it('Travel in the quarter: July 2026 the largest month, Bluefinch the source in September, a link to change its split', () => {
+  it('Travel in the quarter: July 2026 the largest month, Bluefinch the source in September, a link to change its categories', () => {
     renderPage('?p=quarter')
     const travel = expenses().getByRole('button', { name: /^Travel/ })
     fireEvent.click(travel)
     expect(travel).toHaveAttribute('aria-expanded', 'true')
     expect(window.location.search).toBe('?p=quarter&category=11')
     const detail = document.querySelector<HTMLElement>('.cf-detail')!
-    expect(detail).toHaveTextContent('Travel: $4,600 for July–September 2026 ($1,533 a month). Usually $430: the median of 6 months before the period. The largest month is July 2026, $3,820.')
+    expect(detail).toHaveTextContent('Travel: $4,600 for July–September 2026 ($1,533 a month). Usually $430 (over the 6 months before). The largest month is July 2026, $3,820.')
     expect(within(detail).getByText('Where it came from in September')).toBeInTheDocument()
     expect(within(detail).getByText('Bluefinch High-Yield Savings')).toBeInTheDocument()
     // the loan payments come from other sources (the statement cards): they are listed too and add up to the category
@@ -89,7 +89,7 @@ describe('a category opened', () => {
       'Harborline card (Ryan), other source$2,570', 'Brisaluna card (Annika), other source$495',
     ])
     fireEvent.click(expenses().getByRole('button', { name: /^Travel/ }))
-    expect(within(detail).getByRole('link', { name: 'Change the split of September' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
+    expect(within(detail).getByRole('link', { name: 'Change the categories of September' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
     expect([...detail.querySelectorAll('.cfband__net--now')]).toHaveLength(3)
   })
 

@@ -29,7 +29,7 @@ const DEPOSITED: IncomeFlow = {
 
 function render(props: Partial<Parameters<typeof IncomeFlowCard>[0]> = {}) {
   const onOpenCategory = vi.fn()
-  renderWithSnapshot(<IncomeFlowCard flows={YEAR} periodName="October 2025–September 2026" end="2026-09" fmt={fmt} compact={false}
+  renderWithSnapshot(<IncomeFlowCard flows={YEAR} periodName="October 2025–September 2026" fmt={fmt} compact={false}
     splitTo={m => `/cashflow/categories?month=${m}`} onOpenCategory={onOpenCategory} {...props} />, snapshot)
   return { onOpenCategory, card: screen.getByRole('region', { name: 'Where the income went' }) }
 }
@@ -37,17 +37,14 @@ const group = (name: RegExp) => screen.getByRole('button', { name })
 const chart = () => document.querySelector('svg.cf-flow__svg')
 
 describe('IncomeFlowCard', () => {
-  it('the finding names what was saved and its three parts; "Why not" explains the difference', () => {
+  it('the finding names what was saved, the debt paid off and both together', () => {
     render()
-    expect(screen.getByText('Of $175,050 earned, you kept $41,945 (24%): $26,661 stayed on accounts, $11,084 paid down loans, $4,200 invested.')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Why not $30,861?' }))
-    expect(screen.getByText(/Income minus expenses is \$30,861\. Those expenses include \$11,084 of loan principal/)).toBeInTheDocument()
+    expect(screen.getByText('Saved $30,861 and paid off another $11,084 of loans. Kept $41,945 in all, that is 24% of income.')).toBeInTheDocument()
   })
 
-  it('money taken from accounts uses the "came in" finding; an overspent period says so and what was paid down', () => {
+  it('money moved in from accounts makes the picture\'s Kept larger: the finding says by how much', () => {
     render({ flows: same(DEPOSITED) })
-    expect(screen.getByText(/^Of the \$10,500 that came in, \$10,000 of it earned, you kept \$1,500/)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^Why not/ })).toBeNull()
+    expect(screen.getByText('Saved $1,000, that is 10% of income. “Kept” in the picture is $500 more: that money came from your accounts or investments and is still yours.')).toBeInTheDocument()
   })
 
   it('an overspent period says how much more was spent and what the loans still paid down', () => {
@@ -98,15 +95,6 @@ describe('IncomeFlowCard', () => {
     expect(document.activeElement).toBe(group(/^Mandatory/))
   })
 
-  it('with the "Why not" panel open, Escape closes only the panel', () => {
-    render()
-    fireEvent.click(group(/^Mandatory/))
-    fireEvent.click(screen.getByRole('button', { name: 'Why not $30,861?' }))
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Why not $30,861?' }), { key: 'Escape' })
-    expect(screen.queryByText(/^Income minus expenses is/)).toBeNull()
-    expect(group(/^Mandatory/)).toHaveAttribute('aria-expanded', 'true')
-  })
-
   it('By person switches the left side and keeps the right', () => {
     render()
     const right = () => [...chart()!.querySelectorAll('.cf-flow__node[data-level="1"]')].map(n => n.getAttribute('data-key'))
@@ -154,7 +142,7 @@ describe('IncomeFlowCard', () => {
   it('lines above a month name it with the way to fix its split; a viewer gets the text only', () => {
     render({ flows: same({ problem: 'linesExceed', month: '2026-03' }) })
     expect(screen.getByText(/^For March 2026 the categories add up to more/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Fix the split of March 2026' })).toHaveAttribute('href', '/cashflow/categories?month=2026-03')
+    expect(screen.getByRole('link', { name: 'Fix the categories of March 2026' })).toHaveAttribute('href', '/cashflow/categories?month=2026-03')
     expect(chart()).toBeNull()
   })
 
@@ -204,16 +192,6 @@ describe('IncomeFlowCard review fixes', () => {
     expect(clipped()).toEqual([])
   })
 
-  it('Not split by category offers the way to split the period’s last month; a viewer gets none', () => {
-    render({ end: '2026-09' })
-    expect(screen.getByRole('link', { name: 'Split by category' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
-  })
-
-  it('a viewer gets no Split by category', () => {
-    render({ end: '2026-09', splitTo: null })
-    expect(screen.queryByRole('link', { name: 'Split by category' })).toBeNull()
-  })
-
   it('negative income says so instead of drawing', () => {
     render({ flows: same({ problem: 'negativeIncome' }) })
     expect(screen.getByText('Some income in this period is negative, so the picture is not drawn.')).toBeInTheDocument()
@@ -255,9 +233,9 @@ describe('IncomeFlowCard tooltip and stale group', () => {
     const outer = vi.fn()
     const onOpenCategory = vi.fn()
     const { rerender } = renderWithSnapshot(
-      <div onKeyDown={outer}><IncomeFlowCard flows={YEAR} periodName="p" end="2026-09" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>, snapshot)
+      <div onKeyDown={outer}><IncomeFlowCard flows={YEAR} periodName="p" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>, snapshot)
     fireEvent.click(group(/^Mandatory/))
-    rerender(<div onKeyDown={outer}><IncomeFlowCard flows={same(OVERSPENT)} periodName="p" end="2026-09" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>)
+    rerender(<div onKeyDown={outer}><IncomeFlowCard flows={same(OVERSPENT)} periodName="p" fmt={fmt} compact={false} splitTo={null} onOpenCategory={onOpenCategory} /></div>)
     fireEvent.keyDown(chart()!.querySelector('[data-key="interest"]')!, { key: 'Escape' })
     expect(outer).toHaveBeenCalledTimes(1)
   })

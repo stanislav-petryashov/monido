@@ -80,7 +80,7 @@ it('announces allocation-only saves without draft timestamps or financial detail
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => jsonResponse(String(input).startsWith('/api/spending') ? records : state)))
   renderScreen()
   fireEvent.click(await screen.findByRole('button', { name: 'By category: Sentinel Bank' }))
-  const input = within(screen.getByRole('group', { name: 'Breakdown by category: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
+  const input = within(screen.getByRole('group', { name: 'Categories: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
   input.focus()
   fireEvent.change(input, { target: { value: '30' } })
   const status = document.querySelector('[role=status][aria-live=polite]')!
@@ -260,7 +260,7 @@ it('keeps Saving while draft settles and allocation work remains in flight', asy
   fireEvent.blur(balance)
   await waitFor(() => expect(draftWrites).toBe(1))
   fireEvent.click(screen.getByRole('button', { name: 'By category: Sentinel Bank' }))
-  const input = within(screen.getByRole('group', { name: 'Breakdown by category: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
+  const input = within(screen.getByRole('group', { name: 'Categories: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
   input.focus()
   fireEvent.change(input, { target: { value: '30' } })
   fireEvent.blur(input)

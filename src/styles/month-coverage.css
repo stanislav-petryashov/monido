@@ -12,7 +12,6 @@
 .month-ledger__body .admin-table-wrap { border-radius: 0; }
 .month-ledger__notice { padding: var(--sp-15) 0; line-height: 1.6; }
 .month-ledger__notice a { display: inline-flex; align-items: center; min-height: 44px; }
-.month-ledger__help { max-width: none; line-height: 1.6; margin-block: 0 var(--sp-2); }
 
 
 /* Astra: one compact year selector, one month grid, one account table. */

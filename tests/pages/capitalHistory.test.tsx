@@ -34,22 +34,20 @@ const show = (o: { all?: (MonthChange | MonthChangeGap)[]; compact?: boolean; ba
 describe('CapitalHistory', () => {
   it('labels both lines and the difference at the end', () => {
     show()
-    expect(screen.getByText('You added +$1,277,000')).toBeInTheDocument()
+    expect(screen.getByText('You saved yourselves +$1,277,000')).toBeInTheDocument()
     expect(screen.getByText('Net worth +$1,146,000')).toBeInTheDocument()
-    // the explanation is a second line under the amount: one long line ran past the card's edge
-    expect(screen.getByText('Difference −$131,000')).toBeInTheDocument()
-    expect(screen.getByText('markets, rates and unexplained')).toBeInTheDocument()
+    expect(screen.getByText('Prices, rates and unexplained −$131,000')).toBeInTheDocument()
   })
 
   it('says the takeaway and marks the largest difference', () => {
     show()
-    expect(screen.getByText(/Markets and rates kept it above what you added until February 2026/)).toBeInTheDocument()
+    expect(screen.getByText('Over 1 year you saved $1,277,000. On top of that, exchange rates took away $90,000 in all. The records do not explain another −$41,000.')).toBeInTheDocument()
     expect(screen.getByText('largest difference: +$257,000, January 2026')).toBeInTheDocument()
   })
 
   it('names each month button from its figures and picks it', () => {
     const onPick = show()
-    const october = screen.getByRole('button', { name: /^October 2025: net worth \+\$925,000, you added \+\$718,000, difference \+\$207,000/ })
+    const october = screen.getByRole('button', { name: /^October 2025\. Net worth: \+\$925,000\. You saved yourselves: \+\$718,000\. Prices, rates and unexplained: \+\$207,000/ })
     fireEvent.click(october)
     expect(onPick).toHaveBeenCalledWith('2025-10')
   })
@@ -91,7 +89,7 @@ describe('CapitalHistory', () => {
     all[11] = { ...last, form: 'balances', rows: { accounts: last.end - last.start, debtPaid: 0, fx: 0, property: 0 } }
     show({ all })
     expect(screen.getByText('Net worth +$1,146,000')).toBeInTheDocument()
-    expect(screen.queryByText(/^You added \+/)).toBeNull()
+    expect(screen.queryByText(/^You saved yourselves \+/)).toBeNull()
   })
 
   it('a month browsed on a phone gives way when it leaves the window', () => {
@@ -127,7 +125,7 @@ describe('CapitalHistory', () => {
     const onPick = show({ compact: true })
     expect(document.querySelector('.ch-month')!.textContent).toContain('March 2026')
     fireEvent.click(screen.getByRole('button', { name: 'Previous month' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Show February 2026 in the bridge' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Show February 2026 above' }))
     expect(onPick).toHaveBeenCalledWith('2026-02')
   })
 })

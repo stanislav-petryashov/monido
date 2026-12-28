@@ -37,15 +37,15 @@ describe('the finding under the title', () => {
     expect(screen.queryByText(/Income and expenses recorded for/)).toBeNull()
   })
 
-  it('September: saved, the rate against usual and the expenses against the usual month', () => {
+  it('September: the expenses against the usual month', () => {
     const { container } = renderWithSnapshot(<CashflowFinding />, snapshot)
-    expect(container.textContent).toBe('September 2026: saved $3,584, 25.4% of income (usually 19.3%). Expenses are $819 below a usual month.')
+    expect(container.textContent).toBe('Expenses are $819 below the usual.')
   })
 
   it('the quarter: per month, most of all travel', () => {
     window.history.replaceState({}, '', '/cashflow?p=quarter')
     const { container } = renderWithSnapshot(<CashflowFinding />, snapshot)
-    expect(container.textContent).toBe('July–September 2026: saved $6,422, 15.3% of income (usually 20.3%). Expenses are $720 a month above a usual month, most of all Travel +$1,103.')
+    expect(container.textContent).toBe('Expenses are $720 a month above the usual, most of all Travel +$1,103.')
   })
 })
 
@@ -56,7 +56,7 @@ describe('the KPIs and the period', () => {
       'Came in$14,093usually $13,966, +$126',
       'Went out$10,509usually $11,328, −$819',
       'Saved$3,584usually $2,701, +$882',
-      'Savings rate25.4%usually 19.3%, median of 6 months before September',
+      'Savings rate25.4%usually 19.3% (over 6 months before September)',
     ])
   })
 
@@ -157,14 +157,14 @@ describe('the primary "Split <amount> <month>"', () => {
     renderWithSnapshot(<SplitAction />, unknown)
     expect(screen.queryByRole('link')).toBeNull()
     const { container } = renderWithSnapshot(<CategoriesLead />, unknown)
-    expect(container.textContent).toBe("Split each account's income and expenses by category. September 2026: a line has no exchange rate, so what is left to split cannot be counted.")
+    expect(container.textContent).toBe('September 2026: a line has no exchange rate, so what is left to split cannot be counted.')
   })
 
   it('tracking off: the notice, then the period and what changed net worth', () => {
     renderWithSnapshot(<CashFlow />, { ...snapshot, trackFlows: false })
     expect(screen.getByText('Income and expenses tracking is off')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Period' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'What changed our net worth' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What changed our net worth' })).toBeInTheDocument()
   })
 })
 
@@ -177,7 +177,7 @@ describe('where the income went', () => {
     renderWithSnapshot(<CashFlow />, snapshot)
     const card = screen.getByRole('region', { name: 'Where the income went' })
     expect(card.previousElementSibling).toHaveAccessibleName('Income and expenses')
-    expect(within(card).getByText(/^Of \$175,050 earned, you kept \$41,945 \(24%\)/)).toBeInTheDocument()
+    expect(within(card).getByText(/^Saved \$30,861 and paid off another \$11,084/)).toBeInTheDocument()
     fireEvent.click(within(card).getByRole('button', { name: /^Optional/ }))
     fireEvent.click(within(within(card).getByRole('list', { name: 'Optional' })).getAllByRole('button', { name: 'Open history' })[1]!)
     expect(window.location.search).toBe('?p=year&category=11')

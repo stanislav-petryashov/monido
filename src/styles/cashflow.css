@@ -173,7 +173,6 @@ button.cc-row:hover { background: var(--primary-8); }
 .ch__mark { stroke: var(--text-3); stroke-width: 1; }
 .ch__note, .ch__end { fill: var(--text-1); font-size: var(--fs-sm); }
 .ch__end--muted { fill: var(--text-2); }
-.ch__endSub { fill: var(--text-3); font-size: var(--fs-meta); }
 .ch__hit { fill: transparent; cursor: pointer; }
 .ch__hit:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .ch-tip { position: absolute; top: var(--sp-1); min-width: 15rem; padding: var(--sp-15); border-radius: var(--r-control); background: var(--tooltip-bg); color: var(--tooltip-text); box-shadow: var(--shadow-md); font-size: var(--fs-sm); pointer-events: none; transform: translateX(-50%); }
@@ -201,9 +200,6 @@ button.cc-row:hover { background: var(--primary-8); }
 /* "Where the income went": a hand-drawn flow. Saved and its parts teal (--chart-2), the spending groups the kinds' ink greys,
    the income neutral, what is not split hatched; violet only on the open group and its ribbons (the selected rule) */
 .cf-flow__finding { margin: 0 0 var(--sp-15); color: var(--text-1); font-size: var(--fs-md); }
-.cf-flow__why { position: relative; }
-.cf-flow__why-btn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.cf-flow__why .explain__panel { left: 0; }
 .cf-flow__controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1); margin-bottom: var(--sp-15); }
 .cf-flow__plot { position: relative; }
 .cf-flow__svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -242,4 +238,3 @@ button.cc-row:hover { background: var(--primary-8); }
   .cf-flow__row { grid-template-columns: minmax(0, 1fr) auto 3.5rem; }
   .cf-flow__history { justify-self: start; text-align: left; }
 }
-.cf-flow__split { margin-top: var(--sp-1); }

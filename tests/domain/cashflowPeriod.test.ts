@@ -158,10 +158,8 @@ describe('a one-time category is not usual', () => {
 
 describe('cashflowFinding', () => {
   const sep = periodFlows(rows, SEP)!
-  it('September: saved 3 584 — 25,4%, usual 19,3%; expenses 819 below the usual month', () => {
-    const [saved, expenses] = cashflowFinding(sep, usualMonth(rows, '2026-09'), null)
-    expect(saved.key).toBe('cashflowPage.finding.savedUsual')
-    expect(saved.params.net).toBe(3583.57)
+  it('September: expenses 819 below the usual month', () => {
+    const expenses = cashflowFinding(sep, usualMonth(rows, '2026-09'), null)!
     expect(expenses.key).toBe('cashflowPage.finding.expenseBelow')
     expect(expenses.params.amount).toBeCloseTo(819, 2)
   })
@@ -169,14 +167,13 @@ describe('cashflowFinding', () => {
   it('the quarter: expenses above the usual month per month, most of all travel +1 103', () => {
     const q = periodFlows(rows, Q3)!
     const grew = categoryUsual(snapshot.spending.months, Q3).rows.reduce((a, b) => ((b.delta ?? 0) > (a.delta ?? 0) ? b : a))
-    const [, expenses] = cashflowFinding(q, usualMonth(rows, '2026-07'), grew)
+    const expenses = cashflowFinding(q, usualMonth(rows, '2026-07'), grew)!
     expect(expenses.key).toBe('cashflowPage.finding.expenseAbovePerMonthTop')
     expect(expenses.params).toMatchObject({ category: 'Travel', delta: 1103.33 })
   })
 
-  it('overspent July; all time has only the first sentence', () => {
-    expect(cashflowFinding(periodFlows(rows, ['2026-07'])!, usualMonth(rows, '2026-07'), null)[0]).toMatchObject({ key: 'cashflowPage.finding.overspentUsual', params: { net: 527.87 } })
-    expect(cashflowFinding(periodFlows(rows, months)!, null, null).map(p => p.key)).toEqual(['cashflowPage.finding.saved'])
+  it('all time has no usual month to compare with', () => {
+    expect(cashflowFinding(periodFlows(rows, months)!, null, null)).toBeNull()
   })
 })
 

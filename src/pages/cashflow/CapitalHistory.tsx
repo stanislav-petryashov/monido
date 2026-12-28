@@ -1,11 +1,12 @@
 import { useId, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ChangePoint, Story, changeHistory } from '../../domain/capitalStory'
+import type { ChangePoint, TakeawayPart, changeHistory } from '../../domain/capitalStory'
 import { monthEnd } from '../../domain/dates'
 import { round2 } from '../../domain/fx'
 import { fitAxisLabels } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
-import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort, fmtMonthName } from '../../lib/formatters'
+import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort, fmtMonthName, fmtSpan } from '../../lib/formatters'
+import { currentLanguage } from '../../i18n/client'
 import { niceTicks } from '../../lib/niceTicks'
 import { signed } from '../../lib/pageHelpers'
 import { COMPACT_LEFT, labelLane } from '../overview/chartFrame'
@@ -84,22 +85,26 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
   const difference = (p: ChangePoint) => (p.netWorth !== null && p.added !== null ? round2(p.netWorth - p.added) : null)
   const columnName = (p: ChangePoint) => p.netWorth === null
     ? t('capitalChange.history.columnGap', { month: fmtMonth(p.month) })
-    : t('capitalChange.history.column', { month: fmtMonth(p.month), netWorth: money(p.netWorth), added: money(addedSince(p)), difference: money(difference(p)) })
+    : t('capitalChange.history.figures', { month: fmtMonth(p.month), netWorth: money(p.netWorth), added: money(addedSince(p)), rest, difference: money(difference(p)) })
   const onKey = (month: string) => (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(month) } }
   const start = fmtDayNumeric(monthEnd(points[0].month))
-  const story = (s: Story) => t(s.key, Object.fromEntries(Object.entries(s.params).map(([key, v]) => [key, key === 'until' ? fmtMonth(String(v)) : v])))
+  const phrase = (p: TakeawayPart) => t(p.key, {
+    span: p.months && fmtSpan(p.months), amount: p.amount === undefined ? '' : p.key.endsWith('.unexplained') ? signed(p.amount, fmt) : fmt(p.amount),
+    what: p.what && new Intl.ListFormat(currentLanguage(), { type: 'conjunction' }).format(p.what.map(k => t(`capitalChange.takeaway.what.${k}`))),
+  })
+  // the distance between the lines: prices and rates, and what the records do not explain when there is any
+  const rest = t(points.some(p => Math.round(p.unexplained ?? 0) !== 0) ? 'capitalChange.history.marketsRest' : 'capitalChange.groups.markets')
 
   // the end labels, each at its line's height, pushed apart so they never overlap
-  const ends: { key: string; y: number; text: string; sub?: string; cls: string }[] = last ? [
+  const ends: { key: string; y: number; text: string; cls: string }[] = last ? [
     ...(both(last) ? [{ key: 'added', y: Y(last.added), text: t('capitalChange.history.addedEnd', { amount: money(addedSince(last)) }), cls: 'ch__end' }] : []),
     // a month the line leaves out is named: the end figure is then not the whole change
     { key: 'net', y: Y(last.netWorth), text: history.missing.length
       ? t('capitalChange.history.netEndWithout', { amount: signed(last.netWorth, fmt), months: history.missing.map(fmtMonthShort).join(', ') })
       : t('capitalChange.history.netEnd', { amount: signed(last.netWorth, fmt) }), cls: 'ch__end' },
-    ...(both(last) ? [{ key: 'diff', y: (Y(last.added) + Y(last.netWorth)) / 2, text: t('capitalChange.history.differenceEnd', { amount: signed(round2(last.netWorth - last.added), fmt) }), sub: t('capitalChange.history.differenceSub'), cls: 'ch__end ch__end--muted' }] : []),
+    ...(both(last) ? [{ key: 'diff', y: (Y(last.added) + Y(last.netWorth)) / 2, text: `${rest} ${signed(round2(last.netWorth - last.added), fmt)}`, cls: 'ch__end ch__end--muted' }] : []),
   ].sort((a, b) => a.y - b.y) : []
-  // the difference has a second line: the label after it keeps clear of both
-  for (let j = 1; j < ends.length; j++) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + (ends[j - 1].sub ? 36 : 18))
+  for (let j = 1; j < ends.length; j++) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + 18)
 
   const details = (month: string) => {
     const i = points.findIndex(p => p.month === month)
@@ -111,7 +116,7 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
       {p.netWorth === null ? <p>{t('capitalChange.history.columnGap', { month: fmtMonth(month) })}</p> : <dl>
         {p.added !== null && <><dt>{t('capitalChange.history.added')}</dt><dd className="num">{money(addedSince(p))}</dd></>}
         {p.added !== null && <><dt>{t('capitalChange.groups.markets')}</dt><dd className="num">{money(p.markets)}</dd></>}
-        {p.added !== null && <><dt>{t('capitalChange.rows.unexplained')}</dt><dd className="num">{money(p.unexplained)}</dd></>}
+        {p.added !== null && Math.round(p.unexplained ?? 0) !== 0 && <><dt>{t('capitalChange.rows.unexplained')}</dt><dd className="num">{money(p.unexplained)}</dd></>}
         <dt className="ch-tip__sum">{t('capitalChange.history.grew')}</dt><dd className="num ch-tip__sum">{money(p.netWorth)}</dd>
         <dt>{t('capitalChange.history.alone', { month: monthName })}</dt><dd className="num">{money(p.change)}</dd>
       </dl>}
@@ -124,11 +129,11 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
 
   return (
     <div className="ch-wrap">
-      <p className="ch-takeaway">{story(history.takeaway)}</p>
+      <p className="ch-takeaway">{history.takeaway.map(phrase).join(' ')}</p>
       {compact && last && both(last) && <ul className="ch-key">
         <li><i className="ch-key__line ch-key__line--net" />{t('capitalChange.history.netWorth')}<b className="num">{signed(last.netWorth, fmt)}</b></li>
         <li><i className="ch-key__line ch-key__line--added" />{t('capitalChange.history.added')}<b className="num">{money(addedSince(last))}</b></li>
-        <li><i className="ch-key__area" />{t('capitalChange.history.difference')}<b className="num">{signed(round2(last.netWorth - last.added), fmt)}</b></li>
+        <li><i className="ch-key__area" />{rest}<b className="num">{signed(round2(last.netWorth - last.added), fmt)}</b></li>
       </ul>}
       <div className="ch-frame">
         <svg ref={ref} className={compact ? 'ch ch--compact' : 'ch'} viewBox={`0 0 ${round1(W)} ${H}`} role="group"
@@ -149,8 +154,7 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
           <path className="ch__line ch__line--added" d={path(p => p.added)} />
           <path className="ch__line ch__line--net" d={path(p => p.netWorth)} />
           {k > 0 && drawn(points[k]) && <circle className="ch__dot" cx={round1(X(k))} cy={round1(Y(points[k].netWorth))} r={5} />}
-          {!compact && lastIndex > 0 && ends.map(e => <text key={e.key} className={e.cls} x={round1(X(lastIndex) + 14)} y={round1(e.y)} dominantBaseline="middle">
-            <tspan>{e.text}</tspan>{e.sub && <tspan className="ch__endSub" x={round1(X(lastIndex) + 14)} dy="16">{e.sub}</tspan>}</text>)}
+          {!compact && lastIndex > 0 && ends.map(e => <text key={e.key} className={e.cls} x={round1(X(lastIndex) + 14)} y={round1(e.y)} dominantBaseline="middle">{e.text}</text>)}
           {fitAxisLabels(points.flatMap((p, i) => (i % (compact ? 3 : 1) === 0 || i === n - 1
             ? [{ month: p.month, x: round1(X(i)), anchor: (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'), text: i === 0 || p.month.endsWith('-01') ? fmtDate(p.month) : fmtMonthShort(p.month) }]
             : []))).map(l => <text key={l.month} className={l.month === selected ? 'ch__x ch__x--now' : 'ch__x'} x={l.x} y={H - 6} textAnchor={l.anchor}>{l.text}</text>)}
@@ -172,7 +176,7 @@ export function CapitalHistory({ history, period, onPick, fmt, fmtCompact, compa
       </div>}
       <table className="sr-only" id={`${uid}-table`}>
         <caption>{t('capitalChange.history.since', { date: start })}</caption>
-        <thead><tr><th>{t('capitalChange.history.month')}</th><th>{t('capitalChange.history.netWorth')}</th><th>{t('capitalChange.history.added')}</th><th>{t('capitalChange.history.difference')}</th></tr></thead>
+        <thead><tr><th>{t('capitalChange.history.month')}</th><th>{t('capitalChange.history.netWorth')}</th><th>{t('capitalChange.history.added')}</th><th>{rest}</th></tr></thead>
         <tbody>{points.slice(1).map(p => <tr key={p.month}><td>{fmtMonth(p.month)}</td><td>{money(p.netWorth)}</td><td>{money(addedSince(p))}</td><td>{money(difference(p))}</td></tr>)}</tbody>
       </table>
     </div>
