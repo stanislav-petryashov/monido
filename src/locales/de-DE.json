@@ -863,7 +863,6 @@
       }
     },
     "assets": {
-      "fullList": "Vollständige Liste der Vermögenswerte",
       "finding": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}.",
       "findingGainOnly": "{{gainer}} hat am meisten zugelegt, {{gain}}; nichts ist gefallen.",
       "findingLossOnly": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}.",
@@ -871,7 +870,6 @@
       "findingFx": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "findingLossOnlyFx": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
       "periodLabel": "Zeitraum",
-      "firstMonth": "Die Änderung über einen Monat, 3 Monate und ein Jahr erscheint hier, sobald Sie einen zweiten Monat abschließen.",
       "period": {
         "month": "Monat",
         "quarter": "3 Monate",
@@ -897,8 +895,6 @@
         "member": "Nach Inhaber",
         "currency": "Nach Währung"
       },
-      "holdings_one": "{{count}} Position",
-      "holdings_other": "{{count}} Positionen",
       "liquid": "Sofort verfügbar <b>{{amount}}</b>, {{share}}: die Bankkonten. Depots brauchen Tage, Immobilien Monate.",
       "historyTitle_one": "Vermögenswerte über {{count}} Monat",
       "historyTitle_other": "Vermögenswerte über {{count}} Monate",
@@ -909,11 +905,8 @@
       "historyMore": "Detaillierter Verlauf: Prozente, einzelne Datenreihen, beliebige Daten",
       "holdingsTitle": "Konten und Immobilien",
       "cols": {
-        "holding": "Konto oder Immobilie, Inhaber",
-        "value": "Wert, Anteil",
         "change": "Änderung {{period}}"
       },
-      "shareOf": "{{share}} der Vermögenswerte",
       "fxOnly": "nur der Kurs von {{currency}}",
       "noChange": "keine Änderung",
       "opened": "neu im Zeitraum",

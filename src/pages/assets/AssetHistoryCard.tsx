@@ -35,7 +35,7 @@ function openHistory(e: MouseEvent<HTMLAnchorElement>) {
 
 /**
  * The assets over the months around the period (WindowChart reading `assets`): the period shaded with its change,
- * the months or the years at the foot, the window's largest month named; a link opens the full History.
+ * the months or the years at the foot, the window's largest month named; a link opens the full History. Nothing for a single month.
  */
 export function AssetHistoryCard({ snapshot, period, changes, overLabel, compact }: AssetHistoryCardProps) {
   const { t } = useTranslation()
@@ -46,7 +46,7 @@ export function AssetHistoryCard({ snapshot, period, changes, overLabel, compact
   const { points } = months
   const unavailable = assetHistoryView(snapshot).unavailableAssets
   const hasUnavailable = points.some((p, i) => unavailable.includes(monthOf(p.date)) || (i > 0 && monthsBetween(monthOf(points[i - 1].date), monthOf(p.date)) !== 1))
-  if (points.length === 0) return null
+  if (points.length < 2) return null
   const from = changes && period !== 'all' ? points.findIndex(p => monthOf(p.date) === changes.startMonth) : -1
   const first = monthOf(points[0].date)
   const lastPoint = points[points.length - 1]

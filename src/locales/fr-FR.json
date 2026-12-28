@@ -879,7 +879,6 @@
       }
     },
     "assets": {
-      "fullList": "Liste complète des actifs",
       "finding": "{{gainer}} a le plus progressé, {{gain}} ; {{loser}} a le plus perdu, {{loss}}.",
       "findingGainOnly": "{{gainer}} a le plus progressé, {{gain}} ; rien n’a baissé.",
       "findingLossOnly": "Rien n’a progressé ; {{loser}} a le plus perdu, {{loss}}.",
@@ -887,7 +886,6 @@
       "findingFx": "{{gainer}} a le plus progressé, {{gain}} ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
       "findingLossOnlyFx": "Rien n’a progressé ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
       "periodLabel": "Période",
-      "firstMonth": "La variation sur un mois, 3 mois et un an apparaîtra ici dès que vous aurez clôturé un deuxième mois.",
       "period": {
         "month": "Mois",
         "quarter": "3 mois",
@@ -913,9 +911,6 @@
         "member": "Par titulaire",
         "currency": "Par devise"
       },
-      "holdings_one": "{{count}} position",
-      "holdings_many": "{{count}} positions",
-      "holdings_other": "{{count}} positions",
       "liquid": "Disponible immédiatement <b>{{amount}}</b>, {{share}} : les comptes bancaires. Les comptes-titres demandent des jours, l’immobilier des mois.",
       "historyTitle_one": "Actifs sur {{count}} mois",
       "historyTitle_many": "Actifs sur {{count}} mois",
@@ -928,11 +923,8 @@
       "historyMore": "Historique détaillé : pourcentages, séries séparées, dates au choix",
       "holdingsTitle": "Comptes et biens",
       "cols": {
-        "holding": "Compte ou bien, titulaire",
-        "value": "Valeur, part",
         "change": "Variation {{period}}"
       },
-      "shareOf": "{{share}} des actifs",
       "fxOnly": "le taux {{currency}} seulement",
       "noChange": "aucune variation",
       "opened": "nouveau sur la période",

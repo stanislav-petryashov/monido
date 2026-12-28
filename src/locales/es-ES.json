@@ -879,7 +879,6 @@
       }
     },
     "assets": {
-      "fullList": "Lista completa de activos",
       "finding": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}.",
       "findingGainOnly": "{{gainer}} es lo que más sumó, {{gain}}; nada bajó.",
       "findingLossOnly": "Nada creció; {{loser}} es lo que más perdió, {{loss}}.",
@@ -887,7 +886,6 @@
       "findingFx": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}, solo por el tipo de cambio.",
       "findingLossOnlyFx": "Nada creció; {{loser}} es lo que más perdió, {{loss}}, solo por el tipo de cambio.",
       "periodLabel": "Periodo",
-      "firstMonth": "El cambio en un mes, en 3 meses y en un año aparecerá aquí cuando cierres un segundo mes.",
       "period": {
         "month": "Mes",
         "quarter": "3 meses",
@@ -913,9 +911,6 @@
         "member": "Por titular",
         "currency": "Por moneda"
       },
-      "holdings_one": "{{count}} posición",
-      "holdings_many": "{{count}} posiciones",
-      "holdings_other": "{{count}} posiciones",
       "liquid": "Disponible de inmediato <b>{{amount}}</b>, {{share}}: las cuentas bancarias. Las inversiones tardan días; los inmuebles, meses.",
       "historyTitle_one": "Activos en {{count}} mes",
       "historyTitle_many": "Activos en {{count}} meses",
@@ -928,11 +923,8 @@
       "historyMore": "Historial detallado: porcentajes, series separadas, cualquier fecha",
       "holdingsTitle": "Cuentas e inmuebles",
       "cols": {
-        "holding": "Cuenta o inmueble, titular",
-        "value": "Valor, peso",
         "change": "Cambio {{period}}"
       },
-      "shareOf": "{{share}} de los activos",
       "fxOnly": "solo el tipo de {{currency}}",
       "noChange": "sin cambios",
       "opened": "nueva en el periodo",

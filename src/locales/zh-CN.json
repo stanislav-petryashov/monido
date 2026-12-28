@@ -847,7 +847,6 @@
       }
     },
     "assets": {
-      "fullList": "完整资产列表",
       "finding": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}。",
       "findingGainOnly": "{{gainer}}增加最多，{{gain}}；没有下降的。",
       "findingLossOnly": "没有增长的；{{loser}}减少最多，{{loss}}。",
@@ -855,7 +854,6 @@
       "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
       "periodLabel": "期间",
-      "firstMonth": "结算第二个月后，这里会显示一个月、3 个月和一年的变化。",
       "period": {
         "month": "月",
         "quarter": "3 个月",
@@ -881,7 +879,6 @@
         "member": "按持有人",
         "currency": "按货币"
       },
-      "holdings_other": "{{count}}个资产项",
       "liquid": "可立即动用 <b>{{amount}}</b>，{{share}}：银行账户。证券需要几天，房产需要几个月。",
       "historyTitle_other": "{{count}}个月的资产",
       "historyTitleYears_other": "{{count}}年的资产",
@@ -890,11 +887,8 @@
       "historyMore": "详细历史：百分比、单独的系列、任意日期",
       "holdingsTitle": "账户和房产",
       "cols": {
-        "holding": "账户或房产，持有人",
-        "value": "价值，占比",
         "change": "{{period}}变化"
       },
-      "shareOf": "占资产的{{share}}",
       "fxOnly": "仅{{currency}}汇率",
       "noChange": "无变化",
       "opened": "本期间新增",

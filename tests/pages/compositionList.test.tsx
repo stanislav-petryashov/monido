@@ -13,12 +13,12 @@ const rows = () => [...card().querySelectorAll('.comp__row')]
 const amount = (row: Element) => Number(row.querySelector('.comp__val')!.firstChild!.textContent!.replace(/[^\d]/g, ''))
 
 describe('Composition', () => {
-  it('lists the types with their amount, share, change and count; the rows sum to the total', () => {
+  it('lists the types with their amount, share and change; the rows sum to the total', () => {
     renderPage(<Assets />, mockupMonth())
     expect(rows().map(r => r.querySelector('.comp__name')!.textContent)).toEqual(['Real estate', 'Brokerage accounts', 'Bank accounts'])
     expect(rows()[0]).toHaveTextContent('$913,094' + '79.8%')
-    expect(rows()[0].querySelector('.comp__meta')).toHaveTextContent('−$2,024 over the month, 2 holdings')
-    expect(rows()[1].querySelector('.comp__meta')).toHaveTextContent('+$2,030 over the month, 3 holdings')
+    expect(rows()[0].querySelector('.comp__meta')).toHaveTextContent('−$2,024 over the month')
+    expect(rows()[1].querySelector('.comp__meta')).toHaveTextContent('+$2,030 over the month')
     expect(rows()[1].querySelector<HTMLElement>('.comp__fill')!.style.width).toMatch(/^15\.06/)
     expect(rows().reduce((a, r) => a + amount(r), 0)).toBe(1144127)
   })
@@ -61,7 +61,6 @@ describe('Composition', () => {
     expect(within(card()).getAllByRole('button').map(b => b.textContent)).toEqual(['By type', 'By owner'])
     fireEvent.click(within(card()).getByRole('button', { name: 'By owner' }))
     expect(rows()).toHaveLength(2)
-    expect(card()).not.toHaveTextContent('0 holdings')
   })
 
   it('counts a holding closed in the period in its type\'s change: the rows add up to the headline change', () => {
@@ -80,18 +79,19 @@ describe('Composition', () => {
 
   it('says how much is available at once', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(card().querySelector('.comp__liquid')).toHaveTextContent('Available at once $58,723, 5.1%: the bank accounts.')
+    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^\$58,723 is available at once, in the bank accounts\. Brokerage money takes days to withdraw\. Real estate takes months to sell\.$/)
   })
 
   it('names no account type when what is available at once is not the bank accounts', () => {
     const base = mockupMonth()
     renderPage(<Assets />, { ...base, capital: { ...base.capital!, liquid: 40000 } })
-    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^Available at once \$40,000, 3\.5%\.$/)
+    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^\$40,000 is available at once\. /)
   })
 
-  it('without a period shows the amounts and counts, no change', () => {
+  it('without a period shows the amounts, no change', () => {
     renderPage(<Assets />, mockupMonth({ previousCapital: null }))
-    expect(rows()[0].querySelector('.comp__meta')).toHaveTextContent(/^2 holdings$/)
+    expect(rows()[0]).toHaveTextContent('$913,094')
+    expect(rows()[0].querySelector('.comp__meta')).toBeNull()
   })
 })
 

@@ -879,7 +879,6 @@
       }
     },
     "assets": {
-      "fullList": "Lista completa de ativos",
       "finding": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}.",
       "findingGainOnly": "{{gainer}} foi o que mais somou, {{gain}}; nada caiu.",
       "findingLossOnly": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}.",
@@ -887,7 +886,6 @@
       "findingFx": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "findingLossOnlyFx": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
       "periodLabel": "Período",
-      "firstMonth": "A variação em um mês, em 3 meses e em um ano aparece aqui quando você fechar o segundo mês.",
       "period": {
         "month": "Mês",
         "quarter": "3 meses",
@@ -913,9 +911,6 @@
         "member": "Por titular",
         "currency": "Por moeda"
       },
-      "holdings_one": "{{count}} item",
-      "holdings_many": "{{count}} itens",
-      "holdings_other": "{{count}} itens",
       "liquid": "Disponível de imediato <b>{{amount}}</b>, {{share}}: as contas bancárias. A corretora leva dias, os imóveis, meses.",
       "historyTitle_one": "Ativos em {{count}} mês",
       "historyTitle_many": "Ativos em {{count}} meses",
@@ -928,11 +923,8 @@
       "historyMore": "Histórico detalhado: percentuais, séries separadas, quaisquer datas",
       "holdingsTitle": "Contas e imóveis",
       "cols": {
-        "holding": "Conta ou imóvel, titular",
-        "value": "Valor, parte",
         "change": "Variação {{period}}"
       },
-      "shareOf": "{{share}} dos ativos",
       "fxOnly": "só o câmbio de {{currency}}",
       "noChange": "sem variação",
       "opened": "novo no período",

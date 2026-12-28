@@ -9,35 +9,28 @@ vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 beforeEach(() => { stubSnapshotFetch() })
 
 const list = () => screen.getByRole('region', { name: 'Accounts and property' })
-const groups = () => [...list().querySelectorAll<HTMLElement>('.holdings__group')]
 const row = (name: string) => within(list()).getByText(name).closest('li')!
 const dollars = (text: string) => Number(text.replace(/[^\d−-]/g, '').replace('−', '-'))
 
 describe('Holdings list', () => {
-  it('groups the holdings by type: real estate, brokerage, bank', () => {
+  it('lists the holdings by type — real estate, brokerage, bank — and largest first, with no group heads', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(groups().map(g => g.querySelector('h3')!.textContent)).toEqual(['Real estate 2', 'Brokerage accounts 3', 'Bank accounts 3'])
-    expect(groups()[0].querySelector('.holdings__head')).toHaveTextContent('$913,094 79.8%−$2,024')
-  })
-
-  it('gives each group the sum of its rows, value and change', () => {
-    renderPage(<Assets />, mockupMonth())
-    for (const g of groups()) {
-      const [value, change] = [...g.querySelectorAll('.holdings__head .holdings__n')].map(n => n.firstChild!.textContent!)
-      const rows = [...g.querySelectorAll('li')]
-      expect(rows.reduce((a, r) => a + dollars(r.querySelector('.holdings__val')!.firstChild!.textContent!), 0)).toBe(dollars(value))
-      expect(rows.reduce((a, r) => a + dollars(r.querySelector('.holdings__chg > span')!.textContent!), 0)).toBe(dollars(change))
-    }
+    const items = [...list().querySelectorAll('li')]
+    const types = items.map(i => i.querySelector('.holdings__meta')!.textContent!.split(new RegExp(` (?:${robin}|${noa})`))[0])
+    expect(types).toEqual([...Array(2).fill('Real estate'), ...Array(3).fill('Brokerage account'), ...Array(3).fill('Bank account')])
+    const values = items.map(i => dollars(i.querySelector('.holdings__val')!.firstChild!.textContent!))
+    expect(values.slice(5)).toEqual([...values.slice(5)].sort((x, y) => y - x))
+    expect(within(list()).queryAllByRole('heading', { level: 3 })).toHaveLength(0)
   })
 
   it('shows a foreign holding in its own currency, a rate-only move, no change and the % of the start', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`${noa} 299,500 EUR`)
+    expect(row('Apartment in Leipzig').querySelector('.holdings__meta')).toHaveTextContent(`Real estate ${noa} 299,500 EUR`)
     expect(row('Apartment in Leipzig').querySelector('.holdings__chg')).toHaveTextContent('−$2,024the EUR rate only')
-    expect(row('House on Maple Street').querySelector('.holdings__meta')).toHaveTextContent(new RegExp(`^${robin}$`))
+    expect(row('House on Maple Street').querySelector('.holdings__meta')).toHaveTextContent(new RegExp(`^Real estate ${robin}$`))
     expect(row('House on Maple Street').querySelector('.holdings__chg')).toHaveTextContent('$0no change')
     expect(row('Harborline Checking').querySelector('.holdings__chg')).toHaveTextContent('+$1,720+5.7%')
-    expect(row('House on Maple Street').querySelector('.holdings__val')).toHaveTextContent('$568,00049.6% of assets')
+    expect(row('House on Maple Street').querySelector('.holdings__val')).toHaveTextContent('$568,00049.6%')
   })
 
   it('names a holding opened or closed during the period', () => {
@@ -45,7 +38,6 @@ describe('Holdings list', () => {
     const gone = { name: 'Old savings', member: robin, class: 'bank' as const, currency: 'USD', value: 500, valueBase: 500 }
     renderPage(<Assets />, { ...base, accountLifecycle: [{ name: gone.name, member: gone.member, firstObservedMonth: '2031-05', lastObservedMonth: '2031-05', closedMonth: '2031-06' }], previousCapital: { ...base.previousCapital!, accounts: [...base.previousCapital!.accounts, gone] } })
     expect(row('Old savings').querySelector('.holdings__chg')).toHaveTextContent('−$500closed in the period')
-    expect(groups()[2].querySelector('h3')).toHaveTextContent('Bank accounts 3')
   })
 
   it('keeps a holding without a rate, its value and change unknown, out of the waterfall', () => {
@@ -57,13 +49,14 @@ describe('Holdings list', () => {
     expect(screen.queryByRole('img', { name: /The change of the assets/ })).toBeNull()
   })
 
-  it('leaves a holding without an owner with no initial and no empty meta line', () => {
+  it('leaves a holding without an owner with the colour of its type in place of the initial', () => {
     const base = mockupMonth()
     const nobody = <T extends { name: string; member: string }>(h: T) => (h.name === 'House on Maple Street' ? { ...h, member: '' } : h)
     renderPage(<Assets />, { ...base, capital: { ...base.capital!, realEstate: base.capital!.realEstate.map(nobody) }, previousCapital: { ...base.previousCapital!, realEstate: base.previousCapital!.realEstate.map(nobody) } })
     const house = row('House on Maple Street')
-    expect(house.querySelector('.holdings__noOwner')).toBeEmptyDOMElement()
-    expect(house.querySelector('.holdings__meta')).toBeNull()
+    expect(house.querySelector('.lane__avatar')).toBeNull()
+    expect(house.querySelector('.holdings__mark .asset-swatch')).not.toBeNull()
+    expect(house.querySelector('.holdings__meta')).toHaveTextContent(/^Real estate$/)
   })
 
   it('links each name to its record', () => {

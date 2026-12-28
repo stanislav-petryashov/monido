@@ -34,7 +34,7 @@ interface CompositionListProps {
 
 /**
  * What the assets are made of, by type, owner or currency: a row per group with its amount, its share as a long bar
- * and its change over the period; under them, how much is available at once. A dimension with one group is no choice.
+ * and its change over the period; under them, how much is available at once and how long the rest takes, for the types the family has. A dimension with one group is no choice.
  */
 export function CompositionList({ groups: all, total, totalKnown = true, by, onBy, fmt, members, liquid, overLabel, hidden = 0 }: CompositionListProps) {
   const { t } = useTranslation()
@@ -45,6 +45,7 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
   const share = (v: number) => (total ? (v / total) * 100 : 0)
   // the sentence names the bank accounts only while they are what is available at once
   const bankOnly = Math.round(liquid) === Math.round(groups.type.find(g => g.key === 'bank')?.valueBase ?? 0)
+  const slower = (['broker', 'real_estate'] as const).filter(type => groups.type.some(g => g.key === type)).map(type => t(type === 'broker' ? 'pages.assets.liquidBroker' : 'pages.assets.liquidEstate'))
   const nameOf = (key: string) => (shown === 'type' ? t(`pages.assets.type.${key}`) : shown === 'member' ? key || t('pages.netWorth.noMember') : key)
 
   return (
@@ -71,17 +72,15 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
               </span>
               <span className="comp__val num">{g.valueKnown ? fmt(g.valueBase) : '—'}<span className="comp__share">{g.valueKnown && totalKnown ? fmtPct(share(g.valueBase)) : '—'}</span></span>
               <span className="comp__bar" aria-hidden="true">{g.valueKnown && totalKnown && <i className={shown === 'member' ? 'comp__fill' : `comp__fill asset-tone--${tone}`} style={fill} />}</span>
-              <span className="comp__meta">
-                {overLabel !== null && <><span className="num">{g.changeKnown ? signed(g.change, fmt) : '—'}</span>{` ${overLabel}, `}</>}
-                {g.valueKnown ? t('pages.assets.holdings', { count: g.count }) : '—'}
-              </span>
+              {overLabel !== null && <span className="comp__meta"><span className="num">{g.changeKnown ? signed(g.change, fmt) : '—'}</span>{` ${overLabel}`}</span>}
             </li>
           )
         })}
       </ul>
       {hidden > 0 && <Notice as="p" tone="info">{t('pages.assets.compositionHidden', { count: hidden })}</Notice>}
       {totalKnown && <p className="comp__liquid">
-        <Trans i18nKey={bankOnly ? 'pages.assets.liquid' : 'pages.assets.liquidAny'} values={{ amount: fmt(liquid), share: fmtPct(share(liquid)) }} components={{ b: <b className="num" /> }} />
+        <Trans i18nKey={bankOnly ? 'pages.assets.liquid' : 'pages.assets.liquidAny'} values={{ amount: fmt(liquid) }} components={{ b: <b className="num" /> }} />
+        {slower.map(text => ` ${text}`)}
       </p>}
     </section>
   )

@@ -863,7 +863,6 @@
       }
     },
     "assets": {
-      "fullList": "Full asset list",
       "finding": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}.",
       "findingGainOnly": "{{gainer}} added the most, {{gain}}; nothing fell.",
       "findingLossOnly": "Nothing grew; {{loser}} lost the most, {{loss}}.",
@@ -871,7 +870,6 @@
       "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "periodLabel": "Period",
-      "firstMonth": "The change over a month, 3 months and a year appears here once you close a second month.",
       "period": {
         "month": "Month",
         "quarter": "3 months",
@@ -897,34 +895,37 @@
         "member": "By owner",
         "currency": "By currency"
       },
-      "holdings_one": "{{count}} holding",
-      "holdings_other": "{{count}} holdings",
-      "liquid": "Available at once <b>{{amount}}</b>, {{share}}: the bank accounts. Brokerage takes days, real estate months.",
+      "liquid": "<b>{{amount}}</b> is available at once, in the bank accounts.",
       "historyTitle_one": "Assets over {{count}} month",
       "historyTitle_other": "Assets over {{count}} months",
       "historyTitleYears_one": "Assets over {{count}} year",
       "historyTitleYears_other": "Assets over {{count}} years",
       "historySince": "since {{month}} {{year}}",
       "historyEvent": "{{month}}: {{change}}, the biggest month",
-      "historyMore": "Detailed history: percentages, separate series, any dates",
+      "historyMore": "Full history",
       "holdingsTitle": "Accounts and property",
       "cols": {
-        "holding": "Account or property, owner",
-        "value": "Value, share",
         "change": "Change {{period}}"
       },
-      "shareOf": "{{share}} of assets",
       "fxOnly": "the {{currency}} rate only",
       "noChange": "no change",
       "opened": "new in the period",
       "closed": "closed in the period",
-      "liquidAny": "Available at once <b>{{amount}}</b>, {{share}}.",
+      "liquidAny": "<b>{{amount}}</b> is available at once.",
       "noRate": "no exchange rate",
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
       "incompleteHistory": "Some capital history is unavailable.",
       "comparisonUnavailable": "comparison unavailable",
-      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below."
+      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below.",
+      "liquidBroker": "Brokerage money takes days to withdraw.",
+      "liquidEstate": "Real estate takes months to sell.",
+      "one": {
+        "real_estate": "Real estate",
+        "broker": "Brokerage account",
+        "bank": "Bank account",
+        "other": "Other"
+      }
     },
     "accounts": {
       "noRate": "without a rate: {{count}}"
