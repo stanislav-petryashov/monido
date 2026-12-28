@@ -118,7 +118,7 @@
     "income": {
       "title": "De onde veio",
       "active": "Ativa",
-      "passive": "passiva",
+      "passive": "Passiva",
       "coverage": "As categorias de receitas começam em {{start}}: {{count}} de {{of}} meses do período.",
       "oneOff": "Receitas pontuais de {{amount}} ({{names}}) não entram nas previsões.",
       "who": "Quem",

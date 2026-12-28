@@ -124,7 +124,7 @@ describe('where it came from', () => {
   it('active / passive, the sources, the unsplit income and the members adding up to the totals', () => {
     renderPage()
     const card = income()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550passive $1,543 (10.9%)')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $12,550Passive $1,543 (10.9%)')
     expect(card.getByText('Salary')).toBeInTheDocument()
     const rows = [...document.querySelectorAll('.cf-who tbody tr')].map(r => r.textContent)
     expect(rows).toEqual(['RRyan$7,240$6,100', 'AAnnika$6,853$4,409'])

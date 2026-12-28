@@ -159,7 +159,7 @@ describe('CashFlow income by source', () => {
   })
   it('without income lines in the month: active and passive, and the card says the income is not split', () => {
     renderPage(<CashFlow />, withIncome([month({ month: '2031-05' })]))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 (6.1%)')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320Passive $410 (6.1%)')
     expect(card().getByText('Income of the period is not split by category.')).toBeInTheDocument()
   })
 })
@@ -202,7 +202,7 @@ describe('module-dependent blocks', () => {
 
   it('CashFlow without health still shows passive income and no emergency fund', () => {
     renderPage(<CashFlow />, flowsSnapshot({ health: null }))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('passive $410')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Passive $410')
     expect(screen.queryByText(/Emergency fund/)).toBeNull()
   })
 

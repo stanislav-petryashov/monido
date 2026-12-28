@@ -262,7 +262,7 @@
 .close-old { margin-top: var(--sp-3); color: var(--text-2); font-size: var(--fs-sm); }
 .close-old ul { margin: var(--sp-1) 0 var(--sp-1) var(--sp-3); list-style: disc; }
 @media (max-width: 640px) {
-  .close-head__reopen { margin-left: 0; }
+  .close-head__reopen { margin-left: calc(-1px - var(--sp-2)); }
 }
 /* below 1200px the totals and the save state take a row of their own under the figure and the actions */
 @media (max-width: 1199px) {

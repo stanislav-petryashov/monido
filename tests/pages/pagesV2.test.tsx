@@ -32,7 +32,7 @@ describe('CashFlow v2', () => {
   it('splits income into active and passive in one bar', () => {
     renderPage(<CashFlow />, flowsSnapshot())
     expect(screen.getByRole('img', { name: 'Active and passive income' })).toBeInTheDocument()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320passive $410 (6.1%)')
+    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320Passive $410 (6.1%)')
   })
 
   it('keeps sums neutral: no verdict colours on the page', () => {

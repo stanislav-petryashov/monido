@@ -118,7 +118,7 @@
     "income": {
       "title": "De dónde vino",
       "active": "Activos",
-      "passive": "pasivos",
+      "passive": "Pasivos",
       "coverage": "Las categorías de ingresos empiezan en {{start}}: {{count}} de {{of}} meses del periodo.",
       "oneOff": "Los ingresos puntuales de {{amount}} ({{names}}) no se cuentan en las previsiones.",
       "who": "Quién",

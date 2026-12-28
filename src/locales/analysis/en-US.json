@@ -116,7 +116,7 @@
     "income": {
       "title": "Where it came from",
       "active": "Active",
-      "passive": "passive",
+      "passive": "Passive",
       "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period.",
       "oneOff": "One-off income {{amount}} ({{names}}) is not counted in forecasts.",
       "who": "Who",

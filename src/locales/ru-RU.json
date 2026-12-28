@@ -299,14 +299,14 @@
     "months_few": "{{value}} мес",
     "months_many": "{{value}} мес",
     "months_other": "{{value}} мес",
-    "monthsOfIncome_one": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_few": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_many": "{{value}} мес. <unit>дохода</unit>",
-    "monthsOfIncome_other": "{{value}} мес. <unit>дохода</unit>",
+    "monthsOfIncome_one": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_few": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_many": "{{value}} мес <unit>дохода</unit>",
+    "monthsOfIncome_other": "{{value}} мес <unit>дохода</unit>",
     "health": {
       "pct": "%",
       "months": " мес",
-      "monthsOfIncome": " мес. дохода"
+      "monthsOfIncome": " мес дохода"
     },
     "years_one": "{{value}} год",
     "years_few": "{{value}} года",

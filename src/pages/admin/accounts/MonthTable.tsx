@@ -5,11 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../../domain/dates'
 import { round2 } from '../../../domain/fx'
 import { fmtMoney, fmtMonth, fmtMonthYear } from '../../../lib/formatters'
-import { PHONE, useMedia } from '../../../lib/media'
 import { signed } from '../../../lib/pageHelpers'
 import { Notice } from '../../../components/ui/Notice'
 import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
-import { useWithCurrency } from '../../../lib/withCurrency'
 import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 /** One month of an account: its balance row and its flow row (null rowid — none) */
@@ -48,17 +46,14 @@ interface MonthTableProps {
  */
 export function MonthTable({ history, currency, closedThrough, hasFlows, balanceOnly, onCorrect, editor }: MonthTableProps) {
   const { t } = useTranslation()
-  const withCurrency = useWithCurrency()
   const several = useSeveralCurrencies()
   const { hidden } = usePrivacy()
   const titleId = useId()
   const tableId = useId()
   const [all, setAll] = useState(false)
   const shown = all ? history : history.slice(0, CAP)
-  // the currency is in the headers, when there is more than one
+  // the currency is beside the heading, when there is more than one
   const money = (v: number) => (hidden ? PRIVACY_MASK : fmtMoney(v))
-  const phone = useMedia(PHONE)
-  const inCurrency = (label: string) => (phone ? label : withCurrency(label, currency))
   const changeOf = (i: number): number | null => {
     const rec = history[i]; const prev = history[i + 1]
     if (!prev || rec.balanceRowid === null || prev.balanceRowid === null || prev.ym !== shiftMonth(rec.ym, -1)) return null
@@ -70,7 +65,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
         <h2 className="card-hd" id={titleId}>{t('data.accounts.history')}</h2>
         {history.length > 0 && <span className="acc-card__meta">{[
           history.length > 1 && (all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP })),
-          phone && several && t('pages.accounts.table.amountsIn', { currency }),
+          several && t('pages.accounts.table.amountsIn', { currency }),
         ].filter(Boolean).join(', ')}</span>}
       </div>
       {editor}
@@ -81,11 +76,11 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
             <thead>
               <tr>
                 <th>{t('data.field.month')}</th>
-                <th className="td-num">{inCurrency(t('data.field.balance'))}</th>
-                <th className="td-num">{inCurrency(t('pages.accounts.table.change'))}</th>
+                <th className="td-num">{t('data.field.balance')}</th>
+                <th className="td-num">{t('pages.accounts.table.change')}</th>
                 {hasFlows && <>
-                  <th className="td-num acc-months__flow">{inCurrency(t('pages.accounts.flows.income'))}</th>
-                  <th className="td-num acc-months__flow">{inCurrency(t('pages.accounts.flows.expense'))}</th>
+                  <th className="td-num acc-months__flow">{t('pages.accounts.flows.income')}</th>
+                  <th className="td-num acc-months__flow">{t('pages.accounts.flows.expense')}</th>
                 </>}
                 {onCorrect && <th className="td-actions"><span className="sr-only">{t('data.common.edit')}</span></th>}
               </tr>

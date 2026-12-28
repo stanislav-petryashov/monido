@@ -115,7 +115,7 @@
     "income": {
       "title": "Woher das Geld kam",
       "active": "Aktiv",
-      "passive": "passiv",
+      "passive": "Passiv",
       "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums.",
       "oneOff": "Einmalige Einnahmen {{amount}} ({{names}}) fließen nicht in Prognosen ein.",
       "who": "Wer",

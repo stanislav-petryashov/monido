@@ -118,7 +118,7 @@
     "income": {
       "title": "D’où vient l’argent",
       "active": "Actifs",
-      "passive": "passifs",
+      "passive": "Passifs",
       "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période.",
       "oneOff": "Les revenus exceptionnels de {{amount}} ({{names}}) ne sont pas comptés dans les prévisions.",
       "who": "Qui",

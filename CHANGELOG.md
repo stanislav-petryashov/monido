@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- With one closed month the pages no longer draw charts from a single point: Overview, "Assets", "Accounts" and "Income and expenses" say what there is and, where a chart will come, when it appears. Overview offers the history import there and shows the month's spending at once.
+- While everything is in one currency, the exchange rate, the currency switch and the currency codes are hidden; they return with the first record in another currency.
+- "Available money" no longer calls money free while it is under three months of expenses: it says how long the money lasts and how much three months take. It counts a month of expenses the way "Financial health" does, as the average of up to twelve closed months, so its month counts can differ from before.
+- "Where the income went" says in one sentence what you spent, saved and paid off, with one bar and each part's share of the income. "Where the money went" lists each kind once with its sum and share.
+- "Financial health" says in money what the savings rate and the emergency fund lack, writes its scale in words and has a visible "Ask Claude" button. No passive income yet reads "Not yet" instead of "Critical".
+- "To do" gives the number and the grade of a critical health indicator and names the goals that are not on time.
+- "Goals": a single goal says its lateness and shortfall once; the block on sharing the savings appears from two goals on.
+- "Loans" says each thing once: the list gives the balance, rate and last payment, and the loan's term shows the share repaid and left.
+- "Assets" lists accounts and property as one plain list with the type and share of each.
+- "Accounts" shows the search and the owner filter from six accounts on, leaves out changes it cannot know yet, and gives what came in and went out in the month until there is a year of history.
+- "Real estate" shows no zeros, chart or table for a property still valued at its purchase price.
+- "Categories": months without records before and after the history are only named, the years appear from the second one, and a fully split account offers "Edit".
+- "Close month", once every month is closed, leads to splitting the spending that is not split yet; undoing the close is a quiet action. On a phone its bar takes one row and the menu item is called "Month".
+- The change history says what was done and to what, and folds changes of one kind made within a minute into one row.
+- "Connect Claude" says its state once; the reminder fields show only while reminders are on; the time zone is a list of places with their offset.
+- The Advisor shows example questions at once, with round amounts in the family's currency.
+- Overview writes net worth, card titles and sums in the main text colour, its chart fills the card, and large figures on every page use evenly spaced digits.
+- Buttons that add a row inside an open form are neutral; "Save" is the violet one there.
+
+### Fixed
+
+- The highlighted row of the loan schedule and of the goals table lines up with the other rows.
+- The month in an account's month form follows the app's language, not the browser's.
+- The forecast's field labels no longer run into the currency, and its dates are written in your format.
+- The "Who / Came in / Went out" table fits its card, and the pencil in an account's monthly history is no longer cut off.
+- Progress bars stay visible on hovered and selected rows; long amounts in a goal's figures no longer overlap.
+- "Settings": the Language field matches the others, buttons on "Data" are round, and the import sample stands in columns.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added
