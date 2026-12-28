@@ -23,7 +23,7 @@ export interface Entry {
   text: string
   category: string
   amount: number
-  /** Settled without asking; null: the group's choice decides */
+  /** Settled without asking; an own transfer (OWN) can still be changed in its group; null: the group's choice decides */
   fixed: Choice | null
 }
 
@@ -92,21 +92,23 @@ export function planEntries(files: { operations: Operation[]; currency: string }
 
 /**
  * The operations left to a choice, by the bank's category; transfers, and every operation of a file without categories, by
- * payee, since only the person knows what a payment to someone was for.
+ * payee, since only the person knows what a payment to someone was for. Own transfers are groups apart, settled as such:
+ * two unrelated operations may look like a pair, and the person can say so.
  */
 export function groupEntries(entries: Entry[], ctx: GroupContext): Group[] {
   const groups = new Map<string, Group>()
   for (const e of entries) {
-    if (e.fixed !== null) continue
+    if (e.fixed !== null && e.fixed !== OWN) continue
+    const own = e.fixed === OWN
     const income = e.amount > 0
-    const cash = income && has(`${e.category} ${e.text}`, ctx.words.cash)
-    const byPayee = !cash && (e.category === '' || has(e.category, ctx.words.transfer))
+    const cash = !own && income && has(`${e.category} ${e.text}`, ctx.words.cash)
+    const byPayee = own || !cash && (e.category === '' || has(e.category, ctx.words.transfer))
     const name = byPayee ? e.text : e.category || e.text
-    const key = `${e.currency}|${income ? 'in' : 'out'}|${byPayee ? 'p' : 'c'}|${norm(name)}`
+    const key = `${e.currency}|${income ? 'in' : 'out'}|${byPayee ? 'p' : 'c'}|${norm(name)}${own ? '|own' : ''}`
     const group = groups.get(key)
     if (group) { group.entries.push(e); continue }
     const found = known(key, byPayee ? null : name, income, e.currency, ctx)
-    groups.set(key, { key, name, income, cash, currency: e.currency, rate: ctx.rates[e.currency] ?? 1, entries: [e], initial: found ?? (cash ? OWN : NONE), known: found !== null })
+    groups.set(key, { key, name, income, cash, currency: e.currency, rate: ctx.rates[e.currency] ?? 1, entries: [e], initial: found ?? (own || cash ? OWN : NONE), known: own || found !== null })
   }
   return [...groups.values()]
 }
@@ -115,7 +117,7 @@ export function groupEntries(entries: Entry[], ctx: GroupContext): Group[] {
 function known(key: string, category: string | null, income: boolean, currency: string, ctx: GroupContext): Choice | null {
   const link = ctx.links[key]
   if (typeof link === 'number' && ctx.categories.some(c => c.id === link && c.kind !== 'loan_payment')) return String(link)
-  if (link === OWN || (typeof link === 'string' && ctx.loans.some(l => l.currency === currency && loanChoice(l.name) === link))) return link
+  if (link === OWN || link === NONE || (typeof link === 'string' && ctx.loans.some(l => l.currency === currency && loanChoice(l.name) === link))) return link
   if (category === null) return null
   const open = ctx.categories.filter(c => c.kind !== 'loan_payment')
   // a bank's name may hold a comma itself ("Phone, internet"), so the list is searched as text
@@ -180,7 +182,7 @@ export function totalsOf(entries: Entry[], groups: Group[], choices: Choices, ca
   const months = new Set(open.map(o => o.month))
   const cells = new Map(open.map(o => [`${o.account}|${o.month}`, { active: 0, passive: 0, expense: 0, lines: new Map<number, number>() }]))
   for (const e of entries) {
-    const choice = e.fixed ?? byEntry.get(e) ?? NONE
+    const choice = byEntry.get(e) ?? e.fixed ?? NONE
     if (choice === OWN || !months.has(e.month)) continue
     if (choice.startsWith(LOAN)) {
       const name = choice.slice(LOAN.length)
@@ -257,7 +259,7 @@ export function monthsBetween(first: string, last: string): string[] {
 export function linksOf(groups: Group[], choices: Choices): StatementLinks {
   return Object.fromEntries(groups.flatMap(g => {
     const choice = choices[g.key]
-    if (choice === undefined || choice === NONE || g.name === '') return []
+    if (choice === undefined || g.name === '') return []
     return [[g.key, /^\d+$/.test(choice) ? Number(choice) : choice]]
   }))
 }

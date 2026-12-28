@@ -36,7 +36,9 @@ export async function linksStatement(db: Database, value: unknown): Promise<Prep
   const links = parseLinks(value)
   if (!links) throw new InputError('invalid_value', 400, { column: 'links' })
   if (Object.keys(links).length === 0) return []
-  const kept = Object.entries({ ...await readLinks(db), ...links }).slice(-MAX_LINKS)
+  // the new answers go last, so the limit drops the oldest ones
+  const older = Object.entries(await readLinks(db)).filter(([key]) => !(key in links))
+  const kept = [...older, ...Object.entries(links)].slice(-MAX_LINKS)
   // not journaled: the journal shows changes of the family's figures, and an answer changes none by itself
   return [db.prepare('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').bind(KEY, JSON.stringify(Object.fromEntries(kept)))]
 }

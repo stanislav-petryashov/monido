@@ -55,6 +55,17 @@ describe('groupEntries', () => {
     expect(groupsOf(paid, { links: { [key]: OWN } })[0].initial).toBe(OWN)
   })
 
+  it('an own transfer is settled and can still be called something else; "without a category" is remembered too', () => {
+    const entries = planEntries([card([op('2031-06-03', -500, 'Landlord', 'Rent')]), card([op('2031-06-04', 500, 'Employer', 'Salary')])], [])
+    const groups = groupEntries(entries, context())
+    expect(groups.map(g => [g.name, g.initial, g.known])).toEqual([['Landlord', OWN, true], ['Employer', OWN, true]])
+    const choices = { [groups[0].key]: NONE, [groups[1].key]: '3' }
+    const { flows } = totalsOf(entries, groups, choices, categories, [{ account: 0, month: '2031-06' }, { account: 1, month: '2031-06' }])
+    expect(flows.map(f => [f.active, f.expense])).toEqual([[0, 500], [500, 0]])
+    const again = groupEntries(entries, context({ links: linksOf(groups, choices) }))
+    expect(again.map(g => g.initial)).toEqual([NONE, '3'])
+  })
+
   it('cash paid in is the family’s own money until said otherwise', () => {
     expect(groupsOf([op('2031-06-02', 70, 'ATM', 'Cash deposit')])[0]).toMatchObject({ cash: true, initial: OWN, known: false })
   })

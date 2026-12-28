@@ -1,4 +1,4 @@
-import { useRef, type ChangeEvent } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from '../../components/ui/Link'
 import { Notice } from '../../components/ui/Notice'
@@ -32,11 +32,14 @@ export function StatementsFiles({ files, members, recorded, months, endsAt, hasL
   const { t } = useTranslation()
   const words = useStatementWords()
   const familyCurrency = useFamilyCurrency()
+  /** Choices of files still being read: the step waits for them */
+  const [reading, setReading] = useState(0)
   const nextId = useRef(files.reduce((max, f) => Math.max(max, f.file.id), 0) + 1)
 
   async function pick(e: ChangeEvent<HTMLInputElement>) {
     const picked = [...e.target.files ?? []]
     e.target.value = ''
+    setReading(n => n + 1)
     const added = await Promise.all(picked.map(async (file): Promise<AccountFile> => {
       const table = readStatementTable(await statementText(file))
       return {
@@ -44,6 +47,7 @@ export function StatementsFiles({ files, members, recorded, months, endsAt, hasL
         account: -1, name: '', member: members.length === 1 ? members[0] : '', class: 'bank', closing: '',
       }
     }))
+    setReading(n => n - 1)
     // a file with nothing but income does not say what its amounts are; another one of the same bank does
     onFiles(all => [...all, ...added.map(f => {
       const like = f.columns && !columnsReady(f.columns) && [...all, ...added].find(x => x.columns && columnsReady(x.columns) && x.table?.header.join('|') === f.table?.header.join('|'))
@@ -76,7 +80,7 @@ export function StatementsFiles({ files, members, recorded, months, endsAt, hasL
         : <Notice tone="warning">{endsAt ? t('data.statements.mustReach', { month: fmtMonth(endsAt) }) : t('data.statements.noMonths')}</Notice>)}
       <div className="form-actions statements__foot">
         <button type="button" className="btn btn--ghost" onClick={onBack}>{t('common.cancel')}</button>
-        {files.length > 0 && <button type="button" className="btn btn--primary" disabled={!allComplete || !reaches} onClick={onNext}>{t('data.statements.next')}</button>}
+        {files.length > 0 && <button type="button" className="btn btn--primary" disabled={reading > 0 || !allComplete || !reaches} onClick={onNext}>{t('data.statements.next')}</button>}
       </div>
     </>
   )

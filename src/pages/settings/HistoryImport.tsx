@@ -179,8 +179,8 @@ export function HistoryImport() {
 
         {result?.sheet && (
           <div className="form-actions form-actions--start">
-            <button type="button" className="btn btn--ghost" disabled={busy || result.problems.length > 0 || result.decimal === 'ambiguous'} onClick={() => void check()}>{t('data.history.check')}</button>
-            <button type="button" className="btn btn--primary" disabled={busy || !ready} onClick={() => void run()}>{t('data.history.import')}</button>
+            <button type="button" className="btn btn--ghost" disabled={busy || removing || result.problems.length > 0 || result.decimal === 'ambiguous'} onClick={() => void check()}>{t('data.history.check')}</button>
+            <button type="button" className="btn btn--primary" disabled={busy || removing || !ready} onClick={() => void run()}>{t('data.history.import')}</button>
           </div>
         )}
       </div>

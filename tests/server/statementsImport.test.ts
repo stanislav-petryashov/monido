@@ -64,6 +64,16 @@ describe('past months from statements', () => {
     expect((await getStatementContext(db, NOW)).links).toEqual({})
   })
 
+  it('past the limit the oldest answers go, never the new ones', async () => {
+    const stored = Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`k${i}`, 1]))
+    db.sqlite.prepare("INSERT INTO app_settings (key, value) VALUES ('statement_links', ?)").run(JSON.stringify(stored))
+    await importHistory(db, { ...body, links: { k0: 2, fresh: 3 } }, actor, NOW)
+    const { links } = await getStatementContext(db, NOW)
+    expect(Object.keys(links)).toHaveLength(5000)
+    expect(links).toMatchObject({ k0: 2, fresh: 3 })
+    expect(links).not.toHaveProperty('k1')
+  })
+
   it('gives the next statements the answers, the loans’ schedules and the balances to count from', async () => {
     db.sqlite.exec('DELETE FROM loan_payments')
     await importHistory(db, body, actor, NOW)

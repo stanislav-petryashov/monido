@@ -72,7 +72,7 @@ export function StatementsCategories({ groups: all, entries: read, months, categ
   const answered = groups.filter(g => g.key in settled)
   const bySize = (a: Group, b: Group) => sumOf(b.entries) * b.rate - sumOf(a.entries) * a.rate
   const rest = groups.filter(g => !(g.key in settled) && !open.includes(g)).sort(bySize)
-  const own = entries.filter(e => e.fixed === OWN).length
+  const own = groups.filter(g => choiceOf(g, choices) === OWN && !g.cash).reduce((n, g) => n + g.entries.length, 0)
   const paid = entries.filter(e => e.fixed !== null && e.fixed !== OWN).length
 
   return (
