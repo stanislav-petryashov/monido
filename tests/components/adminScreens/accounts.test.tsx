@@ -174,7 +174,7 @@ describe('Accounts screen', () => {
     await accountMenu('Close account')
     const dialog = await screen.findByRole('dialog')
     expect(dialog).toHaveTextContent('mark “Brisaluna Bank” as closed')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Open the wizard' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Open Close month' }))
     await waitFor(() => expect(window.location.pathname).toBe('/close'))
   })
 

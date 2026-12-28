@@ -34,9 +34,6 @@
     "notices": "Avisos: {{value}}",
     "overMonth": "en el mes",
     "overYear": "en el año",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "¿Descartar los cambios sin guardar?",
       "text": "Los cambios sin guardar pueden perderse si sales.",

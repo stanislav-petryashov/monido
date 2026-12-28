@@ -34,9 +34,6 @@
     "notices": "Avisos: {{value}}",
     "overMonth": "no mês",
     "overYear": "no ano",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Descartar as alterações não salvas?",
       "text": "As alterações não salvas podem se perder quando você sair.",

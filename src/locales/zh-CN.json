@@ -34,9 +34,6 @@
     "notices": "提示：{{value}}",
     "overMonth": "本月",
     "overYear": "本年",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "放弃未保存的更改？",
       "text": "离开时未保存的更改可能会丢失。",

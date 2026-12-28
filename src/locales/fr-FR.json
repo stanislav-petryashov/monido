@@ -34,9 +34,6 @@
     "notices": "Avis : {{value}}",
     "overMonth": "sur le mois",
     "overYear": "sur l’année",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Abandonner les modifications non enregistrées ?",
       "text": "Les modifications non enregistrées peuvent être perdues si vous quittez la page.",

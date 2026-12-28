@@ -34,9 +34,6 @@
     "notices": "Hinweise: {{value}}",
     "overMonth": "im Monat",
     "overYear": "im Jahr",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Ungespeicherte Änderungen verwerfen?",
       "text": "Ungespeicherte Änderungen gehen beim Verlassen womöglich verloren.",

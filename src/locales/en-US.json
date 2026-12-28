@@ -35,9 +35,6 @@
     "notices": "Notices: {{value}}",
     "overMonth": "over the month",
     "overYear": "over the year",
-    "unit": {
-      "percent": "%"
-    },
     "unsaved": {
       "title": "Discard unsaved changes?",
       "text": "Unsaved changes may be lost when you leave.",

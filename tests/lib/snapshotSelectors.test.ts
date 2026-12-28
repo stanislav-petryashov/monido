@@ -293,7 +293,7 @@ describe('warningText', () => {
   it('lists the open months with their accounts and says when there are more', () => {
     const params = { months: ['2031-05', '2031-06'], '2031-05': ['A', 'C'], '2031-06': ['C'] }
     expect(warningText({ code: 'open_month_rows', params: { ...params, more: 0 } }))
-      .toBe('Rows of a month that is not closed are not counted: May 2031: A, C; June 2031: C. Close the month in the month-close wizard')
+      .toBe('Rows of a month that is not closed are not counted: May 2031: A, C; June 2031: C. Close the month in Close month')
     expect(warningText({ code: 'open_month_rows', params: { ...params, more: 2 } })).toContain('June 2031: C and others.')
   })
 
