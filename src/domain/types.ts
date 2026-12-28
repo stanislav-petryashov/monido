@@ -316,6 +316,8 @@ export interface FinanceSnapshot {
   familyCurrency: string
   /** Codes of the project's currencies, sorted */
   currencies: string[]
+  /** More than one currency is in play: in the family's records, or its own or the shown currency differs from theirs. False: no rate, switch or currency code is worth showing */
+  severalCurrencies: boolean
   /** Family member names in the order they were added: the stable order that gives each person a tag colour */
   members: string[]
   /** openMonths — finished months waiting to be closed in the wizard, oldest first */

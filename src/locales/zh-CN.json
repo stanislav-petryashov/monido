@@ -159,7 +159,6 @@
     "dataFor": "<lead>数据：</lead><month/>",
     "dataForOpen": "{{month}}的数据。<close>{{open}}尚未结算</close>",
     "dataForOpenRange": "{{month}}的数据。<close>{{open}}尚未结算</close>",
-    "ratesLoading": "汇率…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "待办",
     "openMonthSub": "{{month}}",
@@ -192,7 +191,6 @@
       "unknown": "区间未确定。阈值：{{thresholds}}"
     },
     "compare": {
-      "closedMonth": "基于{{month}}的支出",
       "typical": "基于 3 个月的平均支出",
       "typicalShort": "按 3 个月平均"
     }
@@ -786,9 +784,7 @@
       "firstAccounts": "添加账户，查看你的净资产",
       "firstAccountsCta": "添加账户",
       "importOld": "有旧的电子表格？<import>导入它</import>",
-      "importHint": "在电子表格中记录过月末余额？<import>导入历史</import>，无需手动结算每个过去的月份。",
       "family": {
-        "title": "目标和财务健康",
         "goals": "家庭目标",
         "amount": "{{current}} / {{target}}",
         "short": "要按期完成所有目标，每月还差{{amount}}。"
@@ -1027,8 +1023,7 @@
       "noConversion": "没有可用于换算房产价值的汇率"
     },
     "goals": {
-      "title": "目标",
-      "todoLate_other": "{{count}}个目标无法按期完成"
+      "title": "目标"
     },
     "health": {
       "route": "财务健康",
@@ -1046,7 +1041,6 @@
       "noData": "数据不足，无法评估",
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
-      "todoMetric": "{{name}}需改进",
       "now": "现在",
       "independence": "被动收入独立性",
       "short": "健康",
@@ -1079,7 +1073,6 @@
       }
     },
     "claude_prompts": {
-      "show": "显示给 Claude 的问题：{{title}}",
       "hint": "给 Claude 的问题",
       "dialog": {
         "title": "给 Claude 的问题：{{title}}",

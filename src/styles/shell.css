@@ -273,6 +273,8 @@ html { scroll-padding-top: var(--sp-2); }
 .title-row__subtitle { order: 4; flex-basis: 100%; margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
 /* min-height is a button's: the cluster sits on the title's line, also when it is only the eye */
 .title-row__end { order: 2; display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-1); flex-wrap: wrap; min-height: 40px; }
+/* the currency switch draws nothing while the family has one currency */
+.title-row__end:empty { display: none; }
 .title-row__end .page-action-slot { margin: 0; }
 /* margin-left: auto keeps the tools on the right also when they wrap to a line of their own */
 .title-row__tools { order: 3; margin-left: auto; display: flex; align-items: center; gap: var(--sp-1); }

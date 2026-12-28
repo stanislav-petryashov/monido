@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { Link } from '../../components/ui/Link'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { isMonthChange } from '../../domain/capitalChange'
 import { shiftMonth } from '../../domain/dates'
@@ -9,8 +10,9 @@ import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
 import { signed } from '../../lib/pageHelpers'
 import { usePrivacy } from '../../lib/privacy'
+import { useCan } from '../../lib/rights'
 import '../../styles/household-review.css'
-import { fmtMonthName } from '../../lib/formatters'
+import { capitalize, fmtMonthName } from '../../lib/formatters'
 
 const views = ['capital', 'spending'] as const
 const key = (name: string) => `pages.overview.household.${name}`
@@ -19,11 +21,14 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const { hidden } = usePrivacy()
+  const canEdit = useCan('edit')
   const [selected, setSelected] = useState<typeof views[number]>('capital')
   const [expanded, setExpanded] = useState(false)
   const changes = snapshot.capitalChange
-  const change = changes.at(-1)
-  const month = change?.month ?? snapshot.asOf.closedMonth
+  const latest = changes.at(-1)
+  const month = latest?.month ?? snapshot.asOf.closedMonth
+  // the first month has nothing before it to compare with
+  const change = latest && (isMonthChange(latest) || latest.reason !== 'no_previous') ? latest : undefined
   if (!month) return null
 
   const prevMonth = shiftMonth(month, -1)
@@ -36,6 +41,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const rows: { id: string; name: string; amount: number }[] = []
   let total: number | null = null
   let previous: number | null = null
+  /** What no category explains yet: said last, outside the bars' scale */
+  let rest = 0
   let note: string | undefined
   if (capital && change) {
     if (isMonthChange(change)) {
@@ -45,7 +52,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
         if (amount) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount })
       }
     } else {
-      note = t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) })
+      note = capitalize(t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) }))
     }
   } else {
     total = flow?.expense ?? null
@@ -57,8 +64,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       for (const c of categories?.categories ?? []) {
         if (c.amountBase) rows.push({ id: String(c.categoryId), name: c.kind === 'loan_payment' ? t('modules.cashflow.spending.loanPayments') : c.name, amount: c.amountBase })
       }
-      const rest = categories?.unallocatedBase ?? flow.expense
-      if (rest) rows.push({ id: 'unallocated', name: t('cashflowPage.expenses.unallocated'), amount: rest })
+      rest = categories?.unallocatedBase ?? flow.expense
     }
   }
   rows.sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
@@ -80,15 +86,20 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
         <strong className="household-review__total num">{total === null ? '—' : amountText(total)}</strong>
         {previous !== null && <p className="household-review__previous note"><span>{monthTitle(t, prevMonth)}</span>{amountText(previous)}</p>}
       </div>
-      {note ? <p className="note">{note}</p> : rows.length > 0 && <div>
+      {note ? <p className="note">{note}</p> : (rows.length > 0 || rest !== 0) && <div>
         <h3>{t(key(capital ? 'drivers' : 'categories'))}</h3>
         <ul className="household-review__rows">{visible.map(row => <li key={row.id}>
           <div className="household-review__row"><span>{row.name}</span><b className="num">{amountText(row.amount)}</b></div>
           {!hidden && <div aria-hidden="true" className={`household-review__track${capital ? ' household-review__track--signed' : ''}`}>
             <i className={row.amount < 0 ? 'is-negative' : undefined} style={{ width: `${Math.abs(row.amount) / max * (capital ? 50 : 100)}%` }} />
           </div>}
-        </li>)}</ul>
-        {!capital && rows.length > 4 && <button type="button" className="btn btn--quiet" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        </li>)}
+          {rest !== 0 && <li className="household-review__row household-review__rest">
+            <span>{canEdit ? <Trans i18nKey="pages.overview.household.split" components={{ split: <Link to={`/cashflow/categories?month=${month}`} className="link-accent" /> }} /> : t('cashflowPage.expenses.unallocated')}</span>
+            <b className="num">{fmt(rest)}</b>
+          </li>}
+        </ul>
+        {!capital && rows.length > 4 && <button type="button" className="btn btn--quiet btn--flush" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
           {t(key(expanded ? 'less' : 'all'), { total: rows.length })}
         </button>}
       </div>}

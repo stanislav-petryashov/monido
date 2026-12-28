@@ -11,7 +11,6 @@ import { emptySnapshot, makeSnapshot } from '../helpers/snapshot'
 import { renderWithSnapshot } from '../helpers/render'
 import { ru, withLanguage } from '../helpers/i18n'
 import { monthTitle } from '../../src/i18n/dates'
-import { VIEW_STORAGE_KEY } from '../../src/lib/currencyState'
 
 type Props = Partial<ComponentProps<typeof TitleRow>>
 
@@ -129,18 +128,13 @@ describe('TitleRow', () => {
     expect(subtitle()?.textContent).toBe('Data for October 2031')
   })
 
-  it('shows no rate placeholder while a dollar snapshot loads, and one for another currency', () => {
-    // nothing in the cache: the snapshot is loading (fetch never answers)
-    const { unmount } = renderRow()
-    expect(subtitle()?.textContent ?? '').toBe('')
+  it('names the rate only while a second currency takes part in the figures', () => {
+    const rouble = { baseCurrency: 'RUB', familyCurrency: 'RUB', rates: { perUsd: 80, date: '2031-06-30' } } as Partial<FinanceSnapshot>
+    const { unmount } = renderRow(makeSnapshot(rouble))
+    expect(subtitle()).toHaveTextContent('1 USD = 80 RUB')
     unmount()
-    sessionStorage.setItem(VIEW_STORAGE_KEY, 'RUB')
-    try {
-      renderRow()
-      expect(subtitle()).toHaveTextContent('Rate…')
-    } finally {
-      sessionStorage.removeItem(VIEW_STORAGE_KEY)
-    }
+    renderRow(makeSnapshot({ ...rouble, severalCurrencies: false }))
+    expect(subtitle()).not.toHaveTextContent('1 USD = 80 RUB')
   })
 })
 

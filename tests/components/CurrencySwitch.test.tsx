@@ -9,9 +9,9 @@ import { makeSnapshot } from '../helpers/snapshot'
 import { renderWithClient, snapshotClient } from '../helpers/render'
 import { snapshotQueryKey } from '../../src/lib/useFinanceData'
 
-function renderSwitch(currencies: string[], view: string | null = null, family = 'USD') {
+function renderSwitch(currencies: string[], view: string | null = null, family = 'USD', severalCurrencies = true) {
   const setView = vi.fn()
-  const snapshot = makeSnapshot({ currencies, familyCurrency: family, baseCurrency: view ?? family })
+  const snapshot = makeSnapshot({ currencies, severalCurrencies, familyCurrency: family, baseCurrency: view ?? family })
   const client = snapshotClient()
   client.setQueryData(snapshotQueryKey(view), snapshot)
   renderWithClient(
@@ -30,6 +30,11 @@ describe('CurrencySwitch', () => {
     expect(pills.map(b => b.textContent)).toEqual(['USD', 'GBP'])
     fireEvent.click(screen.getByRole('button', { name: 'GBP' }))
     expect(setView).toHaveBeenCalledWith('GBP')
+  })
+
+  it('is absent while everything is in one currency, however many the settings list', () => {
+    renderSwitch(['EUR', 'USD'], null, 'USD', false)
+    expect(screen.queryByRole('group', { name: 'Currency' })).toBeNull()
   })
 
   it('a click does not reorder the pills and the pressed pill keeps focus', async () => {

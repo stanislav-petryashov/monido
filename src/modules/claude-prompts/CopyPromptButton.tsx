@@ -10,13 +10,14 @@ import { PromptPreviewDialog } from './PromptPreviewDialog'
 
 interface CopyPromptButtonProps {
   metric: MetricKey
-  /** With a label — a primary button (the Advisor's Ask page); without — the ✨ icon */
+  /** With a label: a primary button (the Advisor's Ask page); without: a white "Ask Claude" */
   label?: string
 }
 
 /** Opens the Claude question about a metric — to look at and copy. */
 export function CopyPromptButton({ metric, label }: CopyPromptButtonProps) {
   const { t } = useTranslation()
+  const text = label ?? t('modules.claude_prompts.ask')
   const build = useMetricPrompt(metric)
   const { hidden } = usePrivacy()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -52,15 +53,15 @@ export function CopyPromptButton({ metric, label }: CopyPromptButtonProps) {
       <button
         ref={triggerRef}
         type="button"
-        className={label ? 'btn btn--primary insight__ask' : 'copy-prompt'}
-        aria-label={label ? `${label}: ${title}` : t('modules.claude_prompts.show', { title })}
+        className={label ? 'btn btn--primary insight__ask' : 'btn btn--ghost'}
+        aria-label={`${text}: ${title}`}
         aria-haspopup="dialog"
         title={t('modules.claude_prompts.hint')}
         disabled={!build}
         onClick={open}
       >
-        <IconSparkles size={label ? 16 : 18} stroke={1.75} aria-hidden />
-        {label}
+        <IconSparkles size={16} stroke={1.75} aria-hidden />
+        {text}
       </button>
       {preview && <PromptPreviewDialog title={title} blocks={preview.blocks} gated={hidden && !preview.revealed} sessionId={preview.sessionId} onReveal={reveal} onClose={close} />}
     </>

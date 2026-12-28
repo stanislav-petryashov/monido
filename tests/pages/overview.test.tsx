@@ -61,7 +61,7 @@ describe('Overview in privacy mode', () => {
     hide()
     renderPage(<Overview />, withGoals())
     expect(screen.getByRole('img', { name: 'New roof: 25%' })).toBeInTheDocument()
-    expect(screen.getByText('••• of •••')).toBeInTheDocument()
+    expect(screen.getByText('••• of •••, by May 2033')).toBeInTheDocument()
   })
 })
 
@@ -92,7 +92,9 @@ describe('Overview setup notices', () => {
 
 describe('Overview', () => {
   it('shares owner and period with the ledger while goals keep their family scope', () => {
-    const snapshot = withGoals()
+    const base = withGoals()
+    const accounts = base.capital!.accounts
+    const snapshot = { ...base, balanceHistory: ['2026-08', '2026-09'].map(month => ({ month, accounts, realEstate: [], loans: [] })) }
     renderPage(<Overview />, snapshot)
     const owner = snapshot.members[0]
     const filter = screen.getByRole('group', { name: 'Whose accounts' })
@@ -127,6 +129,35 @@ describe('Overview', () => {
     setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: true, manage: false } } })
     renderPage(<Overview />, emptySnapshot())
     expect(await screen.findByRole('link', { name: 'Import it' })).toHaveAttribute('href', '/settings/data')
+  })
+
+  describe('with one closed month', () => {
+    const one = (openMonths: string[] = []) => { const s = makeSnapshot(); return makeSnapshot({ history: s.history.slice(-1), asOf: { ...s.asOf, openMonths } }) }
+    const edit = (mode: 'password' | 'demo' = 'password', right = true) => setAuth({ mode, authenticated: true, me: { name: 'Noa', rights: { edit: right, manage: false } } })
+
+    it('says when the chart appears and offers the import, without periods to choose', () => {
+      edit()
+      renderPage(<Overview />, one())
+      expect(screen.getByText('The chart appears after July')).toBeInTheDocument()
+      expect(screen.getByText('A line needs two closed months. July can be closed from August 1.')).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Import your history' })).toHaveAttribute('href', '/settings/data')
+      expect(screen.queryByRole('group', { name: 'Chart period' })).toBeNull()
+      expect(screen.queryByRole('button', { name: '3 months' })).toBeNull()
+      expect(screen.queryByRole('columnheader', { name: /^Over/ })).toBeNull()
+    })
+
+    it('says that the next month can be closed once it is over', () => {
+      edit()
+      renderPage(<Overview />, one(['2031-07']))
+      expect(screen.getByText('A line needs two closed months. July can be closed now.')).toBeInTheDocument()
+    })
+
+    it.each([['password', false], ['demo', true]] as const)('offers no import in %s with the right to edit %s', (mode, right) => {
+      edit(mode, right)
+      renderPage(<Overview />, one())
+      expect(screen.getByText('The chart appears after July')).toBeInTheDocument()
+      expect(screen.queryByRole('link', { name: 'Import your history' })).toBeNull()
+    })
   })
 
   it('no history import hint on a long history or in the demo', () => {
@@ -219,7 +250,7 @@ describe('Goals card', () => {
     renderPage(<Overview />, withGoals({}, [goalItem('roof', 'New roof', 10000, 2500, '2033-05-31'), goalItem('trip', 'Sea trip', 4000, 3000, '2032-01-31')]))
     expect(screen.getByRole('img', { name: 'New roof: 25%' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Sea trip: 75%' })).toBeInTheDocument()
-    expect(screen.getByText('$2,500 of $10,000')).toBeInTheDocument()
+    expect(screen.getByText('$2,500 of $10,000, by May 2033')).toBeInTheDocument()
   })
 
   it('says how much a month the late goals lack, as the Goals page does, and nothing while every goal is on time', () => {
@@ -227,10 +258,10 @@ describe('Goals card', () => {
     const goal = goalItem('roof', 'New roof', 10000, 2500, '2033-05-31')
     const plan = (status: 'at_risk' | 'on_track') => withGoals({ goals: { ...base.goals, items: [goal], plan: { ...base.goals.plan, surplusBase: -900, allocations: [{ ...base.goals.plan.allocations[0]!, status, requiredMonthlyBase: 500, allocBase: 150 }] } } })
     const { unmount } = renderPage(<Overview />, plan('at_risk'))
-    expect(screen.getByText('To meet every goal in time you need $350 more a month.')).toBeInTheDocument()
+    expect(screen.getByText('To make it in time you need $350 more a month.')).toBeInTheDocument()
     unmount()
     renderPage(<Overview />, plan('on_track'))
-    expect(screen.queryByText(/^To meet every goal/)).toBeNull()
+    expect(screen.queryByText(/more a month/)).toBeNull()
   })
 
   it('shows at most three goals and no chip while the savings cover the goals', () => {
@@ -238,7 +269,7 @@ describe('Goals card', () => {
     const items = ['a', 'b', 'c', 'd'].map(id => goalItem(id, `Goal ${id}`, 1000, 500, '2033-05-31'))
     renderPage(<Overview />, withGoals({ goals: { ...base.goals, items, plan: { ...base.goals.plan, surplusBase: 10 } } }, items))
     expect(screen.getAllByRole('img', { name: /^Goal [a-d]: 50%$/ })).toHaveLength(3)
-    expect(screen.queryByText(/^To meet every goal/)).toBeNull()
+    expect(screen.queryByText(/more a month/)).toBeNull()
   })
 })
 
@@ -257,7 +288,7 @@ describe('what was put aside and the savings', () => {
     expect(facts()[0]).toBe('Put aside in September$200+$900 over 12 months')
     expect(facts()[1]).toMatch(/^Savings\$[\d,]+accounts, cash and investments$/)
     fireEvent.click(screen.getByRole('button', { name: new RegExp(second!) }))
-    expect(facts()[0]).toBe('Spent above income in September$400−$400 over 12 months')
+    expect(facts()[0]).toBe('Spent above income in September$400')
   })
 
   it('a person with nothing recorded in the closed month has no figure for it, not a zero', () => {
@@ -309,7 +340,7 @@ describe('the requested month', () => {
     expect(heading.parentElement).toHaveTextContent('Net worth: $127,500')
     expect(heading.parentElement).toHaveTextContent('Income: $120. Expenses: $50. Left after expenses: $70')
     expect(heading.parentElement).not.toHaveTextContent('$900')
-    expect(follows(heading, screen.getByRole('heading', { name: 'Goals and financial health' }))).toBe(true)
+    expect(follows(heading, screen.getByRole('heading', { name: 'Accounts and debts' }))).toBe(true)
   })
 
   it('names an overspent month as such in its results', async () => {
@@ -347,7 +378,7 @@ describe('the latest milestone for the partner', () => {
 
   it('says nothing for a month closed by an import', async () => {
     renderPage(<Overview />, withMilestone({ celebrated: false, announced: false }).snapshot)
-    await screen.findByRole('heading', { name: 'Goals and financial health' })
+    await screen.findByRole('heading', { name: 'Accounts and debts' })
     expect(screen.queryByText('Car loan paid off.')).toBeNull()
   })
 

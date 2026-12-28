@@ -9,11 +9,12 @@
 .household-review__header .pills { flex-wrap: wrap; }
 .household-review__body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-3); margin-top: var(--sp-3); }
 .household-review__body .note { margin: 0; }
-.household-review__body h3 { margin: 0 0 var(--sp-15); font-size: var(--fs-section); font-weight: 600; }
-.household-review__total { display: block; margin: var(--sp-05) 0 var(--sp-1); font-size: clamp(1.625rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 400; overflow-wrap: anywhere; }
+.household-review__body h3 { margin: 0 0 var(--sp-15); color: var(--text-1); font-size: var(--fs-section); font-weight: 600; }
+.household-review__total { display: block; color: var(--text-1); margin: var(--sp-05) 0 var(--sp-1); font-size: clamp(1.625rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 400; overflow-wrap: anywhere; }
 .household-review__previous { flex-wrap: wrap; justify-content: flex-start; }
 .household-review__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-15); }
-.household-review__row { font-size: var(--fs-sm); }
+.household-review__row { color: var(--text-1); font-size: var(--fs-sm); }
+.household-review__rest { color: var(--text-2); }
 .household-review__row span { min-width: 0; overflow-wrap: anywhere; }
 .household-review__row b { white-space: nowrap; font-weight: 400; }
 .household-review__track { position: relative; margin-top: var(--sp-05); height: 6px; border-radius: var(--r-mark); background: var(--track); }

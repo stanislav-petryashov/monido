@@ -4,6 +4,7 @@ import type { ScheduleRow } from '../../../domain/loans'
 import { IconArrowBigDownLines } from '@tabler/icons-react'
 import { fmtDayNumeric } from '../../../lib/formatters'
 import { useMoney } from '../../../lib/privacy'
+import { useWithCurrency } from '../../../lib/withCurrency'
 
 interface ScheduleTableProps {
   schedule: ScheduleRow[]
@@ -24,6 +25,7 @@ const FROM = 4
  */
 export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableProps) {
   const { t } = useTranslation()
+  const withCurrency = useWithCurrency()
   const titleId = useId()
   const [all, setAll] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -48,8 +50,8 @@ export function ScheduleTable({ schedule, currentIdx, currency }: ScheduleTableP
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t('data.loans.schedule.title')}</h2>
         {schedule.length > 0 && <span className="acc-card__meta">{next
-          ? t('data.loans.schedule.next', { date: fmtDayNumeric(next.date), currency })
-          : t('data.loans.schedule.lastOn', { date: fmtDayNumeric(schedule[schedule.length - 1].date), currency })}</span>}
+          ? withCurrency(t('data.loans.schedule.next', { date: fmtDayNumeric(next.date) }), currency)
+          : withCurrency(t('data.loans.schedule.lastOn', { date: fmtDayNumeric(schedule[schedule.length - 1].date) }), currency)}</span>}
       </div>
       {schedule.length === 0 ? <p className="empty">{t('data.loans.schedule.empty')}</p> : (
         <>

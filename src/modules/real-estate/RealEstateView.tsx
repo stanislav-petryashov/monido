@@ -33,6 +33,7 @@ import { PropertyList, type ListProperty } from './view/PropertyList'
 import { StaleNotice } from './view/StaleNotice'
 import { ValuationEditor, ValuationsTable, type TableValuation } from './view/ValuationsTable'
 import { ValueStepChart } from './view/ValueStepChart'
+import { useWithCurrency } from '../../lib/withCurrency'
 
 interface PropertyInfo {
   name: string
@@ -75,6 +76,7 @@ const toValuation = (v: ValuationRow): Valuation => ({ year: Number(v.valuation_
  */
 export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const { t } = useTranslation()
+  const withCurrency = useWithCurrency()
   const confirm = useConfirm()
   const canEdit = useCan('edit')
   const pane = useRecordPane()
@@ -380,7 +382,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
             <section className="admin-panel admin-chart" aria-labelledby="re-chart-title">
               <div className="card-hd--row acc-card__hd">
                 <h2 className="card-hd" id="re-chart-title">{t('modules.real_estate.chart.title')}</h2>
-                <span className="acc-card__meta">{t('modules.real_estate.chart.meta', { currency: latest.currency })}</span>
+                <span className="acc-card__meta">{withCurrency(t('modules.real_estate.chart.meta'), latest.currency)}</span>
               </div>
               <ValueStepChart name={propInfo.name} purchase={purchase} currency={latest.currency} currentYear={currentYear} compact={phone}
                 valuations={valuations.filter(v => v.currency === latest.currency)} />

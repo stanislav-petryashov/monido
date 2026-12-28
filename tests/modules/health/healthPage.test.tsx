@@ -4,7 +4,6 @@ import App from '../../../src/App'
 import { HEALTH_KEYS } from '../../../src/domain/health'
 import type { FinanceSnapshot, HealthKey } from '../../../src/domain/types'
 import { currentLanguage, applyFamilyLanguage, i18n } from '../../../src/i18n/client'
-import { fmtMonth, fmtMonths } from '../../../src/lib/formatters'
 import { resetAuth } from '../../../src/lib/authState'
 import { queryClient } from '../../../src/lib/queryClient'
 import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
@@ -35,24 +34,29 @@ describe('Financial health page', () => {
     expect(summary.closest('section')).not.toHaveTextContent('Passive-income independence')
   })
 
-  it('the emergency fund card names the month its big number is based on, beside the 3-month average', () => {
+  it('leaves out an average that only repeats the big number', () => {
     const s = makeSnapshot()
-    renderWithSnapshot(<HealthPage />, s)
-    const row = within(card('emergency_months')!).getByText(`Based on expenses for ${fmtMonth(s.cashflow.closedMonth!.month)}`).closest('.cmp__row')
-    expect(row).toHaveTextContent(fmtMonths(s.health!.metrics.emergency_months!.value))
+    const same = { ratePct: s.health!.metrics.savings_rate!.value }
+    renderWithSnapshot(<HealthPage />, { ...s, cashflow: { ...s.cashflow, avg3m: { ...s.cashflow.avg3m, ...same }, avg12m: { ...s.cashflow.avg12m, ...same } } })
+    expect(within(card('savings_rate')!).queryByText('3-month average')).toBeNull()
+    expect(within(card('savings_rate')!).queryByText('12-month average')).toBeNull()
   })
 
-  it('without a closed month the emergency fund card names no month', () => {
+  it('no passive income yet reads "Not yet": no grade, no scale', () => {
     const s = makeSnapshot()
-    renderWithSnapshot(<HealthPage />, { ...s, asOf: { ...s.asOf, closedMonth: null }, cashflow: { ...s.cashflow, closedMonth: null } })
-    expect(screen.queryByText(/^Based on expenses for/)).toBeNull()
+    renderWithSnapshot(<HealthPage />, { ...s, health: { ...s.health!, metrics: { ...s.health!.metrics, fi_rate: { value: 0, zone: null } } } })
+    expect(within(card('fi_rate')!).getByText('Not yet')).toBeInTheDocument()
+    expect(card('fi_rate')!.querySelector('.zones')).toBeNull()
   })
 
-  it('a closed month whose totals are unknown (a row without a rate) is still named, with a dash', () => {
+  it('says in money what the savings rate and the emergency fund lack', () => {
     const s = makeSnapshot()
-    renderWithSnapshot(<HealthPage />, { ...s, cashflow: { ...s.cashflow, closedMonth: null }, health: { ...s.health!, metrics: { ...s.health!.metrics, emergency_months: { value: null, zone: null } } } })
-    const row = within(card('emergency_months')!).getByText(`Based on expenses for ${fmtMonth(s.asOf.closedMonth!)}`).closest('.cmp__row')
-    expect(row).toHaveTextContent('—')
+    renderWithSnapshot(<HealthPage />, { ...s,
+      capital: { ...s.capital!, liquid: 1000 },
+      cashflow: { ...s.cashflow, closedMonth: { ...s.cashflow.closedMonth!, income: 4000, net: 100 }, avg12m: { ...s.cashflow.avg12m, expensePerMonth: 3000 } },
+      health: { ...s.health!, metrics: { ...s.health!.metrics, savings_rate: { value: 2.5, zone: 'red' }, emergency_months: { value: 0.6, zone: 'red' } } } })
+    expect(card('savings_rate')).toHaveTextContent('You are $500 a month short of 15% of income.')
+    expect(card('emergency_months')).toHaveTextContent('You are $8,000 short of a reserve for 3 mo.')
   })
 
   it('the savings rate card shows the 3- and 12-month averages beside its one month', () => {
@@ -95,7 +99,7 @@ describe('Financial health page', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(container.querySelectorAll('.insight')).toHaveLength(0)
     expect(container.querySelectorAll('.status__advice').length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('button', { name: /^Show the question for Claude/ })).toHaveLength(8)
+    expect(screen.getAllByRole('button', { name: /^Ask Claude/ })).toHaveLength(8)
   })
 
   it('orders the cards worst zone first, the catalog order within a zone', () => {
@@ -193,7 +197,14 @@ describe('To do on the second floor', () => {
   })
 
   it('names only the metrics that are really wrong, each a row to Financial health', () => {
-    expect(todo(makeSnapshot())).toEqual([expect.objectContaining({ to: '/health', label: 'Savings rate needs work', icon: IconHeartbeat })])
+    expect(todo(makeSnapshot())).toEqual([expect.objectContaining({ to: '/health', label: 'You spend more than you earn: critical', icon: IconHeartbeat })])
+  })
+
+  it('says the number and the word of the page', () => {
+    const s = makeSnapshot()
+    const red = { savings_rate: { value: 2.4, zone: 'red' }, emergency_months: { value: 0.6, zone: 'red' }, fi_rate: { value: 0, zone: null } } as const
+    expect(todo({ ...s, health: { ...s.health!, metrics: { ...s.health!.metrics, ...red } } }).map(r => r.label))
+      .toEqual(['You put aside 2.4% of income: critical', 'A reserve for 0.6 mo: critical'])
   })
 
   it('nothing without a report', () => {

@@ -3,6 +3,7 @@ import type { AccountRef } from '../../../domain/accounts'
 import { classLabel } from '../../../lib/formatters'
 import { OwnerAvatar } from '../../../components/ui/OwnerAvatar'
 import { RowMenu, type MenuItem } from '../ui/RowMenu'
+import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 interface AccountHeadProps {
   acc: AccountRef
@@ -18,6 +19,7 @@ interface AccountHeadProps {
 /** The account's detail head: the name, the tags — owner, type with its tone, currency — and the actions. */
 export function AccountHead({ acc, tone, members, correct, menu }: AccountHeadProps) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   return (
     <div className="acc-head">
       <div className="acc-head__text">
@@ -25,7 +27,7 @@ export function AccountHead({ acc, tone, members, correct, menu }: AccountHeadPr
         <ul className="acc-head__tags" aria-label={t('data.accounts.tags')}>
           {acc.member && <li className="acc-tag"><OwnerAvatar member={acc.member} members={members} />{acc.member}</li>}
           <li className="acc-tag"><i className={`asset-swatch asset-tone--${tone}`} aria-hidden="true" />{classLabel(acc.class)}</li>
-          <li className="acc-tag">{acc.currency}</li>
+          {several && <li className="acc-tag">{acc.currency}</li>}
         </ul>
       </div>
       {(correct || menu.length > 0) && (

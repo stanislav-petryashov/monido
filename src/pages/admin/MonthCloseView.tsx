@@ -12,7 +12,7 @@ import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { useCan } from '../../lib/rights'
 import { PHONE, useMedia } from '../../lib/media'
-import { useSnapshot } from '../../lib/useFinanceData'
+import { useSnapshot, useSeveralCurrencies } from '../../lib/useFinanceData'
 import { Link } from '../../components/ui/Link'
 import { RecordKpis } from '../../components/cards/RecordKpis'
 import { MetaList } from '../../components/ui/MetaList'
@@ -156,6 +156,7 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
 /** The month-close wizard: one finished month at a time, strictly in order. */
 export function MonthCloseView() {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const problemsId = useId()
   const loansId = useId()
   const toast = useToast()
@@ -402,7 +403,7 @@ export function MonthCloseView() {
           </span>
           <span className="close-table__meta">
             <MetaList items={[
-              previous ? fmtDay(monthEnd(previous.month)) + ': ' + lastFigure : r.currency, !previous && kind,
+              previous ? fmtDay(monthEnd(previous.month)) + ': ' + lastFigure : several && r.currency, !previous && kind,
               r.closing && t('data.close.closingNow'), r.added && t('data.close.newAccount'),
             ]} />
           </span>
@@ -549,7 +550,7 @@ export function MonthCloseView() {
     <div className="close-bar__totals">
       {shownTotals.map(total => (
         <div key={total.currency} className="close-bar__total">
-          <span className="close-bar__currency">{total.currency}</span>
+          {several && <span className="close-bar__currency">{total.currency}</span>}
           <MetaList className="num" items={total.items} />
         </div>
       ))}

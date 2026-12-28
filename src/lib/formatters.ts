@@ -103,6 +103,9 @@ export const fmtDayYear = (date: string): string => t('dates.dayOfYear', { day: 
 /** 'YYYY-MM' → 'May 2026' */
 export const fmtMonth = (ym: string): string => monthTitle(t, ym)
 
+/** For a sentence that may start with a month: its name is lower case in most languages */
+export const capitalize = (text: string): string => text.charAt(0).toLocaleUpperCase() + text.slice(1)
+
 /** 'YYYY-MM' or a date → the month's name, 'May' (the nominative, `dates.month`) */
 export const fmtMonthName = (ym: string): string => t(`dates.month.${monthIndex(ym)}`)
 

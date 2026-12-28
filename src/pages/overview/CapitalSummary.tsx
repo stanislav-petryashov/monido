@@ -1,18 +1,21 @@
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { Suspense, useMemo, useState } from 'react'
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
+import { Link } from '../../components/ui/Link'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { flowMonths, periodFlows, periodMonths } from '../../domain/cashflowPeriod'
-import { monthOf, monthsBetween } from '../../domain/dates'
+import { monthOf, monthsBetween, shiftMonth } from '../../domain/dates'
 import { round2 } from '../../domain/fx'
 import { selectedDeltas } from '../../domain/overviewBlocks'
 import type { FinanceSnapshot } from '../../domain/types'
 import { buildCapitalHistory, capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
+import { useAuth } from '../../lib/authState'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtInMonth, fmtPct } from '../../lib/formatters'
+import { capitalize, fmtDay, fmtInMonth, fmtMonthName, fmtMonthOf, fmtPct } from '../../lib/formatters'
 import { usePrivacy } from '../../lib/privacy'
+import { useCan } from '../../lib/rights'
 import { signed } from '../../lib/pageHelpers'
 import { overviewComposition, overviewHistory } from './capitalBalances'
 import '../../styles/accounts.css'
@@ -35,6 +38,19 @@ const presets = ['3m', '6m', '12m', 'all'] as const
 const colors: Record<string, string> = { cash: 'var(--chart-2)', investments: 'var(--chart-3)', property: 'var(--chart-1)', other: 'var(--chart-5)' }
 const labels: Record<string, string> = { cash: key('cash'), investments: key('investments'), property: 'accounts.class.real_estate', other: 'accounts.class.other' }
 
+/** In place of a line that one month cannot draw: when it appears, and the way to have it at once */
+function FirstMonth({ month, openMonths }: { month: string; openMonths: string[] }) {
+  const { t } = useTranslation()
+  const canEdit = useCan('edit')
+  const demo = useAuth().mode === 'demo'
+  const next = shiftMonth(month, 1)
+  return <div className="empty overview-capital__first">
+    <p className="empty__title">{t(key('chartAfter'), { month: fmtMonthOf(next) })}</p>
+    <p>{t(key(openMonths.includes(next) ? 'chartNeedsOpen' : 'chartNeeds'), { month: capitalize(fmtMonthName(next)), day: fmtDay(`${shiftMonth(next, 1)}-01`) })}</p>
+    {canEdit && !demo && <p><Trans i18nKey="pages.overview.balances.chartImport" components={{ import: <Link to="/settings/data" className="link-accent" /> }} /></p>}
+  </div>
+}
+
 export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }: Props) {
   const { t } = useTranslation()
   const { fmt, fmtCompact } = useDashboard()
@@ -50,13 +66,16 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const net = latest && monthOf(latest.date) === month && !partial.has(month) ? latest.netWorth : null
   const change = selectedDeltas(history, month, partial).month
   const money = (amount: number | null) => amount === null ? '—' : fmt(amount)
-  const parts = Object.entries(composition.parts).filter(([type, amount]) => type !== 'other' || amount !== 0)
+  const parts = Object.entries(composition.parts).filter(([, amount]) => amount !== 0)
   const { assets, debts } = composition
   // what was put aside: of the closed month and of the twelve to it, the filter's person alone when one is chosen
   const flowRows = snapshot.cashflow.rows.filter(r => owner === null || r.member === owner)
   const closed = snapshot.asOf.closedMonth
+  // the family's only month so far: one point is no line, and there is no period to choose
+  const first = snapshot.history.length === 1 ? snapshot.history[0] : null
+  const yearMonths = closed === null ? [] : periodMonths(flowMonths(flowRows), closed, 'year')
   const flows = closed === null || !flowRows.length ? null : {
-    month: closed, net: flowRows.some(r => r.month === closed) ? periodFlows(flowRows, [closed])?.net ?? null : null, year: periodFlows(flowRows, periodMonths(flowMonths(flowRows), closed, 'year'))?.net ?? null,
+    month: closed, net: flowRows.some(r => r.month === closed) ? periodFlows(flowRows, [closed])?.net ?? null : null, year: periodFlows(flowRows, yearMonths)?.net ?? null,
   }
   const { cash, investments } = composition.parts
   const savings = cash === null || investments === null ? null : round2(cash + investments)
@@ -82,8 +101,8 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
         label={m => m === null ? t(key('family')) : <>
           <OwnerAvatar member={m} members={snapshot.members} />{m}
         </>} />
-      <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
-        items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />
+      {!first && <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
+        items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />}
     </div>
     <div className="overview-capital__columns">
       <Card className="overview-capital__balance">
@@ -95,7 +114,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
         <dl className="overview-capital__facts">
           {flows && <div>
             <dt>{t(key(flows.net !== null && flows.net < 0 ? 'overspentIn' : 'savedIn'), { inMonth: fmtInMonth(flows.month) })}</dt>
-            <dd><strong>{money(flows.net === null ? null : Math.abs(flows.net))}</strong><small>{t(key('savedYear'), { amount: flows.year === null ? '—' : signed(flows.year, fmt) })}</small></dd>
+            <dd><strong>{money(flows.net === null ? null : Math.abs(flows.net))}</strong>{yearMonths.some(m => m !== closed) && <small>{t(key('savedYear'), { amount: flows.year === null ? '—' : signed(flows.year, fmt) })}</small>}</dd>
           </div>}
           <div><dt>{t(key('savings'))}</dt><dd><strong>{money(savings)}</strong><small>{t(key('savingsOf'))}</small></dd></div>
         </dl>
@@ -114,8 +133,8 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
       <Card className="overview-capital__chart">
         <h2 className="overview__title">{t(key('trend'))}</h2>
         {growth && <p className="note">{growth}</p>}
-        {model.selected.some(m => m.point)
-          ? <Suspense fallback={<div style={{ height: 240 }} aria-busy="true" />}><AreaChart overview model={model} visibleSeries={['capital']} selectedMonth={activeMonth} onSelectMonth={setSelected} height={240} /></Suspense>
+        {first ? <FirstMonth month={monthOf(first.date)} openMonths={snapshot.asOf.openMonths} /> : model.selected.some(m => m.point)
+          ? <Suspense fallback={<div className="capital-chart" aria-busy="true" />}><AreaChart overview model={model} visibleSeries={['capital']} selectedMonth={activeMonth} onSelectMonth={setSelected} height="100%" /></Suspense>
           : <p className="note">{t('pages.netWorth.historyPanel.missingMonth')}</p>}
       </Card>
     </div>

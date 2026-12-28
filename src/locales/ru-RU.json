@@ -162,7 +162,6 @@
     "dataFor": "<lead>Данные за </lead><month/>",
     "dataForOpen": "Данные за {{month}}. <close>{{open}} ещё не внесён</close>",
     "dataForOpenRange": "Данные за {{month}}. <close>{{open}} ещё не внесены</close>",
-    "ratesLoading": "Курс…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Сделать",
     "openMonthSub": "{{month}}",
@@ -198,10 +197,11 @@
   "cards": {
     "zone": {
       "known": "Зона: {{zone}}. Пороги: {{thresholds}}",
-      "unknown": "Зона не определена. Пороги: {{thresholds}}"
+      "unknown": "Зона не определена. Пороги: {{thresholds}}",
+      "upTo": "до {{value}}",
+      "from": "от {{value}}"
     },
     "compare": {
-      "closedMonth": "По расходам за {{month}}",
       "typical": "По средним расходам за 3 мес",
       "typicalShort": "по средним за 3 мес"
     }
@@ -782,7 +782,11 @@
         "overspentIn": "Потратили больше дохода {{inMonth}}",
         "savedYear": "за 12 месяцев {{amount}}",
         "savings": "Накопили",
-        "savingsOf": "счета, наличные и инвестиции"
+        "savingsOf": "счета, наличные и инвестиции",
+        "chartAfter": "График появится после {{month}}",
+        "chartNeeds": "Для линии нужны два закрытых месяца. {{month}} можно закрыть с {{day}}.",
+        "chartNeedsOpen": "Для линии нужны два закрытых месяца. {{month}} уже можно закрыть.",
+        "chartImport": "Вели остатки в таблице? <import>Загрузите историю</import>, и график будет сразу."
       },
       "ledger": {
         "title": "Счета и долги",
@@ -812,7 +816,8 @@
         "categories": "Расходы по категориям",
         "all": "Все категории ({{total}})",
         "less": "Свернуть",
-        "incomplete": "Для подсчёта расходов нужны данные по всем счетам и курсы валют за месяц."
+        "incomplete": "Для подсчёта расходов нужны данные по всем счетам и курсы валют за месяц.",
+        "split": "Не разложено, <split>Разложить</split>"
       },
       "loadError": "Ошибка загрузки данных",
       "closeCta": "Внести {{month}}",
@@ -823,12 +828,12 @@
       "firstAccounts": "Добавьте счета, чтобы увидеть капитал",
       "firstAccountsCta": "Добавить счета",
       "importOld": "Есть старая таблица? <import>Загрузите её</import>",
-      "importHint": "Вели балансы на конец месяца в таблице? <import>Импортируйте историю</import>, чтобы не закрывать каждый прошлый месяц вручную.",
       "family": {
-        "title": "Цели и финансовое здоровье",
         "goals": "Цели семьи",
         "amount": "{{current}} из {{target}}",
-        "short": "Чтобы успеть ко всем целям, не хватает {{amount}} в месяц."
+        "short": "Чтобы успеть ко всем целям, не хватает {{amount}} в месяц.",
+        "amountBy": "{{amount}}, {{by}}",
+        "shortOne": "Чтобы успеть, не хватает {{amount}} в месяц."
       },
       "toMonth": "{{amount}} к {{month}}",
       "savingsRate": "норма сбережений {{rate}}",
@@ -1094,10 +1099,8 @@
     },
     "goals": {
       "title": "Цели",
-      "todoLate_one": "{{count}} цель не успевает к сроку",
-      "todoLate_few": "{{count}} цели не успевают к сроку",
-      "todoLate_many": "{{count}} целей не успевают к сроку",
-      "todoLate_other": "{{count}} цели не успевают к сроку"
+      "lateOne": "Цель «{{name}}» не успевает к сроку",
+      "lateMany": "Не успевают к сроку: {{names}}"
     },
     "health": {
       "route": "Финансовое здоровье",
@@ -1115,7 +1118,6 @@
       "noData": "Недостаточно данных для оценки",
       "noDataText": "Чтобы посчитать показатели, нужны остатки счетов и доходы с расходами хотя бы за один месяц. Внесите их в",
       "noDataLink": "раздел «Внести месяц»",
-      "todoMetric": "{{name}}: нужно поработать",
       "now": "Сейчас",
       "independence": "Независимость от активного дохода",
       "short": "Здоровье",
@@ -1145,10 +1147,19 @@
         "overspent": "Тратите больше, чем зарабатываете.",
         "aheadOfPrices": "За год капитал вырос быстрее цен на {{value}}.",
         "behindPrices": "За год капитал отстал от цен на {{value}}."
+      },
+      "todo": {
+        "savings_rate": "Откладываете {{value}} дохода: {{zone}}",
+        "savings_rate_overspent": "Тратите больше, чем зарабатываете: {{zone}}",
+        "emergency_months": "Запас на {{value}}: {{zone}}",
+        "debt_to_asset": "Долги {{value}} от всего, что есть: {{zone}}",
+        "real_growth_yoy": "Рост капитала за год с поправкой на цены {{value}}: {{zone}}",
+        "avg_debt_rate": "Банки берут {{value}} в год: {{zone}}",
+        "consumer_debt_months": "Долги без ипотеки на {{value}} дохода: {{zone}}",
+        "debt_payment_ratio": "На кредиты уходит {{value}} дохода: {{zone}}"
       }
     },
     "claude_prompts": {
-      "show": "Показать вопрос для Claude: {{title}}",
       "hint": "Вопрос для Claude",
       "dialog": {
         "title": "Вопрос для Claude: {{title}}",
@@ -1202,7 +1213,8 @@
           "surplus": "профицит взносов на цели {{value}}/мес",
           "shortfall": "не хватает {{value}}/мес взносов на цели"
         }
-      }
+      },
+      "ask": "Спросить Claude"
     },
     "advisor": {
       "title": "Советник",

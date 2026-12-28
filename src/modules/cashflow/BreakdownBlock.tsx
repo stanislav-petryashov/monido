@@ -17,7 +17,7 @@ import { setQueryParams } from '../../lib/queryAddress'
 import { fmtInMonth, fmtMonth } from '../../lib/formatters'
 import { useConfirm } from '../../lib/notifyState'
 import { useMoney } from '../../lib/privacy'
-import { useSnapshot } from '../../lib/useFinanceData'
+import { useSnapshot, useSeveralCurrencies } from '../../lib/useFinanceData'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { Link } from '../../components/ui/Link'
 import { AllocationMeter } from '../../components/finance/AllocationMeter'
@@ -49,6 +49,7 @@ const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.ba
 
 export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEdit: boolean }) {
   const { t } = useTranslation()
+  const several = useSeveralCurrencies()
   const confirm = useConfirm()
   const send = useSpendingWrite()
   const lists = useSpendingLists()
@@ -148,7 +149,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                         <span className="breakdown-account">
                           {a.member ? <OwnerAvatar member={a.member} members={[...(snapshot?.members ?? [])]} /> : <span className="lane__avatar" aria-hidden="true" />}
                           <span><strong className="record-identity__name">{a.bank}</strong>{' '}
-                          <span className="record-identity__meta"><MetaList items={[a.member, a.currency]} /></span>
+                          <span className="record-identity__meta"><MetaList items={[a.member, several && a.currency]} /></span>
                           {a.orphaned && <span className="close-table__meta">{t(`${P}.orphaned`)}</span>}</span>
                         </span>
                       </td>

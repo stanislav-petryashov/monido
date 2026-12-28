@@ -161,7 +161,6 @@
     "dataFor": "<lead>Datos de </lead><month/>",
     "dataForOpen": "Datos de {{month}}. <close>{{open}} aún no está cerrado</close>",
     "dataForOpenRange": "Datos de {{month}}. <close>{{open}} aún no están cerrados</close>",
-    "ratesLoading": "Tipo…",
     "rate": "1 USD = {{rate}} {{code}}",
     "todoTitle": "Pendiente",
     "openMonthSub": "{{month}}",
@@ -198,7 +197,6 @@
       "unknown": "Zona sin determinar. Umbrales: {{thresholds}}"
     },
     "compare": {
-      "closedMonth": "Según los gastos de {{month}}",
       "typical": "Según los gastos medios de 3 meses",
       "typicalShort": "con la media de 3 meses"
     }
@@ -810,9 +808,7 @@
       "firstAccounts": "Añade tus cuentas para ver tu patrimonio neto",
       "firstAccountsCta": "Añadir cuentas",
       "importOld": "¿Tienes una hoja de cálculo antigua? <import>Impórtala</import>",
-      "importHint": "¿Llevabas los saldos de fin de mes en una hoja de cálculo? <import>Importa tu historial</import> en lugar de cerrar cada mes pasado a mano.",
       "family": {
-        "title": "Objetivos y salud financiera",
         "goals": "Objetivos de la familia",
         "amount": "{{current}} de {{target}}",
         "short": "Para llegar a tiempo a todos los objetivos necesitas {{amount}} más al mes."
@@ -1065,10 +1061,7 @@
       "noConversion": "No hay tipo de cambio para convertir el valor de un inmueble"
     },
     "goals": {
-      "title": "Objetivos",
-      "todoLate_one": "{{count}} objetivo no llega a tiempo",
-      "todoLate_many": "{{count}} objetivos no llegan a tiempo",
-      "todoLate_other": "{{count}} objetivos no llegan a tiempo"
+      "title": "Objetivos"
     },
     "health": {
       "route": "Salud financiera",
@@ -1086,7 +1079,6 @@
       "noData": "No hay datos suficientes para una valoración",
       "noDataText": "Para calcular los indicadores se necesitan los saldos de las cuentas y los ingresos y gastos de al menos un mes. Introdúcelos en",
       "noDataLink": "Cerrar el mes",
-      "todoMetric": "{{name}}: mejorable",
       "now": "Ahora",
       "independence": "Independencia por ingresos pasivos",
       "short": "Salud",
@@ -1119,7 +1111,6 @@
       }
     },
     "claude_prompts": {
-      "show": "Mostrar la pregunta para Claude: {{title}}",
       "hint": "Pregunta para Claude",
       "dialog": {
         "title": "Pregunta para Claude: {{title}}",
