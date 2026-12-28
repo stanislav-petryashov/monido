@@ -267,6 +267,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const steps = equity && purchase && held ? equitySteps(purchase, { value: held.value, currency: held.currency }, equity.loans) : null
   /** One valuation, the price itself (or in another currency than the price): no history to draw or list yet */
   const noHistory = vals.length === 1 && !gain?.amount
+  /** …and nothing is written beside it, which only the table shows */
+  const noTable = noHistory && !vals[0].notes
   /** The year a new valuation is for: the closed month's, or the next after a valuation of it or later */
   const enterYear = latest && latest.year >= currentYear ? latest.year + 1 : currentYear
   /** That year has not begun: the button names no year, and the form leaves it to be typed (a missed earlier one) */
@@ -315,7 +317,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const menu: MenuItem[] = canEdit && propInfo ? [
     { label: t('modules.real_estate.menuEdit'), onSelect: startEditProperty },
     // the only valuation has no table row to edit it from
-    ...(noHistory ? [{ label: t('modules.real_estate.menuValue', { year: vals[0].valuation_year }), onSelect: () => startEditValuation(tableRows[0]) }] : []),
+    ...(noTable ? [{ label: t('modules.real_estate.menuValue', { year: vals[0].valuation_year }), onSelect: () => startEditValuation(tableRows[0]) }] : []),
     equity
       ? { label: t('modules.real_estate.menuLoan', { name: equity.loans[0].name }), onSelect: () => navigate(recordHref('/loans', equity.loans[0].name)) }
       : { label: t('modules.real_estate.menuLink'), onSelect: () => navigate('/loans') },
@@ -397,7 +399,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
 
           {steps && month && <EquityWaterfall steps={steps} currency={purchase.currency} month={month} compact={phone} mortgage={!!equity && securedByMortgage(equity.loans)} />}
 
-          {(!noHistory || addingValuation || editingRowid !== null) && <ValuationsTable
+          {(!noTable || addingValuation || editingRowid !== null) && <ValuationsTable
             valuations={tableRows}
             currency={latest?.currency ?? purchase.currency}
             actions={canEdit ? { edit: startEditValuation, remove: v => void deleteValuation(v.rowid) } : null}

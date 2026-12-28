@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The change history says what was done and to what, and folds changes of one kind made within a minute into one row.
 - "Connect Claude" says its state once; the reminder fields show only while reminders are on; the time zone is a list of places with their offset.
 - The Advisor shows example questions at once, with round amounts in the family's currency.
-- Overview writes net worth, card titles and sums in the main text colour, its chart fills the card, and large figures on every page use evenly spaced digits.
+- Overview writes net worth, card titles and sums in the main text colour, its chart fills the card, and large figures on every page no longer have gaps around narrow digits.
 - Buttons that add a row inside an open form are neutral; "Save" is the violet one there.
 
 ### Fixed

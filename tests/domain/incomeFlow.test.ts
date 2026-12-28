@@ -98,6 +98,10 @@ describe('incomeFlow', () => {
   })
 })
 
+it('a month that only repaid a loan still adds up to the income when every figure rounds up', () => {
+  balanced(ok(run([{ month: '2026-01', income: 1000.1, expense: 0, extra: { payments: 100.6, principal: 100.5 } }])))
+})
+
 const { snapshot } = await demoFamilyData()
 
 describe('the English demo family’s year (October 2025 – September 2026)', () => {
