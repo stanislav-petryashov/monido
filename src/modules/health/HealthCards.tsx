@@ -7,7 +7,7 @@ import { SectionLabel } from '../../components/ui/SectionLabel'
 import { HEALTH_KEYS, isIndependenceMetric, isInverse, moneyToGreen, zoneThresholds } from '../../domain/health'
 import type { HealthKey, HealthReport, Zone } from '../../domain/types'
 import { useDashboard } from '../../lib/dashboardState'
-import { fmtMonths } from '../../lib/formatters'
+import { fmtMonths, fmtPct } from '../../lib/formatters'
 import { healthCardView } from '../../lib/healthCard'
 import { unitSuffix } from '../../lib/metricText'
 import { calculationWarnings } from '../../lib/snapshotSelectors'
@@ -38,7 +38,7 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
   const moneyAdvice = (key: HealthKey) => {
     const amount = snapshot ? moneyToGreen(snapshot, key) : null
     const goal = zoneThresholds(key)[1]
-    return amount === null ? undefined : t(`modules.health.gap.${key}`, { amount: fmt(amount), goal: key === 'emergency_months' ? fmtMonths(goal) : `${goal}%` })
+    return amount === null ? undefined : t(`modules.health.gap.${key}`, { amount: fmt(amount), goal: key === 'emergency_months' ? fmtMonths(goal) : fmtPct(goal) })
   }
 
   return (

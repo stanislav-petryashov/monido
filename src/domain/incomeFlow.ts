@@ -59,8 +59,9 @@ export function incomeFlow(flows: PeriodFlows | null, months: string[], extras: 
   const of = (k: 'payments' | 'principal' | 'invested' | 'mandatory' | 'optional') => sum(known.map(e => e[k]))
   const payments = of('payments'), principal = of('principal'), mandatory = of('mandatory'), optional = of('optional')
   // income, saved and the debt paid are written elsewhere on the site: spending takes the unit their rounding leaves
-  const income = whole(flows.income), net = whole(flows.net), paidDown = whole(principal)
-  const spent = Math.max(0, income - net - paidDown)
+  const income = whole(flows.income), net = whole(flows.net), outgo = income - net
+  const paidDown = Math.min(whole(principal), Math.max(0, outgo))
+  const spent = Math.max(0, outgo - paidDown)
 
   const on: Record<SpentKey, number> = {
     mandatory: whole(mandatory), interest: whole(payments - principal), optional: whole(optional),

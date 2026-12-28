@@ -188,6 +188,13 @@ describe('Real estate: a property still at its purchase price', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit the 2022 value' }))
     expect(await screen.findByRole('textbox', { name: 'Value (USD)' })).toHaveValue('520,000')
   })
+  it('a note beside the only valuation keeps the table that shows it', async () => {
+    stub({ rows: [house(1, 2022, 520000, 'Agency')], linked: false })
+    render()
+    await ready()
+    expect(screen.getByRole('table')).toHaveTextContent('Agency')
+    expect(screen.queryByRole('img', { name: /by year since purchase/ })).toBeNull()
+  })
   it('without a loan leaves the value alone; one valuation above the price keeps the chart and the table', async () => {
     stub({ rows: [house(1, 2022, 520000)], linked: false })
     const { unmount } = render()
