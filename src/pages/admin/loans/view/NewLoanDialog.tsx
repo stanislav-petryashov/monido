@@ -21,7 +21,7 @@ interface NewLoanDialogProps {
   onCancel: () => void
 }
 
-/** A new loan in a dialog on `--raised`: the loan form's fields, `defaultCurrency` and the first member chosen. */
+/** A new loan in a dialog on `--raised`: the loan form's fields, `defaultCurrency` chosen, the owner only when there is one member. */
 export function NewLoanDialog({ data, setData, currencies, members, defaultCurrency, propertyNames, busy, onSubmit, beforeCancel, onCancel }: NewLoanDialogProps) {
   const { t } = useTranslation()
   const [submitted, setSubmitted] = useState(false)
@@ -42,7 +42,7 @@ export function NewLoanDialog({ data, setData, currencies, members, defaultCurre
   return (
     <FormDialog title={t('data.loans.newTitle')} submitLabel={t('data.common.addTag')} onSubmit={submit} busy={busy} beforeCancel={beforeCancel} onCancel={onCancel}>
       <div ref={root} className="ln-dialog">
-        <LoanFormFields data={data} setData={setData} currencies={currencies} members={members} defaultCurrency={defaultCurrency} propertyNames={propertyNames} adding submitted={submitted} nameMissing={submitted && !(data.name ?? '').trim()} />
+        <LoanFormFields data={data} setData={setData} currencies={currencies} members={members} defaultCurrency={defaultCurrency} propertyNames={propertyNames} adding submitted={submitted} tried={submitted} />
       </div>
     </FormDialog>
   )

@@ -55,7 +55,7 @@
       "list": "Accounts",
       "empty": "No accounts yet",
       "newTitle": "New account",
-      "nameHint": "For example Quillmark Bank, Brisaluna",
+      "nameHint": "For example Salary card or Deposit",
       "create": "Add",
       "editTitle": "Edit account",
       "history": "Monthly history",
@@ -77,7 +77,6 @@
       "deleteTitle": "Delete account “{{name}}”?",
       "deleteText": "The whole monthly history will be deleted.",
       "settings": "Account settings",
-      "correctMonth": "Correct {{month}}",
       "menu": "Account actions",
       "tags": "About the account",
       "ownerFilter": "Whose accounts",
@@ -148,7 +147,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "Value",
-        "valuation": "Valuation",
         "target": "Target",
         "current": "Saved",
         "reserve": "Reserve",
@@ -160,7 +158,7 @@
         "detailsBelow": "See details below",
         "details": "Technical details",
         "undo": {
-          "removeValuation": "Remove this valuation. The remaining valuations stay unchanged.",
+          "removeValuation": "Remove the value for this year. The other years stay unchanged.",
           "remove": "Remove the added record.",
           "restore": "Restore the deleted record.",
           "previous": "Restore the recorded values from before this edit."
@@ -421,9 +419,8 @@
       "ep": {
         "title": "Early payments",
         "addTitle": "Early payment",
-        "strategy": "Strategy",
+        "strategy": "What it reduced",
         "paid": "Paid",
-        "method": "Repayment method",
         "newPayment": "New payment",
         "credited": "Applied to principal",
         "note": "Note",
@@ -454,7 +451,11 @@
         "versusReturnHint": "After tax, in the loan’s currency; investing is not certain",
         "versusInvest": "At {{pct}} a year, investing leaves {{amount}} more by the end of {{date}}",
         "versusRepay": "At {{pct}} a year, repaying leaves {{amount}} more by the end of {{date}}",
-        "versusLevel": "At {{pct}} a year, the two end about level by the end of {{date}}"
+        "versusLevel": "At {{pct}} a year, the two end about level by the end of {{date}}",
+        "reduced": {
+          "reduce_term": "Term",
+          "reduce_payment": "Payment"
+        }
       },
       "schedule": {
         "nextLabel": "Next payment",
@@ -477,7 +478,7 @@
         "less": "Coming payments only"
       },
       "input": {
-        "rate": "Rate",
+        "rate": "Rate, % a year",
         "term_months": "Term",
         "monthly_payment": "Monthly payment"
       },
@@ -505,7 +506,7 @@
         "balanceOn": "Balance on {{date}}",
         "balance": "Balance",
         "afterPayment": "after the payment of {{date}}",
-        "inCapital": "in the {{month}} net worth {{amount}}",
+        "inCapital": "{{amount}} at the end of {{month}}",
         "payment": "Monthly payment",
         "paymentMeta": "{{date}}, interest {{interest}}",
         "paymentNone": "Payment",
@@ -513,7 +514,7 @@
         "last": "Last payment",
         "left_one": "{{count}} payment left",
         "left_other": "{{count}} payments left",
-        "interest": "Interest ahead",
+        "interest": "Interest still to pay",
         "toPay": "{{amount}} to pay in all",
         "repaidOn": "repaid {{date}}",
         "totalPaid": "Total paid",
@@ -553,7 +554,7 @@
         "paymentsShare": "{{payment}} ({{share}} of income)",
         "paymentsTrack": "Each loan’s payment in the monthly total",
         "ends": "When they end",
-        "endsNext": "from {{month}}: {{payment}} a month",
+        "endsNext": "from {{month}} only {{payment}} a month is left",
         "endsLabel": "Loan terms: from issue to the last payment"
       }
     },
@@ -1006,29 +1007,24 @@
         "notes": "Note",
         "purchase_date": "Purchase date",
         "purchase_price": "Purchase price",
-        "purchase_currency": "Purchase currency",
-        "valuation_year": "Valuation year"
+        "purchase_currency": "Purchase currency"
       },
       "nameRequired": "Enter a property name",
       "dateRequired": "Enter a purchase date",
       "priceRequired": "Enter a purchase price",
       "newTitle": "New property",
       "editTitle": "Edit property",
-      "noValuations": "No valuations",
+      "noValuations": "No value yet",
       "pick": "Select a property from the list",
       "addFirst": "Add your first property.",
-      "deleteText": "All its valuations will be deleted.",
+      "deleteText": "Its whole value history will be deleted.",
       "deleteTitle": "Delete property “{{name}}”?",
       "list": "Properties",
       "empty": "No properties yet",
-      "valuations": "Valuations by year",
-      "valuationOf": "valuation {{year}}",
+      "valuations": "Value history",
+      "valuationOf": "value for {{year}}",
       "changeFor": "{{change}} for {{year}}",
-      "equityLine": "equity {{equity}}, loan {{ltv}}",
       "notInSnapshot": "A property is not in net worth yet: it appears once you close a month.",
-      "shareOfAssets": "Share of assets",
-      "shareOf": "{{share}} of {{total}}",
-      "shareTrack": "Each property's share of the assets",
       "tags": "About the property",
       "bought": "bought {{date}}",
       "menu": "Property actions",
@@ -1036,52 +1032,46 @@
       "menuLoan": "Loan: {{name}}",
       "menuLink": "Link a mortgage: in the loan’s form on Loans",
       "menuDelete": "Delete property",
-      "enter": "Enter the {{year}} valuation",
+      "enter": "Enter the {{year}} value",
       "kpi": {
         "figures": "The property in figures",
         "value": "Value",
-        "valuation": "valuation {{year}}",
         "atRate": "≈ {{amount}} at the rate of {{date}}",
         "since": "Since purchase",
         "ofPrice": "{{pct}} of the price {{price}}",
         "perYear": "Average per year",
         "overYears_one": "over {{count}} year: {{from}} → {{to}}",
-        "overYears_other": "over {{count}} years: {{from}} → {{to}}",
-        "share": "Share of assets",
-        "ofAssets": "of {{total}} of assets",
-        "valuationOn": "valuation {{year}}, on {{date}}"
+        "overYears_other": "over {{count}} years: {{from}} → {{to}}"
       },
       "eq": {
         "figures": "Equity and the loan",
         "equity": "Equity",
         "equityMeta": "value − loan balance on {{date}}",
-        "ltv": "Loan-to-value",
         "madeOf": "What the value {{value}} is made of",
         "barLabel": "The value: equity {{equity}}, loan {{loan}}",
         "equityShare": "equity {{pct}}",
         "loanShare": "loan {{pct}}",
-        "ltv_mortgage": "Mortgage-to-value",
         "equityMeta_mortgage": "value − mortgage balance on {{date}}",
         "loanShare_mortgage": "mortgage {{pct}}",
-        "barLabel_mortgage": "The value: equity {{equity}}, mortgage {{loan}}"
+        "barLabel_mortgage": "The value: equity {{equity}}, mortgage {{loan}}",
+        "debt": "Loan",
+        "debt_mortgage": "Mortgage"
       },
-      "stale": "No {{year}} valuation: in {{month}}’s assets the property counts at its {{valued}} valuation.",
       "chart": {
         "title": "Value by year",
         "meta": "since purchase, in {{currency}}",
         "label": "The value of {{name}} by year since purchase",
         "purchase": "purchase {{price}}, {{date}}",
         "purchaseShort": "purchase {{price}}",
-        "noValuation": "no valuation",
+        "noValuation": "no value yet",
         "perYear": "per year",
-        "keyStep": "valuation, holds for the whole year",
+        "keyStep": "value, holds for the whole year",
         "keyBuy": "purchase price",
-        "keyNow": "{{year}}: still at the {{valued}} valuation",
-        "keyBar": "change against the previous valuation"
+        "keyNow": "{{year}}: still the {{valued}} value",
+        "keyBar": "change against the previous value"
       },
       "wf": {
         "title": "How the equity grew",
-        "meta": "{{start}} → {{end}}, loan {{ltv}} of the value",
         "label": "Equity: {{start}} at purchase, {{end}} now",
         "start": "At purchase ({{date}})",
         "startNoLoan": "At purchase (no loan recorded)",
@@ -1094,24 +1084,24 @@
         "end": "Now ({{month}})",
         "endShort": "Now",
         "repaidLoan": "Repaid {{loan}}: {{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}, mortgage {{ltv}} of the value",
         "repaid_mortgage": "Mortgage repaid: {{from}} → {{to}}"
       },
-      "tableMeta_one": "{{count}} valuation, newest first, in {{currency}}",
-      "tableMeta_other": "{{count}} valuations, newest first, in {{currency}}",
-      "vsPrevious": "vs previous valuation",
+      "tableMeta_one": "{{count}} entry, newest first, in {{currency}}",
+      "tableMeta_other": "{{count}} entries, newest first, in {{currency}}",
+      "vsPrevious": "vs previous value",
       "actions": "Actions",
       "equalsPrice": "= the purchase price",
       "live": {
-        "last": "the last valuation, {{year}}: {{value}}",
-        "change": "vs the {{year}} valuation: {{change}} {{pct}}",
+        "last": "the last value, {{year}}: {{value}}",
+        "change": "vs {{year}}: {{change}} {{pct}}",
         "since": "since purchase {{change}}"
       },
-      "changesAll_one": "Changes the property’s {{count}} valuation",
-      "changesAll_other": "Changes all {{count}} valuations of the property at once",
-      "firstValuation": "First valuation: from it the property enters the assets. It is in the purchase currency.",
-      "equityLine_mortgage": "equity {{equity}}, mortgage {{ltv}}",
-      "enterAny": "Add a valuation"
+      "changesAll_one": "Changes the property’s {{count}} yearly value entry",
+      "changesAll_other": "Changes all {{count}} yearly value entries of the property at once",
+      "firstValuation": "First value: from it the property enters the assets. It is in the purchase currency.",
+      "enterAny": "Enter a value",
+      "equityOf": "equity {{equity}}",
+      "staleValue": "No value for {{year}} yet. We use the {{valued}} one."
     }
   },
   "ux": {
@@ -1133,8 +1123,6 @@
         "month": "Over the month",
         "year": "Over the year",
         "since": "{{pct}} since the end of {{month}} {{year}}",
-        "share": "Share of assets",
-        "ofAssets": "of {{total}} assets",
         "return": "Return per year",
         "returnSince": "earned {{gain}} since {{month}} {{year}}",
         "returnShort_one": "earned {{gain}} in {{count}} month; the yearly rate needs 6",
@@ -1142,12 +1130,7 @@
         "returnUnknown": "enter what was put in or taken out in Close month"
       },
       "range": {
-        "title": "Balance over 12 months: from <b>{{min}}</b> to <b>{{max}}</b>",
-        "avg": "on average {{avg}}",
-        "label": "The balance’s range over the year, now {{amount}}",
-        "min": "minimum, {{month}}",
-        "now": "now {{amount}}",
-        "max": "maximum"
+        "title": "Over 12 months: from <b>{{min}}</b> to <b>{{max}}</b>"
       },
       "yearAgo": "a year ago",
       "balance": {
@@ -1161,18 +1144,19 @@
       },
       "heat": {
         "title": "Month by month",
-        "meta_one": "change of the balance: {{count}} month up, {{down}} down",
-        "meta_other": "change of the balance: {{count}} months up, {{down}} down",
+        "meta_one": "{{count}} month up, {{down}} down",
+        "meta_other": "{{count}} months up, {{down}} down",
         "label": "The change of the balance by month, {{from}} – {{to}}",
         "less": "less",
         "more": "more",
         "note": "outlined: the last closed month; dashed: no data",
-        "thousands": "{{value}}k",
-        "millions": "{{value}}M",
-        "summary_one": "The balance rose in {{count}} month and fell in {{down}}.",
-        "summary_other": "The balance rose in {{count}} months and fell in {{down}}.",
         "biggestUp": "The biggest rise: {{month}}, {{change}}.",
-        "biggestDown": "The biggest fall: {{month}}, {{change}}."
+        "biggestDown": "The biggest fall: {{month}}, {{change}}.",
+        "unit": {
+          "one": "in {{currency}}",
+          "thousand": "in thousands of {{currency}}",
+          "million": "in millions of {{currency}}"
+        }
       },
       "flows": {
         "title": "Income and expenses by month",
@@ -1186,7 +1170,6 @@
       },
       "table": {
         "change": "Change",
-        "correct": "Correct",
         "metaAll": "newest first, all {{n}}",
         "metaLast": "newest first, the last {{n}}",
         "noFlows": "No income or expenses are kept for this account: only the month-end balance. The change is growth and contributions.",

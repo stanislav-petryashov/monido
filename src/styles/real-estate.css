@@ -1,11 +1,11 @@
-/* The Real estate screen (RealEstateView): the list's equity line and share of assets, the head's notice, the equity
+/* The Real estate screen (RealEstateView): the list's equity line, the head's notice, the equity
    row, the value-by-year chart and its key, the valuations table and its editor, the property form. The list, the head
    and the KPI strip are the Accounts screen's (accounts.css). Imported by PropertyList. */
 
 /* the list is wider than Accounts': a property's name and its change share a row */
 @media (min-width: 901px) { .admin-split.re-split { grid-template-columns: 320px minmax(0, 1fr); } }
 
-/* the list: a linked property's third line, then the share of the assets with a segment per property */
+/* the list: a linked property's third line; Loans' payments track under its rows */
 .re-row__eq { grid-column: 2 / -1; color: var(--text-2); font-size: var(--fs-meta); }
 .re-share { margin: var(--sp-15) var(--sp-15) var(--sp-05); padding-top: var(--sp-15); border-top: 1px solid var(--rule); }
 .re-share__l { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1); margin-bottom: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }
@@ -22,10 +22,10 @@
 .re-head { margin-bottom: 0; }
 .re-stale { margin: var(--sp-2) 0 0; padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--warning-16); color: var(--warning-text); font-size: var(--fs-sm); }
 
-/* the equity row under the KPIs: equity, loan-to-value, what the value is made of (twice as wide) */
+/* the equity row under the KPIs: equity, the debt, what the value is made of (twice as wide) */
 .kpis--facts.re-eq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); margin-top: var(--sp-15); }
 .re-eq__key { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-2); margin-top: var(--sp-05); }
-.re-eq__key .asset-map__swatch { margin-right: var(--sp-05); }
+.re-eq__key .asset-swatch { margin-right: var(--sp-05); }
 
 /* the value by year: viewBox units, as the waterfall's */
 .re-chart__t--now { fill: var(--primary-text); font-weight: 500; }

@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { fmtDayNumeric, fmtMonthYear, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
+import { fmtDayNumeric, fmtPct, fmtMonthOf } from '../../../../lib/formatters'
 import { useMoney } from '../../../../lib/privacy'
 import { OwnerAvatar } from '../../../../components/ui/OwnerAvatar'
 import { EndsTimeline } from './EndsTimeline'
-import { loanTone, useCents } from './money'
+import { loanTone } from './money'
 import '../../../../styles/accounts.css'
 import '../../../../styles/real-estate.css'
 import '../../../../styles/loans.css'
@@ -64,7 +64,6 @@ interface LoanListProps {
 export function LoanList({ label, loans, members, totals, selected, onSelect, empty }: LoanListProps) {
   const { t } = useTranslation()
   const show = useMoney()
-  const cents = useCents()
   const money = (v: number | null, currency: string | null) => (v === null || currency === null ? '—' : show(v, currency))
   const open = loans.filter(l => l.balance !== null)
   // the loans still paying: a loan its schedule repaid (not closed yet) is listed, but has no segment and no bar
@@ -88,7 +87,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           <span className="record-row__name">{l.name}</span>
           <span className="record-row__bal num">{l.balance === null ? '' : money(l.balance, l.currency)}</span>
           <span className="record-row__meta">{l.balance === null ? l.member : t('data.loans.listing.meta', { member: l.member, rate: fmtPct(l.rate, { digits: 2 }) })}</span>
-          <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: cents(l.payment, l.currency) }) : ''}</span>
+          <span className="record-row__chg num">{l.balance !== null && l.payment ? t('data.loans.listing.perMonth', { amount: show(l.payment, l.currency) }) : ''}</span>
           <span className="ln-row__end"><MetaList items={[
             l.closed !== null && (l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')),
             l.balance !== null && l.last && t('data.loans.listing.until', { date: fmtDayNumeric(l.last), share: l.repaid === null ? '—' : fmtPct(l.repaid) }),
@@ -110,7 +109,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
             <div className="ln-ends">
               <div className="re-share__l">
                 <span>{t('data.loans.listing.ends')}</span>
-                {totals.endsNext && <b className="num">{t('data.loans.listing.endsNext', { month: fmtMonthYear(totals.endsNext.from), payment: money(totals.endsNext.paymentAfter, totals.currency) })}</b>}
+                {totals.endsNext && <b className="num">{t('data.loans.listing.endsNext', { month: t('dates.monthYear', { month: fmtMonthOf(totals.endsNext.from), year: totals.endsNext.from.slice(0, 4) }), payment: money(totals.endsNext.paymentAfter, totals.currency) })}</b>}
               </div>
               <EndsTimeline loans={running.map(l => ({ name: l.name, from: l.issueDate, to: l.last!, tone: tone(l.name) }))} today={totals.date} />
             </div>

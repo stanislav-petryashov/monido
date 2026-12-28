@@ -186,7 +186,7 @@ describe('Accounts screen', () => {
     stubApi({ assets, monthly_cashflow: [], currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }] })
     renderPage(<DataPage screen={AccountsView} />)
     const button = await screen.findByRole('button', { name: 'Show all 36 months' })
-    const monthRows = () => within(screen.getByRole('table')).getAllByRole('button', { name: /^Correct / })
+    const monthRows = () => within(screen.getByRole('table')).getAllByRole('button', { name: /^Edit / })
     expect(monthRows()).toHaveLength(12)
     button.focus()
     fireEvent.click(button)
@@ -694,7 +694,7 @@ describe('Accounts month editor', () => {
   it('a flow-only month opens with an empty balance: correcting its expense sends no balance, not a typed-for-you zero', async () => {
     const fetchMock = stubApi({ assets: [account], monthly_cashflow: [{ ...flow, date: '2031-04-01' }] }, { answer: { 'POST /api/accounts/month': () => jsonResponse({ saved: true }) } })
     renderPage(<DataPage screen={AccountsView} />)
-    fireEvent.click(await correctButton('Apr 2031'))
+    fireEvent.click(await correctButton('April 2031'))
     expect(screen.getByLabelText('Balance')).toHaveValue('')
     fireEvent.change(screen.getByLabelText('Expense'), { target: { value: '7' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
@@ -747,7 +747,7 @@ describe('Accounts screen: the grouped list and the head', () => {
     await waitFor(() => expect(items()).toEqual(['Old Savings', 'Rheinau Bank']))
   })
 
-  it('«Correct <month>» in the head brings the month editor into view with the cursor in the balance', async () => {
+  it('«Edit <month>» in the head brings the month editor into view with the cursor in the balance', async () => {
     const scroll = vi.fn()
     Element.prototype.scrollIntoView = scroll
     try {
@@ -791,14 +791,13 @@ describe('Accounts screen: the grouped list and the head', () => {
   const withSnapshot = (date: string) => stubApi(tables, { answer: { ...lastClosed('2031-05'), '/api/snapshot': () =>
     jsonResponse(makeSnapshot({ capital: { ...makeSnapshot().capital!, date, accounts: snapshotAccounts } })) } })
 
-  it('a snapshot of another month gives no base equivalent and no share: they would mix two months', async () => {
+  it('a snapshot of another month gives no base equivalent: they would mix two months', async () => {
     withSnapshot('2031-06-30')
     renderPage(<DataPage screen={AccountsView} />)
     fireEvent.click(await screen.findByRole('button', { name: /Rheinau Bank/ }))
     expect(await screen.findByText('Balance, May 2031')).toBeInTheDocument()
     expect(screen.getByText('Balance, May 2031').parentElement).toHaveTextContent('at the month end')
     expect(screen.queryByText(/at the rate of/)).toBeNull()
-    expect(screen.getByText('Share of assets').nextElementSibling).toHaveTextContent('—')
   })
 
   it('subtotals each group in the snapshot currency', async () => {
@@ -811,19 +810,18 @@ describe('Accounts screen: the grouped list and the head', () => {
     // the larger bank account takes the base tone, the smaller the next one
     fireEvent.click(screen.getByRole('button', { name: /Harborline Checking/ }))
     expect(container.querySelector('.acc-head .asset-tone--bk-2')).not.toBeNull()
-    // the KPI strip: a foreign account in the snapshot currency at the snapshot's rate of the same month, the share of its assets
+    // the KPI strip: a foreign account in the snapshot currency at the snapshot's rate of the same month
     fireEvent.click(screen.getByRole('button', { name: /Rheinau Bank/ }))
     expect(await screen.findByText('≈ $15,993 at the rate of May 31, 2031')).toBeInTheDocument()
-    expect(screen.getByText('Share of assets').nextElementSibling).toHaveTextContent('8.7%')
   })
 
-  it('«Correct <month>» corrects the last closed month, and only when the account has a balance there', async () => {
+  it('«Edit <month>» corrects the last closed month, and only when the account has a balance there', async () => {
     stubApi(tables, { answer: lastClosed('2031-05') })
     renderPage(<DataPage screen={AccountsView} />)
     // the first account has no May balance: no correction, the menu still offers closing it in the wizard
     expect(await screen.findByRole('heading', { level: 2, name: 'Old Savings' })).toBeInTheDocument()
     await screen.findByRole('button', { name: 'Account actions' })
-    expect(screen.queryByRole('button', { name: 'Correct May 2031' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Edit May 2031' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Account actions' }))
     expect(screen.getAllByRole('menuitem').map(i => i.textContent)).toEqual(['Account settings', 'Close account', 'Delete'])
     fireEvent.click(screen.getByRole('button', { name: 'Account actions' }))

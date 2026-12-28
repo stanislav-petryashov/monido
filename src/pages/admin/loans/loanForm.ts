@@ -20,9 +20,9 @@ export const LOAN_FIELDS = [
 ] as const
 
 /**
- * Loan fields as the form shows them: the name beside the owner, the type on a row of its own, then pairs (principal and
+ * Loan fields as the form shows them: the name, the owner and the type on rows of their own, then pairs (principal and
  * rate, term and payment, issue day and payment day): [column, locale key of the caption]. The currency is chosen in the
- * principal's box and has no field of its own. The caption has no unit: the unit sits in the field (loanUnit). The
+ * principal's box and has no field of its own. An amount's caption has no unit: it sits in the field (loanUnit). The
  * property list of a loan uses LOAN_FIELDS and its fuller captions.
  */
 export const LOAN_FORM = [
@@ -37,9 +37,8 @@ export const LOAN_FORM = [
   ['payment_day',     'data.loans.field.payment_day'],
 ] as const satisfies readonly (readonly [(typeof LOAN_FIELDS)[number][0], string])[]
 
-/** The unit shown in a loan form field: % for the rate, the loan's currency for the amounts (read in the principal's name, drawn in the payment); the term has its years / months dropdown. */
-export function loanUnit(field: string, currency: string | undefined, t: (key: string) => string): string | undefined {
-  if (field === 'rate') return t('common.unit.percent')
+/** The unit shown in a loan form field: the loan's currency for the amounts (read in the principal's name, drawn in the payment); the term has its years / months dropdown. */
+export function loanUnit(field: string, currency: string | undefined): string | undefined {
   if (field === 'principal' || field === 'monthly_payment') return currency || undefined
   return undefined
 }
@@ -158,6 +157,9 @@ export function epPayload(d: Fields) {
   }
 }
 
+/** Locale keys of what a made early payment reduced; the editor's choices are STRATEGY_OPTIONS */
+export const strategyDone = (strategy: string) => `data.loans.ep.reduced.${strategy === 'reduce_term' ? strategy : 'reduce_payment'}`
+
 /** Locale keys of the early-payment strategy captions */
-export const STRATEGY_LABEL: Record<string, string> = { reduce_term: 'data.loans.strategy.reduce_term', reduce_payment: 'data.loans.strategy.reduce_payment' }
+const STRATEGY_LABEL: Record<string, string> = { reduce_term: 'data.loans.strategy.reduce_term', reduce_payment: 'data.loans.strategy.reduce_payment' }
 export const STRATEGY_OPTIONS = Object.entries(STRATEGY_LABEL)

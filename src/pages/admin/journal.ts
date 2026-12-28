@@ -185,7 +185,7 @@ export function journalSummary(e: ChangeEntry, mask = false, compact = false): s
   const category = ['flow_lines', 'category_spending'].includes(e.table_name) && row.category_id != null ? display('category_id', row.category_id) : null
   const identity = [recordedName, category, row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].filter(v => v != null && v !== '').join(', ')
   const keys = Object.keys(row).filter(k => HUMAN_FIELDS[k] && (before && after ? show(before[k]) !== show(after[k]) : row[k] != null && row[k] !== '' && !['name', 'bank', 'source', 'loan_name', 'category_id', 'member', 'valuation_year', 'month', 'date', ...(e.table_name === 'real_estate' ? ['purchase_date', 'purchase_price', 'purchase_currency', 'currency'] : [])].includes(k)))
-  const changes = keys.map(k => `${t(k === 'value' && e.table_name === 'real_estate' ? 'data.journal.human.valuation' : HUMAN_FIELDS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
+  const changes = keys.map(k => `${t(HUMAN_FIELDS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
   return (compact ? [identity || journalTableName(e.table_name), changes] : [journalTableName(e.table_name), identity, t(OP_TITLE[e.op]), changes || t('data.journal.human.detailsBelow')]).filter(Boolean).join('; ')
 }
 

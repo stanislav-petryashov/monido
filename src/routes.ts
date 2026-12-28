@@ -5,7 +5,6 @@ import {
   type TablerIcon,
 } from '@tabler/icons-react'
 import { clientModules } from './modules/client'
-import { AccountsSubtitle } from './pages/admin/accounts/AccountsSubtitle'
 import { CloseMonthAction } from './pages/overview/CloseMonthAction'
 
 /** The frame a page is drawn in: the dashboard header, or the records and settings screen. The menu does not use it. */
@@ -33,8 +32,8 @@ export interface RouteDef {
   primary?: ComponentType
   /** The screen draws its own main action ("Add account") into the title row through `DataPage`'s action slot */
   actionInTitle?: true
-  /** The title row's line under the title in place of the data month and rate (`Freshness`) */
-  subtitle?: ComponentType
+  /** The title row's line under the title in place of the data month and rate (`Freshness`); null: no line */
+  subtitle?: ComponentType | null
   /** A dashboard page without amounts: the title row has no data month, rate or currency pills */
   noAmounts?: true
   badge?: RouteBadge
@@ -69,7 +68,7 @@ export const CORE_ROUTES: RouteDef[] = [
   { section: 'dashboard', path: '/assets', group: 'money', bottomBar: 30, title: 'routes.assets', icon: IconBuildingBank,    order: 20, page: Assets },
   { section: 'dashboard', path: '/available-money', area: '/assets', menu: false, title: 'routes.availableMoney', icon: IconCoins, order: 45, page: AvailableMoney },
   { section: 'data', path: '/close', group: 'main', bottomBar: 20,    title: 'routes.close',    icon: IconCalendarCheck, order: 10, page: MonthClose, badge: 'openMonths' },
-  { section: 'data', path: '/accounts', area: '/assets', menu: false, title: 'routes.accounts', icon: IconWallet,        order: 20, page: Accounts, subtitle: AccountsSubtitle, actionInTitle: true },
+  { section: 'data', path: '/accounts', area: '/assets', menu: false, title: 'routes.accounts', icon: IconWallet,        order: 20, page: Accounts, subtitle: null, actionInTitle: true },
   { section: 'settings', path: '/settings/general', group: 'settings', navigationTitle: 'ux.settingsGeneral', title: 'routes.settings', icon: IconSettings, order: 10, page: Parameters },
   { section: 'settings', path: '/settings/family', area: '/settings/general', menu: false, title: 'routes.familyAccess', icon: IconUsers, order: 15, page: Users },
   { section: 'settings', path: '/settings/history', area: '/settings/general', menu: false,    title: 'routes.history',    icon: IconHistory,        order: 30, page: Journal },

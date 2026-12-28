@@ -73,7 +73,6 @@
       "deleteTitle": "删除账户“{{name}}”？",
       "deleteText": "全部月度历史将被删除。",
       "settings": "账户设置",
-      "correctMonth": "更正{{month}}",
       "menu": "账户操作",
       "tags": "关于账户",
       "ownerFilter": "谁的账户",
@@ -143,7 +142,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "数值",
-        "valuation": "估值",
         "target": "目标",
         "current": "已储蓄",
         "reserve": "安全垫",
@@ -410,7 +408,6 @@
         "addTitle": "提前还款",
         "strategy": "策略",
         "paid": "已还",
-        "method": "还款方式",
         "newPayment": "新月供",
         "credited": "计入本金",
         "note": "备注",
@@ -899,8 +896,7 @@
         "notes": "备注",
         "purchase_date": "购买日期",
         "purchase_price": "购买价格",
-        "purchase_currency": "购买货币",
-        "valuation_year": "估值年份"
+        "purchase_currency": "购买货币"
       },
       "nameRequired": "请输入房产名称",
       "dateRequired": "请输入购买日期",
@@ -917,11 +913,7 @@
       "valuations": "按年估值",
       "valuationOf": "{{year}}年估值",
       "changeFor": "{{year}}年{{change}}",
-      "equityLine": "房产净值{{equity}}，贷款{{ltv}}",
       "notInSnapshot": "有房产不在已结算的快照中",
-      "shareOfAssets": "占资产比例",
-      "shareOf": "{{total}}的{{share}}",
-      "shareTrack": "每处房产占资产的比例",
       "tags": "关于房产",
       "bought": "购于{{date}}",
       "menu": "房产操作",
@@ -933,31 +925,24 @@
       "kpi": {
         "figures": "房产数据",
         "value": "价值",
-        "valuation": "{{year}}年估值",
         "atRate": "按{{date}}汇率 ≈ {{amount}}",
         "since": "自购买以来",
         "ofPrice": "购买价格{{price}}的{{pct}}",
         "perYear": "年均",
-        "overYears_other": "{{count}}年间：{{from}} → {{to}}",
-        "share": "占资产比例",
-        "ofAssets": "资产总额{{total}}中",
-        "valuationOn": "{{year}}年估值，{{date}}"
+        "overYears_other": "{{count}}年间：{{from}} → {{to}}"
       },
       "eq": {
         "figures": "房产净值和贷款",
         "equity": "房产净值",
         "equityMeta": "价值 − {{date}}的贷款余额",
-        "ltv": "贷款价值比",
         "madeOf": "价值{{value}}的构成",
         "barLabel": "价值：房产净值{{equity}}，贷款{{loan}}",
         "equityShare": "房产净值{{pct}}",
         "loanShare": "贷款{{pct}}",
-        "ltv_mortgage": "房贷价值比",
         "equityMeta_mortgage": "价值 − {{date}}的房贷余额",
         "loanShare_mortgage": "房贷{{pct}}",
         "barLabel_mortgage": "价值：房产净值{{equity}}，房贷{{loan}}"
       },
-      "stale": "没有{{year}}年估值：在{{month}}的资产中，该房产按{{valued}}年估值计算。",
       "chart": {
         "title": "按年价值",
         "meta": "自购买以来，以{{currency}}计",
@@ -973,7 +958,6 @@
       },
       "wf": {
         "title": "房产净值如何增长",
-        "meta": "{{start}} → {{end}}，贷款占价值的{{ltv}}",
         "label": "房产净值：购买时{{start}}，现在{{end}}",
         "start": "购买时（{{date}}）",
         "startNoLoan": "购买时（无贷款记录）",
@@ -986,7 +970,6 @@
         "end": "现在（{{month}}）",
         "endShort": "现在",
         "repaidLoan": "已还{{loan}}：{{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}，房贷占价值的{{ltv}}",
         "repaid_mortgage": "已还房贷：{{from}} → {{to}}"
       },
       "tableMeta_other": "{{count}}次估值，最新的在前，以{{currency}}计",
@@ -999,8 +982,7 @@
         "since": "自购买以来{{change}}"
       },
       "changesAll_other": "同时修改该房产的全部{{count}}次估值",
-      "firstValuation": "首次估值：从此该房产计入资产。以购买货币计。",
-      "equityLine_mortgage": "房产净值{{equity}}，房贷{{ltv}}"
+      "firstValuation": "首次估值：从此该房产计入资产。以购买货币计。"
     }
   },
   "ux": {
@@ -1022,20 +1004,13 @@
         "month": "本月",
         "year": "本年",
         "since": "自{{year}}年{{month}}末以来{{pct}}",
-        "share": "占资产比例",
-        "ofAssets": "资产总额{{total}}中",
         "return": "年化收益率",
         "returnSince": "自{{year}}年{{month}}以来赚了 {{gain}}",
         "returnUnknown": "请在月度结算中填写转入或转出的金额",
         "returnShort_other": "{{count}} 个月赚了 {{gain}}；年化收益率需要 6 个月"
       },
       "range": {
-        "title": "12个月余额：从<b>{{min}}</b>到<b>{{max}}</b>",
-        "avg": "平均{{avg}}",
-        "label": "一年内余额的范围，当前{{amount}}",
-        "min": "最低，{{month}}",
-        "now": "当前{{amount}}",
-        "max": "最高"
+        "title": "12个月余额：从<b>{{min}}</b>到<b>{{max}}</b>"
       },
       "yearAgo": "一年前",
       "balance": {
@@ -1054,9 +1029,6 @@
         "less": "较少",
         "more": "较多",
         "note": "描边：最近一个已结算月份；虚线：无数据",
-        "thousands": "{{value}}千",
-        "millions": "{{value}}百万",
-        "summary_other": "余额在{{count}}个月中上升，在{{down}}个月中下降。",
         "biggestUp": "最大升幅：{{month}}，{{change}}。",
         "biggestDown": "最大降幅：{{month}}，{{change}}。"
       },
@@ -1072,7 +1044,6 @@
       },
       "table": {
         "change": "变化",
-        "correct": "更正",
         "metaAll": "最新的在前，全部{{n}}个",
         "metaLast": "最新的在前，最近{{n}}个",
         "noFlows": "此账户不保存收入或支出：只有月末余额。变化包括增长和存入。",

@@ -851,8 +851,6 @@
         "all": "Todo"
       },
       "periodGroup": "Periodo de los cambios",
-      "mapLabel": "Mapa de activos: el área de cada casilla es su valor",
-      "mapScope": "El mapa muestra las posiciones con valor positivo. Las posiciones a cero y negativas siguen en la lista completa y en la composición con signo.",
       "type": {
         "real_estate": "Inmuebles",
         "broker": "Cuentas de inversión",
@@ -862,7 +860,6 @@
       "since": "cambios desde {{date}}",
       "decreasedValue": "Valor reducido",
       "increasedValue": "Valor aumentado",
-      "unchangedValue": "Sin cambios",
       "waterfallTitle": "De qué se compuso el cambio",
       "waterfallLabel": "El cambio de los activos posición a posición, de {{start}} a {{end}}",
       "fxShort": "tipo",
@@ -904,9 +901,6 @@
       "comparisonUnavailable": "comparación no disponible"
     },
     "accounts": {
-      "subtitle_one": "{{count}} cuenta, {{total}} a {{month}}, {{share}} de los activos",
-      "subtitle_many": "{{count}} cuentas, {{total}} a {{month}}, {{share}} de los activos",
-      "subtitle_other": "{{count}} cuentas, {{total}} a {{month}}, {{share}} de los activos",
       "noRate": "sin tipo de cambio: {{count}}"
     }
   },
@@ -1001,10 +995,6 @@
     "loans": {
       "title": "Préstamos",
       "calculatedNote": "Los saldos, intereses e importes de amortización de los préstamos se calculan a partir del cuadro. Compruébalos con tu banco; los importes reales pueden diferir.",
-      "subtitle_one": "{{count}} préstamo, {{total}} a {{date}}, {{payment}} al mes",
-      "subtitle_many": "{{count}} préstamos, {{total}} a {{date}}, {{payment}} al mes",
-      "subtitle_other": "{{count}} préstamos, {{total}} a {{date}}, {{payment}} al mes",
-      "subtitleShare": ", {{share}} de los ingresos de {{month}}",
       "owedOn": "Pendiente a {{date}}",
       "inCapital": "en el patrimonio neto de {{month}}: {{amount}}"
     },
@@ -1017,11 +1007,7 @@
       "valuationAdded": "Tasación añadida",
       "valuationSaved": "Tasación guardada",
       "valuationDeleted": "Tasación eliminada",
-      "noConversion": "No hay tipo de cambio para convertir el valor de un inmueble",
-      "assetsIncomplete": "El total de activos no está disponible o no es positivo en este mes cerrado",
-      "subtitle_one": "{{count}} inmueble, {{total}} a {{month}}, {{share}} de los activos",
-      "subtitle_many": "{{count}} inmuebles, {{total}} a {{month}}, {{share}} de los activos",
-      "subtitle_other": "{{count}} inmuebles, {{total}} a {{month}}, {{share}} de los activos"
+      "noConversion": "No hay tipo de cambio para convertir el valor de un inmueble"
     },
     "goals": {
       "title": "Objetivos"

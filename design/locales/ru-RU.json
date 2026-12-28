@@ -66,6 +66,7 @@
     },
     "Поля и формы": {
       "Field": "Поле формы",
+      "OwnerField": "Выбор владельца",
       "AmountInput": "Ввод суммы",
       "NumberInput": "Ввод числа",
       "PasswordInput": "Ввод пароля",

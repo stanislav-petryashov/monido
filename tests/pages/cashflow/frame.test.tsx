@@ -78,7 +78,7 @@ describe('the KPIs and the period', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Month earlier' }))
     expect(document.querySelector('.cf-period__range')!.textContent).toBe('June 2026')
     expect(kpis()[0]).toMatch(/^Came in\$14,090/)
-    fireEvent.click(screen.getByRole('button', { name: 'Quarter' }))
+    fireEvent.click(screen.getByRole('button', { name: '3 months' }))
     expect(screen.getByText('April–June 2026')).toBeInTheDocument()
   })
 

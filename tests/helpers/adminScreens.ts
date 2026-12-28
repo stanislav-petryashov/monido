@@ -26,7 +26,7 @@ export async function accountMenu(item: string) {
 }
 
 /** A month's «Correct» on Accounts: the head's and the row's are one action under one name; the head's comes first */
-export const correctButton = async (month: string) => (await screen.findAllByRole('button', { name: `Correct ${month}` }))[0]
+export const correctButton = async (month: string) => (await screen.findAllByRole('button', { name: `Edit ${month}` }))[0]
 
 /** Opens the property head's «···» menu (Real estate) and picks `item` from it */
 export async function propertyMenu(item: string) {
@@ -34,5 +34,5 @@ export async function propertyMenu(item: string) {
   fireEvent.click(screen.getByRole('menuitem', { name: item }))
 }
 
-/** Real estate's «Enter the <year> valuation»: the new valuation's editor */
-export const enterValuation = async () => fireEvent.click(await screen.findByRole('button', { name: /^Enter the \d{4} valuation$/ }))
+/** Real estate's «Enter the <year> value»: the new valuation's editor */
+export const enterValuation = async () => fireEvent.click(await screen.findByRole('button', { name: /^Enter the \d{4} value$/ }))

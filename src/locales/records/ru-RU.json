@@ -57,7 +57,7 @@
       "list": "Счета",
       "empty": "Счетов пока нет",
       "newTitle": "Новый счёт",
-      "nameHint": "Например, Квиллмарк Банк, Бризалуна",
+      "nameHint": "Например, Зарплатная карта или Вклад",
       "create": "Добавить",
       "editTitle": "Изменить счёт",
       "history": "История по месяцам",
@@ -79,7 +79,6 @@
       "deleteTitle": "Удалить счёт «{{name}}»?",
       "deleteText": "Вся история месяцев будет удалена.",
       "settings": "Настройки счёта",
-      "correctMonth": "Поправить {{month}}",
       "menu": "Действия со счётом",
       "tags": "О счёте",
       "ownerFilter": "Чьи счета",
@@ -152,7 +151,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "Стоимость",
-        "valuation": "Оценка",
         "target": "Нужно накопить",
         "current": "Накоплено",
         "reserve": "Резерв",
@@ -164,7 +162,7 @@
         "detailsBelow": "Подробности ниже",
         "details": "Технические подробности",
         "undo": {
-          "removeValuation": "Удалить эту оценку. Остальные оценки останутся без изменений.",
+          "removeValuation": "Удалить стоимость за этот год. Остальные годы останутся без изменений.",
           "remove": "Удалить добавленную запись.",
           "restore": "Восстановить удалённую запись.",
           "previous": "Вернуть сохранённые значения до этого изменения."
@@ -425,9 +423,8 @@
       "ep": {
         "title": "Досрочные платежи",
         "addTitle": "Досрочный платёж",
-        "strategy": "Стратегия",
+        "strategy": "Что сократили",
         "paid": "Внесено",
-        "method": "Способ погашения",
         "newPayment": "Новый платёж",
         "credited": "Зачтено в долг",
         "note": "Примечание",
@@ -462,7 +459,11 @@
         "versusReturnHint": "После налогов, в валюте кредита; доходность инвестиций не гарантирована",
         "versusInvest": "При {{pct}} в год инвестирование даст на {{amount}} больше к концу {{date}}",
         "versusRepay": "При {{pct}} в год погашение даст на {{amount}} больше к концу {{date}}",
-        "versusLevel": "При {{pct}} в год к концу {{date}} варианты почти равны"
+        "versusLevel": "При {{pct}} в год к концу {{date}} варианты почти равны",
+        "reduced": {
+          "reduce_term": "Срок",
+          "reduce_payment": "Платёж"
+        }
       },
       "schedule": {
         "nextLabel": "Ближайший платёж",
@@ -489,7 +490,7 @@
         "less": "Только ближайшие"
       },
       "input": {
-        "rate": "Ставка",
+        "rate": "Ставка, % в год",
         "term_months": "Срок",
         "monthly_payment": "Ежемесячный платёж"
       },
@@ -517,7 +518,7 @@
         "balanceOn": "Остаток на {{date}}",
         "balance": "Остаток",
         "afterPayment": "после платежа {{date}}",
-        "inCapital": "в капитале {{month}} {{amount}}",
+        "inCapital": "на конец {{month}} было {{amount}}",
         "payment": "Платёж в месяц",
         "paymentMeta": "{{date}}, из них проценты {{interest}}",
         "paymentNone": "Платёж",
@@ -527,7 +528,7 @@
         "left_few": "осталось {{count}} платежа",
         "left_many": "осталось {{count}} платежей",
         "left_other": "осталось {{count}} платежа",
-        "interest": "Проценты впереди",
+        "interest": "Ещё заплатим процентов",
         "toPay": "всего к выплате {{amount}}",
         "repaidOn": "погашен {{date}}",
         "totalPaid": "Всего выплачено",
@@ -573,7 +574,7 @@
         "paymentsShare": "{{payment}} ({{share}} дохода)",
         "paymentsTrack": "Платёж каждого кредита в месячной сумме",
         "ends": "Когда закончатся",
-        "endsNext": "с {{month}}: {{payment}} в месяц",
+        "endsNext": "с {{month}} останется {{payment}} в месяц",
         "endsLabel": "Сроки кредитов: от выдачи до последнего платежа"
       }
     },
@@ -1061,38 +1062,32 @@
         "notes": "Примечание",
         "purchase_date": "Дата покупки",
         "purchase_price": "Цена покупки",
-        "purchase_currency": "Валюта покупки",
-        "valuation_year": "Год оценки"
+        "purchase_currency": "Валюта покупки"
       },
       "newTitle": "Новый объект",
       "editTitle": "Изменить объект",
-      "noValuations": "Нет оценок",
+      "noValuations": "Стоимость ещё не указана",
       "pick": "Выберите объект из списка",
       "addFirst": "Добавьте первый объект.",
-      "deleteText": "Все оценки будут удалены.",
+      "deleteText": "Вся история стоимости будет удалена.",
       "deleteTitle": "Удалить объект «{{name}}»?",
       "list": "Объекты",
       "empty": "Объектов пока нет",
-      "valuations": "Оценки по годам",
-      "valuationOf": "оценка {{year}}",
+      "valuations": "История стоимости",
+      "valuationOf": "стоимость за {{year}} год",
       "changeFor": "{{change}} за {{year}}",
-      "equityLine": "своя доля {{equity}}, кредит {{ltv}}",
       "notInSnapshot": "Объекта пока нет в капитале: он появится, когда вы закроете месяц.",
-      "shareOfAssets": "Доля в активах",
-      "shareOf": "{{share}} из {{total}}",
-      "shareTrack": "Доля каждого объекта в активах",
       "tags": "Об объекте",
-      "bought": "куплен {{date}}",
+      "bought": "покупка {{date}}",
       "menu": "Действия с объектом",
       "menuEdit": "Изменить объект",
       "menuLoan": "Кредит: {{name}}",
       "menuLink": "Привязать ипотеку: в форме кредита на странице Кредиты",
       "menuDelete": "Удалить объект",
-      "enter": "Внести оценку {{year}}",
+      "enter": "Указать стоимость за {{year}}",
       "kpi": {
         "figures": "Объект в цифрах",
         "value": "Стоимость",
-        "valuation": "оценка {{year}}",
         "atRate": "≈ {{amount}} по курсу на {{date}}",
         "since": "С покупки",
         "ofPrice": "{{pct}} к цене {{price}}",
@@ -1100,42 +1095,37 @@
         "overYears_one": "за {{count}} год: {{from}} → {{to}}",
         "overYears_few": "за {{count}} года: {{from}} → {{to}}",
         "overYears_many": "за {{count}} лет: {{from}} → {{to}}",
-        "overYears_other": "за {{count}} года: {{from}} → {{to}}",
-        "share": "Доля в активах",
-        "ofAssets": "из {{total}} активов",
-        "valuationOn": "оценка {{year}}, на {{date}}"
+        "overYears_other": "за {{count}} года: {{from}} → {{to}}"
       },
       "eq": {
         "figures": "Своя доля и кредит",
         "equity": "Своя доля",
         "equityMeta": "стоимость − остаток кредита на {{date}}",
-        "ltv": "Кредит к стоимости",
         "madeOf": "Из чего состоит стоимость {{value}}",
         "barLabel": "Стоимость: своя доля {{equity}}, кредит {{loan}}",
         "equityShare": "своя доля {{pct}}",
         "loanShare": "кредит {{pct}}",
-        "ltv_mortgage": "Ипотека к стоимости",
         "equityMeta_mortgage": "стоимость − остаток ипотеки на {{date}}",
         "loanShare_mortgage": "ипотека {{pct}}",
-        "barLabel_mortgage": "Стоимость: своя доля {{equity}}, ипотека {{loan}}"
+        "barLabel_mortgage": "Стоимость: своя доля {{equity}}, ипотека {{loan}}",
+        "debt": "Кредит",
+        "debt_mortgage": "Ипотека"
       },
-      "stale": "Оценки {{year}} года нет: в активах {{month}} объект считается по оценке {{valued}} года.",
       "chart": {
         "title": "Стоимость по годам",
         "meta": "с покупки, в {{currency}}",
         "label": "Стоимость объекта {{name}} по годам с покупки",
         "purchase": "покупка {{price}}, {{date}}",
         "purchaseShort": "покупка {{price}}",
-        "noValuation": "нет оценки",
+        "noValuation": "не указана",
         "perYear": "за год",
-        "keyStep": "оценка, действует весь год",
+        "keyStep": "стоимость, действует весь год",
         "keyBuy": "цена покупки",
-        "keyNow": "{{year}}: пока по оценке {{valued}}",
-        "keyBar": "изменение к прошлой оценке"
+        "keyNow": "{{year}}: пока по {{valued}} году",
+        "keyBar": "изменение к прошлой стоимости"
       },
       "wf": {
         "title": "Как росла своя доля",
-        "meta": "{{start}} → {{end}}, кредит {{ltv}} стоимости",
         "label": "Своя доля: {{start}} при покупке, {{end}} сейчас",
         "start": "При покупке ({{date}})",
         "startNoLoan": "При покупке (кредита не было)",
@@ -1148,28 +1138,28 @@
         "end": "Сейчас ({{month}})",
         "endShort": "Сейчас",
         "repaidLoan": "Погашено {{loan}}: {{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}, ипотека {{ltv}} стоимости",
         "repaid_mortgage": "Погашено ипотеки: {{from}} → {{to}}"
       },
-      "tableMeta_one": "{{count}} оценка, новые сверху, в {{currency}}",
-      "tableMeta_few": "{{count}} оценки, новые сверху, в {{currency}}",
-      "tableMeta_many": "{{count}} оценок, новые сверху, в {{currency}}",
-      "tableMeta_other": "{{count}} оценки, новые сверху, в {{currency}}",
-      "vsPrevious": "К прошлой оценке",
+      "tableMeta_one": "{{count}} запись, новые сверху, в {{currency}}",
+      "tableMeta_few": "{{count}} записи, новые сверху, в {{currency}}",
+      "tableMeta_many": "{{count}} записей, новые сверху, в {{currency}}",
+      "tableMeta_other": "{{count}} записи, новые сверху, в {{currency}}",
+      "vsPrevious": "К прошлой стоимости",
       "actions": "Действия",
       "equalsPrice": "= цене покупки",
       "live": {
-        "last": "прошлая оценка {{year}}: {{value}}",
-        "change": "к оценке {{year}}: {{change}} {{pct}}",
+        "last": "прошлая стоимость, {{year}}: {{value}}",
+        "change": "к {{year}} году: {{change}} {{pct}}",
         "since": "с покупки {{change}}"
       },
-      "changesAll_one": "Меняется в {{count}} оценке объекта",
-      "changesAll_few": "Меняется во всех {{count}} оценках объекта сразу",
-      "changesAll_many": "Меняется во всех {{count}} оценках объекта сразу",
-      "changesAll_other": "Меняется во всех {{count}} оценках объекта сразу",
-      "firstValuation": "Первая оценка: с неё объект попадёт в активы. Валюта та же, что у покупки.",
-      "equityLine_mortgage": "своя доля {{equity}}, ипотека {{ltv}}",
-      "enterAny": "Добавить оценку"
+      "changesAll_one": "Меняется в {{count}} записи о стоимости",
+      "changesAll_few": "Меняется сразу во всех {{count}} записях о стоимости",
+      "changesAll_many": "Меняется сразу во всех {{count}} записях о стоимости",
+      "changesAll_other": "Меняется сразу во всех {{count}} записях о стоимости",
+      "firstValuation": "Первая стоимость: с неё объект попадёт в активы. Валюта та же, что у покупки.",
+      "enterAny": "Указать стоимость",
+      "equityOf": "своя доля {{equity}}",
+      "staleValue": "Стоимости за {{year}} год пока нет. Считаем по {{valued}} году."
     }
   },
   "ux": {
@@ -1191,8 +1181,6 @@
         "month": "За месяц",
         "year": "За год",
         "since": "{{pct}} с конца {{month}} {{year}}",
-        "share": "Доля в активах",
-        "ofAssets": "из {{total}} активов",
         "return": "Доходность в год",
         "returnSince": "заработано {{gain}} с {{month}} {{year}}",
         "returnShort_one": "заработано {{gain}} за {{count}} месяц; годовая доходность от 6 месяцев",
@@ -1202,12 +1190,7 @@
         "returnUnknown": "укажите пополнения и выводы при закрытии месяца"
       },
       "range": {
-        "title": "Остаток за 12 месяцев: от <b>{{min}}</b> до <b>{{max}}</b>",
-        "avg": "в среднем {{avg}}",
-        "label": "Диапазон остатка за год, сейчас {{amount}}",
-        "min": "минимум, {{month}}",
-        "now": "сейчас {{amount}}",
-        "max": "максимум"
+        "title": "За 12 месяцев: от <b>{{min}}</b> до <b>{{max}}</b>"
       },
       "yearAgo": "год назад",
       "balance": {
@@ -1221,22 +1204,21 @@
       },
       "heat": {
         "title": "Месяц за месяцем",
-        "meta_one": "изменение остатка: {{count}} месяц в плюс, {{down}} в минус",
-        "meta_few": "изменение остатка: {{count}} месяца в плюс, {{down}} в минус",
-        "meta_many": "изменение остатка: {{count}} месяцев в плюс, {{down}} в минус",
-        "meta_other": "изменение остатка: {{count}} месяца в плюс, {{down}} в минус",
+        "meta_one": "{{count}} месяц в плюс, {{down}} в минус",
+        "meta_few": "{{count}} месяца в плюс, {{down}} в минус",
+        "meta_many": "{{count}} месяцев в плюс, {{down}} в минус",
+        "meta_other": "{{count}} месяца в плюс, {{down}} в минус",
         "label": "Изменение остатка по месяцам, {{from}} – {{to}}",
         "less": "меньше",
         "more": "больше",
         "note": "рамка: последний закрытый месяц, пунктир: нет данных",
-        "thousands": "{{value}}к",
-        "millions": "{{value}}М",
-        "summary_one": "Остаток рос {{count}} месяц и падал {{down}}.",
-        "summary_few": "Остаток рос {{count}} месяца и падал {{down}}.",
-        "summary_many": "Остаток рос {{count}} месяцев и падал {{down}}.",
-        "summary_other": "Остаток рос {{count}} месяца и падал {{down}}.",
         "biggestUp": "Самый большой рост: {{month}}, {{change}}.",
-        "biggestDown": "Самое большое падение: {{month}}, {{change}}."
+        "biggestDown": "Самое большое падение: {{month}}, {{change}}.",
+        "unit": {
+          "one": "в {{currency}}",
+          "thousand": "в тысячах {{currency}}",
+          "million": "в миллионах {{currency}}"
+        }
       },
       "flows": {
         "title": "Доходы и расходы по месяцам",
@@ -1250,7 +1232,6 @@
       },
       "table": {
         "change": "Изменение",
-        "correct": "Поправить",
         "metaAll": "новые сверху, все {{n}}",
         "metaLast": "новые сверху, последние {{n}}",
         "noFlows": "По этому счёту доходы и расходы не ведутся: только остаток на конец месяца. Изменение складывается из роста вложений и взносов.",

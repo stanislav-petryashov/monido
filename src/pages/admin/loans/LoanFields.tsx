@@ -21,8 +21,7 @@ interface LoanFieldInputProps {
   data: Fields
   setData: Dispatch<SetStateAction<Fields>>
   currencies: string[]
-  members: string[]
-  /** The new-loan form: `defaultCurrency` and the first member are the default */
+  /** The new-loan form: `defaultCurrency` is the default */
   adding?: boolean
   /** The new loan's currency until one is chosen: the family currency when listed, else the first */
   defaultCurrency?: string
@@ -31,7 +30,7 @@ interface LoanFieldInputProps {
   invalid?: boolean
   /** The caption, for the fields that name themselves (AmountInput, NumberInput, DateInput, TermInput) */
   label: string
-  /** The suffix inside the field: the loan's currency for an amount, % for the rate */
+  /** The suffix inside the field: the loan's currency for an amount */
   unit?: string
   /** What Field clones in: the caption and the description of the control */
   'aria-labelledby'?: string
@@ -43,7 +42,7 @@ interface LoanFieldInputProps {
  * payment ("Calculated from the amount, rate and term" under it); a payment typed from the bank stays when the loan changes, and a "Use the
  * formula" link under it brings the formula back. A rate that looks like a fraction or a typo is said under the rate.
  */
-export function LoanFieldInput({ field: f, data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
+export function LoanFieldInput({ field: f, data, setData, currencies, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
   const { t } = useTranslation()
   const money = useMoney()
   const set = (value: string) => setData(d => ({ ...d, [f]: value }))
@@ -61,15 +60,6 @@ export function LoanFieldInput({ field: f, data, setData, currencies, members, a
       ))}
     </Select>
   )
-  if (f === 'member') {
-    const member = data[f] ?? (adding ? members[0] : undefined) ?? ''
-    // a stored owner that is empty or no longer in the family stays the chosen option: the dropdown never shows another
-    return (
-      <Select {...aria} value={member} onChange={e => set(e.target.value)}>
-        {(members.includes(member) ? members : [member, ...members]).map(m => <option key={m} value={m}>{m}</option>)}
-      </Select>
-    )
-  }
   if (f === 'issue_date') return (
     <DateInput label={label} {...aria} value={data[f] ?? ''} onChange={set} />
   )

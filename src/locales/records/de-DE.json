@@ -74,7 +74,6 @@
       "deleteTitle": "Konto „{{name}}“ löschen?",
       "deleteText": "Der gesamte Monatsverlauf wird gelöscht.",
       "settings": "Kontoeinstellungen",
-      "correctMonth": "{{month}} korrigieren",
       "menu": "Aktionen für das Konto",
       "tags": "Über das Konto",
       "ownerFilter": "Wessen Konten",
@@ -145,7 +144,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "Wert",
-        "valuation": "Bewertung",
         "target": "Ziel",
         "current": "Gespart",
         "reserve": "Reserve",
@@ -412,7 +410,6 @@
         "addTitle": "Sondertilgung",
         "strategy": "Strategie",
         "paid": "Gezahlt",
-        "method": "Art der Tilgung",
         "newPayment": "Neue Rate",
         "credited": "Auf die Tilgung angerechnet",
         "note": "Notiz",
@@ -919,8 +916,7 @@
         "notes": "Notiz",
         "purchase_date": "Kaufdatum",
         "purchase_price": "Kaufpreis",
-        "purchase_currency": "Kaufwährung",
-        "valuation_year": "Bewertungsjahr"
+        "purchase_currency": "Kaufwährung"
       },
       "nameRequired": "Geben Sie einen Namen für die Immobilie ein",
       "dateRequired": "Geben Sie ein Kaufdatum ein",
@@ -937,11 +933,7 @@
       "valuations": "Bewertungen nach Jahr",
       "valuationOf": "Bewertung {{year}}",
       "changeFor": "{{change}} für {{year}}",
-      "equityLine": "Eigenkapital {{equity}}, Kredit {{ltv}}",
       "notInSnapshot": "Eine Immobilie ist nicht im abgeschlossenen Stand enthalten",
-      "shareOfAssets": "Anteil an den Vermögenswerten",
-      "shareOf": "{{share}} von {{total}}",
-      "shareTrack": "Der Anteil jeder Immobilie an den Vermögenswerten",
       "tags": "Über die Immobilie",
       "bought": "gekauft am {{date}}",
       "menu": "Aktionen für die Immobilie",
@@ -953,32 +945,25 @@
       "kpi": {
         "figures": "Die Immobilie in Zahlen",
         "value": "Wert",
-        "valuation": "Bewertung {{year}}",
         "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
         "since": "Seit dem Kauf",
         "ofPrice": "{{pct}} des Preises {{price}}",
         "perYear": "Durchschnitt pro Jahr",
         "overYears_one": "über {{count}} Jahr: {{from}} → {{to}}",
-        "overYears_other": "über {{count}} Jahre: {{from}} → {{to}}",
-        "share": "Anteil an den Vermögenswerten",
-        "ofAssets": "von {{total}} an Vermögenswerten",
-        "valuationOn": "Bewertung {{year}}, zum {{date}}"
+        "overYears_other": "über {{count}} Jahre: {{from}} → {{to}}"
       },
       "eq": {
         "figures": "Eigenkapital und Kredit",
         "equity": "Eigenkapital",
         "equityMeta": "Wert − Kreditsaldo am {{date}}",
-        "ltv": "Beleihungsquote",
         "madeOf": "Woraus sich der Wert {{value}} zusammensetzt",
         "barLabel": "Der Wert: Eigenkapital {{equity}}, Kredit {{loan}}",
         "equityShare": "Eigenkapital {{pct}}",
         "loanShare": "Kredit {{pct}}",
-        "ltv_mortgage": "Beleihungsquote der Hypothek",
         "equityMeta_mortgage": "Wert − Hypothekensaldo am {{date}}",
         "loanShare_mortgage": "Hypothek {{pct}}",
         "barLabel_mortgage": "Der Wert: Eigenkapital {{equity}}, Hypothek {{loan}}"
       },
-      "stale": "Keine Bewertung für {{year}}: In den Vermögenswerten von {{month}} zählt die Immobilie mit ihrer Bewertung von {{valued}}.",
       "chart": {
         "title": "Wert nach Jahr",
         "meta": "seit dem Kauf, in {{currency}}",
@@ -994,7 +979,6 @@
       },
       "wf": {
         "title": "Wie das Eigenkapital gewachsen ist",
-        "meta": "{{start}} → {{end}}, Kredit {{ltv}} des Werts",
         "label": "Eigenkapital: {{start}} beim Kauf, {{end}} jetzt",
         "start": "Beim Kauf ({{date}})",
         "startNoLoan": "Beim Kauf (kein Kredit erfasst)",
@@ -1007,7 +991,6 @@
         "end": "Jetzt ({{month}})",
         "endShort": "Jetzt",
         "repaidLoan": "Getilgt {{loan}}: {{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}, Hypothek {{ltv}} des Werts",
         "repaid_mortgage": "Hypothek getilgt: {{from}} → {{to}}"
       },
       "tableMeta_one": "{{count}} Bewertung, neueste zuerst, in {{currency}}",
@@ -1022,8 +1005,7 @@
       },
       "changesAll_one": "Ändert die {{count}} Bewertung der Immobilie",
       "changesAll_other": "Ändert alle {{count}} Bewertungen der Immobilie auf einmal",
-      "firstValuation": "Erste Bewertung: Ab ihr zählt die Immobilie zu den Vermögenswerten. Sie ist in der Kaufwährung.",
-      "equityLine_mortgage": "Eigenkapital {{equity}}, Hypothek {{ltv}}"
+      "firstValuation": "Erste Bewertung: Ab ihr zählt die Immobilie zu den Vermögenswerten. Sie ist in der Kaufwährung."
     }
   },
   "ux": {
@@ -1045,8 +1027,6 @@
         "month": "Im Monat",
         "year": "Im Jahr",
         "since": "{{pct}} seit Ende {{month}} {{year}}",
-        "share": "Anteil an den Vermögenswerten",
-        "ofAssets": "von {{total}} an Vermögenswerten",
         "return": "Rendite pro Jahr",
         "returnSince": "{{gain}} verdient seit {{month}} {{year}}",
         "returnUnknown": "Tragen Sie in „Monat abschließen“ ein, was eingezahlt oder entnommen wurde",
@@ -1054,12 +1034,7 @@
         "returnShort_other": "{{gain}} verdient in {{count}} Monaten; die Jahresrendite braucht 6"
       },
       "range": {
-        "title": "Saldo über 12 Monate: von <b>{{min}}</b> bis <b>{{max}}</b>",
-        "avg": "im Schnitt {{avg}}",
-        "label": "Die Spanne des Saldos über das Jahr, jetzt {{amount}}",
-        "min": "Minimum, {{month}}",
-        "now": "jetzt {{amount}}",
-        "max": "Maximum"
+        "title": "Saldo über 12 Monate: von <b>{{min}}</b> bis <b>{{max}}</b>"
       },
       "yearAgo": "vor einem Jahr",
       "balance": {
@@ -1079,10 +1054,6 @@
         "less": "weniger",
         "more": "mehr",
         "note": "umrandet: der letzte abgeschlossene Monat; gestrichelt: keine Daten",
-        "thousands": "{{value}} Tsd.",
-        "millions": "{{value}} Mio.",
-        "summary_one": "Der Saldo stieg in {{count}} Monat und fiel in {{down}}.",
-        "summary_other": "Der Saldo stieg in {{count}} Monaten und fiel in {{down}}.",
         "biggestUp": "Der größte Anstieg: {{month}}, {{change}}.",
         "biggestDown": "Der größte Rückgang: {{month}}, {{change}}."
       },
@@ -1098,7 +1069,6 @@
       },
       "table": {
         "change": "Änderung",
-        "correct": "Korrigieren",
         "metaAll": "neueste zuerst, alle {{n}}",
         "metaLast": "neueste zuerst, die letzten {{n}}",
         "noFlows": "Für dieses Konto werden keine Einnahmen oder Ausgaben geführt, nur der Saldo am Monatsende. Die Änderung ist Wachstum und Einzahlungen.",

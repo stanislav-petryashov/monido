@@ -75,7 +75,6 @@
       "deleteTitle": "Supprimer le compte « {{name}} » ?",
       "deleteText": "Tout l’historique mensuel sera supprimé.",
       "settings": "Paramètres du compte",
-      "correctMonth": "Corriger {{month}}",
       "menu": "Actions sur le compte",
       "tags": "À propos du compte",
       "ownerFilter": "Titulaire",
@@ -147,7 +146,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "Valeur",
-        "valuation": "Estimation",
         "target": "Cible",
         "current": "Épargné",
         "reserve": "Réserve",
@@ -414,7 +412,6 @@
         "addTitle": "Remboursement anticipé",
         "strategy": "Stratégie",
         "paid": "Payé",
-        "method": "Mode de remboursement",
         "newPayment": "Nouvelle mensualité",
         "credited": "Imputé au capital",
         "note": "Remarque",
@@ -939,8 +936,7 @@
         "notes": "Remarque",
         "purchase_date": "Date d’achat",
         "purchase_price": "Prix d’achat",
-        "purchase_currency": "Devise d’achat",
-        "valuation_year": "Année de l’estimation"
+        "purchase_currency": "Devise d’achat"
       },
       "nameRequired": "Saisissez le nom du bien",
       "dateRequired": "Saisissez une date d’achat",
@@ -957,11 +953,7 @@
       "valuations": "Estimations par année",
       "valuationOf": "estimation {{year}}",
       "changeFor": "{{change}} sur {{year}}",
-      "equityLine": "valeur nette {{equity}}, crédit {{ltv}}",
       "notInSnapshot": "Un bien ne figure pas dans l’instantané clôturé",
-      "shareOfAssets": "Part des actifs",
-      "shareOf": "{{share}} de {{total}}",
-      "shareTrack": "La part de chaque bien dans les actifs",
       "tags": "À propos du bien",
       "bought": "acheté le {{date}}",
       "menu": "Actions sur le bien",
@@ -973,33 +965,26 @@
       "kpi": {
         "figures": "Le bien en chiffres",
         "value": "Valeur",
-        "valuation": "estimation {{year}}",
         "atRate": "≈ {{amount}} au taux du {{date}}",
         "since": "Depuis l’achat",
         "ofPrice": "{{pct}} du prix {{price}}",
         "perYear": "Moyenne par an",
         "overYears_one": "sur {{count}} an : {{from}} → {{to}}",
         "overYears_many": "sur {{count}} ans : {{from}} → {{to}}",
-        "overYears_other": "sur {{count}} ans : {{from}} → {{to}}",
-        "share": "Part des actifs",
-        "ofAssets": "sur {{total}} d’actifs",
-        "valuationOn": "estimation {{year}}, au {{date}}"
+        "overYears_other": "sur {{count}} ans : {{from}} → {{to}}"
       },
       "eq": {
         "figures": "Valeur nette et crédit",
         "equity": "Valeur nette",
         "equityMeta": "valeur − solde du crédit au {{date}}",
-        "ltv": "Taux d’endettement du bien",
         "madeOf": "De quoi se compose la valeur {{value}}",
         "barLabel": "La valeur : valeur nette {{equity}}, crédit {{loan}}",
         "equityShare": "valeur nette {{pct}}",
         "loanShare": "crédit {{pct}}",
-        "ltv_mortgage": "Part du crédit immobilier dans la valeur",
         "equityMeta_mortgage": "valeur − solde du crédit immobilier au {{date}}",
         "loanShare_mortgage": "crédit immobilier {{pct}}",
         "barLabel_mortgage": "La valeur : valeur nette {{equity}}, crédit immobilier {{loan}}"
       },
-      "stale": "Pas d’estimation {{year}} : dans les actifs en {{month}}, le bien compte à son estimation {{valued}}.",
       "chart": {
         "title": "Valeur par année",
         "meta": "depuis l’achat, en {{currency}}",
@@ -1015,7 +1000,6 @@
       },
       "wf": {
         "title": "Comment la valeur nette a augmenté",
-        "meta": "{{start}} → {{end}}, crédit {{ltv}} de la valeur",
         "label": "Valeur nette : {{start}} à l’achat, {{end}} maintenant",
         "start": "À l’achat ({{date}})",
         "startNoLoan": "À l’achat (aucun crédit enregistré)",
@@ -1028,7 +1012,6 @@
         "end": "Maintenant ({{month}})",
         "endShort": "Maintenant",
         "repaidLoan": "Remboursé {{loan}} : {{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}, crédit immobilier {{ltv}} de la valeur",
         "repaid_mortgage": "Crédit immobilier remboursé : {{from}} → {{to}}"
       },
       "tableMeta_one": "{{count}} estimation, les plus récentes d’abord, en {{currency}}",
@@ -1045,8 +1028,7 @@
       "changesAll_one": "Modifie l’unique estimation du bien",
       "changesAll_many": "Modifie les {{count}} estimations du bien d’un coup",
       "changesAll_other": "Modifie les {{count}} estimations du bien d’un coup",
-      "firstValuation": "Première estimation : à partir d’elle, le bien entre dans les actifs. Elle est dans la devise d’achat.",
-      "equityLine_mortgage": "valeur nette {{equity}}, crédit immobilier {{ltv}}"
+      "firstValuation": "Première estimation : à partir d’elle, le bien entre dans les actifs. Elle est dans la devise d’achat."
     }
   },
   "ux": {
@@ -1068,8 +1050,6 @@
         "month": "Sur le mois",
         "year": "Sur l’année",
         "since": "{{pct}} depuis fin {{month}} {{year}}",
-        "share": "Part des actifs",
-        "ofAssets": "sur {{total}} d’actifs",
         "return": "Rendement annuel",
         "returnSince": "{{gain}} gagnés depuis {{month}} {{year}}",
         "returnUnknown": "saisissez dans Clôturer le mois ce qui a été versé ou retiré",
@@ -1078,12 +1058,7 @@
         "returnShort_other": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6"
       },
       "range": {
-        "title": "Solde sur 12 mois : de <b>{{min}}</b> à <b>{{max}}</b>",
-        "avg": "en moyenne {{avg}}",
-        "label": "La fourchette du solde sur l’année, actuellement {{amount}}",
-        "min": "plus bas, {{month}}",
-        "now": "actuellement {{amount}}",
-        "max": "plus haut"
+        "title": "Solde sur 12 mois : de <b>{{min}}</b> à <b>{{max}}</b>"
       },
       "yearAgo": "il y a un an",
       "balance": {
@@ -1104,11 +1079,6 @@
         "less": "moins",
         "more": "plus",
         "note": "encadré : le dernier mois clôturé ; en pointillés : pas de données",
-        "thousands": "{{value}} k",
-        "millions": "{{value}} M",
-        "summary_one": "Le solde a augmenté sur {{count}} mois et baissé sur {{down}}.",
-        "summary_many": "Le solde a augmenté sur {{count}} mois et baissé sur {{down}}.",
-        "summary_other": "Le solde a augmenté sur {{count}} mois et baissé sur {{down}}.",
         "biggestUp": "La plus forte hausse : {{month}}, {{change}}.",
         "biggestDown": "La plus forte baisse : {{month}}, {{change}}."
       },
@@ -1124,7 +1094,6 @@
       },
       "table": {
         "change": "Variation",
-        "correct": "Corriger",
         "metaAll": "les plus récents d’abord, les {{n}}",
         "metaLast": "les plus récents d’abord, les {{n}} derniers",
         "noFlows": "Aucun revenu ni dépense n’est conservé pour ce compte : seulement le solde de fin de mois. La variation correspond à la croissance et aux versements.",

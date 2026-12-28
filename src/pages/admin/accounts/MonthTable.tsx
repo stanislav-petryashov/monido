@@ -1,9 +1,10 @@
+import { IconPencil } from '@tabler/icons-react'
 import { ShowAll } from '../../../components/ui/ShowAll'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../../domain/dates'
 import { round2 } from '../../../domain/fx'
-import { fmtMonthYear, fmtNum } from '../../../lib/formatters'
+import { fmtMonth, fmtMonthYear, fmtNum } from '../../../lib/formatters'
 import { PHONE, useMedia } from '../../../lib/media'
 import { signed } from '../../../lib/pageHelpers'
 import { Notice } from '../../../components/ui/Notice'
@@ -32,7 +33,7 @@ interface MonthTableProps {
   hasFlows: boolean
   /** The note that the account keeps only its balance (cash flow on, no flows) */
   balanceOnly: boolean
-  /** «Correct» on each row, which opens the month editor; null — the viewer cannot edit */
+  /** The pencil on each row, which opens the month editor; null — the viewer cannot edit */
   onCorrect: ((rec: MonthRecord) => void) | null
   /** The month editor, drawn above the table */
   editor?: ReactNode
@@ -40,7 +41,7 @@ interface MonthTableProps {
 
 /**
  * «Monthly history»: month, balance, the change against the month before («—» for the first month and after a gap),
- * income and expenses when the account has any, «Correct»; newest first, the last 12 until «Show all N months».
+ * income and expenses when the account has any, all in whole units, the pencil; newest first, the last 12 until «Show all N months».
  * Keyed by the account, so a new account starts folded.
  */
 export function MonthTable({ history, currency, closedThrough, hasFlows, balanceOnly, onCorrect, editor }: MonthTableProps) {
@@ -50,8 +51,8 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
   const tableId = useId()
   const [all, setAll] = useState(false)
   const shown = all ? history : history.slice(0, CAP)
-  // the exact figures, cents when there are some; the currency is in the headers
-  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 2))
+  // the currency is in the headers
+  const money = (v: number) => (hidden ? PRIVACY_MASK : fmtNum(v, 0))
   const phone = useMedia(PHONE)
   const inCurrency = (label: string) => (phone ? label : t('data.field.inCurrency', { label, currency }))
   const changeOf = (i: number): number | null => {
@@ -80,7 +81,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
                   <th className="td-num acc-months__flow">{inCurrency(t('pages.accounts.flows.income'))}</th>
                   <th className="td-num acc-months__flow">{inCurrency(t('pages.accounts.flows.expense'))}</th>
                 </>}
-                {onCorrect && <th className="td-actions"><span className="sr-only">{t('pages.accounts.table.correct')}</span></th>}
+                {onCorrect && <th className="td-actions"><span className="sr-only">{t('data.common.edit')}</span></th>}
               </tr>
             </thead>
             <tbody>
@@ -100,8 +101,8 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
                     </>}
                     {onCorrect && (
                       <td className="td-actions">
-                        <button type="button" className="btn btn--quiet acc-months__fix" aria-label={t('data.accounts.correctMonth', { month: fmtMonthYear(rec.ym) })}
-                          onClick={() => onCorrect(rec)}>{t('pages.accounts.table.correct')}</button>
+                        <button type="button" className="icon-btn" title={t('data.accounts.editMonth', { month: fmtMonth(rec.ym) })} aria-label={t('data.accounts.editMonth', { month: fmtMonth(rec.ym) })}
+                          onClick={() => onCorrect(rec)}><IconPencil size={18} aria-hidden="true" /></button>
                       </td>
                     )}
                   </tr>

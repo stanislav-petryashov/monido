@@ -851,8 +851,6 @@
         "all": "Todo o período"
       },
       "periodGroup": "Período das variações",
-      "mapLabel": "Mapa de ativos: a área de cada bloco é o valor dele",
-      "mapScope": "O mapa mostra os itens com valor positivo. Itens com valor zero ou negativo continuam na lista completa e na composição com sinal.",
       "type": {
         "real_estate": "Imóveis",
         "broker": "Contas de corretora",
@@ -862,7 +860,6 @@
       "since": "variações desde {{date}}",
       "decreasedValue": "Valor diminuiu",
       "increasedValue": "Valor aumentou",
-      "unchangedValue": "Sem variação",
       "waterfallTitle": "O que compôs a variação",
       "waterfallLabel": "A variação dos ativos item por item, de {{start}} a {{end}}",
       "fxShort": "câmbio",
@@ -904,9 +901,6 @@
       "comparisonUnavailable": "comparação indisponível"
     },
     "accounts": {
-      "subtitle_one": "{{count}} conta, {{total}} em {{month}}, {{share}} dos ativos",
-      "subtitle_many": "{{count}} contas, {{total}} em {{month}}, {{share}} dos ativos",
-      "subtitle_other": "{{count}} contas, {{total}} em {{month}}, {{share}} dos ativos",
       "noRate": "sem câmbio: {{count}}"
     }
   },
@@ -1001,10 +995,6 @@
     "loans": {
       "title": "Empréstimos",
       "calculatedNote": "Os saldos, os juros e os valores de quitação dos empréstimos são calculados pelo cronograma. Confira com seu banco; os valores reais podem ser diferentes.",
-      "subtitle_one": "{{count}} empréstimo, {{total}} em {{date}}, {{payment}} por mês",
-      "subtitle_many": "{{count}} empréstimos, {{total}} em {{date}}, {{payment}} por mês",
-      "subtitle_other": "{{count}} empréstimos, {{total}} em {{date}}, {{payment}} por mês",
-      "subtitleShare": ", {{share}} das receitas de {{month}}",
       "owedOn": "Saldo devedor em {{date}}",
       "inCapital": "no patrimônio líquido de {{month}}: {{amount}}"
     },
@@ -1017,11 +1007,7 @@
       "valuationAdded": "Avaliação adicionada",
       "valuationSaved": "Avaliação salva",
       "valuationDeleted": "Avaliação excluída",
-      "noConversion": "Sem taxa de câmbio para converter o valor de um imóvel",
-      "assetsIncomplete": "O total dos ativos não está disponível ou não é positivo neste mês fechado",
-      "subtitle_one": "{{count}} imóvel, {{total}} em {{month}}, {{share}} dos ativos",
-      "subtitle_many": "{{count}} imóveis, {{total}} em {{month}}, {{share}} dos ativos",
-      "subtitle_other": "{{count}} imóveis, {{total}} em {{month}}, {{share}} dos ativos"
+      "noConversion": "Sem taxa de câmbio para converter o valor de um imóvel"
     },
     "goals": {
       "title": "Metas"

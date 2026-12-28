@@ -53,7 +53,7 @@ describe('what changed our net worth', () => {
   it('with tracking off: the period, the notice and the block in the balances form', () => {
     open('', untracked)
     expect(screen.getByText('Income and expenses tracking is off')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Quarter' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '3 months' })).toBeInTheDocument()
     expect(card().getByText('Change in accounts')).toBeInTheDocument()
     expect(card().queryByText('Saved from income')).toBeNull()
   })

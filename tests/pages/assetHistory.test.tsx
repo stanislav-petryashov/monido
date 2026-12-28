@@ -59,7 +59,7 @@ describe('Assets history card', () => {
 
   it('widens the window with the period: 12 for the quarter, 2 years for the year, 36 months for all time unshaded', () => {
     renderPage(<Assets />, withHistory())
-    pick('Quarter')
+    pick('3 months')
     expect(within(card()).getByRole('img')).toHaveAccessibleName('12 months to June 2031')
     pick('Year')
     expect(within(card()).getByRole('heading')).toHaveTextContent('Assets over 2 years')

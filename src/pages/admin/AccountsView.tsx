@@ -14,7 +14,7 @@ import type { AccountMonthRequest, AccountUpdateRequest, Row } from '../../domai
 import { accountKey, resolveAccountLink, listAccounts, tracksTransfers, type AccountRef } from '../../domain/accounts'
 import { accountStats } from '../../domain/accountStats'
 import { monthEnd, monthOf } from '../../domain/dates'
-import { fmtMonth, fmtMonthYear } from '../../lib/formatters'
+import { fmtMonth } from '../../lib/formatters'
 import { PHONE, mediaMatches, useMedia } from '../../lib/media'
 import { navigate } from '../../lib/router'
 import { useSnapshot } from '../../lib/useFinanceData'
@@ -176,7 +176,7 @@ export function AccountsView() {
   const [monthBaseline, setMonthBaseline] = useState(mForm)
   /** The month's stored values as the form opened them: the save names them, so a change made meanwhile is refused */
   const monthExpected = useRef<AccountMonthRequest['expected']>(undefined)
-  /** The month editor sits above the table, far below the head's «Correct»: it comes into view when it opens */
+  /** The month editor sits above the table, far below the head's «Edit <month>»: it comes into view when it opens */
   const monthFormRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
     if (!addingMonth) return
@@ -307,7 +307,7 @@ export function AccountsView() {
 
   /** The month the detail's figures are of: the last closed one (the newest balance while the wizard is unknown) */
   const lastMonth = closedThrough ?? history.find(rec => rec.balanceRowid !== null)?.ym ?? null
-  /** «Correct <month>»: that month, when the account has a balance there */
+  /** «Edit <month>»: that month, when the account has a balance there */
   const correctRec = history.find(rec => rec.ym === lastMonth && rec.balanceRowid !== null)
   /** The account's balances and flows up to that month, oldest first: what the figures and the charts read */
   const series = useMemo(() => {
@@ -325,7 +325,7 @@ export function AccountsView() {
     : undefined
   const [chartWindow, setChartWindow] = useState<AccountWindow>('12')
   const phone = useMedia(PHONE)
-  // the snapshot's value and share are of its month: a different month (the wizard unknown, or one closed since) gives none
+  // the snapshot's value is of its month: a different month (the wizard unknown, or one closed since) gives none
   const held = sel ? capital?.accounts.find(a => a.name === sel.bank && a.member === sel.member) : undefined
   /** An account is closed in the wizard: say so and offer to go there */
   async function closeInWizard(acc: BankAccount) {
@@ -406,7 +406,7 @@ export function AccountsView() {
               <>
                 <AccountHead acc={sel} members={familyOrder}
                   tone={toneOf({ kind: 'account', name: sel.bank, member: sel.member, type: listType(sel) })}
-                  correct={canEdit && correctRec ? { label: t('data.accounts.correctMonth', { month: fmtMonthYear(correctRec.ym) }), onClick: () => void discard(() => startEditMonth(correctRec)) } : null}
+                  correct={canEdit && correctRec ? { label: t('data.accounts.editMonth', { month: fmtMonth(correctRec.ym) }), onClick: () => void discard(() => startEditMonth(correctRec)) } : null}
                   menu={canEdit ? [
                     { label: t('data.accounts.settings'), onSelect: () => void discard(() => startEditAccount(sel)) },
                     { label: t('data.accounts.close'), onSelect: () => void closeInWizard(sel) },
@@ -414,8 +414,8 @@ export function AccountsView() {
                   ] : []} />
                 {stats && lastMonth && <>
                   <AccountKpis stats={stats} month={lastMonth} currency={sel.currency} ret={accountRet}
-                    base={capital && snapshot && monthOf(capital.date) === lastMonth ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, assets: capital.assets, date: capital.date } : null} />
-                  {stats.range && <UsualRange range={stats.range} last={stats.last} currency={sel.currency} />}
+                    base={capital && snapshot && monthOf(capital.date) === lastMonth ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null} />
+                  {stats.range && <UsualRange range={stats.range} currency={sel.currency} />}
                   <AccountFindings findings={stats.findings} currency={sel.currency} />
                 </>}
               </>

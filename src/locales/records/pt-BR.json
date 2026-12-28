@@ -75,7 +75,6 @@
       "deleteTitle": "Excluir a conta “{{name}}”?",
       "deleteText": "Todo o histórico mensal será excluído.",
       "settings": "Configurações da conta",
-      "correctMonth": "Corrigir {{month}}",
       "menu": "Ações da conta",
       "tags": "Sobre a conta",
       "ownerFilter": "De quem são as contas",
@@ -147,7 +146,6 @@
       "historySpan": "{{first}} – {{last}}",
       "human": {
         "value": "Valor",
-        "valuation": "Avaliação",
         "target": "Alvo",
         "current": "Poupado",
         "reserve": "Colchão",
@@ -414,7 +412,6 @@
         "addTitle": "Amortização antecipada",
         "strategy": "Estratégia",
         "paid": "Pago",
-        "method": "Forma de amortização",
         "newPayment": "Nova parcela",
         "credited": "Abatido do principal",
         "note": "Nota",
@@ -939,8 +936,7 @@
         "notes": "Nota",
         "purchase_date": "Data da compra",
         "purchase_price": "Preço de compra",
-        "purchase_currency": "Moeda da compra",
-        "valuation_year": "Ano da avaliação"
+        "purchase_currency": "Moeda da compra"
       },
       "nameRequired": "Informe o nome do imóvel",
       "dateRequired": "Informe a data da compra",
@@ -957,11 +953,7 @@
       "valuations": "Avaliações por ano",
       "valuationOf": "avaliação {{year}}",
       "changeFor": "{{change}} em {{year}}",
-      "equityLine": "valor líquido {{equity}}, empréstimo {{ltv}}",
       "notInSnapshot": "Um imóvel não está nos dados do mês fechado",
-      "shareOfAssets": "Parte dos ativos",
-      "shareOf": "{{share}} de {{total}}",
-      "shareTrack": "A parte de cada imóvel nos ativos",
       "tags": "Sobre o imóvel",
       "bought": "comprado em {{date}}",
       "menu": "Ações do imóvel",
@@ -973,33 +965,26 @@
       "kpi": {
         "figures": "O imóvel em números",
         "value": "Valor",
-        "valuation": "avaliação {{year}}",
         "atRate": "≈ {{amount}} à taxa de {{date}}",
         "since": "Desde a compra",
         "ofPrice": "{{pct}} do preço {{price}}",
         "perYear": "Média por ano",
         "overYears_one": "em {{count}} ano: {{from}} → {{to}}",
         "overYears_many": "em {{count}} anos: {{from}} → {{to}}",
-        "overYears_other": "em {{count}} anos: {{from}} → {{to}}",
-        "share": "Parte dos ativos",
-        "ofAssets": "de {{total}} em ativos",
-        "valuationOn": "avaliação {{year}}, em {{date}}"
+        "overYears_other": "em {{count}} anos: {{from}} → {{to}}"
       },
       "eq": {
         "figures": "Valor líquido e o empréstimo",
         "equity": "Valor líquido",
         "equityMeta": "valor − saldo do empréstimo em {{date}}",
-        "ltv": "Empréstimo sobre o valor",
         "madeOf": "Do que é composto o valor {{value}}",
         "barLabel": "O valor: valor líquido {{equity}}, empréstimo {{loan}}",
         "equityShare": "valor líquido {{pct}}",
         "loanShare": "empréstimo {{pct}}",
-        "ltv_mortgage": "Financiamento sobre o valor",
         "equityMeta_mortgage": "valor − saldo do financiamento em {{date}}",
         "loanShare_mortgage": "financiamento {{pct}}",
         "barLabel_mortgage": "O valor: valor líquido {{equity}}, financiamento {{loan}}"
       },
-      "stale": "Sem avaliação de {{year}}: nos ativos de {{month}}, o imóvel conta pela avaliação de {{valued}}.",
       "chart": {
         "title": "Valor por ano",
         "meta": "desde a compra, em {{currency}}",
@@ -1015,7 +1000,6 @@
       },
       "wf": {
         "title": "Como o valor líquido cresceu",
-        "meta": "{{start}} → {{end}}, empréstimo {{ltv}} do valor",
         "label": "Valor líquido: {{start}} na compra, {{end}} agora",
         "start": "Na compra ({{date}})",
         "startNoLoan": "Na compra (sem empréstimo registrado)",
@@ -1028,7 +1012,6 @@
         "end": "Agora ({{month}})",
         "endShort": "Agora",
         "repaidLoan": "Amortizado {{loan}}: {{from}} → {{to}}",
-        "meta_mortgage": "{{start}} → {{end}}, financiamento {{ltv}} do valor",
         "repaid_mortgage": "Financiamento amortizado: {{from}} → {{to}}"
       },
       "tableMeta_one": "{{count}} avaliação, as mais recentes primeiro, em {{currency}}",
@@ -1045,8 +1028,7 @@
       "changesAll_one": "Altera a única avaliação do imóvel",
       "changesAll_many": "Altera todas as {{count}} avaliações do imóvel de uma vez",
       "changesAll_other": "Altera todas as {{count}} avaliações do imóvel de uma vez",
-      "firstValuation": "Primeira avaliação: a partir dela, o imóvel entra nos ativos. Ela fica na moeda da compra.",
-      "equityLine_mortgage": "valor líquido {{equity}}, financiamento {{ltv}}"
+      "firstValuation": "Primeira avaliação: a partir dela, o imóvel entra nos ativos. Ela fica na moeda da compra."
     }
   },
   "ux": {
@@ -1068,8 +1050,6 @@
         "month": "No mês",
         "year": "No ano",
         "since": "{{pct}} desde o fim de {{month}} de {{year}}",
-        "share": "Parte dos ativos",
-        "ofAssets": "de {{total}} em ativos",
         "return": "Rentabilidade anual",
         "returnSince": "ganhou {{gain}} desde {{month}} de {{year}}",
         "returnUnknown": "informe em Fechar o mês o que foi aportado ou resgatado",
@@ -1078,12 +1058,7 @@
         "returnShort_other": "ganhou {{gain}} em {{count}} meses; a rentabilidade anual precisa de 6"
       },
       "range": {
-        "title": "Saldo em 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>",
-        "avg": "em média {{avg}}",
-        "label": "A faixa do saldo no ano, agora {{amount}}",
-        "min": "mínimo, {{month}}",
-        "now": "agora {{amount}}",
-        "max": "máximo"
+        "title": "Saldo em 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>"
       },
       "yearAgo": "há um ano",
       "balance": {
@@ -1104,11 +1079,6 @@
         "less": "menos",
         "more": "mais",
         "note": "contornado: o último mês fechado; tracejado: sem dados",
-        "thousands": "{{value}} mil",
-        "millions": "{{value}} mi",
-        "summary_one": "O saldo subiu em {{count}} mês e caiu em {{down}}.",
-        "summary_many": "O saldo subiu em {{count}} meses e caiu em {{down}}.",
-        "summary_other": "O saldo subiu em {{count}} meses e caiu em {{down}}.",
         "biggestUp": "A maior alta: {{month}}, {{change}}.",
         "biggestDown": "A maior queda: {{month}}, {{change}}."
       },
@@ -1124,7 +1094,6 @@
       },
       "table": {
         "change": "Variação",
-        "correct": "Corrigir",
         "metaAll": "os mais recentes primeiro, todos os {{n}}",
         "metaLast": "os mais recentes primeiro, os últimos {{n}}",
         "noFlows": "Esta conta não guarda receitas nem despesas: só o saldo de fim de mês. A variação é crescimento e aportes.",

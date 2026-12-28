@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { UNREAD_DATE } from '../../dateMask'
 import { Field } from '../../ui/Field'
 import { focusInvalid } from '../../ui/focusInvalid'
+import { OwnerField } from '../../ui/OwnerField'
 import { onEscape } from '../../ui/onEscape'
 import { revealUnreadDate } from '../../ui/revealUnreadDate'
 import { CollateralField, LoanFieldInput } from '../LoanFields'
@@ -13,28 +14,29 @@ interface LoanFormFieldsProps {
   setData: Dispatch<SetStateAction<Fields>>
   currencies: string[]
   members: string[]
-  /** The new-loan form: `defaultCurrency` and the first member are the default */
+  /** The new-loan form: `defaultCurrency` and the only member are the default */
   adding?: boolean
   /** The new loan's currency until one is chosen */
   defaultCurrency?: string
   submitted?: boolean
-  /** A save was tried without a name: said under the field */
-  nameMissing?: boolean
+  /** A save was tried: a missing name or owner is said under its field */
+  tried?: boolean
   propertyNames: readonly string[]
 }
 
-/** The loan's fields in pairs (LOAN_FORM), the type on a row of its own under a caption only a screen reader gets (its options explain themselves), the collateral last. */
-export function LoanFormFields({ data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, nameMissing = false, propertyNames }: LoanFormFieldsProps) {
+/** The loan's fields in pairs (LOAN_FORM), the name, the owner and the type on rows of their own, the type under a caption only a screen reader gets (its options explain themselves), the collateral last. */
+export function LoanFormFields({ data, setData, currencies, members, adding = false, defaultCurrency, submitted = false, tried = false, propertyNames }: LoanFormFieldsProps) {
   const { t } = useTranslation()
+  const nameMissing = tried && !(data.name ?? '').trim()
   return (
     <>
       <div className="ln-form__grid">
         {LOAN_FORM.map(([f, label]) => (
-          <div key={f} className={f === 'type' ? 'ln-form__wide' : undefined}>
-            <Field label={t(label)} group={f === 'type'} hideLabel {...(f === 'name' && nameMissing ? { error: t('data.loans.needName') } : {})}>
-              <LoanFieldInput field={f} data={data} setData={setData} label={t(label)} unit={loanUnit(f, data.currency ?? (adding ? defaultCurrency : undefined), t)}
-                currencies={currencies} members={members} adding={adding} defaultCurrency={defaultCurrency} submitted={submitted} invalid={f === 'name' && nameMissing} />
-            </Field>
+          <div key={f} className={f === 'name' || f === 'member' || f === 'type' ? 'ln-form__wide' : undefined}>
+            {f === 'member' ? <OwnerField value={data.member ?? (adding && members.length === 1 ? members[0] : '')} members={members} submitted={tried} onChange={v => setData(d => ({ ...d, member: v }))} /> : <Field label={t(label)} group={f === 'type'} hideLabel {...(f === 'name' && nameMissing ? { error: t('data.loans.needName') } : {})}>
+              <LoanFieldInput field={f} data={data} setData={setData} label={t(label)} unit={loanUnit(f, data.currency ?? (adding ? defaultCurrency : undefined))}
+                currencies={currencies} adding={adding} defaultCurrency={defaultCurrency} submitted={submitted} invalid={f === 'name' && nameMissing} />
+            </Field>}
           </div>
         ))}
       </div>
@@ -66,7 +68,7 @@ export function LoanForm({ payments, saving, submitDisabled, termInvalid, onSubm
     <form ref={ref} className="re-form ln-form" noValidate onSubmit={e => { e.preventDefault(); setSubmitted(true); if (fields.data.issue_date === UNREAD_DATE) { revealUnreadDate(ref.current, t('data.loans.field.issue_date')); return }; if (termInvalid) focusInvalid(ref.current); onSubmit() }} onKeyDown={onEscape(onCancel)}>
       <h2 className="re-form__title">{t('data.loans.editTitle')}</h2>
       <fieldset className="form-stack ln-form__set" disabled={saving}>
-        <LoanFormFields {...fields} submitted={submitted && termInvalid} nameMissing={submitted && !(fields.data.name ?? '').trim()} />
+        <LoanFormFields {...fields} submitted={submitted && termInvalid} tried={submitted} />
       </fieldset>
       <div className="form-actions">
         {payments > 0 && <span className="note note--help">{t('data.loans.form.renames', { count: payments })}</span>}

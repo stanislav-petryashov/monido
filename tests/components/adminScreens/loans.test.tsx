@@ -79,6 +79,7 @@ describe('Loans screen', () => {
   const stubLoans = (over: object = {}, answer: Record<string, Answer> = {}) => stubApi({
     loans: [{ ...loan, ...over }],
     loan_early_payments: [{ rowid: 5, id: 5, loan_name: 'Car loan', payment_date: '2029-09-15', amount: 3000, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }],
+    members: [{ rowid: 1, name: 'Noa' }],
   }, { answer })
 
   it('gives each loan its rate and repaid share from its own record, with no closed month yet', async () => {
@@ -122,7 +123,7 @@ describe('Loans screen', () => {
   it('states the interest ahead of the selected loan in its own currency', async () => {
     stubLoans({ currency: 'EUR' })
     renderPage(<DataPage screen={LoansView} />)
-    expect((await screen.findByText('Interest ahead')).nextElementSibling).toHaveTextContent(/^€/)
+    expect((await screen.findByText('Interest still to pay')).nextElementSibling).toHaveTextContent(/^€/)
   })
 
   it('identifies displayed balances and payoff amounts as calculated rather than bank-confirmed', async () => {
@@ -173,7 +174,7 @@ describe('Loans screen', () => {
     expect(screen.queryByText('Active')).toBeNull()
     expect(document.querySelector('.chip')).toBeNull()
     const terms = screen.getAllByRole('term').map(t => t.textContent)
-    expect(terms).toEqual([expect.stringMatching(/^Balance on \d\d\/\d\d\/\d{4}$/), 'Monthly payment', 'Last payment', 'Interest ahead'])
+    expect(terms).toEqual([expect.stringMatching(/^Balance on \d\d\/\d\d\/\d{4}$/), 'Monthly payment', 'Last payment', 'Interest still to pay'])
   })
 
   it('a closed loan is marked neutrally: dimmed in the list without a balance, a «Closed» tag in the head', async () => {
@@ -202,11 +203,11 @@ describe('Loans screen', () => {
     fireEvent.click(await headerAction('Add loan'))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     expect(within(dialog).getByLabelText('Name')).toBeInTheDocument()
-    expect(within(dialog).getByLabelText('Rate (%)')).toBeInTheDocument()
+    expect(within(dialog).getByLabelText('Rate, % a year')).toBeInTheDocument()
     expect(within(dialog).getByLabelText('Type')).toBeInTheDocument()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.queryByLabelText('Rate (%)')).toBeNull()
+    expect(screen.queryByLabelText('Rate, % a year')).toBeNull()
   })
 
   it('does not send an unreadable loan amount, and reads a grouped one', async () => {
@@ -323,12 +324,15 @@ describe('Loans screen', () => {
     fireEvent.change(within(dialog).getByLabelText(/^Rate/), { target: { value: '5' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Term' }), { target: { value: '12' } })
     fireEvent.change(within(dialog).getByLabelText('Issue date'), { target: { value: '2031-01-01' } })
-    const shownMember = (screen.getByRole('combobox', { name: 'Owner' }) as HTMLSelectElement).value
+    // with two members nobody is chosen ahead, and nothing is sent until someone is
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    expect(await within(dialog).findByText('Select an owner')).toBeInTheDocument()
+    expect(sent(fetchMock, 'POST')).toHaveLength(0)
+    fireEvent.click(within(dialog).getByRole('radio', { name: 'Noa' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(sent(fetchMock, 'POST')).not.toHaveLength(0))
     const post = sent(fetchMock, 'POST')[0]
-    expect(post.body).toMatchObject({ name: 'Boat loan', currency: 'EUR', member: shownMember })
-    expect(shownMember).not.toBe('')
+    expect(post.body).toMatchObject({ name: 'Boat loan', currency: 'EUR', member: 'Noa' })
   })
 
   it('a new loan is in the family currency, as a new account, not the first listed one', async () => {
@@ -884,7 +888,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
   const loan = { rowid: 1, name: 'Car loan', principal: 24000, rate: 7.5, term_months: 60, monthly_payment: 480.91, issue_date: '2029-06-01', payment_day: null, currency: 'USD', member: 'Noa', type: 'consumer', status: 'active', closed_date: null }
   const ep = { rowid: 5, id: 5, loan_name: 'Car loan', payment_date: '2029-09-15', amount: 3000, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }
 
-  it('reads the KPIs from the schedule as of today: balance, payment with its interest, last payment, interest ahead', async () => {
+  it('reads the KPIs from the schedule as of today: balance, payment with its interest, last payment, interest still to pay', async () => {
     const issued = new Date()
     issued.setUTCFullYear(issued.getUTCFullYear() - 1)
     stubApi({ loans: [{ ...loan, issue_date: issued.toISOString().slice(0, 10) }], loan_early_payments: [] })
@@ -894,7 +898,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     expect(value('Monthly payment')).toHaveTextContent(/^\$481$/)
     expect(value('Monthly payment')!.nextElementSibling).toHaveTextContent(/, interest \$\d+$/)
     expect(value('Last payment')!.nextElementSibling).toHaveTextContent('48 payments left')
-    expect(value('Interest ahead')!.nextElementSibling).toHaveTextContent(/^\$[\d,]+ to pay in all$/)
+    expect(value('Interest still to pay')!.nextElementSibling).toHaveTextContent(/^\$[\d,]+ to pay in all$/)
     expect(screen.getByText(/^Repaid \$[\d,]+ of \$24,000$/)).toBeInTheDocument()
     expect(screen.getByText(/^Loan balances, interest and payoff amounts are calculated/)).toBeInTheDocument()
   })
@@ -973,7 +977,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     const item = await screen.findByRole('button', { name: /Car loan/ })
     expect(within(item).getAllByText(/•••/).length).toBeGreaterThan(0)
     expect(container.querySelector('.ln-total__v')).toHaveTextContent('•••')
-    expect(screen.getByText('Interest ahead').nextElementSibling).toHaveTextContent('•••')
+    expect(screen.getByText('Interest still to pay').nextElementSibling).toHaveTextContent('•••')
     expect(container.querySelector('.kpis--facts')).not.toHaveTextContent(/\$\d/)
     expect(container.querySelector('.ln-progress')).not.toHaveTextContent(/\$\d/)
     expect(container.querySelector('.ln-list')).not.toHaveTextContent(/\$\d/)
@@ -989,11 +993,11 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     await screen.findByRole('button', { name: /Car loan/ })
     const [schedule, early] = await screen.findAllByRole('table').then(tables => {
       const byHeader = (name: string) => tables.find(t => within(t).queryByRole('columnheader', { name }))!
-      return [byHeader('Closing balance'), byHeader('Strategy')]
+      return [byHeader('Closing balance'), byHeader('What it reduced')]
     })
     const first = within(schedule).getAllByRole('row')[1]
     expect(within(first).getAllByText('•••').length).toBeGreaterThanOrEqual(4)
-    expect(schedule).not.toHaveTextContent(/24,000|480\.91/)
+    expect(schedule).not.toHaveTextContent(/24,000|481/)
     expect(early).not.toHaveTextContent('3,000')
     expect(within(early).getByText('•••')).toBeInTheDocument()
     expect(within(early).getByRole('button', { name: /•••/ })).not.toHaveAccessibleName(/3,000/)

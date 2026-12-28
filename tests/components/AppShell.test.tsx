@@ -81,25 +81,16 @@ describe('AppShell', () => {
     expect(await screen.findByRole('heading', { level: 1, name: title(path) })).toBeInTheDocument()
   })
 
-  it('on Accounts the title row reads «Accounts» with the count, the total, its month and its share of assets', async () => {
+  it('on Accounts the title row reads «Accounts» with no line under it, and carries the add button', async () => {
     window.history.replaceState(null, '', '/accounts')
     renderWithSnapshot(<AppShell />, makeSnapshot(), { notify: true })
     expect(await screen.findByRole('heading', { level: 1, name: 'Accounts' })).toBeInTheDocument()
-    expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts, $19,268 on June 2031, 10.4% of assets')
+    expect(document.querySelector('.title-row__subtitle')).toBeNull()
     const add = await headerAction('Add account')
     expect(add.closest('.title-row')).not.toBeNull()
     expect(document.querySelectorAll('.page-action-slot')).toHaveLength(1)
     fireEvent.click(add)
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
-  })
-
-  it('the Accounts subtitle names the accounts without a rate instead of counting them as 0', async () => {
-    window.history.replaceState(null, '', '/accounts')
-    const snapshot = makeSnapshot()
-    snapshot.capital!.accounts[1] = { ...snapshot.capital!.accounts[1], valueBase: null }
-    renderWithSnapshot(<AppShell />, snapshot, { notify: true })
-    await screen.findByRole('heading', { level: 1, name: 'Accounts' })
-    await waitFor(() => expect(document.querySelector('.title-row__subtitle')).toHaveTextContent('2 accounts, $15,748 on June 2031, 8.5% of assets; without a rate: 1'))
   })
 
   it('does not steal focus on the initial load, even in StrictMode', async () => {

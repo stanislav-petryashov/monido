@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { EquityStep } from '../../../domain/realEstate'
-import { fmtDayNumeric, fmtMonth, fmtNum, fmtPct } from '../../../lib/formatters'
+import { fmtDayNumeric, fmtMonth, fmtNum } from '../../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../lib/privacy'
 import { WaterfallSvg, type WaterfallStep } from '../../../components/charts/WaterfallSvg'
 import { useSignedMoney } from './money'
@@ -12,8 +12,6 @@ interface EquityWaterfallProps {
   currency: string
   /** The snapshot month, 'YYYY-MM' */
   month: string
-  /** Loan-to-value, %; null — unknown */
-  ltv: number | null
   /** A phone: short row names */
   compact: boolean
   /** Every linked loan is a mortgage: named so */
@@ -24,7 +22,7 @@ interface EquityWaterfallProps {
  * «How the equity grew»: equity at purchase (a tick) → borrowed later → the value's change (the base real-estate tone) →
  * repaid principal (the lighter tone) → equity now (the primary tick), as the Assets change waterfall draws it.
  */
-export function EquityWaterfall({ steps, currency, month, ltv, compact, mortgage }: EquityWaterfallProps) {
+export function EquityWaterfall({ steps, currency, month, compact, mortgage }: EquityWaterfallProps) {
   const context = mortgage ? 'mortgage' : undefined
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
@@ -52,7 +50,7 @@ export function EquityWaterfall({ steps, currency, month, ltv, compact, mortgage
     <section className="admin-panel admin-chart" aria-labelledby={titleId}>
       <div className="card-hd--row acc-card__hd">
         <h2 className="card-hd" id={titleId}>{t('modules.real_estate.wf.title')}</h2>
-        <span className="acc-card__meta">{t('modules.real_estate.wf.meta', { start: money(start.amount, currency), end: money(end.amount, currency), ltv: fmtPct(ltv), context })}</span>
+        <span className="acc-card__meta">{`${money(start.amount, currency)} → ${money(end.amount, currency)}`}</span>
       </div>
       {compact ? <div className="equity-breakdown">
         <div className="equity-breakdown__total"><span>{startName}</span><span className="num">{money(start.amount, currency)}</span></div>

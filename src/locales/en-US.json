@@ -43,7 +43,7 @@
       "text": "Unsaved changes may be lost when you leave.",
       "discard": "Discard changes"
     },
-    "overQuarter": "over the quarter",
+    "overQuarter": "over 3 months",
     "overAll": "since {{month}}",
     "showFewer": "Show fewer",
     "slow": "This is taking longer than usual. Check the internet connection or try again."
@@ -713,10 +713,10 @@
     "backup_media_type": "Expected a backup file (application/octet-stream)",
     "confirm_required": "Confirm the deletion of all data",
     "availability_reconcile": "Clear account availability confirmations before changing currency or deleting this account or reference.",
-    "last_valuation": "This is the property’s last valuation: delete the property instead.",
+    "last_valuation": "This is the property’s last value entry: delete the property instead.",
     "account_by_route": "An account is renamed on the Accounts screen, which moves its balances, flows and lines along: rename it back there",
     "loan_by_route": "A loan is renamed and deleted on the Loans screen, which moves its payments along, not here",
-    "property_by_route": "A property is renamed on the Real estate screen, which moves every valuation and its loans along, not here",
+    "property_by_route": "A property is renamed on the Real estate screen, which moves all its value entries and loans along, not here",
     "property_exists": "A property with this name already exists: choose another name",
     "reserved_name": "This name is reserved: choose another one",
     "backup_in_progress": "A database copy is already being downloaded. Wait for it to finish",
@@ -875,16 +875,14 @@
       "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
       "periodLabel": "Period",
-      "firstMonth": "The change over a month, a quarter and a year appears here once you close a second month.",
+      "firstMonth": "The change over a month, 3 months and a year appears here once you close a second month.",
       "period": {
         "month": "Month",
-        "quarter": "Quarter",
+        "quarter": "3 months",
         "year": "Year",
         "all": "All time"
       },
       "periodGroup": "Period of the changes",
-      "mapLabel": "Asset map: the area of each tile is its value",
-      "mapScope": "The map shows positive-valued holdings. Zero and negative holdings remain in the full list and signed composition.",
       "type": {
         "real_estate": "Real estate",
         "broker": "Brokerage accounts",
@@ -894,7 +892,6 @@
       "since": "changes since {{date}}",
       "decreasedValue": "Decreased value",
       "increasedValue": "Increased value",
-      "unchangedValue": "Unchanged",
       "waterfallTitle": "What made up the change",
       "waterfallLabel": "The change of the assets holding by holding, from {{start}} to {{end}}",
       "fxShort": "rate",
@@ -930,11 +927,10 @@
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
       "incompleteHistory": "Some capital history is unavailable.",
-      "comparisonUnavailable": "comparison unavailable"
+      "comparisonUnavailable": "comparison unavailable",
+      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below."
     },
     "accounts": {
-      "subtitle_one": "{{count}} account, {{total}} on {{month}}, {{share}} of assets",
-      "subtitle_other": "{{count}} accounts, {{total}} on {{month}}, {{share}} of assets",
       "noRate": "without a rate: {{count}}"
     }
   },
@@ -1046,11 +1042,8 @@
     "loans": {
       "title": "Loans",
       "calculatedNote": "Loan balances, interest and payoff amounts are calculated from the schedule. Check them against your bank; actual amounts may differ.",
-      "subtitle_one": "{{count}} loan, {{total}} on {{date}}, {{payment}} a month",
-      "subtitle_other": "{{count}} loans, {{total}} on {{date}}, {{payment}} a month",
-      "subtitleShare": ", {{share}} of {{month}} income",
       "owedOn": "Owed on {{date}}",
-      "inCapital": "in the {{month}} net worth: {{amount}}"
+      "inCapital": "{{amount}} at the end of {{month}}"
     },
     "real_estate": {
       "title": "Real estate",
@@ -1058,13 +1051,10 @@
       "added": "Property added",
       "saved": "Property saved",
       "deleted": "Property deleted",
-      "valuationAdded": "Valuation added",
-      "valuationSaved": "Valuation saved",
-      "valuationDeleted": "Valuation deleted",
-      "noConversion": "No exchange rate to convert a property value",
-      "assetsIncomplete": "Asset total is unavailable or not positive for this closed month",
-      "subtitle_one": "{{count}} property, {{total}} on {{month}}, {{share}} of assets",
-      "subtitle_other": "{{count}} properties, {{total}} on {{month}}, {{share}} of assets"
+      "valuationAdded": "Value added",
+      "valuationSaved": "Value saved",
+      "valuationDeleted": "Value deleted",
+      "noConversion": "No exchange rate to convert a property value"
     },
     "goals": {
       "title": "Goals",

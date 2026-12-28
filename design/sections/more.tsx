@@ -35,6 +35,7 @@ import { MonthInput } from '../../src/pages/admin/ui/MonthInput'
 import { NewPasswordFields } from '../../src/pages/admin/ui/NewPasswordFields'
 import { NumberInput } from '../../src/pages/admin/ui/NumberInput'
 import { OptionPicker } from '../../src/pages/admin/ui/OptionPicker'
+import { OwnerField } from '../../src/pages/admin/ui/OwnerField'
 import { RowMenu } from '../../src/pages/admin/ui/RowMenu'
 import { Select } from '../../src/pages/admin/ui/Select'
 import { SettingsSection } from '../../src/pages/admin/ui/SettingsSection'
@@ -155,6 +156,10 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'OptionPicker', use: 'A choice among options: segmented buttons up to four, a Select beyond.', kind: 'component', from: admin('OptionPicker.tsx'), owner: A, variants: [
     { label: 'segmented', render: () => <Stateful initial="consumer">{(v, set) => <OptionPicker aria-label="Loan type" value={v} onChange={set} options={[{ value: 'consumer', label: 'Consumer' }, { value: 'mortgage', label: 'Mortgage' }]} />}</Stateful> },
+  ] },
+  { name: 'OwnerField', use: 'The owner of an account, a property or a loan: the members under a visible caption, required; never preselected unless there is one member.', kind: 'component', from: admin('OwnerField.tsx'), owner: A, variants: [
+    { label: 'default', render: () => <Stateful initial="">{(v, set) => <OwnerField value={v} members={['Alex', 'Robin']} submitted={false} onChange={set} />}</Stateful> },
+    { label: 'missing', render: () => <OwnerField value="" members={['Alex', 'Robin']} submitted onChange={noop} /> },
   ] },
   { name: 'SignButton', use: 'The ± button of a signed amount on a touchscreen; NumberInput draws it itself, never by hand.', kind: 'component', from: admin('SignButton.tsx'), owner: A, variants: [
     { label: 'default', render: () => <SignButton value="120" onToggle={noop} /> },

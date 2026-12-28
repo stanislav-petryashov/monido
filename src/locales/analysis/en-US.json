@@ -39,7 +39,7 @@
     "period": {
       "group": "Period",
       "month": "Month",
-      "quarter": "Quarter",
+      "quarter": "3 months",
       "year": "Year",
       "all": "All time",
       "earlier": "Month earlier",

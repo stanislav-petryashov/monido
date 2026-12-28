@@ -21,7 +21,6 @@ import { calculationWarnings } from '../lib/snapshotSelectors'
 import { assetRecordPaths } from '../lib/assetRecords'
 import '../styles/assets.css'
 import { AssetHistoryCard } from './assets/AssetHistoryCard'
-import { AssetMap } from './assets/AssetMap'
 import { ChangeWaterfall } from './assets/ChangeWaterfall'
 import { CompositionList } from './assets/CompositionList'
 import { HoldingsList } from './assets/HoldingsList'
@@ -69,7 +68,7 @@ export function Assets() {
     ...findingParams, gainerMember, loserMember, gainer: who(gainer, gainerMember), loser: who(loser, loserMember),
     gain: typeof gain === 'number' ? fmt(gain) : gain, loss: typeof loss === 'number' ? fmt(loss) : loss,
   })
-  // one total for the headline and the map's shares
+  // one total for the headline and the shares
   const total = changes ? changes.endTotal : capital?.assets ?? null
   const coverage = capital ? snapshot.capitalCoverage.find(c => c.month === monthOf(capital.date)) : undefined
   const scopeKnown = !!coverage
@@ -100,8 +99,8 @@ export function Assets() {
           <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>
         </div>
       ) : capital && snapshot.history.length < 2 && <div className="assets-period"><p className="note">{t('pages.assets.firstMonth')}</p></div>}
-      <section className="card card--p assets-top" aria-label={t('metrics.assets.title')}>
-        <div>
+      <div className={changes ? 'assets-top' : undefined}>
+        <section className="card card--p" aria-label={t('metrics.assets.title')}>
           <div className="figure-label">{`${t('metrics.assets.title')}${monthSuffix}`}</div>
           <div className="hl__value" role="region" tabIndex={0} aria-label={figure}>{figure}</div>
           {changes?.complete && (
@@ -118,17 +117,12 @@ export function Assets() {
             <button type="button" className="btn btn--quiet" onClick={() => { const heading = document.getElementById('assets-holdings'); heading?.scrollIntoView?.(); heading?.focus() }}>{t('pages.assets.fullList')}</button>
           )}
           {!capital && <p className="empty">{t('pages.netWorth.empty')}</p>}
-        </div>
-        {capital && total !== null && (
-          <div>
-          <AssetMap holdings={holdings} total={total} totalKnown={totalKnown} scopeKnown={scopeKnown} recordOf={recordOf} fmt={fmt} overLabel={changes ? overLabel : null} />
-          </div>
-        )}
-      </section>
+        </section>
+        {capital && changes && <ChangeWaterfall changes={changes} endMonth={monthOf(capital.date)} fmt={fmt} />}
+      </div>
 
       {capital && total !== null && (
-        <div className={changes ? 'assets-row' : 'mt-2'}>
-          {changes && <ChangeWaterfall changes={changes} endMonth={monthOf(capital.date)} fmt={fmt} />}
+        <>
           <CompositionList
             groups={holdingGroups(holdings, scopeKnown, changeScopeKnown)}
             total={total}
@@ -139,12 +133,8 @@ export function Assets() {
             members={snapshot.members}
             liquid={capital.liquid}
             overLabel={changes ? overLabel : null}
+            hidden={holdings.filter(h => h.valueKnown && !h.closed && h.valueBase <= 0).length}
           />
-        </div>
-      )}
-
-      {capital && total !== null && (
-        <>
           <AssetHistoryCard snapshot={snapshot} period={period} changes={changes} overLabel={overLabel} compact={compact} />
           <HoldingsList
             holdings={holdings}

@@ -6,9 +6,9 @@ export interface AccountFormValues { name: string; member: string; currency: str
 /** An account form before anything is typed; the member and the currency are filled by `withListDefaults` once the lists are known */
 export const EMPTY_ACCOUNT: AccountFormValues = { name: '', member: '', currency: '', class: 'bank' }
 
-/** An empty currency uses the listed family currency, then the first option; member uses the first: the lists may arrive after the form opens */
+/** An empty currency uses the listed family currency, then the first option; the owner is chosen only when there is one member, so nobody else's account is saved as theirs. The lists may arrive after the form opens */
 export function withListDefaults(values: AccountFormValues, members: string[], currencies: string[], familyCurrency = ''): AccountFormValues {
-  return { ...values, member: values.member || members[0] || '', currency: values.currency || (currencies.includes(familyCurrency) ? familyCurrency : currencies[0]) || '' }
+  return { ...values, member: values.member || (members.length === 1 ? members[0] : ''), currency: values.currency || (currencies.includes(familyCurrency) ? familyCurrency : currencies[0]) || '' }
 }
 
 export type AccountFieldName = 'name' | 'member' | 'currency'

@@ -836,8 +836,6 @@
         "all": "Gesamter Zeitraum"
       },
       "periodGroup": "Zeitraum der Änderungen",
-      "mapLabel": "Karte der Vermögenswerte: Die Fläche jeder Kachel ist ihr Wert",
-      "mapScope": "Die Karte zeigt Positionen mit positivem Wert. Positionen mit null oder negativem Wert bleiben in der vollständigen Liste und in der Zusammensetzung mit Vorzeichen.",
       "type": {
         "real_estate": "Immobilien",
         "broker": "Depots",
@@ -847,7 +845,6 @@
       "since": "Änderungen seit {{date}}",
       "decreasedValue": "Gesunkener Wert",
       "increasedValue": "Gestiegener Wert",
-      "unchangedValue": "Unverändert",
       "waterfallTitle": "Woraus sich die Änderung zusammensetzt",
       "waterfallLabel": "Die Änderung der Vermögenswerte Position für Position, von {{start}} bis {{end}}",
       "fxShort": "Kurs",
@@ -886,8 +883,6 @@
       "comparisonUnavailable": "Vergleich nicht verfügbar"
     },
     "accounts": {
-      "subtitle_one": "{{count}} Konto, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
-      "subtitle_other": "{{count}} Konten, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
       "noRate": "ohne Kurs: {{count}}"
     }
   },
@@ -981,9 +976,6 @@
     "loans": {
       "title": "Kredite",
       "calculatedNote": "Kreditsalden, Zinsen und Ablösebeträge werden aus dem Tilgungsplan berechnet. Gleichen Sie sie mit Ihrer Bank ab; die tatsächlichen Beträge können abweichen.",
-      "subtitle_one": "{{count}} Kredit, {{total}} am {{date}}, {{payment}} pro Monat",
-      "subtitle_other": "{{count}} Kredite, {{total}} am {{date}}, {{payment}} pro Monat",
-      "subtitleShare": ", {{share}} der Einnahmen von {{month}}",
       "owedOn": "Geschuldet am {{date}}",
       "inCapital": "im Nettovermögen von {{month}}: {{amount}}"
     },
@@ -996,10 +988,7 @@
       "valuationAdded": "Bewertung hinzugefügt",
       "valuationSaved": "Bewertung gespeichert",
       "valuationDeleted": "Bewertung gelöscht",
-      "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen",
-      "assetsIncomplete": "Die Summe der Vermögenswerte ist für diesen abgeschlossenen Monat nicht verfügbar oder nicht positiv",
-      "subtitle_one": "{{count}} Immobilie, {{total}} Ende {{month}}, {{share}} der Vermögenswerte",
-      "subtitle_other": "{{count}} Immobilien, {{total}} Ende {{month}}, {{share}} der Vermögenswerte"
+      "noConversion": "Kein Wechselkurs, um den Wert einer Immobilie umzurechnen"
     },
     "goals": {
       "title": "Ziele"

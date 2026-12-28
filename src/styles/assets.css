@@ -1,43 +1,25 @@
-/* The Assets page. The type tones (tokens.css --asset-*): `--tone`, a fill, and `--tone-ink`, the ink that reads on it in both themes; a tile, a swatch, a bar, a waterfall bar or a holdings group paints with them */
-.asset-tone--re { --tone: var(--asset-re); --tone-ink: var(--asset-re-ink); }
-.asset-tone--re-2 { --tone: var(--asset-re-2); --tone-ink: var(--asset-re-2-ink); }
-.asset-tone--br { --tone: var(--asset-br); --tone-ink: var(--asset-br-ink); }
-.asset-tone--br-2 { --tone: var(--asset-br-2); --tone-ink: var(--asset-br-2-ink); }
-.asset-tone--br-3 { --tone: var(--asset-br-3); --tone-ink: var(--asset-br-3-ink); }
-.asset-tone--bk { --tone: var(--asset-bk); --tone-ink: var(--asset-bk-ink); }
-.asset-tone--bk-2 { --tone: var(--asset-bk-2); --tone-ink: var(--asset-bk-2-ink); }
-.asset-tone--bk-3 { --tone: var(--asset-bk-3); --tone-ink: var(--asset-bk-3-ink); }
-.asset-tone--ot { --tone: var(--asset-ot); --tone-ink: var(--asset-ot-ink); }
+/* The Assets page. The type tones (tokens.css --asset-*): `--tone`, a fill; a swatch, a bar, a waterfall bar or a holdings group paints with them */
+.asset-tone--re { --tone: var(--asset-re); }
+.asset-tone--re-2 { --tone: var(--asset-re-2); }
+.asset-tone--br { --tone: var(--asset-br); }
+.asset-tone--br-2 { --tone: var(--asset-br-2); }
+.asset-tone--br-3 { --tone: var(--asset-br-3); }
+.asset-tone--bk { --tone: var(--asset-bk); }
+.asset-tone--bk-2 { --tone: var(--asset-bk-2); }
+.asset-tone--bk-3 { --tone: var(--asset-bk-3); }
+.asset-tone--ot { --tone: var(--asset-ot); }
 
-/* The page's one period, then the headline beside the map (one column under 1100px) */
+/* The page's one period, then the headline beside what made up the change (one column under 1100px) */
 .assets-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15); margin-bottom: var(--sp-2); }
 /* the date the period starts sits in the row, not under it */
 .assets-period > .note { margin: 0; }
-.assets-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-4); }
+.assets-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-2); }
 .assets-top__finding { margin-top: var(--sp-2); font-size: var(--fs-sm); line-height: 1.55; }
 @media (max-width: 1100px) { .assets-top { grid-template-columns: minmax(0, 1fr); } }
 
-/* The asset map: area = value; real estate in one column, brokerage stacked over the bank row in the other */
-.asset-map { display: flex; gap: var(--sp-05); height: 330px; border-radius: var(--r-control); overflow: hidden; }
-.asset-map__col, .asset-map__row { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; min-height: 0; }
-.asset-map__row { flex-direction: row; }
-.asset-tile { background: var(--tone); color: var(--tone-ink); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 0; padding: var(--sp-1) var(--sp-15); overflow: hidden; }
-a.asset-tile:hover { outline: 2px solid var(--text-1); outline-offset: -2px; }
-.asset-tile b { font-size: var(--fs-sm); font-weight: 500; line-height: 1.25; }
-.asset-tile__v { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
-.asset-tile__c { font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
-.asset-map__key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
-.asset-map__key b { color: var(--text-1); font-weight: 400; }
-.asset-map__swatch { background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: var(--sp-1); border-radius: var(--r-control); vertical-align: -1px; }
-@media (max-width: 640px) {
-  .asset-map { height: 260px; }
-  .asset-tile { padding: var(--sp-05) var(--sp-1); }
-  .asset-tile--tiny .asset-tile__v { display: none; }
-}
+/* The colour dot of a type or a currency beside its name */
+.asset-swatch { background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: var(--sp-1); border-radius: var(--r-control); vertical-align: -1px; }
 
-/* The waterfall beside the composition (one column under 1100px) */
-.assets-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-2); align-items: stretch; margin-top: var(--sp-2); }
-@media (max-width: 1100px) { .assets-row { grid-template-columns: minmax(0, 1fr); } }
 .assets-meta { color: var(--text-3); font-size: var(--fs-sm); }
 .wf { display: block; width: 100%; height: auto; }
 .wf__bar { fill: var(--tone); }
@@ -77,7 +59,7 @@ a.asset-tile:hover { outline: 2px solid var(--text-1); outline-offset: -2px; }
 .holdings__cols span:not(:first-child), .holdings__n { text-align: right; }
 .holdings__head { align-items: baseline; padding-bottom: var(--sp-15); border-bottom: 1px solid var(--rule); }
 .holdings__head h3 { color: var(--text-1); display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-md); font-weight: 500; }
-.holdings__head .asset-map__swatch { margin-right: 0; }
+.holdings__head .asset-swatch { margin-right: 0; }
 .holdings__dim { color: var(--text-3); font-size: var(--fs-sm); font-weight: 400; }
 .holdings__row { align-items: center; padding: var(--sp-15) 0; border-bottom: 1px solid var(--rule); }
 .holdings__noOwner { visibility: hidden; }
@@ -99,16 +81,11 @@ a.holdings__name:hover { color: var(--primary-text); }
   .assets-meta { max-width: 100%; }
 }
 
-.asset-tile { container-type: size; }
-.asset-tile__content { display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; overflow: hidden; white-space: nowrap; }
-.asset-tile[data-clipped="true"] .asset-tile__content { visibility: hidden; }
-
 .assets-top > :first-child > .btn { margin-top: var(--sp-3); }
 .assets-top > :first-child > .btn--quiet { background: var(--raised); border: 1px solid var(--rule); }
-.asset-map__key + .assets-meta { margin-top: var(--sp-1); line-height: 1.5; }
 .shell__content--assets .card-hd--row { align-items: center; flex-wrap: wrap; row-gap: var(--sp-1); }
 .shell__content--assets .card-hd--row > .card-hd { margin-bottom: 0; }
-.comp__name .asset-map__swatch { margin-right: 0; }
+.comp__name .asset-swatch { margin-right: 0; }
 .holdings__n { font-weight: 400; }
 .assets-history .wchart__spanLabel { fill: var(--text-2); font-weight: 400; }
 .contributions { margin-top: var(--sp-3); }
