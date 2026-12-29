@@ -118,7 +118,7 @@ export interface GoalsPlan {
   totalRequiredBase: number
   /** null — unknown: income and expenses are not tracked */
   monthlySavingsBase: number | null
-  surplusBase: number | null      // savings − totalRequired (negative = deficit); null — the savings are unknown
+  surplusBase: number | null      // negative — savings − totalRequired; else what no goal takes in the first month; null — the savings are unknown
 }
 export interface CoastFire { reached: boolean; gapBase: number }
 export interface GoalItem extends GoalRow { targetBase: number | null; currentBase: number | null }

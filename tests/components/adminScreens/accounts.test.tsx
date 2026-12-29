@@ -605,6 +605,24 @@ describe('Accounts screen after a failed atomic write', () => {
       expected: { balance: 100, active: null, passive: null, expense: null } } }])
   })
 
+  it('a retry after another device recorded the income and expenses leaves them alone when the fields stay empty', async () => {
+    const flows: Record<string, unknown>[] = []
+    const fetchMock = stubApi({ assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Bank', value: 100, currency: 'USD', member: 'Robin' }], monthly_cashflow: flows }, { answer: { 'POST /api/accounts/month': () => {
+      if (flows.length) return jsonResponse({ saved: true })
+      flows.push({ rowid: 1, date: '2031-05-01', bank: 'Bank', member: 'Robin', active_income: 50, passive_income: 0, expense: 30, currency: 'USD' })
+      return jsonResponse({ error: { code: 'row_changed' } }, 409)
+    } } })
+    const posts = () => sent(fetchMock, 'POST').filter(r => r.url === '/api/accounts/month')
+    renderPage(<DataPage screen={AccountsView} />)
+    fireEvent.click(await correctButton('May 2031'))
+    fireEvent.change(screen.getByLabelText('Balance'), { target: { value: '222' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await screen.findByRole('alert')
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(posts()).toHaveLength(2))
+    expect(posts()[1].body).toMatchObject({ balance: 222, active: null, passive: null, expense: null, expected: { active: 50, expense: 30 } })
+  })
+
   it('sends one delete request and keeps the account selected on failure', async () => {
     const fetchMock = stubApi({ assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Bank', value: 100, currency: 'USD', member: 'Robin' }] }, { answer: { 'POST /api/accounts/delete': () => jsonResponse({ error: 'boom' }, 500) } })
     renderPage(<DataPage screen={AccountsView} />)

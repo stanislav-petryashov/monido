@@ -535,6 +535,13 @@ describe('allocateGoals: the independence goal needs what its growth leaves', ()
     expect(of(plan([fire], 90000), 'FIRE').allocBase).toBeCloseTo(2721000 / 120, 6)
   })
 
+  it('to spare is what no goal takes, not what independence takes beyond its need', () => {
+    const at = (s: number) => { const p = plan([fire, goal({})], s); return s - p.allocations.reduce((n, a) => n + a.allocBase, 0) - p.surplusBase! }
+    expect(at(40000)).toBeCloseTo(0, 6)
+    expect(plan([fire, goal({})], 40000).surplusBase).toBeCloseTo(6214, -1)
+    expect(plan([fire, goal({})], 20000).surplusBase).toBeCloseTo(0, 6)
+  })
+
   it('a nearer goal short of its share is funded first, as before', () => {
     const p = plan([fire, goal({ target_date: '2030-12-31' })], 20000)
     expect(of(p, 'K').allocBase).toBe(20000)
@@ -543,6 +550,7 @@ describe('allocateGoals: the independence goal needs what its growth leaves', ()
 
   it('no growth, growth alone, a past deadline and an absurd term give a plain number', () => {
     expect(of(plan([fire], 0, 0), 'FIRE').requiredMonthlyBase).toBeCloseTo(2721000 / 120, 6)
+    expect(of(plan([fire], 0, 1e-18), 'FIRE').requiredMonthlyBase).toBeCloseTo(2721000 / 120, 6)
     expect(of(plan([{ ...fire, current: 4000000 }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
     expect(of(plan([{ ...fire, target_date: '2026-01-31' }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
     expect(of(plan([{ ...fire, current: 1000, target_date: '9900-12-31' }], 10, 0.3), 'FIRE').requiredMonthlyBase).toBe(0)

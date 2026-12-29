@@ -118,6 +118,14 @@ describe('monthFlowExtras: loans paid in one line', () => {
     expect(may([pay('2026-05', 'Home', 100), pay('2026-05', 'Late', 50)], [home, car, loan('Late', 'USD')])).toMatchObject({ payments: 100, principal: 30 })
   })
 
+  it('a small missed loan is not hidden by the tolerance, nor a small one paid in part', () => {
+    const small = { schedules: new Map([['Home', [row(58313.07, 21000)]], ['Car', [row(500, 480)]]]) }
+    expect(may([pay('2026-05', 'Home', 58313.07)], undefined, small)).toMatchObject({ principal: 21000 })
+    expect(may([pay('2026-05', 'Home', 58313.07), pay('2026-05', 'Car', 0)], undefined, small)).toMatchObject({ principal: 21000 })
+    expect(may([pay('2026-05', 'Home', 58313.07), pay('2026-05', 'Car', 100)], undefined, small)).toMatchObject({ principal: 21100 })
+    expect(may([pay('2026-05', 'Home', 58800)], undefined, small)).toMatchObject({ principal: 21480 })
+  })
+
   it('a loan closed before the month is not in the sum, whatever its schedule still says', () => {
     const refinanced = { ...car, status: 'closed', closed_date: '2026-04-20' } as LoanRow
     expect(may([pay('2026-05', 'Home', 150)], [home, refinanced])).toMatchObject({ principal: 30 })

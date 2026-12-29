@@ -96,7 +96,11 @@ export function allocateGoals(
   })
 
   const totalRequiredBase = plans.reduce((s, b) => s + b.required, 0)
-  return { allocations, totalRequiredBase, monthlySavingsBase, surplusBase: monthlySavingsBase - totalRequiredBase }
+  const surplus = monthlySavingsBase - totalRequiredBase
+  return {
+    allocations, totalRequiredBase, monthlySavingsBase,
+    surplusBase: surplus < 0 ? surplus : Math.max(0, monthlySavingsBase - allocations.reduce((s, a) => s + a.allocBase, 0)),
+  }
 }
 
 /**
@@ -206,7 +210,7 @@ export function firstShare(
 /** The payment at each month's end that, with what is held growing at `annualReturn` compounded monthly, makes `target` in `months` */
 function monthlyNeed(held: number, target: number, months: number, annualReturn: number): number {
   const i = annualReturn / 12
-  if (i <= 0) return Math.max(0, target - held) / months
+  if (1 + i <= 1) return Math.max(0, target - held) / months
   const grown = (1 + i) ** months
   // a term long enough to overflow: growth alone makes it
   return Number.isFinite(grown) ? Math.max(0, (target - held * grown) * i / (grown - 1)) : 0

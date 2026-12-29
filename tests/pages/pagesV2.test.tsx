@@ -148,7 +148,7 @@ describe('Goals v2', () => {
     unmount()
     const covered = renderPage(<Goals />, goalsSnapshot({ saving: 14000 }))
     expect(covered.container.querySelector('.gl-total .gl-late')).toBeNull()
-    expect(covered.container.querySelector('.gl-total .gl-ok')).toHaveTextContent('enough, $6,278 to spare')
+    expect(covered.container.querySelector('.gl-total .gl-ok')).toHaveTextContent('enough, $61 to spare')
   })
 })
 

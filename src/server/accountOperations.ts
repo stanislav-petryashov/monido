@@ -154,7 +154,8 @@ export async function updateAccountMonth(db: Database, actor: Actor, body: unkno
   // null — not known: with all three unknown the month's flows stay as they are; one typed makes the empty ones 0
   const typed = { active_income: request.active, passive_income: request.passive, expense: request.expense }
   const flowsKnown = Object.values(typed).some(v => v !== null)
-  const flows = { active_income: amount(typed.active_income ?? 0, 'active_income'), passive_income: amount(typed.passive_income ?? 0, 'passive_income'), expense: amount(typed.expense ?? 0, 'expense') }
+  const known = (v: unknown, column: string) => (v === null ? 0 : amount(v, column))
+  const flows = { active_income: known(typed.active_income, 'active_income'), passive_income: known(typed.passive_income, 'passive_income'), expense: known(typed.expense, 'expense') }
   // Flow inputs use the same nonnegative amount rule as the existing month form.
   for (const [column, value] of Object.entries(flows)) if (value < 0) throw new InputError('invalid_value', 400, { column })
   // an investment account's deposits: absent — left as they are; null — not known (the row goes); a number, zero too — written

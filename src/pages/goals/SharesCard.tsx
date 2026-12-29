@@ -29,6 +29,8 @@ interface SharesCardProps {
   /** The monthly saving; null — not tracked: one sentence with each goal's need */
   saving: number | null
   need: number
+  /** What of the saving no goal takes (0 or below: nothing) */
+  spare: number
   /** The plan's month 0, 'YYYY-MM' */
   month: string
   fmt: (v: number) => string
@@ -40,7 +42,7 @@ interface SharesCardProps {
  * chosen goal in ink, the others in two greys — and the table (needed, now, later, reached and
  * whether that is late); a row selects its goal. Without the saving, one sentence with what each goal needs.
  */
-export function SharesCard({ lines, selected, onSelect, saving, need, month, fmt, compact: phone, annualReturn }: SharesCardProps) {
+export function SharesCard({ lines, selected, onSelect, saving, need, spare, month, fmt, compact: phone, annualReturn }: SharesCardProps) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const titleId = useId()
@@ -135,7 +137,7 @@ export function SharesCard({ lines, selected, onSelect, saving, need, month, fmt
               <td className="num" data-label={t('goalsPage.shares.now')}>{fmt(saving)}</td>
               <td className="gl-c-ph" />
               {/* what is lacking is said once, beside the goals it concerns (GoalList) */}
-              <td className="num gl-ok">{saving >= need && t('goalsPage.shares.spare', { amount: fmt(saving - need) })}</td>
+              <td className="num gl-ok">{Math.round(spare) > 0 && t('goalsPage.shares.spare', { amount: fmt(spare) })}</td>
             </tr>
           </tbody>
         </table>

@@ -251,8 +251,8 @@ export function AccountsView() {
       focusInvalid(monthFormRef.current)
       return
     }
-    // a field cleared over a stored row is 0; without a row an empty one stays unknown
-    const flowOf = (text: string) => parseAmount(text).value ?? (monthExpected.current?.expense == null ? null : 0)
+    // a field cleared over a figure is 0; in a month opened without a flow row an empty one stays unknown
+    const flowOf = (text: string) => parseAmount(text).value ?? (monthBaseline.expense === '' ? null : 0)
     const request: AccountMonthRequest = {
       account: { name: monthAccount.bank, member: monthAccount.member }, month: mForm.ym,
       balance: parseAmount(mForm.balance).value,

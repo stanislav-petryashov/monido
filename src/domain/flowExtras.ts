@@ -47,7 +47,9 @@ export function monthFlowExtras({ member = null, months, cashflow, spending, sch
     const parts = due.map(l => toBase(native(l.name, r => r.principalPart), l.currency))
     const planned = plan.reduce<number>((n, v) => n + (v ?? Number.NaN), 0)
     const recorded = due.reduce((n, l) => n + (paidOn.get(l.name) ?? 0), 0)
-    const covered = recorded > 0 && Math.abs(recorded - planned) <= Math.max(1, COVERS * planned)
+    // the tolerance stays under a small loan's payment, so that missing it is not taken for rounding
+    const unpaid = due.flatMap((l, i) => (paidOn.get(l.name) ? [] : plan[i] ?? Number.NaN))
+    const covered = recorded > 0 && unpaid.length > 0 && Math.abs(recorded - planned) <= Math.min(Math.max(1, COVERS * planned), Math.min(...unpaid) / 2)
 
     let payments = 0, principal = 0
     for (const [name, paid] of paidOn) {

@@ -194,6 +194,12 @@ describe('atomic account operations', () => {
     expect((await post('/api/accounts/month', { ...month, active: null, passive: null, expense: null })).status).toBe(200)
     expect(rows('monthly_cashflow')[0]).toMatchObject({ active_income: 20, passive_income: 10, expense: 5 })
   })
+  it('a flow field left out of the request is refused, not read as 0', async () => {
+    const { post, snapshot } = setup()
+    const before = snapshot()
+    expect((await post('/api/accounts/month', { ...month, active: undefined, passive: 0, expense: 0 })).status).toBe(400)
+    expect(snapshot()).toEqual(before)
+  })
   it('one flow typed, the others empty: the empty ones are 0', async () => {
     const { post, rows } = setup()
     expect((await post('/api/accounts/month', { ...month, month: '2024-02', active: null, passive: null, expense: 7 })).status).toBe(200)

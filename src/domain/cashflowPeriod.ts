@@ -74,7 +74,8 @@ export interface CategoryRow {
    */
   value: number | null; perMonth: number | null
   /**
-   * The median of the up-to-six months with category data before the period where the category has a line; null — none,
+   * The median of the up-to-six months with category data before the period (a month split in full without the
+   * category is 0); null — none,
    * or the category has a line in fewer than half of those months (a one-time repair is not usual)
    */
   usual: number | null
