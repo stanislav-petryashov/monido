@@ -50,7 +50,7 @@ export function StatementsImport({ onClose }: { onClose: () => void }) {
   )
 }
 
-function Loaded({ count, imported, onClose }: { count: number; imported: { first: string; last: string } | null; onClose: () => void }) {
+function Loaded({ count, imported, onClose }: { count: number; imported: MonthCloseState['history']['imported']; onClose: () => void }) {
   const { t } = useTranslation()
   const [remove, removing] = useRemoveHistory()
   const title = useRef<HTMLHeadingElement>(null)

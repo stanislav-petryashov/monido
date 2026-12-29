@@ -277,6 +277,16 @@ describe('atomic account operations', () => {
       expect((await untracked.post('/api/accounts/create', jar)).status).toBe(200)
       expect(untracked.rows('monthly_cashflow')).toHaveLength(1)
     })
+    it.each([
+      [{ class: 'invalid' }, 'invalid_value'], [{ currency: 'XXX' }, 'unknown_currency'], [{ currency: undefined }, 'unknown_currency'],
+    ])('is refused with %j', async (wrong, code) => {
+      const { post, snapshot } = closed(['2024-03'])
+      const before = snapshot()
+      const res = await post('/api/accounts/create', { account: { ...jar.account, ...wrong } })
+      expect(res.status).toBe(400)
+      expect(await res.json()).toMatchObject({ error: { code } })
+      expect(snapshot()).toEqual(before)
+    })
     it('is refused while no month is closed', async () => {
       const { post, snapshot } = closed([])
       const before = snapshot()

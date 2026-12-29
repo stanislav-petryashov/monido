@@ -9,7 +9,7 @@ import { InputError, plainObject, requireRight, type Actor } from './http'
 import { readTrackFlows } from './data'
 import { buildRenameAccount } from './monthClose'
 import { commitMutation } from './mutations'
-import { buildDeleteRow, buildInsertRow, buildUpdateRow, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
+import { assertNewBalance, buildDeleteRow, buildInsertRow, buildUpdateRow, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 
 type StoredRow = Record<string, unknown> & { rowid: number }
 type AccountFlowKey = { bank: string; member: string }
@@ -97,7 +97,9 @@ export async function createAccount(db: Database, actor: Actor, body: unknown): 
     const balanceDate = monthEnd(last.month), flowDate = `${last.month}-01`
     const { name, member } = account
     if (await db.prepare("SELECT 1 FROM assets WHERE name = ? AND COALESCE(member, '') = ? AND date = ?").bind(name, member, balanceDate).first()) throw new InputError('account_exists', 409)
-    const statements = [...(await buildInsertRow(db, 'assets', { date: balanceDate, name, member, class: values.class, currency: values.currency, value: 0 }, actor)).statements]
+    const balance = { date: balanceDate, name, member, class: values.class, currency: values.currency, value: 0 }
+    await assertNewBalance(db, balance)
+    const statements = [...(await buildInsertRow(db, 'assets', balance, actor)).statements]
     const monthFlows = (await db.prepare("SELECT bank, COALESCE(member, '') AS member FROM monthly_cashflow WHERE date = ?").bind(flowDate).all<AccountFlowKey>()).results
     if (trackFlows && monthFlows.length && !monthFlows.some(f => f.bank === name && f.member === member)) {
       statements.push(...(await buildInsertRow(db, 'monthly_cashflow', { date: flowDate, bank: name, member, currency: values.currency, active_income: 0, passive_income: 0, expense: 0 }, actor)).statements)
