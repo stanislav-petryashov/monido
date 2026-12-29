@@ -713,7 +713,6 @@
     "not_revertible": "Esta alteração substituiu todos os dados e não pode ser desfeita",
     "backup_media_type": "Esperado um arquivo de backup (application/octet-stream)",
     "confirm_required": "Confirme a exclusão de todos os dados",
-    "availability_reconcile": "Limpe as confirmações de disponibilidade das contas antes de mudar a moeda ou excluir esta conta ou referência.",
     "last_valuation": "Este é o último registro de valor do imóvel: exclua o imóvel em vez disso.",
     "account_by_route": "Uma conta é renomeada na tela Contas, que também move os saldos, as receitas e despesas e as linhas dela: renomeie-a de volta lá",
     "loan_by_route": "Um empréstimo é renomeado e excluído na tela Empréstimos, que também move as parcelas dele, não aqui",

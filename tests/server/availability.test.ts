@@ -1,7 +1,7 @@
 import { loadTestAuthRuntime } from '../helpers/auth'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createTestDb, type TestDb } from '../helpers/db'
-import { saveAvailability, removeAvailability } from '../../src/server/availability'
+import { saveAvailability } from '../../src/server/availability'
 import { loadAvailability } from '../../src/server/data'
 import { getSnapshot } from '../../src/server/snapshot'
 import type { Actor } from '../../src/server/http'
@@ -11,14 +11,12 @@ const opened: TestDb[] = []
 afterEach(() => opened.splice(0).forEach(db => db.close()))
 function setup() { const db = createTestDb(); opened.push(db); db.sqlite.exec("INSERT INTO assets VALUES ('2024-03-31', 'bank', 'Cash', 100, 'USD', ''); INSERT INTO closed_months (month, closed_at, closed_by) VALUES ('2024-03', 'now', 'test')"); return db }
 describe('availability persistence', () => {
-  it('journals create/update/delete and preserves exactly one assessment', async () => {
+  it('journals create and update and preserves exactly one assessment', async () => {
     const db = setup()
     await saveAvailability(db, editor, assessment)
     await saveAvailability(db, editor, { ...assessment, reserve: 10 })
     expect(await loadAvailability(db)).toEqual([{ ...assessment, reserve: 10 }])
-    await removeAvailability(db, editor, assessment)
-    expect(await loadAvailability(db)).toEqual([])
-    expect(db.sqlite.prepare("SELECT op FROM change_log WHERE table_name = 'availability_assessments'").all().map(r => r.op)).toEqual(['insert', 'update', 'delete'])
+    expect(db.sqlite.prepare("SELECT op FROM change_log WHERE table_name = 'availability_assessments'").all().map(r => r.op)).toEqual(['insert', 'update'])
   })
   it('an answer changes the money at hand of the next snapshot', async () => {
     const db = setup()
@@ -57,26 +55,52 @@ describe('availability lifecycle', () => {
     await expect(saveAvailability(db, editor, assessment)).rejects.toThrow()
     expect(await loadAvailability(db)).toEqual([])
   })
-  it('renames with an account but blocks currency correction and deletion until explicit clearing', async () => {
+  it('go with a renamed account, stay idle through a currency change, and are deleted with it, journaled', async () => {
     const db = setup()
+    db.sqlite.exec("INSERT INTO currencies (code) VALUES ('EUR') ON CONFLICT DO NOTHING")
+    const atHand = async () => (await getSnapshot(db, { now: new Date('2024-04-10T09:00:00Z'), download: false })).moneyAtHand
     await saveAvailability(db, editor, assessment)
     const to = { name: 'Renamed', member: 'Other', currency: 'USD', class: 'bank' }
     await updateAccount(db, editor, { from: assessment, values: to })
-    expect(await loadAvailability(db)).toEqual([{ ...assessment, name: to.name, member: to.member }])
-    await expect(updateAccount(db, editor, { from: to, values: { ...to, currency: 'EUR' } })).rejects.toMatchObject({ code: 'availability_reconcile' })
-    await expect(deleteAccount(db, editor, to)).rejects.toMatchObject({ code: 'availability_reconcile' })
-    await removeAvailability(db, editor, { ...assessment, ...to })
+    const renamed = { ...assessment, name: to.name, member: to.member }
+    expect(await loadAvailability(db)).toEqual([renamed])
+    await updateAccount(db, editor, { from: to, values: { ...to, currency: 'EUR' } })
+    expect(await loadAvailability(db)).toEqual([renamed])
+    await updateAccount(db, editor, { from: to, values: to })
+    expect(await atHand()).toBe(60)
     await deleteAccount(db, editor, to)
     expect(db.sqlite.prepare('SELECT * FROM assets').all()).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
+    expect(db.sqlite.prepare("SELECT op FROM change_log WHERE table_name = 'availability_assessments'").all().map(r => r.op)).toEqual(['insert', 'update', 'delete'])
   })
-  it('generic currency and asset edits cannot silently reinterpret confirmed earmarks', async () => {
+  it('stay with the account when its deletion fails', async () => {
     const db = setup()
     await saveAvailability(db, editor, assessment)
-    const row = db.sqlite.prepare('SELECT rowid FROM assets').get()!
-    await expect(updateRow(db, 'assets', Number(row.rowid), { currency: 'EUR' }, editor)).rejects.toMatchObject({ code: 'availability_reconcile' })
-    await expect(deleteRow(db, 'assets', Number(row.rowid), editor)).rejects.toMatchObject({ code: 'availability_reconcile' })
-    await updateRow(db, 'assets', Number(row.rowid), { value: 80 }, editor)
-    expect((await loadAvailability(db))[0].balance).toBe(100)
+    db.sqlite.exec("CREATE TRIGGER fail_delete BEFORE DELETE ON availability_assessments BEGIN SELECT RAISE(ABORT, 'injected'); END")
+    await expect(deleteAccount(db, editor, assessment)).rejects.toThrow()
+    expect(await loadAvailability(db)).toEqual([assessment])
+    expect(db.sqlite.prepare('SELECT * FROM assets').all()).toHaveLength(1)
+  })
+  it('a rename onto the name of an account long gone drops what was said of it', async () => {
+    const db = setup()
+    await saveAvailability(db, editor, assessment)
+    db.sqlite.exec("INSERT INTO availability_assessments (month, name, member, currency, balance, available, reserve, goals, commitments) VALUES ('2024-03', 'Gone', '', 'USD', 5, 0, 0, 0, 0)")
+    await updateAccount(db, editor, { from: assessment, values: { name: 'Gone', member: '', currency: 'USD', class: 'bank' } })
+    expect(await loadAvailability(db)).toEqual([{ ...assessment, name: 'Gone' }])
+  })
+  it('do not stand in the way of correcting or deleting one balance, a currency or a member', async () => {
+    const db = setup()
+    db.sqlite.exec(`INSERT INTO currencies (code) VALUES ('EUR') ON CONFLICT DO NOTHING; INSERT INTO members (name) VALUES ('Robin');
+      INSERT INTO availability_assessments (month, name, member, currency, balance, available, reserve, goals, commitments) VALUES ('2024-01', 'Gone', 'Robin', 'EUR', 5, 0, 0, 0, 0);
+      INSERT INTO assets VALUES ('2024-04-30', 'bank', 'Cash', 120, 'USD', '')`)
+    await saveAvailability(db, editor, assessment)
+    const april = Number(db.sqlite.prepare("SELECT rowid FROM assets WHERE date = '2024-04-30'").get()!.rowid)
+    await updateRow(db, 'assets', april, { currency: 'EUR' }, editor)
+    await deleteRow(db, 'assets', april, editor)
+    expect(await loadAvailability(db)).toHaveLength(2)
+    await deleteRow(db, 'currencies', Number(db.sqlite.prepare("SELECT rowid FROM currencies WHERE code = 'EUR'").get()!.rowid), editor)
+    await deleteRow(db, 'members', Number(db.sqlite.prepare("SELECT rowid FROM members WHERE name = 'Robin'").get()!.rowid), editor)
+    expect(await loadAvailability(db)).toEqual([assessment])
   })
   it('API reads confirmations and writes through signed-in editor routes', async () => {
     const db = setup()
@@ -88,6 +112,7 @@ describe('availability lifecycle', () => {
     const saved = await app.request('/api/availability', { method: 'PUT', headers, body: JSON.stringify(assessment) })
     expect(saved.status).toBe(200)
     expect(await (await app.request('/api/availability', { headers })).json()).toEqual({ assessments: [assessment] })
+    expect((await app.request('/api/availability', { method: 'DELETE', headers, body: JSON.stringify(assessment) })).status).toBe(405)
   })
   it('wipe removes all monthly confirmations', async () => {
     const db = setup()

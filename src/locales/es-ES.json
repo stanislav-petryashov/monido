@@ -713,7 +713,6 @@
     "not_revertible": "Este cambio sustituyó todos los datos y no se puede deshacer",
     "backup_media_type": "Se esperaba un archivo de copia de seguridad (application/octet-stream)",
     "confirm_required": "Confirma la eliminación de todos los datos",
-    "availability_reconcile": "Borra las confirmaciones de disponibilidad de la cuenta antes de cambiar la moneda o de eliminar esta cuenta o referencia.",
     "last_valuation": "Es la última entrada de valor del inmueble: elimina el inmueble en su lugar.",
     "account_by_route": "Una cuenta se renombra en la pantalla Cuentas, que mueve también sus saldos, ingresos, gastos y líneas: vuelve a cambiarle el nombre allí",
     "loan_by_route": "Un préstamo se renombra y se elimina en la pantalla Préstamos, que mueve también sus cuotas, no aquí",

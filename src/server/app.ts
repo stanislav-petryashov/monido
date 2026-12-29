@@ -33,7 +33,7 @@ import type { AdminRows, DraftRevisionRequest, FamilySettings, InviteLink, Setup
 import { serverModules, type ServerModule } from '../modules/server'
 import { readFamilySettings, saveFamilySetting } from './familySettings'
 import { readSetupState, saveSetupState, setupView } from './setup'
-import { saveAvailability, removeAvailability } from './availability'
+import { saveAvailability } from './availability'
 import { loadAvailability } from './data'
 import { getSnapshot } from './snapshot'
 import { createUpdateChecker, isBehind } from './updates'
@@ -179,7 +179,6 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
 
   app.get('/api/availability', c => guard(c.req, { tag: 'availability', failure: 'load_failed' }, async () => ({ assessments: await loadAvailability(db) })))
   app.put('/api/availability', c => guard(c.req, { tag: 'availability' }, async () => saveAvailability(db, c.get('actor'), await readJson(c.req.raw))))
-  app.delete('/api/availability', c => guard(c.req, { tag: 'availability' }, async () => removeAvailability(db, c.get('actor'), await readJson(c.req.raw))))
   app.all('/api/availability', notAllowed)
 
   // the database copy as one file; test stubs without node:sqlite cannot make it, which is a server error, not a request error

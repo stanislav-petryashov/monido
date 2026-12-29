@@ -702,7 +702,6 @@
     "not_revertible": "Diese Änderung hat alle Daten ersetzt und lässt sich nicht zurücknehmen",
     "backup_media_type": "Erwartet wird eine Sicherungsdatei (application/octet-stream)",
     "confirm_required": "Bestätigen Sie das Löschen aller Daten",
-    "availability_reconcile": "Löschen Sie die Bestätigungen der Kontoverfügbarkeit, bevor Sie die Währung ändern oder dieses Konto oder diesen Bezug löschen.",
     "last_valuation": "Dies ist der letzte Werteintrag der Immobilie: Löschen Sie stattdessen die Immobilie.",
     "account_by_route": "Ein Konto wird auf dem Bildschirm „Konten“ umbenannt, wodurch sich die Salden, Bewegungen und Zeilen entsprechend verschieben: Benennen Sie es dort wieder um.",
     "loan_by_route": "Ein Kredit wird auf der Seite Kredite umbenannt und gelöscht, wobei seine Raten mitgenommen werden, nicht hier",

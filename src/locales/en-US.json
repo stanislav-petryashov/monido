@@ -702,7 +702,6 @@
     "not_revertible": "This change replaced all the data and cannot be reverted",
     "backup_media_type": "Expected a backup file (application/octet-stream)",
     "confirm_required": "Confirm the deletion of all data",
-    "availability_reconcile": "Clear account availability confirmations before changing currency or deleting this account or reference.",
     "last_valuation": "This is the property’s last value entry: delete the property instead.",
     "account_by_route": "An account is renamed on the Accounts screen, which moves its balances, flows and lines along: rename it back there",
     "loan_by_route": "A loan is renamed and deleted on the Loans screen, which moves its payments along, not here",

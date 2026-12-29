@@ -287,13 +287,14 @@ describe('one balance per account a month', () => {
     expect(count(db)).toEqual({ n: 3 })
   })
 
-  it('a revert that takes an account away from a confirmed availability is refused', async () => {
+  it('a revert that changes the currency of an account leaves what was said of it, idle', async () => {
     const db = createTestDb()
     const row = await insertRow(db, 'assets', balance, actor)
     await updateRow(db, 'assets', Number(row.rowid), { currency: 'USD' }, actor)
     db.sqlite.exec("INSERT INTO availability_assessments VALUES ('2031-06', 'Quillmark Bank', 'Robin', 'USD', 100, 1, 20, 0, 0)")
-    await expect(revertChange(db, Number(log(db).at(-1)!.id), actor)).rejects.toMatchObject({ status: 409, code: 'availability_reconcile' })
-    expect(db.sqlite.prepare('SELECT currency FROM assets').get()).toEqual({ currency: 'USD' })
+    await revertChange(db, Number(log(db).at(-1)!.id), actor)
+    expect(db.sqlite.prepare('SELECT currency FROM assets').get()).toEqual({ currency: 'RUB' })
+    expect(db.sqlite.prepare('SELECT count(*) n FROM availability_assessments').get()).toEqual({ n: 1 })
   })
 })
 

@@ -713,7 +713,6 @@
     "not_revertible": "Cette modification a remplacé toutes les données et ne peut pas être annulée",
     "backup_media_type": "Un fichier de sauvegarde était attendu (application/octet-stream)",
     "confirm_required": "Confirmez la suppression de toutes les données",
-    "availability_reconcile": "Effacez les confirmations de disponibilité du compte avant de changer de devise ou de supprimer ce compte ou cette référence.",
     "last_valuation": "C’est la dernière valeur enregistrée du bien : supprimez plutôt le bien.",
     "account_by_route": "Un compte se renomme sur l’écran Comptes, qui déplace aussi ses soldes, ses revenus et dépenses et ses lignes : rétablissez son nom là-bas",
     "loan_by_route": "Un crédit se renomme et se supprime sur l’écran Crédits, qui déplace aussi ses mensualités, pas ici",
