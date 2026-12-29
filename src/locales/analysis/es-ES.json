@@ -2,10 +2,9 @@
   "financialQuestions": {
     "forecast": {
       "question": "¿Cubrirá el dinero disponible los próximos meses?",
-      "answer": "Saldo más bajo en este escenario: {{amount}}",
       "needInputs": "Introduce el dinero disponible y los ingresos y gastos mensuales para calcular el escenario.",
-      "assumptions": "Escenario mensual desde {{month, month}}, en {{currency}}. Los ingresos y gastos sugeridos usan tres meses completos; se excluyen los ingresos puntuales conocidos. Revisa todos los supuestos.",
-      "settings": "Supuestos y escenario de estrés",
+      "assumptions": "Escenario mensual desde {{month, month}}, en {{currency}}. Los ingresos y gastos sugeridos son las medias de hasta doce meses cerrados; se excluyen los ingresos puntuales conocidos. Revisa todos los supuestos.",
+      "settings": "Ajustar importes y fechas",
       "starting": "Fondos iniciales",
       "income": "Ingresos mensuales esperados",
       "expense": "Gastos mensuales con préstamos",
@@ -17,7 +16,6 @@
       "purchase": "Gasto puntual adicional",
       "purchaseMonth": "Mes del gasto adicional",
       "horizon": "Horizonte de la previsión",
-      "reset": "Restablecer supuestos",
       "results": "Resultado del escenario",
       "belowReserve": "Primer mes por debajo de la reserva",
       "negative": "Primer mes por debajo de cero",
@@ -26,13 +24,22 @@
       "stress": "Escenario",
       "monthly": "Saldos mensuales",
       "values": "Base {{base}}, Escenario {{stress}}",
-      "limitations": "Una hipótesis, no una predicción. Los gastos se mantienen fijos y ya incluyen las cuotas de deuda. La reserva forma parte del efectivo inicial. Excluye de los fondos iniciales el dinero de objetivos y las facturas comprometidas; no introduzcas además esas facturas como gastos extra. Añade solo gastos nuevos que no estén ya incluidos. Los registros reales no cambian; los borradores se restablecen al cambiar el mes o la moneda.",
-      "useConfirmed": "Usar los fondos disponibles confirmados",
+      "limitations": "Una hipótesis, no una predicción. Los gastos se mantienen fijos y ya incluyen las cuotas de deuda. El dinero inicial sugerido es el disponible de inmediato, sin el comprometido con objetivos y pagos; no introduzcas además esos pagos como gastos extra. Añade solo gastos nuevos que no estén ya incluidos. Los registros reales no cambian; los borradores se restablecen al cambiar el mes, la moneda o el dinero disponible de inmediato.",
       "stressControls": "Condiciones de estrés y gastos adicionales",
       "invalidInputs": "Revisa los supuestos: los importes no pueden ser negativos, la pérdida de ingresos va de 0 a 100 %, el aumento de gastos de 0 a 300 %, la duración de 0 a 12 meses enteros y el mes del gasto debe estar dentro del horizonte.",
-      "confirmSource": "Disponibilidad de cuentas confirmada a {{date}}, {{currency}}. Los fondos iniciales {{starting}} incluyen la reserva asignada {{reserve}}; se excluyen el dinero de objetivos {{goals}} y las facturas comprometidas {{commitments}}.",
-      "importEditable": "Importado a este escenario; todos los supuestos siguen siendo editables. Las confirmaciones posteriores no sobrescriben tus cambios.",
-      "confirmUnavailable": "Para importar, confirma todos los saldos y monedas de las cuentas del mismo mes cerrado que este escenario."
+      "scenario": "Qué pasa con los ingresos",
+      "scenarios": {
+        "none": "Sin ningún ingreso",
+        "half": "La mitad de los ingresos"
+      },
+      "lasts": "Alcanza para {{months}}.",
+      "covers": "La mitad de los ingresos cubre los gastos habituales: el dinero no se acabará.",
+      "runsOut": "El dinero se acaba {{month, inMonthYear}}.",
+      "notWithin_one": "El dinero no se acaba en {{count}} mes.",
+      "notWithin_many": "El dinero no se acaba en {{count}} meses.",
+      "notWithin_other": "El dinero no se acaba en {{count}} meses.",
+      "countedFrom": "Calculado con {{money}} disponibles de inmediato y unos gastos habituales de {{expense}} al mes.",
+      "lowest": "Saldo más bajo"
     }
   },
   "cashflowPage": {

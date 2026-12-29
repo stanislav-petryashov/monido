@@ -370,8 +370,8 @@
     },
     "emergency_months": {
       "title": "Notgroschen",
-      "meaning": "Wie viele Monate Ausgaben das liquide Geld decken würde, wenn die Einnahmen wegfielen.",
-      "formula": "Liquide Konten (Bank) ÷ durchschnittliche monatliche Ausgaben der letzten 12 abgeschlossenen Monate.",
+      "meaning": "Wie viele Monate Ausgaben das sofort verfügbare Geld decken würde, wenn die Einnahmen wegfielen.",
+      "formula": "Geld, das sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist ÷ durchschnittliche monatliche Ausgaben der letzten 12 abgeschlossenen Monate.",
       "advice": "Bauen Sie den Notgroschen auf 3+ Monate Ausgaben aus"
     },
     "fi_rate": {
@@ -437,7 +437,6 @@
       "monthExpenses": "Ausgaben des Monats",
       "avgRate3m": "3-Monats-Durchschnitt",
       "avgRate12m": "12-Monats-Durchschnitt",
-      "liquidAccounts": "Liquide Konten",
       "avgExpenses3m": "Durchschnittliche Ausgaben über 3 Mon.",
       "avgExpenses12m": "Durchschnittliche Ausgaben über 12 Mon.",
       "monthPassive": "Passives Einkommen des Monats",
@@ -458,7 +457,8 @@
       "monthsUsedOf_one": "Verwendete Monate von {{count}} abgeschlossenen",
       "monthsUsedOf_other": "Verwendete Monate von {{count}} abgeschlossenen",
       "capitalStart": "Nettovermögen beim ersten Saldo",
-      "historyMonths": "Monate zwischen dem ersten und dem letzten Saldo"
+      "historyMonths": "Monate zwischen dem ersten und dem letzten Saldo",
+      "moneyAtHand": "Sofort verfügbar und nicht verplant"
     },
     "factValue": {
       "noRate": "kein Wechselkurs zum Umrechnen",
@@ -901,7 +901,7 @@
         "member": "Nach Inhaber",
         "currency": "Nach Währung"
       },
-      "liquid": "<b>{{amount}}</b> sind sofort verfügbar, auf den Bankkonten.",
+      "liquid": "Auf den Bankkonten liegen <b>{{amount}}</b>.",
       "historyTitle_one": "Vermögenswerte über {{count}} Monat",
       "historyTitle_other": "Vermögenswerte über {{count}} Monate",
       "historyTitleYears_one": "Vermögenswerte über {{count}} Jahr",
@@ -917,7 +917,6 @@
       "noChange": "keine Änderung",
       "opened": "neu im Zeitraum",
       "closed": "im Zeitraum aufgelöst",
-      "liquidAny": "<b>{{amount}}</b> sind sofort verfügbar.",
       "noRate": "kein Wechselkurs",
       "startNoRate": "kein Kurs zu Beginn",
       "incomplete": "Einige Werte der Vermögenswerte sind für diesen Zeitraum nicht verfügbar.",
@@ -1093,7 +1092,7 @@
         "consumer_debt_months": "Wie viele Monatseinnahmen nötig sind, um alle Kredite außer Hypotheken zu tilgen",
         "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
       },
-      "reserveNote": "Hier zählt alles Geld auf Bankkonten. Ein Ziel „Notgroschen“, falls Sie eines haben, zählt nur, was Sie selbst darin erfasst haben.",
+      "reserveNote": "Gezählt wird wie unter „Verfügbares Geld“: nur, was sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist. Ein Ziel „Notgroschen“, falls Sie eines haben, zählt nur, was Sie selbst darin erfasst haben.",
       "all": "Alle Kennzahlen",
       "question": {
         "reserve": "Gibt es eine Reserve?",
@@ -1119,7 +1118,8 @@
         "avg_debt_rate": "Banken verlangen {{value}} pro Jahr: {{zone}}",
         "consumer_debt_months": "Schulden ohne Hypotheken entsprechen {{value}} Einnahmen: {{zone}}",
         "debt_payment_ratio": "Kreditraten kosten {{value}} der Einnahmen: {{zone}}"
-      }
+      },
+      "answersDue": "Ihre Antworten zu den Konten sind sechs Monate alt oder älter: Prüfen Sie sie."
     },
     "claude_prompts": {
       "hint": "Frage für Claude",

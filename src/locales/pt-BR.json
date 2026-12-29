@@ -376,8 +376,8 @@
     },
     "emergency_months": {
       "title": "Reserva de emergência",
-      "meaning": "Quantos meses de despesas o dinheiro líquido cobriria se as receitas parassem.",
-      "formula": "Contas líquidas (bancárias) ÷ média mensal de despesas dos últimos 12 meses fechados.",
+      "meaning": "Quantos meses de despesas o dinheiro disponível de imediato cobriria se as receitas parassem.",
+      "formula": "Dinheiro disponível de imediato e não comprometido com metas ou pagamentos ÷ média mensal de despesas dos últimos 12 meses fechados.",
       "advice": "Aumente a reserva de emergência para 3+ meses de despesas"
     },
     "fi_rate": {
@@ -443,7 +443,6 @@
       "monthExpenses": "Despesas do mês",
       "avgRate3m": "Média de 3 meses",
       "avgRate12m": "Média de 12 meses",
-      "liquidAccounts": "Contas líquidas",
       "avgExpenses3m": "Média de despesas em 3 meses",
       "avgExpenses12m": "Média de despesas de 12 meses",
       "monthPassive": "Renda passiva do mês",
@@ -465,7 +464,8 @@
       "monthsUsedOf_many": "Meses usados, de {{count}} fechados",
       "monthsUsedOf_other": "Meses usados, de {{count}} fechados",
       "capitalStart": "Patrimônio líquido no primeiro saldo",
-      "historyMonths": "Meses entre o primeiro e o último saldo"
+      "historyMonths": "Meses entre o primeiro e o último saldo",
+      "moneyAtHand": "Disponível de imediato e não comprometido"
     },
     "factValue": {
       "noRate": "sem taxa de câmbio para converter",
@@ -917,7 +917,7 @@
         "member": "Por titular",
         "currency": "Por moeda"
       },
-      "liquid": "<b>{{amount}}</b> estão disponíveis de imediato, nas contas bancárias.",
+      "liquid": "As contas bancárias têm <b>{{amount}}</b>.",
       "historyTitle_one": "Ativos em {{count}} mês",
       "historyTitle_many": "Ativos em {{count}} meses",
       "historyTitle_other": "Ativos em {{count}} meses",
@@ -935,7 +935,6 @@
       "noChange": "sem variação",
       "opened": "novo no período",
       "closed": "encerrado no período",
-      "liquidAny": "<b>{{amount}}</b> estão disponíveis de imediato.",
       "noRate": "sem taxa de câmbio",
       "startNoRate": "sem câmbio no início",
       "incomplete": "Alguns valores de ativos não estão disponíveis para este período.",
@@ -1112,7 +1111,7 @@
         "consumer_debt_months": "Quantos meses de receitas são necessários para quitar todos os empréstimos, menos os financiamentos imobiliários",
         "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
       },
-      "reserveNote": "Aqui entra todo o dinheiro nas contas bancárias. Uma meta “Reserva de emergência”, se você tiver uma, conta só o que você registrou nela.",
+      "reserveNote": "Calculado como em “Dinheiro disponível”: só o que está disponível de imediato e não está comprometido com metas ou pagamentos. Uma meta “Reserva de emergência”, se você tiver uma, conta só o que você registrou nela.",
       "all": "Todos os indicadores",
       "question": {
         "reserve": "Existe uma reserva?",
@@ -1138,7 +1137,8 @@
         "avg_debt_rate": "Os bancos cobram {{value}} ao ano: {{zone}}",
         "consumer_debt_months": "As dívidas sem financiamento imobiliário equivalem a {{value}} de receitas: {{zone}}",
         "debt_payment_ratio": "As parcelas de empréstimos levam {{value}} das receitas: {{zone}}"
-      }
+      },
+      "answersDue": "Suas respostas sobre as contas têm seis meses ou mais: confira."
     },
     "claude_prompts": {
       "hint": "Pergunta para o Claude",

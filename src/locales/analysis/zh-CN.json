@@ -2,10 +2,9 @@
   "financialQuestions": {
     "forecast": {
       "question": "可用资金能否覆盖未来几个月？",
-      "answer": "此情景中的最低余额：{{amount}}",
       "needInputs": "输入可用资金、月收入和支出以计算情景。",
-      "assumptions": "从{{month, month}}开始的月度情景，以{{currency}}计。建议的收入和支出基于三个完整月份；已知的一次性收入不计入。请检查所有假设。",
-      "settings": "假设和压力情景",
+      "assumptions": "从{{month, month}}开始的月度情景，以{{currency}}计。建议的收入和支出是最多十二个已结算月份的平均值；已知的一次性收入不计入。请检查所有假设。",
+      "settings": "调整金额和日期",
       "starting": "初始资金",
       "income": "预计月收入",
       "expense": "月支出（含贷款）",
@@ -17,7 +16,6 @@
       "purchase": "额外的一次性支出",
       "purchaseMonth": "额外支出的月份",
       "horizon": "预测期",
-      "reset": "重置假设",
       "results": "情景结果",
       "belowReserve": "首次低于安全垫的月份",
       "negative": "首次低于零的月份",
@@ -26,13 +24,20 @@
       "stress": "情景",
       "monthly": "月度余额",
       "values": "基准{{base}}，情景{{stress}}",
-      "limitations": "这是假设推演，而非预测。支出保持不变，且已包含贷款还款。安全垫是初始现金的一部分。初始资金中请排除目标资金和已承诺账单；不要再把这些账单作为额外支出输入。只添加尚未包含的新支出。实际记录不会改变；月份或货币变化时草稿会重置。",
-      "useConfirmed": "使用已确认的可用资金",
+      "limitations": "这是假设推演，而非预测。支出保持不变，且已包含贷款还款。建议的初始资金是可立即动用的钱，不含已分配给目标和付款的部分；不要再把这些付款作为额外支出输入。只添加尚未包含的新支出。实际记录不会改变；月份、货币或可立即动用的钱变化时草稿会重置。",
       "stressControls": "压力条件和额外支出",
       "invalidInputs": "请检查假设：金额不能为负，收入减少 0–100%，支出增加 0–300%，持续时间为 0–12 个整月，且支出月份在预测期内。",
-      "confirmSource": "{{date}}已确认的账户可用资金，{{currency}}。初始资金{{starting}}包含指定的安全垫{{reserve}}；目标资金{{goals}}和已承诺账单{{commitments}}已排除。",
-      "importEditable": "已导入此情景；所有假设仍可编辑。之后的确认不会覆盖你的修改。",
-      "confirmUnavailable": "要导入，请为与此情景相同的已结算月份确认所有账户余额和货币。"
+      "scenario": "收入会怎样",
+      "scenarios": {
+        "none": "完全没有收入",
+        "half": "收入减半"
+      },
+      "lasts": "够用{{months}}。",
+      "covers": "一半的收入就能覆盖平常支出：钱不会用完。",
+      "runsOut": "钱将在{{month, inMonthYear}}用完。",
+      "notWithin_other": "{{count}}个月内钱不会用完。",
+      "countedFrom": "按可立即动用的{{money}}和每月{{expense}}的平常支出计算。",
+      "lowest": "最低余额"
     }
   },
   "cashflowPage": {

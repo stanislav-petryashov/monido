@@ -364,8 +364,8 @@
     },
     "emergency_months": {
       "title": "应急资金",
-      "meaning": "如果收入中断，流动资金能覆盖几个月的支出。",
-      "formula": "流动（银行）账户 ÷ 最近 12 个已结算月份的月均支出。",
+      "meaning": "如果收入中断，可立即动用的钱能覆盖几个月的支出。",
+      "formula": "可立即动用、且未分配给目标或付款的钱 ÷ 最近 12 个已结算月份的月均支出。",
       "advice": "将应急资金提高到可覆盖 3 个月以上的支出"
     },
     "fi_rate": {
@@ -431,7 +431,6 @@
       "monthExpenses": "当月支出",
       "avgRate3m": "3 个月平均",
       "avgRate12m": "12 个月平均",
-      "liquidAccounts": "流动账户",
       "avgExpenses3m": "3 个月平均支出",
       "avgExpenses12m": "12 个月平均支出",
       "monthPassive": "当月被动收入",
@@ -451,7 +450,8 @@
       "growthBeyondSavingsAmount": "所用月份中储蓄以外的增长",
       "monthsUsedOf_other": "所用月份，共{{count}}个已结算月份",
       "capitalStart": "首个余额时的净资产",
-      "historyMonths": "首个余额与最新余额之间的月数"
+      "historyMonths": "首个余额与最新余额之间的月数",
+      "moneyAtHand": "可立即动用且未分配"
     },
     "factValue": {
       "noRate": "没有可用于换算的汇率",
@@ -885,7 +885,7 @@
         "member": "按持有人",
         "currency": "按货币"
       },
-      "liquid": "银行账户中有 <b>{{amount}}</b> 可立即动用。",
+      "liquid": "银行账户中有 <b>{{amount}}</b>。",
       "historyTitle_other": "{{count}}个月的资产",
       "historyTitleYears_other": "{{count}}年的资产",
       "historySince": "自{{year}}年{{month}}起",
@@ -899,7 +899,6 @@
       "noChange": "无变化",
       "opened": "本期间新增",
       "closed": "本期间注销",
-      "liquidAny": "<b>{{amount}}</b> 可立即动用。",
       "noRate": "无汇率",
       "startNoRate": "期初无汇率",
       "incomplete": "本期间部分资产价值不可用。",
@@ -1074,7 +1073,7 @@
         "consumer_debt_months": "还清房贷以外的所有贷款需要几个月的收入",
         "debt_payment_ratio": "收入中有多少用于还贷"
       },
-      "reserveNote": "这里计入银行账户中的所有资金。如果你有“应急资金”目标，它只计入你们自己记在其中的金额。",
+      "reserveNote": "计算方式与“可用资金”页面相同：只计入可立即动用、且未分配给目标或付款的钱。如果你有“应急资金”目标，它只计入你们自己记在其中的金额。",
       "all": "全部指标",
       "question": {
         "reserve": "有储备吗？",
@@ -1100,7 +1099,8 @@
         "avg_debt_rate": "银行每年收{{value}}的利息：{{zone}}",
         "consumer_debt_months": "房贷以外的负债相当于{{value}}的收入：{{zone}}",
         "debt_payment_ratio": "贷款还款占收入的{{value}}：{{zone}}"
-      }
+      },
+      "answersDue": "你关于账户的回答已是半年前或更早的：请检查一下。"
     },
     "claude_prompts": {
       "hint": "给 Claude 的问题",

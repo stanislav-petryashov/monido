@@ -376,8 +376,8 @@
     },
     "emergency_months": {
       "title": "Épargne de précaution",
-      "meaning": "Combien de mois de dépenses l’argent liquide couvrirait si les revenus s’arrêtaient.",
-      "formula": "Comptes liquides (bancaires) ÷ dépenses mensuelles moyennes des 12 derniers mois clôturés.",
+      "meaning": "Combien de mois de dépenses l’argent disponible immédiatement couvrirait si les revenus s’arrêtaient.",
+      "formula": "Argent disponible immédiatement et non promis aux objectifs ni aux paiements ÷ dépenses mensuelles moyennes des 12 derniers mois clôturés.",
       "advice": "Portez l’épargne de précaution à 3 mois de dépenses ou plus"
     },
     "fi_rate": {
@@ -443,7 +443,6 @@
       "monthExpenses": "Dépenses du mois",
       "avgRate3m": "Moyenne sur 3 mois",
       "avgRate12m": "Moyenne sur 12 mois",
-      "liquidAccounts": "Comptes liquides",
       "avgExpenses3m": "Dépenses moyennes sur 3 mois",
       "avgExpenses12m": "Dépenses moyennes sur 12 mois",
       "monthPassive": "Revenus passifs du mois",
@@ -465,7 +464,8 @@
       "monthsUsedOf_many": "Mois utilisés, sur {{count}} clôturés",
       "monthsUsedOf_other": "Mois utilisés, sur {{count}} clôturés",
       "capitalStart": "Patrimoine net au premier solde",
-      "historyMonths": "Mois entre le premier et le dernier solde"
+      "historyMonths": "Mois entre le premier et le dernier solde",
+      "moneyAtHand": "Disponible immédiatement et non promis"
     },
     "factValue": {
       "noRate": "pas de taux de change pour convertir",
@@ -917,7 +917,7 @@
         "member": "Par titulaire",
         "currency": "Par devise"
       },
-      "liquid": "<b>{{amount}}</b> sont disponibles immédiatement, sur les comptes bancaires.",
+      "liquid": "Il y a <b>{{amount}}</b> sur les comptes bancaires.",
       "historyTitle_one": "Actifs sur {{count}} mois",
       "historyTitle_many": "Actifs sur {{count}} mois",
       "historyTitle_other": "Actifs sur {{count}} mois",
@@ -935,7 +935,6 @@
       "noChange": "aucune variation",
       "opened": "nouveau sur la période",
       "closed": "clôturé sur la période",
-      "liquidAny": "<b>{{amount}}</b> sont disponibles immédiatement.",
       "noRate": "pas de taux de change",
       "startNoRate": "pas de taux au début",
       "incomplete": "Certaines valeurs d’actifs sont indisponibles pour cette période.",
@@ -1112,7 +1111,7 @@
         "consumer_debt_months": "Combien de mois de revenus il faut pour rembourser tous les crédits, hors crédits immobiliers",
         "debt_payment_ratio": "Part des revenus qui part dans les crédits"
       },
-      "reserveNote": "Ce chiffre compte tout l’argent des comptes bancaires. Un objectif « Épargne de précaution », si vous en avez un, ne compte que ce que vous y avez inscrit vous-mêmes.",
+      "reserveNote": "Compté comme dans « Argent disponible » : seulement ce qui est disponible immédiatement et n’est pas promis aux objectifs ni aux paiements. Un objectif « Épargne de précaution », si vous en avez un, ne compte que ce que vous y avez inscrit vous-mêmes.",
       "all": "Tous les indicateurs",
       "question": {
         "reserve": "Y a-t-il une réserve ?",
@@ -1138,7 +1137,8 @@
         "avg_debt_rate": "Les banques prennent {{value}} par an : {{zone}}",
         "consumer_debt_months": "Les dettes hors crédit immobilier représentent {{value}} de revenus : {{zone}}",
         "debt_payment_ratio": "Les mensualités de crédit prennent {{value}} des revenus : {{zone}}"
-      }
+      },
+      "answersDue": "Vos réponses sur les comptes datent de six mois ou plus : vérifiez-les."
     },
     "claude_prompts": {
       "hint": "Question pour Claude",

@@ -376,8 +376,8 @@
     },
     "emergency_months": {
       "title": "Fondo de emergencia",
-      "meaning": "Cuántos meses de gastos cubriría el dinero líquido si se dejara de ingresar.",
-      "formula": "Cuentas líquidas (bancarias) ÷ gastos medios mensuales de los últimos 12 meses cerrados.",
+      "meaning": "Cuántos meses de gastos cubriría el dinero disponible de inmediato si se dejara de ingresar.",
+      "formula": "Dinero disponible de inmediato y no comprometido con objetivos ni pagos ÷ gastos medios mensuales de los últimos 12 meses cerrados.",
       "advice": "Aumenta el fondo de emergencia a 3 meses de gastos o más"
     },
     "fi_rate": {
@@ -443,7 +443,6 @@
       "monthExpenses": "Gastos del mes",
       "avgRate3m": "Media de 3 meses",
       "avgRate12m": "Media de 12 meses",
-      "liquidAccounts": "Cuentas líquidas",
       "avgExpenses3m": "Gastos medios en 3 meses",
       "avgExpenses12m": "Gastos medios de 12 meses",
       "monthPassive": "Ingresos pasivos del mes",
@@ -465,7 +464,8 @@
       "monthsUsedOf_many": "Meses usados, de {{count}} cerrados",
       "monthsUsedOf_other": "Meses usados, de {{count}} cerrados",
       "capitalStart": "Patrimonio neto en el primer saldo",
-      "historyMonths": "Meses entre el primer y el último saldo"
+      "historyMonths": "Meses entre el primer y el último saldo",
+      "moneyAtHand": "Disponible de inmediato y sin comprometer"
     },
     "factValue": {
       "noRate": "sin tipo de cambio para convertir",
@@ -917,7 +917,7 @@
         "member": "Por titular",
         "currency": "Por moneda"
       },
-      "liquid": "<b>{{amount}}</b> están disponibles de inmediato, en las cuentas bancarias.",
+      "liquid": "En las cuentas bancarias hay <b>{{amount}}</b>.",
       "historyTitle_one": "Activos en {{count}} mes",
       "historyTitle_many": "Activos en {{count}} meses",
       "historyTitle_other": "Activos en {{count}} meses",
@@ -935,7 +935,6 @@
       "noChange": "sin cambios",
       "opened": "nueva en el periodo",
       "closed": "cerrada en el periodo",
-      "liquidAny": "<b>{{amount}}</b> están disponibles de inmediato.",
       "noRate": "sin tipo de cambio",
       "startNoRate": "sin tipo al inicio",
       "incomplete": "Algunos valores de activos no están disponibles para este periodo.",
@@ -1112,7 +1111,7 @@
         "consumer_debt_months": "Cuántos meses de ingresos hacen falta para pagar todos los préstamos salvo las hipotecas",
         "debt_payment_ratio": "Qué parte de los ingresos se va en préstamos"
       },
-      "reserveNote": "Aquí se cuenta todo el dinero de las cuentas bancarias. Un objetivo «Fondo de emergencia», si lo tienes, cuenta solo lo que has anotado en él.",
+      "reserveNote": "Se cuenta como en «Dinero disponible»: solo lo que está disponible de inmediato y no está comprometido con objetivos ni pagos. Un objetivo «Fondo de emergencia», si lo tienes, cuenta solo lo que has anotado en él.",
       "all": "Todos los indicadores",
       "question": {
         "reserve": "¿Hay reserva?",
@@ -1138,7 +1137,8 @@
         "avg_debt_rate": "Los bancos cobran un {{value}} al año: {{zone}}",
         "consumer_debt_months": "Las deudas sin hipotecas equivalen a {{value}} de ingresos: {{zone}}",
         "debt_payment_ratio": "Las cuotas de préstamos se llevan el {{value}} de los ingresos: {{zone}}"
-      }
+      },
+      "answersDue": "Tus respuestas sobre las cuentas tienen seis meses o más: revísalas."
     },
     "claude_prompts": {
       "hint": "Pregunta para Claude",

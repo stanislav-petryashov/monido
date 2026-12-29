@@ -157,7 +157,7 @@ try {
         result.assessment = {month:last,name:'Family account',member:'Shared',currency:'RUB',balance:900000,available:true,reserve:900000,goals:0,commitments:0}
         await page.getByRole('button',{name:'Set part aside: Family account',exact:true}).click()
         await page.getByRole('button',{name:'Available at once',exact:true}).click()
-        await page.getByRole('textbox',{name:'Cushion (RUB)',exact:true}).fill('900000')
+        await page.getByRole('textbox',{name:'Cushion',exact:true}).fill('900000')
         await page.getByRole('button',{name:'Save',exact:true}).click()
         await page.getByText('6 mo of expenses, goal 3 mo',{exact:true}).waitFor()
         result.checks.push({name:'Reserve confirmed through browser and shows six months',status:'PASS'})

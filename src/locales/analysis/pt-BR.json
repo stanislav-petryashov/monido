@@ -2,10 +2,9 @@
   "financialQuestions": {
     "forecast": {
       "question": "O dinheiro disponível vai cobrir os próximos meses?",
-      "answer": "Menor saldo neste cenário: {{amount}}",
       "needInputs": "Informe o dinheiro disponível, as receitas e as despesas mensais para calcular o cenário.",
-      "assumptions": "Cenário mensal a partir de {{month, month}}, em {{currency}}. As receitas e despesas sugeridas usam três meses completos; receitas pontuais conhecidas ficam de fora. Revise todas as premissas.",
-      "settings": "Premissas e cenário de estresse",
+      "assumptions": "Cenário mensal a partir de {{month, month}}, em {{currency}}. As receitas e despesas sugeridas são as médias de até doze meses fechados; receitas pontuais conhecidas ficam de fora. Revise todas as premissas.",
+      "settings": "Ajustar valores e datas",
       "starting": "Valor inicial",
       "income": "Receitas mensais esperadas",
       "expense": "Despesas mensais com empréstimos",
@@ -17,7 +16,6 @@
       "purchase": "Despesa pontual adicional",
       "purchaseMonth": "Mês da despesa adicional",
       "horizon": "Horizonte da previsão",
-      "reset": "Redefinir premissas",
       "results": "Resultado do cenário",
       "belowReserve": "Primeiro mês abaixo do colchão",
       "negative": "Primeiro mês abaixo de zero",
@@ -26,13 +24,22 @@
       "stress": "Cenário",
       "monthly": "Saldos mensais",
       "values": "Base {{base}}, Cenário {{stress}}",
-      "limitations": "Uma simulação, não uma previsão. As despesas ficam fixas e já incluem as parcelas de empréstimos. O colchão faz parte do dinheiro inicial. Exclua do valor inicial o dinheiro das metas e as contas comprometidas; não informe essas contas também como despesas extras. Adicione só despesas novas que ainda não estejam incluídas. Os registros reais não mudam; os rascunhos são redefinidos quando o mês ou a moeda mudam.",
-      "useConfirmed": "Usar o dinheiro disponível confirmado",
+      "limitations": "Uma simulação, não uma previsão. As despesas ficam fixas e já incluem as parcelas de empréstimos. O valor inicial sugerido é o dinheiro disponível de imediato, sem o que está comprometido com metas e pagamentos; não informe esses pagamentos também como despesas extras. Adicione só despesas novas que ainda não estejam incluídas. Os registros reais não mudam; os rascunhos são redefinidos quando o mês, a moeda ou o dinheiro disponível de imediato mudam.",
       "stressControls": "Condições de estresse e despesas adicionais",
       "invalidInputs": "Verifique as premissas: os valores não podem ser negativos, a perda de receitas vai de 0 a 100%, o aumento das despesas de 0 a 300%, a duração de 0 a 12 meses inteiros, e o mês da despesa precisa estar dentro do horizonte.",
-      "confirmSource": "Disponibilidade confirmada das contas em {{date}}, {{currency}}. O valor inicial {{starting}} inclui o colchão definido {{reserve}}; o dinheiro das metas {{goals}} e as contas comprometidas {{commitments}} ficam de fora.",
-      "importEditable": "Importado para este cenário; todas as premissas continuam editáveis. Confirmações posteriores não sobrescrevem suas edições.",
-      "confirmUnavailable": "Para importar, confirme os saldos e as moedas de todas as contas para o mesmo mês fechado deste cenário."
+      "scenario": "O que acontece com as receitas",
+      "scenarios": {
+        "none": "Nenhuma receita",
+        "half": "Metade das receitas"
+      },
+      "lasts": "Dura {{months}}.",
+      "covers": "Metade das receitas cobre as despesas habituais: o dinheiro não vai acabar.",
+      "runsOut": "O dinheiro acaba {{month, inMonthYear}}.",
+      "notWithin_one": "O dinheiro não acaba em {{count}} mês.",
+      "notWithin_many": "O dinheiro não acaba em {{count}} meses.",
+      "notWithin_other": "O dinheiro não acaba em {{count}} meses.",
+      "countedFrom": "Calculado com {{money}} disponíveis de imediato e despesas habituais de {{expense}} por mês.",
+      "lowest": "Menor saldo"
     }
   },
   "cashflowPage": {
