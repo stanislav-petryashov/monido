@@ -33,8 +33,8 @@
     "updateNotice": "版本{{version}}已发布。<pkg>打开软件包页面</pkg>。要更新，请运行 <code>{{command}}</code>。",
     "dataWarnings": "数据警告：{{value}}",
     "notices": "提示：{{value}}",
-    "overMonth": "本月",
-    "overYear": "本年",
+    "overMonth": "近 1 个月",
+    "overYear": "近一年",
     "unsaved": {
       "title": "放弃未保存的更改？",
       "text": "离开时未保存的更改可能会丢失。",
@@ -138,10 +138,10 @@
     "login": {
       "restarted": "演示已重新启动。请重新登录",
       "headline": "一个家庭的钱，从头到尾。",
-      "factFamilies": "家庭，每种语言一个",
+      "factFamilies": "个家庭，每种语言一个",
       "factMinutes": "分钟的私人副本",
-      "factInstall": "需要安装",
-      "factLaunches_other": "已打开的演示",
+      "factInstall": "项需要安装",
+      "factLaunches_other": "次演示已打开",
       "title": "试用演示",
       "pick": "选择一个家庭。你所做的所有修改都会保留在你的副本中，之后会被删除。",
       "families": "家庭",
@@ -410,8 +410,8 @@
       "value": "数值",
       "assets": "资产",
       "liabilities": "贷款",
-      "monthChange": "本月变化",
-      "yearChange": "本年变化",
+      "monthChange": "当月变化",
+      "yearChange": "近一年变化",
       "liquidShare": "其中流动资金（银行账户）",
       "activeIncome": "主动收入",
       "passiveIncome": "被动收入",
@@ -579,7 +579,7 @@
     "family_currency_in_use": "这是家庭货币。请先在设置中选择其他货币",
     "member_has_user": "此成员有用户账号。请先在设置中移除该账号",
     "member_in_use": "此成员仍持有账户、贷款、房产或其他记录，或出现在正在结算的月份中。请先转移或删除它们",
-    "member_rename_by_route": "请在“设置 → 家庭和访问”中用“更改名称”重命名成员：这样也会转移其记录",
+    "member_rename_by_route": "请在“设置 → 家庭和访问”中用“更改姓名”重命名成员：其记录也会随之更新",
     "unknown_member": "此成员不在列表中",
     "unknown_goal": "未找到该目标",
     "user_exists": "此成员已有用户账号",
@@ -623,7 +623,7 @@
     "invalid_kind": "类型必须是必要支出或可选支出",
     "invalid_items": "需要一个最多 100 项的列表",
     "loan_payments_by_wizard": "贷款还款在“月度结算”中录入，不在这里编辑",
-    "early_payment_after_payoff": "贷款会在提前还款之前还清：这笔还款已无可减少",
+    "early_payment_after_payoff": "贷款会在某笔提前还款之前就已还清：那笔还款已无可减少",
     "early_payment_over_balance": "还款金额超过了贷款在该日期的余额（{{max, amount}}）",
     "principal_credit_over_amount": "计入本金的金额不能超过还款本身",
     "closed_month_row": "此记录属于已结算的月份。请在“账户”页面修正数值，或在“月度结算”中重新打开该月份",
@@ -692,9 +692,9 @@
     "backup_media_type": "需要备份文件（application/octet-stream）",
     "confirm_required": "请确认删除所有数据",
     "last_valuation": "这是该房产的最后一条价值记录：请改为删除该房产。",
-    "account_by_route": "账户在“账户”页面重命名，这样会同时转移其余额、收支和明细行：请在那里把它改回原名",
-    "loan_by_route": "贷款在“贷款”页面重命名和删除，这样会同时转移其还款，而不是在这里",
-    "property_by_route": "房产在“房产”页面重命名，这样会同时转移其所有价值记录和贷款，而不是在这里",
+    "account_by_route": "账户在“账户”页面重命名，其余额、收支和明细行会随之更新：请在那里把它改回原名",
+    "loan_by_route": "贷款要在“贷款”页面重命名和删除，其还款会随之更新，而不是在这里",
+    "property_by_route": "房产要在“房产”页面重命名，其所有价值记录和贷款会随之更新，而不是在这里",
     "property_exists": "已存在同名房产：请选择其他名称",
     "reserved_name": "此名称已被预留：请选择另一个",
     "backup_in_progress": "数据库副本正在下载中。请等待下载完成",
@@ -847,7 +847,7 @@
         "needCashflow": "跟踪收入和支出后显示"
       },
       "real": {
-        "title": "实际收益",
+        "title": "实际收益率",
         "noInflation": "未设置通货膨胀率及其货币",
         "note": "{{rate}}% 收益，已按{{inflation}}% 的通货膨胀率（{{currency}}）调整"
       }
@@ -1014,7 +1014,7 @@
           "dividends": "股息",
           "interest": "利息",
           "rent": "租金",
-          "benefits": "福利"
+          "benefits": "补贴"
         }
       },
       "flows": {
@@ -1061,7 +1061,7 @@
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
       "now": "现在",
-      "independence": "被动收入独立性",
+      "independence": "靠被动收入实现财务自由",
       "short": "健康",
       "plain": {
         "savings_rate": "收入中存下了多少",
@@ -1140,10 +1140,10 @@
         "member": "成员",
         "summary": {
           "capital": "- 净资产：{{netWorth}}{{delta}}；资产{{assets}}，贷款{{liabilities}}",
-          "delta": "（本月{{value}}）",
+          "delta": "（当月{{value}}）",
           "cashflow": "- 收入{{income}}，支出{{expense}}，支出后结余{{net}}",
           "savingsRate": "- 储蓄率：{{parts}}",
-          "rateMonth": "本月{{value}}%",
+          "rateMonth": "当月{{value}}%",
           "rate3": "3 个月平均{{value}}%",
           "passive": "- 被动收入：{{value}}/月{{cover}}",
           "cover": "，覆盖支出的{{value}}%",
@@ -1301,9 +1301,9 @@
     "copied": "链接已复制",
     "copyFailed": "无法复制链接",
     "close": "关闭",
-    "deleteTitle": "删除{{member}}的个人访问？",
+    "deleteTitle": "删除{{member}}的个人访问权限？",
     "deleteText": "该成员仍留在家庭中；只移除登录和权限。",
-    "deleted": "个人访问已删除",
+    "deleted": "个人访问权限已删除",
     "rightLabel": "{{right}}：{{member}}"
   },
   "financialQuestions": {

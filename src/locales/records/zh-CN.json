@@ -22,7 +22,7 @@
         "y": "YYYY"
       },
       "inYears_other": "{{count}}年后",
-      "untilMonth": "{{value}}",
+      "untilMonth": "{{value}}后",
       "thisMonth": "本月",
       "monthPassed": "该月份已经过去",
       "monthNotFinished": "该月份尚未结束",
@@ -544,7 +544,7 @@
         "versusLevel": "按每年{{pct}}计，到{{date}}底两种做法大致持平",
         "reduced": {
           "reduce_term": "期限",
-          "reduce_payment": "还款额"
+          "reduce_payment": "月供"
         }
       },
       "schedule": {
@@ -650,7 +650,7 @@
         "cell": "{{account}}，{{member}}，{{month}}",
         "hint": "{{month}}：{{amount}}",
         "missing_other": "{{month}}：{{count}}个账户没有余额",
-        "leftOut": "{{month}}已有表格不接收的记录（收入、支出或转账）：请在“月度结算”中单独录入该月。",
+        "leftOut": "{{month}}已有表格不接收的记录（收入、支出或转入转出）：请在“月度结算”中单独录入该月。",
         "close": "结算{{months}}",
         "then": "然后照常结算{{month}}"
       },
@@ -1100,7 +1100,7 @@
           "oneOff": "一次性",
           "oneOffLabel": "一次性收入",
           "oneOffHint": "奖金、退税、奖品：不是每月都有的收入。",
-          "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、福利。",
+          "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、补贴。",
           "fixedHint": "方向和收入类型无法更改：已有明细行依赖它们。",
           "mandatoryHint": "顾问据此算出还剩多少钱用于生活"
         },
@@ -1274,8 +1274,8 @@
         "figures": "账户数据",
         "balance": "余额，{{month}}",
         "atRate": "按{{date}}汇率 ≈ {{amount}}",
-        "month": "本月",
-        "year": "本年",
+        "month": "当月",
+        "year": "近一年",
         "since": "自{{year}}年{{month}}末以来{{pct}}",
         "return": "年化收益率",
         "returnSince": "自{{year}}年{{month}}以来赚了{{gain}}",
@@ -1334,7 +1334,7 @@
   "family": {
     "membersHint": "账户持有人及其个人设置。网站访问为可选。",
     "pending": "已创建邀请",
-    "disableAccess": "删除个人访问",
+    "disableAccess": "删除个人访问权限",
     "deleteTitle": "删除成员“{{name}}”？",
     "deleteHint": "只有没有账户或其他财务数据的成员才能删除。",
     "deleteMember": "删除成员",
@@ -1351,9 +1351,9 @@
     "personalMessages": "个人消息",
     "conversationHint": "/help 列出命令，/summary 发送家庭财务摘要。",
     "access": "网站访问",
-    "rename": "更改名称",
-    "renamed": "名称已更改",
-    "name": "名称",
+    "rename": "更改姓名",
+    "renamed": "姓名已更改",
+    "name": "姓名",
     "add": "添加成员",
     "groupConversationHint": "使用 /help@bot_name 或 /summary@bot_name。摘要包含家庭财务数据。",
     "disconnectChat": "断开聊天",

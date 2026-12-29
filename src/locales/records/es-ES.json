@@ -482,7 +482,7 @@
         "confirm": "Eliminar todo y cargar",
         "confirmPlain": "Cargar datos de prueba",
         "done": "Datos de prueba cargados",
-        "doneText": "Dos personas ficticias, tres años de meses cerrados y el último mes esperando en Cerrar el mes. Edita lo que quieras: ahora es tuyo.",
+        "doneText": "Dos personas ficticias, tres años de meses cerrados y el último mes esperando en «Cerrar el mes». Edita lo que quieras: ahora es tuyo.",
         "failed": "No se han podido cargar los datos de prueba",
         "title": "Familia de ejemplo",
         "summary": "Sustituye los datos actuales por una familia ficticia. Los demás usuarios tendrán que volver a iniciar sesión.",
@@ -844,7 +844,7 @@
         "accounts": "Las cuentas variaron en {{amount}}."
       },
       "milestone": {
-        "loanPaidOff": "{{name}} liquidado.",
+        "loanPaidOff": "{{name}}: préstamo amortizado.",
         "emergencyFund": "Fondo de emergencia: por primera vez, más de {{months}} meses de gastos.",
         "addedThisYear_one": "En {{year}} has apartado {{count}} mes de tus gastos.",
         "addedThisYear_many": "En {{year}} has apartado {{count}} meses de tus gastos.",
@@ -869,7 +869,7 @@
         "highest": "El patrimonio neto más elevado hasta la fecha.",
         "firstAbove": "Por primera vez por encima de {{amount}}."
       },
-      "changeLink": "Qué cambió nuestro patrimonio neto",
+      "changeLink": "Qué ha cambiado nuestro patrimonio neto",
       "yearResults": "Resultados del año",
       "yearLink": "{{year}}: el año en Ingresos y gastos",
       "hintEntry": "Introduce el saldo a fin de mes y los ingresos y gastos del mes de cada cuenta. El saldo es obligatorio; en cuanto se introduce un ingreso o un gasto, el que quede vacío cuenta como cero. Los ingresos se introducen netos, tal como llegaron a la cuenta: las transferencias entre tus propias cuentas, las devoluciones, los préstamos recibidos y las ventas de activos no son ingresos. «Por categorías» indica de qué se compone un total. Lo que queda sin categoría se muestra en la página Ingresos y gastos.",
@@ -914,8 +914,8 @@
       "noMember": "Sin titular",
       "check": "Comprobar",
       "import": "Importar",
-      "checkFailed": "No se pudo comprobar la hoja",
-      "importFailed": "No se pudo importar el historial",
+      "checkFailed": "No se ha podido comprobar la hoja",
+      "importFailed": "No se ha podido importar el historial",
       "imported": "Meses importados: {{count}}",
       "summary": "Listo: meses {{first}} – {{last}} ({{count}}), saldos: {{balances}}, cuentas nuevas: {{accounts}}, cuentas que terminan: {{closures}}.",
       "importedSpan": "Historial importado: {{first}} – {{last}}.",
@@ -923,7 +923,7 @@
       "removeTitle": "¿Eliminar el historial importado?",
       "removeText": "Se eliminan los saldos de estas cuentas de {{first}} – {{last}}, incluidos los que has corregido a mano: {{accounts}}. También los ingresos, gastos y cuotas de préstamos de los meses importados. Los meses que has cerrado tú se quedan. Los saldos eliminados siguen en Historial de cambios, pero los meses dejan de estar cerrados: para recuperarlos, importa el historial de nuevo.",
       "removed": "Historial importado eliminado",
-      "removeFailed": "No se pudo eliminar el historial importado",
+      "removeFailed": "No se ha podido eliminar el historial importado",
       "more": "Más problemas: {{count}}",
       "sheet": {
         "empty": "La hoja está vacía: pega una fila de encabezados y al menos un mes.",
@@ -1056,7 +1056,7 @@
       "noMonths": "En estos archivos no hay ningún mes entero terminado. Descarga los extractos de un periodo más largo.",
       "next": "Siguiente",
       "back": "Atrás",
-      "enough": "Basta, seguir",
+      "enough": "Suficiente, continuar",
       "step": {
         "files": "Archivos",
         "categories": "Categorías",
@@ -1233,7 +1233,7 @@
           "loansAuto": "se reparten solos",
           "noMovement": "Sin movimientos {{month}}: {{names}}.",
           "addSource": "Añadir otro origen",
-          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de Cerrar el mes. Intro guarda, Esc cancela."
+          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela."
         }
       },
       "accountCategories": {
@@ -1380,7 +1380,7 @@
         "returnShort_one": "ganado {{gain}} en {{count}} mes; la rentabilidad anual necesita 6",
         "returnShort_many": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
         "returnShort_other": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
-        "returnUnknown": "indica en Cerrar el mes lo que se aportó o se retiró",
+        "returnUnknown": "indica en «Cerrar el mes» lo que se aportó o se retiró",
         "income": "Entradas, {{month}}",
         "expense": "Salidas, {{month}}"
       },

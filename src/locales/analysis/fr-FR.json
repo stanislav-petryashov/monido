@@ -259,7 +259,7 @@
     },
     "balancesHint": "Les résultats de l’épargne et des placements s’affichent dès que vous suivez les revenus et les dépenses.",
     "history": {
-      "label": "Patrimoine net comparé à ce que vous avez épargné vous-mêmes, {{from}} à {{to}}",
+      "label": "Patrimoine net comparé à ce que vous avez épargné vous-mêmes, de {{from}} à {{to}}",
       "since": "cumulé depuis {{date}}",
       "month": "Mois",
       "netWorth": "Patrimoine net",
