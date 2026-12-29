@@ -6,7 +6,8 @@ import { renderAdmin, testClient } from '../helpers/render'
 import { jsonResponse } from '../helpers/http'
 import { makeSnapshot } from '../helpers/snapshot'
 import type { AccountValue, FinanceSnapshot } from '../../src/domain/types'
-import type { AvailabilityAssessment } from '../../src/domain/availability'
+import { moneyAtHand, type AvailabilityAssessment } from '../../src/domain/availability'
+import { emergencyMonths } from '../../src/domain/cashflow'
 
 const state = vi.hoisted(() => ({ canEdit: true }))
 let spending: { months: number; expensePerMonth: number }
@@ -39,7 +40,10 @@ function serve() {
 
 function snap(accounts: AccountValue[] = [checking, savings, pension], over: Partial<FinanceSnapshot> = {}): FinanceSnapshot {
   const base = makeSnapshot(over)
-  return { ...base, members: ['Robin', 'Noa'], cashflow: { ...base.cashflow, avg12m: { ...base.cashflow.avg12m, ...spending } }, capital: { ...base.capital!, accounts }, warnings: [], capitalCoverage: [{ month: MONTH, assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }
+  // what the server would say of the stored answers
+  const atHand = moneyAtHand(accounts, stored, MONTH)?.amount ?? null
+  const months = atHand === null || spending.months === 0 ? null : emergencyMonths(atHand, spending.expensePerMonth)
+  return { ...base, moneyAtHand: atHand, health: { composite: null, metrics: { emergency_months: { value: months && Math.round(months * 100) / 100, zone: null } } }, members: ['Robin', 'Noa'], cashflow: { ...base.cashflow, avg12m: { ...base.cashflow.avg12m, ...spending } }, capital: { ...base.capital!, accounts }, warnings: [], capitalCoverage: [{ month: MONTH, assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }
 }
 const draw = async (snapshot = snap(), { hidden = false } = {}) => {
   const client = testClient()
@@ -91,10 +95,10 @@ describe('the hero, confirmed', () => {
     expect(h.getByText('Free, June 2031')).toBeInTheDocument()
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$8,000')
     expect(h.getByText(/committed payments: 4 mo of usual expenses/)).toBeInTheDocument()
-    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Cushion$4,400')
+    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Set aside for the cushion$4,400')
     expect(h.getByText('2.2 mo of expenses, goal 3 mo')).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Available at once$15,500')
-    expect(h.getByText('43.7% of the money on the accounts')).toBeInTheDocument()
+    expect(h.getByText('lasts 6.2 mo, as in Financial health')).toBeInTheDocument()
   })
   it('leaves the months out without known expenses', async () => {
     spending = { months: 0, expensePerMonth: 0 }
@@ -154,23 +158,24 @@ describe('the account rows', () => {
     await draw()
     expect(row('Checking').querySelector('.avail-row__meta')?.textContent).toBe('Robin USD')
     expect(row('Checking').querySelector('.lane__avatar')).toHaveTextContent('R')
-    expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments')
+    expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments answered in June 2031, we will ask again in December 2031')
     expect(chip('Checking')).toBeNull()
     expect(within(row('Savings')).getByText('€5,000')).toBeInTheDocument()
-    expect(caption('Savings')).toBe('€5,000 is not to be touched: cushion, goals')
-    expect(caption('Pension')).toBe('')
+    expect(caption('Savings')).toContain('€5,000 is not to be touched: cushion, goals')
+    expect(caption('Pension')).toBe('answered in June 2031, we will ask again in December 2031')
     expect(chip('Pension')).toHaveTextContent('Not available')
     expect(chip('Pension')).toHaveAttribute('data-color', 'secondary')
     expect(screen.queryByText(/^counted/)).toBeNull()
     expect(within(row('Pension')).getByRole('button', { name: 'Change Pension' })).toHaveClass('btn--quiet')
   })
-  it('a negative account is left out of the total and says why; a confirmed one without a rate blocks the totals', async () => {
+  it('an overdrawn bank account comes off the free money and says so; a confirmed one without a rate blocks the totals', async () => {
     const overdraft: AccountValue = { name: 'Overdraft', member: 'Noa', class: 'bank', currency: 'USD', value: -300, valueBase: -300 }
     const view = await draw(snap([checking, savings, pension, overdraft]))
-    expect(within(hero()).getByText('$35,500 in all')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$8,000')
+    expect(within(hero()).getByText('$35,200 in all')).toBeInTheDocument()
+    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$7,700')
+    expect(within(hero()).getByText('The debt of $300 on the bank accounts is taken off.')).toBeInTheDocument()
     expect(chip('Overdraft')).toHaveTextContent('Negative balance')
-    expect(caption('Overdraft')).toBe('a debt: not counted in the money to spend')
+    expect(caption('Overdraft')).toBe('a debt: taken off the money at hand')
     expect(within(row('Overdraft')).queryByRole('button')).toBeNull()
     view.unmount()
     await draw(snap([checking, { ...savings, valueBase: null }, pension]))
@@ -186,35 +191,28 @@ describe('the account rows', () => {
     expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('€7,200')
     expect(within(hero()).getByText('€32,000 in all')).toBeInTheDocument()
     expect(within(row('Checking')).getByText('$10,000')).toBeInTheDocument()
-    expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments')
+    expect(caption('Checking')).toContain('$2,000 is not to be touched: commitments')
   })
-  it('last month\'s answer: "needs an answer", its values as placeholders when the balance changed, prefilled when not', async () => {
-    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 4800, reserve: 4000, goals: 800 })]
-    const view = await draw()
-    expect(chip('Savings')).toHaveTextContent('Needs an answer')
-    expect(caption('Savings')).toBe('in May: available, set aside €4,800')
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Answer: Savings' }))
-    const cushion = within(row('Savings')).getByRole('textbox', { name: 'Cushion (EUR)' })
-    expect(cushion).toHaveValue('')
-    expect(cushion).toHaveAttribute('placeholder', '4,000')
-    expect(within(row('Savings')).getByText(/in May it was €4,800/)).toBeInTheDocument()
-    view.unmount()
-    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', reserve: 4000, goals: 1000 })]
+  it('an earlier answer holds, whatever the balance since, and prefills the editor', async () => {
+    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-02', balance: 4800, reserve: 4000, goals: 800 })]
     await draw()
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Answer: Savings' }))
+    expect(chip('Savings')).toBeNull()
+    expect(caption('Savings')).toBe('€4,800 is not to be touched: cushion, goals answered in February 2031, we will ask again in August 2031')
+    expect(screen.queryByText(/Is it still so/)).toBeNull()
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Change Savings' }))
     expect(within(row('Savings')).getByRole('textbox', { name: 'Cushion (EUR)' })).toHaveValue('4,000')
-    expect(within(row('Savings')).getByText(/the same in May/)).toBeInTheDocument()
   })
-  it('this month\'s answer that no longer fits says so in its own caption', async () => {
+  it('says nothing was set aside, with the goal', async () => {
+    stored = confirmed().filter(a => a.name !== 'Savings')
+    await draw()
+    expect(within(hero()).getByText('you have not set anything aside; goal 3 mo')).toBeInTheDocument()
+  })
+  it('an answer that no longer fits the balance says so in its own caption', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { reserve: 6000 })]
     await draw()
-    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent("this month's amounts do not fit the balance: answer again")
-  })
-  it('a balance changed after this month\'s confirmation says so', async () => {
-    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { balance: 4000, reserve: 4000 })]
-    await draw()
-    expect(chip('Savings')).toHaveTextContent('Balance changed')
+    expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('more is set aside than the account holds: answer again')
     expect(chip('Savings')).toHaveAttribute('data-color', 'warning')
+    expect(within(hero()).getByText('Waiting for an answer on 1 account')).toBeInTheDocument()
   })
 })
 
@@ -239,7 +237,7 @@ describe('the editor in the row', () => {
     open('Pension')
     fireEvent.click(within(row('Pension')).getByRole('button', { name: 'Not available: invested, locked' }))
     expect(within(row('Pension')).queryByRole('textbox')).toBeNull()
-    fireEvent.click(within(row('Pension')).getByRole('button', { name: 'Confirm June' }))
+    fireEvent.click(within(row('Pension')).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(writes).toHaveLength(1))
     expect(writes[0]).toEqual({ method: 'PUT', body: of(pension, { available: false }) })
   })
@@ -252,7 +250,7 @@ describe('the editor in the row', () => {
     fireEvent.change(field('Savings', 'Goals (EUR)'), { target: { value: '2000' } })
     expect(row('Savings').querySelector('.avail-ed__left')).toHaveClass('is-bad')
     expect(row('Savings').querySelector('.avail-ed__left')).toHaveTextContent('−€1,000more set aside than the balance')
-    expect(within(row('Savings')).getByRole('button', { name: 'Confirm June' })).toBeDisabled()
+    expect(within(row('Savings')).getByRole('button', { name: 'Save' })).toBeDisabled()
   })
   it('saves, keeps the server\'s answer and opens the next unconfirmed account; a failed save keeps the editor open', async () => {
     await draw()
@@ -260,11 +258,11 @@ describe('the editor in the row', () => {
     availableNow('Savings')
     fireEvent.change(field('Savings', 'Cushion (EUR)'), { target: { value: '4000' } })
     failPut = 'Balance changed on another device'
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Save' }))
     expect(await within(row('Savings')).findByRole('alert')).toHaveTextContent('Balance changed on another device')
     expect(within(row('Savings')).getByRole('form')).toBeInTheDocument()
     failPut = null
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(within(row('Pension')).getByRole('form', { name: 'Answer: Pension' })).toBeInTheDocument())
     expect(within(row('Savings')).queryByRole('form')).toBeNull()
     expect(writes.at(-1)!.body).toEqual(of(savings, { reserve: 4000 }))
@@ -276,14 +274,14 @@ describe('the editor in the row', () => {
     expect(within(row('Pension')).queryByRole('textbox')).toBeNull()
     open('Savings')
     expect(field('Savings', 'Cushion (EUR)')).toHaveValue('')
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(savings) }]))
   })
   it('a second click right after a save does not confirm the account that opened by itself', async () => {
     await draw()
     open('Savings')
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
-    const next = await within(row('Pension')).findByRole('button', { name: 'Confirm June' })
+    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Save' }))
+    const next = await within(row('Pension')).findByRole('button', { name: 'Save' })
     await waitFor(() => expect(next).toBeEnabled())
     fireEvent.click(next)
     await act(async () => {})
@@ -291,33 +289,6 @@ describe('the editor in the row', () => {
     await act(async () => { await new Promise(done => setTimeout(done, 650)) })
     fireEvent.click(next)
     await waitFor(() => expect(writes).toHaveLength(2))
-  })
-  it('a changed balance never confirms last month\'s earmarks away by a bare confirm; "Use May 2031\'s values" fills them', async () => {
-    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 33000, reserve: 29639, goals: 3400 })]
-    await draw()
-    open('Savings')
-    const cushion = field('Savings', 'Cushion (EUR)')
-    expect(cushion).toHaveAttribute('placeholder', '29,639')
-    expect(cushion).toHaveAttribute('aria-invalid', 'true')
-    expect(within(row('Savings')).getAllByText('Enter an amount or 0')).toHaveLength(2)
-    const confirm = within(row('Savings')).getByRole('button', { name: 'Confirm June' })
-    expect(confirm).toBeDisabled()
-    fireEvent.click(confirm)
-    expect(writes).toEqual([])
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: "Use May 2031's values" }))
-    expect(field('Savings', 'Cushion (EUR)')).toHaveValue('29,639')
-    expect(field('Savings', 'Commitments (EUR)')).not.toHaveAttribute('aria-invalid')
-    fireEvent.change(field('Savings', 'Cushion (EUR)'), { target: { value: '1600' } })
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
-    await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(savings, { reserve: 1600, goals: 3400 }) }]))
-  })
-  it('the previous values go as they were: the button alone then Confirm sends them', async () => {
-    stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-05', balance: 4800, reserve: 4000, goals: 800 })]
-    await draw()
-    open('Savings')
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: "Use May 2031's values" }))
-    fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Confirm June' }))
-    await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(savings, { reserve: 4000, goals: 800 }) }]))
   })
   it('an untouched editor follows another device\'s save; typed input stays', async () => {
     stored = confirmed()
@@ -351,22 +322,50 @@ describe('the editor in the row', () => {
   })
 })
 
-describe('the stored confirmations', () => {
-  it.each([true, false])('editors clear old ones, also of an account gone or negative (gone=%s)', async gone => {
-    const old = of({ ...checking, name: 'Disappeared' }, { month: '2031-01', member: 'Owner' })
-    stored = [...confirmed(), old]
-    const view = await draw(snap(gone ? [checking, savings, pension] : [checking, savings, pension, { ...checking, name: 'Disappeared', member: 'Owner', value: -100, valueBase: -100 }]))
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Disappeared / Owner confirmation for January 2031' }))
-    await waitFor(() => expect(writes).toEqual([{ method: 'DELETE', body: old }]))
-    await act(async () => { await view.client.invalidateQueries() })
+describe('an answer of half a year ago', () => {
+  const question = () => screen.queryByText(/Is it still so/)
+  const old = (a: AccountValue, over: Partial<AvailabilityAssessment> = {}) => of(a, { month: '2030-12', balance: 1, ...over })
+  beforeEach(() => { stored = [old(checking, { balance: 9000, commitments: 2000 }), old(pension, { available: false })] })
+
+  it('is asked about one account at a time, without hiding a figure; "Yes" says it again for this month', async () => {
+    await draw()
+    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$13,500')
+    expect(question()).toHaveTextContent('You answered in December 2030 that $2,000 on Checking is not to be touched. Is it still so?')
+    expect(row('Checking').querySelector('.avail-row__caption')).toHaveTextContent(/answered in December 2030$/)
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, still so' }))
+    await waitFor(() => expect(writes).toEqual([{ method: 'PUT', body: of(checking, { commitments: 2000 }) }]))
+    await waitFor(() => expect(question()).toHaveTextContent('You answered in December 2030 that the money on Pension cannot be taken at once. Is it still so?'))
+    // a double click on the first question does not answer the second
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, still so' }))
+    await act(async () => {})
+    expect(writes).toHaveLength(1)
+  })
+  it('"Change the answer" opens the account', async () => {
+    stored = [old(pension)]
+    await draw()
+    expect(question()).toHaveTextContent('the money on Pension can be taken at once')
+    fireEvent.click(screen.getByRole('button', { name: 'Change the answer' }))
+    expect(within(row('Pension')).getByRole('form')).toBeInTheDocument()
+    expect(question()).toBeNull()
+  })
+  it('a failed "Yes" says why and keeps the question', async () => {
+    await draw()
+    failPut = 'Balance changed on another device'
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, still so' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Balance changed on another device')
+    expect(question()).toBeInTheDocument()
+  })
+  it('waits while another account needs its first answer; viewers and privacy mode are not asked', async () => {
+    const view = await draw(snap([checking, pension, { ...pension, name: 'Shares' }]))
+    expect(question()).toBeNull()
     view.unmount()
     state.canEdit = false
-    await draw()
-    expect(screen.queryByRole('button', { name: /Clear / })).toBeNull()
-  })
-  it('are hidden in privacy mode', async () => {
+    const viewer = await draw()
+    expect(question()).toBeNull()
+    viewer.unmount()
+    state.canEdit = true
     await draw(undefined, { hidden: true })
-    expect(screen.queryByText(/Review stored confirmations/)).toBeNull()
+    expect(question()).toBeNull()
   })
 })
 

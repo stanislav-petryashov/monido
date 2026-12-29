@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { aggregateAvailability as aggregate, validAssessment, type AvailabilityAssessment } from '../../src/domain/availability'
+import { emergencyMonths } from '../../src/domain/cashflow'
 import type { AccountValue } from '../../src/domain/types'
 const aggregateAvailability = (month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete = true) =>
   aggregate(month, accounts, assessments, complete)
@@ -14,29 +15,46 @@ describe('availability', () => {
     expect(aggregateAvailability(null, [account], [assessment]).free).toBeNull()
   })
   it('partitions each account once and converts at the snapshot valuation', () => {
-    expect(aggregateAvailability('2024-03', [account], [assessment])).toMatchObject({ available: 200, reserve: 40, goals: 60, commitments: 20, free: 80, unknown: 0 })
+    expect(aggregateAvailability('2024-03', [account], [assessment])).toMatchObject({ available: 200, reserve: 40, goals: 60, commitments: 20, free: 80 })
   })
-  it('excludes negative balances from spending capacity', () => {
-    expect(aggregateAvailability('2024-03', [{ ...account, value: -10 }], [])).toMatchObject({ available: 0, free: 0, unknown: 0 })
+  it('takes a bank overdraft off the free money, another debt is not counted', () => {
+    const debt = (over: Partial<AccountValue>) => ({ ...account, name: 'Debt', value: -20, valueBase: -40, ...over })
+    expect(aggregateAvailability('2024-03', [account, debt({})], [assessment])).toMatchObject({ available: 160, reserve: 40, goals: 60, commitments: 20, free: 40, overdrawn: 40 })
+    expect(aggregateAvailability('2024-03', [account, debt({ class: 'broker' })], [assessment])).toMatchObject({ available: 200, free: 80, overdrawn: 0 })
+    expect(aggregateAvailability('2024-03', [account, debt({ valueBase: -900 })], [assessment])).toMatchObject({ available: 120, free: 0, overdrawn: 900 })
+    expect(aggregateAvailability('2024-03', [account, debt({ valueBase: null })], [assessment]).free).toBeNull()
   })
-  it.each([{ balance: 99 }, { currency: 'EUR' }, { month: '2024-02' }])('blocks stale signatures %o', change => {
-    expect(aggregateAvailability('2024-03', [account], [{ ...assessment, ...change }])).toMatchObject({ free: null, stale: 1 })
+  it('keeps an answer whatever the month and the balance since, and says from when to ask again', () => {
+    const counted = aggregateAvailability('2024-06', [{ ...account, value: 200, valueBase: 400 }], [assessment])
+    expect(counted).toMatchObject({ available: 400, reserve: 40, goals: 60, commitments: 20, free: 280 })
+    expect(counted.accounts[0]).toMatchObject({ status: 'confirmed', askAgain: '2024-09', due: false })
+    expect(aggregateAvailability('2024-08', [account], [assessment]).accounts[0].due).toBe(false)
+    expect(aggregateAvailability('2024-09', [account], [assessment]).accounts[0]).toMatchObject({ status: 'confirmed', due: true })
+  })
+  it('waits when more is set aside than there is, and does not offer the same answer again', () => {
+    const short = aggregateAvailability('2024-10', [{ ...account, value: 50, valueBase: 100 }], [assessment])
+    expect(short.free).toBeNull()
+    expect(short.accounts[0]).toMatchObject({ status: 'invalid', due: false })
+  })
+  it('an answer in another currency is not used', () => {
+    expect(aggregateAvailability('2024-03', [account], [{ ...assessment, currency: 'EUR' }])).toMatchObject({ free: 200, reserve: 0 })
+  })
+  it('of a later month (this one was reopened) takes "available or not" and no amounts', () => {
+    expect(aggregateAvailability('2024-02', [account], [assessment])).toMatchObject({ free: 200, reserve: 0 })
+    expect(aggregateAvailability('2024-02', [account], [{ ...assessment, available: false, reserve: 0, goals: 0, commitments: 0 }])).toMatchObject({ available: 0 })
   })
   it('blocks unknown and missing FX rather than treating them as zero', () => {
-    expect(aggregateAvailability('2024-03', [{ ...account, class: 'broker' }], [])).toMatchObject({ free: null, unknown: 1 })
+    expect(aggregateAvailability('2024-03', [{ ...account, class: 'broker' }], [])).toMatchObject({ free: null })
+    expect(aggregateAvailability('2024-03', [{ ...account, class: 'broker' }], []).accounts[0].status).toBe('unknown')
     expect(aggregateAvailability('2024-03', [{ ...account, valueBase: null }], [assessment]).free).toBeNull()
   })
-  it('counts a bank account as available without an answer, until something is set aside or it is said to be locked', () => {
-    const clean = { ...assessment, month: '2024-02', balance: 70, reserve: 0, goals: 0, commitments: 0 }
-    for (const last of [[], [clean], [{ ...clean, month: '2024-03' }]]) {
-      const counted = aggregateAvailability('2024-03', [account], last)
-      expect(counted).toMatchObject({ free: 200, unknown: 0, stale: 0 })
-      expect(counted.accounts[0]).toMatchObject({ assumed: true, status: 'confirmed' })
+  it('counts a bank account as available without an answer, and never asks again about one with nothing set aside', () => {
+    const clean = { ...assessment, month: '2023-01', reserve: 0, goals: 0, commitments: 0 }
+    for (const answers of [[], [clean]]) {
+      const counted = aggregateAvailability('2024-03', [account], answers)
+      expect(counted.free).toBe(200)
+      expect(counted.accounts[0]).toMatchObject({ status: 'confirmed', askAgain: null, due: false })
     }
-    expect(aggregateAvailability('2024-03', [account], [{ ...clean, available: false }])).toMatchObject({ free: null, stale: 1 })
-    expect(aggregateAvailability('2024-03', [account], [{ ...clean, goals: 5 }])).toMatchObject({ free: null, stale: 1 })
-    expect(aggregateAvailability('2024-03', [account], [assessment]).accounts[0].assumed).toBe(false)
-    expect(aggregateAvailability('2024-03', [{ ...account, valueBase: null }], []).free).toBeNull()
   })
   it('validates mutually exclusive nonnegative earmarks', () => {
     expect(validAssessment(assessment)).toBe(true)
@@ -64,13 +82,13 @@ describe('what the page draws', () => {
   it('splits the money on the accounts into five parts that sum to the total, free as the aggregate says', () => {
     const aggregate = aggregateAvailability('2024-03', accounts, assessments)
     const drawn = availabilityParts(aggregate)!
-    expect(drawn.total).toBe(6110)
+    expect(drawn.total).toBe(6060)
     expect(drawn.parts.map(p => p.key)).toEqual(['unavailable', 'reserve', 'goals', 'commitments', 'free'])
-    expect(drawn.parts.map(p => p.amount)).toEqual([5000, 300, 55, 200, 555])
+    expect(drawn.parts.map(p => p.amount)).toEqual([5000, 300, 55, 200, 505])
     expect(drawn.parts.reduce((s, p) => s + p.amount, 0)).toBeCloseTo(drawn.total, 8)
     expect(drawn.parts.at(-1)!.amount).toBe(aggregate.free)
     expect(drawn.parts.reduce((s, p) => s + p.share, 0)).toBeCloseTo(100, 8)
-    expect(drawn).toMatchObject({ available: 1110, availableShare: 1110 / 6110 * 100 })
+    expect(drawn).toMatchObject({ available: 1060, availableShare: 1060 / 6060 * 100 })
   })
   it('names the accounts holding each part; an unavailable one lands in unavailable; a negative one nowhere', () => {
     const parts = availabilityParts(aggregateAvailability('2024-03', accounts, assessments))!.parts
@@ -78,7 +96,7 @@ describe('what the page draws', () => {
     expect(names).toEqual({ unavailable: ['401k'], reserve: ['Checking'], goals: ['Euro'], commitments: ['Checking'], free: ['Checking', 'Euro'] })
   })
   it('is null while the totals are blocked', () => {
-    expect(availabilityParts(aggregateAvailability('2024-03', accounts, assessments.slice(0, 2)))).toBeNull()
+    expect(availabilityParts(aggregateAvailability('2024-03', [...accounts, { ...pension, name: 'New' }], assessments))).toBeNull()
     expect(availabilityParts(aggregateAvailability('2024-03', [{ ...usd, valueBase: null }], [of(usd)]))).toBeNull()
   })
   it('gives an account its own-currency parts, none when unavailable or unassessed', () => {
@@ -101,8 +119,11 @@ describe('cushionView', () => {
   const cash = (value: number, name = 'Cash') => ({ name, member: '', class: 'bank' as const, currency: 'USD', value, valueBase: value })
   const answer = (account: ReturnType<typeof cash>, over: object) => ({ month: '2024-03', name: account.name, member: '', currency: 'USD', balance: account.value, available: true, reserve: 0, goals: 0, commitments: 0, ...over })
   const year = (months: number, expensePerMonth: number) => ({ months, expensePerMonth, incomePerMonth: 0, passivePerMonth: 0, netPerMonth: 0, ratePct: null })
-  const view = (accounts: ReturnType<typeof cash>[], answers: ReturnType<typeof answer>[], spending: ReturnType<typeof year>) =>
-    cushionView(availabilityParts(aggregateAvailability('2024-03', accounts, answers, true))!, spending)
+  // the snapshot's own figures, as the page passes them
+  const view = (accounts: ReturnType<typeof cash>[], answers: ReturnType<typeof answer>[], spending: ReturnType<typeof year>) => {
+    const { amount } = moneyAtHand(accounts, answers, '2024-03')!
+    return cushionView(availabilityParts(aggregateAvailability('2024-03', accounts, answers, true))!, spending, { amount, months: emergencyMonths(amount, spending.expensePerMonth) })
+  }
 
   it('calls nothing free under three months of expenses, from the first closed month on', () => {
     expect(view([cash(500)], [], year(1, 1000))).toEqual({ perMonth: 1000, goal: 3000, months: 0.5, short: true, split: false, free: false })
@@ -111,6 +132,11 @@ describe('cushionView', () => {
   it('counts the cushion set aside, not the money promised to goals and payments', () => {
     expect(view([cash(4000)], [answer(cash(4000), { reserve: 3000 })], year(12, 1000))).toMatchObject({ months: 4, short: false, split: true, free: true })
     expect(view([cash(4000)], [answer(cash(4000), { goals: 1500, commitments: 500 })], year(12, 1000))).toMatchObject({ months: 2, short: true, split: true, free: false })
+  })
+  it('free and the months agree with an overdrawn card', () => {
+    const accounts = [cash(10000), cash(-4000, 'Card')]
+    expect(view(accounts, [], year(12, 1000))).toMatchObject({ months: 6, short: false, free: true })
+    expect(aggregateAvailability('2024-03', accounts, []).free).toBe(6000)
   })
   it('leaves out an account that is not available at once', () => {
     expect(view([cash(1000), cash(9000, 'Deposit')], [answer(cash(9000, 'Deposit'), { available: false })], year(12, 1000))).toMatchObject({ months: 1, short: true, split: true, free: false })

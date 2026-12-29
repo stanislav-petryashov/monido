@@ -3,28 +3,29 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue, FinanceSnapshot } from '../../domain/types'
 import { availabilityParts, confirmationProgress, cushionView } from '../../domain/availability'
+import { emergencyFundMonths } from '../../domain/health'
 import { Link } from '../ui/Link'
 import { Card } from '../ui/Card'
-import { Disclosure } from '../ui/Disclosure'
 import { useAvailability } from '../../lib/useAvailability'
 import { useCan } from '../../lib/rights'
 import { useMoney, usePrivacy } from '../../lib/privacy'
 import { useDiscardGuard } from '../../lib/useUnsavedChanges'
-import { fmtCurrency, fmtMonth } from '../../lib/formatters'
+import { fmtMonth } from '../../lib/formatters'
 import { AvailabilityHero } from './availability/AvailabilityHero'
 import { AccountRow } from './availability/AccountRow'
+import { AskAgain } from './availability/AskAgain'
 import { AssessmentEditor } from './availability/AssessmentEditor'
 import '../../styles/availability.css'
 
 const keyOf = (a: { name: string; member: string }) => `${a.name}\u0000${a.member}`
 
-/** Available money: the amount at hand or free and where the money sits, then the month's accounts with the confirmation in place, then the stored confirmations. */
+/** Available money: the amount at hand or free and where the money sits, then the accounts with the answer about each in place and, once an answer is half a year old, the question whether it still holds. */
 export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
   const canEdit = useCan('edit')
   const money = useMoney()
-  const { query, aggregate, save, remove } = useAvailability(snapshot)
+  const { query, aggregate, save } = useAvailability(snapshot)
   const [open, setOpen] = useState<string | null>(null)
   const [chained, setChained] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -45,6 +46,8 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   }
   const blockedNote = progress.waiting.length > 0 ? null : aggregate.incomplete ? t('availability.missingBalances') : progress.confirmed > 0 && aggregate.accounts.some(r => r.status === 'missingFx') ? t('availability.missingRate') : null
   const show = (key: string | null) => discard(() => { setOpen(key); setChained(false); setDirty(false); setTypedOver(null); save.reset() })
+  // one question at a time: an account without an answer comes first
+  const due = editable && open === null && progress.waiting.length === 0 ? aggregate.accounts.find(r => r.due) : undefined
   const saved = (account: AccountValue) => {
     // the next unconfirmed account opens: after this one in the list, else from the top
     const at = progress.waiting.findIndex(a => keyOf(a) === keyOf(account))
@@ -57,7 +60,8 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
   }
 
   return <>
-    <AvailabilityHero month={month} baseCurrency={snapshot.baseCurrency} parts={parts} progress={progress} cushion={parts && cushionView(parts, snapshot.cashflow.avg12m)}
+    <AvailabilityHero month={month} baseCurrency={snapshot.baseCurrency} parts={parts} progress={progress} overdrawn={aggregate.overdrawn}
+      cushion={parts && cushionView(parts, snapshot.cashflow.avg12m, { amount: snapshot.moneyAtHand, months: emergencyFundMonths(snapshot) })}
       blockedNote={blockedNote} links={links} money={money}
       editing={open !== null} onConfirm={editable && progress.waiting.length > 0 ? () => show(keyOf(progress.waiting[0])) : undefined} />
     <section className="card card--p avail-accounts" aria-labelledby="avail-accounts-title">
@@ -65,27 +69,21 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
         <h2 id="avail-accounts-title" className="card-hd">{t('availability.accountsTitle', { month: fmtMonth(month) })}</h2>
         {progress.waiting.length > 0 && <span className="avail-accounts__meta">{t('availability.accountsMeta', { confirmed: progress.confirmed, total: progress.total })}</span>}
       </div>
+      {due && <AskAgain key={keyOf(due.account)} account={due.account} answer={due.assessment!} chained={chained} pending={save.isPending} error={save.error} money={money}
+        onSame={() => save.mutate({ ...due.assessment!, month }, { onSuccess: () => setChained(true) })} onChange={() => show(keyOf(due.account))} />}
       <ul className="avail-rows">
-        {aggregate.accounts.map(({ account, assessment, status }) => {
+        {aggregate.accounts.map(({ account, assessment, status, askAgain }) => {
           const key = keyOf(account)
           const isOpen = editable && open === key
           // an untouched editor starts again from what the server holds now (another device saved meanwhile)
-          const stored = assessment ? [assessment.month, assessment.currency, assessment.balance, assessment.available, assessment.reserve, assessment.goals, assessment.commitments].join('|') : ''
-          return <AccountRow key={key} account={account} assessment={assessment} status={status} month={month} members={snapshot.members} money={money} open={isOpen}
+          const stored = assessment ? [assessment.month, assessment.balance, assessment.available, assessment.reserve, assessment.goals, assessment.commitments].join('|') : ''
+          return <AccountRow key={key} account={account} assessment={assessment} status={status} askAgain={askAgain} month={month} members={snapshot.members} money={money} open={isOpen}
             onAction={editable && account.value >= 0 ? () => show(isOpen ? null : key) : undefined}>
             {isOpen && <AssessmentEditor key={typedOver ?? stored} account={account} prior={assessment} chained={chained} month={month} balanceDate={snapshot.asOf.capitalDate!} pending={save.isPending} error={save.error} money={money}
               onDirty={d => { setDirty(d); setTypedOver(was => d ? was ?? stored : null) }} onCancel={() => show(null)} onSave={value => save.mutate(value, { onSuccess: () => saved(account) })} />}
           </AccountRow>
         })}
       </ul>
-      {!hidden && !!query.data.assessments.length && <Disclosure variant="inline" className="avail-history" title={t('availability.history')}>
-        <p>{t('availability.historyNote')}</p>
-        <ul>{query.data.assessments.map(item => <li key={`${item.month}\u0000${keyOf(item)}`}>
-          <span>{t('availability.historicalItem', { name: item.name, member: item.member, month: fmtMonth(item.month), amount: fmtCurrency(item.balance, item.currency) })}</span>
-          {canEdit && <button type="button" className="btn btn--quiet" disabled={remove.isPending || save.isPending} onClick={() => remove.mutate(item)} aria-label={t('availability.clearHistorical', { name: item.name, member: item.member, month: fmtMonth(item.month) })}>{t('availability.clear')}</button>}
-        </li>)}</ul>
-      </Disclosure>}
-      {remove.error && <p role="alert" className="avail-error">{remove.error.message}</p>}
     </section>
   </>
 }

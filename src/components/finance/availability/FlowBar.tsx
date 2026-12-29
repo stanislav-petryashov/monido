@@ -18,7 +18,7 @@ const unique = (names: string[]) => [...new Set(names)].join(', ')
 export function FlowBar({ parts, free, baseCurrency, links, money }: { parts: Parts; free: boolean; baseCurrency: string; links: Partial<Record<'reserve' | 'goals', ReactNode>>; money: (value: number, currency?: string) => string }) {
   const { t } = useTranslation()
   const { hidden } = usePrivacy()
-  const nameOf = (key: Parts['parts'][number]['key']) => t(`availability.${key === 'free' && !free ? 'notSetAside' : key}`)
+  const nameOf = (key: Parts['parts'][number]['key']) => t(`availability.${key === 'free' && !free ? 'notSetAside' : key === 'reserve' ? 'reserveSetAside' : key}`)
   const why = (part: Parts['parts'][number]) => {
     if (part.key === 'free' || part.accounts.length === 0) return null
     const text = part.key === 'unavailable'

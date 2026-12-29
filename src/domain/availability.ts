@@ -1,10 +1,10 @@
-import { emergencyMonths, fundExpense } from './cashflow'
+import { fundExpense } from './cashflow'
 import { shiftMonth } from './dates'
 import { round2 } from './fx'
 import { CUSHION_GOAL_MONTHS } from './health'
 import type { AccountValue, SavingsSummary } from './types'
 
-/** Monthly confirmation in the account's own currency; earmarks and a "not available" are never carried forward implicitly. */
+/** What the family said of an account in a closed month, in the account's own currency; it holds until the next answer. */
 export interface AvailabilityAssessment {
   month: string; name: string; member: string; currency: string; balance: number
   available: boolean; reserve: number; goals: number; commitments: number
@@ -74,40 +74,49 @@ export function dueForAnswer(account: AccountValue, answers: readonly Availabili
   return !!answer && !!from && from <= month && validAssessment({ ...answer, balance: account.value })
 }
 
-/** A bank account is money at hand until told otherwise: with no answer yet, or a last one that set nothing aside, it needs no monthly confirmation */
-const countsByDefault = (account: AccountValue, last: AvailabilityAssessment | undefined): boolean =>
-  account.class === 'bank' && account.value >= 0 && (!last || (last.available && last.currency === account.currency && last.reserve === 0 && last.goals === 0 && last.commitments === 0))
-
+/**
+ * The month's accounts with the answer in force for each, and what they hold in the snapshot's currency, split into the
+ * cushion, the goals', the payments' and the free money. The totals wait (null) for an account nobody was asked about that is not a
+ * bank one, for more set aside than there is, for a rate and for complete balances. What bank accounts are overdrawn by
+ * comes off the free money.
+ */
 export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete: boolean) {
-  let unknown = 0, stale = 0, blocked = !complete || month === null || accounts.length === 0
-  const totals = { available: 0, reserve: 0, goals: 0, commitments: 0, free: 0 }
+  let blocked = !complete || month === null || accounts.length === 0, overdrawn = 0
+  const totals = { reserve: 0, goals: 0, commitments: 0, free: 0 }
   const rows = accounts.map(account => {
-    const matching = assessments.filter(a => a.name === account.name && a.member === account.member)
-    const last = matching.find(a => a.month === month) ?? matching.toSorted((a, b) => b.month.localeCompare(a.month)).at(0)
-    const current = last?.month === month && last.currency === account.currency && last.balance === account.value
-    const assumed = month !== null && !current && countsByDefault(account, last)
-    const assessment = assumed
-      ? { month, name: account.name, member: account.member, currency: account.currency, balance: account.value, available: true, reserve: 0, goals: 0, commitments: 0 }
-      : last
-    let status: 'confirmed' | 'unknown' | 'stale' | 'negative' | 'missingFx' | 'invalid' = 'confirmed'
-    if (account.value < 0) status = 'negative'
-    else if (!assessment) { status = 'unknown'; unknown++; blocked = true }
-    else if (!assumed && !current) { status = 'stale'; stale++; blocked = true }
+    const answer = month === null ? null : answerFor(account, assessments, month)
+    const base = { month: month ?? '', name: account.name, member: account.member, currency: account.currency, available: true, reserve: 0, goals: 0, commitments: 0 }
+    const assessment = answer ? { ...answer, balance: account.value } : account.class === 'bank' ? { ...base, balance: account.value } : undefined
+    let status: 'confirmed' | 'unknown' | 'negative' | 'missingFx' | 'invalid' = 'confirmed'
+    if (account.value < 0) {
+      status = 'negative'
+      if (account.class === 'bank') {
+        if (account.valueBase === null) blocked = true
+        else overdrawn -= account.valueBase
+      }
+    }
+    else if (!assessment) { status = 'unknown'; blocked = true }
     else if (!validAssessment(assessment)) { status = 'invalid'; blocked = true }
     else if (account.valueBase === null) { status = 'missingFx'; blocked = true }
     else if (assessment.available) {
       const ratio = account.value === 0 ? 0 : account.valueBase / account.value
-      totals.available += account.valueBase
       totals.reserve += assessment.reserve * ratio
       totals.goals += assessment.goals * ratio
       totals.commitments += assessment.commitments * ratio
+      totals.free += account.valueBase - setAsideOf(assessment) * ratio
     }
-    return { account, assessment, status, assumed }
+    return {
+      account, assessment, status,
+      /** The month from which the answer is asked about again; null — nothing to ask */
+      askAgain: answer && askAgainFrom(account, answer),
+      due: month !== null && dueForAnswer(account, assessments, month),
+    }
   })
-  for (const key of ['available', 'reserve', 'goals', 'commitments'] as const) totals[key] = round2(totals[key])
-  totals.free = round2(totals.available - totals.reserve - totals.goals - totals.commitments)
-  return { available: blocked ? null : totals.available, reserve: blocked ? null : totals.reserve, goals: blocked ? null : totals.goals,
-    commitments: blocked ? null : totals.commitments, free: blocked ? null : totals.free, unknown, stale, incomplete: !complete, accounts: rows }
+  totals.free = Math.max(0, totals.free - overdrawn)
+  for (const key of ['reserve', 'goals', 'commitments', 'free'] as const) totals[key] = round2(totals[key])
+  const available = round2(totals.reserve + totals.goals + totals.commitments + totals.free)
+  return { available: blocked ? null : available, reserve: blocked ? null : totals.reserve, goals: blocked ? null : totals.goals,
+    commitments: blocked ? null : totals.commitments, free: blocked ? null : totals.free, overdrawn: round2(overdrawn), incomplete: !complete, accounts: rows }
 }
 
 type Aggregate = ReturnType<typeof aggregateAvailability>
@@ -123,7 +132,7 @@ export function accountParts(account: AccountValue, assessment: AvailabilityAsse
 
 /**
  * Where the money on the accounts sits, in the snapshot's currency: the five parts in drawing order, each with the
- * accounts holding a non-zero share of it; `total` is every non-negative account. Null while the totals are blocked.
+ * accounts holding a non-zero share of it; `total` is their sum, an overdraft taken off. Null while the totals are blocked.
  */
 export function availabilityParts(aggregate: Aggregate): { total: number; available: number; availableShare: number; parts: { key: AvailabilityPartKey; amount: number; share: number; accounts: AccountValue[] }[] } | null {
   if (aggregate.free === null || aggregate.available === null) return null
@@ -150,9 +159,9 @@ export interface CushionView {
   perMonth: number | null
   /** CUSHION_GOAL_MONTHS of them; null with `perMonth` */
   goal: number | null
-  /** The months the money at once lasts, what is promised to goals and payments left out; null with `perMonth` */
+  /** The emergency fund's months, as on every page; null — unknown */
   months: number | null
-  /** That money is under the goal: all of it is the cushion */
+  /** The money at hand is under the goal: all of it is the cushion */
   short: boolean
   /** Something is set aside or not available at once: there are parts to draw */
   split: boolean
@@ -160,28 +169,27 @@ export interface CushionView {
   free: boolean
 }
 
-export function cushionView(drawn: NonNullable<ReturnType<typeof availabilityParts>>, year: SavingsSummary): CushionView {
+export function cushionView(drawn: NonNullable<ReturnType<typeof availabilityParts>>, year: SavingsSummary, atHand: { amount: number | null; months: number | null }): CushionView {
   const amount = (key: AvailabilityPartKey) => drawn.parts.find(p => p.key === key)!.amount
-  const own = round2(amount('reserve') + amount('free'))
   const spending = fundExpense(year)
   const perMonth = spending !== null && spending > 0 ? spending : null
   const goal = perMonth === null ? null : round2(perMonth * CUSHION_GOAL_MONTHS)
-  const short = goal !== null && own < goal
+  const short = goal !== null && atHand.amount !== null && atHand.amount < goal
   const setAside = drawn.available > amount('free')
   return {
-    perMonth, goal, short, months: perMonth === null ? null : emergencyMonths(own, perMonth),
+    perMonth, goal, short, months: atHand.months,
     split: setAside || amount('unavailable') > 0, free: goal === null ? setAside : !short,
   }
 }
 
-/** The month's confirmation so far: how many accounts to confirm (non-negative), how many confirmed or counted without it (`assumed`), and those still waiting, in list order. */
+/** How many accounts there are to count (non-negative), how many are counted, and those waiting for an answer, in list order. */
 export function confirmationProgress(aggregate: Aggregate): { total: number; confirmed: number; waiting: AccountValue[] } {
   const accounts = aggregate.accounts.filter(({ status }) => status !== 'negative')
   const waiting = accounts.filter(({ status }) => status !== 'confirmed' && status !== 'missingFx').map(({ account }) => account)
   return { total: accounts.length, confirmed: accounts.length - waiting.length, waiting }
 }
 
-/** The accounts card's order: the latest answer available at once first, then not available, then the rest (no answer, a negative balance); the given order within each group. */
+/** The accounts card's order: available at once first, then not available, then the rest (no answer, a negative balance); the given order within each group. */
 export function cardOrder(aggregate: Aggregate): Aggregate {
   const rank = ({ account, assessment }: Aggregate['accounts'][number]) => account.value < 0 || !assessment ? 2 : assessment.available ? 0 : 1
   return { ...aggregate, accounts: aggregate.accounts.toSorted((a, b) => rank(a) - rank(b)) }
