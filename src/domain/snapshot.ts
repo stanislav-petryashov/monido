@@ -178,7 +178,7 @@ function unknownRateWarnings(history: CapitalSnapshot[], cfRows: CashflowRowBase
  * The FIRE goal's summary at today's rates; null without such a goal or without a rate for its currency (the goal already has an
  * fx_unknown_currency warning). Its forecast is the plan's own month (allocateGoals grows it at `annualReturn`, the family's
  * expected return); the strategies
- * re-run that plan at the low and high returns of fireReturnRange (the band around the base; a different saving is the Goals
+ * re-run that plan, its needs still counted at the expected return, at the low and high returns of fireReturnRange (the band around the base; a different saving is the Goals
  * page's own "what if"). `monthlySavings` null — unknown: no forecast.
  * @public (exported for the page tests' fixtures)
  */
@@ -196,7 +196,7 @@ export function fireSummary(
   const months = monthsUntil(fireGoal.target_date, today)
   const reached = currentBase >= targetBase
   const run = (saving: number, rate: number) => {
-    const a = allocateGoals(goals, saving, today, todayRates, base, undefined, rate).allocations.find(x => x.goal.id === fireGoal.id)!
+    const a = allocateGoals(goals, saving, today, todayRates, base, undefined, rate, annualReturn).allocations.find(x => x.goal.id === fireGoal.id)!
     return { month: a.projectedDate, values: fireValues(currentBase, a.shares, rate, a.shares.length).map(round2), shares: a.shares }
   }
   const pace = monthlySavings === null ? null : run(monthlySavings, annualReturn)

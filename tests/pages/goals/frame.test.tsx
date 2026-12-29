@@ -182,7 +182,7 @@ describe('the chosen goal', () => {
 describe('tracking off, no goals, viewers, privacy', () => {
   it('tracking off: the need, "no data", dashes and the notice; never a 0', () => {
     const { container } = renderWithSnapshot(<Goals />, goalsSnapshot({ track: false }))
-    expect(container.querySelector('.gl-list')).toHaveTextContent('Needed a month$13,939to make the deadlines; how much you save: no data')
+    expect(container.querySelector('.gl-list')).toHaveTextContent('Needed a month$7,722to make the deadlines; how much you save: no data')
     expect([...container.querySelectorAll('.gl-row__st')].every(n => n.textContent === 'on time or not: no data')).toBe(true)
     // no goal is off track while it is unknown: the first one opens
     expect(kpis()).toEqual([

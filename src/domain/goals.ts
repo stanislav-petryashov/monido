@@ -53,7 +53,9 @@ const REACHED_TOLERANCE = 1e-9
  * reached: `on_track` by its deadline month, `at_risk` later, `unreachable` (no month) when the horizon ends first — except
  * a goal whose deadline is beyond the horizon and that got its whole share every month: `on_track` at its deadline month.
  * The independence goal (isFireGoal; the first one) also grows at `fireReturn` a year, compounded monthly, on what it holds:
- * it is reached, and stops taking, the month that value reaches its target. `shares` is each goal's share month by month
+ * it is reached, and stops taking, the month that value reaches its target. So it needs less than an even split, only what
+ * that growth leaves (monthlyNeed, at `planReturn`: a run at another return keeps the family's plan); it also takes what no
+ * goal needs that month, up to the even split, which brings its date forward. `shares` is each goal's share month by month
  * (index 0 is the month after today) up to the month it is reached or the horizon.
  * `cut` lowers the savings of the first `cut.months` months by `cut.perMonthBase` (a new loan's payment over its term; the pool
  * never below 0); `monthlySavingsBase` and the surplus stay the savings without it. Goals whose currency has no rate are left
@@ -61,9 +63,9 @@ const REACHED_TOLERANCE = 1e-9
  */
 export function allocateGoals(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn: number,
+  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn: number, planReturn = fireReturn,
 ): GoalsPlan {
-  const { plans, sim, pool } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn)
+  const { plans, sim, pool } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn, planReturn)
   const thisMonth = monthOf(isoDate(today))
   const allocations: GoalAllocation[] = sim.map(({ b, reachedAt, first, onSchedule, shares }) => {
     let status: GoalAllocation['status']
@@ -201,10 +203,19 @@ export function firstShare(
   return { month: shiftMonth(monthOf(isoDate(today)), s.startAt), perMonthBase: Math.max(s.startTake, s.nextTake) }
 }
 
+/** The payment at each month's end that, with what is held growing at `annualReturn` compounded monthly, makes `target` in `months` */
+function monthlyNeed(held: number, target: number, months: number, annualReturn: number): number {
+  const i = annualReturn / 12
+  if (i <= 0) return Math.max(0, target - held) / months
+  const grown = (1 + i) ** months
+  // a term long enough to overflow: growth alone makes it
+  return Number.isFinite(grown) ? Math.max(0, (target - held * grown) * i / (grown - 1)) : 0
+}
+
 /** The month-by-month run behind allocateGoals and firstShare: the goals in funding order and what each got. */
 function simulate(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number }, fireReturn: number,
+  cut: { perMonthBase: number; months: number }, fireReturn: number, planReturn = fireReturn,
 ) {
   const fireId = goals.find(isFireGoal)?.id
   const growth = 1 + fireReturn / 12
@@ -217,7 +228,7 @@ function simulate(
       const months = monthsUntil(g.target_date, today)
       const remainingBase = Math.max(0, targetBase - currentBase)
       const done = currentBase >= targetBase
-      const required = done || months <= 0 ? 0 : remainingBase / months
+      const required = done || months <= 0 ? 0 : g.id === fireId ? monthlyNeed(currentBase, targetBase, months, planReturn) : remainingBase / months
       return { g, targetBase, currentBase, months, remainingBase, done, required }
     })
 
@@ -233,11 +244,14 @@ function simulate(
   for (let n = 1; n <= PROJECTION_HORIZON_MONTHS; n++) {
     let free = poolOf(n)
     let open = false
+    const evenShare = (s: (typeof sim)[number]) => s.left / Math.max(1, s.b.months - n + 1)
+    const shareOf = (s: (typeof sim)[number]) => (s.fire && n <= s.b.months ? monthlyNeed(s.value, s.b.targetBase, s.b.months - n + 1, planReturn) : evenShare(s))
+    const spare = Math.max(0, sim.reduce((rest, s) => (s.reachedAt === null ? rest - shareOf(s) : rest), free))
     sim.forEach(s => {
       const { b } = s
       if (s.reachedAt !== null) return
-      const share = s.left / Math.max(1, b.months - n + 1)
-      const take = Math.min(free, share)
+      const share = shareOf(s)
+      const take = Math.min(free, s.fire ? Math.min(share + spare, evenShare(s)) : share)
       if (take < share * (1 - REACHED_TOLERANCE)) s.onSchedule = false
       if (n === 1) s.first = take
       if (s.startAt === null && take > b.targetBase * REACHED_TOLERANCE) { s.startAt = n; s.startTake = take }
