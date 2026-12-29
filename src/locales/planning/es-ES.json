@@ -52,7 +52,7 @@
     "waitingFor_other": "Falta la respuesta de {{count}} cuentas",
     "question": "{{name}}: ¿puedes sacar este dinero de inmediato?",
     "howCounted": "Cómo se calcula",
-    "captionKeep": "{{amount}} no se debe tocar: {{why}}",
+    "captionKeep": "{{amount}} no se deben tocar: {{why}}",
     "answer": "Responder",
     "answerName": "Responder: {{name}}",
     "onAccountsLabel": "En las cuentas, {{month}}",
@@ -72,7 +72,7 @@
     "askAgain": {
       "unavailable": "Respondiste {{month, inMonthYear}} que el dinero de «{{name}}» no se puede sacar de inmediato. ¿Sigue siendo así?",
       "available": "Respondiste {{month, inMonthYear}} que el dinero de «{{name}}» se puede sacar de inmediato. ¿Sigue siendo así?",
-      "keep": "Respondiste {{month, inMonthYear}} que {{amount}} de «{{name}}» no se debe tocar. ¿Sigue siendo así?",
+      "keep": "Respondiste {{month, inMonthYear}} que {{amount}} de «{{name}}» no se deben tocar. ¿Sigue siendo así?",
       "same": "Sí, sigue igual",
       "change": "Cambiar la respuesta"
     },
@@ -204,7 +204,7 @@
       "overdue": "El plazo ({{deadline, month}}) ha vencido; según el plan el objetivo se alcanza en {{reached, month}}.",
       "overdueNever": "El plazo ({{deadline, month}}) ha vencido; con el ahorro actual el objetivo no se alcanza.",
       "onTrackFirst": "Recibe todo lo que necesita: {{amount}} al mes hasta {{month, month}}. Es el primero de la cola: su plazo es el más cercano.",
-      "onTrack": "Recibe todo lo que necesita y llega a {{month, month}}.",
+      "onTrack": "Recibe todo lo que necesita y llega a tiempo para {{month, month}}.",
       "done": "Objetivo alcanzado: se ha ahorrado al menos el importe objetivo.",
       "fireWaits": "Hasta {{month, month}} los objetivos con plazos más cercanos se llevan el ahorro. Después, el ahorro y un {{rate}} % anual dan {{atDeadline}} al final del plazo, el {{pct}} del objetivo.",
       "fireNow": "El ahorro y un {{rate}} % anual dan {{atDeadline}} al final del plazo, el {{pct}} del objetivo."
@@ -307,7 +307,7 @@
       "hint": "Es una prueba: no se guarda nada.",
       "reset": "Volver a {{amount}}, lo que ahorras",
       "saving": "Si ahorráramos al mes",
-      "savingMeta": "un «y si»; ahorras la media de {{months}}"
+      "savingMeta": "una hipótesis; ahorras la media de {{months}}"
     },
     "onTime_one": "{{onTime}} de {{count}} objetivo llega a tiempo.",
     "onTime_many": "{{onTime}} de {{count}} objetivos llegan a tiempo.",

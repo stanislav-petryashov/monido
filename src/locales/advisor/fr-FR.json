@@ -69,7 +69,7 @@
           "1": "« Pouvons-nous nous offrir une voiture à {{amount}} ? »",
           "2": "« Que changerait pour nous un crédit immobilier de {{amount}} sur 20 ans à 6,5 % ? »",
           "3": "« Combien de temps notre épargne de précaution tiendrait-elle si l’un de nous perdait ses revenus ? »",
-          "4": "« Classe notre relevé de carte de {{month}} dans nos catégories et enregistre-le »"
+          "4": "« Classez notre relevé de carte de {{month}} dans nos catégories et enregistrez-le »"
         },
         "canTitle": "Ce que Claude peut faire",
         "can": {

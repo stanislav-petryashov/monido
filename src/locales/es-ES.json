@@ -338,7 +338,7 @@
       "title": "Préstamos",
       "meaning": "Cuánto debe la familia por todos los préstamos.",
       "formula": "Saldos de los préstamos según el cuadro de amortización, incluidas las amortizaciones anticipadas.",
-      "ask": "¿Qué préstamo deberíamos pagar primero y merece la pena amortizarlo antes?"
+      "ask": "¿Qué préstamo deberíamos pagar primero y merece la pena amortizarlo anticipadamente?"
     },
     "cashflow_net": {
       "title": "Queda tras los gastos",
@@ -359,8 +359,8 @@
       "title": "Crecimiento más allá del ahorro",
       "meaning": "Lo rápido que creció el patrimonio neto por sí solo, al año, descontando lo que aportó la familia. Es la cifra que hay que comparar con el 8 % que suponen las previsiones.",
       "formula": "Cada mes: (patrimonio neto al final − patrimonio neto al inicio − el ahorro del mes) ÷ (patrimonio neto al inicio + la mitad del ahorro). El ahorro son los ingresos − gastos de las cuentas: las cuotas de préstamos son transferencias dentro del patrimonio neto, no ahorro, así que solo cuentan sus intereses, en contra del crecimiento. Los meses se encadenan y el resultado se lleva a un año; un mes sin saldos en ambos extremos o sin ingresos y gastos se excluye, nunca se cuenta como cero.",
-      "caveat": "El crecimiento más allá del ahorro no es solo rentabilidad de mercado: también incluye revalorizaciones de inmuebles y movimientos del tipo de cambio, y los intereses de los préstamos lo reducen.",
-      "ask": "¿Qué parte de este crecimiento parece rentabilidad de mercado y cuál revalorización o tipos de cambio?"
+      "caveat": "El crecimiento más allá del ahorro no es solo rentabilidad de mercado: también incluye cambios de valor de los inmuebles y movimientos del tipo de cambio, y los intereses de los préstamos lo reducen.",
+      "ask": "¿Qué parte de este crecimiento parece rentabilidad de mercado y cuál, cambios de valor de los inmuebles o tipos de cambio?"
     },
     "capital_growth": {
       "title": "Crecimiento anual del patrimonio neto",
@@ -403,7 +403,7 @@
       "title": "Tipo de interés medio de la deuda",
       "meaning": "El tipo de interés de todos los préstamos ponderado por saldo.",
       "formula": "Σ(saldo × interés) ÷ Σ saldos.",
-      "advice": "Amortiza antes el préstamo más caro",
+      "advice": "Amortiza anticipadamente el préstamo más caro",
       "ask": "¿Qué préstamo conviene pagar primero?"
     },
     "consumer_debt_months": {
@@ -443,7 +443,7 @@
       "monthExpenses": "Gastos del mes",
       "avgRate3m": "Media de 3 meses",
       "avgRate12m": "Media de 12 meses",
-      "avgExpenses3m": "Gastos medios en 3 meses",
+      "avgExpenses3m": "Gastos medios de 3 meses",
       "avgExpenses12m": "Gastos medios de 12 meses",
       "monthPassive": "Ingresos pasivos del mes",
       "capitalNow": "Patrimonio neto actual",
@@ -512,7 +512,7 @@
     "fx_unknown_currency": "No hay tipo de cambio para {{currency}}: «{{name}}» queda fuera de los totales",
     "fx_unknown_currency_loan_payments": "No hay tipo de cambio para {{currency}}: las cuotas de préstamos quedan fuera de los gastos por categoría",
     "fx_unknown_currency_inflation": "No hay tipo de cambio para {{currency}}: no se puede calcular el crecimiento real frente a la inflación",
-    "fx_fallback": "No hay tipo de {{currency}} del {{date}}; se ha usado el del {{used}}",
+    "fx_fallback": "No hay tipo de cambio de {{currency}} del {{date}}; se ha usado el del {{used}}",
     "loan_balance_differs": "«{{name}}»: el banco indica que quedan {{bank, amount}} {{currency}} a {{date}} y el cuadro {{scheduled, amount}} {{currency}}; una diferencia de {{diff, amount}}, por encima de la tolerancia de {{tolerance, amount}}. Puede faltar una amortización anticipada o un recálculo del banco"
   },
   "monthClose": {
@@ -684,7 +684,7 @@
       "no_previous_balance": "No hay saldo del mes anterior que trasladar, o la cuenta ya está rellenada este mes",
       "invalid_name": "El texto de {{field}} debe tener de 1 a 60 caracteres, sin caracteres de control ni de formato",
       "use_statement_tools": "El mes {{month}} sigue abierto: registra su extracto con preview_statement y commit_statement, no con las herramientas de categorías",
-      "repay_nothing_ahead": "«{{name}}» no tiene nada que amortizar en esa fecha: ya estará pagado o le quedan menos de dos cuotas"
+      "repay_nothing_ahead": "«{{name}}» no tiene nada que amortizar anticipadamente para esa fecha: para entonces ya estará pagado o le quedarán menos de dos cuotas"
     },
     "telegram": {
       "unavailable": "Telegram no está disponible",
@@ -764,7 +764,7 @@
         "3m": "3 meses",
         "6m": "6 meses",
         "12m": "Año",
-        "all": "Todo el período",
+        "all": "Todo el periodo",
         "savedIn": "Ahorrado {{inMonth}}",
         "overspentIn": "Gastado por encima de los ingresos {{inMonth}}",
         "savedYear": "{{amount}} en 12 meses",
@@ -833,7 +833,7 @@
       "windowLabel_other": "{{count}} meses hasta {{month}}"
     },
     "netWorth": {
-      "empty": "Introduce los saldos de las cuentas en Cerrar el mes",
+      "empty": "Introduce los saldos de las cuentas en «Cerrar el mes»",
       "noMember": "Sin miembro",
       "history": "Historial",
       "historyHint_one": "{{count}} mes, desde {{start}}",
@@ -846,7 +846,7 @@
       "doubling": "Tiempo de duplicación del patrimonio neto"
     },
     "cashflow": {
-      "empty": "Introduce los ingresos y gastos en Cerrar el mes",
+      "empty": "Introduce los ingresos y gastos en «Cerrar el mes»",
       "spending": {
         "enter": "Introducir gastos por categoría"
       },
@@ -1358,7 +1358,7 @@
     "forecastLink": "Probar un escenario",
     "categoriesLink": "Repartir ingresos y gastos por categorías",
     "goalsAnswer": "Objetivos que requieren atención: {{count}}",
-    "goalsUnknown": "Registra los ingresos y gastos mensuales para valorar el calendario de financiación.",
+    "goalsUnknown": "Registra los ingresos y gastos mensuales para valorar si los objetivos van según lo previsto.",
     "recordedOptional": "Datos registrados de {{month}}. La clasificación por categorías es opcional.",
     "categoriesOptional": "La clasificación por categorías es opcional."
   },

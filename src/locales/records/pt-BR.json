@@ -681,7 +681,7 @@
         "early_one": "{{count}} amortização antecipada",
         "early_many": "{{count}} amortizações antecipadas",
         "early_other": "{{count}} amortizações antecipadas",
-        "ofPrincipal": "{{amount}} de {{principal}} de dívida"
+        "ofPrincipal": "{{amount}} da dívida de {{principal}}"
       }
     },
     "close": {
@@ -713,7 +713,7 @@
       "checkMagnitudeLess_one": "{{times}}× menos que {{month}}. Confira os zeros.",
       "checkMagnitudeLess_many": "{{times}}× menos que {{month}}. Confira os zeros.",
       "checkMagnitudeLess_other": "{{times}}× menos que {{month}}. Confira os zeros.",
-      "checkSign": "O sinal é diferente do saldo de {{month}}. Confira.",
+      "checkSign": "O sinal é diferente do saldo {{month}}. Confira.",
       "closeMonth": "Fechar {{month}}",
       "notStarted": "Não iniciado: <names/>",
       "progress": "Preenchendo {{month}}",
@@ -787,7 +787,7 @@
       "breakDownNotNumber": "<account/>, detalhamento por categoria: não é um número",
       "breakDownFailed": "Detalhamento não salvo: {{error}}",
       "breakDownFailedText": "O detalhamento por categoria não foi salvo: corrija-o no painel da conta e feche o mês de novo",
-      "brokerHint": "Renda passiva: dividendos, cupons, juros creditados. Despesas: taxas da corretora, imposto retido. Depósitos, operações e variações de preço só afetam o saldo",
+      "brokerHint": "Renda passiva: dividendos, cupons, juros creditados. Despesas: taxas da corretora, imposto retido. Aportes, operações e variações de preço só afetam o saldo",
       "saving": "Salvando…",
       "reloadDraft": "Recarregar o rascunho salvo",
       "reloadTitle": "Descartar as edições locais?",
@@ -857,8 +857,8 @@
         "title": "O mês em números",
         "figure": "Indicador",
         "now": "Este mês",
-        "vsPrev": "em comparação com o mês passado",
-        "vsYear": "em comparação com o ano passado",
+        "vsPrev": "vs. mês anterior",
+        "vsYear": "vs. um ano atrás",
         "rows": {
           "netWorth": "Patrimônio líquido",
           "added": "Você guardou",
@@ -1231,7 +1231,7 @@
           "deleted": "Linhas excluídas",
           "split": "dividido",
           "loansAuto": "divididos automaticamente",
-          "noMovement": "Sem movimento em {{month}}: {{names}}.",
+          "noMovement": "Sem movimento {{month}}: {{names}}.",
           "addSource": "Adicionar outra origem",
           "editorNote": "Os totais das contas não mudam aqui: eles vêm de Fechar o mês. Enter salva, Esc cancela."
         }
@@ -1365,7 +1365,7 @@
       "finding": {
         "grew": "O saldo cresceu em <b>{{count}} de {{of}}</b> meses.",
         "grewAll": "O saldo cresceu em todos os <b>{{count}} de {{of}}</b> meses.",
-        "expensePeak": "Despesas acima do normal em <b>{{month}}</b>: {{amount}} frente a uma média de {{average}}.",
+        "expensePeak": "Despesas acima do normal <b>{{month}}</b>: {{amount}} frente a uma média de {{average}}.",
         "belowAverage": "O saldo está {{amount}} abaixo da média anual dele."
       },
       "kpi": {

@@ -198,11 +198,11 @@
       "upProperty": "Em {{period}}, o patrimônio líquido aumentou em {{change}}. A principal causa é a reavaliação dos imóveis: {{amount}}.",
       "upUnexplained": "Em {{period}}, o patrimônio líquido aumentou em {{change}}. A principal causa é uma mudança que os registros não explicam: {{amount}}.",
       "upAccounts": "Em {{period}}, o patrimônio líquido aumentou em {{change}}. A principal causa é a variação nas suas contas: {{amount}}.",
-      "flat": "Em {{period}}, o patrimônio líquido quase não mudou: {{change}}. Vocês mesmos guardaram {{added}}, preços e câmbio {{markets}}.",
-      "added": "Vocês mesmos guardaram {{amount}}.",
+      "flat": "Em {{period}}, o patrimônio líquido quase não mudou: {{change}}. Você guardou {{added}}, preços e câmbio {{markets}}.",
+      "added": "Você guardou {{amount}}.",
       "tookOut": "Você gastou {{amount}} a mais: as despesas ficaram acima das receitas.",
       "flatBalances": "Em {{period}}, o patrimônio líquido quase não mudou: {{change}}.",
-      "addedPaid": "Com a dívida amortizada, vocês mesmos guardaram {{amount}}."
+      "addedPaid": "Com a dívida amortizada, você guardou {{amount}}."
     },
     "yardstick_one": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses.",
     "yardstick_many": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses.",
@@ -211,7 +211,7 @@
     "yardstickLargest_many": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses, e neste foi a maior queda.",
     "yardstickLargest_other": "Os preços e o câmbio reduziram o patrimônio líquido em {{count}} de {{total}} meses, e neste foi a maior queda.",
     "groups": {
-      "added": "Vocês mesmos guardaram",
+      "added": "Você guardou",
       "tookOut": "Você gastou a mais",
       "accounts": "Contas e dívidas",
       "markets": "Preços e câmbio"
@@ -259,11 +259,11 @@
     },
     "balancesHint": "Os resultados de poupança e de investimentos aparecem quando você passa a registrar receitas e despesas.",
     "history": {
-      "label": "Patrimônio líquido em comparação com o que vocês mesmos guardaram, {{from}} a {{to}}",
+      "label": "Patrimônio líquido em comparação com o que você guardou, {{from}} a {{to}}",
       "since": "acumulado desde {{date}}",
       "month": "Mês",
       "netWorth": "Patrimônio líquido",
-      "added": "Vocês mesmos guardaram",
+      "added": "Você guardou",
       "largest": "maior diferença: {{amount}}, {{month}}",
       "columnGap": "{{month}}: não dá para detalhar",
       "grew": "O patrimônio líquido variou",
@@ -272,12 +272,12 @@
       "previous": "Mês anterior",
       "next": "Mês seguinte",
       "marketsRest": "Preços, câmbio e sem explicação",
-      "figures": "{{month}}. Patrimônio líquido: {{netWorth}}. Vocês mesmos guardaram: {{added}}. {{rest}}: {{difference}}",
-      "title": "Quem fez crescer: vocês ou os preços",
-      "ownChart": "Vocês: guardaram e abateram dívidas",
+      "figures": "{{month}}. Patrimônio líquido: {{netWorth}}. Você guardou: {{added}}. {{rest}}: {{difference}}",
+      "title": "Quem fez crescer: você ou os preços",
+      "ownChart": "Você: guardou e abateu dívidas",
       "pricesChart": "Preços e taxas de câmbio",
       "note": "O gráfico de baixo está ampliado, então as oscilações parecem maiores do que são. Ele também inclui as mudanças de valor dos imóveis e o que os registros não explicam.",
-      "balancesOnly": "O que vocês mesmos acrescentaram aparece quando as receitas e despesas passam a ser registradas."
+      "balancesOnly": "O que você guardou aparece quando as receitas e despesas passam a ser registradas."
     },
     "milestones": {
       "title": "Marcos",

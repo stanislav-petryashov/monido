@@ -51,7 +51,7 @@
       "all": "Todo",
       "earlier": "Mes anterior",
       "later": "Mes siguiente",
-      "notClosed": "{{month}} aún no está cerrado"
+      "notClosed": "Aún no se ha cerrado {{month}}"
     },
     "finding": {
       "expenseUsual": "Los gastos son los habituales.",
@@ -175,8 +175,8 @@
     "title": "Qué ha cambiado nuestro patrimonio neto",
     "meta": "{{change}} en {{period}}",
     "label": "Patrimonio neto de principio a fin, por causa",
-    "start": "Patrimonio neto en {{date}}",
-    "end": "Patrimonio neto en {{date}}",
+    "start": "Patrimonio neto a {{date}}",
+    "end": "Patrimonio neto a {{date}}",
     "sentence": {
       "downFx": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los tipos de cambio: {{currency}} pasó de {{from}} a {{to}}, es decir, {{amount}}.",
       "downFxPer": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los tipos de cambio: un {{base}} pasó de {{from}} a {{to}} {{currency}}, es decir, {{amount}}.",
@@ -185,7 +185,7 @@
       "downDebtPaid": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es la amortización de la deuda: {{amount}}.",
       "downEarlyInterest": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los intereses de las amortizaciones anticipadas: {{amount}}.",
       "downInvestments": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son las inversiones: {{amount}}.",
-      "downProperty": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es la revalorización inmobiliaria: {{amount}}.",
+      "downProperty": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es el cambio de valor de los inmuebles: {{amount}}.",
       "downUnexplained": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es un cambio que los registros no explican: {{amount}}.",
       "downAccounts": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es el cambio en tus cuentas: {{amount}}.",
       "upFx": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal son los tipos de cambio: {{currency}} pasó de {{from}} a {{to}}, es decir, {{amount}}.",
@@ -195,7 +195,7 @@
       "upDebtPaid": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es la amortización de la deuda: {{amount}}.",
       "upEarlyInterest": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal son los intereses de las amortizaciones anticipadas: {{amount}}.",
       "upInvestments": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal son las inversiones: {{amount}}.",
-      "upProperty": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es la revalorización inmobiliaria: {{amount}}.",
+      "upProperty": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es el cambio de valor de los inmuebles: {{amount}}.",
       "upUnexplained": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es un cambio que los registros no explican: {{amount}}.",
       "upAccounts": "En {{period}}, el patrimonio neto aumentó en {{change}}. La causa principal es el cambio en tus cuentas: {{amount}}.",
       "flat": "En {{period}}, el patrimonio neto apenas ha variado: {{change}}. Tú has ahorrado {{added}}; precios y tipos de cambio, {{markets}}.",
@@ -228,7 +228,7 @@
       "investmentsSub": "precios, dividendos",
       "fx": "Tipos de cambio",
       "fxSub": "{{currency}} {{from}} → {{to}}",
-      "property": "Revalorización de inmuebles",
+      "property": "Cambio de valor de inmuebles",
       "moves": "Movimientos dentro del patrimonio neto",
       "movesSub": "compras, nuevos préstamos, amortizaciones anticipadas: el patrimonio neto no varía",
       "unexplained": "Sin explicar",
@@ -276,7 +276,7 @@
       "title": "Quién ha sumado: tú o los precios",
       "ownChart": "Tú: lo ahorrado y la deuda amortizada",
       "pricesChart": "Precios y tipos de cambio",
-      "note": "El gráfico de abajo está ampliado, por eso sus subidas y bajadas parecen mayores de lo que son. Incluye también las revalorizaciones de inmuebles y lo que los registros no explican.",
+      "note": "El gráfico de abajo está ampliado, por eso sus subidas y bajadas parecen mayores de lo que son. Incluye también los cambios de valor de los inmuebles y lo que los registros no explican.",
       "balancesOnly": "Lo que has sumado tú se verá cuando registres ingresos y gastos."
     },
     "milestones": {

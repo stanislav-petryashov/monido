@@ -490,7 +490,7 @@
         "nonpositive_start": "Écartés, le patrimoine net au début n’était pas supérieur à zéro : {{months}}",
         "no_rate": "Écartés, un montant sans taux de change : {{months}}"
       },
-      "more": "et {{n}} autres"
+      "more": "et {{n}} de plus"
     }
   },
   "warnings": {
@@ -587,7 +587,7 @@
     "demo_full": "La base de données de la démo est pleine. Recommencez pour la réinitialiser",
     "demo_account_limit": "Vous pouvez ajouter jusqu’à 10 comptes dans la démo. Recommencez pour essayer à nouveau avec une nouvelle famille",
     "demo_too_many_requests": "Trop de demandes à la fois. Patientez un instant et réessayez",
-    "demo_restart_cooldown": "Vous venez de rouvrir la démo. Réessayez dans quelques secondes",
+    "demo_restart_cooldown": "Vous venez d’ouvrir une nouvelle démo. Réessayez dans quelques secondes",
     "cross_origin": "Les modifications depuis une autre origine sont interdites",
     "host_not_allowed": "Cette adresse n’est pas autorisée sans connexion. Ouvrez l’application sur localhost ou son adresse IP, ou définissez APP_URL sur cette adresse et redémarrez",
     "invalid_language": "Langue inconnue",
@@ -684,7 +684,7 @@
       "no_previous_balance": "Il n’y a pas de solde du mois précédent à reporter, ou le compte est déjà rempli pour ce mois",
       "invalid_name": "Le texte de {{field}} doit comporter de 1 à 60 caractères, sans caractères de contrôle ni de mise en forme",
       "use_statement_tools": "Le mois {{month}} est encore ouvert : enregistrez son relevé avec preview_statement et commit_statement, pas avec les outils de catégories",
-      "repay_nothing_ahead": "« {{name}} » n’a plus rien à rembourser par anticipation à cette date : il sera remboursé ou il reste moins de deux mensualités"
+      "repay_nothing_ahead": "« {{name}} » n’a plus rien à rembourser par anticipation à cette date : il sera déjà remboursé ou il lui restera moins de deux mensualités"
     },
     "telegram": {
       "unavailable": "Telegram est indisponible",
@@ -755,7 +755,7 @@
         "cash": "Comptes et espèces",
         "investments": "Placements",
         "debts": "Dettes",
-        "trend": "Évolution du patrimoine",
+        "trend": "Évolution du patrimoine net",
         "growthYear": "sur un an {{change}}",
         "growthAll": "depuis le début {{change}}",
         "growthMonths_one": "sur {{count}} mois {{change}}",
@@ -796,10 +796,10 @@
       },
       "household": {
         "title": "{{month}} pour la famille",
-        "capital": "Variation du patrimoine",
+        "capital": "Variation du patrimoine net",
         "change": "Variation du mois",
         "spent": "Dépenses du mois",
-        "drivers": "Facteurs de variation du patrimoine",
+        "drivers": "Facteurs de variation du patrimoine net",
         "categories": "Dépenses par catégorie",
         "all": "Toutes les catégories ({{total}})",
         "less": "Réduire",
@@ -828,9 +828,9 @@
       "netTwelve": "Reste après dépenses (12 mois)",
       "netWorthIncomplete": "Des soldes ou des taux de change de ce mois manquent : son patrimoine net n’est donc pas affiché.",
       "changeLane": "par mois",
-      "windowLabel_one": "{{count}} mois jusqu’à {{month}}",
-      "windowLabel_many": "{{count}} mois jusqu’à {{month}}",
-      "windowLabel_other": "{{count}} mois jusqu’à {{month}}"
+      "windowLabel_one": "{{count}} mois jusqu’en {{month}}",
+      "windowLabel_many": "{{count}} mois jusqu’en {{month}}",
+      "windowLabel_other": "{{count}} mois jusqu’en {{month}}"
     },
     "netWorth": {
       "empty": "Saisissez les soldes des comptes dans « Clôturer le mois »",
@@ -938,7 +938,7 @@
       "noRate": "pas de taux de change",
       "startNoRate": "pas de taux au début",
       "incomplete": "Certaines valeurs d’actifs sont indisponibles pour cette période.",
-      "incompleteHistory": "Une partie de l’historique du patrimoine est indisponible.",
+      "incompleteHistory": "Une partie de l’historique du patrimoine net est indisponible.",
       "comparisonUnavailable": "comparaison indisponible",
       "compositionHidden": "Les comptes et les biens qui valent zéro ou moins n’apparaissent pas sur les barres : {{count}}. Ils sont comptés dans les totaux et figurent dans la liste ci-dessous.",
       "liquidBroker": "Retirer l’argent des comptes-titres prend quelques jours.",
@@ -1133,7 +1133,7 @@
         "savings_rate_overspent": "Vous dépensez plus que vous ne gagnez : {{zone}}",
         "emergency_months": "Une réserve de {{value}} : {{zone}}",
         "debt_to_asset": "Les dettes représentent {{value}} de tout ce que vous avez : {{zone}}",
-        "real_growth_yoy": "Patrimoine net face aux prix sur l’année {{value}} : {{zone}}",
+        "real_growth_yoy": "Croissance réelle sur l’année {{value}} : {{zone}}",
         "avg_debt_rate": "Les banques prennent {{value}} par an : {{zone}}",
         "consumer_debt_months": "Les dettes hors crédit immobilier représentent {{value}} de revenus : {{zone}}",
         "debt_payment_ratio": "Les mensualités de crédit prennent {{value}} des revenus : {{zone}}"
@@ -1155,10 +1155,10 @@
         "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le à la main"
       },
       "prompt": {
-        "role": "Tu es l’assistant financier de notre famille. Voici un indicateur du tableau de bord familial et un bref résumé.",
+        "role": "Vous êtes l’assistant financier de notre famille. Voici un indicateur du tableau de bord familial et un bref résumé.",
         "ratesLatest": "Devise des montants : {{currency}} ; chaque montant est converti au taux de sa propre date, les objectifs au taux du jour.",
         "ratesData": "Devise des montants : {{currency}}.",
-        "only": "Appuie-toi uniquement sur ces chiffres ; s’il manque quelque chose pour répondre, indique quelles données.",
+        "only": "Appuyez-vous uniquement sur ces chiffres ; s’il manque quelque chose pour répondre, indiquez quelles données.",
         "value": "Valeur : {{value}}",
         "zone": ", zone « {{zone}} »",
         "norm": " ({{norm}})",
@@ -1169,12 +1169,12 @@
         "summaryHeading": "Vue d’ensemble",
         "summaryHeadingClosed": "Vue d’ensemble (mois clôturé : {{month}})",
         "warningsHeading": "Avertissements sur les données",
-        "moreWarnings": "…et {{n}} autres",
+        "moreWarnings": "…et {{n}} de plus",
         "questionHeading": "Question",
-        "noValue": "La valeur n’est pas calculée. Explique quelles données manquent et comment les recueillir.",
-        "explain": "Explique simplement pourquoi notre valeur est ce qu’elle est et ce qui l’influence le plus.",
-        "actions": "Propose 3 actions concrètes pour le mois à venir, chacune avec un chiffre et une échéance.",
-        "answerIn": "Réponds en français.",
+        "noValue": "La valeur n’est pas calculée. Expliquez quelles données manquent et comment les recueillir.",
+        "explain": "Expliquez simplement pourquoi notre valeur est ce qu’elle est et ce qui l’influence le plus.",
+        "actions": "Proposez 3 actions concrètes pour le mois à venir, chacune avec un chiffre et une échéance.",
+        "answerIn": "Répondez en français.",
         "member": "membre",
         "summary": {
           "capital": "- Patrimoine net : {{netWorth}}{{delta}} ; actifs {{assets}}, crédits {{liabilities}}",
@@ -1189,7 +1189,7 @@
           "loans": "- Crédits : {{list}}{{more}}",
           "loan": "{{name}} {{balance}} à {{rate}} %",
           "noRate": "(pas de taux)",
-          "loansMore": " ; {{n}} autres",
+          "loansMore": " ; {{n}} de plus",
           "goals": "- Objectifs : {{list}}",
           "surplus": "excédent sur les versements aux objectifs {{value}}/mois",
           "shortfall": "il manque {{value}}/mois pour les versements aux objectifs"
@@ -1230,7 +1230,7 @@
         "head_one": "{{count}} mois n’est pas encore clôturé : {{list}}.",
         "head_many": "{{count}} mois ne sont pas encore clôturés : {{list}}.",
         "head_other": "{{count}} mois ne sont pas encore clôturés : {{list}}.",
-        "more": "{{list}} et {{rest}} autres",
+        "more": "{{list}} et {{rest}} de plus",
         "closeAt": "Clôturez-le : {{url}}",
         "closeFirstAt": "Clôturez {{month}} : {{url}}",
         "openApp": "Ouvrez « Clôturer le mois » dans l’application.",
@@ -1378,7 +1378,7 @@
       "paired": "Ce groupe est connecté. Activez ses notifications ou ses commandes dans les paramètres Famille et accès.",
       "invalidPairing": "Ce code d’association est invalide ou expiré. Créez-en un nouveau dans les paramètres Famille et accès.",
       "help": "/summary : derniers actifs, crédits et patrimoine net enregistrés. Dans un groupe, adressez les commandes à ce bot avec @ suivi de son nom d’utilisateur.",
-      "noData": "Aucun instantané du patrimoine enregistré pour l’instant.",
+      "noData": "Aucun instantané du patrimoine net enregistré pour l’instant.",
       "summary": "Soldes enregistrés au {{date}} ({{currency}})\nActifs : {{assets}}\nCrédits : {{liabilities}}\nPatrimoine net : {{netWorth}}"
     }
   },
