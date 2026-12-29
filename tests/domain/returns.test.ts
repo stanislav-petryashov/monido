@@ -54,9 +54,9 @@ describe('computeGrowthBeyondSavings', () => {
   })
 
   it('one big contribution does not read as return', () => {
-    const nws = [10000, 10000, 10000, 10000, 10000, 10000, 10000, 60000]
+    const nws = [...Array<number>(12).fill(10000), 60000]
     const history = nws.map((nw, i) => cap(month(i), nw))
-    const flows = nws.slice(1).map((_, i) => (i === 6 ? flow(month(i + 1), 50000, 0) : flow(month(i + 1), 1000, 1000)))
+    const flows = nws.slice(1).map((_, i) => (i === 11 ? flow(month(i + 1), 50000, 0) : flow(month(i + 1), 1000, 1000)))
     const g = computeGrowthBeyondSavings(history, flows)
     expect(g.annualRate).toBeCloseTo(0, 9)
     expect(computeCagr(history.map(toHistoryPoint), new Set())!).toBeGreaterThan(1)

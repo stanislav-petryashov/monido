@@ -6,7 +6,7 @@ import { Link } from '../../components/ui/Link'
 import type { FinanceSnapshot } from '../../domain/types'
 import { returnPct } from './text'
 import { fmtNum, fmtPct } from '../../lib/formatters'
-import { beyondSavingsNotes, explanationFacts, type GoalMetrics } from '../../lib/snapshotSelectors'
+import { beyondSavingsNotes, explanationFacts, growthTooEarly, type GoalMetrics } from '../../lib/snapshotSelectors'
 
 /**
  * Independence's «Forecasts», a closed row: the growth per year over the whole history against the growth the goal needs,
@@ -36,7 +36,8 @@ export function Forecasts({ data, snapshot, fmt }: { data: GoalMetrics; snapshot
               <span>{t('pages.goals.cagr.title')}</span>
               <MetricExplainer metric="capital_growth" facts={explanationFacts(snapshot, 'capital_growth')} />
             </div>
-            <div className="stat__value">{fmtPct(data.actualCagrPct, { sign: true })}</div>
+            {growthTooEarly(snapshot.history) ? <p className="note">{t('pages.netWorth.growthLater')}</p>
+              : <div className="stat__value">{fmtPct(data.actualCagrPct, { sign: true })}</div>}
             <div className="note">
               {data.requiredCagrPct === null ? t('pages.goals.cagr.unknown') : t('pages.goals.cagr.required', { value: fmtPct(data.requiredCagrPct, { sign: true }) })}
             </div>

@@ -369,6 +369,11 @@ describe('computeCagr', () => {
     ]
     expect(computeCagr(hist, new Set())).toBeCloseTo(0.12, 4)
   })
+  it('needs twelve months between the points: a jump of a few months is no yearly growth', () => {
+    const at = (date: string, netWorth: number): HistoryPoint => ({ date, assets: 0, liabilities: 0, netWorth })
+    expect(computeCagr([at('2030-01-31', 100), at('2030-12-31', 200)], new Set())).toBeNull()
+    expect(computeCagr([at('2030-01-31', 100), at('2031-01-31', 200)], new Set())).toBeCloseTo(1, 10)
+  })
   it('returns null for insufficient history', () => expect(computeCagr([], new Set())).toBeNull())
   it('returns null when the capital is negative at either end (no real growth rate)', () => {
     const point = (date: string, netWorth: number): HistoryPoint => ({ date, assets: 0, liabilities: 0, netWorth })

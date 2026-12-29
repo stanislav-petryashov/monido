@@ -2,7 +2,7 @@ import { SegmentedPills } from '../ui/SegmentedPills'
 import { useTranslation } from 'react-i18next'
 import type { HistoryPoint } from '../../domain/types'
 import { resolveCapitalHistory, type CapitalHistoryState, type CapitalHistoryPreset, type CapitalSeriesKey, type RealLine } from '../../lib/capitalHistory'
-import { growthForHistory } from '../../lib/snapshotSelectors'
+import { growthForHistory, growthTooEarly } from '../../lib/snapshotSelectors'
 import { fmtMonth, fmtPct, fmtYears } from '../../lib/formatters'
 import { useDashboard } from '../../lib/dashboardState'
 import { Card } from '../ui/Card'
@@ -64,6 +64,7 @@ export function CapitalHistoryPanel({ history, state, onChange, unavailableMonth
           <StatRow label={t('pages.netWorth.doubling')} value={fmtYears(growth.doublingYears)} />
           {growth.cagrPct <= 0 && <p className="note">{t('pages.netWorth.noDoubling')}</p>}
         </>}
+        {delta !== null && growthTooEarly(history) && <p className="note">{t('pages.netWorth.growthLater')}</p>}
         <p className="note">{t(label('contributions'))}</p>
       </div>
     </>}

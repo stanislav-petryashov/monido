@@ -5,7 +5,7 @@ import { accountKey } from '../domain/accounts'
 import { liquidKnown, partialCapitalMonths } from '../domain/overviewBlocks'
 import { monthOf, monthsBetween, shiftMonth } from '../domain/dates'
 import { round2 } from '../domain/fx'
-import { computeCagr, realReturn } from '../domain/goals'
+import { computeCagr, MIN_CAGR_MONTHS, realReturn } from '../domain/goals'
 import { METRICS, type Fact, type MetricKey } from '../domain/metricCatalog'
 import type {
   FinanceSnapshot, FireSummary, GrowthBeyondSavings, HistoryPoint, Inflation, MonthTotals, ReturnSkipReason, Warning,
@@ -44,6 +44,9 @@ export function growthForHistory(points: HistoryPoint[]): Growth {
   if (!Number.isFinite(cagrPct)) return { months: span, cagrPct: null, doublingYears: null }
   return { months: span, cagrPct, doublingYears: cagrPct > 0 ? 72 / cagrPct : null }
 }
+
+/** The whole history is too short for growth a year: the pages say when it appears */
+export const growthTooEarly = (history: HistoryPoint[]): boolean => growthForHistory(history).months < MIN_CAGR_MONTHS
 
 export function cashflowView(s: FinanceSnapshot, period: PeriodKey): { month: MonthTotals | null; monthlyTrend: MonthlyTrendRow[] } {
   const end = s.asOf.closedMonth

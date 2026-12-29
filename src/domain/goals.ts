@@ -410,13 +410,16 @@ export function computeCoastFire(currentNwBase: number, fireTargetBase: number, 
   }
 }
 
-/** Net worth growth per year from the first point to the last; null when either is a `partial` month (its net worth unknown) */
+/** Growth over fewer months says nothing about a year: two good months would double the money every year */
+export const MIN_CAGR_MONTHS = 12
+
+/** Net worth growth per year from the first point to the last, MIN_CAGR_MONTHS apart or more; null when either is a `partial` month (its net worth unknown) */
 export function computeCagr(history: HistoryPoint[], partial: ReadonlySet<string>): number | null {
   const first = history[0], last = history.at(-1)
   if (history.length < 2 || !first || !last) return null
   if (partial.has(monthOf(first.date)) || partial.has(monthOf(last.date))) return null
   const months = monthsBetween(monthOf(first.date), monthOf(last.date))
-  if (months <= 0 || first.netWorth <= 0 || last.netWorth <= 0) return null
+  if (months < MIN_CAGR_MONTHS || first.netWorth <= 0 || last.netWorth <= 0) return null
   return Math.pow(last.netWorth / first.netWorth, 12 / months) - 1
 }
 

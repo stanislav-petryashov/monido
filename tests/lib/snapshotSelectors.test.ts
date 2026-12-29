@@ -70,13 +70,14 @@ describe('growth', () => {
   const history = (points: HistoryPoint[]) => makeSnapshot({ history: points })
 
   it('annualises the change over the window and derives doubling time', () => {
-    const s = history(Array.from({ length: 12 }, (_, i) => point(`2030-${String(i + 1).padStart(2, '0')}-28`, 150 + 2 * i)))
+    const s = history(Array.from({ length: 15 }, (_, i) => point(`${i < 12 ? 2030 : 2031}-${String((i % 12) + 1).padStart(2, '0')}-28`, 150 + 2 * i)))
     const g = growthForHistory(s.history)
-    // 12 points are 11 months between the first and the last
-    expect(g.months).toBe(11)
-    // (172 / 150)^(12 / 11) − 1 = 16.102 %; the rule of 72: 72 / 16.102 = 4.471 years
-    expect(g.cagrPct).toBeCloseTo(16.102, 3)
-    expect(g.doublingYears).toBeCloseTo(4.471, 3)
+    // 15 points are 14 months between the first and the last
+    expect(g.months).toBe(14)
+    // (178 / 150)^(12 / 14) − 1; the rule of 72
+    const pct = ((178 / 150) ** (12 / 14) - 1) * 100
+    expect(g.cagrPct).toBeCloseTo(pct, 6)
+    expect(g.doublingYears).toBeCloseTo(72 / pct, 6)
   })
   it('measures the span by dates, not by the number of points', () => {
     const g = growthForHistory(makeSnapshot().history)
@@ -94,7 +95,7 @@ describe('growth', () => {
     expect(growthForHistory(points)).toMatchObject({ cagrPct: null, doublingYears: null })
   })
   it('gives no doubling time when capital shrinks', () => {
-    const g = growthForHistory([point('2031-05-31', 120), point('2031-06-30', 108)])
+    const g = growthForHistory([point('2030-05-31', 120), point('2031-06-30', 108)])
     expect(g.cagrPct).toBeLessThan(0)
     expect(g.doublingYears).toBeNull()
   })
