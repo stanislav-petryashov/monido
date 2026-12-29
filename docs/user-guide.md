@@ -229,6 +229,16 @@ New accounts show missing required fields beside the controls and retain your ot
 
 "Settings → General" goes top to bottom: Language and currency, Currencies with Manual rates, Income and expenses, and "Inflation and savings growth". Members are in "Settings → Family and access". Language and family currency save by themselves; inflation and savings growth are figures to read, with a form behind "Set my own figure". In "Settings → Change history" every edit says what was done and to which account, loan, category or property ("Added category “Food”"). Edits of the same kind made by one person within a minute are one row ("Added 37 categories"): open it for the names, and "Show all" lists each edit. An open edit shows its fields, "Undo" when eligible, and "Technical details" with the original record. When a recorded name is unavailable, the row says what kind of record it was. The undo dialog describes the known effect; removing an added property value does not recreate an earlier value.
 
+## If someone in the family runs a business
+
+Monido counts the family's money. A company's turnover entered as the family's income and expenses makes the monthly expenses look many times higher and the emergency fund shorter than it is. If the business has its own bank account, keep it like this:
+
+1. In "Close month", add the business as one account of the type "Other": the money on its account, equipment and what customers owe, less what the business owes, as one figure. Update it at the month's end. It counts in net worth, not in the emergency fund.
+2. Enter 0 for that account's income and expenses and do not load its statement.
+3. Enter what the owner took out for the family as income on their personal account. If the business paid a family bill directly (groceries, the mortgage), enter that sum twice on the personal account's month: as income and as the expense or the loan payment.
+
+For example, a business receives 20,000 in a month, spends 15,000 and pays its owner 3,000: the family's income is 3,000. If the owner takes money out unevenly, one month's savings rate and debt load jump; the averages over several months say more. Monido does not work out how much can safely be taken out of the business: that depends on its taxes, wages and unpaid invoices.
+
 ## Monthly update
 
 Open "Close month". At the top is the month being closed ("Close June") with one question: how much money was in each account on its last day; when several finished months are open, a line "Next: July 2031, August 2031" names the ones that wait, because months are closed strictly in order, so that there are no gaps in the history. Under it the progress card shows "3 of 5 accounts filled", one segment per account (filled ones in violet; click a segment to jump to that account's balance) and "Missing: …" with the names still to fill in. The accounts follow, one table per family member; a filled row has a check before its name.

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The user guide says how to keep a family business in Monido: as one sum, with what the owner takes out entered as income. The Claude advisor follows the same rule and asks before filing a company's statement.
+
 ## [2.3.0] - 2026-12-28
 
 ### Added
