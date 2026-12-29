@@ -5,7 +5,8 @@
 const INTERPRETATION_RULES = [
   'Positive cashFunding.shortfall means payment is impossible now; state the shortfall, not just zero remaining cash. monthsToSave saves the full price from zero, not the shortfall.',
   'purchaseAfterSaving explains extra savings to buy while retaining a reserve. Its figures are in baseCurrency. Separate saving-stage impact from the conditional purchase; never substitute a cheaper purchase.',
-  'Liquid balances are not confirmed free money. Income shares group records by member, not independent income sources; ask before treating a pooled record as one earner.',
+  'Liquid is the emergency fund: money that can be taken at once and is not promised to goals or payments. cashFunding.fromGoals is what a payment takes from the goals\' money: name it, never as free money.',
+  'Income shares group records by member, not independent income sources; ask before treating a pooled record as one earner.',
   'Mandatory spending is part of recorded expenses, not another deduction. Short history uses available months; fewer than three months makes estimates less representative, not unavailable.',
 ]
 
@@ -38,6 +39,7 @@ Interpreting the calculation
 ${INTERPRETATION_RULES.map(rule => `- ${rule}`).join('\n')}
 - A loan's payment in get_family_overview is its scheduled payment in the closed month: 0 for a loan issued that month whose first payment falls later. No missing figure: never ask to enter it.
 - purchaseAfterSaving assumes unchanged price, existing liquid balance and monthly expenses until purchase. The saving alternative's impact describes accumulation, not the balance after spending. Use retainedReserve and retainedReserveMonths for the conditional post-purchase balance. Do not claim a full future financial forecast.
+- A bank account counts as liquid unless the family said otherwise in "Available money"; an account of another kind counts only if the family said its money can be taken at once. A down payment is taken from the liquid money first and from the goals' money only for the rest: when the family saved it up under a goal, say that the emergency fund after the purchase will be larger than the figure shows.
 - A goal's target date is its deadline; its projected completion month is a forecast, not a replacement deadline. The reserve threshold is a model assumption, not proof the family considers it sufficient.
 
 Before you evaluate: ask, never assume

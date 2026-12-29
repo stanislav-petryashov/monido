@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The emergency fund is one figure everywhere: the money that can be taken at once and is not promised to goals or payments, less what bank accounts are overdrawn by. "Financial health", "Available money", the forecast and Claude used to count it differently. Yours may become smaller or larger than before, and past "emergency fund above 3 or 6 months" events may move once.
+- "Available money" remembers your answers. An account is asked about once instead of every month; after half a year the page asks whether the answer still holds.
+- "Will the available money last through the coming months?" answers at once, for no income at all and for half the income. The amounts are filled in and can be adjusted.
+- Deleting an account or a member also deletes what was said about their money, and changing an account's currency no longer asks to clear it first. The list of stored confirmations is gone.
+- Claude counts the money set aside for goals when it weighs a purchase or a down payment, and says how much of it would be spent.
 - "Goals": what financial independence needs a month counts the growth its date already assumed, so it is less than before, and so is the total the goals need. Independence now takes that share plus money the other goals do not need, and "to spare" is what is left after that; when the savings leave little to spare, its date can move later, up to its deadline.
 - The rate under the page title is the one net worth is counted at, with its day, instead of today's.
 - Growth per year and the net worth doubling time appear once the history spans a year.
