@@ -122,3 +122,63 @@ describe('cushionView', () => {
     }
   })
 })
+
+import { countsAtHand, dueForAnswer, moneyAtHand } from '../../src/domain/availability'
+describe('moneyAtHand', () => {
+  const held = (over: Partial<AccountValue> = {}): AccountValue => {
+    const a = { name: 'Card', member: 'A', class: 'bank' as const, currency: 'USD', value: 1000, ...over }
+    return { ...a, valueBase: over.valueBase === undefined ? a.value * (a.currency === 'EUR' ? 2 : 1) : over.valueBase }
+  }
+  const broker = held({ name: 'Broker', class: 'broker', value: 5000 })
+  const said = (a: AccountValue, month: string, over: Partial<AvailabilityAssessment> = {}): AvailabilityAssessment =>
+    ({ month, name: a.name, member: a.member, currency: a.currency, balance: 1000, available: true, reserve: 0, goals: 0, commitments: 0, ...over })
+  const card = held()
+  const promised = said(card, '2031-03', { reserve: 200, goals: 100, commitments: 50 })
+  const eur = held({ currency: 'EUR', value: 100 })
+  const noRate = held({ valueBase: null })
+
+  it.each<[string, AccountValue[], AvailabilityAssessment[], string, number | null]>([
+    ['a bank account counts without an answer, a broker one does not', [card, broker], [], '2031-06', 1000],
+    ['a broker account counts once its money is said to be available', [broker], [said(broker, '2031-03')], '2031-06', 5000],
+    ['a bank account said to be locked does not count', [card], [said(card, '2031-03', { available: false })], '2031-06', 0],
+    ['the cushion counts, what is promised does not', [card], [promised], '2031-06', 850],
+    ['promises above the balance leave nothing, not a debt', [held({ value: 120 })], [promised], '2031-06', 0],
+    ['promises are converted with their account', [eur], [said(eur, '2031-03', { goals: 10 })], '2031-06', 180],
+    ['an overdrawn bank account is taken off', [card, held({ name: 'Overdraft', value: -300 })], [], '2031-06', 700],
+    ['never below nothing', [held({ value: 100 }), held({ name: 'Overdraft', value: -300 })], [], '2031-06', 0],
+    ['an overdrawn bank account without a rate is unknown', [card, held({ name: 'Overdraft', value: -300, valueBase: null })], [], '2031-06', null],
+    ['a broker debt is not the fund\'s', [held({ name: 'Broker', class: 'broker', value: -300 })], [], '2031-06', 0],
+    ['a counted account without a rate is unknown', [noRate], [], '2031-06', null],
+    ['a locked account without a rate does not matter', [noRate], [said(card, '2031-03', { available: false })], '2031-06', 0],
+    ['months before the first answer take its "not available"', [card], [said(card, '2031-06', { available: false })], '2031-04', 0],
+    ['and not its amounts', [card], [said(card, '2031-06', { commitments: 400 })], '2031-04', 1000],
+    ['the same answer given again keeps the amounts of the months between', [card], [promised, { ...promised, month: '2031-09' }], '2031-06', 850],
+    ['an answer in another currency is idle, an older one does not come back', [card], [promised, said(card, '2031-05', { currency: 'EUR', available: false })], '2031-06', 1000],
+  ])('%s', (_name, accounts, answers, month, expected) => {
+    expect(moneyAtHand(accounts, answers, month)?.amount ?? null).toBe(expected)
+  })
+  it('says how much is set aside for goals, on the accounts that count', () => {
+    expect(moneyAtHand([card, eur], [promised], '2031-06')).toEqual({ amount: 1050, goals: 100 })
+    expect(moneyAtHand([held({ value: 60 })], [promised], '2031-06')).toEqual({ amount: 0, goals: 10 })
+    // a debt the money at hand does not cover takes from the goals' money
+    expect(moneyAtHand([held({ value: 100 }), held({ name: 'Overdraft', value: -30 })], [said(card, '2031-03', { goals: 100 })], '2031-06')).toEqual({ amount: 0, goals: 70 })
+  })
+  it('tells whether an account counts', () => {
+    expect(countsAtHand(broker, [])).toBe(false)
+    expect(countsAtHand(card, [])).toBe(true)
+    expect(countsAtHand(broker, [said(broker, '2031-03')])).toBe(true)
+  })
+  it('asks again after six months, only about what the family told', () => {
+    const locked = said(card, '2031-03', { available: false })
+    expect(dueForAnswer(card, [locked], '2031-08')).toBe(false)
+    expect(dueForAnswer(card, [locked], '2031-09')).toBe(true)
+    expect(dueForAnswer(card, [promised], '2031-10')).toBe(true)
+    expect(dueForAnswer(broker, [said(broker, '2031-03')], '2031-10')).toBe(true)
+    // nothing was set aside on an available bank account: there is nothing to reconsider
+    expect(dueForAnswer(card, [said(card, '2031-03')], '2031-10')).toBe(false)
+    expect(dueForAnswer(card, [], '2031-10')).toBe(false)
+    // the same answer could not be saved: more is set aside than there is
+    expect(dueForAnswer(held({ value: 120 }), [promised], '2031-10')).toBe(false)
+    expect(dueForAnswer(held({ value: -5 }), [locked], '2031-10')).toBe(false)
+  })
+})

@@ -1,4 +1,5 @@
 import { emergencyMonths, fundExpense } from './cashflow'
+import { shiftMonth } from './dates'
 import { round2 } from './fx'
 import { CUSHION_GOAL_MONTHS } from './health'
 import type { AccountValue, SavingsSummary } from './types'
@@ -14,6 +15,63 @@ export function validAssessment(a: AvailabilityAssessment): boolean {
   return Number.isFinite(a.balance) && a.balance >= 0 && amounts.every(x => Number.isFinite(x) && x >= 0)
     && amounts.reduce((sum, x) => sum + x, 0) <= a.balance + 1e-8
     && (a.available || amounts.every(x => x === 0))
+}
+
+type AccountRef = Pick<AccountValue, 'name' | 'member' | 'currency'>
+
+/**
+ * What the family says about an account in a month. "Available or not" is the newest answer's, whatever its month, so
+ * changing it moves the whole history and makes no jump inside it; the amounts are those told by that month. Null — no
+ * answer, or the newest is about another currency.
+ */
+export function answerFor(account: AccountRef, answers: readonly AvailabilityAssessment[], month: string): AvailabilityAssessment | null {
+  const own = answers.filter(a => a.name === account.name && a.member === account.member).toSorted((a, b) => a.month.localeCompare(b.month))
+  const newest = own.at(-1)
+  if (!newest || newest.currency !== account.currency) return null
+  const told = own.findLast(a => a.month <= month)
+  const { reserve, goals, commitments } = newest.available && told?.currency === account.currency ? told : { reserve: 0, goals: 0, commitments: 0 }
+  return { ...newest, reserve, goals, commitments }
+}
+
+/** Whether the account's money can be taken at once: as the family said, else a bank account's can and no other's */
+export const countsAtHand = (account: AccountRef & Pick<AccountValue, 'class'>, answers: readonly AvailabilityAssessment[]): boolean =>
+  answerFor(account, answers, '')?.available ?? account.class === 'bank'
+
+/**
+ * The money on the accounts that can be taken at once and is not promised to goals or payments, in the snapshot's
+ * currency: the emergency fund everywhere. An overdrawn bank account is taken off. `goals` is what is set aside for goals
+ * on the same accounts. Null — an account that counts has no rate.
+ */
+export function moneyAtHand(accounts: readonly AccountValue[], answers: readonly AvailabilityAssessment[], month: string): { amount: number; goals: number } | null {
+  let amount = 0, goals = 0
+  for (const account of accounts) {
+    const { value, valueBase } = account
+    if (value < 0 ? account.class !== 'bank' : !countsAtHand(account, answers)) continue
+    if (valueBase === null) return null
+    if (value <= 0) { amount += valueBase; continue }
+    const answer = answerFor(account, answers, month)
+    const forGoals = Math.min(answer?.goals ?? 0, Math.max(0, value - (answer?.commitments ?? 0)))
+    const free = Math.max(0, value - (answer?.goals ?? 0) - (answer?.commitments ?? 0))
+    amount += valueBase * free / value
+    goals += valueBase * forGoals / value
+  }
+  return { amount: round2(Math.max(0, amount)), goals: round2(Math.max(0, goals + Math.min(0, amount))) }
+}
+
+/** An answer is asked about again after this many months: a family changes its mind */
+const ASK_AGAIN_MONTHS = 6
+
+const setAsideOf = (a: AvailabilityAssessment): number => a.reserve + a.goals + a.commitments
+
+/** The month from which an answer is asked about again; null — a bank account available with nothing set aside, as it would count without the answer */
+export const askAgainFrom = (account: Pick<AccountValue, 'class'>, answer: AvailabilityAssessment): string | null =>
+  account.class === 'bank' && answer.available && setAsideOf(answer) === 0 ? null : shiftMonth(answer.month, ASK_AGAIN_MONTHS)
+
+/** The account's answer is old enough to ask again, and can be repeated as it is */
+export function dueForAnswer(account: AccountValue, answers: readonly AvailabilityAssessment[], month: string): boolean {
+  const answer = answerFor(account, answers, month)
+  const from = answer && askAgainFrom(account, answer)
+  return !!answer && !!from && from <= month && validAssessment({ ...answer, balance: account.value })
 }
 
 /** A bank account is money at hand until told otherwise: with no answer yet, or a last one that set nothing aside, it needs no monthly confirmation */
