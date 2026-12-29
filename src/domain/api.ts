@@ -148,14 +148,20 @@ export interface AccountUpdateRequest {
   values: { name: string; member: string; currency: string; class: string }
 }
 
+/** POST /api/accounts/create — a new account, at zero in the last closed month. */
+export interface AccountCreateRequest {
+  account: { name: string; member: string; currency: string; class: string }
+}
+
 /** POST /api/accounts/month — edit an existing month's balance and flows together. */
 export interface AccountMonthRequest {
   account: AccountIdentity
   month: string
   balance: number | null
-  active: number
-  passive: number
-  expense: number
+  /** null — not known: a month without a flow row gets none */
+  active: number | null
+  passive: number | null
+  expense: number | null
   /** A broker or crypto account's deposits (account_transfers): absent — left alone; null — not known; a number, zero too — written */
   deposited?: number | null
   /** The month as the form opened it (null — no balance or no flow row); stored values that differ → 409 row_changed */

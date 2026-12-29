@@ -7,6 +7,7 @@ describe('routeRight', () => {
     ['POST', '/api/accounts/update', 'edit'],
     ['POST', '/api/accounts/delete', 'edit'],
     ['POST', '/api/accounts/month', 'edit'],
+    ['POST', '/api/accounts/create', 'edit'],
     ['POST', '/api/real-estate/update', 'edit'],
     ['POST', '/api/real-estate/delete', 'edit'],
     ['PUT', '/api/loans/1', 'edit'],

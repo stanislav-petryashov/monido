@@ -470,6 +470,13 @@ describe('every module counts; income and expenses only while tracked', () => {
     expect(s.trackFlows).toBe(true)
   })
 
+  it('an account with a zero flow row completes its month; one without a row leaves the month incomplete', () => {
+    const assets = [bank('2031-04-30', 'A', 100), bank('2031-04-30', 'Jar', 0)]
+    const known = (cashflow: CashflowInput[]) => build(rows({ assets, cashflow })).analysisMonths?.map(m => m.cashflow)
+    expect(known([flow('2031-04-01', 'A', 10, 5)])).toEqual([false])
+    expect(known([flow('2031-04-01', 'A', 10, 5), flow('2031-04-01', 'Jar', 0, 0)])).toEqual([true])
+  })
+
   it('not tracked: no flow figures, their health metrics have no data, no flow warnings; the rest stays', () => {
     const s = build(rows({ ...data, trackFlows: false }))
     expect(s.trackFlows).toBe(false)

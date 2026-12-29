@@ -266,6 +266,28 @@ describe('Accounts screen', () => {
     expect(screen.queryByText('Return per year')).toBeNull()
   })
 
+  it('a month without income and expenses opens with empty fields and sends a typed zero as 0', async () => {
+    const fetchMock = stubApi({
+      assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Harbor', value: 100, currency: 'USD', member: 'Robin' }, { rowid: 2, date: '2031-04-30', class: 'bank', name: 'Harbor', value: 90, currency: 'USD', member: 'Robin' }],
+      monthly_cashflow: [{ rowid: 1, date: '2031-04-01', bank: 'Harbor', member: 'Robin', active_income: 5, passive_income: 0, expense: 3, currency: 'USD' }],
+      currencies: [{ rowid: 1, code: 'USD' }], members: [{ rowid: 1, name: 'Robin' }],
+    })
+    const last = () => sent(fetchMock, 'POST').filter(r => r.url === '/api/accounts/month').at(-1)?.body
+    renderPage(<DataPage screen={AccountsView} />)
+    fireEvent.click(await correctButton('May 2031'))
+    expect(screen.getByLabelText('Expense')).toHaveValue('')
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(last()).toMatchObject({ active: null, passive: null, expense: null }))
+    fireEvent.click(await correctButton('May 2031'))
+    fireEvent.change(screen.getByLabelText('Expense'), { target: { value: '0' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(last()).toMatchObject({ active: null, passive: null, expense: 0 }))
+    fireEvent.click(await correctButton('April 2031'))
+    fireEvent.change(screen.getByLabelText('Expense'), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(last()).toMatchObject({ active: 5, passive: 0, expense: 0 }))
+  })
+
   it('a stored three-decimal balance saves unchanged from the month form', async () => {
     const fetchMock = stubApi({
       assets: [{ rowid: 1, date: '2031-05-31', class: 'bank', name: 'Brisaluna Bank', value: 1234.125, currency: 'EUR', member: 'Robin' }],
@@ -395,7 +417,7 @@ describe('Accounts screen and the closed months', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Name' }), { target: { value: 'Savings' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toHaveLength(1))
-    expect(calls[0]).toMatchObject({ url: '/api/admin/assets', method: 'POST', body: { date: '2031-05-31', name: 'Savings', value: 0 } })
+    expect(calls[0]).toMatchObject({ url: '/api/accounts/create', method: 'POST', body: { account: { name: 'Savings', member: 'Robin', currency: 'RUB', class: 'bank' } } })
   })
 
   it('no closed month: a link to Close month in place of the form', async () => {
@@ -549,7 +571,7 @@ describe('Data screens and the query cache', () => {
     const assets: Record<string, unknown>[] = [account]
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input)
-      if (init?.method === 'POST') { assets.push({ rowid: 2, ...JSON.parse(String(init.body)) }); return jsonResponse({ ok: true }) }
+      if (init?.method === 'POST') { assets.push({ rowid: 2, date: '2031-05-31', value: 0, ...JSON.parse(String(init.body)).account }); return jsonResponse({ ok: true }) }
       if (url === '/api/month-close') return jsonResponse({ lastClosed: { month: '2031-05', reopenable: false } })
       if (url === '/api/spending') return jsonResponse(NO_SPENDING)
       if (url === '/api/admin/assets') return jsonResponse({ rows: assets, columns: [] })
@@ -578,7 +600,7 @@ describe('Accounts screen after a failed atomic write', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('boom')
     expect(screen.getByLabelText('Balance')).toHaveValue('222')
     expect(screen.getByLabelText('Active income')).toHaveValue('50')
-    expect(sent(fetchMock, WRITES)).toEqual([{ method: 'POST', url: '/api/accounts/month', body: { account: { name: 'Bank', member: 'Robin' }, month: '2031-05', balance: 222, active: 50, passive: 0, expense: 0,
+    expect(sent(fetchMock, WRITES)).toEqual([{ method: 'POST', url: '/api/accounts/month', body: { account: { name: 'Bank', member: 'Robin' }, month: '2031-05', balance: 222, active: 50, passive: null, expense: null,
       // the month as the form opened it: a balance, no flow row
       expected: { balance: 100, active: null, passive: null, expense: null } } }])
   })
