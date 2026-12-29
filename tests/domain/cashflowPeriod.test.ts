@@ -110,6 +110,20 @@ describe('categoryUsual', () => {
     expect(row).toMatchObject({ value: 0, perMonth: 0, usual: 50, delta: -50 })
   })
 
+  it('a fully split month without the category is a 0 in its usual; a partly split one says nothing', () => {
+    const split = { unallocatedBase: 0 }
+    const now = month('2030-07', [cat(1, 40), cat(9, 10)])
+    const travel = (prior: CategorisedMonth[]) => categoryUsual([...prior, now], ['2030-07']).rows.find(r => r.id === 9)!
+    expect(travel([month('2030-05', [cat(1, 40), cat(9, 86000)], split), month('2030-06', [cat(1, 40)], split)])).toMatchObject({ usual: 43000, usualCount: 2 })
+    expect(travel([month('2030-05', [cat(9, 86000)], split), month('2030-06', [cat(1, 40)])])).toMatchObject({ usual: 86000, usualCount: 1 })
+    expect(travel([month('2030-05', [cat(9, 300)], split), month('2030-06', [cat(9, null)], split)])).toMatchObject({ usual: 300, usualCount: 1 })
+    // one trip in six months stays not usual, whether the others are fully split or not
+    for (const over of [split, {}]) {
+      const five = ['01', '02', '03', '04', '05'].map(m => month(`2030-${m}`, [cat(1, 40)], over))
+      expect(travel([...five, month('2030-06', [cat(9, 86000)], over)])).toMatchObject({ usual: null, delta: null })
+    }
+  })
+
   it('unknown is not zero: a line or a total without a rate leaves the sum, the remainder or the total unknown', () => {
     const source = [month('2030-01', [cat(1, 40)]), month('2030-02', [cat(1, null), cat(2, 30)], { totalBase: null, unallocatedBase: null })]
     const p = categoryUsual(source, ['2030-02'])
