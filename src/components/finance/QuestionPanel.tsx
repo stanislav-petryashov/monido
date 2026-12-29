@@ -14,9 +14,10 @@ export function QuestionPanel({ question, answer, children, id }: { question?: s
 }
 
 /** The answer alone, for a Disclosure row: the row is its frame and already says the question. */
-export function QuestionAnswer({ answer, children, id }: { answer?: ReactNode; children?: ReactNode; id?: string }) {
+export function QuestionAnswer({ lead, answer, children, id }: { /** The choice the answer depends on, above it */ lead?: ReactNode; answer?: ReactNode; children?: ReactNode; id?: string }) {
   const { hidden } = usePrivacy()
   const body = hidden ? <p>{PRIVACY_MASK}</p> : <>
+    {lead}
     {answer && <p className="financial-question__answer">{answer}</p>}
     {children}
   </>
