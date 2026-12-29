@@ -83,6 +83,8 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'modules.cashflow.spending.defaults.cashback',
   ],
   'fr-FR': [
+    'data.journal.viaClaude',
+    'data.journal.viaTelegram',
     'data.common.actions',
     'app.title',
     'common.notifications',

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-29
+
 ### Changed
 
 - The emergency fund is one figure everywhere: the money that can be taken at once and is not promised to goals or payments, less what bank accounts are overdrawn by. "Financial health", "Available money", the forecast and Claude used to count it differently. Yours may become smaller or larger than before, and past "emergency fund above 3 or 6 months" events may move once.
@@ -27,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A one-off expense no longer passes for a usual one so easily: a month split in full without the category counts as 0.
 - "Debt paid" counts the principal of every loan when several are paid in one line.
 - A new property starts in the family currency.
+- Spanish, French, Brazilian Portuguese and Chinese: wrong or unclear phrases, and terms that differed from page to page.
 
 ## [2.3.0] - 2026-12-28
 
@@ -707,7 +710,8 @@ Initial public release.
 - Loans: the term is at most 35 years (420 months), and a payment day must be 1 to 31. A loan stored with a longer term or another day keeps it and stays editable as long as that field is left as it is. An early payment dated after the loan is repaid, or one that would leave an already entered early payment nothing to reduce, is refused.
 - The database copy (`GET /api/backup`) is for members who manage users and settings only; others get 403 `no_right_manage` and no longer see the button.
 
-[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/stanislav-petryashov/monido/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/stanislav-petryashov/monido/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/stanislav-petryashov/monido/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/stanislav-petryashov/monido/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/stanislav-petryashov/monido/compare/v2.0.0...v2.1.0
