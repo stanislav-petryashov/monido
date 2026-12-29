@@ -24,7 +24,7 @@ import { errorJson, failureJson, guard, InputError, isApiPath, json, noteRequest
 import { errorType, logEvent } from './log'
 import { routeRight } from './rights'
 import { createUser, deleteUser, issueInvite, readUsers, updateUser, type UserRow, type UserRules } from './users'
-import { updateAccount, deleteAccount, updateAccountMonth } from './accountOperations'
+import { updateAccount, createAccount, deleteAccount, updateAccountMonth } from './accountOperations'
 import { closeMonth, getMonthCloseState, reopenMonth, saveDraft } from './monthClose'
 import { closeCatchUp, getCatchUpState } from './catchUp'
 import { getStatementContext } from './statementLinks'
@@ -338,6 +338,8 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   app.all('/api/accounts/delete', notAllowed)
   app.post('/api/accounts/month', c => guard(c.req, { tag: 'accounts', conflict: 'data_conflict' }, async () => updateAccountMonth(db, c.get('actor'), await readJson(c.req.raw))))
   app.all('/api/accounts/month', notAllowed)
+  app.post('/api/accounts/create', c => guard(c.req, { tag: 'accounts', conflict: 'data_conflict' }, async () => createAccount(db, c.get('actor'), await readJson(c.req.raw))))
+  app.all('/api/accounts/create', notAllowed)
 
   const monthClose = (c: Ctx, run: () => Promise<unknown>) => guard(c.req, { tag: 'month-close', conflict: 'month_conflict' }, run)
   app.get('/api/month-close', c => monthClose(c, () => getMonthCloseState(db, new Date())))

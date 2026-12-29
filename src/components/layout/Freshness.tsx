@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { TFunction } from 'i18next'
 import { Trans, useTranslation } from 'react-i18next'
 import type { FinanceSnapshot } from '../../domain/types'
-import { capitalize, fmtMonth, fmtMonthName, fmtMonthRange, fmtNum } from '../../lib/formatters'
+import { capitalize, fmtMonth, fmtMonthName, fmtMonthRange, fmtNum, fmtDayNumeric } from '../../lib/formatters'
 import { dataMonth } from '../../lib/snapshotSelectors'
 import { useAsOf, useSnapshot } from '../../lib/useFinanceData'
 import { Link } from '../ui/Link'
@@ -21,11 +21,11 @@ function monthLine(asOf: FinanceSnapshot['asOf'], t: TFunction): ReactNode {
     components={{ close: <Link to="/close" className="link-quiet" /> }} />
 }
 
-/** The rate of the shown currency to the dollar, while a second currency takes part in the figures; null in dollars, before the snapshot and for a currency without a rate. */
+/** The rate of the shown currency to the dollar that net worth is counted at, with its day, while a second currency takes part in the figures; null in dollars, before the snapshot and for a currency without a rate. */
 function useFxText(): string | null {
   const { t } = useTranslation()
-  const { data } = useSnapshot(s => s.severalCurrencies && s.rates ? { rate: s.rates.perUsd, code: s.baseCurrency } : null)
-  return data ? t('nav.rate', { rate: fmtNum(data.rate, 2), code: data.code }) : null
+  const { data } = useSnapshot(s => s.severalCurrencies && s.capitalRate ? { ...s.capitalRate, code: s.baseCurrency } : null)
+  return data ? t('nav.rate', { rate: fmtNum(data.perUsd, data.perUsd < 1 ? 2 - Math.floor(Math.log10(data.perUsd)) : 2), code: data.code, date: fmtDayNumeric(data.date) }) : null
 }
 
 /**

@@ -3,6 +3,7 @@ import {
   ANNUAL_RETURN, allocateGoals as allocate, computeCagr, computeCoastFire, fireValues, firstShare, goalsInBase, isFireGoal, planPreview, savingToMeet as meet, shareSteps, unknownSavingsPlan,
   expectedReturn, fireReturnRange, monthsUntil, realReturn, requiredCagr, todaysMoneyFactor, savingsTakenAhead,
 } from '../../src/domain/goals'
+import { fireSummary } from '../../src/domain/snapshot'
 import type { GoalRow, HistoryPoint, Rates } from '../../src/domain/types'
 
 const RATES: Rates = { RUB: 75, EUR: 75 / 90 }
@@ -194,7 +195,7 @@ describe('allocateGoals: independence with its return (the demo, 12.11.2026)', (
     expect(plan.allocations.map(a => [a.goal.id, a.status, a.projectedDate])).toEqual([
       ['vacation', 'on_track', '2027-05'], ['emergency', 'at_risk', '2028-05'], ['fire', 'at_risk', '2046-05'],
     ])
-    expect(plan.totalRequiredBase).toBeCloseTo(13939.25, 2)
+    expect(plan.totalRequiredBase).toBeCloseTo(7721.58, 2)
     expect(by(plan, 'vacation').allocBase).toBeCloseTo(933.33, 2)
     expect(by(plan, 'emergency').allocBase).toBeCloseTo(1207.43, 2)
   })
@@ -368,6 +369,11 @@ describe('computeCagr', () => {
     ]
     expect(computeCagr(hist, new Set())).toBeCloseTo(0.12, 4)
   })
+  it('needs twelve months between the points: a jump of a few months is no yearly growth', () => {
+    const at = (date: string, netWorth: number): HistoryPoint => ({ date, assets: 0, liabilities: 0, netWorth })
+    expect(computeCagr([at('2030-01-31', 100), at('2030-12-31', 200)], new Set())).toBeNull()
+    expect(computeCagr([at('2030-01-31', 100), at('2031-01-31', 200)], new Set())).toBeCloseTo(1, 10)
+  })
   it('returns null for insufficient history', () => expect(computeCagr([], new Set())).toBeNull())
   it('returns null when the capital is negative at either end (no real growth rate)', () => {
     const point = (date: string, netWorth: number): HistoryPoint => ({ date, assets: 0, liabilities: 0, netWorth })
@@ -503,5 +509,57 @@ describe('isFireGoal', () => {
     ['fireplace', 'Fireplace repair'], ['x', 'bonfire'], ['x', 'Firefox licence'], ['fire2026', 'x'], ['x', '2fire'],
   ])('does not match %s / %s', (id, name) => {
     expect(isFireGoal({ id, name })).toBe(false)
+  })
+})
+
+describe('allocateGoals: the independence goal needs what its growth leaves', () => {
+  const now = new Date('2026-12-29T00:00:00Z')
+  const goal = (o: Partial<GoalRow>): GoalRow => ({ id: 'K', name: 'Kids', target: 2000000, current: 0, currency: 'USD', target_date: '2041-12-31', emoji: '', ...o })
+  const fire = goal({ id: 'FIRE', name: 'FIRE', target: 4500000, current: 1779000, target_date: '2036-12-31' })
+  const plan = (goals: GoalRow[], saving: number, rate = 0.08) => allocateGoals(goals, saving, now, {}, 'USD', undefined, rate)
+  const of = (p: ReturnType<typeof plan>, id: string) => p.allocations.find(a => a.goal.id === id)!
+
+  it('its need is the annuity on top of what it holds, and that need makes the deadline', () => {
+    const i = 0.08 / 12, g = (1 + i) ** 120, need = (4500000 - 1779000 * g) * i / (g - 1)
+    expect(need).toBeCloseTo(3013.24, 2)
+    expect(of(plan([fire], 0), 'FIRE').requiredMonthlyBase).toBeCloseTo(need, 6)
+    expect(of(plan([fire], need), 'FIRE')).toMatchObject({ status: 'on_track', projectedDate: '2036-12' })
+    const both = plan([fire, goal({})], 14125)
+    expect(both.totalRequiredBase).toBeCloseTo(14124.35, 2)
+    expect(both.allocations.map(a => [a.status, a.projectedDate])).toEqual([['on_track', '2036-12'], ['on_track', '2041-12']])
+  })
+
+  it('money above every need still brings independence forward, up to its even share', () => {
+    expect([20000, 30000, 45000, 90000].map(s => of(plan([fire, goal({})], s), 'FIRE').projectedDate)).toEqual(['2034-11', '2032-10', '2032-04', '2032-04'])
+    expect(of(plan([fire, goal({})], 30000), 'K').projectedDate).toBe('2041-12')
+    expect(of(plan([fire], 90000), 'FIRE').allocBase).toBeCloseTo(2721000 / 120, 6)
+  })
+
+  it('to spare is what no goal takes, not what independence takes beyond its need', () => {
+    const at = (s: number) => { const p = plan([fire, goal({})], s); return s - p.allocations.reduce((n, a) => n + a.allocBase, 0) - p.surplusBase! }
+    expect(at(40000)).toBeCloseTo(0, 6)
+    expect(plan([fire, goal({})], 40000).surplusBase).toBeCloseTo(6214, -1)
+    expect(plan([fire, goal({})], 20000).surplusBase).toBeCloseTo(0, 6)
+  })
+
+  it('a nearer goal short of its share is funded first, as before', () => {
+    const p = plan([fire, goal({ target_date: '2030-12-31' })], 20000)
+    expect(of(p, 'K').allocBase).toBe(20000)
+    expect(of(p, 'FIRE').allocBase).toBe(0)
+  })
+
+  it('no growth, growth alone, a past deadline and an absurd term give a plain number', () => {
+    expect(of(plan([fire], 0, 0), 'FIRE').requiredMonthlyBase).toBeCloseTo(2721000 / 120, 6)
+    expect(of(plan([fire], 0, 1e-18), 'FIRE').requiredMonthlyBase).toBeCloseTo(2721000 / 120, 6)
+    expect(of(plan([{ ...fire, current: 4000000 }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
+    expect(of(plan([{ ...fire, target_date: '2026-01-31' }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
+    expect(of(plan([{ ...fire, current: 1000, target_date: '9900-12-31' }], 10, 0.3), 'FIRE').requiredMonthlyBase).toBe(0)
+  })
+
+  it('a lower return delays it: the plan stays the one made at the expected return', () => {
+    const s = fireSummary([fire, goal({})], {}, 'USD', 14125, now, [], new Set(), 0.08)!
+    expect(s.forecastMonth).toBe('2036-12')
+    expect(s.strategies.low! > s.forecastMonth!).toBe(true)
+    expect(s.strategies.high! < s.forecastMonth!).toBe(true)
   })
 })

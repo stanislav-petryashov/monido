@@ -184,12 +184,31 @@ describe('atomic account operations', () => {
     expect((await post('/api/accounts/month', month)).status).toBe(500)
     expect(snapshot()).toEqual(before)
   })
-  it('fills missing flow halves only for nonzero input in an existing month', async () => {
+  it('a typed zero writes a zero flow row, empty flows write none and leave a stored row alone', async () => {
     const { post, rows } = setup()
-    expect((await post('/api/accounts/month', { ...month, month: '2024-02', active: 0, passive: 0, expense: 0 })).status).toBe(200)
+    const feb = { ...month, month: '2024-02' }
+    expect((await post('/api/accounts/month', { ...feb, active: null, passive: null, expense: null })).status).toBe(200)
     expect(rows('monthly_cashflow')).toHaveLength(1)
-    expect((await post('/api/accounts/month', { ...month, month: '2024-02' })).status).toBe(200)
-    expect(rows('monthly_cashflow')).toHaveLength(2)
+    expect((await post('/api/accounts/month', { ...feb, active: 0, passive: 0, expense: 0 })).status).toBe(200)
+    expect(rows('monthly_cashflow').at(-1)).toMatchObject({ date: '2024-02-01', active_income: 0, passive_income: 0, expense: 0 })
+    expect((await post('/api/accounts/month', { ...month, active: null, passive: null, expense: null })).status).toBe(200)
+    expect(rows('monthly_cashflow')[0]).toMatchObject({ active_income: 20, passive_income: 10, expense: 5 })
+  })
+  it('one flow typed over a stored row: the ones sent as not known keep what is stored', async () => {
+    const { post, rows } = setup()
+    expect((await post('/api/accounts/month', { ...month, active: 70, passive: null, expense: null })).status).toBe(200)
+    expect(rows('monthly_cashflow')[0]).toMatchObject({ active_income: 70, passive_income: 10, expense: 5 })
+  })
+  it('a flow field left out of the request is refused, not read as 0', async () => {
+    const { post, snapshot } = setup()
+    const before = snapshot()
+    expect((await post('/api/accounts/month', { ...month, active: undefined, passive: 0, expense: 0 })).status).toBe(400)
+    expect(snapshot()).toEqual(before)
+  })
+  it('one flow typed, the others empty: the empty ones are 0', async () => {
+    const { post, rows } = setup()
+    expect((await post('/api/accounts/month', { ...month, month: '2024-02', active: null, passive: null, expense: 7 })).status).toBe(200)
+    expect(rows('monthly_cashflow').at(-1)).toMatchObject({ date: '2024-02-01', active_income: 0, passive_income: 0, expense: 7 })
   })
   it('fills a missing balance half for any typed balance, zero included, in an existing flow month', async () => {
     const { db, post, rows } = setup()
@@ -239,6 +258,54 @@ describe('atomic account operations', () => {
     expect(rows('monthly_cashflow')).toEqual(flows)
   })
 
+  describe('a new account', () => {
+    const jar = { account: { name: 'Jar', member: 'Robin', currency: 'USD', class: 'bank' } }
+    const closed = (months: string[]) => {
+      const s = setup()
+      s.db.sqlite.exec("INSERT OR IGNORE INTO members (name) VALUES ('Robin'); INSERT OR IGNORE INTO currencies (code) VALUES ('USD')")
+      for (const m of months) s.db.sqlite.prepare("INSERT INTO closed_months (month, closed_at, closed_by) VALUES (?, '2024-04-02T00:00:00.000Z', 'Robin')").run(m)
+      return s
+    }
+    it('gets its zero balance and zero flows together in the last closed month', async () => {
+      const { post, rows } = closed(['2024-02', '2024-03'])
+      const res = await post('/api/accounts/create', jar)
+      expect(res.status).toBe(200)
+      expect(await res.json()).toEqual({ saved: true })
+      expect(rows('assets').at(-1)).toMatchObject({ name: 'Jar', date: '2024-03-31', value: 0, class: 'bank', currency: 'USD', member: 'Robin' })
+      expect(rows('monthly_cashflow').at(-1)).toMatchObject({ bank: 'Jar', date: '2024-03-01', active_income: 0, passive_income: 0, expense: 0 })
+      expect(rows('change_log').map(r => r.table_name)).toEqual(['assets', 'monthly_cashflow'])
+      const again = await post('/api/accounts/create', jar)
+      expect(again.status).toBe(409)
+      expect(await again.json()).toMatchObject({ error: { code: 'account_exists' } })
+    })
+    it('gets no flow row in a month known only by balances, nor while income and expenses are not tracked', async () => {
+      const balancesOnly = closed(['2024-02'])
+      expect((await balancesOnly.post('/api/accounts/create', jar)).status).toBe(200)
+      expect(balancesOnly.rows('assets').at(-1)).toMatchObject({ name: 'Jar', date: '2024-02-29' })
+      expect(balancesOnly.rows('monthly_cashflow')).toHaveLength(1)
+      const untracked = closed(['2024-03'])
+      untracked.db.sqlite.exec("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('track_flows', '0')")
+      expect((await untracked.post('/api/accounts/create', jar)).status).toBe(200)
+      expect(untracked.rows('monthly_cashflow')).toHaveLength(1)
+    })
+    it.each([
+      [{ class: 'invalid' }, 'invalid_value'], [{ currency: 'XXX' }, 'unknown_currency'], [{ currency: undefined }, 'unknown_currency'],
+    ])('is refused with %j', async (wrong, code) => {
+      const { post, snapshot } = closed(['2024-03'])
+      const before = snapshot()
+      const res = await post('/api/accounts/create', { account: { ...jar.account, ...wrong } })
+      expect(res.status).toBe(400)
+      expect(await res.json()).toMatchObject({ error: { code } })
+      expect(snapshot()).toEqual(before)
+    })
+    it('is refused while no month is closed', async () => {
+      const { post, snapshot } = closed([])
+      const before = snapshot()
+      expect((await post('/api/accounts/create', jar)).status).toBe(409)
+      expect(snapshot()).toEqual(before)
+    })
+  })
+
   it.each([
     ['/api/accounts/update', { from: { ...from, member: null }, values }, 'from'],
     ['/api/accounts/update', { from, values: { ...values, currency: '' } }, 'currency'],
@@ -261,7 +328,7 @@ describe('atomic account operations', () => {
     const auth = authFor(config)
     const app = createApp({ db, config, auth, ratesOnline: false })
     const before = snapshot()
-    for (const [operation, body] of [['update', { from, values }], ['delete', from], ['month', month]] as const) {
+    for (const [operation, body] of [['update', { from, values }], ['delete', from], ['month', month], ['create', { account: { ...values } }]] as const) {
       const res = await app.request(`/api/accounts/${operation}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: await userCookie(auth, 1) }, body: JSON.stringify(body) })
       expect(res.status).toBe(403)
       expect(await res.json()).toEqual({ error: { code: 'no_right_edit' } })

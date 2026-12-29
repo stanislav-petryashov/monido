@@ -12,6 +12,8 @@ interface GoalListProps {
   saving: number | null
   /** What the goals need a month to make their deadlines */
   need: number
+  /** What of the saving no goal takes (0 or below: nothing) */
+  spare: number
   /** Which months the saving is of, as words ("the average of July–September 2026") */
   basis: string
   selected: string | null
@@ -27,7 +29,7 @@ interface GoalListProps {
  * The goals list: the saving a month against what the goals need (a bullet), what the goals not on time lack and which they
  * are, then a row per goal in the plan's order — the name, the share saved with a violet progress fill, on time or not (several goals only). While the saving is unknown the head names only the need, and every status says there is no data.
  */
-export function GoalList({ lines, saving, need, basis, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
+export function GoalList({ lines, saving, need, spare, basis, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
   const { t } = useTranslation()
   const late = lines.filter(l => l.alloc && missesDeadline(l.alloc))
   // only the goals that miss their deadlines lack money: one on time may wait its turn in the queue
@@ -54,7 +56,7 @@ export function GoalList({ lines, saving, need, basis, selected, onSelect, fmt, 
               </div>
               <div className="gl-total__ends">
                 <span>{t('goalsPage.list.need', { amount: fmt(need) })}</span>
-                {late.length === 0 && saving >= need && <span className="gl-ok">{t('goalsPage.list.enough', { amount: fmt(saving - need) })}</span>}
+                {late.length === 0 && Math.round(spare) > 0 && <span className="gl-ok">{t('goalsPage.list.enough', { amount: fmt(spare) })}</span>}
               </div>
               {!single && Math.round(lack) > 0 && <div className="gl-total__ends"><span className="gl-late">{t('goalsPage.list.lack', { amount: fmt(lack), names: late.map(l => l.name).join(', ') })}</span></div>}
             </>

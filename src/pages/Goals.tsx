@@ -79,6 +79,7 @@ export function Goals() {
   const actualSaving = snapshot?.goals.plan.monthlySavingsBase ?? null
   const saving = whatIfPlan ? whatIfPlan.monthlySavingsBase : actualSaving
   const need = whatIfPlan?.totalRequiredBase ?? snapshot?.goals.plan.totalRequiredBase ?? 0
+  const spare = (whatIfPlan ?? snapshot?.goals.plan)?.surplusBase ?? 0
   // the smallest saving that makes a late goal's deadline: up to fifty runs of the plan, for the chosen goal only
   const meet = useMemo(() => (snapshot && line && !line.isFire && line.alloc?.status === 'at_risk'
     ? savingToMeet(goalsInBase(snapshot.goals.items, snapshot.baseCurrency), line.id, saving, planToday(snapshot), {}, snapshot.baseCurrency, snapshot.expectedReturn)
@@ -124,7 +125,7 @@ export function Goals() {
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (
-          <GoalList lines={lines} saving={saving} need={need} basis={basis}
+          <GoalList lines={lines} saving={saving} need={need} spare={spare} basis={basis}
             selected={phone ? null : selectedId} onSelect={select} fmt={fmt} hypothetical={whatIfPlan !== null}
             whatIf={actualSaving !== null && <WhatIfSaving actual={actualSaving} value={whatIfText} onChange={setWhatIfText} fmt={fmt} />} />
         )}
@@ -146,7 +147,7 @@ export function Goals() {
             <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(localToday())} currency={snapshot.baseCurrency}
               known={saving !== null} fmt={fmt} compact={phone} />
             {line.isFire && <Forecasts data={data} snapshot={snapshot} fmt={fmt} />}
-            {lines.length > 1 && <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need}
+            {lines.length > 1 && <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need} spare={spare}
               month={month} fmt={fmt} compact={phone} />}
           </div>
         )}

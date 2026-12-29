@@ -10,7 +10,7 @@ import { useReferenceLists } from './shared'
 import { ApiError, apiSend } from '../../lib/api'
 import { useDiscardGuard } from '../../lib/useUnsavedChanges'
 import { useSingleFlight } from './useSingleFlight'
-import type { AccountMonthRequest, AccountUpdateRequest, Row } from '../../domain/api'
+import type { AccountCreateRequest, AccountMonthRequest, AccountUpdateRequest, Row } from '../../domain/api'
 import { accountKey, resolveAccountLink, listAccounts, tracksTransfers, type AccountRef } from '../../domain/accounts'
 import { accountStats } from '../../domain/accountStats'
 import { monthEnd, monthOf } from '../../domain/dates'
@@ -213,10 +213,9 @@ export function AccountsView() {
       toast.error(t('data.common.saveFailed'))
       return false
     }
-    const date = monthEnd(closedThrough)
     const acc: BankAccount = { bank: newAcc.name.trim(), member, currency, class: newAcc.class }
     const saved = await write(
-      () => apiSend('/api/admin/assets', 'POST', { date, class: acc.class, name: acc.bank, value: 0, currency: acc.currency, member: acc.member }),
+      () => apiSend('/api/accounts/create', 'POST', { account: { name: acc.bank, member: acc.member, currency: acc.currency, class: acc.class } } satisfies AccountCreateRequest),
       [t('data.accounts.added'), accTitle(acc)], t('data.common.saveFailed'),
     )
     if (!saved) return false
@@ -231,7 +230,9 @@ export function AccountsView() {
     if (!sel) return
     cancelAccount()
     setMonthAccount(sel)
-    const data = { ym: rec.ym, balance: rec.balanceRowid === null ? '' : amountText(rec.balance), active: amountText(rec.active_income), passive: amountText(rec.passive_income), expense: amountText(rec.expense), deposited: rec.deposited === null ? '' : amountText(rec.deposited), balanceRequired: rec.balanceRowid !== null }
+    // no flow row: the fields open empty (not known), and a typed 0 is a 0
+    const flowText = (v: number) => (rec.cfRowid === null ? '' : amountText(v))
+    const data = { ym: rec.ym, balance: rec.balanceRowid === null ? '' : amountText(rec.balance), active: flowText(rec.active_income), passive: flowText(rec.passive_income), expense: flowText(rec.expense), deposited: rec.deposited === null ? '' : amountText(rec.deposited), balanceRequired: rec.balanceRowid !== null }
     setMonthBaseline(data)
     monthExpected.current = expectedOf(rec, tracksTransfers(sel.class))
     setMForm(data)
@@ -250,12 +251,14 @@ export function AccountsView() {
       focusInvalid(monthFormRef.current)
       return
     }
+    // a field cleared over a figure is 0; in a month opened without a flow row an empty one stays unknown
+    const flowOf = (text: string) => parseAmount(text).value ?? (monthBaseline.expense === '' ? null : 0)
     const request: AccountMonthRequest = {
       account: { name: monthAccount.bank, member: monthAccount.member }, month: mForm.ym,
       balance: parseAmount(mForm.balance).value,
-      active: parseAmount(mForm.active).value ?? 0,
-      passive: parseAmount(mForm.passive).value ?? 0,
-      expense: parseAmount(mForm.expense).value ?? 0,
+      active: flowOf(mForm.active),
+      passive: flowOf(mForm.passive),
+      expense: flowOf(mForm.expense),
       // an empty field is "not known", not zero
       ...(tracksTransfers(monthAccount.class) ? { deposited: parseAmount(mForm.deposited).value } : {}),
       expected: monthExpected.current,

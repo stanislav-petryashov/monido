@@ -321,6 +321,14 @@ describe('base currency', () => {
     expect(build(rows(), 'XYZ', today).rates).toBeNull()
   })
 
+  it('capitalRate is the rate net worth is counted at: the last day of its month', () => {
+    const at: RateLookup = d => (d === '2031-04-30' ? { EUR: 0.915 } : { EUR: 0.94 })
+    const data = rows({ assets: [bank('2031-04-30', 'A', 100)] })
+    expect(build(data, 'EUR', at)).toMatchObject({ capitalRate: { date: '2031-04-30', perUsd: 0.915 }, rates: { perUsd: 0.94 } })
+    expect(build(data, 'USD', at).capitalRate).toBeNull()
+    expect(build(rows(), 'EUR', at).capitalRate).toBeNull()
+  })
+
   it('asks for today\'s rate only when goals or a non-USD base need it', () => {
     const lookup = vi.fn(rateAt)
     build(rows({ assets: [bank('2031-04-30', 'A', 1)] }), 'USD', lookup)
@@ -468,6 +476,13 @@ describe('every module counts; income and expenses only while tracked', () => {
     expect(s.growthBeyondSavings).not.toBeNull()
     expect(s).not.toHaveProperty('modules')
     expect(s.trackFlows).toBe(true)
+  })
+
+  it('an account with a zero flow row completes its month; one without a row leaves the month incomplete', () => {
+    const assets = [bank('2031-04-30', 'A', 100), bank('2031-04-30', 'Jar', 0)]
+    const known = (cashflow: CashflowInput[]) => build(rows({ assets, cashflow })).analysisMonths?.map(m => m.cashflow)
+    expect(known([flow('2031-04-01', 'A', 10, 5)])).toEqual([false])
+    expect(known([flow('2031-04-01', 'A', 10, 5), flow('2031-04-01', 'Jar', 0, 0)])).toEqual([true])
   })
 
   it('not tracked: no flow figures, their health metrics have no data, no flow warnings; the rest stays', () => {

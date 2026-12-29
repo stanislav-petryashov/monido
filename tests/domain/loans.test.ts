@@ -92,10 +92,10 @@ describe('computeSchedule', () => {
     expect(sched[epIdx + 1].scheduledPayment).toBeCloseTo(7480.25, 2)
   })
 
-  it('keeps the current payment after a reduce_payment EP without new_payment on a manual-payment loan', () => {
+  it('lowers the typed payment with the balance after a reduce_payment EP without new_payment on a manual-payment loan', () => {
     // Stored payment 1,530.40 doesn't follow the annuity formula for these
     // params (formula gives ~1,474.91) — the formula recalc would produce a
-    // bogus payment, so the current payment must be kept.
+    // bogus payment, so the current one falls in proportion to the balance.
     const loan = makeLoan({
       principal: 61000, rate: 7.5, term_months: 48,
       monthly_payment: 1530.4, issue_date: '2032-03-11', payment_day: 11,
@@ -104,7 +104,8 @@ describe('computeSchedule', () => {
       makeEP({ payment_date: '2033-08-11', amount: 9000, strategy: 'reduce_payment' }),
     ])
     const epIdx = sched.findIndex(r => r.date.slice(0, 7) === '2033-08')
-    expect(sched[epIdx + 1].scheduledPayment).toBeCloseTo(1530.4, 2)
+    const { openingBalance, earlyPrincipal } = sched[epIdx]
+    expect(sched[epIdx + 1].scheduledPayment).toBeCloseTo(1530.4 * (openingBalance - earlyPrincipal) / openingBalance, 2)
   })
 
   it('uses principal_credit override instead of the interest formula', () => {
@@ -594,11 +595,11 @@ describe('status and payoff rules, round 3', () => {
   const loan = makeLoan({ issue_date: '2021-02-18', payment_day: 18 })
   const ep = (o: object) => makeEP({ payment_date: '2021-07-23', amount: 6000, strategy: 'reduce_term', ...o })
 
-  it('a payment entered to the cent leaves a few cents at the end: still repaid', () => {
+  it('a payment entered to the cent: the last one takes the few cents left', () => {
     const exact = computeSchedule(loan, [ep({ amount: 24000, strategy: 'reduce_payment' })])[6].scheduledPayment
     const rounded = computeSchedule(loan, [ep({ amount: 24000, strategy: 'reduce_payment', new_payment: Math.floor(exact * 100) / 100 })])
     const last = rounded[rounded.length - 1]
-    expect(last.closingBalance).toBeGreaterThan(0.01)
+    expect(last.closingBalance).toBe(0)
     expect(isScheduleDone(rounded, late)).toBe(true)
     expect(payoffDate(rounded)).toBe(last.date)
   })
@@ -623,19 +624,17 @@ describe('status and payoff rules, round 3', () => {
     expect(payoffDate(computeSchedule(loan, [full, tiny]))).toBe('2021-07-25')
   })
 
-  it('a rounding residual of a few cents (0.029 on 12 rows) is repaid', () => {
+  it('a rounding residual of a few cents (0.029 on 12 rows) goes with the last payment', () => {
     const rows = computeSchedule(loan, [ep({ amount: 24000, strategy: 'reduce_payment', new_payment: 4867.49 })])
-    const last = rows[rows.length - 1].closingBalance
-    expect(last).toBeGreaterThan(0.01)
-    expect(last).toBeLessThan(0.12)
+    expect(rows[rows.length - 1].closingBalance).toBe(0)
     expect(isScheduleDone(rows, late)).toBe(true)
     expect(payoffDate(rows)).toBe(rows[rows.length - 1].date)
   })
 
-  it('500 left after a manual payment short of the loan is debt, not rounding', () => {
-    const rows = computeSchedule(makeLoan({ principal: 100000, rate: 0, term_months: 1, monthly_payment: 99500 }), [])
+  it('more than a payment left after a manual payment short of the loan is debt', () => {
+    const rows = computeSchedule(makeLoan({ principal: 100000, rate: 0, term_months: 1, monthly_payment: 49500 }), [])
     expect(rows).toHaveLength(1)
-    expect(rows[0].closingBalance).toBeCloseTo(500, 6)
+    expect(rows[0].closingBalance).toBeCloseTo(50500, 6)
     expect(isScheduleDone(rows, late)).toBe(false)
     expect(payoffDate(rows)).toBeNull()
   })
@@ -858,7 +857,7 @@ describe('earlyPaymentPreview', () => {
     const eps = [makeEP({ loan_name: CAR.name, payment_date: '2026-12-09', amount: 2000, strategy: 'reduce_payment' })]
     const saved = computeSchedule(manual, eps)
     expect(p.reduce_payment!.payment).toBe(saved.find(r => r.date >= '2026-12-09')!.scheduledPayment)
-    expect(p.reduce_payment!.payment).toBe(600)
+    expect(p.reduce_payment!.payment).toBeLessThan(600)
   })
 
   it('a back-dated draft counts the interest it saves from its own date', () => {
@@ -948,11 +947,57 @@ describe('a payment the bank rounded to the cent', () => {
   const loan = makeLoan({ principal: 1000000, rate: 12, term_months: 120, issue_date: '2021-01-15', payment_day: 15, currency: 'USD' })
   const schedule = computeSchedule(loan, [makeEP({ payment_date: '2021-06-15', amount: 100000, strategy: 'reduce_payment', new_payment: 12901.34 })])
 
-  it('leaves cents on the last row, which are no debt once every payment is made', () => {
-    expect(schedule.at(-1)).toMatchObject({ date: '2031-01-15', closingBalance: expect.closeTo(0.25, 2) })
+  it('leaves cents for the last payment, which are no debt once every payment is made', () => {
+    expect(schedule.at(-1)).toMatchObject({ date: '2031-01-15', closingBalance: 0 })
     expect(isScheduleDone(schedule, new Date('2031-02-01T00:00:00Z'))).toBe(true)
     expect(balanceFromSchedule(loan, schedule, '2031-01-14')).toBeGreaterThan(12000)
     expect(balanceFromSchedule(loan, schedule, '2031-01-15')).toBe(0)
     expect(balanceFromSchedule(loan, schedule, '2031-02-28')).toBe(0)
+  })
+})
+
+describe('a hand-typed payment after "lower the payment"', () => {
+  const lower = (o: object) => makeEP({ strategy: 'reduce_payment', ...o })
+
+  it('falls in proportion to the balance and ends at zero', () => {
+    const loan = makeLoan({ principal: 1000000, rate: 12, term_months: 36, monthly_payment: 33300, issue_date: '2025-01-10', payment_day: 10 })
+    const plain = computeSchedule(loan, [])
+    const rows = computeSchedule(loan, [lower({ payment_date: plain[6].date, amount: 200000 })])
+    const before = plain[5].closingBalance
+    expect(rows[7].scheduledPayment).toBeCloseTo(33300 * (before - rows[6].earlyPrincipal) / before, 2)
+    expect(rows).toHaveLength(36)
+    expect(rows.at(-1)!.closingBalance).toBe(0)
+  })
+
+  it('a refinanced loan keeps its term through two early payments, the payment falling each time', () => {
+    const loan = makeLoan({ principal: 2000000, rate: 17.5, term_months: 60, monthly_payment: 58313, issue_date: '2025-01-10', payment_day: 10 })
+    const plain = computeSchedule(loan, [])
+    const rows = computeSchedule(loan, [lower({ payment_date: plain[6].date, amount: 200000 }), lower({ id: 2, rowid: 2, payment_date: plain[18].date, amount: 100000 })])
+    const paid = [rows[2], rows[10], rows[20]].map(r => r.scheduledPayment)
+    expect(paid[1]).toBeLessThan(paid[0])
+    expect(paid[2]).toBeLessThan(paid[1])
+    expect(rows).toHaveLength(plain.length)
+    expect(rows.at(-1)!.closingBalance).toBe(0)
+  })
+
+  it('agrees with the formula for a payment typed a little above it', () => {
+    const base = { principal: 1000000, rate: 12, term_months: 36, issue_date: '2025-01-10', payment_day: 10 }
+    const formula = computeSchedule(makeLoan({ ...base, monthly_payment: 0 }), [])
+    const early = [lower({ payment_date: formula[6].date, amount: 200000 })]
+    const byFormula = computeSchedule(makeLoan({ ...base, monthly_payment: 0 }), early)
+    const typed = computeSchedule(makeLoan({ ...base, monthly_payment: formula[0].scheduledPayment + 1.5 }), early)
+    expect(Math.abs(typed[10].scheduledPayment - byFormula[10].scheduledPayment)).toBeLessThan(2)
+  })
+
+  it('a remainder smaller than a payment is charged with the last one, a larger one stays a debt', () => {
+    const last = (monthly_payment: number) => computeSchedule(makeLoan({ principal: 100000, rate: 0, term_months: 2, monthly_payment }), []).at(-1)!
+    expect(last(49500)).toMatchObject({ scheduledPayment: 50500, principalPart: 50500, closingBalance: 0 })
+    expect(last(30000).closingBalance).toBeCloseTo(40000, 6)
+  })
+
+  it('a remainder an early payment recorded after the last installment repays is left to it', () => {
+    const early = { payment_date: '2026-03-15', amount: 1000, strategy: 'reduce_term' }
+    const last = computeSchedule(makeLoan({ principal: 100000, rate: 0, term_months: 2, monthly_payment: 49500, issue_date: '2026-01-10', payment_day: 10 }), [lower(early)]).at(-1)!
+    expect(last).toMatchObject({ date: '2026-03-10', scheduledPayment: 49500, earlyPrincipal: 1000, closingBalance: 0, zeroedOn: '2026-03-15' })
   })
 })

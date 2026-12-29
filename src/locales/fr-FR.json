@@ -161,7 +161,7 @@
     "dataFor": "<lead>Données pour </lead><month/>",
     "dataForOpen": "Données pour {{month}}. <close>{{open}} n’est pas encore clôturé</close>",
     "dataForOpenRange": "Données pour {{month}}. <close>{{open}} ne sont pas encore clôturés</close>",
-    "rate": "1 USD = {{rate}} {{code}}",
+    "rate": "1 USD = {{rate}} {{code}} au {{date}}",
     "todoTitle": "À faire",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} ouvert",
@@ -843,6 +843,7 @@
       "growthOver_one": "Croissance par an (sur {{months}} mois)",
       "growthOver_many": "Croissance par an (sur {{months}} mois)",
       "growthOver_other": "Croissance par an (sur {{months}} mois)",
+      "growthLater": "La croissance par an et la durée de doublement apparaissent dès que l’historique couvre un an.",
       "doubling": "Durée de doublement du patrimoine net"
     },
     "cashflow": {

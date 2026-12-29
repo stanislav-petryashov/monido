@@ -348,7 +348,8 @@ async function assertMonthKept(db: Database, table: string, rowid: number, body?
   }
 }
 
-async function assertNewBalance(db: Database, body: unknown): Promise<void> {
+/** A balance added by a client: a month end of a known class and currency */
+export async function assertNewBalance(db: Database, body: unknown): Promise<void> {
   const { date, class: accountClass, currency } = plainObject(body)
   if (typeof date !== 'string' || !isDay(date) || date !== monthEnd(date.slice(0, 7))) throw new InputError('invalid_value', 400, { column: 'date' })
   if (!(ACCOUNT_CLASSES as readonly unknown[]).includes(accountClass)) throw new InputError('invalid_value', 400, { column: 'class' })

@@ -72,12 +72,12 @@ describe('Settings → Data → Import history', () => {
   })
 
   it('removes the imported history after a confirmation', async () => {
-    const calls = stub({ ...base, history: { ...base.history, imported: { first: '2030-01', last: '2031-04' } } })
+    const calls = stub({ ...base, history: { ...base.history, imported: { first: '2030-01', last: '2031-04', accounts: ['Bank', 'Broker'] } } })
     renderAdmin(<HistoryImport />)
     expect(await screen.findByText('Imported history: January 2030 – April 2031.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Delete imported history' }))
     const dialog = await screen.findByRole('dialog')
-    expect(dialog).toHaveTextContent('The months January 2030 – April 2031 are deleted with everything imported into them')
+    expect(dialog).toHaveTextContent('The balances of these accounts for January 2030 – April 2031 will go, including those you corrected by hand: Bank, Broker.')
     fireEvent.click(screen.getAllByRole('button', { name: 'Delete imported history' }).at(-1)!)
     await waitFor(() => expect(calls.some(c => c.method === 'DELETE' && c.url === '/api/month-close/history')).toBe(true))
   })

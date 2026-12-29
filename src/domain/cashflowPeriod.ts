@@ -74,7 +74,8 @@ export interface CategoryRow {
    */
   value: number | null; perMonth: number | null
   /**
-   * The median of the up-to-six months with category data before the period where the category has a line; null — none,
+   * The median of the up-to-six months with category data before the period (a month split in full without the
+   * category is 0); null — none,
    * or the category has a line in fewer than half of those months (a one-time repair is not usual)
    */
   usual: number | null
@@ -100,7 +101,8 @@ export interface CategoryPeriod {
 /**
  * One direction's categories over the period against usual (`data`: categorisedMonths, so only months with a category
  * line; a month the screen never split is not a month of zeros). A month need not be fully split: a category's usual
- * reads the months where it has a line, so a month with an unallocated remainder still compares.
+ * reads the months where it has a line and, as 0, the fully split months without one; a month with an unallocated remainder
+ * says nothing about a category it has no line for.
  */
 export function categoryUsual(data: CategorisedMonth[], months: string[]): CategoryPeriod {
   const have = data.filter(m => months.includes(m.month))
@@ -118,7 +120,11 @@ export function categoryUsual(data: CategorisedMonth[], months: string[]): Categ
   if (have.length) for (const m of prior) for (const c of m.categories) if (!sums.has(c.categoryId) && usualIn(c.categoryId)) sums.set(c.categoryId, { c, value: 0 })
   const k = Math.max(1, have.length)
   const rows = [...sums.values()].map(({ c, value }): CategoryRow => {
-    const values = usualIn(c.categoryId) ? prior.flatMap(m => m.categories.filter(x => x.categoryId === c.categoryId && x.amountBase !== null).map(x => x.amountBase!)) : []
+    const values = usualIn(c.categoryId) ? prior.flatMap(m => {
+      const line = m.categories.find(x => x.categoryId === c.categoryId)
+      if (!line) return m.unallocatedBase !== null && m.unallocatedBase <= 0.01 ? [0] : []
+      return line.amountBase === null ? [] : [line.amountBase]
+    }) : []
     const usual = median(values), perMonth = value === null ? null : round2(value / k)
     return {
       id: c.categoryId, name: c.name, kind: c.kind, flow: c.flow, oneOff: c.oneOff, value: value === null ? null : round2(value), perMonth,

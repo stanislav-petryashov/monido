@@ -96,8 +96,8 @@ export interface MonthCloseState {
     endsAt: string | null
     /** The last finished month */
     until: string
-    /** The months imports closed; null — none */
-    imported: { first: string; last: string } | null
+    /** The months imports closed and the names of the accounts with a balance in them; null — none */
+    imported: { first: string; last: string; accounts: string[] } | null
     /** The accounts recorded so far: a sheet column with the same name and member is the same account */
     accounts: { name: string; member: string; class: string; currency: string }[]
   }
@@ -148,14 +148,20 @@ export interface AccountUpdateRequest {
   values: { name: string; member: string; currency: string; class: string }
 }
 
+/** POST /api/accounts/create — a new account, at zero in the last closed month. */
+export interface AccountCreateRequest {
+  account: { name: string; member: string; currency: string; class: string }
+}
+
 /** POST /api/accounts/month — edit an existing month's balance and flows together. */
 export interface AccountMonthRequest {
   account: AccountIdentity
   month: string
   balance: number | null
-  active: number
-  passive: number
-  expense: number
+  /** null — not known: a stored row keeps its value; in a new row 0; all three null make no row */
+  active: number | null
+  passive: number | null
+  expense: number | null
   /** A broker or crypto account's deposits (account_transfers): absent — left alone; null — not known; a number, zero too — written */
   deposited?: number | null
   /** The month as the form opened it (null — no balance or no flow row); stored values that differ → 409 row_changed */

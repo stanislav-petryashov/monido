@@ -9,9 +9,10 @@ import { InputError, plainObject, requireRight, type Actor } from './http'
 import { readTrackFlows } from './data'
 import { buildRenameAccount } from './monthClose'
 import { commitMutation } from './mutations'
-import { buildDeleteRow, buildInsertRow, buildUpdateRow, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
+import { assertNewBalance, buildDeleteRow, buildInsertRow, buildUpdateRow, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 
 type StoredRow = Record<string, unknown> & { rowid: number }
+type AccountFlowKey = { bank: string; member: string }
 
 /**
  * An account's transfers moved (a rename, a currency change) or deleted, journaled: own SQL, as the generic API refuses the
@@ -82,6 +83,31 @@ export async function updateAccount(db: Database, actor: Actor, body: unknown): 
   })
 }
 
+/**
+ * A new account starts at zero in the last closed month, so the wizard asks for it next. Its zero flows go with it only
+ * where the month has flows at all: in a month known by balances alone a zero row would turn unknown income into 0.
+ */
+export async function createAccount(db: Database, actor: Actor, body: unknown): Promise<{ saved: true }> {
+  requireRight(actor, 'edit')
+  const values = plainObject(plainObject(body).account)
+  const account = identity(values, 'account')
+  return commitMutation(db, async () => {
+    const [last, trackFlows] = await Promise.all([db.prepare('SELECT MAX(month) AS month FROM closed_months').first<{ month: string | null }>(), readTrackFlows(db)])
+    if (!last?.month) throw new InputError('data_conflict', 409)
+    const balanceDate = monthEnd(last.month), flowDate = `${last.month}-01`
+    const { name, member } = account
+    if (await db.prepare("SELECT 1 FROM assets WHERE name = ? AND COALESCE(member, '') = ? AND date = ?").bind(name, member, balanceDate).first()) throw new InputError('account_exists', 409)
+    const balance = { date: balanceDate, name, member, class: values.class, currency: values.currency, value: 0 }
+    await assertNewBalance(db, balance)
+    const statements = [...(await buildInsertRow(db, 'assets', balance, actor)).statements]
+    const monthFlows = (await db.prepare("SELECT bank, COALESCE(member, '') AS member FROM monthly_cashflow WHERE date = ?").bind(flowDate).all<AccountFlowKey>()).results
+    if (trackFlows && monthFlows.length && !monthFlows.some(f => f.bank === name && f.member === member)) {
+      statements.push(...(await buildInsertRow(db, 'monthly_cashflow', { date: flowDate, bank: name, member, currency: values.currency, active_income: 0, passive_income: 0, expense: 0 }, actor)).statements)
+    }
+    return { statements, result: { saved: true } }
+  })
+}
+
 export async function deleteAccount(db: Database, actor: Actor, body: unknown): Promise<{ deleted: true }> {
   requireRight(actor, 'edit')
   const account = identity(body, 'account')
@@ -125,9 +151,12 @@ export async function updateAccountMonth(db: Database, actor: Actor, body: unkno
   if (typeof request.month !== 'string' || !MONTH_RE.test(request.month)) throw new InputError('invalid_month')
   const month = request.month
   const balance = request.balance === null ? null : amount(request.balance, 'value')
-  const flows = { active_income: amount(request.active, 'active_income'), passive_income: amount(request.passive, 'passive_income'), expense: amount(request.expense, 'expense') }
+  // null — not known: a stored row keeps that value; in a new row it is 0, and all three null make no row
+  const known = (v: unknown, column: string) => (v === null ? null : amount(v, column))
+  const typed = { active_income: known(request.active, 'active_income'), passive_income: known(request.passive, 'passive_income'), expense: known(request.expense, 'expense') }
+  const flowsKnown = Object.values(typed).some(v => v !== null)
   // Flow inputs use the same nonnegative amount rule as the existing month form.
-  for (const [column, value] of Object.entries(flows)) if (value < 0) throw new InputError('invalid_value', 400, { column })
+  for (const [column, value] of Object.entries(typed)) if (value !== null && value < 0) throw new InputError('invalid_value', 400, { column })
   // an investment account's deposits: absent — left as they are; null — not known (the row goes); a number, zero too — written
   const deposited = request.deposited === undefined || request.deposited === null ? request.deposited : amount(request.deposited, 'amount')
   const expected = request.expected === undefined ? null : plainObject(request.expected)
@@ -153,9 +182,13 @@ export async function updateAccountMonth(db: Database, actor: Actor, body: unkno
     if (asset) statements.push(...(await buildUpdateRow(db, 'assets', asset.rowid, { value: balance, date: monthEnd(month) }, actor)).statements)
     else if (balance !== null) statements.push(...(await buildInsertRow(db, 'assets', { date: monthEnd(month), name: account.name, member: account.member, class: rows.current.class, currency: rows.current.currency, value: balance }, actor)).statements)
     // while income and expenses are not tracked the editor is balance-only: the stored flows stay as they are
-    if (!trackFlows) return { statements, result: { saved: true } }
+    if (!trackFlows || !flowsKnown) return { statements, result: { saved: true } }
+    const flows = {
+      active_income: typed.active_income ?? Number(flow?.active_income ?? 0), passive_income: typed.passive_income ?? Number(flow?.passive_income ?? 0),
+      expense: typed.expense ?? Number(flow?.expense ?? 0),
+    }
     if (flow) statements.push(...(await buildUpdateRow(db, 'monthly_cashflow', flow.rowid, flows, actor)).statements)
-    else if (Object.values(flows).some(Boolean)) statements.push(...(await buildInsertRow(db, 'monthly_cashflow', { date: `${month}-01`, bank: account.name, member: account.member, currency: rows.current.currency, ...flows }, actor)).statements)
+    else statements.push(...(await buildInsertRow(db, 'monthly_cashflow', { date: `${month}-01`, bank: account.name, member: account.member, currency: rows.current.currency, ...flows }, actor)).statements)
     return { statements, result: { saved: true } }
   })
 }

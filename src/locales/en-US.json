@@ -160,7 +160,7 @@
     "dataFor": "<lead>Data for </lead><month/>",
     "dataForOpen": "Data for {{month}}. <close>{{open}} is not closed yet</close>",
     "dataForOpenRange": "Data for {{month}}. <close>{{open}} are not closed yet</close>",
-    "rate": "1 USD = {{rate}} {{code}}",
+    "rate": "1 USD = {{rate}} {{code}} on {{date}}",
     "todoTitle": "To do",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} open",
@@ -828,6 +828,7 @@
       "historyHint_other": "{{count}} months, since {{start}}",
       "growthOver_one": "Growth per year (over {{months}} mo)",
       "growthOver_other": "Growth per year (over {{months}} mo)",
+      "growthLater": "Growth a year and doubling time appear once the history spans a year.",
       "doubling": "Net worth doubling time"
     },
     "cashflow": {

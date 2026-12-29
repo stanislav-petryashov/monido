@@ -144,3 +144,24 @@ it('says why there is no line in today\'s money: no inflation, or the dashboard 
   renderWithSnapshot(<Example real={{ unavailable: 'other-currency', currency: 'RUB' }} />)
   expect(screen.getByText('Shown when the dashboard is in RUB, the inflation’s currency.')).toBeInTheDocument()
 })
+
+describe('growth a year', () => {
+  const note = 'Growth a year and doubling time appear once the history spans a year.'
+  const months = (n: number): HistoryPoint[] => Array.from({ length: n }, (_, i) => ({
+    date: `${2030 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-28`, assets: 100 + i, liabilities: 0, netWorth: 100 + i,
+  }))
+  it('a history shorter than a year says when the figures appear', () => {
+    renderWithSnapshot(<Example data={months(4)} />)
+    expect(screen.getByText(note)).toBeInTheDocument()
+    expect(screen.queryByText(/Growth per year/)).toBeNull()
+    expect(screen.queryByText('Net worth doubling time')).toBeNull()
+  })
+  it('a short window of a long history has neither the figures nor the note', () => {
+    renderWithSnapshot(<Example data={months(24)} />)
+    fireEvent.click(screen.getByRole('button', { name: 'All' }))
+    expect(screen.getByText('Growth per year (over 23 mo)')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '3 months' }))
+    expect(screen.queryByText(/Growth per year/)).toBeNull()
+    expect(screen.queryByText(note)).toBeNull()
+  })
+})

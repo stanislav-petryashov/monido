@@ -14,7 +14,7 @@ The expected figures are what the server's own tools return for the demo family;
 - When there is a verdict: the first line is one short sentence: the risk in words and the main reason with its figure; it never contradicts the tool's risk level. At most two closing sentences.
 - "Save up", "a later date" or "an earlier date" only when the tool lists it; nothing invented.
 - Figures in the number format of the user's language, digits exact (`8 816,79` in Russian, not `8816.79`); months stay months, never "almost three years".
-- A goal that is late: what the nearer goals take and until when (`takenAhead`) and what the goal needs (`requiredMonthly`, an even spread from now); never "save this from now" while `takenAhead` is present.
+- A goal that is late: what the nearer goals take and until when (`takenAhead`) and what the goal needs (`requiredMonthly`, an even spread from now; for the independence goal less, as it grows on its own); never "save this from now" while `takenAhead` is present.
 
 ## Cases
 
@@ -35,7 +35,7 @@ The expected figures are what the server's own tools return for the demo family;
 
 ## How goal dates are projected
 
-The goal plan runs month by month from today, up to 1,200 months. Each month the savings go to the open goals in deadline order (the input order for equal deadlines), each taking its even share of what is left up to its deadline; a goal past its deadline takes all it still needs. A goal reached stops taking, and its share goes to the next goals in the following months, so a goal behind a nearer one gets only what the nearer goals leave until they are reached (nothing, when they take all the savings; in the demo, the renovation behind the emergency fund and Japan gets nothing until April 2028). The date a goal is reached is the month its remainder hits zero: on track if that is the deadline month or earlier, at risk if later, unreachable past the horizon. A credit's payment lowers the savings only for its term. The alternatives (save up, a later or an earlier date) search at most 30 years (360 months) ahead; a later or an earlier date may move a goal that is already late, and the answer must say so.
+The goal plan runs month by month from today, up to 1,200 months. Each month the savings go to the open goals in deadline order (the input order for equal deadlines), each taking its even share of what is left up to its deadline (the independence goal: what its own growth leaves, plus money no goal needs); a goal past its deadline takes all it still needs. A goal reached stops taking, and its share goes to the next goals in the following months, so a goal behind a nearer one gets only what the nearer goals leave until they are reached (nothing, when they take all the savings; in the demo, the renovation behind the emergency fund and Japan gets nothing until April 2028). The date a goal is reached is the month its remainder hits zero: on track if that is the deadline month or earlier, at risk if later, unreachable past the horizon. A credit's payment lowers the savings only for its term. The alternatives (save up, a later or an earlier date) search at most 30 years (360 months) ahead; a later or an earlier date may move a goal that is already late, and the answer must say so.
 
 ## Running them without claude.ai
 

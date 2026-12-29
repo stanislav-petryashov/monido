@@ -94,7 +94,7 @@ it('keeps period navigation available when older history exists outside the sele
 it.each([100000, 200000])('explains why capital ending at %s with nonpositive growth has no finite doubling time', async netWorth => {
   const base = makeSnapshot()
   const last = base.history.at(-1)!
-  renderPage(<Assets />, makeSnapshot({ history: [{ ...last, date: '2031-01-31', netWorth: 200000 }, { ...last, date: '2031-06-30', netWorth }] }))
+  renderPage(<Assets />, makeSnapshot({ history: [{ ...last, date: '2030-06-30', netWorth: 200000 }, { ...last, date: '2031-06-30', netWorth }] }))
   await openHistory()
   expect(screen.getByText('At zero or negative growth, net worth has no finite doubling time.')).toBeInTheDocument()
 })

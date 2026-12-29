@@ -141,7 +141,7 @@ describe('Settings → Data → Load bank statements', () => {
   })
 
   it('answers can be changed, a step taken back, the account described, and the loaded months deleted', async () => {
-    const state = { ...fresh, members: ['Robin', 'Noa'], history: { ...fresh.history, imported: { first: '2031-06', last: '2031-07' } } }
+    const state = { ...fresh, members: ['Robin', 'Noa'], history: { ...fresh.history, imported: { first: '2031-06', last: '2031-07', accounts: [] } } }
     const calls = stub(state)
     const onClose = vi.fn()
     renderAdmin(<StatementsImport onClose={onClose} />)

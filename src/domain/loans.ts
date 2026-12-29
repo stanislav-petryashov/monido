@@ -206,11 +206,13 @@ export function computeSchedule(loan: LoanRow, earlyPayments: LoanEarlyPayment[]
         // is charged the new payment too, after it only the months that follow are.
         // For manual-payment loans (stored payment doesn't follow the formula,
         // e.g. refinanced) the formula would give a bogus — often higher —
-        // value, so keep the current payment instead.
+        // value: an annuity payment is proportional to the balance, so the typed one falls with it.
         const bankPayment = Number(earlyPay.new_payment)
         if (bankPayment > 0) {
           payment = bankPayment
-        } else if (!hasManualPayment) {
+        } else if (hasManualPayment) {
+          payment *= newBal / bal
+        } else {
           payment = calcMonthlyPayment(newBal, rate, beforePayment ? remaining : remaining - 1)
         }
       }
@@ -234,12 +236,16 @@ export function computeSchedule(loan: LoanRow, earlyPayments: LoanEarlyPayment[]
     }
 
     const interest      = preBalance * monthlyRate
-    const principalPart = Math.max(0, Math.min(payment - interest, preBalance))
+    let principalPart = Math.max(0, Math.min(payment - interest, preBalance))
+    // the last payment takes a remainder smaller than itself (a rounded or typed payment); a larger one stays a debt, and so
+    // does one an early payment recorded after it that month repays
+    const closing = remaining === 1 && monthEPs.every(isBeforePayment) && preBalance - principalPart < payment
+    if (closing) principalPart = preBalance
     let closingBalance  = preBalance - principalPart
     if (preBalance > 0.01 && closingBalance <= 0.01 && !zeroedOn) zeroedOn = isoDate(currentDate)
     // What this month was charged: a reduce_payment EP after the payment lowers only the months that follow.
     // The last payment charges only what closes the balance.
-    const charged = Math.min(payment, principalPart + interest)
+    const charged = closing ? principalPart + Math.min(interest, payment) : Math.min(payment, principalPart + interest)
 
     if (lastEventDate < currentDate) lastEventDate = new Date(currentDate)
     events.push({ date: isoDate(currentDate), balance: Math.max(0, closingBalance) })

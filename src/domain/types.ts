@@ -118,7 +118,7 @@ export interface GoalsPlan {
   totalRequiredBase: number
   /** null — unknown: income and expenses are not tracked */
   monthlySavingsBase: number | null
-  surplusBase: number | null      // savings − totalRequired (negative = deficit); null — the savings are unknown
+  surplusBase: number | null      // negative — savings − totalRequired; else what no goal takes in the first month; null — the savings are unknown
 }
 export interface CoastFire { reached: boolean; gapBase: number }
 export interface GoalItem extends GoalRow { targetBase: number | null; currentBase: number | null }
@@ -324,6 +324,8 @@ export interface FinanceSnapshot {
   asOf: { capitalDate: string | null; closedMonth: string | null; openMonths: string[]; /** The snapshot's day ('YYYY-MM-DD', UTC): the goals plan's today */ today: string }
   /** The base currency's rate (units per 1 USD) on the snapshot's day; null when the base is USD or has no rate */
   rates: { date: string; perUsd: number } | null
+  /** The same rate on `asOf.capitalDate`, the one net worth is counted at: what the header shows */
+  capitalRate: { date: string; perUsd: number } | null
   /** The loans still being repaid on the snapshot's day, the one ending first first */
   openLoans: OpenLoan[]
   capital: (CapitalSnapshot & { monthDelta: number | null; yoyDelta: number | null }) | null
