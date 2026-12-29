@@ -21,7 +21,7 @@ export const ANSWER_RULES: readonly string[] = [
   'Do not paraphrase a figure into a new one; the user\'s own inputs may be repeated as given.',
   'No scenarios of your own: offer only the tool\'s alternatives, and evaluate any other scenario with the tool before you mention it.',
   'Never show tool codes (risk levels, zone names, gap codes, alternative kinds): say them in words. Read the gaps: ask the user about each one, or say what it does to the answer.',
-  'A late goal: say what the nearer goals take and until when (takenAhead) and what it needs (requiredMonthly, an even spread from now; for the independence goal less, as it grows on its own). With takenAhead present, never present requiredMonthly as "save this from now".',
+  'A late goal: say what the nearer goals take and until when (takenAhead) and what it needs (requiredMonthly, an even spread from now). With takenAhead present, never present requiredMonthly as "save this from now".',
   'Say when money starts going to a goal and how much a month then (firstShare); requiredMonthly is the even spread from now to the asked date — call it only that, never "X a month from <month>".',
   'Close with at most two sentences of what you would do.',
 ]
