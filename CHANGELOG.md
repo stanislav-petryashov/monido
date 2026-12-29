@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- "Goals": what financial independence needs a month counts the growth its date already assumed, so it is less than before, and so is the total the goals need. Independence now takes that share plus money the other goals do not need; when the savings leave little to spare, its date can move later, up to its deadline.
+- The rate under the page title is the one net worth is counted at, with its day, instead of today's.
+- Growth per year and the net worth doubling time appear once the history spans a year.
+- The last payment of a loan takes a remainder smaller than one payment instead of leaving it as a debt.
+
+### Fixed
+
+- A zero typed as an account's income or expenses is stored. Before, one account without activity, or a new account, left the whole month without income and expenses.
+- "Delete imported history" writes every deleted balance to "Change history", names the accounts that lose balances and spares a month you closed yourself between imported ones.
+- "Lower the payment" on a loan with a payment typed by hand lowers it, in proportion to the debt.
+- A one-off expense is no longer called usual: a month split in full without the category counts as 0.
+- "Debt paid" counts the principal of every loan when several are paid in one line.
+- A new property starts in the family currency.
+
 ## [2.3.0] - 2026-12-28
 
 ### Added
