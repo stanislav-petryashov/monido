@@ -162,7 +162,7 @@
     "dataFor": "<lead>Данные за </lead><month/>",
     "dataForOpen": "Данные за {{month}}. <close>{{open}} ещё не внесён</close>",
     "dataForOpenRange": "Данные за {{month}}. <close>{{open}} ещё не внесены</close>",
-    "rate": "1 USD = {{rate}} {{code}}",
+    "rate": "1 USD = {{rate}} {{code}} на {{date}}",
     "todoTitle": "Сделать",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} не внесён",
@@ -858,6 +858,7 @@
       "growthOver_few": "Рост в год (по {{months}} мес)",
       "growthOver_many": "Рост в год (по {{months}} мес)",
       "growthOver_other": "Рост в год (по {{months}} мес)",
+      "growthLater": "Рост в год и срок удвоения появятся, когда истории исполнится год.",
       "doubling": "Удвоение капитала"
     },
     "cashflow": {

@@ -250,6 +250,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const schedules = loanSchedules(rows)
   const history = capitalHistory(rows, rateAt, base, schedules)
   const latest = history.at(-1) ?? null
+  const capitalPerUsd = latest && base !== 'USD' ? rateAt(latest.date)[base] : undefined
   const historyByMonth = new Map(history.map(c => [monthOf(c.date), c]))
   // the capital at the end of the month n months before the latest one; null — that month has no observation
   const back = (n: number) => (latest && historyByMonth.get(shiftMonth(monthOf(latest.date), -n))) ?? null
@@ -436,6 +437,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     members: rows.members,
     asOf: { capitalDate: latest?.date ?? null, closedMonth: closed, openMonths: openMonths([...closedSet], today), today: isoDate(today) },
     rates: base !== 'USD' && todayRates[base] ? { date: todayDate, perUsd: todayRates[base] } : null,
+    capitalRate: latest && capitalPerUsd ? { date: latest.date, perUsd: capitalPerUsd } : null,
     openLoans,
     capital: latest ? {
       ...latest,

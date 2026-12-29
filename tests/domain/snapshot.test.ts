@@ -321,6 +321,14 @@ describe('base currency', () => {
     expect(build(rows(), 'XYZ', today).rates).toBeNull()
   })
 
+  it('capitalRate is the rate net worth is counted at: the last day of its month', () => {
+    const at: RateLookup = d => (d === '2031-04-30' ? { EUR: 0.915 } : { EUR: 0.94 })
+    const data = rows({ assets: [bank('2031-04-30', 'A', 100)] })
+    expect(build(data, 'EUR', at)).toMatchObject({ capitalRate: { date: '2031-04-30', perUsd: 0.915 }, rates: { perUsd: 0.94 } })
+    expect(build(data, 'USD', at).capitalRate).toBeNull()
+    expect(build(rows(), 'EUR', at).capitalRate).toBeNull()
+  })
+
   it('asks for today\'s rate only when goals or a non-USD base need it', () => {
     const lookup = vi.fn(rateAt)
     build(rows({ assets: [bank('2031-04-30', 'A', 1)] }), 'USD', lookup)

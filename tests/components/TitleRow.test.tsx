@@ -121,15 +121,18 @@ describe('TitleRow', () => {
 
   it("shows the base currency's rate to the dollar after the month, and nothing for dollars", () => {
     const base = makeSnapshot()
-    const { unmount } = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'RUB', rates: { date: '2031-06-30', perUsd: 83.99 } }))
-    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 83.99 RUB')
+    const { unmount } = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'RUB', rates: { date: '2031-11-12', perUsd: 90 }, capitalRate: { date: '2031-10-31', perUsd: 83.99 } }))
+    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 83.99 RUB on 10/31/2031')
     unmount()
+    const euro = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'EUR', capitalRate: { date: '2031-10-31', perUsd: 0.9153 } }))
+    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 0.915 EUR on 10/31/2031')
+    euro.unmount()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
     expect(subtitle()?.textContent).toBe('Data for October 2031')
   })
 
   it('names the rate only while a second currency takes part in the figures', () => {
-    const rouble = { baseCurrency: 'RUB', familyCurrency: 'RUB', rates: { perUsd: 80, date: '2031-06-30' } } as Partial<FinanceSnapshot>
+    const rouble = { baseCurrency: 'RUB', familyCurrency: 'RUB', capitalRate: { perUsd: 80, date: '2031-06-30' } } as Partial<FinanceSnapshot>
     const { unmount } = renderRow(makeSnapshot(rouble))
     expect(subtitle()).toHaveTextContent('1 USD = 80 RUB')
     unmount()

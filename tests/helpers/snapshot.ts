@@ -45,6 +45,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     members: [...DEMO_FAMILIES['en-US'].members],
     asOf: { capitalDate: '2031-06-30', closedMonth: '2031-06', openMonths: [], today: '2031-07-03' },
     rates: null,
+    capitalRate: null,
     previousCapital: null,
     accountLifecycle: [],
     capital: {
@@ -128,6 +129,7 @@ export function emptySnapshot(): FinanceSnapshot {
   return makeSnapshot({
     asOf: { capitalDate: null, closedMonth: null, openMonths: [], today: '2031-07-03' },
     rates: null,
+    capitalRate: null,
     capital: null,
     history: [],
     growthBeyondSavings: null,
