@@ -5,7 +5,6 @@ import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
 import { goalsInBase } from './goals'
 import { loanPaymentsBase } from './health'
-import { liquidKnown } from './overviewBlocks'
 import { MAX_TERM_MONTHS } from './loans'
 import type { MandatorySpending } from './spending'
 import type { FinanceSnapshot, GoalRow } from './types'
@@ -135,8 +134,10 @@ export interface AdvisorContext {
   optionalPerMonth: number
   /** coveragePct of the window's months with category data, oldest first */
   coverage: (number | null)[]
-  /** The bank accounts' money at the latest balances; null — no balances, or one is missing or without a rate (gap `liquid_unknown`) */
+  /** The snapshot's `moneyAtHand`, the emergency fund; null — unknown (gap `liquid_unknown`) */
   liquid: number | null
+  /** Set aside for goals beside it: it can pay, but it is not the fund */
+  goalMoney: number
   /** 3-month average active income per member, largest first, Shared excluded (the recent trend's window) */
   earners: { member: string; activePerMonth: number }[]
   /** The Shared member's 3-month average active income: income, but nobody's salary */
@@ -193,7 +194,8 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     mandatory: s.spending.mandatory,
     optionalPerMonth: round2(optional / divisor),
     coverage: s.spending.months.filter(m => inWindow(m.month)).map(m => m.coveragePct),
-    liquid: s.capital && liquidKnown(s) ? s.capital.liquid : null,
+    liquid: s.moneyAtHand,
+    goalMoney: s.goalMoney ?? 0,
     earners,
     sharedActivePerMonth: round2(shared / divisor),
     // every month of the window, a rateless one too: the currency risk is about what the family is paid in, not about the sums

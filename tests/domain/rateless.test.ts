@@ -8,7 +8,6 @@ import { evaluate } from '../../src/domain/advisorImpact'
 import type { Scenario } from '../../src/domain/advisor'
 import { monthTotals } from '../../src/domain/cashflow'
 import { cashflowPeriodView } from '../../src/domain/cashflowPeriod'
-import { historicalBudget } from '../../src/domain/financialAnalysis'
 import { partialCapitalMonths, selectedDeltas } from '../../src/domain/overviewBlocks'
 import type { FinanceRows, HealthKey } from '../../src/domain/types'
 import { METRICS } from '../../src/domain/metricCatalog'
@@ -71,10 +70,6 @@ describe('a rateless row in the last closed month blanks only its periods (#6)',
     expect(cashflowPeriodView(s, 'month', '2026-08')!.flows).toMatchObject({ months: 1, income: expect.any(Number) })
   })
 
-  it('the historical budget reads the same three months and has no figure for them', () => {
-    expect(historicalBudget(clean)!.months).toEqual(['2026-07', '2026-08', '2026-09'])
-    expect(historicalBudget(s)).toBeNull()
-  })
 })
 
 describe('the advisor divides only the months it summed (#9)', () => {

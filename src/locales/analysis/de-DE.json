@@ -2,10 +2,9 @@
   "financialQuestions": {
     "forecast": {
       "question": "Reicht das verfügbare Geld für die kommenden Monate?",
-      "answer": "Niedrigster Stand in diesem Szenario: {{amount}}",
       "needInputs": "Geben Sie verfügbares Geld, monatliche Einnahmen und Ausgaben ein, um das Szenario zu berechnen.",
-      "assumptions": "Monatliches Szenario ab {{month, month}}, in {{currency}}. Die vorgeschlagenen Einnahmen und Ausgaben beruhen auf drei vollständigen Monaten; bekannte einmalige Einnahmen sind ausgenommen. Prüfen Sie alle Annahmen.",
-      "settings": "Annahmen und Stressszenario",
+      "assumptions": "Monatliches Szenario ab {{month, month}}, in {{currency}}. Die vorgeschlagenen Einnahmen und Ausgaben sind die Durchschnitte von bis zu zwölf abgeschlossenen Monaten; bekannte einmalige Einnahmen sind ausgenommen. Prüfen Sie alle Annahmen.",
+      "settings": "Beträge und Zeiträume anpassen",
       "starting": "Startkapital",
       "income": "Erwartete monatliche Einnahmen",
       "expense": "Monatliche Ausgaben mit Krediten",
@@ -17,7 +16,6 @@
       "purchase": "Zusätzliche einmalige Ausgabe",
       "purchaseMonth": "Monat der zusätzlichen Ausgabe",
       "horizon": "Prognosezeitraum",
-      "reset": "Annahmen zurücksetzen",
       "results": "Ergebnis des Szenarios",
       "belowReserve": "Erster Monat unter der Reserve",
       "negative": "Erster Monat unter null",
@@ -26,13 +24,21 @@
       "stress": "Szenario",
       "monthly": "Monatliche Stände",
       "values": "Basis {{base}}, Szenario {{stress}}",
-      "limitations": "Eine Was-wäre-wenn-Rechnung, keine Vorhersage. Die Ausgaben bleiben fest und enthalten bereits die Kreditraten. Die Reserve ist Teil des Startkapitals. Nehmen Sie Geld für Ziele und feste Rechnungen aus dem Startkapital heraus; tragen Sie diese Rechnungen nicht zusätzlich als Ausgaben ein. Fügen Sie nur neue, noch nicht enthaltene Ausgaben hinzu. Die tatsächlichen Einträge bleiben unverändert; Entwürfe werden zurückgesetzt, wenn sich der Monat oder die Währung ändert.",
-      "useConfirmed": "Bestätigtes verfügbares Geld übernehmen",
+      "limitations": "Eine Was-wäre-wenn-Rechnung, keine Vorhersage. Die Ausgaben bleiben fest und enthalten bereits die Kreditraten. Das vorgeschlagene Startkapital ist das sofort verfügbare Geld, ohne das für Ziele und Zahlungen vorgesehene; tragen Sie diese Zahlungen nicht zusätzlich als Ausgaben ein. Fügen Sie nur neue, noch nicht enthaltene Ausgaben hinzu. Die tatsächlichen Einträge bleiben unverändert; Entwürfe werden zurückgesetzt, wenn sich der Monat, die Währung oder das sofort verfügbare Geld ändert.",
       "stressControls": "Stressbedingungen und zusätzliche Ausgaben",
       "invalidInputs": "Prüfen Sie die Annahmen: Beträge dürfen nicht negativ sein, Einnahmenrückgang 0–100 %, Ausgabenanstieg 0–300 %, Dauer 0–12 ganze Monate, und der Monat der Ausgabe muss im Prognosezeitraum liegen.",
-      "confirmSource": "Bestätigte Verfügbarkeit der Konten zum {{date}}, {{currency}}. Das Startkapital {{starting}} enthält die festgelegte Reserve {{reserve}}; Geld für Ziele {{goals}} und feste Rechnungen {{commitments}} sind ausgenommen.",
-      "importEditable": "In dieses Szenario übernommen; alle Annahmen bleiben bearbeitbar. Spätere Bestätigungen überschreiben Ihre Änderungen nicht.",
-      "confirmUnavailable": "Bestätigen Sie zum Übernehmen alle Kontosalden und Währungen für denselben abgeschlossenen Monat wie dieses Szenario."
+      "scenario": "Was mit den Einnahmen passiert",
+      "scenarios": {
+        "none": "Gar keine Einnahmen",
+        "half": "Halbe Einnahmen"
+      },
+      "lasts": "Reicht für {{months}}.",
+      "covers": "Die halben Einnahmen decken die üblichen Ausgaben: Das Geld geht nicht aus.",
+      "runsOut": "Das Geld geht {{month, inMonthYear}} aus.",
+      "notWithin_one": "Das Geld geht innerhalb von {{count}} Monat nicht aus.",
+      "notWithin_other": "Das Geld geht innerhalb von {{count}} Monaten nicht aus.",
+      "countedFrom": "Gerechnet mit {{money}}, die sofort verfügbar sind, und üblichen Ausgaben von {{expense}} im Monat.",
+      "lowest": "Niedrigster Stand"
     }
   },
   "cashflowPage": {

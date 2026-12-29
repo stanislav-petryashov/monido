@@ -227,6 +227,8 @@ describe('compareView', () => {
     })
   })
   it('compares the cushion against typical spending', () => {
+    const own = makeSnapshot({ moneyAtHand: 0 })
+    expect(compareView(own, 'emergency_months', money).rows[0].value).toBe('0 mo')
     const view = compareView(makeSnapshot(), 'emergency_months', money)
     expect(view.value).toBe('1.8 mo')
     expect(view.rows).toEqual([{ label: 'Based on average expenses over 3 mo', short: 'on the 3 mo average', value: '1.9 mo' }])

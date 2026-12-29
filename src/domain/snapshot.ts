@@ -1,4 +1,5 @@
 import { accountKey, latestPerAccount, normalizeClass } from './accounts'
+import { countsAtHand, dueForAnswer, moneyAtHand } from './availability'
 import { capitalAt, capitalHistory, loanSchedules, toHistoryPoint } from './capital'
 import { monthChange } from './capitalChange'
 import { monthFlowExtras } from './flowExtras'
@@ -309,7 +310,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   const cfByMonth = groupBy(cfRows, r => r.month)
   const accountRowsByMonth = groupBy(cfRows.filter(r => !r.loan), r => r.month)
   const coverageByMonth = new Map(capitalCoverage.map(c => [c.month, c]))
-  const latestCoverage = (endpoint && coverageByMonth.get(endpoint)) || { liquidKnown: false, capitalKnown: false }
+  const latestCoverage = (endpoint && coverageByMonth.get(endpoint)) || { capitalKnown: false }
   // a month whose net worth is partial (a balance missing or without a rate) gives no change, growth or real growth
   const capitalKnownIn = (month: string) => coverageByMonth.get(month)?.capitalKnown === true
   const partial = new Set(capitalCoverage.filter(c => !c.capitalKnown).map(c => c.month))
@@ -369,12 +370,20 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     }]
   }).sort((a, b) => a.ends.localeCompare(b.ends))
 
+  // null — the month has no balances, or an account that counts is missing or without a rate
+  const atHand = (month: string) => {
+    const capital = historyByMonth.get(month)
+    if (!capital || coverageByMonth.get(month)?.missingAccounts.some(a => countsAtHand(a, rows.availability))) return null
+    return moneyAtHand(capital.accounts, rows.availability, month)
+  }
+  const latestAtHand = latest && atHand(monthOf(latest.date))
+
   // The emergency fund month by month, as the health list counts it; the milestones also need flows in the month and 3 months of them
   const fundOf = (month: string) => {
-    const capital = historyByMonth.get(month)
+    const money = atHand(month)
     const window = summarize(cfRows, month, PLAN_MONTHS)
-    if (!capital || !coverageByMonth.get(month)?.liquidKnown || window.months === 0) return null
-    return { value: emergencyMonths(capital.liquid, window.expensePerMonth), months: window.months, expense: window.expensePerMonth }
+    if (!money || window.months === 0) return null
+    return { value: emergencyMonths(money.amount, window.expensePerMonth), months: window.months, expense: window.expensePerMonth }
   }
   const fundHistory = [...closedSet].sort().map(month => ({ month, months: rounded(fundOf(month)?.value ?? null) }))
   const closings = new Map(rows.closedMonths.map(c => [c.month, c]))
@@ -451,6 +460,9 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
       realEstate: c.realEstate.map(({ member, valueBase }) => ({ member, valueBase })),
       loans: c.loans.map(({ name, member, balanceBase }) => ({ name, member, balanceBase })),
     })),
+    moneyAtHand: latestAtHand?.amount ?? null,
+    goalMoney: latestAtHand?.goals ?? null,
+    answersDue: !!latest && latest.accounts.some(a => dueForAnswer(a, rows.availability, monthOf(latest.date))),
     analysisMonths,
     accountLifecycle,
     capitalCoverage,
@@ -468,7 +480,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },
-    health: latest ? computeHealth({ capital: latest, month: closedTotals, fundExpense: fundExpense(avg12m), coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
+    health: latest ? computeHealth({ capital: latest, month: closedTotals, fundExpense: fundExpense(avg12m), moneyAtHand: latestAtHand?.amount ?? null, coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
     goals: { items, plan, fire },
     parameters: rows.parameters,
     inflation,

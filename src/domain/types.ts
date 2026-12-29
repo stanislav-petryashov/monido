@@ -1,5 +1,6 @@
 // Domain types shared by the server (snapshot) and the browser.
 import type { AccountClass } from './accounts'
+import type { AvailabilityAssessment } from './availability'
 import type { LoanEarlyPayment, LoanRow } from './loans'
 import type { AccountClosure, ClosedMonth, MonthProblem } from './monthClose'
 import type { CategorisedMonth, MandatorySpending } from './spending'
@@ -77,6 +78,8 @@ export interface FinanceRows {
   earlyPayments: LoanEarlyPayment[]
   /** Deposits (+) and withdrawals (−) of investment accounts by month, in each account's currency (`account_transfers`); absent — none read */
   accountTransfers: AccountTransferInput[]
+  /** What the family said of its accounts: whether the money can be taken at once, and what is set aside on them */
+  availability: AvailabilityAssessment[]
   goals: GoalRow[]
   parameters: Record<string, number>
   /** The dashboard sees only these months; balance and flow rows of other months are ignored */
@@ -343,6 +346,12 @@ export interface FinanceSnapshot {
   }[]
   /** Closed observations and canonical closures through the capital endpoint. */
   accountLifecycle: AccountLifecycleEvidence[]
+  /** The emergency fund: the money that can be taken at once and is promised to nobody (`moneyAtHand` of availability.ts); null — no balances, or an account that counts is missing or without a rate */
+  moneyAtHand: number | null
+  /** Set aside for goals on the same accounts; null with `moneyAtHand` */
+  goalMoney: number | null
+  /** An answer about an account is old enough to ask again */
+  answersDue: boolean
   /** Completeness of each closed month's capital without carrying balances forward. */
   capitalCoverage: { month: string; assetsKnown: boolean; /** Every bank account (the liquid money) observed and converted */ liquidKnown: boolean; capitalKnown: boolean; missingAccounts: { name: string; member: string; class: AccountClass; currency: string; lastObservedMonth: string }[] }[]
   /** Evidence for question-led analytics, computed before historical amounts are flattened. */

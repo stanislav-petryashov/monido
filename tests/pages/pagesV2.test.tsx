@@ -21,7 +21,8 @@ describe('CashFlow v2', () => {
   it('leads with the closed month and shows its savings rate', () => {
     const snapshot = flowsSnapshot()
     renderPage(<CashFlow />, snapshot)
-    expect(screen.getByText('June 2031')).toBeInTheDocument()
+    // the page's month; the closed scenario below lists months too
+    expect(screen.getAllByText('June 2031')[0].closest('details')).toBeNull()
     const rate = compareView(snapshot, 'savings_rate', String).value
     expect(rate).toBe('−55.7%')
     expect(kpi('Savings rate')).toHaveTextContent(rate)

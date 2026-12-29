@@ -185,7 +185,7 @@ export const METRICS: Catalog = {
   emergency_months: {
     value: s => fact('months')('value', emergencyFundMonths(s)),
     facts: s => [
-      money('liquidAccounts', s.capital?.liquid),
+      money('moneyAtHand', s.moneyAtHand),
       money('avgExpenses12m', avg(s.cashflow.avg12m, 'expensePerMonth')),
       money('avgExpenses3m', avg(s.cashflow.avg3m, 'expensePerMonth')),
     ],

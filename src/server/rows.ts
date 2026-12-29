@@ -2,7 +2,7 @@
 // Every write and its change_log entry go into one SQLite batch (one transaction).
 // The statement builders (insertStatement, logStatement, nextRowid) also serve the month-close wizard and the family settings.
 import { NAME_MAX } from '../domain/names'
-import { assertAvailabilityCleared } from './availability'
+import { planDropAnswers } from './availability'
 import { MIGRATION_CLOSER } from './data'
 import type { Database, PreparedStatement } from './db'
 import { commitMutation, type MutationPlan } from './mutations'
@@ -143,17 +143,19 @@ async function assertNoUser(db: Database, member: unknown): Promise<void> {
 
 /**
  * A member still named by a record, or by a row of a saved month draft (closing it would write that row), stays: the
- * record would pass to the next member given that name. Drafts are read as memberRename.ts reads them.
+ * record would pass to the next member given that name. Drafts are read as memberRename.ts reads them. What was said of
+ * accounts that are gone keeps nobody: the returned statements delete it.
  */
-async function assertMemberUnused(db: Database, member: unknown): Promise<void> {
+async function planMemberRemoval(db: Database, actor: Actor, member: string): Promise<PreparedStatement[]> {
   await assertNoUser(db, member)
-  await assertAvailabilityCleared(db, 'member', member)
   for (const table of MEMBER_TABLES) {
+    if (table === 'availability_assessments') continue
     if (await db.prepare(`SELECT 1 FROM ${table} WHERE member = ? LIMIT 1`).bind(member).first()) throw new InputError('member_in_use', 409)
   }
   for (const { draft } of await storedDrafts(db)) {
     if (draft.rows.some(row => row.member === member)) throw new InputError('member_in_use', 409)
   }
+  return planDropAnswers(db, actor, { member })
 }
 
 /** Every stored month draft, parsed; 409 `draft_conflict` when one no longer parses. */
@@ -210,7 +212,6 @@ async function assertOwned(db: Database, table: string, data: Values, before: Re
   throw new InputError('required_field', 400, { column: 'member' })
 }
 const ACCOUNT_MONTH_KEY = ['date', 'name', 'member']
-const ACCOUNT_KEY = ['name', 'member', 'currency']
 const differs = (keys: string[], a: Record<string, unknown> | null, b: Record<string, unknown> | null) => keys.some(k => (a?.[k] ?? null) !== (b?.[k] ?? null))
 
 /** monthly_cashflow keeps one row per (date, bank, member): saving a month again replaces it. */
@@ -303,7 +304,7 @@ export async function buildUpdateRow(db: Database, table: string, rowid: number,
   await assertOwned(db, table, data, before)
   await checkModuleRow(table, { data, row: { ...before, ...data } }, { db, rowid })
   if (table === 'assets' && differs(ACCOUNT_MONTH_KEY, before, { ...before, ...data })) await assertAccountMonthFree(db, { ...before, ...data }, rowid)
-  if (table === 'currencies' && 'code' in data && data.code !== before.code) { await assertNotFamilyCurrency(db, before.code); await assertAvailabilityCleared(db, 'currency', before.code) }
+  if (table === 'currencies' && 'code' in data && data.code !== before.code) await assertNotFamilyCurrency(db, before.code)
   if (table === 'members' && 'name' in data && data.name !== before.name) refuseMemberRename()
   const cols = Object.keys(data)
   return {
@@ -321,10 +322,11 @@ export async function buildDeleteRow(db: Database, table: string, rowid: number,
   assertNotRouteOnlyTable(table)
   const before = await selectRow(db, table, rowid)
   if (!before) throw new InputError('row_not_found', 404)
-  if (table === 'currencies') { await assertNotFamilyCurrency(db, before.code); await assertAvailabilityCleared(db, 'currency', before.code) }
-  if (table === 'members') await assertMemberUnused(db, before.name)
+  if (table === 'currencies') await assertNotFamilyCurrency(db, before.code)
+  const dropped = table === 'members' ? await planMemberRemoval(db, actor, String(before.name)) : []
   return {
     statements: [
+      ...dropped,
       db.prepare(`DELETE FROM ${table} WHERE rowid = ?`).bind(rowid),
       logStatement(db, actor, { table, rowid, op: 'delete', before, afterColumns: null, ts }),
     ],
@@ -366,21 +368,12 @@ export async function insertRow(db: Database, table: string, body: unknown, acto
 export async function updateRow(db: Database, table: string, rowid: number, body: unknown, actor: Actor): Promise<Record<string, unknown>> {
   return commitMutation(db, async () => {
     await assertMonthKept(db, table, rowid, body)
-    if (table === 'assets') {
-      const before = await selectRow(db, table, rowid)
-      const values = plainObject(body)
-      if (before && ['name', 'member', 'currency'].some(key => key in values && values[key] !== before[key])) await assertAvailabilityCleared(db, 'name', before.name, String(before.member ?? ''))
-    }
     return buildUpdateRow(db, table, rowid, body, actor)
   })
 }
 
 export async function deleteRow(db: Database, table: string, rowid: number, actor: Actor): Promise<void> {
   return commitMutation(db, async () => {
-    if (table === 'assets') {
-      const before = await selectRow(db, table, rowid)
-      if (before) await assertAvailabilityCleared(db, 'name', before.name, String(before.member ?? ''))
-    }
     await assertMonthKept(db, table, rowid)
     const stored = await selectRow(db, table, rowid)
     if (stored) await checkModuleDelete(table, stored, { db, rowid })
@@ -457,17 +450,14 @@ export async function revertChange(db: Database, id: number, actor: Actor): Prom
     }
 
     // Reverting an insert removes the member, as a delete does; reverting a rename is a rename.
-    if (table === 'members' && entry.op === 'insert' && after) await assertMemberUnused(db, after.name)
+    const statements = table === 'members' && entry.op === 'insert' && after ? await planMemberRemoval(db, actor, String(after.name)) : []
     if (table === 'members' && entry.op === 'update' && after && after.name !== before?.name) refuseMemberRename()
 
     // Reverting an insert or an update takes the code the change left away from the row.
     if (table === 'currencies' && entry.op !== 'delete' && after && after.code !== before?.code) {
       await assertNotFamilyCurrency(db, after.code)
-      await assertAvailabilityCleared(db, 'currency', after.code)
     }
 
-    // Reverting takes the balance's account or currency away: a confirmed availability would no longer match it.
-    if (table === 'assets' && entry.op !== 'delete' && current && differs(ACCOUNT_KEY, current, before)) await assertAvailabilityCleared(db, 'name', current.name, String(current.member ?? ''))
     // Putting a balance back (or moving it back) must not give its account a second one that month.
     if (table === 'assets' && before && (entry.op === 'delete' || differs(ACCOUNT_MONTH_KEY, current, before))) {
       await assertAccountMonthFree(db, before, entry.op === 'delete' ? null : entry.row_id)
@@ -485,7 +475,6 @@ export async function revertChange(db: Database, id: number, actor: Actor): Prom
       throw new InputError('closed_month_row', 409)
     }
 
-    const statements: PreparedStatement[] = []
     let affected = entry.row_id
     let restored = true
     if (entry.op === 'insert') {

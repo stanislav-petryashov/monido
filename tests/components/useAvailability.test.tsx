@@ -1,7 +1,8 @@
 import { createElement, type ReactNode } from 'react'
-import { renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { jsonResponse } from '../helpers/http'
 import { useAvailability } from '../../src/lib/useAvailability'
 import { makeSnapshot } from '../helpers/snapshot'
 import { buildSnapshot } from '../../src/domain/snapshot'
@@ -24,6 +25,15 @@ it('keeps its answers under the Records key: a Records-wide refresh reaches them
   await client.invalidateQueries({ queryKey: ['admin'], refetchType: 'none' })
   expect(client.getQueryState(['admin', 'availability'])?.isInvalidated).toBe(true)
 })
+it('a saved answer refreshes the snapshot: the emergency fund follows it', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ saved: true })))
+  const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
+  client.setQueryData(['admin', 'availability'], { assessments: [assessment] })
+  client.setQueryData(['snapshot', null], makeSnapshot())
+  const hook = renderHook(() => useAvailability(makeSnapshot()), { wrapper: ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children) })
+  await act(async () => { await hook.result.current.save.mutateAsync(assessment) })
+  expect(client.getQueryState(['snapshot', null])?.isInvalidated).toBe(true)
+})
 describe('useAvailability completeness', () => {
   it.each([false, true])('uses canonical coverage (known=%s)', capitalKnown => {
     const result = aggregate([{ month: '2024-03', assetsKnown: capitalKnown, liquidKnown: capitalKnown, capitalKnown, missingAccounts: [] }])
@@ -37,7 +47,7 @@ describe('useAvailability completeness', () => {
     const months = ['2024-01', '2024-02', '2024-03']
     const snapshot = buildSnapshot({ baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2024-04-15'), rateAt: () => ({}), rows: {
       assets: [{ date: '2024-01-31', name: 'Missing', member: '', currency: 'USD', class: 'bank' as const, value: 100 }, ...months.map(month => ({ ...account, date: `${month}-28` }))],
-      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], goals: [], parameters: {},
+      cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], availability: [], goals: [], parameters: {},
       closedMonths: months.map(month => ({ month, source: 'migration' as const })), closures: [], trackFlows: false, currencies: ['USD'], inflationCurrency: null,
     } })
     const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })

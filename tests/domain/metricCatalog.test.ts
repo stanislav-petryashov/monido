@@ -88,7 +88,8 @@ describe('metric catalog', () => {
     const s = makeSnapshot()
     const mortgage = s.capital!.loans[0].name
     expect(METRICS.emergency_months.value(s)).toEqual({ label: 'metrics.fact.value', value: 1.84, kind: 'months' })
-    expect(METRICS.emergency_months.facts(s)).toContainEqual({ label: 'metrics.fact.liquidAccounts', value: 19268, kind: 'money' })
+    expect(METRICS.emergency_months.facts(s)).toContainEqual({ label: 'metrics.fact.moneyAtHand', value: 19268, kind: 'money' })
+    expect(METRICS.emergency_months.facts({ ...s, moneyAtHand: 4500 })).toContainEqual({ label: 'metrics.fact.moneyAtHand', value: 4500, kind: 'money' })
     expect(METRICS.net_worth.value(s)).toMatchObject({ value: 136673, kind: 'money' })
     expect(METRICS.assets.facts(s)).toContainEqual({ label: 'accounts.class.broker', value: 31240, kind: 'money' })
     expect(METRICS.assets.facts(s)).toContainEqual({ label: 'accounts.class.real_estate', value: 134000, kind: 'money' })

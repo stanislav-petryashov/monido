@@ -2,10 +2,9 @@
   "financialQuestions": {
     "forecast": {
       "question": "L’argent disponible couvrira-t-il les mois à venir ?",
-      "answer": "Solde le plus bas dans ce scénario : {{amount}}",
       "needInputs": "Saisissez l’argent disponible, les revenus et les dépenses mensuels pour calculer le scénario.",
-      "assumptions": "Scénario mensuel dès {{month, month}}, en {{currency}}. Les revenus et dépenses suggérés reposent sur trois mois complets ; les revenus exceptionnels connus sont exclus. Vérifiez toutes les hypothèses.",
-      "settings": "Hypothèses et scénario de crise",
+      "assumptions": "Scénario mensuel dès {{month, month}}, en {{currency}}. Les revenus et dépenses suggérés sont les moyennes de douze mois clôturés au plus ; les revenus exceptionnels connus sont exclus. Vérifiez toutes les hypothèses.",
+      "settings": "Ajuster les montants et les dates",
       "starting": "Fonds de départ",
       "income": "Revenus mensuels attendus",
       "expense": "Dépenses mensuelles, crédits compris",
@@ -17,7 +16,6 @@
       "purchase": "Dépense ponctuelle supplémentaire",
       "purchaseMonth": "Mois de la dépense supplémentaire",
       "horizon": "Horizon de prévision",
-      "reset": "Réinitialiser les hypothèses",
       "results": "Résultat du scénario",
       "belowReserve": "Premier mois sous la réserve",
       "negative": "Premier mois sous zéro",
@@ -26,13 +24,22 @@
       "stress": "Scénario",
       "monthly": "Soldes mensuels",
       "values": "Référence {{base}}, Scénario {{stress}}",
-      "limitations": "Une simulation, pas une prédiction. Les dépenses restent fixes et incluent déjà les mensualités de crédit. La réserve fait partie de la trésorerie de départ. Excluez des fonds de départ l’argent des objectifs et les factures engagées ; ne saisissez pas non plus ces factures comme dépenses supplémentaires. N’ajoutez que les nouvelles dépenses qui ne sont pas déjà incluses. Les écritures réelles ne changent pas ; les brouillons sont réinitialisés quand le mois ou la devise change.",
-      "useConfirmed": "Utiliser les fonds disponibles confirmés",
+      "limitations": "Une simulation, pas une prédiction. Les dépenses restent fixes et incluent déjà les mensualités de crédit. L’argent de départ suggéré est celui qui est disponible immédiatement, sans l’argent promis aux objectifs et aux paiements ; ne saisissez pas non plus ces paiements comme dépenses supplémentaires. N’ajoutez que les nouvelles dépenses qui ne sont pas déjà incluses. Les écritures réelles ne changent pas ; les brouillons sont réinitialisés quand le mois, la devise ou l’argent disponible immédiatement change.",
       "stressControls": "Conditions de crise et dépenses supplémentaires",
       "invalidInputs": "Vérifiez les hypothèses : les montants doivent être positifs ou nuls, la baisse des revenus entre 0 et 100 %, la hausse des dépenses entre 0 et 300 %, la durée entre 0 et 12 mois entiers, et le mois de la dépense dans l’horizon.",
-      "confirmSource": "Disponibilité des comptes confirmée au {{date}}, {{currency}}. Les fonds de départ {{starting}} incluent la réserve affectée {{reserve}} ; l’argent des objectifs {{goals}} et les factures engagées {{commitments}} sont exclus.",
-      "importEditable": "Importé dans ce scénario ; toutes les hypothèses restent modifiables. Les confirmations ultérieures n’écrasent pas vos modifications.",
-      "confirmUnavailable": "Pour importer, confirmez les soldes et devises de tous les comptes pour le même mois clôturé que ce scénario."
+      "scenario": "Ce qui arrive aux revenus",
+      "scenarios": {
+        "none": "Plus aucun revenu",
+        "half": "La moitié des revenus"
+      },
+      "lasts": "De quoi tenir {{months}}.",
+      "covers": "La moitié des revenus couvre les dépenses habituelles : l’argent ne s’épuisera pas.",
+      "runsOut": "L’argent s’épuise {{month, inMonthYear}}.",
+      "notWithin_one": "L’argent ne s’épuise pas en {{count}} mois.",
+      "notWithin_many": "L’argent ne s’épuise pas en {{count}} mois.",
+      "notWithin_other": "L’argent ne s’épuise pas en {{count}} mois.",
+      "countedFrom": "Calculé à partir de {{money}} disponibles immédiatement et de dépenses habituelles de {{expense}} par mois.",
+      "lowest": "Solde le plus bas"
     }
   },
   "cashflowPage": {

@@ -1,6 +1,6 @@
 /* Available money (AvailabilityPanel): the hero `.avail-hero` with the minis and the flow bar `.avail-flow` + legend, the
    waiting state `.avail-wait`, the accounts card `.avail-accounts` with its rows `.avail-row`, the in-row editor `.avail-ed`
-   and the stored confirmations `.avail-history`. The parts' fills are `.avail-part--*`: not available at once hatched in the
+   and the question about an old answer `.avail-ask`. The parts' fills are `.avail-part--*`: not available at once hatched in the
    ink, the earmarks the three bank blues, free the primary. */
 .avail-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-3); align-items: start; margin-bottom: var(--sp-2); }
 .avail-hero__big { margin: var(--sp-05) 0; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
@@ -35,6 +35,9 @@
 .avail-wait .btn { justify-self: start; }
 :is(.avail-wait, .avail-hero__say) .avail-hero__lead { margin-top: 0; }
 
+/* the buttons under the question, or the error */
+.avail-ask { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-15); }
+.avail-accounts > .notice { margin-top: var(--sp-15); }
 .avail-rows { margin-top: var(--sp-1); }
 .avail-row { display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.2fr) 150px auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }
 .avail-row:first-child { border-top: 0; }
@@ -48,21 +51,15 @@
 .avail-ed { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-tile); background: var(--track); }
 .avail-ed .pills { flex-wrap: wrap; justify-self: start; max-width: 100%; padding: 0; border-radius: var(--r-tile); }
 .avail-ed .pills__item { white-space: normal; text-align: left; }
-.avail-ed__reuse { justify-self: start; }
 .avail-ed__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: var(--sp-15); align-items: end; }
 .avail-ed__field { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-meta); }
 /* the field (admin.css) is --track at rest: on the editor's --track it takes --paper */
 .avail-ed .admin-input:not(:focus-visible) { background: var(--paper); }
 .avail-ed__left { color: var(--text-2); font-size: var(--fs-sm); }
 .avail-ed__left b { display: block; color: var(--text-1); font-size: var(--fs-lg); font-weight: 400; }
-.avail-ed__left.is-bad, .avail-ed__left.is-bad b, .avail-ed__error, .avail-error { color: var(--error-text); }
+.avail-ed__left.is-bad, .avail-ed__left.is-bad b, .avail-ed__error { color: var(--error-text); }
 .avail-ed__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-1); }
 .avail-ed__acts > .note { margin: 0 auto 0 0; }
-
-.avail-history { margin-top: var(--sp-2); }
-.avail-history p { margin-top: var(--sp-1); color: var(--text-2); font-size: var(--fs-sm); }
-.avail-history li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-1); padding: var(--sp-05) 0; font-size: var(--fs-sm); }
-.avail-error { margin-top: var(--sp-15); }
 
 @media (max-width: 1100px) {
   .avail-hero { grid-template-columns: minmax(0, 1fr); }

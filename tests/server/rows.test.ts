@@ -287,13 +287,14 @@ describe('one balance per account a month', () => {
     expect(count(db)).toEqual({ n: 3 })
   })
 
-  it('a revert that takes an account away from a confirmed availability is refused', async () => {
+  it('a revert that changes the currency of an account leaves what was said of it, idle', async () => {
     const db = createTestDb()
     const row = await insertRow(db, 'assets', balance, actor)
     await updateRow(db, 'assets', Number(row.rowid), { currency: 'USD' }, actor)
     db.sqlite.exec("INSERT INTO availability_assessments VALUES ('2031-06', 'Quillmark Bank', 'Robin', 'USD', 100, 1, 20, 0, 0)")
-    await expect(revertChange(db, Number(log(db).at(-1)!.id), actor)).rejects.toMatchObject({ status: 409, code: 'availability_reconcile' })
-    expect(db.sqlite.prepare('SELECT currency FROM assets').get()).toEqual({ currency: 'USD' })
+    await revertChange(db, Number(log(db).at(-1)!.id), actor)
+    expect(db.sqlite.prepare('SELECT currency FROM assets').get()).toEqual({ currency: 'RUB' })
+    expect(db.sqlite.prepare('SELECT count(*) n FROM availability_assessments').get()).toEqual({ n: 1 })
   })
 })
 
@@ -615,6 +616,17 @@ describe('members with records', () => {
     db.sqlite.exec("INSERT INTO members (name) VALUES ('Robin')")
     await expect(updateRow(db, 'members', memberId(db, 'Robin'), { name: 'Robyn' }, actor)).rejects.toMatchObject({ code: 'member_rename_by_route', status: 409 })
     expect(db.sqlite.prepare('SELECT name FROM members').all()).toEqual([{ name: 'Robin' }])
+  })
+
+  it('take what was said of their accounts along, by a delete and by a revert of their insert', async () => {
+    const db = createTestDb()
+    const answer = (name: string) => db.sqlite.exec(`INSERT INTO availability_assessments (month, name, member, currency, balance, available, reserve, goals, commitments) VALUES ('2024-01', 'Gone', '${name}', 'USD', 5, 0, 0, 0, 0)`)
+    await insertRow(db, 'members', { name: 'Sam' }, actor)
+    await insertRow(db, 'members', { name: 'Kim' }, actor)
+    answer('Sam'); answer('Kim')
+    await revertChange(db, 1, actor)
+    await deleteRow(db, 'members', memberId(db, 'Kim'), actor)
+    expect(db.sqlite.prepare('SELECT * FROM availability_assessments').all()).toEqual([])
   })
 
   it('a revert that would delete or rename a member gets the same refusals', async () => {

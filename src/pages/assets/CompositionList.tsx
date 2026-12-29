@@ -24,7 +24,7 @@ interface CompositionListProps {
   onBy: (by: GroupBy) => void
   fmt: (v: number) => string
   members: string[]
-  /** What can be spent at once: `capital.liquid` */
+  /** The bank accounts' money: `capital.liquid` */
   liquid: number
   /** «over the month»: the period of the changes; null — no period, no changes */
   overLabel: string | null
@@ -34,7 +34,7 @@ interface CompositionListProps {
 
 /**
  * What the assets are made of, by type, owner or currency: a row per group with its amount, its share as a long bar
- * and its change over the period; under them, how much is available at once and how long the rest takes, for the types the family has. A dimension with one group is no choice.
+ * and its change over the period; under them, how much the bank accounts hold and how long the rest takes, for the types the family has. A dimension with one group is no choice.
  */
 export function CompositionList({ groups: all, total, totalKnown = true, by, onBy, fmt, members, liquid, overLabel, hidden = 0 }: CompositionListProps) {
   const { t } = useTranslation()
@@ -43,8 +43,6 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
   const offered = BY.filter(b => groups[b].length > 1)
   const shown = offered.includes(by) ? by : 'type'
   const share = (v: number) => (total ? (v / total) * 100 : 0)
-  // the sentence names the bank accounts only while they are what is available at once
-  const bankOnly = Math.round(liquid) === Math.round(groups.type.find(g => g.key === 'bank')?.valueBase ?? 0)
   const slower = (['broker', 'real_estate'] as const).filter(type => groups.type.some(g => g.key === type)).map(type => t(type === 'broker' ? 'pages.assets.liquidBroker' : 'pages.assets.liquidEstate'))
   const nameOf = (key: string) => (shown === 'type' ? t(`pages.assets.type.${key}`) : shown === 'member' ? key || t('pages.netWorth.noMember') : key)
 
@@ -79,7 +77,7 @@ export function CompositionList({ groups: all, total, totalKnown = true, by, onB
       </ul>
       {hidden > 0 && <Notice as="p" tone="info">{t('pages.assets.compositionHidden', { count: hidden })}</Notice>}
       {totalKnown && <p className="comp__liquid">
-        <Trans i18nKey={bankOnly ? 'pages.assets.liquid' : 'pages.assets.liquidAny'} values={{ amount: fmt(liquid) }} components={{ b: <b className="num" /> }} />
+        <Trans i18nKey="pages.assets.liquid" values={{ amount: fmt(liquid) }} components={{ b: <b className="num" /> }} />
         {slower.map(text => ` ${text}`)}
       </p>}
     </section>

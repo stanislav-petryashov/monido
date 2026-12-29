@@ -1,5 +1,4 @@
 import { HEALTH_KEYS, isIndependenceMetric } from '../../domain/health'
-import { liquidKnown } from '../../domain/overviewBlocks'
 import { FinancialAnswers } from '../../components/finance/FinancialAnswers'
 import { useTranslation } from 'react-i18next'
 import { ZoneChip } from '../../components/cards/ZoneChip'
@@ -62,7 +61,7 @@ export function HealthPage() {
   // the emergency fund has no other owner: its card carries the comparison the compare card had
   const emergency = compareView(s, 'emergency_months', fmt)
   const emergencyRows = [
-    { label: t('availability.allLiquid'), value: s.capital && liquidKnown(s) ? fmt(s.capital.liquid) : t('common.noData') },
+    { label: t('availability.allLiquid'), value: s.moneyAtHand !== null ? fmt(s.moneyAtHand) : t('common.noData') },
     ...otherWindows(emergency),
   ]
   const extras: CardExtras = key => ({

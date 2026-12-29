@@ -1,6 +1,6 @@
 // The Income and expenses page's figures over a period the person picks (a month, a quarter, a year, all time, ending at
 // a closed month) and the one baseline the page compares with: "usual" — the median month of the last six closed months
-// before the period. The 3-month averages elsewhere (avg3m, historicalBudget, the cushion) are not this page's.
+// before the period. The averages elsewhere (avg3m, avg12m, the cushion) are not this page's.
 import type { SpendingRecords } from './api'
 import { flowsByMember, monthTotals, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'

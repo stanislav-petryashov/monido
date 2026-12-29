@@ -1,5 +1,5 @@
 // Compound account writes: select authoritative dependencies, then commit rows and journals together.
-import { assertAvailabilityCleared, planAvailabilityRename } from './availability'
+import { planAvailabilityRename, planDropAnswers } from './availability'
 import type { AccountIdentity } from '../domain/api'
 import { ACCOUNT_CLASSES, listAccounts, tracksTransfers } from '../domain/accounts'
 import { MONTH_RE, monthEnd } from '../domain/dates'
@@ -73,7 +73,6 @@ export async function updateAccount(db: Database, actor: Actor, body: unknown): 
       UNION ALL SELECT 1 FROM account_transfers WHERE name = ?1 AND member = ?2
       UNION ALL SELECT 1 FROM month_drafts, json_each(month_drafts.payload, '$.rows') AS r
         WHERE json_extract(r.value, '$.name') = ?1 AND COALESCE(json_extract(r.value, '$.member'), '') = ?2 LIMIT 1`).bind(to.name, to.member).first()) throw new InputError('account_exists', 409)
-    if (values.currency !== current.currency) await assertAvailabilityCleared(db, 'name', from.name, from.member)
     const statements: PreparedStatement[] = []
     for (const row of assets) statements.push(...(await buildUpdateRow(db, 'assets', row.rowid, metadata, actor)).statements)
     for (const row of flows) statements.push(...(await buildUpdateRow(db, 'monthly_cashflow', row.rowid, { bank: to.name, member: to.member, ...currency }, actor)).statements)
@@ -113,8 +112,7 @@ export async function deleteAccount(db: Database, actor: Actor, body: unknown): 
   const account = identity(body, 'account')
   return commitMutation(db, async () => {
     const { assets, flows, transfers } = await accountRows(db, account)
-    await assertAvailabilityCleared(db, 'name', account.name, account.member)
-    const statements: PreparedStatement[] = []
+    const statements = await planDropAnswers(db, actor, account)
     for (const [table, rows] of [['assets', assets], ['monthly_cashflow', flows]] as const) {
       for (const row of rows) statements.push(...(await buildDeleteRow(db, table, row.rowid, actor)).statements)
     }

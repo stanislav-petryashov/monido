@@ -1,4 +1,5 @@
-import { forecastCash, historicalBudget, monthFlow } from '../../src/domain/financialAnalysis'
+import { emergencyFundMonths } from '../../src/domain/health'
+import { forecastCash, monthFlow, monthsLasting } from '../../src/domain/financialAnalysis'
 import { periodChange } from '../../src/domain/capitalStory'
 import { makeSnapshot } from '../helpers/snapshot'
 import type { CategorisedMonth } from '../../src/domain/spending'
@@ -27,24 +28,41 @@ it('deducts purchase once, distinguishes exhausted reserve from negative cash an
   expect(forecastCash({ ...input, incomeLossPct: 101 })).toBeNull()
 })
 
-it('averages three complete months and excludes known one-off receipts while keeping loan payments once', () => {
-  const s = makeSnapshot()
-  s.warnings = []
-  s.cashflow.closedMonth = { month: '2031-06', active: 100, passive: 0, income: 100, expense: 50, net: 50 }
-  s.cashflow.rows = ['2031-04', '2031-05', '2031-06'].flatMap(month => [
-    { month, bank: 'Bank', member: '', currency: 'USD', active: 100, passive: 0, expense: 30, activeBase: 100, passiveBase: 0, expenseBase: 30 },
-    { month, bank: 'Loan', member: '', currency: 'USD', loan: true as const, active: 0, passive: 0, expense: 20, activeBase: 0, passiveBase: 0, expenseBase: 20 },
-  ])
-  s.analysisMonths = ['2031-04', '2031-05', '2031-06'].map(month => ({ month, capital: true, cashflow: true }))
-  s.income.months = [{ ...categoryMonth('2031-06', 60), categories: [{ categoryId: 2, name: 'Bonus', kind: 'optional', flow: 'active', oneOff: true, amountBase: 60 }] }]
-  expect(historicalBudget(s)).toMatchObject({ income: 80, expense: 50, months: ['2031-04', '2031-05', '2031-06'] })
-  // a gap elsewhere in the history does not void three known months (the same baseline as the reserve's)
-  s.warnings = [{ code: 'missing_balance', params: { month: '2030-01' } }]
-  expect(historicalBudget(s)).toMatchObject({ income: 80, expense: 50 })
-  s.cashflow.rows = s.cashflow.rows.filter(r => r.month !== '2031-05')
-  expect(historicalBudget(s)).toBeNull()
+describe('monthsLasting', () => {
+  const months = ['2031-04', '2031-05', '2031-06']
+  /** 7500 at hand; each month 2000 of income (a 600 bonus more in June) and 1500 of expenses */
+  const family = (over: Partial<ReturnType<typeof makeSnapshot>> = {}) => {
+    const s = makeSnapshot({ moneyAtHand: 7500, ...over })
+    s.cashflow.rows = months.map(month => ({ month, bank: 'Bank', member: '', currency: 'USD', active: 0, passive: 0, expense: 1500, activeBase: month === '2031-06' ? 2600 : 2000, passiveBase: 0, expenseBase: 1500 }))
+    s.cashflow.avg12m = { months: 3, incomePerMonth: 2200, expensePerMonth: 1500, passivePerMonth: 0, netPerMonth: 700, ratePct: 31.82 }
+    s.income.months = [{ ...categoryMonth('2031-06', 600), categories: [{ categoryId: 2, name: 'Bonus', kind: 'optional', flow: 'active', oneOff: true, amountBase: 600 }] }]
+    s.health!.metrics.emergency_months = { value: 5, zone: 'green' }
+    return s
+  }
+  it('without income is the emergency fund, with half of the usual income longer; a one-off bonus is not usual', () => {
+    const s = family()
+    expect(monthsLasting(s, 0)).toEqual({ months: 5, covers: false, money: 7500, expense: 1500, income: 2000 })
+    expect(monthsLasting(s, 0)!.months).toBe(emergencyFundMonths(s))
+    expect(monthsLasting(s, 0.5)!.months).toBe(15)
+    // nor does a bonus of a month the averages leave out change it
+    s.income.months.push({ ...s.income.months[0], month: '2030-01' })
+    expect(monthsLasting(s, 0.5)!.income).toBe(2000)
+    // rounded as the health card rounds it
+    expect(monthsLasting(family({ moneyAtHand: 2917.65 }), 0)!.months).toBe(1.95)
+  })
+  it('never runs out when half the income covers the expenses', () => {
+    const s = family()
+    s.cashflow.avg12m = { ...s.cashflow.avg12m, incomePerMonth: 3200 }
+    expect(monthsLasting(s, 0.5)).toMatchObject({ months: null, covers: true, income: 3000 })
+  })
+  it('is zero months with nothing at hand, and unknown without the money or the expenses', () => {
+    expect(monthsLasting(family({ moneyAtHand: 0 }), 0)!.months).toBe(0)
+    expect(monthsLasting(family({ moneyAtHand: null }), 0)).toBeNull()
+    const s = family()
+    s.cashflow.avg12m = { ...s.cashflow.avg12m, months: 0, expensePerMonth: 0 }
+    expect(monthsLasting(s, 0)).toBeNull()
+  })
 })
-
 
 it('gives the flow of a month only when all its flows are known and the month is complete', () => {
   const s = makeSnapshot()
@@ -66,7 +84,7 @@ it('a gap outside the bridge\'s months (a goal in a currency without a rate) doe
   const rows = {
     assets: months.map((m, i) => ({ date: new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).toISOString().slice(0, 10), class: 'bank', name: 'A', value: 10000 + 1000 * i, currency: 'USD', member: 'Robin' })),
     cashflow: months.map(m => ({ date: `${m}-01`, bank: 'A', member: 'Robin', active_income: 3000, passive_income: 0, expense: 2000, currency: 'USD' })),
-    loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], closures: [],
+    loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], availability: [], closures: [],
     parameters: {}, closedMonths: months.map(month => ({ month, source: 'wizard' as const })), trackFlows: true, currencies: ['USD', 'KZT'], inflationCurrency: null,
   }
   const bridge = (goals: unknown[]) => periodChange(buildSnapshot({ rows: { ...rows, goals } as never, rateAt: () => ({}), baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-09-10T00:00:00Z') }).capitalChange, ['2031-07', '2031-08'])

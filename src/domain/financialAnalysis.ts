@@ -1,4 +1,5 @@
 // Question-led financial analysis. Every result uses closed monthly observations; unknown is never zero.
+import { averagedRows, fundExpense, PLAN_MONTHS } from './cashflow'
 import { MONTH_RE, shiftMonth } from './dates'
 import { round2 } from './fx'
 import type { FinanceSnapshot } from './types'
@@ -16,24 +17,19 @@ export function monthFlow(s: FinanceSnapshot, month: string): { income: number; 
   return { income: rows.reduce((n, r) => n + r.activeBase! + r.passiveBase!, 0), expense: rows.reduce((n, r) => n + r.expenseBase!, 0) }
 }
 
-/** Three contiguous months, all-in expenses (including debt once), known one-off income excluded.
- * Unallocated income remains an estimate; callers must label these as editable historical assumptions.
+/**
+ * How long the money at hand lasts when only `incomeLeft` of the usual income comes in: the year's averages
+ * (`avg12m`), known one-off income left out. Without income it is the emergency fund. `covers`: that income pays
+ * the usual expenses, the money does not run out. Null — the money or the expenses are unknown.
  */
-export function historicalBudget(s: FinanceSnapshot) {
-  const end = s.asOf.closedMonth
-  if (!end || !s.trackFlows) return null
-  const months = Array.from({ length: 3 }, (_, i) => shiftMonth(end, i - 2))
-  const flows = months.map(m => monthFlow(s, m))
-  if (flows.some(f => f === null)) return null
-  let income = 0, expense = 0
-  for (const [i, month] of months.entries()) {
-    income += flows[i]!.income
-    expense += flows[i]!.expense
-    const oneOff = s.income.months.find(m => m.month === month)?.categories.filter(c => c.oneOff) ?? []
-    if (oneOff.some(c => !finite(c.amountBase))) return null
-    income -= oneOff.reduce((sum, c) => sum + c.amountBase!, 0)
-  }
-  return { income: round2(Math.max(0, income / 3)), expense: round2(expense / 3), months }
+export function monthsLasting(s: FinanceSnapshot, incomeLeft: 0 | 0.5): { months: number | null; covers: boolean; money: number; expense: number; income: number } | null {
+  const year = s.cashflow.avg12m, money = s.moneyAtHand, expense = fundExpense(year)
+  if (money === null || !expense) return null
+  const averaged = new Set(averagedRows(s.cashflow.rows, s.asOf.closedMonth, PLAN_MONTHS).map(r => r.month))
+  const oneOff = s.income.months.filter(m => averaged.has(m.month)).flatMap(m => m.categories).filter(c => c.oneOff).reduce((sum, c) => sum + (c.amountBase ?? 0), 0)
+  const income = round2(Math.max(0, year.incomePerMonth - oneOff / year.months))
+  const gap = expense - income * incomeLeft
+  return { months: gap > 0 ? round2(money / gap) : null, covers: gap <= 0, money, expense, income }
 }
 
 export interface ForecastInput {

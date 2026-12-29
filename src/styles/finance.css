@@ -2,6 +2,7 @@
 .financial-answer { scroll-margin-top: var(--sp-3); }
 .financial-question__heading { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--sp-1); }
 .financial-question__answer { font-size: var(--fs-lg); margin-bottom: var(--sp-2); }
+.pills + .financial-question__answer { margin-top: var(--sp-3); }
 .financial-values { display: grid; gap: var(--sp-1); margin-block: var(--sp-2); }
 .financial-values > div { display: flex; justify-content: space-between; gap: var(--sp-2); padding-block: var(--sp-1); border-bottom: 1px solid var(--rule); }
 .financial-values dd { font-variant-numeric: tabular-nums; text-align: right; font-weight: 400; }
@@ -37,6 +38,8 @@
 .capital-chart__tooltip .note { margin-bottom: 0; }
 .capital-history__growth { border-top: 1px solid var(--rule); padding-top: var(--sp-1); }
 @media (max-width: 640px) {
+  .financial-answer > .pills { display: flex; border-radius: var(--r-tile); }
+  .financial-answer > .pills .pills__item { flex: 1 1 auto; padding-inline: var(--sp-1); }
   .capital-history__legend { gap: var(--sp-15); }
   .capital-history__legend > div { max-width: 10rem; }
   .capital-chart__values { grid-template-columns: 1fr; gap: var(--sp-1); }

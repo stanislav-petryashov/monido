@@ -9,10 +9,6 @@ import { insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 
 const TABLE = 'availability_assessments'
 type Stored = Record<string, unknown> & { rowid: number }
-export async function readAvailability(db: Database): Promise<AvailabilityAssessment[]> {
-  const { results } = await db.prepare(`SELECT * FROM ${TABLE} ORDER BY month DESC, name, member`).all()
-  return results.map(row => ({ month: String(row.month), name: String(row.name), member: String(row.member), currency: String(row.currency), balance: Number(row.balance), available: row.available === 1, reserve: Number(row.reserve), goals: Number(row.goals), commitments: Number(row.commitments) }))
-}
 function identity(body: unknown) {
   const row = plainObject(body)
   if (typeof row.month !== 'string' || !MONTH_RE.test(row.month) || typeof row.name !== 'string' || !row.name.trim() || typeof row.member !== 'string') throw new InputError('invalid_value', 400, { column: 'month' })
@@ -38,26 +34,23 @@ export async function saveAvailability(db: Database, actor: Actor, body: unknown
     const statement = before
       ? db.prepare(`UPDATE ${TABLE} SET currency = ?, balance = ?, available = ?, reserve = ?, goals = ?, commitments = ? WHERE rowid = ?`).bind(data.currency, data.balance, values.available, data.reserve, data.goals, data.commitments, rowid)
       : insertStatement(db, TABLE, columns, values, rowid)
-    return { statements: [statement, logStatement(db, actor, { table: TABLE, rowid, op: before ? 'update' : 'insert', before: before ? withoutRowid(before) : null, afterColumns: columns })], result: { saved: true as const } }
+    // the page is on an older month only while newer ones are reopened: what is said now replaces what was said of them
+    const newer = await planDropAnswers(db, actor, { ...key, after: key.month })
+    return { statements: [...newer, statement, logStatement(db, actor, { table: TABLE, rowid, op: before ? 'update' : 'insert', before: before ? withoutRowid(before) : null, afterColumns: columns })], result: { saved: true as const } }
   })
 }
-export async function removeAvailability(db: Database, actor: Actor, body: unknown): Promise<{ deleted: true }> {
-  requireRight(actor, 'edit')
-  const key = identity(body)
-  return commitMutation(db, async () => {
-    const before = await find(db, key)
-    if (!before) throw new InputError('row_not_found', 404)
-    return { statements: [db.prepare(`DELETE FROM ${TABLE} WHERE rowid = ?`).bind(before.rowid), logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'delete', before: withoutRowid(before), afterColumns: null })], result: { deleted: true as const } }
-  })
-}
-
-/** Renaming preserves confirmations, but currency correction/deletion requires explicitly clearing them first. */
+/** The answers go to the new name; those left there by an account that is gone are dropped. */
 export async function planAvailabilityRename(db: Database, actor: Actor, from: AccountIdentity, to: AccountIdentity): Promise<PreparedStatement[]> {
   const { results } = await db.prepare(`SELECT rowid, * FROM ${TABLE} WHERE name = ? AND member = ?`).bind(from.name, from.member).all<Stored>()
   const columns = await tableColumns(db, TABLE)
-  return results.flatMap(before => [db.prepare(`UPDATE ${TABLE} SET name = ?, member = ? WHERE rowid = ?`).bind(to.name, to.member, before.rowid), logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'update', before: withoutRowid(before), afterColumns: columns })])
+  return [...await planDropAnswers(db, actor, to), ...results.flatMap(before => [db.prepare(`UPDATE ${TABLE} SET name = ?, member = ? WHERE rowid = ?`).bind(to.name, to.member, before.rowid), logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'update', before: withoutRowid(before), afterColumns: columns })])]
 }
-export async function assertAvailabilityCleared(db: Database, column: 'name' | 'member' | 'currency', value: unknown, member?: string): Promise<void> {
-  const row = await db.prepare(`SELECT 1 FROM ${TABLE} WHERE ${column} = ?${member !== undefined ? ' AND member = ?' : ''} LIMIT 1`).bind(value, ...(member !== undefined ? [member] : [])).first()
-  if (row) throw new InputError('availability_reconcile', 409)
+
+/** Deletes what the family said of an account, or of every account of a member; `after` — only of the months after it. */
+export async function planDropAnswers(db: Database, actor: Actor, { name, member, after = '' }: { name?: string; member: string; after?: string }): Promise<PreparedStatement[]> {
+  const { results } = await db.prepare(`SELECT rowid, * FROM ${TABLE} WHERE member = ?1 AND (?2 IS NULL OR name = ?2) AND month > ?3`).bind(member, name ?? null, after).all<Stored>()
+  return results.flatMap(before => [
+    db.prepare(`DELETE FROM ${TABLE} WHERE rowid = ?`).bind(before.rowid),
+    logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'delete', before: withoutRowid(before), afterColumns: null }),
+  ])
 }
