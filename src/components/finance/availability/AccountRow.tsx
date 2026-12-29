@@ -61,7 +61,7 @@ export function AccountRow({ account, assessment, status, askAgain, month, membe
     <div className="avail-row__caption">{Array.isArray(caption) ? caption.length > 0 && <MetaList items={caption} /> : caption}</div>
     <div className="avail-row__bal">
       <span className="num">{money(account.value, account.currency)}</span>
-      {shown && <Chip color={CHIP[shown]}>{t(`availability.status.${shown}`)}</Chip>}
+      {shown && <Chip color={CHIP[shown]}>{t(shown === 'invalid' ? 'availability.overAllocated' : `availability.status.${shown}`)}</Chip>}
     </div>
     {onAction ? <button type="button" className={`btn ${confirmed ? 'btn--quiet' : 'btn--ghost'} avail-row__act`} aria-expanded={open} onClick={onAction}
       aria-label={t(`availability.${action}Name`, { name: account.name })}>{t(`availability.${action}`)}</button>

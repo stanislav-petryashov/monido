@@ -30,8 +30,7 @@
       "unavailable": "No disponible",
       "unknown": "Falta una respuesta",
       "negative": "Saldo negativo",
-      "missingFx": "Sin tipo de cambio",
-      "invalid": "Hay que cuadrar lo apartado"
+      "missingFx": "Sin tipo de cambio"
     },
     "change": "Cambiar",
     "changeName": "Cambiar {{name}}",

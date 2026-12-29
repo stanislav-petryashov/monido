@@ -78,7 +78,7 @@ export function dueForAnswer(account: AccountValue, answers: readonly Availabili
  * The month's accounts with the answer in force for each, and what they hold in the snapshot's currency, split into the
  * cushion, the goals', the payments' and the free money. The totals wait (null) for an account nobody was asked about that is not a
  * bank one, for more set aside than there is, for a rate and for complete balances. What bank accounts are overdrawn by
- * comes off the free money.
+ * comes off the free money, then off the cushion, the goals' and the payments' money.
  */
 export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete: boolean) {
   let blocked = !complete || month === null || accounts.length === 0, overdrawn = 0
@@ -112,7 +112,12 @@ export function aggregateAvailability(month: string | null, accounts: readonly A
       due: month !== null && dueForAnswer(account, assessments, month),
     }
   })
-  totals.free = Math.max(0, totals.free - overdrawn)
+  let debt = overdrawn
+  for (const key of ['free', 'reserve', 'goals', 'commitments'] as const) {
+    const paid = Math.min(totals[key], debt)
+    totals[key] -= paid
+    debt -= paid
+  }
   for (const key of ['reserve', 'goals', 'commitments', 'free'] as const) totals[key] = round2(totals[key])
   const available = round2(totals.reserve + totals.goals + totals.commitments + totals.free)
   return { available: blocked ? null : available, reserve: blocked ? null : totals.reserve, goals: blocked ? null : totals.goals,
@@ -159,7 +164,8 @@ export interface CushionView {
   perMonth: number | null
   /** CUSHION_GOAL_MONTHS of them; null with `perMonth` */
   goal: number | null
-  /** The emergency fund's months, as on every page; null — unknown */
+  /** The emergency fund: the money at hand and its months, as on every page; null — unknown */
+  atHand: number | null
   months: number | null
   /** The money at hand is under the goal: all of it is the cushion */
   short: boolean
@@ -177,7 +183,7 @@ export function cushionView(drawn: NonNullable<ReturnType<typeof availabilityPar
   const short = goal !== null && atHand.amount !== null && atHand.amount < goal
   const setAside = drawn.available > amount('free')
   return {
-    perMonth, goal, short, months: atHand.months,
+    perMonth, goal, short, atHand: atHand.amount, months: atHand.months,
     split: setAside || amount('unavailable') > 0, free: goal === null ? setAside : !short,
   }
 }

@@ -1,4 +1,5 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { useState } from 'react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import { ForecastPanel } from '../../../src/components/finance/ForecastPanel'
 import { makeSnapshot } from '../../helpers/snapshot'
 import { renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../helpers/render'
@@ -67,10 +68,16 @@ it('without the money or the expenses offers no scenario, says what is missing, 
 })
 
 it('a changed answer about an account starts the draft again', () => {
-  const view = draw()
+  let change: (s: ReturnType<typeof family>) => void = () => {}
+  function Host() {
+    const [s, set] = useState(() => family())
+    change = set
+    return <ForecastPanel snapshot={s} />
+  }
+  const { container } = renderWithSnapshot(<Host />, family())
   fireEvent.change(field('starting'), { target: { value: '1' } })
-  view.rerender(<ForecastPanel snapshot={family({ moneyAtHand: 3000 })} />)
-  expect(answer(view.container)).toHaveTextContent('Lasts 2 mo.')
+  act(() => change(family({ moneyAtHand: 3000 })))
+  expect(answer(container)).toHaveTextContent('Lasts 2 mo.')
   expect(field('starting')).toHaveValue('3,000')
 })
 

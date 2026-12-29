@@ -101,7 +101,6 @@ export async function readTrackFlows(db: Database): Promise<boolean> {
   return await readSetting(db, 'track_flows') !== '0'
 }
 
-/** Every table the snapshot needs, normalized to domain input rows. */
 /** What the family said of its accounts, the newest month first */
 export async function loadAvailability(db: Database): Promise<AvailabilityAssessment[]> {
   const rows = await allRows(db, 'SELECT * FROM availability_assessments ORDER BY month DESC, name, member')
@@ -111,6 +110,7 @@ export async function loadAvailability(db: Database): Promise<AvailabilityAssess
   }))
 }
 
+/** Every table the snapshot needs, normalized to domain input rows. */
 export async function loadAll(db: Database): Promise<FinanceRows> {
   const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, realEstate, loans, earlyPayments, transfers, availability, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
     loadAssets(db),

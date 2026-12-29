@@ -30,8 +30,7 @@
       "unavailable": "Nicht verfügbar",
       "unknown": "Antwort nötig",
       "negative": "Negativer Saldo",
-      "missingFx": "Kein Wechselkurs",
-      "invalid": "Zweckbindungen müssen abgeglichen werden"
+      "missingFx": "Kein Wechselkurs"
     },
     "change": "Ändern",
     "changeName": "{{name}} ändern",

@@ -44,6 +44,9 @@ describe('monthsLasting', () => {
     expect(monthsLasting(s, 0)).toEqual({ months: 5, covers: false, money: 7500, expense: 1500, income: 2000 })
     expect(monthsLasting(s, 0)!.months).toBe(emergencyFundMonths(s))
     expect(monthsLasting(s, 0.5)!.months).toBe(15)
+    // nor does a bonus of a month the averages leave out change it
+    s.income.months.push({ ...s.income.months[0], month: '2030-01' })
+    expect(monthsLasting(s, 0.5)!.income).toBe(2000)
     // rounded as the health card rounds it
     expect(monthsLasting(family({ moneyAtHand: 2917.65 }), 0)!.months).toBe(1.95)
   })

@@ -97,8 +97,17 @@ describe('the hero, confirmed', () => {
     expect(h.getByText(/committed payments: 4 mo of usual expenses/)).toBeInTheDocument()
     expect(hero().querySelector('.avail-mini')).toHaveTextContent('Set aside for the cushion$4,400')
     expect(h.getByText('2.2 mo of expenses, goal 3 mo')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Available at once$15,500')
+    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Can be taken at once and is not promised$12,400')
     expect(h.getByText('lasts 6.2 mo, as in Financial health')).toBeInTheDocument()
+  })
+  it('puts the months beside the money they are counted from', async () => {
+    const s = snap()
+    s.health!.metrics.emergency_months!.value = 9.9
+    await draw({ ...s, moneyAtHand: 12345 })
+    const mini = hero().querySelector('.avail-mini')
+    expect(mini).toHaveTextContent('Can be taken at once and is not promised$12,345')
+    expect(mini).toHaveTextContent('lasts 9.9 mo, as in Financial health')
+    expect(mini).not.toHaveTextContent('$15,500')
   })
   it('leaves the months out without known expenses', async () => {
     spending = { months: 0, expensePerMonth: 0 }

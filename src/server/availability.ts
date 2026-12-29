@@ -34,7 +34,9 @@ export async function saveAvailability(db: Database, actor: Actor, body: unknown
     const statement = before
       ? db.prepare(`UPDATE ${TABLE} SET currency = ?, balance = ?, available = ?, reserve = ?, goals = ?, commitments = ? WHERE rowid = ?`).bind(data.currency, data.balance, values.available, data.reserve, data.goals, data.commitments, rowid)
       : insertStatement(db, TABLE, columns, values, rowid)
-    return { statements: [statement, logStatement(db, actor, { table: TABLE, rowid, op: before ? 'update' : 'insert', before: before ? withoutRowid(before) : null, afterColumns: columns })], result: { saved: true as const } }
+    // the page is on an older month only while newer ones are reopened: what is said now replaces what was said of them
+    const newer = await planDropAnswers(db, actor, { ...key, after: key.month })
+    return { statements: [...newer, statement, logStatement(db, actor, { table: TABLE, rowid, op: before ? 'update' : 'insert', before: before ? withoutRowid(before) : null, afterColumns: columns })], result: { saved: true as const } }
   })
 }
 /** The answers go to the new name; those left there by an account that is gone are dropped. */
@@ -44,9 +46,9 @@ export async function planAvailabilityRename(db: Database, actor: Actor, from: A
   return [...await planDropAnswers(db, actor, to), ...results.flatMap(before => [db.prepare(`UPDATE ${TABLE} SET name = ?, member = ? WHERE rowid = ?`).bind(to.name, to.member, before.rowid), logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'update', before: withoutRowid(before), afterColumns: columns })])]
 }
 
-/** Deletes what the family said of an account, or of every account of a member. */
-export async function planDropAnswers(db: Database, actor: Actor, { name, member }: { name?: string; member: string }): Promise<PreparedStatement[]> {
-  const { results } = await db.prepare(`SELECT rowid, * FROM ${TABLE} WHERE member = ?1 AND (?2 IS NULL OR name = ?2)`).bind(member, name ?? null).all<Stored>()
+/** Deletes what the family said of an account, or of every account of a member; `after` — only of the months after it. */
+export async function planDropAnswers(db: Database, actor: Actor, { name, member, after = '' }: { name?: string; member: string; after?: string }): Promise<PreparedStatement[]> {
+  const { results } = await db.prepare(`SELECT rowid, * FROM ${TABLE} WHERE member = ?1 AND (?2 IS NULL OR name = ?2) AND month > ?3`).bind(member, name ?? null, after).all<Stored>()
   return results.flatMap(before => [
     db.prepare(`DELETE FROM ${TABLE} WHERE rowid = ?`).bind(before.rowid),
     logStatement(db, actor, { table: TABLE, rowid: before.rowid, op: 'delete', before: withoutRowid(before), afterColumns: null }),

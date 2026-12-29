@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { availabilityParts, confirmationProgress, CushionView } from '../../../domain/availability'
+import type { AvailabilityPartKey, availabilityParts, confirmationProgress, CushionView } from '../../../domain/availability'
 import { round2 } from '../../../domain/fx'
 import { CUSHION_GOAL_MONTHS } from '../../../domain/health'
 import { fmtMonth, fmtMonths, fmtPct } from '../../../lib/formatters'
@@ -52,9 +52,11 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, cushion
       </div>
     </section>
   }
-  const amount = (key: 'unavailable' | 'reserve' | 'free') => parts.parts.find(p => p.key === key)!.amount
+  const amount = (key: AvailabilityPartKey) => parts.parts.find(p => p.key === key)!.amount
   const reserve = amount('reserve'), free = amount('free')
   const { perMonth } = cushion
+  // money promised to goals or payments is at once too, but the months are not counted from it
+  const promised = !hidden && cushion.atHand !== null && cushion.months !== null && amount('goals') + amount('commitments') > 0
   // privacy mode does not tell which side of the goal the money is on
   const isFree = cushion.free && !hidden
   const drawn = cushion.split || cushion.free
@@ -67,7 +69,7 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, cushion
     {cushion.short && <p className="note">{t('availability.spendingNote', { amount: money(perMonth!, baseCurrency) })}</p>}
     {perMonth === null && <p className="note">{t('availability.noCoverage')}</p>}
   </>
-  const reserveMeta = reserve === 0 && !hidden ? t('availability.reserveNone', { months: goalMonths }) : [perMonth !== null && t('availability.reserveMonths', { months: masked(fmtMonths(reserve / perMonth)) }), t('availability.reserveGoal', { months: goalMonths })].filter(Boolean).join(', ')
+  const reserveMeta = reserve === 0 && !hidden ? t('availability.reserveNone', { months: goalMonths }) : [perMonth !== null && t('availability.reserveMonths', { months: masked(fmtMonths(round2(reserve / perMonth))) }), t('availability.reserveGoal', { months: goalMonths })].filter(Boolean).join(', ')
   return <section className="card card--p avail-hero" aria-label={t('availability.heroLabel')}>
     <div>
       <div className="figure-label">{t(`availability.${label}`, { month: fmtMonth(month) })}</div>
@@ -75,7 +77,7 @@ export function AvailabilityHero({ month, baseCurrency, parts, progress, cushion
       {drawn && lead}
       {drawn && <RecordKpis className="avail-mini" cells={[
         { key: 'reserve', label: t('availability.reserveSetAside'), value: money(reserve, baseCurrency), meta: reserveMeta || null },
-        { key: 'available', label: t('availability.available'), value: money(parts.available, baseCurrency), meta: cushion.months === null ? t('availability.availableShare', { share: masked(fmtPct(parts.availableShare)) }) : t('availability.availableMonths', { months: masked(fmtMonths(cushion.months)) }) },
+        { key: 'available', label: t(promised ? 'availability.allLiquid' : 'availability.available'), value: money(promised ? cushion.atHand! : parts.available, baseCurrency), meta: cushion.months === null ? t('availability.availableShare', { share: masked(fmtPct(parts.availableShare)) }) : t('availability.availableMonths', { months: masked(fmtMonths(cushion.months)) }) },
       ]} />}
     </div>
     {drawn ? <FlowBar parts={parts} free={isFree} baseCurrency={baseCurrency} links={links} money={money} /> : <div className="avail-hero__say">{lead}</div>}

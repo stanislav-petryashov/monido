@@ -930,7 +930,8 @@ describe('live purchase explanation regressions', () => {
 
 describe('money set aside for goals', () => {
   // 4000 at hand and 6000 more set aside for goals
-  const ctx = ctxOf({ liquid: 4000, goalMoney: 6000 })
+  const goal = { id: 'trip', name: 'Trip', target: 8000, current: 6000, target_date: '2034-01-31', emoji: null, currency: 'USD' }
+  const ctx = ctxOf({ liquid: 4000, goalMoney: 6000, goals: [goal, { ...goal, id: 'other', current: 0 }] })
   const buy = (amount: number, goalId?: string) => evaluateScenario(ctx, { kind: 'buy_now', amount, currency: 'USD', ...(goalId ? { goalId } : {}) }, {})
 
   it('pays for its goal first: the fund stays', () => {
@@ -938,6 +939,10 @@ describe('money set aside for goals', () => {
     expect(i.cashFunding).toEqual({ requiredNow: 6000, shortfall: 0, fromGoals: 6000 })
     expect(i.after.liquid).toBe(4000)
     expect(i.after.emergencyMonths).toBe(i.now.emergencyMonths)
+  })
+  it('of another goal does not stand in for a goal with nothing saved', () => {
+    expect(buy(3000, 'other').cashFunding).toEqual({ requiredNow: 3000, shortfall: 0 })
+    expect(buy(3000, 'other').after.liquid).toBe(1000)
   })
   it('pays for anything else only after the money at hand', () => {
     expect(buy(3000).cashFunding).toEqual({ requiredNow: 3000, shortfall: 0 })

@@ -140,6 +140,10 @@ describe('advisorContext', () => {
     expect(ctx.goals).toEqual([{ id: 'car', name: 'Car', target: 11000, current: 2200, target_date: '2033-01-31', emoji: null, currency: 'USD' }])
   })
 
+  it('takes the money at hand and the goals\' money of the snapshot', () => {
+    expect(advisorContext(makeSnapshot({ moneyAtHand: 4500, goalMoney: 700 }), TODAY)).toMatchObject({ liquid: 4500, goalMoney: 700 })
+  })
+
   it('an empty snapshot gives zeros, unknown liquid money and no earners, never NaN', () => {
     const s = makeSnapshot()
     const ctx = advisorContext(makeSnapshot({

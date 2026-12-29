@@ -30,8 +30,7 @@
       "unavailable": "Non disponible",
       "unknown": "Réponse attendue",
       "negative": "Solde négatif",
-      "missingFx": "Pas de taux de change",
-      "invalid": "Affectations à rapprocher"
+      "missingFx": "Pas de taux de change"
     },
     "change": "Modifier",
     "changeName": "Modifier {{name}}",

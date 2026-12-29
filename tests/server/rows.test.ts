@@ -618,6 +618,17 @@ describe('members with records', () => {
     expect(db.sqlite.prepare('SELECT name FROM members').all()).toEqual([{ name: 'Robin' }])
   })
 
+  it('take what was said of their accounts along, by a delete and by a revert of their insert', async () => {
+    const db = createTestDb()
+    const answer = (name: string) => db.sqlite.exec(`INSERT INTO availability_assessments (month, name, member, currency, balance, available, reserve, goals, commitments) VALUES ('2024-01', 'Gone', '${name}', 'USD', 5, 0, 0, 0, 0)`)
+    await insertRow(db, 'members', { name: 'Sam' }, actor)
+    await insertRow(db, 'members', { name: 'Kim' }, actor)
+    answer('Sam'); answer('Kim')
+    await revertChange(db, 1, actor)
+    await deleteRow(db, 'members', memberId(db, 'Kim'), actor)
+    expect(db.sqlite.prepare('SELECT * FROM availability_assessments').all()).toEqual([])
+  })
+
   it('a revert that would delete or rename a member gets the same refusals', async () => {
     const db = createTestDb()
     await insertRow(db, 'members', { name: 'Sam' }, actor)

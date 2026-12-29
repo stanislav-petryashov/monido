@@ -30,8 +30,7 @@
       "unavailable": "不可动用",
       "unknown": "需要回答",
       "negative": "余额为负",
-      "missingFx": "无汇率",
-      "invalid": "预留金额需要核对"
+      "missingFx": "无汇率"
     },
     "change": "修改",
     "changeName": "修改{{name}}",

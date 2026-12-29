@@ -346,13 +346,13 @@ export interface FinanceSnapshot {
   }[]
   /** Closed observations and canonical closures through the capital endpoint. */
   accountLifecycle: AccountLifecycleEvidence[]
-  /** Completeness of each closed month's capital without carrying balances forward. */
   /** The emergency fund: the money that can be taken at once and is promised to nobody (`moneyAtHand` of availability.ts); null — no balances, or an account that counts is missing or without a rate */
   moneyAtHand: number | null
   /** Set aside for goals on the same accounts; null with `moneyAtHand` */
   goalMoney: number | null
   /** An answer about an account is old enough to ask again */
   answersDue: boolean
+  /** Completeness of each closed month's capital without carrying balances forward. */
   capitalCoverage: { month: string; assetsKnown: boolean; /** Every bank account (the liquid money) observed and converted */ liquidKnown: boolean; capitalKnown: boolean; missingAccounts: { name: string; member: string; class: AccountClass; currency: string; lastObservedMonth: string }[] }[]
   /** Evidence for question-led analytics, computed before historical amounts are flattened. */
   analysisMonths: { month: string; capital: boolean; cashflow: boolean }[]

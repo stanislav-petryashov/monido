@@ -21,7 +21,9 @@ describe('availability', () => {
     const debt = (over: Partial<AccountValue>) => ({ ...account, name: 'Debt', value: -20, valueBase: -40, ...over })
     expect(aggregateAvailability('2024-03', [account, debt({})], [assessment])).toMatchObject({ available: 160, reserve: 40, goals: 60, commitments: 20, free: 40, overdrawn: 40 })
     expect(aggregateAvailability('2024-03', [account, debt({ class: 'broker' })], [assessment])).toMatchObject({ available: 200, free: 80, overdrawn: 0 })
-    expect(aggregateAvailability('2024-03', [account, debt({ valueBase: -900 })], [assessment])).toMatchObject({ available: 120, free: 0, overdrawn: 900 })
+    expect(aggregateAvailability('2024-03', [account, debt({ valueBase: -900 })], [assessment])).toMatchObject({ available: 0, reserve: 0, goals: 0, commitments: 0, free: 0, overdrawn: 900 })
+    // more than the free money: the cushion pays the rest, as in the fund's months
+    expect(aggregateAvailability('2024-03', [account, debt({ valueBase: -100 })], [assessment])).toMatchObject({ available: 100, reserve: 20, goals: 60, commitments: 20, free: 0, overdrawn: 100 })
     expect(aggregateAvailability('2024-03', [account, debt({ valueBase: null })], [assessment]).free).toBeNull()
   })
   it('keeps an answer whatever the month and the balance since, and says from when to ask again', () => {
@@ -126,12 +128,16 @@ describe('cushionView', () => {
   }
 
   it('calls nothing free under three months of expenses, from the first closed month on', () => {
-    expect(view([cash(500)], [], year(1, 1000))).toEqual({ perMonth: 1000, goal: 3000, months: 0.5, short: true, split: false, free: false })
+    expect(view([cash(500)], [], year(1, 1000))).toEqual({ perMonth: 1000, goal: 3000, atHand: 500, months: 0.5, short: true, split: false, free: false })
     expect(view([cash(3000)], [], year(1, 1000))).toMatchObject({ short: false, split: false, free: true })
   })
   it('counts the cushion set aside, not the money promised to goals and payments', () => {
     expect(view([cash(4000)], [answer(cash(4000), { reserve: 3000 })], year(12, 1000))).toMatchObject({ months: 4, short: false, split: true, free: true })
     expect(view([cash(4000)], [answer(cash(4000), { goals: 1500, commitments: 500 })], year(12, 1000))).toMatchObject({ months: 2, short: true, split: true, free: false })
+  })
+  it('judges by the snapshot\'s money at hand, not by the page\'s own sums', () => {
+    const drawn = availabilityParts(aggregateAvailability('2024-03', [cash(9000)], []))!
+    expect(cushionView(drawn, year(12, 1000), { amount: 2000, months: 2 })).toMatchObject({ atHand: 2000, short: true, free: false })
   })
   it('free and the months agree with an overdrawn card', () => {
     const accounts = [cash(10000), cash(-4000, 'Card')]
@@ -143,7 +149,7 @@ describe('cushionView', () => {
   })
   it('says nothing in months without known expenses: free is only what the family left after setting some aside', () => {
     for (const spending of [year(0, 0), year(2, 0)]) {
-      expect(view([cash(500)], [], spending)).toEqual({ perMonth: null, goal: null, months: null, short: false, split: false, free: false })
+      expect(view([cash(500)], [], spending)).toEqual({ perMonth: null, goal: null, atHand: expect.any(Number), months: null, short: false, split: false, free: false })
       expect(view([cash(500)], [answer(cash(500), { reserve: 100 })], spending)).toMatchObject({ short: false, split: true, free: true })
     }
   })
@@ -171,6 +177,7 @@ describe('moneyAtHand', () => {
     ['promises above the balance leave nothing, not a debt', [held({ value: 120 })], [promised], '2031-06', 0],
     ['promises are converted with their account', [eur], [said(eur, '2031-03', { goals: 10 })], '2031-06', 180],
     ['an overdrawn bank account is taken off', [card, held({ name: 'Overdraft', value: -300 })], [], '2031-06', 700],
+    ['an overdrawn bank account is a debt even when its money is said to be locked', [card, held({ name: 'Overdraft', value: -300 })], [said(held({ name: 'Overdraft' }), '2031-03', { available: false })], '2031-06', 700],
     ['never below nothing', [held({ value: 100 }), held({ name: 'Overdraft', value: -300 })], [], '2031-06', 0],
     ['an overdrawn bank account without a rate is unknown', [card, held({ name: 'Overdraft', value: -300, valueBase: null })], [], '2031-06', null],
     ['a broker debt is not the fund\'s', [held({ name: 'Broker', class: 'broker', value: -300 })], [], '2031-06', 0],

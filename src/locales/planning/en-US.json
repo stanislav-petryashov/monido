@@ -30,8 +30,7 @@
       "unavailable": "Not available",
       "unknown": "Needs an answer",
       "negative": "Negative balance",
-      "missingFx": "No exchange rate",
-      "invalid": "Earmarks need reconciliation"
+      "missingFx": "No exchange rate"
     },
     "change": "Change",
     "changeName": "Change {{name}}",

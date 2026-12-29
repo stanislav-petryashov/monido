@@ -25,6 +25,14 @@ describe('availability persistence', () => {
     await saveAvailability(db, editor, assessment)
     expect(await at()).toBe(60)
   })
+  it('an answer said while a newer month is reopened takes the place of that month\'s', async () => {
+    const db = setup()
+    db.sqlite.exec("INSERT INTO availability_assessments (month, name, member, currency, balance, available, reserve, goals, commitments) VALUES ('2024-04', 'Cash', '', 'USD', 100, 1, 0, 0, 0), ('2024-04', 'Other', '', 'USD', 5, 0, 0, 0, 0)")
+    const locked = { ...assessment, available: false, reserve: 0, goals: 0, commitments: 0 }
+    await saveAvailability(db, editor, locked)
+    expect((await loadAvailability(db)).map(a => [a.month, a.name])).toEqual([['2024-04', 'Other'], ['2024-03', 'Cash']])
+    expect((await getSnapshot(db, { now: new Date('2024-04-10T09:00:00Z'), download: false })).moneyAtHand).toBe(0)
+  })
   it('rejects read-only writes, stale balances, wrong currencies, open months and overallocations atomically', async () => {
     const db = setup()
     await expect(saveAvailability(db, { ...editor, rights: { edit: false, manage: false } }, assessment)).rejects.toMatchObject({ status: 403 })

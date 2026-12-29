@@ -4,7 +4,7 @@ import App from '../../../src/App'
 import { HEALTH_KEYS } from '../../../src/domain/health'
 import type { FinanceSnapshot, HealthKey } from '../../../src/domain/types'
 import { currentLanguage, applyFamilyLanguage, i18n } from '../../../src/i18n/client'
-import { resetAuth } from '../../../src/lib/authState'
+import { resetAuth, setAuth } from '../../../src/lib/authState'
 import { queryClient } from '../../../src/lib/queryClient'
 import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
 import { healthClient } from '../../../src/modules/health/client'
@@ -68,6 +68,9 @@ describe('Financial health page', () => {
     renderWithSnapshot(<HealthPage />, { ...s, answersDue: true })
     expect(card('emergency_months')).toHaveTextContent('Your answers about the accounts are from six months ago or more: check them.')
     expect(within(card('emergency_months')!).getByRole('link', { name: 'Open Available money' })).toHaveAttribute('href', '/available-money')
+    act(() => setAuth({ mode: 'telegram', me: { name: 'Robin', rights: { edit: false, manage: false } } }))
+    expect(card('emergency_months')).not.toHaveTextContent('six months ago')
+    act(() => resetAuth())
   })
 
   it('the savings rate card shows the 3- and 12-month averages beside its one month', () => {

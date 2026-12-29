@@ -30,8 +30,7 @@
       "unavailable": "недоступно",
       "unknown": "нужен ответ",
       "negative": "отрицательный остаток",
-      "missingFx": "нет курса",
-      "invalid": "суммы не сходятся"
+      "missingFx": "нет курса"
     },
     "change": "Изменить",
     "changeName": "Изменить {{name}}",

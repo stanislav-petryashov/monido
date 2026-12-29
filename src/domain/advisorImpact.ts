@@ -267,8 +267,9 @@ export function evaluateScenario(ctx: AdvisorContext, scenario: Scenario, rates:
       paidNow = scenario.kind === 'buy_now' ? amountBase : 0
       change = { fromFund: 0, newPayment: 0, paymentMonths: 0 }
     }
-    // the goals' money pays for its goal first, for anything else only what the money at hand does not cover
-    fromGoals = Math.min(ctx.goalMoney, scenario.kind === 'buy_now' && scenario.goalId !== undefined ? paidNow : Math.max(0, paidNow - (ctx.liquid ?? 0)))
+    // a goal's own savings pay for it first; the rest of the goals' money only for what the money at hand does not cover
+    const saved = scenario.kind === 'buy_now' ? ctx.goals.find(g => g.id === scenario.goalId)?.current ?? 0 : 0
+    fromGoals = Math.min(ctx.goalMoney, Math.max(Math.min(paidNow, saved), paidNow - (ctx.liquid ?? 0)))
     change.fromFund = paidNow - fromGoals
   }
   const afterRaw = change ? keyNumbers(ctx, change) : NO_NUMBERS
