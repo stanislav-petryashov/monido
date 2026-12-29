@@ -151,13 +151,12 @@ export async function updateAccountMonth(db: Database, actor: Actor, body: unkno
   if (typeof request.month !== 'string' || !MONTH_RE.test(request.month)) throw new InputError('invalid_month')
   const month = request.month
   const balance = request.balance === null ? null : amount(request.balance, 'value')
-  // null — not known: with all three unknown the month's flows stay as they are; one typed makes the empty ones 0
-  const typed = { active_income: request.active, passive_income: request.passive, expense: request.expense }
+  // null — not known: a stored row keeps that value; in a new row it is 0, and all three null make no row
+  const known = (v: unknown, column: string) => (v === null ? null : amount(v, column))
+  const typed = { active_income: known(request.active, 'active_income'), passive_income: known(request.passive, 'passive_income'), expense: known(request.expense, 'expense') }
   const flowsKnown = Object.values(typed).some(v => v !== null)
-  const known = (v: unknown, column: string) => (v === null ? 0 : amount(v, column))
-  const flows = { active_income: known(typed.active_income, 'active_income'), passive_income: known(typed.passive_income, 'passive_income'), expense: known(typed.expense, 'expense') }
   // Flow inputs use the same nonnegative amount rule as the existing month form.
-  for (const [column, value] of Object.entries(flows)) if (value < 0) throw new InputError('invalid_value', 400, { column })
+  for (const [column, value] of Object.entries(typed)) if (value !== null && value < 0) throw new InputError('invalid_value', 400, { column })
   // an investment account's deposits: absent — left as they are; null — not known (the row goes); a number, zero too — written
   const deposited = request.deposited === undefined || request.deposited === null ? request.deposited : amount(request.deposited, 'amount')
   const expected = request.expected === undefined ? null : plainObject(request.expected)
@@ -184,6 +183,10 @@ export async function updateAccountMonth(db: Database, actor: Actor, body: unkno
     else if (balance !== null) statements.push(...(await buildInsertRow(db, 'assets', { date: monthEnd(month), name: account.name, member: account.member, class: rows.current.class, currency: rows.current.currency, value: balance }, actor)).statements)
     // while income and expenses are not tracked the editor is balance-only: the stored flows stay as they are
     if (!trackFlows || !flowsKnown) return { statements, result: { saved: true } }
+    const flows = {
+      active_income: typed.active_income ?? Number(flow?.active_income ?? 0), passive_income: typed.passive_income ?? Number(flow?.passive_income ?? 0),
+      expense: typed.expense ?? Number(flow?.expense ?? 0),
+    }
     if (flow) statements.push(...(await buildUpdateRow(db, 'monthly_cashflow', flow.rowid, flows, actor)).statements)
     else statements.push(...(await buildInsertRow(db, 'monthly_cashflow', { date: `${month}-01`, bank: account.name, member: account.member, currency: rows.current.currency, ...flows }, actor)).statements)
     return { statements, result: { saved: true } }

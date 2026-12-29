@@ -25,7 +25,7 @@ function monthLine(asOf: FinanceSnapshot['asOf'], t: TFunction): ReactNode {
 function useFxText(): string | null {
   const { t } = useTranslation()
   const { data } = useSnapshot(s => s.severalCurrencies && s.capitalRate ? { ...s.capitalRate, code: s.baseCurrency } : null)
-  return data ? t('nav.rate', { rate: fmtNum(data.perUsd, data.perUsd < 1 ? 3 : 2), code: data.code, date: fmtDayNumeric(data.date) }) : null
+  return data ? t('nav.rate', { rate: fmtNum(data.perUsd, data.perUsd < 1 ? 2 - Math.floor(Math.log10(data.perUsd)) : 2), code: data.code, date: fmtDayNumeric(data.date) }) : null
 }
 
 /**

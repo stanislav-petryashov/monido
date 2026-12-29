@@ -7,6 +7,10 @@ describe('parseAmount', () => {
     expect(parseAmount(text)).toEqual({ value, invalid: false })
   })
 
+  it('refuses a number too long to hold', () => {
+    expect(parseAmount('9'.repeat(309))).toEqual({ value: null, invalid: true })
+  })
+
   it('treats an empty field as not filled, not as an error', () => {
     expect(parseAmount('')).toEqual({ value: null, invalid: false })
     expect(parseAmount('   ')).toEqual({ value: null, invalid: false })

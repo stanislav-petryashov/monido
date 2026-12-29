@@ -994,4 +994,10 @@ describe('a hand-typed payment after "lower the payment"', () => {
     expect(last(49500)).toMatchObject({ scheduledPayment: 50500, principalPart: 50500, closingBalance: 0 })
     expect(last(30000).closingBalance).toBeCloseTo(40000, 6)
   })
+
+  it('a remainder an early payment recorded after the last installment repays is left to it', () => {
+    const early = { payment_date: '2026-03-15', amount: 1000, strategy: 'reduce_term' }
+    const last = computeSchedule(makeLoan({ principal: 100000, rate: 0, term_months: 2, monthly_payment: 49500, issue_date: '2026-01-10', payment_day: 10 }), [lower(early)]).at(-1)!
+    expect(last).toMatchObject({ date: '2026-03-10', scheduledPayment: 49500, earlyPrincipal: 1000, closingBalance: 0, zeroedOn: '2026-03-15' })
+  })
 })

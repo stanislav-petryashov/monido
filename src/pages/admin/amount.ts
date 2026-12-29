@@ -15,7 +15,8 @@ export function parseAmount(text: string): { value: number | null; invalid: bool
   const [, whole, fraction] = match
   // exactly three digits after the separator with a non-zero whole part is most likely a thousands separator
   if (fraction?.length === 3 && Number(whole) !== 0) return { value: null, invalid: true }
-  return { value: Number(fraction ? `${whole}.${fraction}` : whole), invalid: false }
+  const value = Number(fraction ? `${whole}.${fraction}` : whole)
+  return Number.isFinite(value) ? { value, invalid: false } : { value: null, invalid: true }
 }
 
 /**

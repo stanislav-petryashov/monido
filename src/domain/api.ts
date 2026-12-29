@@ -158,7 +158,7 @@ export interface AccountMonthRequest {
   account: AccountIdentity
   month: string
   balance: number | null
-  /** null — not known: a month without a flow row gets none */
+  /** null — not known: a stored row keeps its value; in a new row 0; all three null make no row */
   active: number | null
   passive: number | null
   expense: number | null
