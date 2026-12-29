@@ -233,11 +233,11 @@ New accounts show missing required fields beside the controls and retain your ot
 
 Monido counts the family's money. A company's turnover entered as the family's income and expenses makes the monthly expenses look many times higher and the emergency fund shorter than it is. If the business has its own bank account, keep it like this:
 
-1. In "Close month", add the business as one account of the type "Other": the money on its account, equipment and what customers owe, less what the business owes, as one figure. Update it at the month's end. It counts in net worth, not in the emergency fund.
+1. In "Close month", add the business as one account of the type "Other": the money on its account, equipment and what customers owe, less what the business owes, as one figure. If the family owns only a part, enter the value of that part. Update it at the month's end. It counts in net worth, not in the emergency fund. If the business's bank account is already in Monido, do not add a second one: change its type to "Other" in "Account settings", replace its balance with the one figure and set the income and expenses of the months already entered to 0.
 2. Enter 0 for that account's income and expenses and do not load its statement.
 3. Enter what the owner took out for the family as income on their personal account. If the business paid a family bill directly (groceries, the mortgage), enter that sum twice on the personal account's month: as income and as the expense or the loan payment.
 
-For example, a business receives 20,000 in a month, spends 15,000 and pays its owner 3,000: the family's income is 3,000. If the owner takes money out unevenly, one month's savings rate and debt load jump; the averages over several months say more. Monido does not work out how much can safely be taken out of the business: that depends on its taxes, wages and unpaid invoices.
+For example, a business receives 20,000 in a month, spends 15,000 and pays its owner 3,000: the family's income is 3,000. If the owner takes money out unevenly, one month's savings rate and debt load jump; the averages over several months say more. Money taken out also lowers the value of the business, so "Growth beyond savings" shows that sum as a loss: net worth itself is right. Monido does not work out how much can safely be taken out of the business: that depends on its taxes, wages and unpaid invoices.
 
 ## Monthly update
 
