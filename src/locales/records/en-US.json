@@ -888,7 +888,7 @@
       "importedSpan": "Imported history: {{first}} – {{last}}.",
       "remove": "Delete imported history",
       "removeTitle": "Delete the imported history?",
-      "removeText": "The months {{first}} – {{last}} are deleted with everything imported into them: balances, income, expenses and loan payments. The months you closed yourself stay.",
+      "removeText": "The balances of these accounts for {{first}} – {{last}} will go, including those you corrected by hand: {{accounts}}. So will the income, expenses and loan payments of the imported months. Months you closed yourself stay. The deleted balances stay in Change history, but the months are no longer closed: to bring them back, import the history again.",
       "removed": "Imported history removed",
       "removeFailed": "Could not remove the imported history",
       "more": "More problems: {{count}}",

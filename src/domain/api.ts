@@ -96,8 +96,8 @@ export interface MonthCloseState {
     endsAt: string | null
     /** The last finished month */
     until: string
-    /** The months imports closed; null — none */
-    imported: { first: string; last: string } | null
+    /** The months imports closed and the names of the accounts with a balance in them; null — none */
+    imported: { first: string; last: string; accounts: string[] } | null
     /** The accounts recorded so far: a sheet column with the same name and member is the same account */
     accounts: { name: string; member: string; class: string; currency: string }[]
   }

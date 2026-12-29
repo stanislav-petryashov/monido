@@ -123,17 +123,18 @@ export async function removeImportedHistory(db: Database, actor: Actor, now = ne
     const months = (await loadClosedMonths(db)).filter(c => c.source === 'import').map(c => c.month).sort()
     if (!months.length) throw new InputError('no_imported_history', 409)
     const first = months[0], last = months[months.length - 1]
-    const removed = (await loadAssets(db)).filter(a => monthOf(a.date) >= first && monthOf(a.date) <= last).length
+    const imported = new Set(months)
+    const balances = (await loadAssets(db)).filter(a => imported.has(monthOf(a.date)))
     const ts = now.toISOString()
     const statements: PreparedStatement[] = [
-      ...await buildFlowRemoval(db, actor, new Set(months), ts),
-      ...await buildMonthLines(db, actor, new Set(months), [], ts),
-      db.prepare("DELETE FROM assets WHERE substr(date, 1, 7) BETWEEN ? AND ?").bind(first, last),
-      db.prepare('DELETE FROM account_closings WHERE closed_month BETWEEN ? AND ?').bind(first, last),
+      ...await buildFlowRemoval(db, actor, imported, ts),
+      ...await buildMonthLines(db, actor, imported, [], ts),
+      ...removalStatements(db, actor, 'assets', balances, ts),
+      ...months.map(m => db.prepare('DELETE FROM account_closings WHERE closed_month = ?').bind(m)),
       db.prepare('DELETE FROM closed_months WHERE closed_by = ?').bind(IMPORT_CLOSER),
       db.prepare(`${CHANGE_LOG_INSERT} VALUES (?, ?, ?, 'assets', 0, 'history_remove', NULL, ?, NULL)`)
-        .bind(ts, actor.name, actor.source, JSON.stringify({ first, last, balances: removed })),
+        .bind(ts, actor.name, actor.source, JSON.stringify({ first, last, balances: balances.length })),
     ]
-    return { statements, result: { months, balances: removed } }
+    return { statements, result: { months, balances: balances.length } }
   }, 'data_conflict')
 }

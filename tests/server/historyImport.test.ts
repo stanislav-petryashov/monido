@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { importHistory, previewHistoryImport, removeImportedHistory } from '../../src/server/historyImport'
 import { getMonthCloseState, reopenMonth } from '../../src/server/monthClose'
+import { revertChange } from '../../src/server/rows'
 import { getSnapshot } from '../../src/server/snapshot'
 import type { Actor } from '../../src/server/http'
 import { createTestDb, type TestDb } from '../helpers/db'
@@ -89,5 +90,26 @@ describe('history import on SQLite', () => {
     expect(all(db, 'SELECT count(*) AS n FROM closed_months')).toEqual([{ n: 0 }])
     expect(all(db, "SELECT op FROM change_log WHERE op LIKE 'history_%' ORDER BY id").map(r => r.op)).toEqual(['history_import', 'history_remove'])
     await expect(removeImportedHistory(db, actor, NOW)).rejects.toMatchObject({ code: 'no_imported_history' })
+  })
+
+  it('removing the history journals each balance and spares a month closed by hand between imported ones', async () => {
+    db.sqlite.exec('DELETE FROM closed_months; DELETE FROM assets')
+    await importHistory(db, { accounts: [bank], months: [{ month: '2031-05', values: [4] }, { month: '2031-06', values: [5] }, { month: '2031-07', values: [6] }] }, actor, NOW)
+    db.sqlite.exec("UPDATE closed_months SET closed_by = 'Robin' WHERE month = '2031-06'; INSERT INTO account_closings VALUES ('Old', 'Robin', '2031-06'), ('Older', 'Robin', '2031-05')")
+    expect((await getMonthCloseState(db, NOW)).history.imported).toEqual({ first: '2031-05', last: '2031-07', accounts: [bank.name] })
+    expect(await removeImportedHistory(db, actor, NOW)).toEqual({ months: ['2031-05', '2031-07'], balances: 2 })
+    expect(all(db, 'SELECT date FROM assets')).toEqual([{ date: '2031-06-30' }])
+    expect(all(db, 'SELECT name FROM account_closings')).toEqual([{ name: 'Old' }])
+    expect(all(db, "SELECT count(*) AS n FROM change_log WHERE table_name = 'assets' AND op = 'delete'")).toEqual([{ n: 2 }])
+  })
+
+  it('a deleted balance comes back from Change history as a row, its month stays not closed', async () => {
+    db.sqlite.exec('DELETE FROM closed_months; DELETE FROM assets')
+    await importHistory(db, { accounts: [bank], months: [{ month: '2031-07', values: [6] }] }, actor, NOW)
+    await removeImportedHistory(db, actor, NOW)
+    const [entry] = all(db, "SELECT id FROM change_log WHERE table_name = 'assets' AND op = 'delete'")
+    await revertChange(db, Number(entry.id), actor)
+    expect(all(db, 'SELECT date, name, value FROM assets')).toEqual([{ date: '2031-07-31', name: bank.name, value: 6 }])
+    expect(all(db, 'SELECT month FROM closed_months')).toEqual([])
   })
 })
