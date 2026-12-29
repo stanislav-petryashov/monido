@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import type { PropertyDeleteRequest, PropertyUpdateRequest, Row } from '../../domain/api'
 import { monthOf } from '../../domain/dates'
 import { equitySteps, latestValuation, securedByMortgage, propertyEquity, propertyGain, valuationChanges, type Valuation } from '../../domain/realEstate'
+import { useDefaultCurrency } from '../../lib/familySettings'
 import { apiSend } from '../../lib/api'
 import { localToday } from '../../lib/localToday'
 import { PHONE, useMedia } from '../../lib/media'
@@ -85,6 +86,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const snapshot = useSnapshot().data
   const capital = snapshot?.capital ?? null
   const { currencies, members, queries: listQueries, ready: referencesReady } = useReferenceLists()
+  const defaultCurrency = useDefaultCurrency(currencies)
   /** The family in its order (the owners' tints); the sorted list until the snapshot comes */
   const familyOrder = snapshot?.members ?? members
   /** The last closed month and its year: the chart runs to it, the notice and «Enter the <year> valuation» read it */
@@ -161,8 +163,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
 
   /** False, with the notification, when an amount or a date of the form cannot be read: such a form is not saved */
   const readableForm = (data: Fields) => readable(data, amountsInvalid(data, AMOUNTS))
-  /** The purchase currency a form shows: the chosen one, else the family's first */
-  const purchaseCurrency = (d: Fields) => d['purchase_currency'] || currencies[0] || ''
+  /** The purchase currency a form shows: the chosen one, else the family's */
+  const purchaseCurrency = (d: Fields) => d['purchase_currency'] || defaultCurrency
 
   async function addProperty(): Promise<boolean> {
     if (!referencesReady) return false
@@ -281,7 +283,7 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
     void discard(() => {
       cancelEditors()
       setPropertyTarget(propInfo)
-      const data = { valuation_year: yearAhead ? '' : String(enterYear), currency: latest?.currency || propInfo.purchase_currency || currencies[0] || '' }
+      const data = { valuation_year: yearAhead ? '' : String(enterYear), currency: latest?.currency || propInfo.purchase_currency || defaultCurrency }
       setNewValuationBaseline(data)
       setNewValuation(data)
       setAddingValuation(true)

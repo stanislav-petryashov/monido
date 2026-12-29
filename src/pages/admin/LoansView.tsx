@@ -14,7 +14,7 @@ import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useConfirm } from '../../lib/notifyState'
 import { localToday } from '../../lib/localToday'
 import { useSnapshot } from '../../lib/useFinanceData'
-import { useFamilyCurrency } from '../../lib/familySettings'
+import { useDefaultCurrency } from '../../lib/familySettings'
 import { tableQuery, useSnapshotWrite } from './adminQuery'
 import { optimisticRows, useAdminRows } from './useAdminRows'
 import { useSingleFlight } from './useSingleFlight'
@@ -68,9 +68,7 @@ export function LoansView() {
   const loanRows = useAdminRows<LoanRow>('loans')
   const paymentRows = useAdminRows<StoredPayment>('loan_early_payments')
   const { currencies, members, queries: listQueries, ready: referencesReady, settled: referencesSettled } = useReferenceLists()
-  const familyCurrency = useFamilyCurrency()
-  // a new loan is in the family currency, as a new account or goal; the first one when it is not listed
-  const defaultCurrency = currencies.includes(familyCurrency) ? familyCurrency : currencies[0] ?? ''
+  const defaultCurrency = useDefaultCurrency(currencies)
   const loans = loanRows.rows
   const earlyPayments = useMemo(() => withRowid(paymentRows.rows), [paymentRows.rows])
   const today = localToday()

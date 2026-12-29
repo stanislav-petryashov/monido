@@ -25,6 +25,20 @@ describe('atomic property changes', () => {
     expect(sent(fetchMock, 'POST')).toHaveLength(0)
   })
 
+  it('a new property is in the family currency, not the first of the list', async () => {
+    const api = stubApi({ ...fixtures(), currencies: [{ rowid: 1, code: 'EUR' }, { rowid: 2, code: 'USD' }] })
+    renderAdmin(<DataPage screen={RealEstateScreen} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Add property' })).toBeEnabled())
+    fireEvent.click(screen.getByRole('button', { name: 'Add property' }))
+    const dialog = await screen.findByRole('dialog', { name: 'New property' })
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'House' } })
+    typeText(within(dialog).getByRole('textbox', { name: 'Purchase date' }), '01012020')
+    typeText(await within(dialog).findByRole('textbox', { name: 'Purchase price (USD)' }), '100000')
+    typeText(within(dialog).getByRole('textbox', { name: 'Value (USD)' }), '123000')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    await waitFor(() => expect(sent(api, 'POST')[0]?.body).toMatchObject({ purchase_currency: 'USD', currency: 'USD' }))
+  })
+
   it('requires purchase date and price, retaining the draft until corrected', async () => {
     const api = stubApi(fixtures())
     renderAdmin(<DataPage screen={RealEstateScreen} />)

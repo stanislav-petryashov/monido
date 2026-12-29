@@ -29,6 +29,12 @@ export function useFamilyCurrency(): string {
   return typeof data?.currency === 'string' ? data.currency : ''
 }
 
+/** The currency a new record starts in: the family's when the list has it, else the first of the list */
+export function useDefaultCurrency(currencies: string[]): string {
+  const family = useFamilyCurrency()
+  return currencies.includes(family) ? family : currencies[0] ?? ''
+}
+
 /**
  * After a write that changed the family settings outside the settings form (a revert in Change history): reads them
  * again, switches the UI to the stored language and refreshes the snapshot (its default currency). A failure only logs:
