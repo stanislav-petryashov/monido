@@ -921,7 +921,7 @@
       "importedSpan": "Histórico importado: {{first}} – {{last}}.",
       "remove": "Excluir o histórico importado",
       "removeTitle": "Excluir o histórico importado?",
-      "removeText": "Os meses {{first}} – {{last}} são excluídos com tudo o que foi importado para eles: saldos, receitas, despesas e parcelas de empréstimos. Os meses que você fechou por conta própria ficam.",
+      "removeText": "Os saldos destas contas de {{first}} – {{last}} são excluídos, inclusive os que você corrigiu à mão: {{accounts}}. O mesmo vale para as receitas, despesas e parcelas de empréstimos dos meses importados. Os meses que você fechou por conta própria ficam. Os saldos excluídos continuam no Histórico de alterações, mas os meses deixam de estar fechados: para recuperá-los, importe o histórico de novo.",
       "removed": "Histórico importado removido",
       "removeFailed": "Não foi possível remover o histórico importado",
       "more": "Mais problemas: {{count}}",

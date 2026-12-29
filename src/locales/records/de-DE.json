@@ -888,7 +888,7 @@
       "importedSpan": "Importierter Verlauf: {{first}} – {{last}}.",
       "remove": "Importierten Verlauf löschen",
       "removeTitle": "Importierten Verlauf löschen?",
-      "removeText": "Die Monate {{first}} – {{last}} werden mit allem gelöscht, was in sie importiert wurde: Salden, Einnahmen, Ausgaben und Kreditraten. Die Monate, die Sie selbst abgeschlossen haben, bleiben.",
+      "removeText": "Die Salden dieser Konten für {{first}} – {{last}} werden gelöscht, auch die von Hand korrigierten: {{accounts}}. Ebenso die Einnahmen, Ausgaben und Kreditraten der importierten Monate. Die Monate, die Sie selbst abgeschlossen haben, bleiben. Die gelöschten Salden bleiben im Änderungsverlauf, aber die Monate sind nicht mehr abgeschlossen: Um sie zurückzuholen, importieren Sie den Verlauf erneut.",
       "removed": "Importierter Verlauf entfernt",
       "removeFailed": "Der importierte Verlauf konnte nicht entfernt werden",
       "more": "Weitere Fehler: {{count}}",

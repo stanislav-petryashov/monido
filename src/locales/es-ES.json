@@ -161,7 +161,7 @@
     "dataFor": "<lead>Datos de </lead><month/>",
     "dataForOpen": "Datos de {{month}}. <close>{{open}} aún no está cerrado</close>",
     "dataForOpenRange": "Datos de {{month}}. <close>{{open}} aún no están cerrados</close>",
-    "rate": "1 USD = {{rate}} {{code}}",
+    "rate": "1 USD = {{rate}} {{code}} el {{date}}",
     "todoTitle": "Pendiente",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} abierto",
@@ -843,6 +843,7 @@
       "growthOver_one": "Crecimiento anual (en {{months}} mes)",
       "growthOver_many": "Crecimiento anual (en {{months}} meses)",
       "growthOver_other": "Crecimiento anual (en {{months}} meses)",
+      "growthLater": "El crecimiento anual y el tiempo de duplicación aparecen cuando el historial abarca un año.",
       "doubling": "Tiempo de duplicación del patrimonio neto"
     },
     "cashflow": {

@@ -160,7 +160,7 @@
     "dataFor": "<lead>Daten für </lead><month/>",
     "dataForOpen": "Daten für {{month}}. <close>{{open}} ist noch nicht abgeschlossen</close>",
     "dataForOpenRange": "Daten für {{month}}. <close>{{open}} sind noch nicht abgeschlossen</close>",
-    "rate": "1 USD = {{rate}} {{code}}",
+    "rate": "1 USD = {{rate}} {{code}} am {{date}}",
     "todoTitle": "Zu erledigen",
     "openMonthSub": "{{month}}",
     "openMonthsSub_one": "{{count}} offen",
@@ -828,6 +828,7 @@
       "historyHint_other": "{{count}} Monate, seit {{start}}",
       "growthOver_one": "Wachstum pro Jahr (über {{months}} Mon.)",
       "growthOver_other": "Wachstum pro Jahr (über {{months}} Mon.)",
+      "growthLater": "Wachstum pro Jahr und Verdopplungszeit erscheinen, sobald der Verlauf ein Jahr umfasst.",
       "doubling": "Verdopplungszeit des Nettovermögens"
     },
     "cashflow": {

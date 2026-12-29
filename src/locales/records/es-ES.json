@@ -921,7 +921,7 @@
       "importedSpan": "Historial importado: {{first}} – {{last}}.",
       "remove": "Eliminar el historial importado",
       "removeTitle": "¿Eliminar el historial importado?",
-      "removeText": "Se borran los meses {{first}} – {{last}} con todo lo importado en ellos: saldos, ingresos, gastos y cuotas de préstamos. Los meses que has cerrado tú se quedan.",
+      "removeText": "Se eliminan los saldos de estas cuentas de {{first}} – {{last}}, incluidos los que has corregido a mano: {{accounts}}. También los ingresos, gastos y cuotas de préstamos de los meses importados. Los meses que has cerrado tú se quedan. Los saldos eliminados siguen en Historial de cambios, pero los meses dejan de estar cerrados: para recuperarlos, importa el historial de nuevo.",
       "removed": "Historial importado eliminado",
       "removeFailed": "No se pudo eliminar el historial importado",
       "more": "Más problemas: {{count}}",

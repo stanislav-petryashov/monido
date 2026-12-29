@@ -921,7 +921,7 @@
       "importedSpan": "Historique importé : {{first}} – {{last}}.",
       "remove": "Supprimer l’historique importé",
       "removeTitle": "Supprimer l’historique importé ?",
-      "removeText": "Les mois {{first}} – {{last}} sont supprimés avec tout ce qui y a été importé : soldes, revenus, dépenses et mensualités de crédit. Les mois que vous avez clôturés vous-mêmes restent.",
+      "removeText": "Les soldes de ces comptes pour {{first}} – {{last}} sont supprimés, y compris ceux que vous avez corrigés à la main : {{accounts}}. Les revenus, les dépenses et les mensualités de crédit des mois importés le sont aussi. Les mois que vous avez clôturés vous-mêmes restent. Les soldes supprimés restent dans l’Historique des modifications, mais les mois ne sont plus clôturés : pour les retrouver, importez de nouveau l’historique.",
       "removed": "Historique importé supprimé",
       "removeFailed": "Impossible de supprimer l’historique importé",
       "more": "Autres problèmes : {{count}}",
