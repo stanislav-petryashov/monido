@@ -9,10 +9,6 @@ import { insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 
 const TABLE = 'availability_assessments'
 type Stored = Record<string, unknown> & { rowid: number }
-export async function readAvailability(db: Database): Promise<AvailabilityAssessment[]> {
-  const { results } = await db.prepare(`SELECT * FROM ${TABLE} ORDER BY month DESC, name, member`).all()
-  return results.map(row => ({ month: String(row.month), name: String(row.name), member: String(row.member), currency: String(row.currency), balance: Number(row.balance), available: row.available === 1, reserve: Number(row.reserve), goals: Number(row.goals), commitments: Number(row.commitments) }))
-}
 function identity(body: unknown) {
   const row = plainObject(body)
   if (typeof row.month !== 'string' || !MONTH_RE.test(row.month) || typeof row.name !== 'string' || !row.name.trim() || typeof row.member !== 'string') throw new InputError('invalid_value', 400, { column: 'month' })

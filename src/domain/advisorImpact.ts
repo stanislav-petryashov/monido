@@ -34,7 +34,7 @@ export interface Impact {
   /** The scenario's amount in the base currency; null — its currency has no rate */
   amountBase: number | null
   /** Base currency; absent without rates or for saving scenarios. A positive shortfall makes payment impossible now. */
-  cashFunding?: { requiredNow: number; shortfall: number }
+  cashFunding?: { requiredNow: number; shortfall: number; /** Paid from the money set aside for goals */ fromGoals?: number }
   now: KeyNumbers
   after: KeyNumbers
   /** A credit's principal (amount − down payment), monthly payment and total overpayment, in the base currency */
@@ -70,8 +70,8 @@ const out = (v: number | null): number | null => (v === null || !Number.isFinite
 const ratio = (a: number, b: number): number | null => (b > 0 ? a / b : null)
 const mul100 = (v: number | null) => (v === null ? null : v * 100)
 
-/** The family's money after a change: what is paid out of the liquid money now, the new monthly payment and the months it is paid. */
-interface Change { paidNow: number; newPayment: number; paymentMonths: number }
+/** The family's money after a change: what is paid out of the emergency fund now (the goals' money left out), the new monthly payment and the months it is paid. */
+interface Change { fromFund: number; newPayment: number; paymentMonths: number }
 
 /**
  * What the family cannot cut: mandatory spending + the loan payments, or the expenses less the optional categories when that
@@ -87,7 +87,7 @@ function keyNumbers(ctx: AdvisorContext, change: Change): KeyNumbers {
   const flows = ctx.months > 0
   const income = ctx.incomePerMonth
   // paying more than there is leaves nothing, not a negative fund (the risk is `risky` then)
-  const liquid = ctx.liquid === null ? null : Math.max(0, ctx.liquid - change.paidNow)
+  const liquid = ctx.liquid === null ? null : Math.max(0, ctx.liquid - change.fromFund)
   // the closed month's totals unknown (a row without a rate) or a loan's payment without a rate: no share, no fund — not one built on a zero
   const closed = flows ? ctx.closed : null
   return {
@@ -107,7 +107,7 @@ const rounded = (k: KeyNumbers): KeyNumbers => ({
 
 /** The rounded key numbers as they are now, with no change. */
 export function currentNumbers(ctx: AdvisorContext): KeyNumbers {
-  return rounded(keyNumbers(ctx, { paidNow: 0, newPayment: 0, paymentMonths: 0 }))
+  return rounded(keyNumbers(ctx, { fromFund: 0, newPayment: 0, paymentMonths: 0 }))
 }
 
 /**
@@ -124,7 +124,7 @@ function stressTest(ctx: AdvisorContext, change: Change): { earner: string; mont
   const remaining = recent.incomePerMonth - largest.activePerMonth
   const outflow = essentialPerMonth(ctx) + change.newPayment
   const shortfall = Math.max(0, outflow - remaining)
-  const months = shortfall > 0 ? Math.max(0, ctx.liquid - change.paidNow) / shortfall : null
+  const months = shortfall > 0 ? Math.max(0, ctx.liquid - change.fromFund) / shortfall : null
   return { earner: largest.member, months: out(months) }
 }
 
@@ -252,18 +252,24 @@ export function evaluateScenario(ctx: AdvisorContext, scenario: Scenario, rates:
   const amountBase = convert(scenario.amount, scenario.currency, ctx.base, rates)
   const downBase = scenario.kind === 'credit' ? convert(scenario.downPayment, scenario.currency, ctx.base, rates) : 0
 
-  const nowRaw = keyNumbers(ctx, { paidNow: 0, newPayment: 0, paymentMonths: 0 })
+  const nowRaw = keyNumbers(ctx, { fromFund: 0, newPayment: 0, paymentMonths: 0 })
   let credit: Impact['credit'] = null
   let change: Change | null = null
+  let paidNow = 0, fromGoals = 0
   if (amountBase !== null && downBase !== null) {
     if (scenario.kind === 'credit') {
       const principal = amountBase - downBase
       const payment = calcMonthlyPayment(principal, scenario.ratePct, scenario.termMonths)
       credit = { principal: round2(principal), payment: round2(payment), overpayment: round2(payment * scenario.termMonths - principal) }
-      change = { paidNow: downBase, newPayment: payment, paymentMonths: scenario.termMonths }
+      paidNow = downBase
+      change = { fromFund: 0, newPayment: payment, paymentMonths: scenario.termMonths }
     } else {
-      change = { paidNow: scenario.kind === 'buy_now' ? amountBase : 0, newPayment: 0, paymentMonths: 0 }
+      paidNow = scenario.kind === 'buy_now' ? amountBase : 0
+      change = { fromFund: 0, newPayment: 0, paymentMonths: 0 }
     }
+    // the goals' money pays for its goal first, for anything else only what the money at hand does not cover
+    fromGoals = Math.min(ctx.goalMoney, scenario.kind === 'buy_now' && scenario.goalId !== undefined ? paidNow : Math.max(0, paidNow - (ctx.liquid ?? 0)))
+    change.fromFund = paidNow - fromGoals
   }
   const afterRaw = change ? keyNumbers(ctx, change) : NO_NUMBERS
   const savingsNow = nowRaw.savingsPerMonth
@@ -296,7 +302,7 @@ export function evaluateScenario(ctx: AdvisorContext, scenario: Scenario, rates:
     scenario,
     amountBase: out(amountBase),
     ...(change && ctx.liquid !== null && (scenario.kind === 'buy_now' || scenario.kind === 'credit') ? {
-      cashFunding: { requiredNow: round2(change.paidNow), shortfall: round2(Math.max(0, change.paidNow - ctx.liquid)) },
+      cashFunding: { requiredNow: round2(paidNow), shortfall: round2(Math.max(0, change.fromFund - ctx.liquid)), ...(fromGoals > 0 ? { fromGoals: round2(fromGoals) } : {}) },
     } : {}),
     now: rounded(nowRaw),
     after,
@@ -307,7 +313,7 @@ export function evaluateScenario(ctx: AdvisorContext, scenario: Scenario, rates:
     stress,
     currencyRisk: known.length && !known.includes(scenario.currency) ? { currency: scenario.currency, incomeCurrencies: [...known] } : null,
     zones,
-    risk: riskOf(zones, change !== null && ctx.liquid !== null && change.paidNow > ctx.liquid,
+    risk: riskOf(zones, change !== null && ctx.liquid !== null && change.fromFund > ctx.liquid,
       change !== null && ctx.months > 0 && ctx.incomePerMonth > 0
         // paying now or a new payment is weighed against the fund and the payment share: unknown without them
         && (scenario.kind === 'goal' || scenario.kind === 'save_up' || (ctx.closed !== null && ctx.liquid !== null))),

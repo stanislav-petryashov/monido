@@ -1,7 +1,9 @@
 import { loadTestAuthRuntime } from '../helpers/auth'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createTestDb, type TestDb } from '../helpers/db'
-import { saveAvailability, readAvailability, removeAvailability } from '../../src/server/availability'
+import { saveAvailability, removeAvailability } from '../../src/server/availability'
+import { loadAvailability } from '../../src/server/data'
+import { getSnapshot } from '../../src/server/snapshot'
 import type { Actor } from '../../src/server/http'
 const editor: Actor = { name: 'Editor', source: 'admin', userId: null, rights: { edit: true, manage: true } }
 const assessment = { month: '2024-03', name: 'Cash', member: '', currency: 'USD', balance: 100, available: true, reserve: 20, goals: 30, commitments: 10 }
@@ -13,16 +15,23 @@ describe('availability persistence', () => {
     const db = setup()
     await saveAvailability(db, editor, assessment)
     await saveAvailability(db, editor, { ...assessment, reserve: 10 })
-    expect(await readAvailability(db)).toEqual([{ ...assessment, reserve: 10 }])
+    expect(await loadAvailability(db)).toEqual([{ ...assessment, reserve: 10 }])
     await removeAvailability(db, editor, assessment)
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
     expect(db.sqlite.prepare("SELECT op FROM change_log WHERE table_name = 'availability_assessments'").all().map(r => r.op)).toEqual(['insert', 'update', 'delete'])
+  })
+  it('an answer changes the money at hand of the next snapshot', async () => {
+    const db = setup()
+    const at = async () => (await getSnapshot(db, { now: new Date('2024-04-10T09:00:00Z'), download: false })).moneyAtHand
+    expect(await at()).toBe(100)
+    await saveAvailability(db, editor, assessment)
+    expect(await at()).toBe(60)
   })
   it('rejects read-only writes, stale balances, wrong currencies, open months and overallocations atomically', async () => {
     const db = setup()
     await expect(saveAvailability(db, { ...editor, rights: { edit: false, manage: false } }, assessment)).rejects.toMatchObject({ status: 403 })
     for (const change of [{ balance: 101 }, { currency: 'EUR' }, { month: '2024-04' }, { reserve: 101 }, { available: false }, { reserve: -1 }]) await expect(saveAvailability(db, editor, { ...assessment, ...change })).rejects.toBeDefined()
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
     expect(db.sqlite.prepare('SELECT * FROM change_log').all()).toEqual([])
   })
 })
@@ -46,14 +55,14 @@ describe('availability lifecycle', () => {
     const db = setup()
     db.sqlite.exec("CREATE TRIGGER fail_availability_log BEFORE INSERT ON change_log WHEN NEW.table_name = 'availability_assessments' BEGIN SELECT RAISE(ABORT, 'injected'); END")
     await expect(saveAvailability(db, editor, assessment)).rejects.toThrow()
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
   })
   it('renames with an account but blocks currency correction and deletion until explicit clearing', async () => {
     const db = setup()
     await saveAvailability(db, editor, assessment)
     const to = { name: 'Renamed', member: 'Other', currency: 'USD', class: 'bank' }
     await updateAccount(db, editor, { from: assessment, values: to })
-    expect(await readAvailability(db)).toEqual([{ ...assessment, name: to.name, member: to.member }])
+    expect(await loadAvailability(db)).toEqual([{ ...assessment, name: to.name, member: to.member }])
     await expect(updateAccount(db, editor, { from: to, values: { ...to, currency: 'EUR' } })).rejects.toMatchObject({ code: 'availability_reconcile' })
     await expect(deleteAccount(db, editor, to)).rejects.toMatchObject({ code: 'availability_reconcile' })
     await removeAvailability(db, editor, { ...assessment, ...to })
@@ -67,7 +76,7 @@ describe('availability lifecycle', () => {
     await expect(updateRow(db, 'assets', Number(row.rowid), { currency: 'EUR' }, editor)).rejects.toMatchObject({ code: 'availability_reconcile' })
     await expect(deleteRow(db, 'assets', Number(row.rowid), editor)).rejects.toMatchObject({ code: 'availability_reconcile' })
     await updateRow(db, 'assets', Number(row.rowid), { value: 80 }, editor)
-    expect((await readAvailability(db))[0].balance).toBe(100)
+    expect((await loadAvailability(db))[0].balance).toBe(100)
   })
   it('API reads confirmations and writes through signed-in editor routes', async () => {
     const db = setup()
@@ -84,7 +93,7 @@ describe('availability lifecycle', () => {
     const db = setup()
     await saveAvailability(db, editor, assessment)
     await wipeFamilyData(db, editor, new Date())
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
   })
   it('backup and restore preserve confirmations and signatures', async () => {
     const dir = tempDir()
@@ -96,7 +105,7 @@ describe('availability lifecycle', () => {
     const target = openDatabase(join(dir, 'target.sqlite')); opened.push(target)
     initializeSchema(target, SCHEMA_FILE)
     await restoreBackup(target, backup, { schemaFile: SCHEMA_FILE, dataDir: dir, actor: editor, now: new Date() })
-    expect(await readAvailability(target)).toEqual([assessment])
+    expect(await loadAvailability(target)).toEqual([assessment])
   })
 })
 
@@ -113,7 +122,7 @@ describe('availability authorization and reset', () => {
     const headers = { Cookie: await userCookie(auth, 1), 'Content-Type': 'application/json' }
     expect((await app.request('/api/availability', { headers })).status).toBe(200)
     for (const method of ['PUT', 'DELETE']) expect((await app.request('/api/availability', { method, headers, body: JSON.stringify({ ...assessment, rights: { edit: true } }) })).status).toBe(403)
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
   })
   it('demo replacement clears real-family confirmations instead of applying them to demo names', async () => {
     const db = setup()
@@ -122,6 +131,6 @@ describe('availability authorization and reset', () => {
     const auth = await loadTestAuthRuntime(db, config, { log() {} })
     const plan = await planSharedPassword(auth, editor, {})
     loadDemoData(db, { actor: editor, language: 'en-US', now: new Date('2024-04-01T00:00:00Z'), plan })
-    expect(await readAvailability(db)).toEqual([])
+    expect(await loadAvailability(db)).toEqual([])
   })
 })

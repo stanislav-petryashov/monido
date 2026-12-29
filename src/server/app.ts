@@ -33,7 +33,8 @@ import type { AdminRows, DraftRevisionRequest, FamilySettings, InviteLink, Setup
 import { serverModules, type ServerModule } from '../modules/server'
 import { readFamilySettings, saveFamilySetting } from './familySettings'
 import { readSetupState, saveSetupState, setupView } from './setup'
-import { readAvailability, saveAvailability, removeAvailability } from './availability'
+import { saveAvailability, removeAvailability } from './availability'
+import { loadAvailability } from './data'
 import { getSnapshot } from './snapshot'
 import { createUpdateChecker, isBehind } from './updates'
 
@@ -176,7 +177,7 @@ export function createApp({ db, config, auth, ratesOnline = true, updateFetch, l
   })
   app.all('/api/snapshot', notAllowed)
 
-  app.get('/api/availability', c => guard(c.req, { tag: 'availability', failure: 'load_failed' }, async () => ({ assessments: await readAvailability(db) })))
+  app.get('/api/availability', c => guard(c.req, { tag: 'availability', failure: 'load_failed' }, async () => ({ assessments: await loadAvailability(db) })))
   app.put('/api/availability', c => guard(c.req, { tag: 'availability' }, async () => saveAvailability(db, c.get('actor'), await readJson(c.req.raw))))
   app.delete('/api/availability', c => guard(c.req, { tag: 'availability' }, async () => removeAvailability(db, c.get('actor'), await readJson(c.req.raw))))
   app.all('/api/availability', notAllowed)

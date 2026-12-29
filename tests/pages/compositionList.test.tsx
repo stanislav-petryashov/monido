@@ -77,15 +77,9 @@ describe('Composition', () => {
     expect(rowChanges.reduce((a, b) => a + b, 0)).toBe(headline)
   })
 
-  it('says how much is available at once', () => {
+  it('says how much the bank accounts hold', () => {
     renderPage(<Assets />, mockupMonth())
-    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^\$58,723 is available at once, in the bank accounts\. Brokerage money takes days to withdraw\. Real estate takes months to sell\.$/)
-  })
-
-  it('names no account type when what is available at once is not the bank accounts', () => {
-    const base = mockupMonth()
-    renderPage(<Assets />, { ...base, capital: { ...base.capital!, liquid: 40000 } })
-    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^\$40,000 is available at once\. /)
+    expect(card().querySelector('.comp__liquid')).toHaveTextContent(/^The bank accounts hold \$58,723\. Brokerage money takes days to withdraw\. Real estate takes months to sell\.$/)
   })
 
   it('without a period shows the amounts, no change', () => {

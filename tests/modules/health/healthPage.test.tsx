@@ -52,11 +52,22 @@ describe('Financial health page', () => {
   it('says in money what the savings rate and the emergency fund lack', () => {
     const s = makeSnapshot()
     renderWithSnapshot(<HealthPage />, { ...s,
-      capital: { ...s.capital!, liquid: 1000 },
+      moneyAtHand: 1000,
       cashflow: { ...s.cashflow, closedMonth: { ...s.cashflow.closedMonth!, income: 4000, net: 100 }, avg12m: { ...s.cashflow.avg12m, expensePerMonth: 3000 } },
       health: { ...s.health!, metrics: { ...s.health!.metrics, savings_rate: { value: 2.5, zone: 'red' }, emergency_months: { value: 0.6, zone: 'red' } } } })
     expect(card('savings_rate')).toHaveTextContent('You are $500 a month short of 15% of income.')
     expect(card('emergency_months')).toHaveTextContent('You are $8,000 short of a reserve for 3 mo.')
+  })
+
+  it('the emergency card says what it counts, and when the answers are old', () => {
+    const s = makeSnapshot({ moneyAtHand: 4500 })
+    const { unmount } = renderWithSnapshot(<HealthPage />, s)
+    expect(card('emergency_months')).toHaveTextContent('Can be taken at once and is not promised$4,500')
+    expect(card('emergency_months')).not.toHaveTextContent('six months ago')
+    unmount()
+    renderWithSnapshot(<HealthPage />, { ...s, answersDue: true })
+    expect(card('emergency_months')).toHaveTextContent('Your answers about the accounts are from six months ago or more: check them.')
+    expect(within(card('emergency_months')!).getByRole('link', { name: 'Open Available money' })).toHaveAttribute('href', '/available-money')
   })
 
   it('the savings rate card shows the 3- and 12-month averages beside its one month', () => {
@@ -255,10 +266,10 @@ describe('language switch on Financial health', () => {
     expect(queryClient.getQueryData(snapshotQueryKey(null))).toBeDefined()
   })
 })
-it('names the emergency fund, its liquid assets and links to the separately designated reserve', () => {
+it('names the emergency fund, what it counts and links to Available money', () => {
   renderWithSnapshot(<HealthPage />, makeSnapshot())
   const emergency = within(card('emergency_months')!)
   expect(emergency.getByText('Emergency fund')).toBeInTheDocument()
-  expect(emergency.getByText('All liquid assets')).toBeInTheDocument()
-  expect(emergency.getByRole('link', { name: 'Money set aside for the fund' })).toHaveAttribute('href', '/available-money')
+  expect(emergency.getByText('Can be taken at once and is not promised')).toBeInTheDocument()
+  expect(emergency.getByRole('link', { name: 'Open Available money' })).toHaveAttribute('href', '/available-money')
 })

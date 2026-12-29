@@ -1,6 +1,7 @@
 // Reads tables into domain rows. The loaders of balances, flows and closed months serve both the snapshot and the wizard.
 import type { Database } from './db'
 import { readSetting } from './familyCurrency'
+import type { AvailabilityAssessment } from '../domain/availability'
 import type { LoanEarlyPayment, LoanRow } from '../domain/loans'
 import type { AccountClosure, ClosedMonth } from '../domain/monthClose'
 import type { AccountTransferInput, AssetInput, CashflowInput, CategoryFlow, CategoryKind, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, SpendingCategory } from '../domain/types'
@@ -101,8 +102,17 @@ export async function readTrackFlows(db: Database): Promise<boolean> {
 }
 
 /** Every table the snapshot needs, normalized to domain input rows. */
+/** What the family said of its accounts, the newest month first */
+export async function loadAvailability(db: Database): Promise<AvailabilityAssessment[]> {
+  const rows = await allRows(db, 'SELECT * FROM availability_assessments ORDER BY month DESC, name, member')
+  return rows.map(r => ({
+    month: str(r.month), name: str(r.name), member: str(r.member), currency: str(r.currency), balance: num(r.balance),
+    available: r.available === 1, reserve: num(r.reserve), goals: num(r.goals), commitments: num(r.commitments),
+  }))
+}
+
 export async function loadAll(db: Database): Promise<FinanceRows> {
-  const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, realEstate, loans, earlyPayments, transfers, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
+  const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, realEstate, loans, earlyPayments, transfers, availability, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
     loadAssets(db),
     loadCashflow(db),
     loadLoanPayments(db),
@@ -113,6 +123,7 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     loadLoans(db),
     loadEarlyPayments(db),
     allRows(db, 'SELECT date, name, member, amount, currency FROM account_transfers'),
+    loadAvailability(db),
     allRows(db, 'SELECT * FROM goals'),
     allRows(db, 'SELECT key, value FROM parameters'),
     loadClosedMonths(db),
@@ -142,6 +153,7 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     loans,
     earlyPayments,
     accountTransfers: transfers.map((r): AccountTransferInput => ({ date: day(r.date), name: str(r.name), member: str(r.member), amount: num(r.amount), currency: str(r.currency) })),
+    availability,
     goals: goals.map(r => ({
       id: str(r.id), name: str(r.name), target: num(r.target), current: num(r.current),
       target_date: day(r.target_date), emoji: r.emoji == null ? null : str(r.emoji), currency: str(r.currency) || 'USD',

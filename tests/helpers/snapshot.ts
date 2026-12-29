@@ -111,6 +111,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     inflation: { ratePct: 3.1, currency: 'USD', year: null, netWorthNow: 136673, netWorthYearAgo: 127500 },
     trackFlows: true,
     warnings: [{ code: 'fx_fallback', ref: 'RUB 2031-07-01', params: { currency: 'RUB', date: '2031-07-01', used: '2031-06-30' } }],
+    moneyAtHand: null, goalMoney: 0, answersDue: false,
     capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],
     ...over,
   }
@@ -120,6 +121,8 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     capitalCoverage: s.history.map(h => ({ month: h.date.slice(0, 7), assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] })),
     analysisMonths: months.map(month => ({ month, capital: true, cashflow: true })),
     ...s,
+    // without answers about the accounts the bank ones are the money at hand
+    moneyAtHand: over.moneyAtHand === undefined ? s.capital?.liquid ?? null : over.moneyAtHand,
   }
 }
 

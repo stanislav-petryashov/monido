@@ -16,7 +16,7 @@ function ctxOf(over: Partial<AdvisorContext> = {}): AdvisorContext {
     mandatory: { perMonthBase: 1800, months: 3 },
     optionalPerMonth: 1100,
     coverage: [90, 85, 95],
-    liquid: 12000,
+    liquid: 12000, goalMoney: 0,
     earners: [{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }],
     sharedActivePerMonth: 0,
     incomeCurrencies: ['USD'],
@@ -925,5 +925,35 @@ describe('live purchase explanation regressions', () => {
     expect(evaluateScenario(family(), { kind: 'credit', amount: 3000000, currency: 'RUB', downPayment: 2500000, ratePct: 9, termMonths: 36, loanType: 'consumer' }, {}).cashFunding)
       .toEqual({ requiredNow: 2500000, shortfall: 100000 })
     expect(evaluateScenario(family(), { kind: 'buy_now', amount: 1000000, currency: 'RUB' }, {}).cashFunding?.shortfall).toBe(0)
+  })
+})
+
+describe('money set aside for goals', () => {
+  // 4000 at hand and 6000 more set aside for goals
+  const ctx = ctxOf({ liquid: 4000, goalMoney: 6000 })
+  const buy = (amount: number, goalId?: string) => evaluateScenario(ctx, { kind: 'buy_now', amount, currency: 'USD', ...(goalId ? { goalId } : {}) }, {})
+
+  it('pays for its goal first: the fund stays', () => {
+    const i = buy(6000, 'trip')
+    expect(i.cashFunding).toEqual({ requiredNow: 6000, shortfall: 0, fromGoals: 6000 })
+    expect(i.after.liquid).toBe(4000)
+    expect(i.after.emergencyMonths).toBe(i.now.emergencyMonths)
+  })
+  it('pays for anything else only after the money at hand', () => {
+    expect(buy(3000).cashFunding).toEqual({ requiredNow: 3000, shortfall: 0 })
+    const i = buy(6000)
+    expect(i.cashFunding).toEqual({ requiredNow: 6000, shortfall: 0, fromGoals: 2000 })
+    expect(i.after.liquid).toBe(0)
+  })
+  it('is short only of what neither covers', () => {
+    for (const goalId of [undefined, 'trip']) {
+      const i = buy(11000, goalId)
+      expect(i.cashFunding).toEqual({ requiredNow: 11000, shortfall: 1000, fromGoals: 6000 })
+      expect(i.risk).toBe('risky')
+    }
+  })
+  it('can be a down payment', () => {
+    const i = evaluateScenario(ctx, { ...CREDIT, downPayment: 6000 }, {})
+    expect(i.cashFunding).toEqual({ requiredNow: 6000, shortfall: 0, fromGoals: 2000 })
   })
 })

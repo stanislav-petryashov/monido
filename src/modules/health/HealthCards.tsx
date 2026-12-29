@@ -11,6 +11,7 @@ import { fmtMonths, fmtPct } from '../../lib/formatters'
 import { healthCardView } from '../../lib/healthCard'
 import { unitSuffix } from '../../lib/metricText'
 import { calculationWarnings } from '../../lib/snapshotSelectors'
+import { useCan } from '../../lib/rights'
 import { useHealthScore, useSnapshot } from '../../lib/useFinanceData'
 
 /** What a page adds to a metric's card: the anchor, comparison rows, the owner link. */
@@ -29,6 +30,7 @@ const sortedKeys = (health: HealthReport): HealthKey[] => {
 export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras; stabilitySummary?: ReactNode }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
+  const canEdit = useCan('edit')
   const health = useHealthScore().data
   // real growth needs the inflation and its currency (no default): without them its card says where to set them
   const snapshot = useSnapshot().data
@@ -67,7 +69,7 @@ export function HealthCards({ extras, stabilitySummary }: { extras?: CardExtras;
               about={key === 'emergency_months' ? t('modules.health.reserveNote') : undefined}
               note={key === 'real_growth_yoy' && noInflation
                 ? <Trans i18nKey="modules.health.noInflation" components={{ params: <Link to="/settings/general" className="link-accent" /> }} />
-                : undefined}
+                : key === 'emergency_months' && canEdit && snapshot?.answersDue ? t('modules.health.answersDue') : undefined}
               {...extras?.(key)}
             />
           )

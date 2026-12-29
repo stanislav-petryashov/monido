@@ -3,7 +3,7 @@ import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase,
 import type { CapitalSnapshot, HealthKey, MonthTotals, Zone } from '../../src/domain/types'
 
 /** The fund counted in the month's own expenses unless the test names another */
-const computeHealth = (i: Omit<HealthInputs, 'fundExpense'> & { fundExpense?: number | null }) => health({ fundExpense: i.month?.expense ?? null, ...i })
+const computeHealth = (i: Omit<HealthInputs, 'fundExpense' | 'moneyAtHand'> & Partial<Pick<HealthInputs, 'fundExpense' | 'moneyAtHand'>>) => health({ fundExpense: i.month?.expense ?? null, moneyAtHand: i.capital.liquid, ...i })
 
 const capital: CapitalSnapshot = {
   date: '2030-08-31', assets: 120000, liabilities: 24000, netWorth: 96000, liquid: 10800,
@@ -14,7 +14,7 @@ const month: MonthTotals = { month: '2030-08', income: 6400, active: 5700, passi
 /** Net worth 91,500 a year ago → 96,000 now, beyond 4.5% inflation; the snapshot computes it in the inflation currency */
 const realGrowthYoy = (96000 / 91500 - 1) * 100 - 4.5
 /** Every balance of the month observed and converted (`capitalCoverage`) */
-const KNOWN = { liquidKnown: true, capitalKnown: true }
+const KNOWN = { capitalKnown: true }
 
 describe('computeHealth', () => {
   it('computes all metrics, zones and the weighted composite', () => {
@@ -88,7 +88,7 @@ describe('no passive income yet', () => {
 describe('moneyToGreen', () => {
   const of = (key: HealthKey, zone: Zone | null, over: { income?: number; net?: number; liquid?: number; expense?: number } = {}) => moneyToGreen({
     health: { composite: 0, metrics: { [key]: { value: 1, zone } } } as never,
-    capital: { ...capital, liquid: over.liquid ?? 1000, monthDelta: null, yoyDelta: null },
+    moneyAtHand: over.liquid ?? 1000,
     cashflow: { closedMonth: { ...month, income: over.income ?? 4000, net: over.net ?? 100 }, avg12m: { expensePerMonth: over.expense ?? 2000 } } as never,
   }, key)
 
@@ -96,6 +96,11 @@ describe('moneyToGreen', () => {
     expect(of('savings_rate', 'red')).toBe(500)
     expect(of('savings_rate', 'red', { net: -300 })).toBe(900)
     expect(of('emergency_months', 'amber')).toBe(5000)
+  })
+
+  it('counts the fund from the money at hand, not from all the bank accounts', () => {
+    const h = computeHealth({ capital, month, fundExpense: 1000, moneyAtHand: 1945.1, realGrowthYoy, coverage: KNOWN })
+    expect(h.metrics.emergency_months).toEqual({ value: 1.95, zone: 'amber' })
   })
 
   it('says nothing for a good or unknown metric, a gap under one unit, or a metric money does not measure', () => {
@@ -109,13 +114,13 @@ describe('moneyToGreen', () => {
 describe('the debt metrics without exchange rates', () => {
   it('are unknown, not «excellent», when a loan does not convert to the base currency', () => {
     const loans = [...capital.loans, { ...capital.loans[0], name: 'Other', balanceBase: null, paymentBase: null }]
-    const h = computeHealth({ capital: { ...capital, loans }, month, realGrowthYoy, coverage: { liquidKnown: true, capitalKnown: false } })
+    const h = computeHealth({ capital: { ...capital, loans }, month, realGrowthYoy, coverage: { capitalKnown: false } })
     for (const key of ['debt_to_asset', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio'] as const) expect(h.metrics[key], key).toEqual({ value: null, zone: null })
     expect(h.metrics.emergency_months?.value).toBe(3)
   })
 
   it('the emergency fund is unknown while an account has no rate or no balance', () => {
-    const h = computeHealth({ capital, month, realGrowthYoy, coverage: { liquidKnown: false, capitalKnown: false } })
+    const h = computeHealth({ capital, month, realGrowthYoy, moneyAtHand: null, coverage: { capitalKnown: false } })
     expect(h.metrics.emergency_months).toEqual({ value: null, zone: null })
     expect(h.metrics.debt_to_asset).toEqual({ value: null, zone: null })
     expect(h.metrics.avg_debt_rate?.value).toBe(16.5)

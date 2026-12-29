@@ -2,7 +2,7 @@
 import { emergencyMonths, trend, windowRows } from '../domain/cashflow'
 import { emergencyFundMonths } from '../domain/health'
 import { accountKey } from '../domain/accounts'
-import { liquidKnown, partialCapitalMonths } from '../domain/overviewBlocks'
+import { partialCapitalMonths } from '../domain/overviewBlocks'
 import { monthOf, monthsBetween, shiftMonth } from '../domain/dates'
 import { round2 } from '../domain/fx'
 import { computeCagr, MIN_CAGR_MONTHS, realReturn } from '../domain/goals'
@@ -162,8 +162,7 @@ export function compareView(s: FinanceSnapshot, key: CompareKey, money: (usd: nu
     case 'savings_rate':
       return { value: fmtPct(s.cashflow.savingsRatePct), rows: windows(w => fmtPct(w.ratePct)) }
     case 'emergency_months': {
-      // a bank account missing or without a rate: the liquid money is unknown, so is the cushion
-      const typical = s.capital && liquidKnown(s) && avg3m.months > 0 ? emergencyMonths(s.capital.liquid, avg3m.expensePerMonth) : null
+      const typical = s.moneyAtHand !== null && avg3m.months > 0 ? emergencyMonths(s.moneyAtHand, avg3m.expensePerMonth) : null
       return {
         value: fmtMonths(emergencyFundMonths(s)),
         rows: [{ label: t('cards.compare.typical'), short: t('cards.compare.typicalShort'), value: fmtMonths(typical) }],

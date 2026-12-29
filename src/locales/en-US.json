@@ -370,8 +370,8 @@
     },
     "emergency_months": {
       "title": "Emergency fund",
-      "meaning": "How many months of expenses liquid money would cover if income stopped.",
-      "formula": "Liquid (bank) accounts ÷ average monthly expenses over the last 12 closed months.",
+      "meaning": "How many months of expenses the money at hand would cover if income stopped.",
+      "formula": "Money that can be taken at once and is not promised to goals or payments ÷ average monthly expenses over the last 12 closed months.",
       "advice": "Grow the emergency fund to 3+ months of expenses"
     },
     "fi_rate": {
@@ -437,7 +437,6 @@
       "monthExpenses": "Expenses for the month",
       "avgRate3m": "3-month average",
       "avgRate12m": "12-month average",
-      "liquidAccounts": "Liquid accounts",
       "avgExpenses3m": "Average expenses over 3 mo",
       "avgExpenses12m": "Average expenses over 12 mo",
       "monthPassive": "Passive income for the month",
@@ -458,7 +457,8 @@
       "monthsUsedOf_one": "Months used, of {{count}} closed",
       "monthsUsedOf_other": "Months used, of {{count}} closed",
       "capitalStart": "Net worth at the first balance",
-      "historyMonths": "Months between the first and the latest balance"
+      "historyMonths": "Months between the first and the latest balance",
+      "moneyAtHand": "Can be taken at once and is not promised"
     },
     "factValue": {
       "noRate": "no exchange rate to convert",
@@ -902,7 +902,7 @@
         "member": "By owner",
         "currency": "By currency"
       },
-      "liquid": "<b>{{amount}}</b> is available at once, in the bank accounts.",
+      "liquid": "The bank accounts hold <b>{{amount}}</b>.",
       "historyTitle_one": "Assets over {{count}} month",
       "historyTitle_other": "Assets over {{count}} months",
       "historyTitleYears_one": "Assets over {{count}} year",
@@ -918,7 +918,6 @@
       "noChange": "no change",
       "opened": "new in the period",
       "closed": "closed in the period",
-      "liquidAny": "<b>{{amount}}</b> is available at once.",
       "noRate": "no exchange rate",
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
@@ -1094,7 +1093,7 @@
         "consumer_debt_months": "How many months of income it takes to repay all loans except mortgages",
         "debt_payment_ratio": "How much of the income goes to loans"
       },
-      "reserveNote": "This counts all the money in bank accounts. An “Emergency fund” goal, if you have one, counts only what you recorded in it yourselves.",
+      "reserveNote": "Counted as on Available money: only what can be taken at once and is not promised to goals or payments. An “Emergency fund” goal, if you have one, counts only what you recorded in it yourselves.",
       "all": "All metrics",
       "question": {
         "reserve": "Is there a reserve?",
@@ -1120,7 +1119,8 @@
         "avg_debt_rate": "Banks charge {{value}} a year: {{zone}}",
         "consumer_debt_months": "Debts except mortgages are {{value}} of income: {{zone}}",
         "debt_payment_ratio": "Loan payments take {{value}} of income: {{zone}}"
-      }
+      },
+      "answersDue": "Your answers about the accounts are from six months ago or more: check them."
     },
     "claude_prompts": {
       "hint": "Question for Claude",

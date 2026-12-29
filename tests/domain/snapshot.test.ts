@@ -18,7 +18,7 @@ const rateAt: RateLookup = () => RATES
 function rows(o: Partial<FinanceRows> = {}): FinanceRows {
   const months = new Set([...(o.assets ?? []), ...(o.cashflow ?? []), ...(o.loanPayments ?? []), ...(o.categorySpending ?? [])].map(r => r.date.slice(0, 7)))
   const closedMonths = [...months].sort().map(month => ({ month, source: 'migration' as const }))
-  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], closures: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
+  return { assets: [], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [], members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], availability: [], closures: [], goals: [], parameters: {}, closedMonths, trackFlows: true, currencies: ['EUR', 'RUB', 'USD'], inflationCurrency: null, ...o }
 }
 const bank = (date: string, name: string, value: number, currency = 'USD'): AssetInput =>
   ({ date, class: 'bank', name, value, currency, member: 'Robin' })
@@ -924,7 +924,7 @@ it('an inflation currency without a rate leaves real growth unknown and says so;
   const a = (date: string, value: number) => ({ date, class: 'bank', name: 'A', value, currency: 'USD', member: 'Robin' })
   const rows = {
     assets: [a('2030-08-31', 10000), a('2031-08-31', 13000)], cashflow: [], loanPayments: [], spendingCategories: [], categorySpending: [], flowLines: [],
-    members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], closures: [], goals: [], parameters: { inflation_rate: 8 },
+    members: [], realEstate: [], loans: [], earlyPayments: [], accountTransfers: [], availability: [], closures: [], goals: [], parameters: { inflation_rate: 8 },
     closedMonths: [{ month: '2030-08', source: 'wizard' as const }, { month: '2031-08', source: 'wizard' as const }], trackFlows: false, currencies: ['USD', 'KZT'], inflationCurrency: 'KZT',
   }
   const at = (rateAt: () => Record<string, number>) => buildSnapshot({ rows: rows as never, rateAt, baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-09-10T00:00:00Z') })
@@ -946,4 +946,48 @@ it('a loan whose last row keeps the cents of a rounded payment is repaid: no deb
   expect(s.capital?.loans.map(l => l.balanceBase)).toEqual([0])
   expect(s.health!.metrics.avg_debt_rate!.value).toBe(0)
   expect((s.milestones ?? []).filter(m => m.kind === 'loanPaidOff')).toMatchObject([{ month: '2031-01', params: { name: 'Flat' } }])
+})
+
+describe('buildSnapshot: the money at hand', () => {
+  const months = ['2031-01', '2031-02', '2031-03', '2031-04']
+  const base = (o: Partial<FinanceRows> = {}) => rows({
+    assets: months.flatMap(m => [bank(monthEnd(m), 'Card', 6000), bank(monthEnd(m), 'Deposit', 3000), { ...bank(monthEnd(m), 'Shares', 5000), class: 'broker' }]),
+    cashflow: months.map(m => flow(`${m}-01`, 'Card', 2000, 1500)), ...o,
+  })
+  const said = (name: string, month: string, over: object = {}) => ({ month, name, member: 'Robin', currency: 'USD', balance: 1, available: true, reserve: 0, goals: 0, commitments: 0, ...over })
+  const locked = (month: string) => said('Deposit', month, { available: false })
+  const promised = said('Card', '2031-03', { goals: 500, commitments: 1000 })
+  const fund = (s: ReturnType<typeof build>) => s.fundHistory.map(f => f.months)
+
+  it('leaves out what is locked or promised, and the fund follows', () => {
+    const s = build(base({ availability: [locked('2031-04'), promised] }))
+    expect(s).toMatchObject({ moneyAtHand: 4500, goalMoney: 500 })
+    expect(s.capital!.liquid).toBe(9000)
+    expect(emergencyFundMonths(s)).toBe(3)
+  })
+  it('without answers is the bank accounts, as before', () => {
+    expect(build(base())).toMatchObject({ moneyAtHand: 9000, goalMoney: 0, answersDue: false })
+  })
+  it('a locked account leaves the whole history, money promised only from its month', () => {
+    expect(fund(build(base({ availability: [locked('2031-03'), promised] })))).toEqual([4, 4, 3, 3])
+  })
+  it('changing an answer makes no milestone inside the history', () => {
+    const marks = (month: string) => build(base({ availability: [said('Shares', month)] })).milestones
+    expect(marks('2031-01')).toEqual(marks('2031-04'))
+  })
+  it('a missing account matters only when it counts', () => {
+    const without = (name: string, availability: FinanceRows['availability'] = []) => {
+      const r = base({ availability })
+      return build({ ...r, assets: r.assets.filter(a => a.name !== name || !a.date.startsWith('2031-04')) }).moneyAtHand
+    }
+    expect(without('Card')).toBeNull()
+    expect(without('Shares')).toBe(9000)
+    expect(without('Shares', [said('Shares', '2031-02')])).toBeNull()
+    expect(without('Deposit', [locked('2031-02')])).toBe(6000)
+  })
+  it('says an answer is over six months old', () => {
+    const due = (month: string) => build(base({ availability: [locked(month)] })).answersDue
+    expect(due('2030-10')).toBe(true)
+    expect(due('2030-11')).toBe(false)
+  })
 })

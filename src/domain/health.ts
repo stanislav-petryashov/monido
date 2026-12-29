@@ -102,13 +102,13 @@ export const emergencyFundMonths = (s: Pick<FinanceSnapshot, 'health'>): number 
  * How much money separates a red or amber metric from its green zone, in the snapshot's currency: a month for the savings
  * rate, in all for the emergency fund. Null: the metric is fine or unknown, or a sum does not say it (debts, rates).
  */
-export function moneyToGreen(s: Pick<FinanceSnapshot, 'health' | 'capital' | 'cashflow'>, key: HealthKey): number | null {
+export function moneyToGreen(s: Pick<FinanceSnapshot, 'health' | 'moneyAtHand' | 'cashflow'>, key: HealthKey): number | null {
   const zone = s.health?.metrics[key]?.zone
   if (zone !== 'red' && zone !== 'amber') return null
   const goal = zoneThresholds(key)[1]
   const month = s.cashflow.closedMonth
   const gap = key === 'savings_rate' && month ? month.income * goal / 100 - month.net
-    : key === 'emergency_months' && s.capital ? s.cashflow.avg12m.expensePerMonth * goal - s.capital.liquid
+    : key === 'emergency_months' && s.moneyAtHand !== null ? s.cashflow.avg12m.expensePerMonth * goal - s.moneyAtHand
       : null
   return gap !== null && gap >= 1 ? round2(gap) : null
 }
@@ -118,13 +118,15 @@ export interface HealthInputs {
   month: MonthTotals | null      // the closed month
   /** The expenses the emergency fund is counted in months of: the year's average (`avg12m`); null — none */
   fundExpense: number | null
-  /** The month's `capitalCoverage`: every bank account (the liquid money), and every balance with the loans, observed and converted */
-  coverage: { liquidKnown: boolean; capitalKnown: boolean }
+  /** The emergency fund's money (`moneyAtHand` of availability.ts); null — unknown */
+  moneyAtHand: number | null
+  /** The month's `capitalCoverage`: every balance with the loans, observed and converted */
+  coverage: { capitalKnown: boolean }
   /** Net worth growth over the year beyond inflation, %, in the inflation currency; null — no inflation or no year-ago point */
   realGrowthYoy: number | null
 }
 
-export function computeHealth({ capital, month, fundExpense, coverage, realGrowthYoy }: HealthInputs): HealthReport {
+export function computeHealth({ capital, month, fundExpense, moneyAtHand, coverage, realGrowthYoy }: HealthInputs): HealthReport {
   const income = month?.income ?? 0
   const expense = month?.expense ?? 0
   const passive = month?.passive ?? 0
@@ -138,7 +140,7 @@ export function computeHealth({ capital, month, fundExpense, coverage, realGrowt
 
   const values: Record<HealthKey, number | null> = {
     savings_rate: savingsRate(income, expense),
-    emergency_months: ifKnown(coverage.liquidKnown && fundExpense !== null, emergencyMonths(capital.liquid, fundExpense ?? 0)),
+    emergency_months: moneyAtHand === null || fundExpense === null ? null : emergencyMonths(moneyAtHand, fundExpense),
     fi_rate: expense > 0 ? (passive / expense) * 100 : null,
     debt_to_asset: coverage.capitalKnown && capital.assets > 0 ? (capital.liabilities / capital.assets) * 100 : null,
     real_growth_yoy: realGrowthYoy,
