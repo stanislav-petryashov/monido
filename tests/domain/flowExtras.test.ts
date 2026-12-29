@@ -99,6 +99,38 @@ describe('monthFlowExtras', () => {
   })
 })
 
+describe('monthFlowExtras: loans paid in one line', () => {
+  const row = (scheduledPayment: number, principalPart: number, date = '2026-05-15') => ({ date, scheduledPayment, principalPart }) as ScheduleRow
+  const home = loan('Home', 'USD'), car = loan('Car', 'USD')
+  const schedules = new Map([['Home', [row(100, 30)]], ['Car', [row(50, 20)]], ['Late', [row(70, 60, '2026-06-01')]]])
+  const may = (cashflow: CashflowRowBase[], loans = [home, car], over = {}) =>
+    monthFlowExtras({ ...base, schedules, loans, months: ['2026-05'], cashflow, rateAt: rates(null), ...over })[0]
+
+  it('one line for both, to a rounded sum, repays both', () => {
+    expect(may([pay('2026-05', 'Home', 150)])).toMatchObject({ payments: 150, principal: 50 })
+    expect(may([pay('2026-05', 'Home', 149.8)])).toMatchObject({ payments: 149.8, principal: 50 })
+    expect(may([pay('2026-05', 'Home', 100), pay('2026-05', 'Car', 50)])).toMatchObject({ payments: 150, principal: 50 })
+  })
+
+  it('a missed loan stays missed, also when the other one is overpaid or a third is paid out of its schedule', () => {
+    expect(may([pay('2026-05', 'Home', 100)])).toMatchObject({ principal: 30 })
+    expect(may([pay('2026-05', 'Home', 200)])).toMatchObject({ principal: 30 })
+    expect(may([pay('2026-05', 'Home', 100), pay('2026-05', 'Late', 50)], [home, car, loan('Late', 'USD')])).toMatchObject({ payments: 100, principal: 30 })
+  })
+
+  it('a loan closed before the month is not in the sum, whatever its schedule still says', () => {
+    const refinanced = { ...car, status: 'closed', closed_date: '2026-04-20' } as LoanRow
+    expect(may([pay('2026-05', 'Home', 150)], [home, refinanced])).toMatchObject({ principal: 30 })
+    const third = loan('Third', 'USD')
+    const more = new Map([...schedules, ['Third', [row(50, 25)]]])
+    expect(may([pay('2026-05', 'Home', 150)], [home, refinanced, third], { schedules: more })).toMatchObject({ principal: 55 })
+  })
+
+  it('a loan in a currency without a rate leaves the others by their own lines', () => {
+    expect(may([pay('2026-05', 'Home', 150)], [home, loan('Car', 'EUR')])).toMatchObject({ payments: 150, principal: 30 })
+  })
+})
+
 describe('monthFlowExtras: the spending groups', () => {
   const spent = (amounts: number[]): CategorisedMonth[] => [{
     month: '2026-05', totalBase: 1000, allocatedBase: 0, unallocatedBase: 0, coveragePct: 0,
