@@ -488,9 +488,7 @@
       "deleted": "Loan deleted",
       "deleteTitle": "Delete loan “{{name}}”?",
       "balanceAtIssue": "Balance at issue",
-      "statusClosed": "Closed",
       "closedShort": "closed",
-      "closedOn": "Closed {{date}}",
       "closedMismatch": "Closed on {{stored}}; the schedule says it was repaid on {{payoff}}.",
       "closedMismatchNoDate": "The schedule says it was repaid on {{payoff}}.",
       "useCloseDate": "Use {{date}}",
@@ -526,8 +524,6 @@
       "ep": {
         "title": "Early payments",
         "addTitle": "Early payment",
-        "strategy": "What it reduced",
-        "paid": "Paid",
         "newPayment": "New payment",
         "credited": "Applied to principal",
         "note": "Note",
@@ -538,10 +534,7 @@
         "added": "Early payment added",
         "saved": "Early payment saved",
         "deleted": "Early payment deleted",
-        "meta_one": "{{count}} payment, {{total}}, newest first",
-        "meta_other": "{{count}} payments, {{total}}, newest first",
         "empty": "none yet",
-        "actions": "Actions",
         "choose": "What to reduce, and what it gives",
         "lastPayment": "last payment {{date}}",
         "insteadTerm_one": "instead of {{date}}, {{count}} payment fewer",
@@ -560,12 +553,12 @@
         "versusRepay": "At {{pct}} a year, repaying leaves {{amount}} more by the end of {{date}}",
         "versusLevel": "At {{pct}} a year, the two end about level by the end of {{date}}",
         "reduced": {
-          "reduce_term": "Term",
-          "reduce_payment": "Payment"
-        }
+          "reduce_term": "shorter term",
+          "reduce_payment": "lower payment"
+        },
+        "editOn": "Edit the early payment of {{date}}"
       },
       "schedule": {
-        "nextLabel": "Next payment",
         "balanceAfter": "Balance after payment",
         "title": "Payment schedule",
         "payment": "Payment",
@@ -575,14 +568,15 @@
         "closing": "Closing balance",
         "empty": "No data for the schedule. Check the loan amount, rate, term and issue date",
         "next": "next {{date}}",
-        "lastOn": "last payment {{date}}",
-        "near_one": "Coming payments ({{count}} in all)",
-        "near_other": "Coming payments ({{count}} in all)",
         "recent": "Last payments",
         "allRows_one": "{{count}} payment",
         "allRows_other": "{{count}} payments",
         "all": "Full schedule",
-        "less": "Coming payments only"
+        "less": "Coming payments only",
+        "near": "Next payments",
+        "ofInterest": "of which interest {{amount}}",
+        "withEarly": "plus an early payment of {{amount}}",
+        "left": "{{amount}} left"
       },
       "input": {
         "rate": "Rate, % a year",
@@ -599,7 +593,6 @@
       "collateralHint": "The property then shows the family’s equity and the loan’s share of its value.",
       "closeTotals": "Total paid {{paid}}, of which interest {{interest}}.",
       "head": {
-        "tags": "Loan details",
         "rate": "{{rate}} a year",
         "issued": "issued {{date}}",
         "collateral": "collateral: <link/>",
@@ -608,24 +601,15 @@
         "delete": "Delete loan"
       },
       "kpi": {
-        "figures": "Loan figures",
         "balanceOn": "Balance on {{date}}",
-        "balance": "Balance",
-        "afterPayment": "after the payment of {{date}}",
         "payment": "Monthly payment",
-        "paymentMeta": "{{date}}, interest {{interest}}",
-        "paymentNone": "Payment",
-        "noneLeft": "no payments left",
         "last": "Last payment",
         "left_one": "{{count}} payment left",
         "left_other": "{{count}} payments left",
         "interest": "Interest still to pay",
-        "toPay": "{{amount}} to pay in all",
         "repaidOn": "repaid {{date}}",
         "totalPaid": "Total paid",
-        "ofInterest": "of which interest {{amount}}",
-        "earlier": "Repaid early by",
-        "scheduledUntil": "the schedule ran to {{date}}"
+        "ofInterest": "of which interest {{amount}}"
       },
       "form": {
         "renames_one": "The new name goes to the loan’s {{count}} early payment too",
@@ -633,31 +617,19 @@
       },
       "list": "Loans",
       "listing": {
-        "until": "{{rate}}, until {{date}}",
         "closed": "closed {{date}}",
-        "payments": "Payments a month",
-        "paymentsShare": "{{payment}}, {{share}} of income",
-        "paymentsTrack": "Each loan’s payment in the monthly total",
-        "ends": "When they end",
-        "endsNext": "from {{month}} only {{payment}} a month is left",
-        "endsLabel": "Loan terms: from issue to the last payment"
+        "payment": "{{payment}} a month",
+        "paymentShare": "{{payment}} a month, {{share}} of income",
+        "then": "From {{month}} it will be {{payment}}",
+        "repaid": "{{pct}} repaid",
+        "until": "until {{month}}"
       },
-      "term": {
-        "title": "Loan term",
-        "meta": "from issue to the last payment",
-        "issued": "issued",
-        "today": "today",
-        "last": "last payment",
-        "repaid": "repaid",
-        "without": "without early payments",
-        "passed": "Paid for {{span}}",
-        "left": "{{span}} left",
-        "ofDebt": "{{amount}} of debt",
-        "cut": "Early payments cut off {{span}}",
-        "ofInterest": "−{{amount}} of interest",
-        "early_one": "{{count}} early payment",
-        "early_other": "{{count}} early payments",
-        "ofPrincipal": "{{amount}} of the {{principal}} debt"
+      "summary": {
+        "of": "repaid, {{amount}} of {{principal}}",
+        "share": "Repaid",
+        "cut": "Early payments cut off {{span}} and {{amount}} of interest.",
+        "cutTerm": "Early payments cut off {{span}}.",
+        "cutInterest": "Early payments cut off {{amount}} of interest."
       }
     },
     "close": {

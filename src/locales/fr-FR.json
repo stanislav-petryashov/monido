@@ -1029,9 +1029,8 @@
     },
     "loans": {
       "title": "Crédits",
-      "calculatedNote": "Les soldes des crédits, les intérêts et les montants de remboursement sont calculés d’après l’échéancier. Vérifiez-les auprès de votre banque ; les montants réels peuvent différer.",
-      "owedOn": "Dû au {{date}}",
-      "inCapital": "{{amount}} fin {{month}}"
+      "calculatedNote": "Calculé d’après l’échéancier. Vérifiez auprès de votre banque.",
+      "owedOn": "Dû au {{date}}"
     },
     "real_estate": {
       "title": "Immobilier",

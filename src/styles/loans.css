@@ -1,44 +1,27 @@
-/* The Loans screen (LoansView): the list's family total, the closed rows, the payments track and «When they end»; the
-   payoff line, the disclaimer under the KPIs; the balance chart and its key; the early
-   payments' editor with the two strategies; the schedule near today; the loan form. The list, the head, the KPI strip,
-   the tables and the editor frame are the Accounts and Real estate screens' (accounts.css, real-estate.css). Imported
-   by LoanList. Loans have no hue of their own: two neutral ink tones. */
+/* The Loans screen (LoansView): the list's family total; the line about the loan, the payoff line, the share repaid; the early
+   payments' editor with the two strategies; the full schedule; the loan form. The list, the head and the editor frame are the
+   Accounts and Real estate screens' (accounts.css, real-estate.css). Imported by LoanList. */
 
-.ln-tone-a { --tone: var(--chart-4); }
-.ln-tone-b { --tone: var(--chart-6); }
-
-/* the list: the family total first, then the rows */
 .ln-total { padding: var(--sp-05) var(--sp-15) var(--sp-15); }
-.ln-total__l { color: var(--text-2); font-size: var(--fs-sm); }
-.ln-total__v { max-width: 100%; margin: var(--sp-05) 0; overflow-x: auto; color: var(--text-1); font-size: var(--fs-2xl); line-height: 1.2; white-space: nowrap; }
-.ln-total__v:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.ln-total__m { color: var(--text-3); font-size: var(--fs-meta); }
-.ln-row--closed :is(.record-row__name, .record-row__bal) { color: var(--text-3); }
-.ln-ends { margin-top: var(--sp-2); }
-.ln-ends__bar { fill: var(--tone); }
-
-/* the head: the actions stay beside the name and tags, below them on a phone */
-.ln-head { flex-wrap: nowrap; }
+.ln-total p { margin: var(--sp-05) 0 0; color: var(--text-2); font-size: var(--fs-md); }
+.ln-about { margin: var(--sp-05) 0 0; }
+.ln-repaid { display: grid; gap: var(--sp-1); margin-bottom: var(--sp-1); }
+.ln-repaid > .note { margin: 0; }
+@media (pointer: coarse) {
+  .ln-all { min-height: 44px; }
+  .ln-about .link-accent { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 /* the head's lines: the payoff with «Close loan», the reopening, the closing-day correction */
 .ln-payoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15); margin: var(--sp-2) 0 0; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-15); font-size: var(--fs-sm); }
 
-/* under the KPIs: the disclaimer */
-.ln-calc { margin: var(--sp-15) 0 0; color: var(--text-3); font-size: var(--fs-meta); }
-
-/* the balance chart: viewBox units, as Real estate's */
-
-/* the tables: the current schedule row is here-and-now, the past rows quiet */
+/* the full schedule: the next payment is here-and-now, the past ones quiet */
 .ln-sched tr.is-current td { background: var(--primary-16); }
 .ln-sched :is(th, td):first-child { padding-left: var(--sp-1); }
 .ln-sched :is(th, td):last-child { padding-right: var(--sp-1); }
 .ln-sched tr.is-current td:first-child { border-radius: var(--r-control) 0 0 var(--r-control); }
 .ln-sched tr.is-current td:last-child { border-radius: 0 var(--r-control) var(--r-control) 0; }
 .ln-sched tr.is-past td { color: var(--text-3); }
-.ln-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-1); margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); }
-.ln-eps td { white-space: nowrap; }
-.ln-payment-bank { display: block; margin-top: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }
-.ln-eps :is(td.ln-eps__note, tr.re-edrow td) { white-space: normal; }
 
 /* the early payment in place: date, amount, note; the two strategies side by side; the bank's figures */
 .ln-editor__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-15); align-items: start; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
@@ -64,80 +47,22 @@
 .ln-dialog { display: grid; gap: var(--sp-2); }
 
 @media (max-width: 640px) {
-  .ln-head { flex-wrap: wrap; }
-  .ln-ph, .ln-eps__note { display: none; }
-  .ln-eps td { white-space: normal; }
-  .ln-eps td.num { white-space: nowrap; }
   .ln-editor__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ln-editor__note { grid-column: 1 / -1; }
   .ln-choice__opts, .ln-editor__bank, .ln-form__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-
-/* Loan payments keep their table semantics; on phones each row is a readable record. */
-.ln-head .acc-head__actions { flex-wrap: nowrap; }
-.ln-calc { line-height: 1.5; }
-.ln-payment-next { display: none; }
-@media (min-width: 981px) {
-  .ln-head .acc-head__text { flex: 1; }
-  .ln-head .acc-head__actions { flex-shrink: 0; }
-}
-@media (min-width: 641px) and (max-width: 980px) { .ln-head { flex-wrap: wrap; } }
+/* on a phone each payment of the schedule is a record: the day and the payment, then its breakdown */
 @media (max-width: 640px) {
-  .ln-payment-section.admin-panel { background: none; padding: 0; }
-  .ln-payment-section > .acc-card__hd { display: grid; gap: var(--sp-05); padding-inline: var(--sp-2); margin-bottom: var(--sp-15); }
-  .ln-payment-section .admin-table-scroll:not(.admin-table-scroll--schedule) { overflow: visible; }
-  .ln-payment-section .re-vals { border-collapse: separate; border-spacing: 0; }
-  .ln-payment-section thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ln-payment-section thead .ln-ph { display: table-cell; }
-  .ln-sched tbody tr { position: relative; }
+  .ln-sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ln-sched tbody { display: grid; }
+  .ln-sched tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-15); position: relative; padding: var(--sp-15) var(--sp-1); border-top: 1px solid var(--rule); }
+  .ln-sched tbody td { padding: 0; border: 0; }
   .ln-sched td.ln-ph { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ln-payment-section table.re-vals tbody { display: grid; gap: var(--sp-15); }
-  .ln-payment-section .ln-payment-row, .ln-sched tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-15); padding: var(--sp-2); background: var(--paper); border-radius: var(--r-card); }
-  .ln-payment-section .re-vals td { border: 0; padding: 0; color: var(--text-1); }
-  .ln-payment-date { grid-column: 1; grid-row: 1; font-weight: 500; }
-  .ln-payment-section td.ln-payment-amount { grid-column: 2; grid-row: 1; font-size: var(--fs-lg); white-space: nowrap; }
-  .ln-payment-amount::before, .ln-payment-strategy::before, .ln-payment-section .ln-eps__note::before { content: attr(data-label); display: block; margin-bottom: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); font-weight: 400; }
-  .ln-payment-section td.ln-payment-detail { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--sp-15); text-align: right; white-space: nowrap; }
+  .ln-payment-date { font-weight: 500; }
+  .ln-sched td.ln-payment-detail { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--sp-15); text-align: right; }
   .ln-payment-detail::before { content: attr(data-label); color: var(--text-2); text-align: left; white-space: normal; }
-  .ln-payment-section td.ln-payment-principal { margin-top: var(--sp-1); }
-  .ln-payment-section td.ln-payment-balance { border-top: 1px solid var(--rule); padding-top: var(--sp-15); margin-top: var(--sp-05); }
+  .ln-sched td.ln-payment-empty { display: none; }
   .ln-sched tr.is-current { background: var(--primary-16); }
-  .ln-sched tr.is-current td, .ln-sched tr.is-past td { background: none; color: var(--text-1); }
-  .ln-sched tr.is-current td:last-child { padding-right: 0; border-radius: 0; }
-  .ln-payment-next { display: block; margin-top: var(--sp-05); color: var(--primary-text); font-size: var(--fs-meta); }
-  .ln-payment-section td.ln-payment-strategy { grid-column: 1; grid-row: 2; margin-top: var(--sp-1); }
-  .ln-payment-section td.re-vals__act { grid-column: 2; grid-row: 2; width: auto; justify-self: end; align-self: center; }
-  .ln-payment-section td.ln-eps__note { display: block; grid-column: 1 / -1; margin-top: var(--sp-05); font-size: var(--fs-sm); color: var(--text-2); line-height: 1.5; }
-  .ln-payment-section td.ln-payment-empty { display: none; }
-  .ln-payment-section .ln-foot { padding-inline: var(--sp-2); }
-  .ln-payment-section .re-edrow { display: block; background: var(--paper); border-radius: var(--r-card); }
-  .ln-payment-section .re-edrow > td { display: block; }
+  .ln-sched tr.is-current td { background: none; border-radius: 0; }
 }
-
-/* The loan's term (LoanTimeline): one bar in time; the labels stand by their marks, on two lines when the marks are near */
-.ln-time { position: relative; padding-top: var(--sp-6); margin-top: var(--sp-1); }
-.ln-time--near { padding-top: calc(var(--sp-6) * 2); }
-.ln-time__label { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.4; }
-.ln-time__label b { display: block; font-weight: 400; }
-.ln-time > .ln-time__label { position: absolute; top: 0; padding-inline: var(--sp-05); white-space: nowrap; }
-.ln-time--near > .ln-time__label--last { top: 2.75rem; }
-.ln-time__label--end { text-align: end; }
-.ln-time__label--now { color: var(--primary-text); }
-.ln-time__bar { position: relative; display: flex; height: 20px; }
-.ln-time__bar > i { display: block; }
-.ln-time__passed { background: var(--primary); border-radius: inherit; }
-.ln-time__cut { background: repeating-linear-gradient(135deg, var(--chart-6) 0 1px, var(--track) 1px 5px); border-radius: inherit; }
-.ln-time__bar > .ln-time__dot { position: absolute; top: 6px; width: 8px; height: 8px; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--paper); }
-.ln-time__bar > .ln-time__tick { position: absolute; top: -6px; width: 2px; height: 32px; transform: translateX(-50%); background: var(--text-1); }
-.ln-time__bar > .ln-time__tick--now { background: var(--primary); }
-.ln-time__ends { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); }
-.ln-time__rows { margin: var(--sp-15) 0 0; font-size: var(--fs-sm); }
-.ln-time__rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding: var(--sp-1) 0; border-top: 1px solid var(--rule); }
-.ln-time__share { display: inline-block; min-width: 4.5ch; margin-inline-start: var(--sp-15); color: var(--text-3); }
-.ln-time__rows dd { margin: 0; text-align: end; }
-.ln-time__mark { display: inline-block; width: 10px; height: 10px; margin-inline-end: var(--sp-1); border-radius: var(--r-mark); }
-.ln-time__mark--passed { background: var(--primary); }
-.ln-time__mark--left { background: var(--track); box-shadow: inset 0 0 0 1px var(--text-3); }
-.ln-time__mark--cut { background: repeating-linear-gradient(135deg, var(--text-2) 0 1px, var(--track) 1px 4px); }
-.ln-time__mark--early { border: 2px solid var(--primary); border-radius: var(--r-pill); }

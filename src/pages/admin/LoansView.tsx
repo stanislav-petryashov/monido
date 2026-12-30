@@ -3,12 +3,12 @@ import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, owedOn, payoffDate, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
+import { balanceToday, currentPaymentIndex, earlyPaymentsEffect, isScheduleDone, earlyPaymentConflict, owedOn, payoffDate, repaidShare, summariseSchedule, type LoanRow, type LoanEarlyPayment } from '../../domain/loans'
 import { useReferenceLists } from './shared'
 import { useRecordSelection } from './useRecordSelection'
 import { apiSend } from '../../lib/api'
 import type { LoanUpdateRequest } from '../../domain/api'
-import { isDay, isoDate, monthOf } from '../../domain/dates'
+import { isDay, isoDate } from '../../domain/dates'
 import { fmtDayNumeric, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useConfirm } from '../../lib/notifyState'
@@ -22,15 +22,14 @@ import { changed, useDiscardGuard } from '../../lib/useUnsavedChanges'
 import { amountText, readable } from './amount'
 import { epAmount, epAmountInvalid, epPayload, LOAN_FIELDS, loanAmountInvalid, normaliseLoanData, termTooLong, withoutUnchangedTerm, type Fields } from './loans/loanForm'
 import { familyTotals, loanItems, withRowid, type LoanItem, type StoredPayment } from './loans/figures'
-import { EarlyPaymentsTable } from './loans/EarlyPaymentsTable'
-import { ScheduleTable } from './loans/ScheduleTable'
-import { LoanTimeline } from './loans/view/LoanTimeline'
+import { EarlyPayments } from './loans/view/EarlyPayments'
+import { Schedule } from './loans/view/Schedule'
 import { EarlyPaymentEditor } from './loans/view/EarlyPaymentEditor'
 import { focusInvalid } from './ui/focusInvalid'
 import { LoanForm } from './loans/view/LoanForm'
 import { LoanHead } from './loans/view/LoanHead'
-import { LoanKpis } from './loans/view/LoanKpis'
 import { LoanList, type ListLoan } from './loans/view/LoanList'
+import { LoanSummary } from './loans/view/LoanSummary'
 import { NewLoanDialog } from './loans/view/NewLoanDialog'
 import { useQuery } from '@tanstack/react-query'
 import { PageAction } from './ui/PageAction'
@@ -45,10 +44,9 @@ const PAYMENTS = tableQuery<StoredPayment>('loan_early_payments')
 /** Every write of the screen refetches both tables */
 const WRITES = [LOANS.queryKey, PAYMENTS.queryKey]
 /**
- * The Loans screen: the list of loans with the family total owed today, the payments a month and when they end, beside
- * the chosen loan — its head with «Early payment» and the «···» menu, the KPI strip; the term as a bar with the share repaid and what the early payments
- * cut off it; the early payments with their editor in place; the schedule near today. On a phone
- * (useRecordPane) the list and the loan are two screens. The figures are the domain's (loans.ts) over the rows.
+ * The Loans screen: the list with the family's debt today beside the chosen loan: its head with «Early payment» and the «···» menu,
+ * the share repaid beside what is left; the early payments with their editor in place; the next payments and the full schedule.
+ * On a phone (useRecordPane) the list and the loan are two screens. The figures are the domain's (loans.ts) over the rows.
  */
 export function LoansView() {
   const { t } = useTranslation()
@@ -297,15 +295,14 @@ export function LoansView() {
   const repaid = closed || scheduleDone
 
   const money = (v: number) => masked(v, selectedLoan?.currency ?? '')
-  const capital = snapshot?.capital ?? null
   const totals = familyTotals(items, snapshot, today)
 
   const listed: ListLoan[] = items.map(({ loan, schedule: rows }) => {
     const isClosed = loan.status === 'closed'
     const owed = owedOn(loan, rows, today)
     return {
-      name: loan.name, member: loan.member, currency: loan.currency, rate: Number(loan.rate),
-      balance: scheduleReady ? owed : null, issueDate: String(loan.issue_date ?? ''),
+      name: loan.name, member: loan.member, currency: loan.currency,
+      balance: scheduleReady ? owed : null, share: !scheduleReady ? null : isClosed ? 100 : repaidShare(owed ?? 0, Number(loan.principal)),
       last: scheduleReady && rows.length > 0 ? rows[rows.length - 1].date : null,
       closed: isClosed ? (loan.closed_date ? String(loan.closed_date).slice(0, 10) : '') : null,
     }
@@ -339,8 +336,7 @@ export function LoansView() {
         members={snapshot?.members ?? members}
         totals={scheduleReady ? {
           date: todayIso, currency: totals.currency, balance: totals.balance, payment: totals.payment, endsNext: totals.endsNext,
-          capital: capital && snapshot ? { month: monthOf(capital.date), amount: capital.liabilities, currency: snapshot.baseCurrency } : null,
-          share: snapshot?.health?.metrics.debt_payment_ratio?.value ?? null, payments: totals.payments,
+          share: snapshot?.health?.metrics.debt_payment_ratio?.value ?? null,
         } : null}
         selected={pane.visible ? selectedName : null}
         onSelect={name => { if (name === selectedName) { pane.open(); return }; void discard(() => { cancelEditors(); selection.choose(name); pane.open() }) }}
@@ -356,7 +352,7 @@ export function LoansView() {
                 payments={selectedEPs.length} saving={saving} submitDisabled={!referencesReady || !scheduleReady} termInvalid={termTooLong(withoutUnchangedTerm(editLoanData, selectedLoan.term_months))} onSubmit={() => void runSave(updateLoan)} onCancel={() => void discard(cancelEditors)} />
             ) : (
               <>
-                <LoanHead loan={selectedLoan} members={snapshot?.members ?? members} collateral={!!selectedLoan.secured_by && propertyNames.includes(selectedLoan.secured_by)}
+                <LoanHead loan={selectedLoan} collateral={!!selectedLoan.secured_by && propertyNames.includes(selectedLoan.secured_by)}
                   early={canEdit && scheduleReady && !repaid ? { quiet: editorOpen, onClick: startEarlyPayment } : null} menu={menu}>
                   {!closed && payoff && (
                     <p className="ln-payoff">
@@ -377,22 +373,18 @@ export function LoansView() {
                   )}
                 </LoanHead>
                 {scheduleReady && schedule.length > 0 && (
-                  <LoanKpis currency={selectedLoan.currency} balance={owedToday ?? 0} notIssued={notIssued}
+                  <LoanSummary currency={selectedLoan.currency} principal={Number(selectedLoan.principal)} balance={owedToday ?? 0} notIssued={notIssued}
                     repaid={repaid} repaidOn={payoff ?? storedClosed} today={todayIso}
-                    paidOn={currentIdx > 0 ? schedule[currentIdx - 1].date : null}
-                    next={currentIdx === -1 ? null : { date: schedule[currentIdx].date, payment: schedule[currentIdx].scheduledPayment, interest: schedule[currentIdx].interest }}
+                    next={currentIdx === -1 ? null : { date: schedule[currentIdx].date, payment: schedule[currentIdx].scheduledPayment }}
                     summary={summary} effect={effect} />
                 )}
               </>
             )}
           </section>
 
-          {scheduleReady && <>
-          {schedule.length > 0 && <LoanTimeline currency={selectedLoan.currency} principal={Number(selectedLoan.principal)} owed={repaid ? 0 : owedToday ?? 0} issue={String(selectedLoan.issue_date).slice(0, 10)}
-            today={todayIso} end={repaid ? payoff ?? storedClosed ?? todayIso : payoffDate(schedule) ?? schedule[schedule.length - 1].date} payments={selectedEPs} effect={effect} />}
-
-          <EarlyPaymentsTable
-            selectedEPs={selectedEPs}
+          {scheduleReady && <div className="record-pair">
+          <EarlyPayments
+            payments={selectedEPs}
             currency={selectedLoan.currency}
             total={effect?.total ?? 0}
             actions={canEdit ? { edit: ep => void discard(() => openEarlyPaymentEdit(ep)), remove: id => void deleteEarlyPayment(id) } : null}
@@ -407,8 +399,8 @@ export function LoansView() {
             } : null}
           />
 
-          <ScheduleTable key={selectedLoan.name} schedule={schedule} currentIdx={currentIdx} currency={selectedLoan.currency} />
-          </>}
+          <Schedule key={selectedLoan.name} schedule={schedule} currentIdx={currentIdx} currency={selectedLoan.currency} />
+          </div>}
         </div>
       ) : (
         <div className="empty record-empty">{loans.length > 0 ? t('data.loans.pick') : t('data.loans.addFirst')}</div>

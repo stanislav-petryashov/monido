@@ -488,9 +488,7 @@
       "deleted": "Kredit gelöscht",
       "deleteTitle": "Kredit „{{name}}“ löschen?",
       "balanceAtIssue": "Saldo bei Auszahlung",
-      "statusClosed": "Getilgt",
       "closedShort": "getilgt",
-      "closedOn": "Getilgt am {{date}}",
       "closedMismatch": "Als getilgt erfasst am {{stored}}; laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "closedMismatchNoDate": "Laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "useCloseDate": "{{date}} übernehmen",
@@ -526,8 +524,6 @@
       "ep": {
         "title": "Sondertilgungen",
         "addTitle": "Sondertilgung",
-        "strategy": "Was sie verringert hat",
-        "paid": "Gezahlt",
         "newPayment": "Neue Rate",
         "credited": "Auf die Tilgung angerechnet",
         "note": "Notiz",
@@ -538,10 +534,7 @@
         "added": "Sondertilgung hinzugefügt",
         "saved": "Sondertilgung gespeichert",
         "deleted": "Sondertilgung gelöscht",
-        "meta_one": "{{count}} Zahlung, {{total}}, neueste zuerst",
-        "meta_other": "{{count}} Zahlungen, {{total}}, neueste zuerst",
         "empty": "noch keine",
-        "actions": "Aktionen",
         "choose": "Was verringert wird und was es bringt",
         "lastPayment": "letzte Rate am {{date}}",
         "insteadTerm_one": "statt {{date}}, {{count}} Rate weniger",
@@ -560,12 +553,12 @@
         "versusRepay": "Bei {{pct}} pro Jahr bringt die Sondertilgung bis Ende {{date}} {{amount}} mehr",
         "versusLevel": "Bei {{pct}} pro Jahr liegen beide Wege bis Ende {{date}} etwa gleich auf",
         "reduced": {
-          "reduce_term": "Laufzeit",
-          "reduce_payment": "Rate"
-        }
+          "reduce_term": "kürzere Laufzeit",
+          "reduce_payment": "niedrigere Rate"
+        },
+        "editOn": "Sondertilgung vom {{date}} bearbeiten"
       },
       "schedule": {
-        "nextLabel": "Nächste Rate",
         "balanceAfter": "Saldo nach der Rate",
         "title": "Tilgungsplan",
         "payment": "Rate",
@@ -575,14 +568,15 @@
         "closing": "Restschuld",
         "empty": "Keine Daten für den Tilgungsplan. Prüfen Sie Kreditbetrag, Zinssatz, Laufzeit und Auszahlungsdatum",
         "next": "nächste Rate am {{date}}",
-        "lastOn": "letzte Rate am {{date}}",
-        "near_one": "Kommende Raten ({{count}} insgesamt)",
-        "near_other": "Kommende Raten ({{count}} insgesamt)",
         "recent": "Letzte Raten",
         "allRows_one": "{{count}} Rate",
         "allRows_other": "{{count}} Raten",
         "all": "Vollständiger Tilgungsplan",
-        "less": "Nur kommende Raten"
+        "less": "Nur kommende Raten",
+        "near": "Nächste Raten",
+        "ofInterest": "davon Zinsen {{amount}}",
+        "withEarly": "zuzüglich Sondertilgung {{amount}}",
+        "left": "danach {{amount}}"
       },
       "input": {
         "rate": "Zinssatz, % pro Jahr",
@@ -599,7 +593,6 @@
       "collateralHint": "Die Immobilie zeigt dann das Eigenkapital der Familie und den Anteil des Kredits an ihrem Wert.",
       "closeTotals": "Insgesamt gezahlt {{paid}}, davon Zinsen {{interest}}.",
       "head": {
-        "tags": "Details zum Kredit",
         "rate": "{{rate}} pro Jahr",
         "issued": "ausgezahlt am {{date}}",
         "collateral": "Sicherheit: <link/>",
@@ -608,24 +601,15 @@
         "delete": "Kredit löschen"
       },
       "kpi": {
-        "figures": "Zahlen zum Kredit",
         "balanceOn": "Saldo am {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "nach der Rate vom {{date}}",
         "payment": "Monatliche Rate",
-        "paymentMeta": "{{date}}, Zinsen {{interest}}",
-        "paymentNone": "Rate",
-        "noneLeft": "keine Raten mehr",
         "last": "Letzte Rate",
         "left_one": "noch {{count}} Rate",
         "left_other": "noch {{count}} Raten",
         "interest": "Noch zu zahlende Zinsen",
-        "toPay": "insgesamt {{amount}} zu zahlen",
         "repaidOn": "getilgt am {{date}}",
         "totalPaid": "Insgesamt gezahlt",
-        "ofInterest": "davon Zinsen {{amount}}",
-        "earlier": "Früher getilgt um",
-        "scheduledUntil": "der Tilgungsplan lief bis {{date}}"
+        "ofInterest": "davon Zinsen {{amount}}"
       },
       "form": {
         "renames_one": "Der neue Name gilt auch für die {{count}} Sondertilgung des Kredits",
@@ -633,31 +617,19 @@
       },
       "list": "Kredite",
       "listing": {
-        "until": "{{rate}}, bis {{date}}",
         "closed": "getilgt am {{date}}",
-        "payments": "Raten pro Monat",
-        "paymentsShare": "{{payment}}, {{share}} der Einnahmen",
-        "paymentsTrack": "Die Rate jedes Kredits in der Monatssumme",
-        "ends": "Wann sie enden",
-        "endsNext": "ab {{month}} bleiben nur {{payment}} pro Monat",
-        "endsLabel": "Laufzeiten der Kredite: von der Auszahlung bis zur letzten Rate"
+        "payment": "{{payment}} pro Monat",
+        "paymentShare": "{{payment}} pro Monat, {{share}} der Einnahmen",
+        "then": "Ab {{month}} sind es {{payment}}",
+        "repaid": "{{pct}} getilgt",
+        "until": "bis {{month}}"
       },
-      "term": {
-        "title": "Kreditlaufzeit",
-        "meta": "von der Auszahlung bis zur letzten Rate",
-        "issued": "ausgezahlt",
-        "today": "heute",
-        "last": "letzte Rate",
-        "repaid": "getilgt",
-        "without": "ohne Sondertilgungen",
-        "passed": "{{span}} lang gezahlt",
-        "left": "Noch {{span}}",
-        "ofDebt": "{{amount}} Schulden",
-        "cut": "Sondertilgungen haben {{span}} eingespart",
-        "ofInterest": "−{{amount}} Zinsen",
-        "early_one": "{{count}} Sondertilgung",
-        "early_other": "{{count}} Sondertilgungen",
-        "ofPrincipal": "{{amount}} von {{principal}} Schulden"
+      "summary": {
+        "of": "getilgt, {{amount}} von {{principal}}",
+        "share": "Getilgt",
+        "cut": "Sondertilgungen haben {{span}} und {{amount}} Zinsen eingespart.",
+        "cutTerm": "Sondertilgungen haben {{span}} eingespart.",
+        "cutInterest": "Sondertilgungen haben {{amount}} Zinsen eingespart."
       }
     },
     "close": {

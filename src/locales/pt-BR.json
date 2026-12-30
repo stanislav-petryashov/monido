@@ -1029,9 +1029,8 @@
     },
     "loans": {
       "title": "Empréstimos",
-      "calculatedNote": "Os saldos, os juros e os valores de quitação dos empréstimos são calculados pelo cronograma. Confira com seu banco; os valores reais podem ser diferentes.",
-      "owedOn": "Saldo devedor em {{date}}",
-      "inCapital": "{{amount}} no fim de {{month}}"
+      "calculatedNote": "Calculado pelo cronograma. Confira com seu banco.",
+      "owedOn": "Saldo devedor em {{date}}"
     },
     "real_estate": {
       "title": "Imóveis",

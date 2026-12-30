@@ -1,5 +1,5 @@
 /** The width of `text` in 12-unit chart text: 0.62 em a character, wide enough for Onest digits and long localized months. */
-export const textWidth = (text: string): number => text.length * 12 * 0.62
+const textWidth = (text: string): number => text.length * 12 * 0.62
 
 export interface AxisLabel { x: number; text: string; anchor: 'start' | 'middle' | 'end' }
 

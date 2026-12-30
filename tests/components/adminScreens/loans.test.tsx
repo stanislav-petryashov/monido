@@ -12,7 +12,9 @@ afterEach(() => { window.history.replaceState(null, '', '/') })
 /** The early payment's editor in place */
 const editor = () => document.querySelector<HTMLElement>('.ln-editor')!
 /** The chosen loan's head is drawn */
-const loaded = () => screen.findByRole('list', { name: 'Loan details' })
+const loaded = () => screen.findByText(/a year, issued/)
+/** A fact's row in the loan's card: the label with its note, then the value */
+const fact = (label: string | RegExp) => screen.getByText(label, { selector: 'dt' }).closest('div')!
 
 /** «Early payment», the head's primary: the editor opens as the top row of the early payments */
 const openEarly = async () => fireEvent.click(await screen.findByRole('button', { name: 'Early payment' }))
@@ -82,55 +84,56 @@ describe('Loans screen', () => {
     members: [{ rowid: 1, name: 'Noa' }],
   }, { answer })
 
-  it('gives each loan its rate and last payment from its own record, with no closed month yet', async () => {
+  it('gives each loan its last payment from its own record, with no closed month yet', async () => {
     stubLoans({ rate: 11.2 })
     renderPage(<DataPage screen={LoansView} />)
     const row = await screen.findByRole('button', { name: /Car loan/ })
-    expect(row).toHaveTextContent('11.2%')
-    expect(row).toHaveTextContent(/11\.2%, until \d{2}\/\d{2}\/\d{4}/)
+    expect(row).toHaveTextContent(/\d+% repaid, until [A-Z][a-z]+ \d{4}/)
+    expect(screen.getByText(/11\.2% a year/)).toBeInTheDocument()
   })
 
   it('writes the rate through the number formatter, in the UI language', async () => {
     stubLoans({ rate: 11.2 })
     await withLanguage('ru-RU', async () => {
       renderPage(<DataPage screen={LoansView} />)
-      const row = await screen.findByRole('button', { name: /Car loan/ })
-      expect(row).toHaveTextContent(`${(11.2).toLocaleString('ru-RU')}%`)
+      expect(await screen.findByText(new RegExp(`${(11.2).toLocaleString('ru-RU')}%`))).toBeInTheDocument()
     })
   })
 
-  it('a closed loan without a close date is still owing: the list gives its rate and balance by schedule', async () => {
+  it('a closed loan without a close date is still owing: the list gives its balance by schedule', async () => {
     stubLoans({ rate: 11.2, status: 'closed', closed_date: null })
     renderPage(<DataPage screen={LoansView} />)
     const row = await screen.findByRole('button', { name: /Car loan/ })
-    expect(row).toHaveTextContent(/11\.2%, until /)
+    expect(row).toHaveTextContent('closed')
+    expect(row.querySelector('.record-row__bal')).not.toBeEmptyDOMElement()
   })
 
   it('gives no facts for a closed loan, and no repaid share when the amount is unknown', async () => {
     stubLoans({ rate: 11.2, status: 'closed', closed_date: '2025-01-10' })
     const { unmount } = renderPage(<DataPage screen={LoansView} />)
     const closed = await screen.findByRole('button', { name: /Car loan/ })
-    expect(closed).not.toHaveTextContent('11.2%')
+    expect(closed).not.toHaveTextContent('repaid')
     unmount()
     stubLoans({ rate: 11.2, principal: 0 })
     renderPage(<DataPage screen={LoansView} />)
     const row = await screen.findByRole('button', { name: /Car loan/ })
-    expect(row).toHaveTextContent('11.2%')
     expect(row).not.toHaveTextContent('repaid')
+    expect(row.querySelector('.progress-track')).toBeNull()
   })
 
   it('states the interest ahead of the selected loan in its own currency', async () => {
     stubLoans({ currency: 'EUR' })
     renderPage(<DataPage screen={LoansView} />)
-    expect((await screen.findByText('Interest still to pay')).nextElementSibling).toHaveTextContent(/^€/)
+    await screen.findByText('Interest still to pay')
+    expect(fact('Interest still to pay')).toHaveTextContent(/€/)
   })
 
   it('identifies displayed balances and payoff amounts as calculated rather than bank-confirmed', async () => {
     stubPrivacyOn()
     stubLoans()
     renderPage(<DataPage screen={LoansView} />, { dashboard: true })
-    expect(await screen.findByText(/Loan balances, interest and payoff amounts are calculated from the schedule/)).toHaveTextContent(/bank/)
-    expect(screen.getByText(/Loan balances, interest and payoff amounts/).closest('.admin-panel')).not.toHaveTextContent(/24,000/)
+    expect(await screen.findByText(/Calculated from the schedule/)).toHaveTextContent(/bank/)
+    expect(screen.getByText(/Calculated from the schedule/).closest('.admin-panel')).not.toHaveTextContent(/24,000/)
   })
 
   it('while the loans load, the header already holds a disabled “Add loan” and the screen a placeholder', async () => {
@@ -172,18 +175,17 @@ describe('Loans screen', () => {
     await loaded()
     expect(screen.queryByText('Active')).toBeNull()
     expect(document.querySelector('.chip')).toBeNull()
-    const terms = within(document.querySelector<HTMLElement>('.kpis--facts')!).getAllByRole('term').map(t => t.textContent)
-    expect(terms).toEqual([expect.stringMatching(/^Balance on \d\d\/\d\d\/\d{4}$/), 'Monthly payment', 'Last payment', 'Interest still to pay'])
+    const terms = screen.getAllByRole('term').map(t => t.textContent)
+    expect(terms).toEqual([expect.stringMatching(/^Balance on /), expect.stringMatching(/^Monthly paymentnext /), expect.stringMatching(/^Last payment\d+ payments left$/), 'Interest still to pay'])
   })
 
-  it('a closed loan is marked neutrally: dimmed in the list without a balance, a «Closed» tag in the head', async () => {
+  it('a closed loan is marked neutrally: in the list without a balance, «closed» in the head', async () => {
     stubLoans({ status: 'closed', closed_date: '2025-06-02' })
     renderPage(<DataPage screen={LoansView} />)
     const row = await screen.findByRole('button', { name: /Car loan/ })
-    expect(row).toHaveClass('ln-row--closed')
     expect(row).toHaveTextContent('closed 06/02/2025')
     expect(row.querySelector('.record-row__bal')).toBeEmptyDOMElement()
-    expect(within(screen.getByRole('list', { name: 'Loan details' })).getByText('Closed 06/02/2025')).toBeInTheDocument()
+    expect(screen.getByText(/issued .*, closed 06\/02\/2025$/)).toBeInTheDocument()
   })
 
   it('offers “Add loan” in the header, «Early payment» filled and the loan actions behind «···»', async () => {
@@ -893,52 +895,40 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     stubApi({ loans: [{ ...loan, issue_date: issued.toISOString().slice(0, 10) }], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
     await loaded()
-    const value = (term: string) => screen.getByText(term).nextElementSibling
-    expect(value('Monthly payment')).toHaveTextContent(/^\$481$/)
-    expect(value('Monthly payment')!.nextElementSibling).toHaveTextContent(/, interest \$\d+$/)
-    expect(value('Last payment')!.nextElementSibling).toHaveTextContent('48 payments left')
-    expect(value('Interest still to pay')!.nextElementSibling).toHaveTextContent(/^\$[\d,]+ to pay in all$/)
-    expect(screen.getByText(/^Loan balances, interest and payoff amounts are calculated/)).toBeInTheDocument()
+    expect(fact('Monthly payment')).toHaveTextContent(/^Monthly paymentnext [\d/]+\$481$/)
+    expect(fact('Last payment')).toHaveTextContent('48 payments left')
+    expect(fact('Interest still to pay')).toHaveTextContent(/\$[\d,]+$/)
+    expect(screen.getByText(/^Calculated from the schedule/)).toBeInTheDocument()
   })
 
-  it('draws the term as a bar: a dot per early payment and the part they cut off, with the same parts in rows', async () => {
+  it('says what the early payments cut off; without any there is no such line', async () => {
     stubApi({ loans: [loan], loan_early_payments: [ep] })
     const { unmount } = renderPage(<DataPage screen={LoansView} />)
-    const term = await screen.findByRole('region', { name: 'Loan term' })
-    expect(term.querySelectorAll('.ln-time__dot')).toHaveLength(1)
-    expect(term.querySelector('.ln-time__cut')).not.toBeNull()
-    expect(term).toHaveTextContent('without early payments06/01/2034')
-    const rows = [...term.querySelectorAll('.ln-time__rows > div')].map(r => r.textContent)
-    expect(rows).toEqual([
-      expect.stringMatching(/ left\$[\d,]+ of debt$/),
-      expect.stringMatching(/^Early payments cut off \d+ mo−\$[\d,]+ of interest$/), '1 early payment$3,000',
-    ])
+    expect(await screen.findByText(/^Early payments cut off \d+ mo and \$[\d,]+ of interest\.$/)).toBeInTheDocument()
     unmount()
     stubApi({ loans: [loan], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    const plain = await screen.findByRole('region', { name: 'Loan term' })
-    expect(plain.querySelector('.ln-time__cut, .ln-time__dot')).toBeNull()
-    expect(plain.querySelectorAll('.ln-time__rows > div')).toHaveLength(1)
-    expect(plain).toHaveTextContent('last payment06/01/2034')
+    await loaded()
+    expect(screen.queryByText(/^Early payments cut off/)).toBeNull()
   })
 
-  it('says in one line that there are no early payments, outside any table', async () => {
+  it('says in one line that there are no early payments', async () => {
     stubApi({ loans: [loan], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    const empty = await screen.findByText('none yet')
-    expect(empty.closest('table')).toBeNull()
-    expect(screen.getByRole('columnheader', { name: 'Closing balance' })).toBeInTheDocument()
+    expect(await screen.findByText('none yet')).toBeInTheDocument()
   })
 
   it('shows the monthly payment as money in the loan currency and masks it in privacy mode', async () => {
     stubApi({ loans: [loan], loan_early_payments: [] })
     const { unmount } = renderPage(<DataPage screen={LoansView} />)
-    expect((await screen.findByText('Monthly payment')).nextElementSibling).toHaveTextContent(/^\$\d[\d,]*$/)
+    await loaded()
+    expect(fact('Monthly payment')).toHaveTextContent(/\$\d[\d,]*$/)
     unmount()
     stubPrivacyOn()
     stubApi({ loans: [loan], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />, { dashboard: true })
-    expect((await screen.findByText('Monthly payment')).nextElementSibling).toHaveTextContent('•••')
+    await loaded()
+    expect(fact('Monthly payment')).toHaveTextContent('•••')
   })
 
   it('a loan not issued yet leads with its balance at issue, not a balance today', async () => {
@@ -947,17 +937,16 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     stubApi({ loans: [{ ...loan, issue_date: future.toISOString().slice(0, 10) }], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
     await loaded()
-    const terms = screen.getAllByRole('term')
-    expect(terms[0]).toHaveTextContent('Balance at issue')
-    expect(terms[0].nextElementSibling).toHaveTextContent('$24,000')
+    expect(screen.getByText('Balance at issue').nextElementSibling).toHaveTextContent('$24,000')
+    expect(screen.queryByText(/^Balance on/)).toBeNull()
   })
 
-  it('shows the balance today beside the name of an active loan, its rate and its end under it', async () => {
+  it('shows the balance today beside the name of an active loan, the share repaid and its end under it', async () => {
     stubApi({ loans: [loan], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
     const item = await screen.findByRole('button', { name: /Car loan/ })
     expect(within(item).getByText('$24,000')).toHaveClass('record-row__bal')
-    expect(within(item).getByText('7.5%, until 06/01/2034')).toBeInTheDocument()
+    expect(within(item).getByText('0% repaid, until June 2034')).toBeInTheDocument()
   })
 
   it('masks the list balance, the family total and the KPIs in privacy mode', async () => {
@@ -966,9 +955,9 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     const { container } = renderPage(<DataPage screen={LoansView} />, { dashboard: true })
     const item = await screen.findByRole('button', { name: /Car loan/ })
     expect(within(item).getAllByText(/•••/).length).toBeGreaterThan(0)
-    expect(container.querySelector('.ln-total__v')).toHaveTextContent('•••')
-    expect(screen.getByText('Interest still to pay').nextElementSibling).toHaveTextContent('•••')
-    expect(container.querySelector('.kpis--facts')).not.toHaveTextContent(/\$\d/)
+    expect(container.querySelector('.ln-total')).toHaveTextContent('•••')
+    expect(fact('Interest still to pay')).toHaveTextContent('•••')
+    expect(container.querySelector('.record-top')).not.toHaveTextContent(/\$\d/)
     expect(container.querySelector('.ln-list')).not.toHaveTextContent(/\$\d/)
   })
 
@@ -980,15 +969,14 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     })
     renderPage(<DataPage screen={LoansView} />, { dashboard: true })
     await screen.findByRole('button', { name: /Car loan/ })
-    const [schedule, early] = await screen.findAllByRole('table').then(tables => {
-      const byHeader = (name: string) => tables.find(t => within(t).queryByRole('columnheader', { name }))!
-      return [byHeader('Closing balance'), byHeader('What it reduced')]
-    })
+    const early = await screen.findByRole('region', { name: 'Early payments' })
+    fireEvent.click(screen.getByRole('button', { name: 'Full schedule' }))
+    const schedule = screen.getByRole('table')
     const first = within(schedule).getAllByRole('row')[1]
     expect(within(first).getAllByText('•••').length).toBeGreaterThanOrEqual(4)
     expect(schedule).not.toHaveTextContent(/24,000|481/)
     expect(early).not.toHaveTextContent('3,000')
-    expect(within(early).getByText('•••')).toBeInTheDocument()
+    expect(within(early).getAllByText('•••')).toHaveLength(2)
     expect(within(early).getByRole('button', { name: /•••/ })).not.toHaveAccessibleName(/3,000/)
   })
 
@@ -1037,7 +1025,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     expect(puts(fetchMock)).toEqual([expect.objectContaining({ url: '/api/loans/1', body: { expectedName: 'Car loan', status: 'active', closed_date: null } })])
     gate.resolve()
     expect(await screen.findByText('Could not save')).toBeInTheDocument()
-    expect(screen.getByText('Closed 01/01/2030')).toBeInTheDocument()
+    expect(screen.getByText('closed 01/01/2030')).toBeInTheDocument()
     expect(reopen).not.toBeDisabled()
   })
 
@@ -1074,7 +1062,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
     await screen.findByText('none yet')
     expect(puts).toHaveLength(0)
-    expect(screen.getByText('Closed 01/01/2030')).toBeInTheDocument()
+    expect(screen.getByText('closed 01/01/2030')).toBeInTheDocument()
   })
 
   describe('a closed loan whose stored closing day differs from the schedule', () => {
@@ -1101,7 +1089,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     it('is absent when the stored day matches, and for an active loan', async () => {
       stubApi({ loans: [{ ...done, status: 'closed', closed_date: '2021-01-01' }], loan_early_payments: [] })
       const first = renderPage(<DataPage screen={LoansView} />)
-      await screen.findByText('Closed 01/01/2021')
+      await screen.findByText(/, closed 01\/01\/2021/)
       expect(screen.queryByText(/the schedule says/)).toBeNull()
       first.unmount()
       stubApi({ loans: [{ ...done, status: 'active', closed_date: null }], loan_early_payments: [] })
@@ -1113,7 +1101,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     it('shows no note for a loan closed before its schedule ends: the owner closed it on purpose', async () => {
       stubApi({ loans: [{ ...loan, status: 'closed', closed_date: '2030-01-01' }], loan_early_payments: [] })
       renderPage(<DataPage screen={LoansView} />)
-      await screen.findByText('Closed 01/01/2030')
+      await screen.findByText(/, closed 01\/01\/2030/)
       expect(screen.queryByText(/the schedule says/)).toBeNull()
       expect(screen.queryByRole('button', { name: /^Use / })).toBeNull()
     })
@@ -1180,10 +1168,10 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close loan' }))
     fireEvent.click(close)
     await waitFor(() => expect(close).toBeDisabled())
-    expect(screen.queryByText(/^Closed \d/)).toBeNull()
+    expect(screen.queryByText(/, closed/)).toBeNull()
     expect(puts(fetchMock)).toEqual([expect.objectContaining({ url: '/api/loans/1', body: { expectedName: 'Car loan', status: 'closed', closed_date: '2021-01-01' } })])
     gate.resolve()
-    expect(await screen.findByText('Closed 01/01/2021')).toBeInTheDocument()
+    expect(await screen.findByText(/, closed 01\/01\/2021/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Close loan' })).toBeNull()
     expect(puts(fetchMock)).toHaveLength(1)
   })
@@ -1198,14 +1186,14 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     fireEvent.click(screen.getByRole('button', { name: 'Close loan' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close loan' }))
     expect(await screen.findByText('Could not save')).toBeInTheDocument()
-    expect(screen.queryByText(/^Closed \d/)).toBeNull()
+    expect(screen.queryByText(/, closed/)).toBeNull()
     expect(screen.getByRole('button', { name: 'Close loan' })).not.toBeDisabled()
   })
 
-  it('a one-payment loan has a term too', async () => {
+  it('a one-payment loan lists its one payment', async () => {
     stubApi({ loans: [{ ...loan, term_months: 1 }], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    expect(await screen.findByRole('region', { name: 'Loan term' })).toHaveTextContent('$24,000 of debt')
+    expect(within(await screen.findByRole('region', { name: 'Next payments' })).getAllByRole('listitem')).toHaveLength(1)
   })
 })
 

@@ -1029,9 +1029,8 @@
     },
     "loans": {
       "title": "Préstamos",
-      "calculatedNote": "Los saldos, intereses e importes de amortización de los préstamos se calculan a partir del cuadro. Compruébalos con tu banco; los importes reales pueden diferir.",
-      "owedOn": "Pendiente a {{date}}",
-      "inCapital": "{{amount}} a finales de {{month}}"
+      "calculatedNote": "Calculado a partir del cuadro. Compruébalo con tu banco.",
+      "owedOn": "Pendiente a {{date}}"
     },
     "real_estate": {
       "title": "Inmuebles",

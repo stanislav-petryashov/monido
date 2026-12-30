@@ -881,7 +881,6 @@ describe('loansTotals', () => {
   it('the demo on 10.11.2026: 384 061 owed, 3 064.78 a month; the car ends first, then 2 569.75 a month', () => {
     const t = loansTotals(items, NOV_10, same)
     expect(t).toMatchObject({ count: 2, balance: 384061, payment: 3064.78, endsNext: { from: '2029-03', paymentAfter: 2569.75 } })
-    expect(t.payments.map(p => p.name)).toEqual([MORTGAGE.name, CAR.name])
   })
 
   it('loans ending in the same month all stop paying then; with none paying on there is no "from then" figure', () => {
@@ -895,7 +894,6 @@ describe('loansTotals', () => {
     const repaid = [items[0], { loan: CAR, schedule: computeSchedule(CAR, eps), payments: eps }]
     const t = loansTotals(repaid, NOV_10, same)
     expect(t).toMatchObject({ count: 2, balance: 371728, payment: 2569.75, endsNext: null })
-    expect(t.payments.map(p => p.name)).toEqual([MORTGAGE.name])
   })
 
   it('leaves a closed loan out, and is null without a rate', () => {

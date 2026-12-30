@@ -97,7 +97,7 @@ export function YearValues({ valuations, editor, actions }: YearValuesProps) {
   const largest = (currency: string) => Math.max(...valuations.filter(v => v.currency === currency).map(v => v.value))
   const rows = valuations.filter(v => v.rowid !== editor?.rowid).map(v => ({
     key: v.rowid,
-    name: actions ? <button type="button" className="bar-list__press" aria-label={t('modules.real_estate.editYear', { year: v.year })} onClick={() => actions.edit(v)}>{v.year}</button> : v.year,
+    name: actions ? <button type="button" className="row-press" aria-label={t('modules.real_estate.editYear', { year: v.year })} onClick={() => actions.edit(v)}>{v.year}</button> : v.year,
     pct: v.value / largest(v.currency) * 100,
     value: money(v.value, v.currency),
     note: v.againstPurchase && v.change === 0 ? t('modules.real_estate.years.price') : v.pct !== null && fmtPct(v.pct, { sign: true, digits: 0 }),

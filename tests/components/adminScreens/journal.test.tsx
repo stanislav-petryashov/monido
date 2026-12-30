@@ -199,9 +199,8 @@ describe('The Data section in Russian', () => {
     await withLanguage('ru-RU', async () => {
       stubApi({ loans: [{ rowid: 1, name: 'Car loan', principal: 24000, rate: 7.5, term_months: 24, monthly_payment: 1079.99, issue_date: '2023-06-01', payment_day: null, currency: 'RUB', member: 'Noa', type: 'consumer', status: 'closed', closed_date: '2025-06-02' }] })
       renderPage(<DataPage screen={LoansView} />)
-      expect(await screen.findByText(ru('data.loans.closedOn', { date: '02.06.2025' }))).toBeInTheDocument()
-      expect(screen.getByText(ru('data.loans.listing.closed', { date: '02.06.2025' }))).toBeInTheDocument()
-      expect(screen.getByText(ru('data.loans.head.issued', { date: '01.06.2023' }))).toBeInTheDocument()
+      expect(await screen.findByText(ru('data.loans.listing.closed', { date: '02.06.2025' }))).toBeInTheDocument()
+      expect(screen.getByText(/2023, /)).toHaveTextContent(`${ru('data.loans.head.issued', { date: '01.06.2023' })}, ${ru('data.loans.listing.closed', { date: '02.06.2025' })}`)
     })
   })
 })

@@ -1013,9 +1013,8 @@
     },
     "loans": {
       "title": "Loans",
-      "calculatedNote": "Loan balances, interest and payoff amounts are calculated from the schedule. Check them against your bank; actual amounts may differ.",
-      "owedOn": "Owed on {{date}}",
-      "inCapital": "{{amount}} at the end of {{month}}"
+      "calculatedNote": "Calculated from the schedule. Check it against your bank.",
+      "owedOn": "Owed on {{date}}"
     },
     "real_estate": {
       "title": "Real estate",

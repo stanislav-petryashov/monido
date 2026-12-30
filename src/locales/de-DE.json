@@ -1013,9 +1013,8 @@
     },
     "loans": {
       "title": "Kredite",
-      "calculatedNote": "Kreditsalden, Zinsen und Ablösebeträge werden aus dem Tilgungsplan berechnet. Gleichen Sie sie mit Ihrer Bank ab; die tatsächlichen Beträge können abweichen.",
-      "owedOn": "Geschuldet am {{date}}",
-      "inCapital": "{{amount}} Ende {{month}}"
+      "calculatedNote": "Aus dem Tilgungsplan berechnet. Gleichen Sie es mit Ihrer Bank ab.",
+      "owedOn": "Geschuldet am {{date}}"
     },
     "real_estate": {
       "title": "Immobilien",

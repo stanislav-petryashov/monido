@@ -504,9 +504,7 @@
       "deleted": "Préstamo eliminado",
       "deleteTitle": "¿Eliminar el préstamo «{{name}}»?",
       "balanceAtIssue": "Saldo al concederse",
-      "statusClosed": "Cerrado",
       "closedShort": "cerrado",
-      "closedOn": "Cerrado el {{date}}",
       "closedMismatch": "Cerrado el {{stored}}; según el cuadro se amortizó el {{payoff}}.",
       "closedMismatchNoDate": "Según el cuadro se amortizó el {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
@@ -542,8 +540,6 @@
       "ep": {
         "title": "Amortizaciones anticipadas",
         "addTitle": "Amortización anticipada",
-        "strategy": "Qué redujo",
-        "paid": "Pagado",
         "newPayment": "Nueva cuota",
         "credited": "Aplicado al capital",
         "note": "Nota",
@@ -554,11 +550,7 @@
         "added": "Amortización anticipada añadida",
         "saved": "Amortización anticipada guardada",
         "deleted": "Amortización anticipada eliminada",
-        "meta_one": "{{count}} pago, {{total}}, los más recientes primero",
-        "meta_many": "{{count}} pagos, {{total}}, los más recientes primero",
-        "meta_other": "{{count}} pagos, {{total}}, los más recientes primero",
         "empty": "aún ninguna",
-        "actions": "Acciones",
         "choose": "Qué reducir y qué se consigue",
         "lastPayment": "última cuota {{date}}",
         "insteadTerm_one": "en lugar de {{date}}, {{count}} cuota menos",
@@ -578,12 +570,12 @@
         "versusRepay": "Al {{pct}} anual, amortizar deja {{amount}} más a finales de {{date}}",
         "versusLevel": "Al {{pct}} anual, las dos opciones quedan casi iguales a finales de {{date}}",
         "reduced": {
-          "reduce_term": "Plazo",
-          "reduce_payment": "Cuota"
-        }
+          "reduce_term": "plazo más corto",
+          "reduce_payment": "cuota más baja"
+        },
+        "editOn": "Editar la amortización anticipada del {{date}}"
       },
       "schedule": {
-        "nextLabel": "Próxima cuota",
         "balanceAfter": "Saldo tras la cuota",
         "title": "Cuadro de amortización",
         "payment": "Cuota",
@@ -593,16 +585,16 @@
         "closing": "Saldo final",
         "empty": "No hay datos para el cuadro. Revisa el importe del préstamo, el interés, el plazo y la fecha de concesión",
         "next": "próxima {{date}}",
-        "lastOn": "última cuota {{date}}",
-        "near_one": "Próximas cuotas ({{count}} en total)",
-        "near_many": "Próximas cuotas ({{count}} en total)",
-        "near_other": "Próximas cuotas ({{count}} en total)",
         "recent": "Últimas cuotas",
         "allRows_one": "{{count}} cuota",
         "allRows_many": "{{count}} cuotas",
         "allRows_other": "{{count}} cuotas",
         "all": "Cuadro completo",
-        "less": "Solo las próximas cuotas"
+        "less": "Solo las próximas cuotas",
+        "near": "Próximas cuotas",
+        "ofInterest": "de los cuales intereses {{amount}}",
+        "withEarly": "más amortización anticipada de {{amount}}",
+        "left": "quedarán {{amount}}"
       },
       "input": {
         "rate": "Interés, % anual",
@@ -619,7 +611,6 @@
       "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
-        "tags": "Detalles del préstamo",
         "rate": "{{rate}} anual",
         "issued": "concedido el {{date}}",
         "collateral": "garantía: <link/>",
@@ -628,25 +619,16 @@
         "delete": "Eliminar préstamo"
       },
       "kpi": {
-        "figures": "Cifras del préstamo",
         "balanceOn": "Saldo a {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "tras la cuota del {{date}}",
         "payment": "Cuota mensual",
-        "paymentMeta": "{{date}}, intereses {{interest}}",
-        "paymentNone": "Cuota",
-        "noneLeft": "no quedan cuotas",
         "last": "Última cuota",
         "left_one": "Queda {{count}} cuota",
         "left_many": "Quedan {{count}} cuotas",
         "left_other": "Quedan {{count}} cuotas",
         "interest": "Intereses por pagar",
-        "toPay": "{{amount}} por pagar en total",
         "repaidOn": "amortizado el {{date}}",
         "totalPaid": "Total pagado",
-        "ofInterest": "de los cuales intereses {{amount}}",
-        "earlier": "Amortizado con antelación",
-        "scheduledUntil": "el cuadro llegaba hasta el {{date}}"
+        "ofInterest": "de los cuales intereses {{amount}}"
       },
       "form": {
         "renames_one": "El nuevo nombre se aplica también a {{count}} amortización anticipada del préstamo",
@@ -655,32 +637,19 @@
       },
       "list": "Préstamos",
       "listing": {
-        "until": "{{rate}}, hasta el {{date}}",
         "closed": "cerrado el {{date}}",
-        "payments": "Cuotas al mes",
-        "paymentsShare": "{{payment}}, {{share}} de los ingresos",
-        "paymentsTrack": "La cuota de cada préstamo en el total mensual",
-        "ends": "Cuándo terminan",
-        "endsNext": "desde {{month}} solo quedan {{payment}} al mes",
-        "endsLabel": "Plazos de los préstamos: desde la concesión hasta la última cuota"
+        "payment": "{{payment}} al mes",
+        "paymentShare": "{{payment}} al mes, {{share}} de los ingresos",
+        "then": "Desde {{month}} serán {{payment}}",
+        "repaid": "{{pct}} amortizado",
+        "until": "hasta {{month}}"
       },
-      "term": {
-        "title": "Plazo del préstamo",
-        "meta": "desde la concesión hasta la última cuota",
-        "issued": "concedido",
-        "today": "hoy",
-        "last": "última cuota",
-        "repaid": "amortizado",
-        "without": "sin amortizaciones anticipadas",
-        "passed": "Pagado durante {{span}}",
-        "left": "Quedan {{span}}",
-        "ofDebt": "{{amount}} de deuda",
-        "cut": "Las amortizaciones anticipadas han recortado {{span}}",
-        "ofInterest": "−{{amount}} de intereses",
-        "early_one": "{{count}} amortización anticipada",
-        "early_many": "{{count}} amortizaciones anticipadas",
-        "early_other": "{{count}} amortizaciones anticipadas",
-        "ofPrincipal": "{{amount}} de {{principal}} de deuda"
+      "summary": {
+        "of": "amortizado, {{amount}} de {{principal}}",
+        "share": "Amortizado",
+        "cut": "Las amortizaciones anticipadas han recortado {{span}} y {{amount}} de intereses.",
+        "cutTerm": "Las amortizaciones anticipadas han recortado {{span}}.",
+        "cutInterest": "Las amortizaciones anticipadas han recortado {{amount}} de intereses."
       }
     },
     "close": {

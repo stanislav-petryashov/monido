@@ -504,9 +504,7 @@
       "deleted": "Crédit supprimé",
       "deleteTitle": "Supprimer le crédit « {{name}} » ?",
       "balanceAtIssue": "Solde à l’octroi",
-      "statusClosed": "Clôturé",
       "closedShort": "clôturé",
-      "closedOn": "Clôturé le {{date}}",
       "closedMismatch": "Clôturé le {{stored}} ; selon l’échéancier, il a été remboursé le {{payoff}}.",
       "closedMismatchNoDate": "Selon l’échéancier, il a été remboursé le {{payoff}}.",
       "useCloseDate": "Utiliser le {{date}}",
@@ -542,8 +540,6 @@
       "ep": {
         "title": "Remboursements anticipés",
         "addTitle": "Remboursement anticipé",
-        "strategy": "Ce qui a été réduit",
-        "paid": "Payé",
         "newPayment": "Nouvelle mensualité",
         "credited": "Imputé au capital",
         "note": "Remarque",
@@ -554,11 +550,7 @@
         "added": "Remboursement anticipé ajouté",
         "saved": "Remboursement anticipé enregistré",
         "deleted": "Remboursement anticipé supprimé",
-        "meta_one": "{{count}} paiement, {{total}}, les plus récents d’abord",
-        "meta_many": "{{count}} paiements, {{total}}, les plus récents d’abord",
-        "meta_other": "{{count}} paiements, {{total}}, les plus récents d’abord",
         "empty": "aucun pour l’instant",
-        "actions": "Actions",
         "choose": "Que réduire, et ce que cela rapporte",
         "lastPayment": "dernière échéance {{date}}",
         "insteadTerm_one": "au lieu du {{date}}, {{count}} échéance de moins",
@@ -578,12 +570,12 @@
         "versusRepay": "À {{pct}} par an, rembourser laisse {{amount}} de plus d’ici fin {{date}}",
         "versusLevel": "À {{pct}} par an, les deux se valent à peu près d’ici fin {{date}}",
         "reduced": {
-          "reduce_term": "Durée",
-          "reduce_payment": "Mensualité"
-        }
+          "reduce_term": "durée plus courte",
+          "reduce_payment": "mensualité plus basse"
+        },
+        "editOn": "Modifier le remboursement anticipé du {{date}}"
       },
       "schedule": {
-        "nextLabel": "Prochaine échéance",
         "balanceAfter": "Solde après l’échéance",
         "title": "Échéancier",
         "payment": "Échéance",
@@ -593,16 +585,16 @@
         "closing": "Solde final",
         "empty": "Pas de données pour l’échéancier. Vérifiez le montant du crédit, le taux, la durée et la date d’octroi",
         "next": "prochaine le {{date}}",
-        "lastOn": "dernière échéance {{date}}",
-        "near_one": "Échéances à venir ({{count}} au total)",
-        "near_many": "Échéances à venir ({{count}} au total)",
-        "near_other": "Échéances à venir ({{count}} au total)",
         "recent": "Dernières échéances",
         "allRows_one": "{{count}} échéance",
         "allRows_many": "{{count}} échéances",
         "allRows_other": "{{count}} échéances",
         "all": "Échéancier complet",
-        "less": "Échéances à venir uniquement"
+        "less": "Échéances à venir uniquement",
+        "near": "Prochaines échéances",
+        "ofInterest": "dont intérêts {{amount}}",
+        "withEarly": "plus un remboursement anticipé de {{amount}}",
+        "left": "restera {{amount}}"
       },
       "input": {
         "rate": "Taux, % par an",
@@ -619,7 +611,6 @@
       "collateralHint": "Le bien affiche alors la valeur nette de la famille et la part du crédit dans sa valeur.",
       "closeTotals": "Total payé {{paid}}, dont intérêts {{interest}}.",
       "head": {
-        "tags": "Détails du crédit",
         "rate": "{{rate}} par an",
         "issued": "octroyé le {{date}}",
         "collateral": "garantie : <link/>",
@@ -628,25 +619,16 @@
         "delete": "Supprimer le crédit"
       },
       "kpi": {
-        "figures": "Chiffres du crédit",
         "balanceOn": "Solde au {{date}}",
-        "balance": "Solde",
-        "afterPayment": "après l’échéance du {{date}}",
         "payment": "Mensualité",
-        "paymentMeta": "{{date}}, intérêts {{interest}}",
-        "paymentNone": "Échéance",
-        "noneLeft": "plus aucune échéance",
         "last": "Dernière échéance",
         "left_one": "{{count}} échéance restante",
         "left_many": "{{count}} échéances restantes",
         "left_other": "{{count}} échéances restantes",
         "interest": "Intérêts restant à payer",
-        "toPay": "{{amount}} à payer au total",
         "repaidOn": "remboursé le {{date}}",
         "totalPaid": "Total payé",
-        "ofInterest": "dont intérêts {{amount}}",
-        "earlier": "Remboursé en avance de",
-        "scheduledUntil": "l’échéancier allait jusqu’au {{date}}"
+        "ofInterest": "dont intérêts {{amount}}"
       },
       "form": {
         "renames_one": "Le nouveau nom s’applique aussi au {{count}} remboursement anticipé du crédit",
@@ -655,32 +637,19 @@
       },
       "list": "Crédits",
       "listing": {
-        "until": "{{rate}}, jusqu’au {{date}}",
         "closed": "clôturé le {{date}}",
-        "payments": "Mensualités",
-        "paymentsShare": "{{payment}}, {{share}} des revenus",
-        "paymentsTrack": "La mensualité de chaque crédit dans le total mensuel",
-        "ends": "Quand ils se terminent",
-        "endsNext": "dès {{month}}, il ne reste que {{payment}} par mois",
-        "endsLabel": "Durées des crédits : de l’octroi à la dernière échéance"
+        "payment": "{{payment}} par mois",
+        "paymentShare": "{{payment}} par mois, {{share}} des revenus",
+        "then": "Dès {{month}}, ce sera {{payment}}",
+        "repaid": "{{pct}} remboursé",
+        "until": "jusqu’en {{month}}"
       },
-      "term": {
-        "title": "Durée du crédit",
-        "meta": "de l’octroi à la dernière échéance",
-        "issued": "octroyé",
-        "today": "aujourd’hui",
-        "last": "dernière échéance",
-        "repaid": "remboursé",
-        "without": "sans remboursements anticipés",
-        "passed": "Payé pendant {{span}}",
-        "left": "Il reste {{span}}",
-        "ofDebt": "{{amount}} de dette",
-        "cut": "Les remboursements anticipés ont retiré {{span}}",
-        "ofInterest": "−{{amount}} d’intérêts",
-        "early_one": "{{count}} remboursement anticipé",
-        "early_many": "{{count}} remboursements anticipés",
-        "early_other": "{{count}} remboursements anticipés",
-        "ofPrincipal": "{{amount}} sur {{principal}} de dette"
+      "summary": {
+        "of": "remboursé, {{amount}} sur {{principal}}",
+        "share": "Remboursé",
+        "cut": "Les remboursements anticipés ont retiré {{span}} et {{amount}} d’intérêts.",
+        "cutTerm": "Les remboursements anticipés ont retiré {{span}}.",
+        "cutInterest": "Les remboursements anticipés ont retiré {{amount}} d’intérêts."
       }
     },
     "close": {

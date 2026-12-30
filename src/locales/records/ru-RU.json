@@ -520,9 +520,7 @@
       "deleted": "Кредит удалён",
       "deleteTitle": "Удалить кредит «{{name}}»?",
       "balanceAtIssue": "Долг при выдаче",
-      "statusClosed": "Закрыт",
       "closedShort": "закрыт",
-      "closedOn": "Закрыт {{date}}",
       "closedMismatch": "Закрыт {{stored}}, а по графику погашен {{payoff}}.",
       "closedMismatchNoDate": "По графику кредит погашен {{payoff}}.",
       "useCloseDate": "Исправить на {{date}}",
@@ -558,8 +556,6 @@
       "ep": {
         "title": "Досрочные платежи",
         "addTitle": "Досрочный платёж",
-        "strategy": "Что сократили",
-        "paid": "Внесено",
         "newPayment": "Новый платёж",
         "credited": "Зачтено в долг",
         "note": "Примечание",
@@ -570,12 +566,7 @@
         "added": "Досрочный платёж добавлен",
         "saved": "Досрочный платёж сохранён",
         "deleted": "Досрочный платёж удалён",
-        "meta_one": "{{count}} платёж, {{total}}, новые сверху",
-        "meta_few": "{{count}} платежа, {{total}}, новые сверху",
-        "meta_many": "{{count}} платежей, {{total}}, новые сверху",
-        "meta_other": "{{count}} платежа, {{total}}, новые сверху",
         "empty": "пока не было",
-        "actions": "Действия",
         "choose": "Что сократить и что это даст",
         "lastPayment": "последний платёж {{date}}",
         "insteadTerm_one": "вместо {{date}}, на {{count}} платёж меньше",
@@ -596,12 +587,12 @@
         "versusRepay": "При {{pct}} в год погашение даст на {{amount}} больше к концу {{date}}",
         "versusLevel": "При {{pct}} в год к концу {{date}} варианты почти равны",
         "reduced": {
-          "reduce_term": "Срок",
-          "reduce_payment": "Платёж"
-        }
+          "reduce_term": "меньше срок",
+          "reduce_payment": "меньше платёж"
+        },
+        "editOn": "Изменить досрочный платёж {{date}}"
       },
       "schedule": {
-        "nextLabel": "Ближайший платёж",
         "balanceAfter": "Остаток после платежа",
         "title": "График платежей",
         "payment": "Платёж",
@@ -611,18 +602,17 @@
         "closing": "Остаток на конец",
         "empty": "Нет данных для графика. Проверьте сумму, ставку, срок и дату выдачи кредита",
         "next": "следующий {{date}}",
-        "lastOn": "последний платёж {{date}}",
-        "near_one": "Ближайшие платежи (всего {{count}} платёж)",
-        "near_few": "Ближайшие платежи (всего {{count}} платежа)",
-        "near_many": "Ближайшие платежи (всего {{count}} платежей)",
-        "near_other": "Ближайшие платежи (всего {{count}} платежа)",
         "recent": "Последние платежи",
         "allRows_one": "{{count}} платёж",
         "allRows_few": "{{count}} платежа",
         "allRows_many": "{{count}} платежей",
         "allRows_other": "{{count}} платежа",
         "all": "Весь график",
-        "less": "Только ближайшие"
+        "less": "Только ближайшие",
+        "near": "Ближайшие платежи",
+        "ofInterest": "из них проценты {{amount}}",
+        "withEarly": "и досрочный {{amount}}",
+        "left": "останется {{amount}}"
       },
       "input": {
         "rate": "Ставка, % в год",
@@ -639,7 +629,6 @@
       "collateralHint": "На странице объекта появятся доля семьи и доля кредита в его стоимости.",
       "closeTotals": "Всего выплачено {{paid}}, из них проценты {{interest}}.",
       "head": {
-        "tags": "Сведения о кредите",
         "rate": "{{rate}} годовых",
         "issued": "выдан {{date}}",
         "collateral": "залог: <link/>",
@@ -648,26 +637,17 @@
         "delete": "Удалить кредит"
       },
       "kpi": {
-        "figures": "Показатели кредита",
         "balanceOn": "Остаток на {{date}}",
-        "balance": "Остаток",
-        "afterPayment": "после платежа {{date}}",
         "payment": "Платёж в месяц",
-        "paymentMeta": "{{date}}, из них проценты {{interest}}",
-        "paymentNone": "Платёж",
-        "noneLeft": "платежей не осталось",
         "last": "Последний платёж",
         "left_one": "остался {{count}} платёж",
         "left_few": "осталось {{count}} платежа",
         "left_many": "осталось {{count}} платежей",
         "left_other": "осталось {{count}} платежа",
         "interest": "Ещё заплатим процентов",
-        "toPay": "всего к выплате {{amount}}",
         "repaidOn": "погашен {{date}}",
         "totalPaid": "Всего выплачено",
-        "ofInterest": "из них проценты {{amount}}",
-        "earlier": "Погашен раньше на",
-        "scheduledUntil": "по графику был до {{date}}"
+        "ofInterest": "из них проценты {{amount}}"
       },
       "form": {
         "renames_one": "Новое имя получит и {{count}} досрочный платёж кредита",
@@ -677,33 +657,19 @@
       },
       "list": "Кредиты",
       "listing": {
-        "until": "{{rate}}, до {{date}}",
         "closed": "закрыт {{date}}",
-        "payments": "Платежи в месяц",
-        "paymentsShare": "{{payment}}, {{share}} дохода",
-        "paymentsTrack": "Платёж каждого кредита в месячной сумме",
-        "ends": "Когда закончатся",
-        "endsNext": "с {{month}} останется {{payment}} в месяц",
-        "endsLabel": "Сроки кредитов: от выдачи до последнего платежа"
+        "payment": "{{payment}} в месяц",
+        "paymentShare": "{{payment}} в месяц, {{share}} дохода",
+        "then": "С {{month}} платёж станет {{payment}}",
+        "repaid": "выплачено {{pct}}",
+        "until": "до {{month}}"
       },
-      "term": {
-        "title": "Срок кредита",
-        "meta": "с выдачи до последнего платежа",
-        "issued": "выдан",
-        "today": "сегодня",
-        "last": "последний платёж",
-        "repaid": "погашен",
-        "without": "без досрочных",
-        "passed": "Платили {{span}}",
-        "left": "Осталось {{span}}",
-        "ofDebt": "{{amount}} долга",
-        "cut": "Досрочные платежи убрали {{span}}",
-        "ofInterest": "−{{amount}} процентов",
-        "early_one": "{{count}} досрочный платёж",
-        "early_few": "{{count}} досрочных платежа",
-        "early_many": "{{count}} досрочных платежей",
-        "early_other": "{{count}} досрочного платежа",
-        "ofPrincipal": "{{amount}} из {{principal}} долга"
+      "summary": {
+        "of": "выплачено, {{amount}} из {{principal}}",
+        "share": "Выплачено",
+        "cut": "Досрочные платежи убрали {{span}} и {{amount}} процентов.",
+        "cutTerm": "Досрочные платежи убрали {{span}}.",
+        "cutInterest": "Досрочные платежи убрали {{amount}} процентов."
       }
     },
     "close": {

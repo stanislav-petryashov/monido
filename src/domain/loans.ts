@@ -489,8 +489,6 @@ export interface LoansTotals {
   balance: number | null
   /** The next payment of each open loan; null — no rate */
   payment: number | null
-  /** Each loan still paying (its last payment after today), with its next payment in the base currency (null — no rate): the payments track */
-  payments: { name: string; payment: number | null }[]
   /** The month after the first paying loans end, and the monthly payment of the ones still paying from then; null — no rate, or no loan pays on after them */
   endsNext: { from: string; paymentAfter: number } | null
 }
@@ -498,7 +496,7 @@ export interface LoansTotals {
 /**
  * The totals of the open loans on `today`, each loan with its schedule; `toBase` converts an amount of a currency into
  * the base one (null — no rate). A loan not issued yet counts in `count` only; one its schedule has repaid (not closed
- * yet) counts in `count` and the balance, not in `payments` or `endsNext`.
+ * yet) counts in `count` and the balance, not in `endsNext`.
  */
 export function loansTotals(items: { loan: LoanRow; schedule: ScheduleRow[]; payments: LoanEarlyPayment[] }[], today: Date, toBase: (value: number, currency: string) => number | null): LoansTotals {
   const open = items.filter(i => owingOn(i.loan, isoDate(today)))
@@ -509,7 +507,7 @@ export function loansTotals(items: { loan: LoanRow; schedule: ScheduleRow[]; pay
     const s = summariseSchedule(schedule, idx, payments, today)
     const pay = schedule[idx]?.scheduledPayment ?? 0
     const base = (v: number) => toBase(v, loan.currency)
-    return { name: loan.name, balance: base(owed), payment: base(pay), last: s.lastPayment }
+    return { balance: base(owed), payment: base(pay), last: s.lastPayment }
   }).filter(p => p !== null)
   const sum = (pick: (p: (typeof parts)[number]) => number | null, digits: number) => parts.some(p => pick(p) === null)
     ? null : roundTo(parts.reduce((total, p) => total + roundTo(pick(p)!, digits), 0), digits)
@@ -525,7 +523,6 @@ export function loansTotals(items: { loan: LoanRow; schedule: ScheduleRow[]; pay
     count: open.length,
     balance: sum(p => p.balance, 0),
     payment,
-    payments: paying.map(p => ({ name: p.name, payment: p.payment })),
     endsNext: endMonth !== undefined && paying.length > ending.length && payment !== null && stopping !== null
       ? { from: shiftMonth(endMonth, 1), paymentAfter: round2(payment - stopping) } : null,
   }

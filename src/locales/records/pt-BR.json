@@ -504,9 +504,7 @@
       "deleted": "Empréstimo excluído",
       "deleteTitle": "Excluir o empréstimo “{{name}}”?",
       "balanceAtIssue": "Saldo na contratação",
-      "statusClosed": "Quitado",
       "closedShort": "quitado",
-      "closedOn": "Quitado em {{date}}",
       "closedMismatch": "Quitado em {{stored}}; pelo cronograma, foi quitado em {{payoff}}.",
       "closedMismatchNoDate": "Pelo cronograma, foi quitado em {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
@@ -542,8 +540,6 @@
       "ep": {
         "title": "Amortizações antecipadas",
         "addTitle": "Amortização antecipada",
-        "strategy": "O que foi reduzido",
-        "paid": "Pago",
         "newPayment": "Nova parcela",
         "credited": "Abatido do principal",
         "note": "Nota",
@@ -554,11 +550,7 @@
         "added": "Amortização antecipada adicionada",
         "saved": "Amortização antecipada salva",
         "deleted": "Amortização antecipada excluída",
-        "meta_one": "{{count}} pagamento, {{total}}, os mais recentes primeiro",
-        "meta_many": "{{count}} pagamentos, {{total}}, os mais recentes primeiro",
-        "meta_other": "{{count}} pagamentos, {{total}}, os mais recentes primeiro",
         "empty": "nenhuma ainda",
-        "actions": "Ações",
         "choose": "O que reduzir e qual o resultado",
         "lastPayment": "última parcela em {{date}}",
         "insteadTerm_one": "em vez de {{date}}, {{count}} parcela a menos",
@@ -578,12 +570,12 @@
         "versusRepay": "A {{pct}} ao ano, quitar deixa {{amount}} a mais até o fim de {{date}}",
         "versusLevel": "A {{pct}} ao ano, as duas opções ficam quase iguais até o fim de {{date}}",
         "reduced": {
-          "reduce_term": "Prazo",
-          "reduce_payment": "Parcela"
-        }
+          "reduce_term": "prazo menor",
+          "reduce_payment": "parcela menor"
+        },
+        "editOn": "Editar a amortização antecipada de {{date}}"
       },
       "schedule": {
-        "nextLabel": "Próxima parcela",
         "balanceAfter": "Saldo após a parcela",
         "title": "Cronograma de pagamentos",
         "payment": "Parcela",
@@ -593,16 +585,16 @@
         "closing": "Saldo final",
         "empty": "Sem dados para o cronograma. Confira o valor do empréstimo, a taxa, o prazo e a data de contratação",
         "next": "próxima em {{date}}",
-        "lastOn": "última parcela em {{date}}",
-        "near_one": "Próximas parcelas ({{count}} no total)",
-        "near_many": "Próximas parcelas ({{count}} no total)",
-        "near_other": "Próximas parcelas ({{count}} no total)",
         "recent": "Últimas parcelas",
         "allRows_one": "{{count}} parcela",
         "allRows_many": "{{count}} parcelas",
         "allRows_other": "{{count}} parcelas",
         "all": "Cronograma completo",
-        "less": "Só as próximas parcelas"
+        "less": "Só as próximas parcelas",
+        "near": "Próximas parcelas",
+        "ofInterest": "dos quais juros {{amount}}",
+        "withEarly": "mais amortização antecipada de {{amount}}",
+        "left": "restará {{amount}}"
       },
       "input": {
         "rate": "Taxa, % ao ano",
@@ -619,7 +611,6 @@
       "collateralHint": "O imóvel passa a mostrar o valor líquido da família e a parte do empréstimo no valor dele.",
       "closeTotals": "Total pago {{paid}}, dos quais juros {{interest}}.",
       "head": {
-        "tags": "Detalhes do empréstimo",
         "rate": "{{rate}} ao ano",
         "issued": "contratado em {{date}}",
         "collateral": "garantia: <link/>",
@@ -628,25 +619,16 @@
         "delete": "Excluir empréstimo"
       },
       "kpi": {
-        "figures": "Números do empréstimo",
         "balanceOn": "Saldo em {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "após a parcela de {{date}}",
         "payment": "Parcela mensal",
-        "paymentMeta": "{{date}}, juros {{interest}}",
-        "paymentNone": "Parcela",
-        "noneLeft": "não restam parcelas",
         "last": "Última parcela",
         "left_one": "resta {{count}} parcela",
         "left_many": "restam {{count}} parcelas",
         "left_other": "restam {{count}} parcelas",
         "interest": "Juros ainda a pagar",
-        "toPay": "{{amount}} a pagar no total",
         "repaidOn": "quitado em {{date}}",
         "totalPaid": "Total pago",
-        "ofInterest": "dos quais juros {{amount}}",
-        "earlier": "Quitado com antecedência de",
-        "scheduledUntil": "o cronograma ia até {{date}}"
+        "ofInterest": "dos quais juros {{amount}}"
       },
       "form": {
         "renames_one": "O novo nome também vale para a amortização antecipada do empréstimo",
@@ -655,32 +637,19 @@
       },
       "list": "Empréstimos",
       "listing": {
-        "until": "{{rate}}, até {{date}}",
         "closed": "quitado em {{date}}",
-        "payments": "Parcelas por mês",
-        "paymentsShare": "{{payment}}, {{share}} das receitas",
-        "paymentsTrack": "A parcela de cada empréstimo no total mensal",
-        "ends": "Quando terminam",
-        "endsNext": "a partir de {{month}} ficam só {{payment}} por mês",
-        "endsLabel": "Prazos dos empréstimos: da contratação até a última parcela"
+        "payment": "{{payment}} por mês",
+        "paymentShare": "{{payment}} por mês, {{share}} das receitas",
+        "then": "A partir de {{month}} serão {{payment}}",
+        "repaid": "{{pct}} amortizado",
+        "until": "até {{month}}"
       },
-      "term": {
-        "title": "Prazo do empréstimo",
-        "meta": "da contratação até a última parcela",
-        "issued": "contratado",
-        "today": "hoje",
-        "last": "última parcela",
-        "repaid": "quitado",
-        "without": "sem amortizações antecipadas",
-        "passed": "Pago durante {{span}}",
-        "left": "Faltam {{span}}",
-        "ofDebt": "{{amount}} de dívida",
-        "cut": "As amortizações antecipadas tiraram {{span}}",
-        "ofInterest": "−{{amount}} de juros",
-        "early_one": "{{count}} amortização antecipada",
-        "early_many": "{{count}} amortizações antecipadas",
-        "early_other": "{{count}} amortizações antecipadas",
-        "ofPrincipal": "{{amount}} da dívida de {{principal}}"
+      "summary": {
+        "of": "amortizado, {{amount}} de {{principal}}",
+        "share": "Amortizado",
+        "cut": "As amortizações antecipadas tiraram {{span}} e {{amount}} de juros.",
+        "cutTerm": "As amortizações antecipadas tiraram {{span}}.",
+        "cutInterest": "As amortizações antecipadas tiraram {{amount}} de juros."
       }
     },
     "close": {
