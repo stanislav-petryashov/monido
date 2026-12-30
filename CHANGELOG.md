@@ -23,10 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Close month": the accounts are one list with a summary beside it: the share filled in, the accounts left, the change since last month and the close button, always in view.
 - "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.
 - An address without a page says "No such page" with a way to "Overview" instead of opening "Overview" silently. A failed load and a page that could not be shown look the same way and say what to do.
+- "Available money" shows the sum of the accounts already counted at once, instead of waiting for every answer, with the question still open beside the list. Accounts you have answered about are ticked.
+- "Financial health" is one list with the zone of every indicator in sight, and beside it how many are in good shape and the one to start with. Indicators that need work no longer open by themselves.
+- "Advisor" is one card: what you can ask, and beside it the ready-made question to copy.
+- Notes and warnings inside a card are plain lines of text without a coloured plate, "Replace or delete data" in Settings included.
+- "Goals" shows the share saved large, says how much more a month makes every deadline, and names the month each goal is reached in the list. The shares chart and table became a short queue: who gets how much, from when and by what month. The 5–11% return band, the needed amount per goal and the three-month average are gone.
 - The main button of a page stands last in the title row, after the currency switch.
 
 ### Fixed
 
+- The savings rate is the same on "Financial health" and "Income and expenses": one of them could be 0.1% lower because it was rounded twice.
 - The figures at the top of "Loans" and "Real estate" kept their columns on a narrow screen only after "Accounts" had been opened.
 
 ## [2.4.0] - 2026-12-29

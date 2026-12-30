@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "账户中的资金",
-    "freeLabel": "可自由支配，{{month}}",
+    "freeLabel": "可自由支配",
     "freeLead": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱。",
     "freeLeadMonths": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱：相当于{{months}}的平常支出。",
     "unavailable": "无法立即动用",
@@ -23,7 +23,6 @@
     "waitHow": "银行账户自动计为可用。投资或其他类型的账户只需回答一次：这笔钱能否马上取用，其中预留了多少。回答在你修改之前一直有效；半年后我们会问是否仍然如此。",
     "missingRate": "计算需要该账户货币本月的汇率。",
     "accountsTitle": "{{month}}的账户",
-    "accountsMeta": "已计入{{confirmed}}/{{total}}",
     "captionNegative": "欠款：从可立即动用的钱中扣除",
     "captionMissingFx": "在当月汇率确定之前不计入",
     "status": {
@@ -47,14 +46,13 @@
     "reserveLink": "打开“可用资金”",
     "captionInvalid": "预留金额超过账户余额：请重新回答",
     "noCoverage": "这笔钱够用几个月还不清楚：已结算的月份没有支出数据。",
-    "waitingFor_other": "有{{count}}个账户等待回答",
     "question": "{{name}}：这笔钱能马上取用吗？",
     "howCounted": "这是怎么计算的",
     "captionKeep": "{{amount}}不能动用：{{why}}",
     "answer": "回答",
     "answerName": "回答：{{name}}",
-    "onAccountsLabel": "账户中，{{month}}",
-    "atOnceLabel": "可立即动用，{{month}}",
+    "onAccountsLabel": "账户中",
+    "atOnceLabel": "可立即动用",
     "shortAll": "这是你的全部储备：够{{months}}的支出。目前还没有可自由支配的钱：{{goalMonths}}的应急资金是{{goal}}。",
     "shortSplit": "可立即动用、且未分配给目标或付款的钱，够{{months}}的支出。目前还没有可自由支配的钱：{{goalMonths}}的应急资金是{{goal}}。",
     "spendingNote": "一个月的支出按“财务健康”中的方式计算：{{amount}}。",
@@ -74,7 +72,10 @@
       "same": "是的，还是这样",
       "change": "修改回答"
     },
-    "captionNegativeOther": "欠款：不计入可立即动用的钱"
+    "captionNegativeOther": "欠款：不计入可立即动用的钱",
+    "leftToAnswer": "待回答",
+    "counted": "已计入",
+    "countedOf_other": "已计入{{counted}}/{{count}}个账户"
   },
   "pages": {
     "netWorth": {
@@ -123,13 +124,34 @@
   "modules": {
     "health": {
       "noInflation": "实际增长需要通货膨胀率及其货币：请在<params>设置 → 常规</params>中设置。",
-      "byZone": "按区间的指标",
-      "zoneCount": "{{zone}}：{{count}}",
       "gap": {
         "savings_rate": "距离收入的{{goal}}，每月还差{{amount}}。",
         "emergency_months": "距离够用{{goal}}的储备还差{{amount}}。"
       },
-      "notYet": "暂无"
+      "notYet": "暂无",
+      "plain": {
+        "savings_rate": "收入中存下了多少",
+        "emergency_months": "没有收入时钱能用多久",
+        "fi_rate": "租金、利息和股息",
+        "debt_to_asset": "负债占你所拥有一切的比例",
+        "real_growth_yoy": "净资产增长比物价快多少",
+        "avg_debt_rate": "银行每年对贷款收取多少",
+        "consumer_debt_months": "除房贷外的所有贷款",
+        "debt_payment_ratio": "收入中有多少用于还贷"
+      },
+      "moreOn": "更多内容见{{page}}页面",
+      "fine": "状况良好",
+      "ungraded": "未评估",
+      "summary": "结论",
+      "fineFigure": "{{fine}}/{{total}}",
+      "startWith": "先从这里开始",
+      "about": {
+        "title": "关于这些数据",
+        "norms": "这些指标采用应用的通用准则。需要多少应急资金取决于必要开支、受抚养人和收入的稳定性。",
+        "months": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。",
+        "forecast": "试算情景"
+      },
+      "fineOf_other": "项指标状况良好"
     }
   },
   "goalsPage": {
@@ -139,34 +161,29 @@
     "list": {
       "label": "目标",
       "saving": "你每月储蓄",
-      "savingMeta": "{{months}}的平均值",
-      "need": "需要{{amount}}",
-      "bullet": "储蓄{{saving}}，目标需要{{need}}",
+      "savingMeta_other": "{{count}} 个月的平均值。",
+      "savingMetaOne": "{{months}}的数据。",
+      "extra": "要全部按期完成，还需{{amount}}",
+      "enough": "足以按期完成全部目标，还剩{{amount}}",
       "needOff": "每月需要",
       "needOffMeta": "才能按期完成；你存多少：无数据",
-      "progress": "已储蓄{{pct}}",
-      "lack": "每月还差{{amount}}：{{names}}",
-      "enough": "足够，还剩{{amount}}",
-      "savingMetaOne": "{{months}}的数据"
+      "progress": "已储蓄{{pct}}"
     },
     "status": {
       "done": "已达成",
       "unknown": "能否按期：无数据",
       "noRate": "无{{currency}}汇率，未纳入计划",
+      "makes": "按期，{{month, month}}",
+      "misses": "逾期，{{month, month}}",
+      "never": "无法达成",
       "unreachableWhy": {
         "no_savings": "无法达成：最近已结算的月份没有储蓄",
         "taken_ahead": "无法达成：期限更近的目标占用了全部储蓄",
         "over_horizon": "以目前的储蓄 100 年内也无法达成"
-      },
-      "makes": "按期",
-      "misses": "不能按期"
+      }
     },
     "head": {
-      "tags": "关于目标",
-      "by": "{{month, month}}前",
-      "in": "{{span}}后",
       "overdue": "已过截止日期",
-      "order": "队列中第{{n}}位",
       "update": "更新已储蓄金额",
       "menu": "目标操作",
       "edit": "编辑目标",
@@ -176,86 +193,24 @@
     },
     "kpi": {
       "figures": "目标数据",
-      "saved": "已储蓄",
-      "savedMeta": "/ {{target}}",
-      "need": "每月需要",
-      "needMeta": "{{span}}内还差{{left}}",
-      "needOverdue": "已过截止日期：剩余全部",
-      "gets": "目前为它存入",
-      "getsLater": "从{{month, month}}起：{{amount}}",
-      "getsLaterNext": "从{{month, month}}起：{{amount}}，之后{{next}}",
-      "getsUntil": "至{{month, month}}",
+      "saved": "已为此目标储蓄",
+      "savedOf": "已为此目标储蓄{{saved}}，目标{{target}}",
+      "atDeadline": "到截止日期将有{{amount}}，为目标的{{pct}}。",
+      "move": "将截止日期改为{{month, month}}",
+      "deadline": "截止日期",
+      "forecast": "预测",
+      "now": "目前存入",
+      "perMonth": "每月",
       "getsNone": "无：其他目标占用了储蓄",
-      "unknown": "储蓄未知",
-      "reached": "达成时间",
-      "onTime": "按期",
-      "lateBy": "晚于截止日期{{span}}",
-      "never": "以目前的储蓄无法达成",
-      "needFlows": "需要收入和支出数据",
-      "forecast": "预测（每年增长{{rate}}%）",
-      "getsOne": "每月储蓄",
-      "getsShort": "还差{{amount}}"
-    },
-    "verdict": {
-      "late": "按计划，到{{deadline, month}}将有{{atDeadline}}，还差{{gap}}。要按期完成，每月需存{{meet}}，或<move>将截止日期改为{{reached, month}}</move>。",
-      "lateNoMove": "按计划，到{{deadline, month}}将有{{atDeadline}}，还差{{gap}}。要按期完成，每月需存{{meet}}。",
-      "overdue": "截止日期（{{deadline, month}}）已过；按计划，目标将于{{reached, month}}达成。",
-      "overdueNever": "截止日期（{{deadline, month}}）已过；以目前的储蓄，目标无法达成。",
-      "onTrackFirst": "它分得所需的全部：每月{{amount}}，直到{{month, month}}。它排在队列第一位：它的截止日期最近。",
-      "onTrack": "它分得所需的全部，可在{{month, month}}前达成。",
-      "done": "目标已达成：已储蓄金额不低于目标金额。",
-      "fireWaits": "在{{month, month}}之前，截止日期更近的目标占用储蓄。之后，储蓄加上每年{{rate}}%的增长，到截止日期将有{{atDeadline}}，为目标的{{pct}}。",
-      "fireNow": "储蓄加上每年{{rate}}%的增长，到截止日期将有{{atDeadline}}，为目标的{{pct}}。"
+      "need": "每月需要"
     },
     "notice": "未跟踪收入和支出，因此你的储蓄未知，无法计算目标何时达成。<settings>设置 → 常规</settings>",
     "noticeNoMonths": "还没有结算任何含收入和支出的月份，因此不知道你存多少，也无法计算目标何时达成。请在“月度结算”中结算一个月份后查看。",
-    "basisRecent": "{{months}}；其中最近三个月为每月{{recent}}",
-    "calcOff": "已储蓄金额为手动录入。",
-    "calcFire": "每年{{rate}}%是模型假设，不是承诺。",
     "noRate": "以{{currency}}计的目标需要该货币的汇率：没有汇率，目标不纳入计划。",
     "empty": {
       "title": "设定你的第一个目标",
       "text": "目标就是要在哪个月之前储蓄多少钱。此页面会显示每月需要为它存多少、目前的储蓄能否达成，以及多个目标如何分配这笔钱：截止日期最近的优先。",
       "fire": "财务自由目标在表单中用开关标记；此页面会为它显示含收益的预测。"
-    },
-    "chart": {
-      "title": "如何积累",
-      "fireTitle": "何时达成",
-      "meta": "按月，基于目前已存的金额",
-      "fireMeta": "按目标队列留下的存入额",
-      "label": "“{{name}}”按计划如何积累",
-      "fireLabel": "“{{name}}”的储蓄预测",
-      "deadline": "截止{{month}}",
-      "target": "目标",
-      "atDeadline": "截止时{{amount}}",
-      "keyPlan": "按计划",
-      "keyPace": "要在{{month, month}}前达成：每月{{amount}}",
-      "keyOnTime": "按期",
-      "keyTarget": "目标{{amount}}",
-      "keyToday": "今天，{{date}}",
-      "keyForecast": "预测（每年增长{{rate}}%）：{{month}}",
-      "never": "无法达成",
-      "keyRange": "{{low}}–{{high}}%收益：{{early}} – {{late}}"
-    },
-    "shares": {
-      "title": "各目标如何分配每月{{saving}}",
-      "titleOff": "各目标如何分配储蓄",
-      "meta": "截止日期最近的优先，{{count}}个月",
-      "label": "各目标按月如何分配储蓄",
-      "bar": "{{name}}：{{amount}}，{{month}}",
-      "goal": "目标",
-      "need": "每月需要",
-      "now": "现在",
-      "later": "之后",
-      "reached": "达成时间",
-      "laterValue": "从{{month, month}}起：{{amount}}",
-      "total": "合计",
-      "spare": "富余{{amount}}",
-      "note": "已达成目标的份额转给下一个目标。",
-      "off": "未跟踪收入和支出时，储蓄未知，无法建立目标队列。各目标每月需要：{{list}}。",
-      "offItem": "{{name}}需{{amount}}",
-      "reachedLate": "{{month}}，晚于截止日期",
-      "noteFire": "财务自由预测按每年{{rate}}%计算；其他目标不计收益。"
     },
     "form": {
       "editTitle": "编辑目标",
@@ -301,15 +256,51 @@
     },
     "askAdvisor": "询问顾问",
     "whatIf": {
-      "label": "如果每月存",
-      "hint": "这只是试算：不会保存任何内容。",
+      "label": "每月用于全部目标",
+      "hint": "对全部目标一次试算，不会保存任何内容。",
       "reset": "恢复为{{amount}}（你实际的储蓄）",
       "saving": "如果每月存",
-      "savingMeta": "假设；你实际存的是{{months}}的平均值"
+      "savingMeta": "这是试算：你实际存的是{{months}}的平均值。"
     },
     "onTime_other": "{{count}}个目标中有{{onTime}}个可按期完成。",
     "onTimeOff": "无法得知目标能否按期完成：未跟踪收入和支出。",
     "onTimeNoMonths": "结算一个含收入和支出的月份后，就能看到目标能否按期完成。",
-    "onAccounts": "银行账户中现有{{amount}}。"
+    "when": {
+      "onTime": "按期",
+      "earlyBy": "早于截止日期{{span}}",
+      "lateBy": "晚于截止日期{{span}}"
+    },
+    "stage": {
+      "only": "每月{{amount}}",
+      "first": "{{amount}}",
+      "later": "{{month, month}}起{{amount}}"
+    },
+    "pace": {
+      "title": "如果多存或少存",
+      "step": "增加或减少多少",
+      "toDeadline": "按期",
+      "other": "其他",
+      "amount": "每月金额",
+      "faster": "更快",
+      "now": "保持现状",
+      "slower": "更慢",
+      "more": "每月多存{{amount}}",
+      "each": "每月{{amount}}",
+      "plan": "按计划存入",
+      "nothing": "不存入",
+      "less": "每月少存{{amount}}",
+      "lessFrom": "{{month, month}}起少存{{amount}}",
+      "never": "无法达成",
+      "growth": "每年增长{{rate}}%是假设。",
+      "note": "只改变存入此目标的金额。",
+      "chart": "多存、保持现状或少存时“{{name}}”的达成时间",
+      "deadline": "截止"
+    },
+    "queue": {
+      "title": "目标队列",
+      "meta": "截止日期最近的优先",
+      "late": "晚于截止日期",
+      "need": "每月需要{{amount}}"
+    }
   }
 }

@@ -1,8 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import type { Zone } from '../../domain/types'
 import { zoneTitle } from '../../lib/metricText'
+import '../../styles/status-card.css'
 
 const ORDER: Zone[] = ['red', 'amber', 'green', 'excellent']
+const segment = (z: Zone, zone: Zone | null) => z === zone ? `zones__seg zones__seg--on zones__seg--${z}` : 'zones__seg'
+
+/** The four zones alone, the current one lit: beside a value whose words already name the zone */
+export function ZoneScale({ zone }: { zone: Zone | null }) {
+  return <span className="status__scale" aria-hidden="true">{ORDER.map(z => <i key={z} className={segment(z, zone)} />)}</span>
+}
 
 interface ZoneBarProps {
   zone: Zone | null
@@ -29,7 +36,7 @@ export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarP
       {ORDER.map((z, i) => (
         <div key={z} className="zones__col">
           <span className="zones__word">{zoneTitle(z)}</span>
-          <div className={z === zone ? `zones__seg zones__seg--on zones__seg--${z}` : 'zones__seg'} />
+          <div className={segment(z, zone)} />
           <span className="zones__label">{labels[i]}</span>
         </div>
       ))}

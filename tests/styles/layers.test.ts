@@ -19,7 +19,7 @@ describe('settings pages do not scroll sideways', () => {
 describe('surfaces lean on the tone step, not an edge', () => {
   const sheets = { disclosure, tokens }
   it.each([
-    ['tokens', '.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings, .status-grid'],
+    ['tokens', '.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings'],
     ['disclosure', '.disclosure-group'],
   ] as const)('a card-like panel (%s.css %s) is --paper with no border', (sheet, selector) => {
     const r = rule(sheets[sheet], selector)

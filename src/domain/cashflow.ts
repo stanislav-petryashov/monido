@@ -1,5 +1,5 @@
 import { latestMonth, monthOf, shiftMonth } from './dates'
-import { convertRounded, round2 } from './fx'
+import { convertRounded, round2, roundTo } from './fx'
 import type { CashflowInput, CashflowRowBase, LoanPaymentInput, MonthFlow, MonthTotals, RateLookup, SavingsSummary } from './types'
 
 /** Every row converted to the `base` currency at the rate of the first day of its month. */
@@ -87,9 +87,9 @@ export function windowRows(rows: CashflowRowBase[], endMonth: string | null, sta
   return rows.filter(r => r.month >= start && r.month <= endMonth)
 }
 
-/** Savings rate, %: (income − expenses) ÷ income; null without income. One formula for cash flow and health. */
+/** Savings rate, %: (income − expenses) ÷ income, to the one decimal every page shows (a second rounding made 35.65 of 35.6502, then 35.6); null without income. One formula for cash flow and health. */
 export function savingsRate(income: number, expense: number): number | null {
-  return income > 0 ? ((income - expense) / income) * 100 : null
+  return income > 0 ? roundTo(((income - expense) / income) * 100, 1) : null
 }
 
 /** How many months of expenses liquid money covers; null without expenses. */
@@ -118,7 +118,6 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
   const n = new Set(window.map(r => r.month)).size
   const t = totals(window)!
   const d = Math.max(1, n)
-  const rate = savingsRate(t.income, t.expense)
   // net is income − expenses of the rounded figures: a text quoting all three never differs by a cent
   const income = round2(t.income / d)
   const expense = round2(t.expense / d)
@@ -128,7 +127,7 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
     expensePerMonth: expense,
     passivePerMonth: round2(t.passive / d),
     netPerMonth: round2(income - expense),
-    ratePct: rate === null ? null : round2(rate),
+    ratePct: savingsRate(t.income, t.expense),
   }
 }
 

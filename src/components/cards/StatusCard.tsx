@@ -6,14 +6,14 @@ import { Link } from '../ui/Link'
 import { CopyPromptButton } from '../../modules/claude-prompts/CopyPromptButton'
 import { ZONE_COLOR, zoneTitle } from '../../lib/metricText'
 import { StatRow } from './StatRow'
-import { ZoneBar } from './ZoneBar'
+import { ZoneBar, ZoneScale } from './ZoneBar'
 import { DisclosureChevron } from '../ui/DisclosureChevron'
 
 export interface StatusCardProps {
   label: string
   /** What the metric is in plain words, under its name */
   plain?: string
-  /** Text, or text with a smaller unit part (`.status__unit`) */
+  /** Text, or text with a quieter unit part (`.status__unit`) */
   value: ReactNode
   /** null — the metric could not be computed */
   zone: Zone | null
@@ -38,19 +38,22 @@ export interface StatusCardProps {
   about?: string
 }
 
-/** A metric's value and assessment stay visible; its explanation opens in place. */
+/** A row of Financial health: the metric's zone, value and assessment stay visible; the borders of the zones and the advice open in place. */
 export function StatusCard({ label, plain, value, zone, ungraded, thresholds, inverse, unit, advice, promptKey, id, target, rows, link, note, about }: StatusCardProps) {
   const { t } = useTranslation()
   const color = zone ? ZONE_COLOR[zone] : 'secondary'
-  return <details className="card card--p status status-compact" id={id} tabIndex={target ? -1 : undefined} open={target || zone === 'red' || zone === 'amber' || !!note || undefined}>
+  return <details className="status" id={id} tabIndex={target ? -1 : undefined} open={target || !!note || undefined}>
     <summary>
       <span className="status__label">{label}{plain && <small className="status__plain">{plain}</small>}</span>
-      <strong className="status__value status-compact__value">{value}</strong>
-      <span className="status__rating" data-color={color} style={{ color: `var(--${color}-text)` }}>{zone ? zoneTitle(zone) : ungraded ?? t('common.noData')}</span>
+      {!ungraded && <ZoneScale zone={zone} />}
+      <span className="status__grade">
+        <strong className="status__value">{value}</strong>
+        <span className="status__rating" data-color={color} style={{ color: `var(--${color}-text)` }}>{zone ? zoneTitle(zone) : ungraded ?? t('common.noData')}</span>
+      </span>
       <DisclosureChevron size={16} />
     </summary>
-    <div className="status-compact__body">
-      {!ungraded && <div className="status__scale"><ZoneBar zone={zone} thresholds={thresholds} inverse={inverse} unit={unit} /></div>}
+    <div className="status__body">
+      {!ungraded && <ZoneBar zone={zone} thresholds={thresholds} inverse={inverse} unit={unit} />}
       <div className="status__notes">
         {rows?.map(r => <StatRow key={r.label} label={r.label} value={r.value} />)}
         {advice && <p className="status__advice">{advice}</p>}

@@ -840,7 +840,7 @@
     "goals": {
       "seeNetWorth": "See the history",
       "forecasts": "Forecasts",
-      "forecastsHint": "{{actual}} a year, {{required}} needed",
+      "forecastsHint": "net worth grows {{actual}} a year",
       "coast": {
         "title": "Capital that will grow on its own",
         "reached": "Reached",
@@ -1039,7 +1039,6 @@
     },
     "health": {
       "route": "Financial health",
-      "moreOn": "More on the {{page}} page",
       "label": {
         "savings_rate": "Savings rate",
         "emergency_months": "Emergency fund",
@@ -1053,19 +1052,7 @@
       "noData": "Not enough data for an assessment",
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",
       "noDataLink": "Close month",
-      "now": "Now",
-      "independence": "Passive-income independence",
       "short": "Health",
-      "plain": {
-        "savings_rate": "How much of the income you put aside",
-        "emergency_months": "How long the money would last without any income",
-        "fi_rate": "Expenses covered by rent, interest and dividends",
-        "debt_to_asset": "Debts as a part of everything you have",
-        "real_growth_yoy": "How much faster net worth grew than prices",
-        "avg_debt_rate": "What banks charge for the loans in a year",
-        "consumer_debt_months": "How many months of income it takes to repay all loans except mortgages",
-        "debt_payment_ratio": "How much of the income goes to loans"
-      },
       "reserveNote": "Counted as on Available money: only what can be taken at once and is not promised to goals or payments. An “Emergency fund” goal, if you have one, counts only what you recorded in it yourselves.",
       "all": "All metrics",
       "question": {
@@ -1303,17 +1290,7 @@
   "financialQuestions": {
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
-    "goalsQuestion": "Are our goals on schedule?",
-    "qualityNote": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero.",
-    "healthNote": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
-    "goalsNote": "Goal progress uses the amounts entered for each goal. Money earmarked on accounts is shown separately and is not added again.",
-    "reserveLink": "Available money and emergency fund",
-    "forecastLink": "Try a scenario",
-    "categoriesLink": "Split income and expenses by category",
-    "goalsAnswer": "Goals requiring attention: {{count}}",
-    "goalsUnknown": "Record monthly income and expenses to assess the funding schedule.",
-    "recordedOptional": "Data recorded for {{month}}. Categorization is optional.",
-    "categoriesOptional": "Categorization is optional."
+    "reserveLink": "Available money and emergency fund"
   },
   "ux": {
     "settingsGeneral": "General",
@@ -1323,8 +1300,7 @@
     "allAuthors": "All authors",
     "noMatchingChanges": "No changes match these filters.",
     "areaNavigation": "Sections",
-    "summary": "Summary",
-    "calculationDetails": "About these figures"
+    "summary": "Summary"
   },
   "familyTelegram": {
     "bot": {

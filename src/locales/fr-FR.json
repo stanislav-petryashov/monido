@@ -854,7 +854,7 @@
     "goals": {
       "seeNetWorth": "Voir l’historique",
       "forecasts": "Prévisions",
-      "forecastsHint": "{{actual}} par an, {{required}} nécessaires",
+      "forecastsHint": "le patrimoine croît de {{actual}} par an",
       "coast": {
         "title": "Capital qui croîtra de lui-même",
         "reached": "Atteint",
@@ -1055,7 +1055,6 @@
     },
     "health": {
       "route": "Santé financière",
-      "moreOn": "Plus de détails sur la page {{page}}",
       "label": {
         "savings_rate": "Taux d’épargne",
         "emergency_months": "Épargne de précaution",
@@ -1069,19 +1068,7 @@
       "noData": "Pas assez de données pour une évaluation",
       "noDataText": "Pour calculer les indicateurs, il faut les soldes des comptes ainsi que les revenus et dépenses d’au moins un mois. Saisissez-les dans",
       "noDataLink": "Clôturer le mois",
-      "now": "Maintenant",
-      "independence": "Indépendance par les revenus passifs",
       "short": "Santé",
-      "plain": {
-        "savings_rate": "Part des revenus que vous mettez de côté",
-        "emergency_months": "Combien de temps l’argent durerait sans aucun revenu",
-        "fi_rate": "Dépenses couvertes par les loyers, les intérêts et les dividendes",
-        "debt_to_asset": "Les dettes par rapport à tout ce que vous avez",
-        "real_growth_yoy": "De combien le patrimoine net a augmenté plus vite que les prix",
-        "avg_debt_rate": "Ce que les banques prennent par an pour les crédits",
-        "consumer_debt_months": "Combien de mois de revenus il faut pour rembourser tous les crédits, hors crédits immobiliers",
-        "debt_payment_ratio": "Part des revenus qui part dans les crédits"
-      },
       "reserveNote": "Compté comme dans « Argent disponible » : seulement ce qui est disponible immédiatement et n’est pas promis aux objectifs ni aux paiements. Un objectif « Épargne de précaution », si vous en avez un, ne compte que ce que vous y avez inscrit vous-mêmes.",
       "all": "Tous les indicateurs",
       "question": {
@@ -1321,17 +1308,7 @@
     "months_one": "{{count}} mois",
     "months_many": "{{count}} mois",
     "months_other": "{{count}} mois",
-    "goalsQuestion": "Nos objectifs sont-ils dans les temps ?",
-    "qualityNote": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro.",
-    "healthNote": "Les indicateurs suivent des repères généraux de l’application. Le montant d’épargne de précaution qu’il vous faut dépend des dépenses essentielles, des personnes à charge et de la stabilité des revenus.",
-    "goalsNote": "La progression des objectifs utilise les montants saisis pour chaque objectif. L’argent affecté sur les comptes est affiché à part et n’est pas ajouté une seconde fois.",
-    "reserveLink": "Argent disponible et épargne de précaution",
-    "forecastLink": "Essayer un scénario",
-    "categoriesLink": "Répartir les revenus et dépenses par catégorie",
-    "goalsAnswer": "Objectifs qui demandent de l’attention : {{count}}",
-    "goalsUnknown": "Enregistrez les revenus et dépenses mensuels pour évaluer le calendrier de financement.",
-    "recordedOptional": "Données enregistrées pour {{month}}. La catégorisation est facultative.",
-    "categoriesOptional": "La catégorisation est facultative."
+    "reserveLink": "Argent disponible et épargne de précaution"
   },
   "ux": {
     "settingsGeneral": "Général",
@@ -1341,8 +1318,7 @@
     "allAuthors": "Tous les auteurs",
     "noMatchingChanges": "Aucune modification ne correspond à ces filtres.",
     "areaNavigation": "Rubriques",
-    "summary": "Résumé",
-    "calculationDetails": "À propos de ces chiffres"
+    "summary": "Résumé"
   },
   "familyTelegram": {
     "bot": {

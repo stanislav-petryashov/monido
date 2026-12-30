@@ -14,16 +14,15 @@ import { RecordKpis } from '../../src/components/cards/RecordKpis'
 import { StatRow } from '../../src/components/cards/StatRow'
 import { StatusCard } from '../../src/components/cards/StatusCard'
 import { ZoneChip } from '../../src/components/cards/ZoneChip'
-import { ZoneBar } from '../../src/components/cards/ZoneBar'
+import { ZoneBar, ZoneScale } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
 import { PeriodLine } from '../../src/components/charts/PeriodLine'
 import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
 import ClosedMonthResult from '../../src/components/finance/ClosedMonthResult'
-import { FinancialAnswers } from '../../src/components/finance/FinancialAnswers'
 import { ForecastPanel } from '../../src/components/finance/ForecastPanel'
-import { QuestionAnswer, QuestionPanel } from '../../src/components/finance/QuestionPanel'
+import { QuestionAnswer } from '../../src/components/finance/QuestionPanel'
 import { initialCapitalHistoryState } from '../../src/lib/capitalHistory'
 import { AdminReadNotice } from '../../src/pages/admin/ui/AdminReadNotice'
 import { AmountInput } from '../../src/pages/admin/ui/AmountInput'
@@ -107,14 +106,17 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'StatRow', use: 'A label and a value on one line inside a card; not a table.', kind: 'component', from: cards('StatRow.tsx'), owner: T, variants: [
     { label: 'default', render: () => <Amounts>{a => <StatRow label="Liquid money" value={a('$15,580')} />}</Amounts> },
   ] },
-  { name: 'StatusCard', use: 'A health indicator card: value, zone bar, advice; only on Financial health.', kind: 'component', from: cards('StatusCard.tsx'), owner: T, variants: [
+  { name: 'StatusCard', use: 'A health indicator row: the four zones, the value and its assessment, the borders and the advice when pressed; only on Financial health.', kind: 'component', from: cards('StatusCard.tsx'), owner: 'src/styles/status-card.css', variants: [
     { label: 'green', render: () => <StatusCard label="Emergency fund" value="10 mo" zone="green" thresholds={[1, 3, 6]} inverse={false} unit="mo" advice="Enough for a lost income." /> },
     { label: 'not graded yet', render: () => <StatusCard label="Financial independence" value="0%" zone={null} ungraded="Not yet" thresholds={[5, 15, 25]} inverse={false} unit="%" /> },
     { label: 'unknown', render: () => <StatusCard label="Savings rate" value="—" zone={null} thresholds={[5, 10, 20]} inverse={false} unit="%" /> },
   ] },
   { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('ZoneChip.tsx'), owner: T, variants:
     (['red', 'amber', 'green', 'excellent'] as const).map(zone => ({ label: zone, render: () => <ZoneChip zone={zone} /> })) },
-  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the current zone lit.', kind: 'component', from: cards('ZoneBar.tsx'), owner: T, variants: [
+  { name: 'ZoneScale', use: 'The four zones alone with the current one lit, in a row whose words name the zone; the borders are in ZoneBar.', kind: 'component', from: cards('ZoneBar.tsx'), owner: 'src/styles/status-card.css', variants: [
+    { label: 'good', render: () => <ZoneScale zone="green" /> },
+  ] },
+  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the current zone lit.', kind: 'component', from: cards('ZoneBar.tsx'), owner: 'src/styles/status-card.css', variants: [
     { label: 'amber', render: () => <ZoneBar zone="amber" thresholds={[1, 3, 6]} inverse={false} unit="mo" /> },
   ] },
   { name: 'MetricExplainer', use: 'How a metric is calculated (its facts and notes) in the info popover of a card title (Goals forecasts).', kind: 'component', from: cards('MetricExplainer.tsx'), owner: T, variants: [
@@ -210,14 +212,11 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'AvailabilityPanel', use: 'Available money: the family flow, the reserve, goals and each account (Assets → Available money).', kind: 'component', from: finance('AvailabilityPanel.tsx'), owner: 'src/styles/availability.css', variants: [
     { label: 'default', render: () => <AvailabilityPanel snapshot={snapshot} /> },
   ] },
-  { name: 'FinancialAnswers', use: 'The questions-and-answers block of Overview and Health.', kind: 'component', from: finance('FinancialAnswers.tsx'), owner: 'src/styles/finance.css', variants: [
-    { label: 'overview', render: () => <FinancialAnswers snapshot={snapshot} page="overview" /> },
-  ] },
   { name: 'ForecastPanel', use: 'The cash forecast what-if on Income and expenses.', kind: 'component', from: finance('ForecastPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <ForecastPanel snapshot={snapshot} /> },
   ] },
-  { name: 'QuestionPanel', use: 'One question and its answer in a card; the frame of FinancialAnswers.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
-    { label: 'default', render: () => <QuestionPanel question="Can we afford a car?" answer={<QuestionAnswer>Yes, in 14 months of saving.</QuestionAnswer>} /> },
+  { name: 'QuestionAnswer', use: 'The answer of a question that a Disclosure row asks; hidden whole in privacy mode.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
+    { label: 'default', render: () => <QuestionAnswer answer="Yes, in 14 months of saving." /> },
   ] },
   { name: 'AllocationMeter', use: 'How much of a total is split into categories: a meter with the rest.', kind: 'component', from: finance('AllocationMeter.tsx'), owner: 'src/styles/allocation.css', variants: [
     { label: 'part allocated', render: () => <AllocationMeter label="Expenses" summary={{ total: 1000, allocated: 700, rest: 300, over: [] }} /> },

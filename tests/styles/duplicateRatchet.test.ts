@@ -8,7 +8,7 @@ import { CSS_FILES, classesIn, classesOf } from '../helpers/css'
  */
 const OWNERS = [
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
+  'src/styles/progress-track.css', 'src/styles/side-split.css', 'src/styles/status-card.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ]
 const BLOCK_WORDS = new Set(['empty', 'note', 'kpi', 'table', 'delta', 'label', 'link', 'title'])
 const ELEMENT_WORDS = new Set(['note', 'delta', 'empty', 'table', 'link'])

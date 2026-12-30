@@ -91,7 +91,7 @@ describe('the editor in place', () => {
     const api = stubApi({ goals: goals.map((g, i) => ({ rowid: i + 1, ...g })), currencies: [{ rowid: 1, code: 'USD' }, { rowid: 2, code: 'EUR' }], members: [] },
       { answer: { '/api/snapshot': () => jsonResponse(snapshot) } })
     renderWithSnapshot(<Goals />, snapshot, { notify: true })
-    fireEvent.change(screen.getByLabelText('What if we saved a month'), { target: { value: '20000' } })
+    fireEvent.change(screen.getByLabelText('A month for all goals'), { target: { value: '20000' } })
     fireEvent.click(screen.getByRole('button', { name: 'Update saved' }))
     const saved = await screen.findByRole('textbox', { name: /^Already saved/ })
     await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled())
@@ -103,7 +103,7 @@ describe('the editor in place', () => {
 
   it('«move the deadline to May 2028»: the cushion needs $1,722 and makes it; independence starts in June 2027, still May 2046', async () => {
     render()
-    fireEvent.click(screen.getByRole('button', { name: 'move the deadline to May 2028' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Move the deadline to May 2028' }))
     expect(await screen.findByRole('textbox', { name: 'Deadline (month and year)' })).toHaveValue('05/2028')
     expect(preview()).toHaveTextContent('Needs $1,722 a month (was $2,385). Gets $1,207 now and $1,980 from June 2027. On time for May 2028.')
     expect(preview()).toHaveTextContent('Financial independence by 55: starts getting money in June 2027 instead of May 2028, reached in May 2046.')

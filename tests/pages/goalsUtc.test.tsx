@@ -24,11 +24,11 @@ afterEach(() => {
 })
 
 describe('Goals counts the calendar in UTC', () => {
-  it('explains the annual model assumption and the saved amount entered by hand under independence, in privacy mode', () => {
+  it('says the growth is an assumption under independence, in privacy mode', () => {
     stubPrivacyOn()
     window.history.replaceState(null, '', '/goals?goal=fire')
     const { container } = renderPage(<Goals />, goalsSnapshot())
-    expect(container.querySelector('.gl-calc')).toHaveTextContent(/entered by hand.*8% a year is a model assumption, not a promise\./)
+    expect(container).toHaveTextContent('Growth of 8% a year is an assumption.')
     expect(container.textContent).toContain('•••')
     expect(container.textContent).not.toMatch(/205,000|2,000,000/)
     window.history.replaceState(null, '', '/')

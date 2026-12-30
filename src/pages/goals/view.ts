@@ -2,7 +2,7 @@
 // in the plan's order, the goals without a rate last. Selection, finding and figures read it; nothing here sums rows.
 import { PLAN_MONTHS } from '../../domain/cashflow'
 import { isoDate, monthOf, shiftMonth } from '../../domain/dates'
-import { fireValues, isFireGoal, missesDeadline, shareSteps } from '../../domain/goals'
+import { fireValues, isFireGoal, missesDeadline, shareStages, type ShareStage } from '../../domain/goals'
 import type { FinanceSnapshot, GoalAllocation, GoalItem, GoalsPlan, Rates } from '../../domain/types'
 import { cashflowView } from '../../lib/snapshotSelectors'
 
@@ -15,8 +15,8 @@ export interface GoalLine {
   isFire: boolean
   /** The place in the plan, 1 the nearest deadline; null — not in the plan */
   order: number | null
-  /** What the plan gives it now and from when it gets more (shareSteps); null — the savings are unknown or not in the plan */
-  steps: ReturnType<typeof shareSteps> | null
+  /** What the plan gives it a month, stage by stage (shareStages); null — the savings are unknown or not in the plan */
+  stages: ShareStage[] | null
   /** What it holds by its deadline month on the plan (independence: with its return); null — unknown */
   atDeadline: number | null
 }
@@ -45,14 +45,14 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
     const current = item.currentBase ?? 0
     return {
       id: a.goal.id, name: a.goal.name, item, alloc: a, isFire, order: i + 1,
-      steps: known ? shareSteps(a.shares, month) : null,
+      stages: known ? shareStages(a.shares, month) : null,
       atDeadline: !known ? null
         : isFire ? (own ? fire?.atDeadlineBase ?? null : fireValues(current, a.shares, s.expectedReturn, a.monthsToDeadline)[a.monthsToDeadline])
           : fireValues(current, a.shares, 0, a.monthsToDeadline)[a.monthsToDeadline],
     }
   })
   const outside = s.goals.items.filter(g => !inPlan.some(l => l.id === g.id))
-    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, steps: null, atDeadline: null }))
+    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, stages: null, atDeadline: null }))
   return [...inPlan, ...outside]
 }
 

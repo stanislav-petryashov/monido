@@ -840,7 +840,7 @@
     "goals": {
       "seeNetWorth": "Verlauf ansehen",
       "forecasts": "Prognosen",
-      "forecastsHint": "{{actual}} pro Jahr, {{required}} nötig",
+      "forecastsHint": "das Vermögen wächst um {{actual}} pro Jahr",
       "coast": {
         "title": "Kapital, das von selbst wächst",
         "reached": "Erreicht",
@@ -1039,7 +1039,6 @@
     },
     "health": {
       "route": "Finanzielle Gesundheit",
-      "moreOn": "Mehr auf der Seite {{page}}",
       "label": {
         "savings_rate": "Sparquote",
         "emergency_months": "Notgroschen",
@@ -1053,19 +1052,7 @@
       "noData": "Nicht genug Daten für eine Einschätzung",
       "noDataText": "Für die Kennzahlen braucht es Kontosalden sowie Einnahmen und Ausgaben für mindestens einen Monat. Geben Sie sie ein unter",
       "noDataLink": "Monat abschließen",
-      "now": "Jetzt",
-      "independence": "Unabhängigkeit durch passives Einkommen",
       "short": "Gesundheit",
-      "plain": {
-        "savings_rate": "Wie viel der Einnahmen Sie zurücklegen",
-        "emergency_months": "Wie lange das Geld ohne Einnahmen reichen würde",
-        "fi_rate": "Ausgaben, die durch Miete, Zinsen und Dividenden gedeckt sind",
-        "debt_to_asset": "Schulden als Teil von allem, was Sie haben",
-        "real_growth_yoy": "Wie viel schneller das Nettovermögen wuchs als die Preise",
-        "avg_debt_rate": "Was die Banken im Jahr für die Kredite verlangen",
-        "consumer_debt_months": "Wie viele Monatseinnahmen nötig sind, um alle Kredite außer Hypotheken zu tilgen",
-        "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
-      },
       "reserveNote": "Gezählt wird wie unter „Verfügbares Geld“: nur, was sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist. Ein Ziel „Notgroschen“, falls Sie eines haben, zählt nur, was Sie selbst darin erfasst haben.",
       "all": "Alle Kennzahlen",
       "question": {
@@ -1303,17 +1290,7 @@
   "financialQuestions": {
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate",
-    "goalsQuestion": "Liegen unsere Ziele im Plan?",
-    "qualityNote": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
-    "healthNote": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
-    "goalsNote": "Der Fortschritt der Ziele beruht auf den für jedes Ziel eingetragenen Beträgen. Auf Konten zweckgebundenes Geld wird separat gezeigt und nicht erneut addiert.",
-    "reserveLink": "Verfügbares Geld und Notgroschen",
-    "forecastLink": "Szenario durchspielen",
-    "categoriesLink": "Einnahmen und Ausgaben nach Kategorie aufteilen",
-    "goalsAnswer": "Ziele, die Aufmerksamkeit brauchen: {{count}}",
-    "goalsUnknown": "Erfassen Sie monatliche Einnahmen und Ausgaben, um den Finanzierungsplan zu bewerten.",
-    "recordedOptional": "Daten für {{month}} erfasst. Die Zuordnung zu Kategorien ist optional.",
-    "categoriesOptional": "Die Zuordnung zu Kategorien ist optional."
+    "reserveLink": "Verfügbares Geld und Notgroschen"
   },
   "ux": {
     "settingsGeneral": "Allgemein",
@@ -1323,8 +1300,7 @@
     "allAuthors": "Alle Autoren",
     "noMatchingChanges": "Keine Änderungen passen zu diesen Filtern.",
     "areaNavigation": "Bereiche",
-    "summary": "Übersicht",
-    "calculationDetails": "Über diese Zahlen"
+    "summary": "Übersicht"
   },
   "familyTelegram": {
     "bot": {

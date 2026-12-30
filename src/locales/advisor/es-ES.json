@@ -112,8 +112,9 @@
       },
       "manual": {
         "heading": "Preguntar a Claude por el dinero de la familia",
-        "text": "Claude es un asistente de IA. Revisa la pregunta ya preparada, cópiala y pégala en tu chat con Claude. Monido no envía nada por su cuenta. La pregunta lleva los importes reales, aunque estén ocultos en la pantalla.",
-        "preview": "Previsualizar pregunta"
+        "text": "Copia la pregunta ya preparada y pégala en tu chat con Claude. Monido no envía nada por su cuenta.",
+        "preview": "Previsualizar pregunta",
+        "note": "La pregunta lleva los importes reales, aunque estén ocultos en la pantalla."
       },
       "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo."
     }

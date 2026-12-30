@@ -54,8 +54,8 @@ describe('dashboard pages in the shell', () => {
     ['/', 'What net worth is made of'],
     ['/assets', 'Whole family'],
     ['/cashflow', 'Where the money went'],
-    ['/goals', 'Saved'],
-    ['/health', 'Now'],
+    ['/goals', 'Deadline'],
+    ['/health', 'In good shape'],
   ])('%s', async (path, marker) => {
     await shell(path, marker)
     expect(await axeViolations()).toEqual([])

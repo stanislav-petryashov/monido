@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 const ALLOWED = [
   'src/components/charts/AreaChart.tsx',
   'src/components/finance/QuestionPanel.tsx',
-  'src/components/finance/availability/AvailabilityHero.tsx',
+  'src/components/finance/availability/AvailabilitySummary.tsx',
   'src/components/finance/availability/FlowBar.tsx',
   'src/lib/DashboardContext.tsx',
   'src/lib/metricText.ts',
@@ -23,8 +23,7 @@ const ALLOWED = [
   'src/pages/admin/journal.ts',
   'src/pages/admin/loans/view/EarlyPaymentEditor.tsx',
   'src/pages/assets/OwnerPanel.tsx',
-  'src/pages/goals/AccumulationChart.tsx',
-  'src/pages/goals/SharesCard.tsx',
+  'src/pages/goals/PaceChart.tsx',
   'src/pages/settings/HistoryImport.tsx',
 ]
 

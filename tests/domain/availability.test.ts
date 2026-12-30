@@ -106,9 +106,16 @@ describe('what the page draws', () => {
     expect(accountParts(pension, assessments[2])).toBeNull()
     expect(accountParts(usd, undefined)).toBeNull()
   })
-  it('counts the month\'s confirmations without the negative accounts; a confirmed account without a rate is confirmed', () => {
+  it('counts the month\'s confirmations without the negative accounts; one without a rate is not counted, and does not wait for an answer', () => {
     const progress = confirmationProgress(aggregateAvailability('2024-03', [usd, { ...eur, valueBase: null }, pension, debt], [assessments[0], assessments[1]]))
-    expect(progress).toMatchObject({ total: 3, confirmed: 2, waiting: [pension] })
+    expect(progress).toMatchObject({ total: 3, confirmed: 1, waiting: [pension] })
+  })
+  it('sums the accounts already counted while others wait; not while a debt or the balances are unknown', () => {
+    const counted = (list: AccountValue[], complete = true) => aggregateAvailability('2024-03', list, assessments, complete).counted
+    expect(counted([usd, eur, debt, { ...pension, name: 'New' }])).toBe(1060)
+    expect(counted([usd, { ...eur, valueBase: null }, debt])).toBe(950)
+    expect(counted([usd, { ...debt, valueBase: null }])).toBeNull()
+    expect(counted([usd], false)).toBeNull()
   })
   it('orders the card: available at once, then not available, then the rest, keeping the order inside each', () => {
     const extra: AccountValue = { ...pension, name: 'New' }

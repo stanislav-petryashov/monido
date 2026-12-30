@@ -1,11 +1,8 @@
-/* Available money (AvailabilityPanel): the hero `.avail-hero` with the minis and the flow bar `.avail-flow` + legend, the
-   waiting state `.avail-wait`, the accounts card `.avail-accounts` with its rows `.avail-row`, the in-row editor `.avail-ed`
-   and the question about an old answer `.avail-ask`. The parts' fills are `.avail-part--*`: not available at once hatched in the
-   ink, the earmarks the three bank blues, free the primary. */
-.avail-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-3); align-items: start; margin-bottom: var(--sp-2); }
-.avail-hero__big { margin: var(--sp-05) 0; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-.avail-hero__lead { margin-top: var(--sp-15); color: var(--text-1); font-size: var(--fs-sm); line-height: 1.55; }
-/* the hero's two facts, side by side at every width */
+/* Available money (AvailabilityPanel): the accounts beside their summary (.side-split) with the in-row editor `.avail-ed` and the
+   question about an old answer `.avail-ask`, then `.avail-shares`: the flow bar `.avail-flow` with its legend and the two facts. The
+   parts' fills are `.avail-part--*`: not available at once hatched in the ink, the earmarks the three bank blues, free the primary. */
+.avail-shares { margin-top: var(--sp-2); }
+/* the two facts, side by side at every width */
 .kpis--facts.avail-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .avail-part--unavailable { background: repeating-linear-gradient(135deg, var(--bar-soft) 0 6px, var(--hover) 6px 12px); }
@@ -14,9 +11,6 @@
 .avail-part--commitments { background: var(--asset-bk-3); }
 .avail-part--free { background: var(--primary); }
 
-.avail-flow__head, .avail-accounts__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--sp-1); }
-.avail-flow__head .card-hd, .avail-accounts__head .card-hd { margin-bottom: 0; }
-.avail-flow__meta, .avail-accounts__meta { color: var(--text-3); font-size: var(--fs-sm); }
 .avail-flow__bar { display: flex; gap: var(--sp-05); height: 24px; margin: var(--sp-2) 0; border-radius: var(--r-control); overflow: hidden; }
 .avail-flow__bar > i { display: block; min-width: 4px; }
 .avail-flow__bar--masked { background: var(--track); }
@@ -30,22 +24,12 @@
 .avail-legend__why { display: block; line-height: 1.5; margin-top: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }
 .avail-swatch { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: var(--r-mark); }
 
-.avail-wait { display: grid; gap: var(--sp-15); }
-.avail-wait .card-hd { margin: 0; }
-.avail-wait .btn { justify-self: start; }
-:is(.avail-wait, .avail-hero__say) .avail-hero__lead { margin-top: 0; }
-
 /* the buttons under the question, or the error */
-.avail-ask { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-15); }
-.avail-accounts > .notice { margin-top: var(--sp-15); }
-.avail-rows { margin-top: var(--sp-1); }
-.avail-row { display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.2fr) 150px auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }
-.avail-row:first-child { border-top: 0; }
-.avail-row__name { font-size: var(--fs-sm); line-height: 1.45; color: var(--text-1); font-weight: 500; overflow-wrap: anywhere; }
-.avail-row__meta, .avail-row__caption { color: var(--text-3); font-size: var(--fs-meta); }
-.avail-row__meta { margin-top: var(--sp-05); }
-.avail-row__caption { line-height: 1.5; font-variant-numeric: tabular-nums; }
-.avail-row__bal { display: grid; justify-items: end; gap: var(--sp-05); color: var(--text-1); font-variant-numeric: tabular-nums; }
+.avail-ask { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.avail-rows > li + li { border-top: 1px solid var(--rule); }
+.avail-row__value { display: grid; justify-items: end; gap: var(--sp-05); }
+.avail-row__act { font-size: var(--fs-sm); }
+.avail-row__value .avail-row__waits { color: var(--warning-text); }
 
 .avail-ed { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding: var(--sp-2); }
 .avail-ed .pills { flex-wrap: wrap; justify-self: start; max-width: 100%; }
@@ -60,20 +44,7 @@
 .avail-ed__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-1); }
 .avail-ed__acts > .note { margin: 0 auto 0 0; }
 
-@media (max-width: 1100px) {
-  .avail-hero { grid-template-columns: minmax(0, 1fr); }
-  .avail-row { grid-template-columns: auto minmax(0, 1fr) auto auto; }
-  .avail-row__caption { grid-column: 2 / -1; grid-row: 2; }
-  .avail-row__caption:empty { display: none; }
-}
 @media (max-width: 640px) {
-  .avail-row { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--sp-15); row-gap: var(--sp-1); }
-  .avail-row > .lane__avatar { grid-column: 1; grid-row: 1 / 3; align-self: start; }
-  .avail-row__who { grid-column: 2 / -1; grid-row: 1; }
-  .avail-row__act { grid-column: 3; grid-row: 2; align-self: center; }
-  .avail-row__bal { grid-column: 2; grid-row: 2; justify-items: start; }
-  .avail-row__bal > .num { font-size: var(--fs-md); }
-  .avail-row__caption { grid-column: 2 / -1; grid-row: 3; }
   .avail-legend tbody { display: block; }
   .avail-legend tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-1); padding-block: var(--sp-15); border-top: 1px solid var(--rule); }
   .avail-legend tr:first-child { border-top: 0; }

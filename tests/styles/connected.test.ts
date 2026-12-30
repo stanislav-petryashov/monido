@@ -6,9 +6,9 @@ import { CSS_FILES, readCss } from '../helpers/css'
  */
 const OWNERS = new Set([
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
+  'src/styles/progress-track.css', 'src/styles/side-split.css', 'src/styles/status-card.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ])
-const SHARED = ['card', 'btn', 'chip', 'pills', 'pills__item', 'avatar', 'lane__avatar', 'notice', 'ring', 'alert', 'kpi', 'kpis', 'delta', 'note', 'empty', 'switch', 'floating-surface', 'progress-track', 'row-list', 'row-list__row', 'row-list__text', 'row-list__value', 'fact-list', 'bar-list']
+const SHARED = ['card', 'btn', 'chip', 'pills', 'pills__item', 'avatar', 'lane__avatar', 'notice', 'ring', 'alert', 'kpi', 'kpis', 'delta', 'note', 'empty', 'switch', 'floating-surface', 'progress-track', 'side-split', 'figure-meter', 'done-mark', 'row-list', 'row-list__row', 'row-list__text', 'row-list__value', 'fact-list', 'bar-list']
 /** What an element looks like; its size and place are the page's */
 const LOOK = /(?:^|;)\s*(?:background(?:-color)?|color|border(?:-(?:color|radius|top|right|bottom|left))?|font-size|font-weight|box-shadow)\s*:/
 const SURFACE = /(?:^|;)\s*background(?:-color)?\s*:\s*var\(--(?:paper|raised|track|primary-16)\)/
@@ -39,7 +39,6 @@ const SURFACE_ALLOWED: Record<string, string> = {
   '.setup-progress': 'a native <progress>, which takes no shared class for its inner bar',
   '.capital-chart__tooltip': 'the chart tooltip',
   '.ln-opt': 'a radio card of the early-payment choice',
-  '.gl-shares tr.gl-shares__sel': 'the selected row of a table turned into cards on a phone',
 }
 
 describe('the rule itself', () => {

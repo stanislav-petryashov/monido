@@ -27,7 +27,6 @@
   --secondary-16: rgb(var(--secondary-ch) / .16);
   --success-16:   rgb(var(--success-ch) / .16);
   --error-16:     rgb(var(--error-ch) / .16);
-  --error-24:     rgb(var(--error-ch) / .24);
   --warning-16:   rgb(var(--warning-ch) / .16);
   --info-16:      rgb(var(--info-ch) / .16);
 
@@ -262,7 +261,7 @@ h2 { text-wrap: balance; }
 }
 
 /* ── Card: the one surface, --paper on the ground with no border and no shadow: the tone step is its edge ── */
-.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings, .status-grid {
+.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings {
   background: var(--paper);
   border-radius: var(--r-card);
 }
@@ -323,12 +322,12 @@ h2 { text-wrap: balance; }
 .row-list__value .note { display: block; margin: 0; }
 
 /* The well: a sunken block inside a card (an editor, a remark, a preview, a choice), one look for all */
-.avail-ed, .re-editor, .breakdown-editor, .gl-notice, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {
+.avail-ed, .re-editor, .breakdown-editor, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {
   background: var(--track);
   border-radius: var(--r-tile);
 }
 /* The bar track: shares, progress and terms; the page sets its height and what fills it */
-.cf-track, .gl-track, .household-review__track {
+.cf-track, .household-review__track {
   background: var(--track);
   border-radius: var(--r-pill);
 }
@@ -613,7 +612,7 @@ summary:focus-visible {
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
-:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .avail-hero__big, .close-bar__value,
+:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value, .close-bar__value,
   .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */
@@ -944,45 +943,6 @@ summary:focus-visible {
 
 
 
-/* Health: two paper sheets, with each value beside its assessment. */
-.status-grid { display:block; }
-.status-grid > * { min-width:0; }
-.status.card { background:none; border-radius:0; padding:var(--sp-2) var(--sp-3); }
-.status + .status { border-top:1px solid var(--rule); }
-.status__label { min-width:0; color:var(--text-1); font-size:var(--fs-md); font-weight:500; line-height:1.5; }
-.status__plain { display:block;color:var(--text-2);font-size:var(--fs-sm);font-weight:400; }
-.status__value { margin:0; text-align:right; color:var(--text-1); }
-.status__unit { font-size:var(--fs-sm); font-weight:400; color:var(--text-2); letter-spacing:0; white-space:nowrap; }
-.status__rating { font-size:var(--fs-help);line-height:1.5;text-align:right; }
-.status__notes { display:flex;flex-wrap:wrap;gap:var(--sp-15);align-items:center;min-width:0; }
-.status__notes > :is(.cmp__row,.status__advice,.note) { flex:1 1 100%;min-width:0; }
-.status__notes > .cmp__row:first-child { padding-top:0;border-top:0; }
-.status__advice { margin:0;color:var(--text-1);font-size:var(--fs-sm);line-height:1.55; }
-.status__link { align-self:flex-start;flex:1 1 100%;font-size:var(--fs-sm);line-height:1.5; }
-.status__scale { min-width:0;align-self:start; }
-.status .zones { grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1); }
-.status .zones__label { font-size:var(--fs-meta);line-height:1.5;margin-top:var(--sp-1); }
-.status:focus, .status > summary:focus-visible { outline:2px solid var(--primary);outline-offset:var(--sp-1);border-radius:var(--r-control); }
-.status > summary:hover .status__label { color:var(--primary-text); }
-.health-page .financial-question { margin:0 0 var(--sp-3); }
-.health-page .financial-question > .card { background:none;padding:0; }
-.health-page .financial-question details[open] { background:var(--paper);padding:var(--sp-2);border-radius:var(--r-card); }
-/* Financial health at a glance: how many metrics are in each zone */
-.health-summary { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
-.zones { padding-top: var(--sp-1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-05); }
-.zones__col { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; }
-.zones__word { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.5; margin-bottom: var(--sp-05); flex: 1; overflow-wrap: break-word; hyphens: auto; }
-.zones__seg { height: 6px; border-radius: var(--r-control); background: var(--track); }
-.zones__seg--on + .zones__label { color: var(--text-1); font-weight: 600; }
-.zones__seg--red { background: var(--error); }
-.zones__seg--amber { background: var(--warning); }
-.zones__seg--green, .zones__seg--excellent { background: var(--success); }
-.zones__label { color: var(--text-3); font-size: var(--fs-sm); overflow-wrap: anywhere; }
-.status-compact { container: financial-card / inline-size; }
-@container financial-card (width < 16rem) {
-  .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* Insight with an action */
 .insight { display: flex; flex-direction: column; gap: var(--sp-1); }
 .insight__title { color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; }
@@ -1021,7 +981,7 @@ summary:focus-visible {
   :root .option-picker__input:checked + .option-picker__text { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   :root .switch[aria-checked='true']::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
   :root .ln-sched tr.is-current { outline: 2px solid Highlight; outline-offset: -2px; }
-  .zones__seg, .ring { forced-color-adjust: none; }
+  .ring { forced-color-adjust: none; }
   /* a text button in a hint ("Make it 12%", "Use the formula") would otherwise be drawn as plain button text */
   :root .link-button { color: LinkText; }
 }
@@ -1037,43 +997,18 @@ summary:focus-visible {
 
 
 
-.status-compact > summary { display:grid;grid-template-columns:minmax(0,1fr) 220px 16px;column-gap:var(--sp-3);row-gap:var(--sp-05);align-items:center; }
-.status-compact > summary > .status__label { grid-column:1;grid-row:1 / 3; }
-.status-compact > summary > .status-compact__value { grid-column:2;grid-row:1; }
-.status-compact > summary > .status__rating { grid-column:2;grid-row:2;justify-self:end; }
-.status-compact > summary > .disclosure__chevron { grid-column:3;grid-row:1 / 3;align-self:center;justify-self:end; }
-.status-compact__value { font-size:var(--fs-lg);font-weight:400; }
-.status-compact__body { display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-3); }
-@media(min-width:1200px) {
- .status-compact > summary { grid-template-columns:minmax(0,1fr) 180px 144px 16px;gap:var(--sp-3); }
- .status-compact > summary > .status__label { grid-column:1;grid-row:1; }
- .status-compact > summary > .status__rating { grid-column:3;grid-row:1;justify-self:start;font-size:var(--fs-sm); }
- .status-compact > summary > .disclosure__chevron { grid-column:4;grid-row:1; }
- .status-compact__body { grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:var(--sp-2);gap:var(--sp-3); }
-}
-@media(max-width:640px) {
- .status.card { padding:var(--sp-2); }
- .status-compact > summary { grid-template-columns:minmax(0,1fr) 132px 12px;column-gap:var(--sp-1); }
- .status__label { font-size:var(--fs-sm); }
- .status__unit { display:block;font-size:var(--fs-meta);line-height:1.5; }
- .status-compact__body { margin-top:var(--sp-2); }
-}
-
-
-
 /* Long goal statuses remain part of the heading without exceeding its card. */
 
 @media (pointer: coarse) {
   .pills__item { min-height: 44px; }
-  .status__link { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 
-/* Inline state notices: context and consequence, never a decorative card. */
-.notice--state { display: block; padding: var(--sp-15) var(--sp-2); border-radius: var(--r-control); font-size: var(--fs-help); line-height: 1.5385; }
-.notice--neutral { background: var(--primary-8); color: var(--text-1); }
-.notice--warning { background: var(--warning-16); color: var(--warning-text); }
-.notice--info { background: var(--info-16); color: var(--info-text); }
+/* Inline state notices: lines of text on the card they stand on, never a plate of their own */
+.notice--state { display: block; padding: 0; background: none; border-radius: 0; font-size: var(--fs-help); line-height: 1.5385; }
+.notice--neutral { color: var(--text-1); }
+.notice--warning { color: var(--warning-text); }
+.notice--info { color: var(--info-text); }
 .notice--state .notice__title { display: block; margin: 0 0 calc(var(--sp-05) / 2); color: inherit; font-size: inherit; }
 .notice--state .notice__text { display: block; color: inherit; font-size: inherit; }
 .tag__note { color: var(--text-2); font-size: var(--fs-meta); }

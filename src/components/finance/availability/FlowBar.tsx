@@ -28,9 +28,9 @@ export function FlowBar({ parts, free, baseCurrency, links, money }: { parts: Pa
     return <span className="avail-legend__why"><MetaList items={[text, link]} /></span>
   }
   return <div className="avail-flow">
-    <div className="avail-flow__head">
-      <h2 className="card-hd">{t('availability.flowTitle')}</h2>
-      <span className="avail-flow__meta">{t('availability.flowTotal', { amount: money(parts.total, baseCurrency) })}</span>
+    <div className="panel-head">
+      <h2 className="panel-title">{t('availability.flowTitle')}</h2>
+      <span className="note">{t('availability.flowTotal', { amount: money(parts.total, baseCurrency) })}</span>
     </div>
     {hidden ? <div className="avail-flow__bar avail-flow__bar--masked" aria-hidden="true" /> : (
       <div className="avail-flow__bar" role="img" aria-label={t('availability.flowLabel', { parts: parts.parts.filter(p => p.amount > 0).map(p => `${nameOf(p.key)} ${money(p.amount, baseCurrency)}`).join(', ') })}>

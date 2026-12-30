@@ -4,7 +4,7 @@
 import type { SpendingRecords } from './api'
 import { flowsByMember, monthTotals, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'
-import { round2 } from './fx'
+import { round2, roundTo } from './fx'
 import type { CategorisedMonth } from './spending'
 import type { AssetPeriod, CashflowRowBase, CategoryFlow, CategoryKind, FinanceSnapshot, MonthFlow, MonthTotals } from './types'
 
@@ -63,7 +63,8 @@ export function usualMonth(rows: CashflowRowBase[], first: string): UsualMonth |
   if (!before.length) return null
   const med = (pick: (m: (typeof before)[number]) => number) => round2(median(before.map(pick))!)
   const rates = before.map(m => savingsRate(m.income, m.expense)).filter((r): r is number => r !== null)
-  return { months: before.map(m => m.month), income: med(m => m.income), expense: med(m => m.expense), net: med(m => m.net), rate: median(rates) }
+  const rate = median(rates)
+  return { months: before.map(m => m.month), income: med(m => m.income), expense: med(m => m.expense), net: med(m => m.net), rate: rate === null ? null : roundTo(rate, 1) }
 }
 
 export interface CategoryRow {

@@ -15,7 +15,7 @@ describe('Month-close wizard', () => {
     expect(obstacleLines(list)).toEqual(['Quillmark Bank: negative value: expenses'])
     // a row with a wrong value is not done, and stays among the accounts left
     expect(barFigure()).toBe('filled, 0 of 2 accounts')
-    expect(document.querySelectorAll('.close-table__state--filled')).toHaveLength(0)
+    expect(document.querySelectorAll('.done-mark--on')).toHaveLength(0)
     // an untouched row has no mark of its own: the progress card counts it
     const deposit = screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!
     expect(within(deposit).queryByText('not filled')).toBeNull()

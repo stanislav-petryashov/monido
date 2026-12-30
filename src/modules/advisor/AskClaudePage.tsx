@@ -10,9 +10,9 @@ import './advisor.css'
 import { useToast } from '../../lib/notifyState'
 import { copyText } from '../../lib/clipboard'
 import { Card } from '../../components/ui/Card'
+import { SideSplit } from '../../components/ui/SideSplit'
 import { fmtCurrency, fmtMonthName } from '../../lib/formatters'
 import { examplePrices, exampleMonth } from './examples'
-import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { useGuide } from './useConnector'
 
 const CAN = [1, 2, 3]
@@ -97,40 +97,47 @@ function Examples() {
   const snapshot = useSnapshot().data
   if (!snapshot) return null
   const { car, mortgage, currency } = examplePrices(snapshot)
-  return <Card>
-    <h2 id={id} className="card-hd">{t('modules.advisor.use.examplesTitle')}</h2>
-    <ul aria-labelledby={id} className="ask-examples">
-      <li>{t('modules.advisor.use.examples.1', { amount: fmtCurrency(car, currency) })}</li>
-      <li>{t('modules.advisor.use.examples.2', { amount: fmtCurrency(mortgage, currency) })}</li>
-      <li>{t('modules.advisor.use.examples.3')}</li>
-      <li>{t('modules.advisor.use.examples.4', { month: fmtMonthName(exampleMonth(snapshot)) })}</li>
+  return <>
+    <h2 id={id} className="panel-title">{t('modules.advisor.use.examplesTitle')}</h2>
+    <ul aria-labelledby={id} className="row-list">
+      {[
+        t('modules.advisor.use.examples.1', { amount: fmtCurrency(car, currency) }),
+        t('modules.advisor.use.examples.2', { amount: fmtCurrency(mortgage, currency) }),
+        t('modules.advisor.use.examples.3'),
+        t('modules.advisor.use.examples.4', { month: fmtMonthName(exampleMonth(snapshot)) }),
+      ].map(question => <li key={question} className="row-list__row"><span className="row-list__text">{question}</span></li>)}
     </ul>
-  </Card>
+  </>
 }
 
-/** Advisor: a question to copy, examples of what to ask, and what Claude can do; connecting one's own Claude is in Settings. */
+/** Advisor: examples of what to ask beside a question to copy, then what Claude can do; connecting one's own Claude is in Settings. */
 export function AskClaudePage() {
   const { t } = useTranslation()
-  return (
-    <div className="ask-page">
-      <ManualQuestion />
-      <Examples />
-      <DisclosureGroup>
-        <Disclosure title={t('modules.advisor.use.title')}>
-          <UseBlock />
-        </Disclosure>
-      </DisclosureGroup>
-    </div>
-  )
+  return <>
+    <Card>
+      <SideSplit label={t('modules.advisor.manual.heading')} side={<ManualQuestion />}>
+        <Examples />
+      </SideSplit>
+    </Card>
+    <DisclosureGroup>
+      <Disclosure title={t('modules.advisor.use.title')}>
+        <UseBlock />
+      </Disclosure>
+    </DisclosureGroup>
+  </>
 }
 
 /** The manual route uses the same deliberate preview/copy contract as metric cards. */
 function ManualQuestion() {
   const { t } = useTranslation()
   const snapshot = useSnapshot()
-  return <SettingsSection title={t('modules.advisor.manual.heading')}>
-    <p>{t('modules.advisor.manual.text')}</p>
+  return <>
+    <div className="side-split__block">
+      <h2 className="side-split__title">{t('modules.advisor.manual.heading')}</h2>
+      <p>{t('modules.advisor.manual.text')}</p>
+    </div>
     {snapshot.isPending ? <Loading className="advisor-state" /> : snapshot.isError ? <PageError className="advisor-state" />
       : <CopyPromptButton metric="net_worth" label={t('modules.advisor.manual.preview')} />}
-  </SettingsSection>
+    <p className="note">{t('modules.advisor.manual.note')}</p>
+  </>
 }

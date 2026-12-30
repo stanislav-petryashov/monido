@@ -1,3 +1,4 @@
+import { DoneMark } from '../src/components/ui/DoneMark'
 import { OwnerAvatar } from '../src/components/ui/OwnerAvatar'
 import '../src/styles/accounts.css'
 import '../src/styles/finance.css'
@@ -114,7 +115,7 @@ export function CloseOwnerGroupSample() {
   const balanceLabel = t('data.close.balanceAt', { date: fmtDay('2026-10-31') })
   return <CloseOwnerGroup member="Alex" members={['Alex']} flows>
     <tr className="close-table__row">
-      <td><span className="close-table__state" aria-hidden="true" /><span className="close-table__account">Monido Bank</span><span className="close-table__meta">{fmtDay('2026-09-30')}: {amount(68400)}</span></td>
+      <td><DoneMark done={false} label="" /><span className="close-table__account">Monido Bank</span><span className="close-table__meta">{fmtDay('2026-09-30')}: {amount(68400)}</span></td>
       <td className="td-num close-table__balance" data-label={balanceLabel}><AmountInput label={balanceLabel} value={balance} onChange={setBalance} unit="RUB" signed /></td>
       <td className="close-ops">
         <button type="button" className="btn btn--quiet close-ops__toggle" aria-label={t('data.close.operations')} aria-expanded={expanded} aria-controls={panel} onClick={() => setExpanded(!expanded)}>

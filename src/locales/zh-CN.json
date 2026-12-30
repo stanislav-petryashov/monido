@@ -826,7 +826,7 @@
     "goals": {
       "seeNetWorth": "查看历史",
       "forecasts": "预测",
-      "forecastsHint": "每年{{actual}}，需要{{required}}",
+      "forecastsHint": "净资产每年增长{{actual}}",
       "coast": {
         "title": "会自行增长的资本",
         "reached": "已达成",
@@ -1023,7 +1023,6 @@
     },
     "health": {
       "route": "财务健康",
-      "moreOn": "更多内容见{{page}}页面",
       "label": {
         "savings_rate": "储蓄率",
         "emergency_months": "应急资金",
@@ -1037,19 +1036,7 @@
       "noData": "数据不足，无法评估",
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
-      "now": "现在",
-      "independence": "靠被动收入实现财务自由",
       "short": "健康",
-      "plain": {
-        "savings_rate": "收入中存下了多少",
-        "emergency_months": "没有任何收入时，钱能撑多久",
-        "fi_rate": "租金、利息和股息覆盖的支出",
-        "debt_to_asset": "负债占你所拥有一切的比例",
-        "real_growth_yoy": "净资产增长比物价快多少",
-        "avg_debt_rate": "银行每年对贷款收取多少",
-        "consumer_debt_months": "还清房贷以外的所有贷款需要几个月的收入",
-        "debt_payment_ratio": "收入中有多少用于还贷"
-      },
       "reserveNote": "计算方式与“可用资金”页面相同：只计入可立即动用、且未分配给目标或付款的钱。如果你有“应急资金”目标，它只计入你们自己记在其中的金额。",
       "all": "全部指标",
       "question": {
@@ -1285,17 +1272,7 @@
   },
   "financialQuestions": {
     "months_other": "{{count}}个月",
-    "goalsQuestion": "我们的目标是否按计划进行？",
-    "qualityNote": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。",
-    "healthNote": "这些指标采用应用的通用准则。需要多少应急资金取决于必要开支、受抚养人和收入的稳定性。",
-    "goalsNote": "目标进度使用为每个目标录入的金额。账户中预留的资金单独显示，不会重复计入。",
-    "reserveLink": "可用资金和应急资金",
-    "forecastLink": "试算情景",
-    "categoriesLink": "按分类拆分收入和支出",
-    "goalsAnswer": "需要关注的目标：{{count}}",
-    "goalsUnknown": "记录月收入和支出，以评估资金计划。",
-    "recordedOptional": "已记录{{month}}的数据。分类为可选。",
-    "categoriesOptional": "分类为可选。"
+    "reserveLink": "可用资金和应急资金"
   },
   "ux": {
     "settingsGeneral": "常规",
@@ -1305,8 +1282,7 @@
     "allAuthors": "所有作者",
     "noMatchingChanges": "没有符合这些筛选条件的修改。",
     "areaNavigation": "栏目",
-    "summary": "摘要",
-    "calculationDetails": "关于这些数据"
+    "summary": "摘要"
   },
   "familyTelegram": {
     "bot": {

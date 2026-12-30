@@ -17,7 +17,7 @@ const PAGES: [string, ReactElement, string[]][] = [
   ['Overview', <Overview />, ['What net worth is made of', 'Financial health']],
   ['Assets', <Assets />, ['Whole family', 'City apartment']],
   ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
-  ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Saved for it now']],
+  ['Goals', <Goals />, ['You save a month', 'Deadline', 'Forecast', 'Going in now']],
 ]
 
 beforeEach(stubSnapshotFetch)
@@ -190,7 +190,7 @@ describe('module-dependent blocks', () => {
 
   it('Goals without tracked income and expenses keep the progress and say the plan has no data', () => {
     renderPage(<Goals />, goalsSnapshot({ track: false }))
-    expect(screen.getAllByText('Saved').length).toBeGreaterThan(0)
+    expect(screen.getByText('saved for this goal, $3,400 of $9,000')).toBeInTheDocument()
     expect(screen.queryByText('You save a month')).toBeNull()
     expect(screen.getByRole('link', { name: 'Settings → General' })).toHaveAttribute('href', '/settings/general')
   })
