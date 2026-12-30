@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import type { MiddlewareHandler } from 'hono'
-import { routePath } from 'hono/route'
+import type { Context, MiddlewareHandler } from 'hono'
+import { matchedRoutes, routePath } from 'hono/route'
 import { errorType, logEvent } from './log'
 import type { Right, Rights } from '../domain/api'
 import type { MsgParams } from '../domain/types'
@@ -168,13 +168,16 @@ export function noteRequestError(request: Request, operation: string, err: unkno
   log?.failures.push({ operation, type: errorType(err) })
 }
 
+/** The template of the route a request was for: after next() routePath() names the calling middleware, so the first match without a wildcard is taken. */
+const routeTemplate = (c: Context) => matchedRoutes(c).find(r => !r.path.includes('*'))?.path ?? routePath(c)
+
 /** The demo forwards the same Request to a sandbox. Its outer router owns the final status and log record. */
 export const requestLogging: MiddlewareHandler = async (c, next) => {
   const request = c.req.raw
   const outer = requests.get(request)
   if (outer) {
     await next()
-    outer.route = routePath(c)
+    outer.route = routeTemplate(c)
     return
   }
   const started = performance.now()
@@ -190,7 +193,7 @@ export const requestLogging: MiddlewareHandler = async (c, next) => {
       logEvent('ERROR', full ? 'monido.storage.write_failed' : 'monido.http.request_failed',
         full ? 'Storage write failed' : 'Request failed', {
           'http.request.method': methods.has(request.method) ? request.method : '_OTHER',
-          'http.route': log.route ?? routePath(c), 'http.response.status_code': status, 'monido.request.id': log.id,
+          'http.route': log.route ?? routeTemplate(c), 'http.response.status_code': status, 'monido.request.id': log.id,
           'error.type': failure.type, 'monido.duration_ms': Math.round(performance.now() - started),
           ...(failure.operation && { 'monido.operation': failure.operation }),
         })
