@@ -20,7 +20,7 @@ import { PHONE, useMedia } from '../lib/media'
 import { useHashFocus } from '../lib/pageFocus'
 import { ownerName } from '../lib/ownerName'
 import { useMoney } from '../lib/privacy'
-import { signed } from '../lib/pageHelpers'
+import { categoryTitle, signed } from '../lib/pageHelpers'
 import { useCan } from '../lib/rights'
 import { useSnapshot } from '../lib/useFinanceData'
 import { spendingQuery } from '../modules/cashflow/spendingWrites'
@@ -109,7 +109,7 @@ export function CashFlow() {
   const splitTo = canEdit ? (m: string) => `/cashflow/categories?month=${m}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })
   const opened = view.expenses.rows.find(r => r.id === state.category) ?? null
-  const titleOf = (r: CategoryRow) => (r.kind === 'loan_payment' ? t('modules.cashflow.spending.loanPayments') : r.name)
+  const titleOf = (r: CategoryRow) => categoryTitle(t, r)
   const detail = (r: CategoryRow) => (
     <CategoryDetail row={r} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
       sources={records ? categorySources(records, r.id, view.end, person) : null} members={snapshot.members} editTo={splitTo?.(view.end) ?? null} fmt={fmt} moneyIn={money} />

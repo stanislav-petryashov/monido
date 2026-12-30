@@ -206,15 +206,16 @@ describe('cashflowFinding', () => {
     const grew = categoryUsual(snapshot.spending.months, Q3).rows.reduce((a, b) => ((b.delta ?? 0) > (a.delta ?? 0) ? b : a))
     const expenses = cashflowFinding(q, usualMonth(rows, '2026-07'), grew)!
     expect(expenses.key).toBe('cashflowPage.finding.expenseAbovePerMonthTop')
-    expect(expenses.params).toMatchObject({ category: 'Travel', delta: 1103.33 })
+    expect(expenses.params).toMatchObject({ delta: 1103.33 })
+    expect(expenses.category?.name).toBe('Travel')
   })
 
   it('a category without a usual month is named when it outweighs the one that grew most', () => {
     const q = periodFlows(rows, Q3)!, usual = usualMonth(rows, '2026-07')
     const grew = categoryUsual(snapshot.spending.months, Q3).rows.reduce((a, b) => ((b.delta ?? 0) > (a.delta ?? 0) ? b : a))
     const rare = { ...grew, name: 'Repair', usual: null, delta: null, perMonth: 5000 }
-    expect(cashflowFinding(q, usual, grew, rare)).toMatchObject({ key: 'cashflowPage.finding.expenseAbovePerMonthRare', params: { category: 'Repair', spent: 5000 } })
-    expect(cashflowFinding(q, usual, grew, { ...rare, perMonth: 10 })!.params).toMatchObject({ category: 'Travel' })
+    expect(cashflowFinding(q, usual, grew, rare)).toMatchObject({ key: 'cashflowPage.finding.expenseAbovePerMonthRare', params: { spent: 5000 }, category: { name: 'Repair' } })
+    expect(cashflowFinding(q, usual, grew, { ...rare, perMonth: 10 })!.category).toMatchObject({ name: 'Travel' })
   })
 
   it('all time has no usual month to compare with', () => {

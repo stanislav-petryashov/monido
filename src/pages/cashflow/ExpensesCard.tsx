@@ -2,7 +2,7 @@ import { Fragment, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { expenseGroups, type CategoryPeriod, type CategoryRow, type PeriodFlows } from '../../domain/cashflowPeriod'
 import { Link } from '../../components/ui/Link'
-import { signed } from '../../lib/pageHelpers'
+import { categoryTitle, signed } from '../../lib/pageHelpers'
 import { useMoney } from '../../lib/privacy'
 
 const KEY = { mandatory: 'mandatory', loan_payment: 'loan', optional: 'optional', unallocated: 'unallocated' } as const
@@ -74,7 +74,7 @@ export function ExpensesCard({ expenses, flows, months, since, splitTo, open, on
                 <Fragment key={r.id}>
                   <button type="button" id={`cf-cat-${r.id}`} className={open === r.id ? 'cf-row cf-row--open' : 'cf-row'} aria-expanded={open === r.id}
                     ref={el => { if (el) rowRefs.current.set(r.id, el); else rowRefs.current.delete(r.id) }} onClick={() => onToggle(open === r.id ? null : r.id)}>
-                    <span className="cf-row__name">{r.kind === 'loan_payment' ? t('modules.cashflow.spending.loanPayments') : r.name}</span>
+                    <span className="cf-row__name">{categoryTitle(t, r)}</span>
                     <span className="cf-row__bar progress-track" aria-hidden="true"><i style={{ width: `${r.bar}%` }} /></span>
                     <span className="cf-row__value num">{money(r.value)}</span>
                     {compare && <span className="cf-row__delta note">{deltaText(r)}</span>}

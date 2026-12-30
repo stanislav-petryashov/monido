@@ -365,7 +365,7 @@ src/lib/
   notifyState.ts           useToast(), useConfirm(), errorText(); notification and confirmation contexts
   healthCard.ts            a health card's value and advice from the catalog
   metricText.ts            catalog texts in the UI language: metricTitle / metricMeaning / metricFormula / metricCaveat (`metrics.<key>.caveat`, optional) / metricAdvice / metricAsk, factLabel / factText, normText, zoneTitle, ZONE_COLOR, unitSuffix
-  pageHelpers.ts           signed, named, periodSuffix: shared by dashboard pages
+  pageHelpers.ts           signed, periodSuffix, categoryTitle (a category's name on screen, the reserved loan payments one translated): shared by dashboard pages
   sidebarState.ts          useSidebarCompact() → [compact, toggle], saved choice `fc.sidebar` (`compact` or `wide`); without one the menu is icons only under 1024px
   media.ts                 mediaMatches, onMediaChange, useMedia(): the only place with matchMedia; `PHONE`: the one phone width (640px), the same as the stylesheets' `@media (max-width: 640px)`
 

@@ -11,7 +11,7 @@ import { monthFlow } from '../../domain/financialAnalysis'
 import type { ChangeRowKey, FinanceSnapshot, MonthChange } from '../../domain/types'
 import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
-import { signed } from '../../lib/pageHelpers'
+import { categoryTitle, signed } from '../../lib/pageHelpers'
 import { usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
 import '../../styles/household-review.css'
@@ -78,7 +78,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       note = t('cashflowPage.expenses.noRate')
     } else {
       for (const c of categories?.categories ?? []) {
-        if (c.amountBase) rows.push({ id: String(c.categoryId), name: c.kind === 'loan_payment' ? t('modules.cashflow.spending.loanPayments') : c.name, amount: c.amountBase })
+        if (c.amountBase) rows.push({ id: String(c.categoryId), name: categoryTitle(t, c), amount: c.amountBase })
       }
       rest = categories?.unallocatedBase ?? flow.expense
     }

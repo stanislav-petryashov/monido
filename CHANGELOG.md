@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The server runs on Hono 5, which signs cookies in a new way: everyone signs in once more after this update. The password, the accounts and the connection to Claude stay as they are.
 
+### Fixed
+
+- Income and expenses: when loan payments grew the most, the line under the title named them `loan_payments` instead of "Loan payments" in the family's language.
+
 ## [2.5.1] - 2026-12-30
 
 ### Fixed
