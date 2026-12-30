@@ -257,7 +257,7 @@ async function shootClose(context: BrowserContext, base: string): Promise<Buffer
     const step = 10 ** Math.max(0, String(last).length - 3), income = Math.round(last / 100 / step) * step
     await row.locator('.close-table__balance input').first().fill(String(last + income))
     const flows = row.locator('button[aria-controls$="-flows"]')
-    const panel = `#${await flows.getAttribute('aria-controls')}`.replace(/:/g, '\\:')
+    const panel = `[id="${await flows.getAttribute('aria-controls')}"]`
     await flows.click()
     await page.locator(`${panel} input`).first().fill(String(income))
     await flows.click()
