@@ -194,8 +194,8 @@ export const periodMembers = (rows: CashflowRowBase[], months: string[]) =>
     rate: income === null || expense === null ? null : savingsRate(income, expense),
   }))
 
-/** The page's finding: a translation key and its params (amounts as numbers, formatted by the page) */
-export interface Finding { key: string; params: Record<string, string | number> }
+/** The page's finding: a translation key, its params (amounts as numbers, formatted by the page) and the category it names (worded by the page: the reserved one's name is a key) */
+export interface Finding { key: string; params: Record<string, number>; category?: Pick<CategoryRow, 'kind' | 'name'> }
 
 const F = 'cashflowPage.finding'
 
@@ -209,8 +209,8 @@ export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, gr
   const each = flows.months > 1 ? 'PerMonth' : ''
   if (Math.round(diff) === 0) return { key: `${F}.expenseUsual`, params: {} }
   if (diff < 0) return { key: `${F}.expenseBelow${each}`, params: { amount: -diff } }
-  if (rare && rare.perMonth! > Math.max(0, grew?.delta ?? 0)) return { key: `${F}.expenseAbove${each}Rare`, params: { amount: diff, category: rare.name, spent: rare.perMonth! } }
-  if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, category: grew.name, delta: grew.delta } }
+  if (rare && rare.perMonth! > Math.max(0, grew?.delta ?? 0)) return { key: `${F}.expenseAbove${each}Rare`, params: { amount: diff, spent: rare.perMonth! }, category: rare }
+  if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, delta: grew.delta }, category: grew }
   return { key: `${F}.expenseAbove${each}`, params: { amount: diff } }
 }
 

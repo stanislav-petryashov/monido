@@ -7,6 +7,7 @@ import { textInEveryLanguage } from '../../i18n/client'
 import { apiFetch, apiSend } from '../../lib/api'
 import { useFamilySettings } from '../../lib/familySettings'
 import { fmtMoney } from '../../lib/formatters'
+import { categoryTitle } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { refreshSnapshot } from '../../lib/useFinanceData'
 import { useSingleFlight } from '../../pages/admin/useSingleFlight'
@@ -34,10 +35,10 @@ export function useSpendingWrite() {
   }
 }
 
-/** The title of a category: the reserved one has no name of its own to show (its stored name is a key) */
+/** categoryTitle in the current language */
 export function useCategoryTitle() {
   const { t } = useTranslation()
-  return (c: SpendingCategory) => (c.kind === 'loan_payment' ? t(`${P}.loanPayments`) : c.name)
+  return (c: SpendingCategory) => categoryTitle(t, c)
 }
 
 /** The standard names in every language, in the order of STANDARD_CATEGORIES: a family may have added them in either */
