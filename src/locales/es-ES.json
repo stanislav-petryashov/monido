@@ -17,6 +17,7 @@
     "showAmounts": "Mostrar importes",
     "loading": "Cargando…",
     "cancel": "Cancelar",
+    "sharedOwner": "En común",
     "noData": "Sin datos",
     "currency": "Moneda",
     "showIn": "Mostrar en:",
@@ -821,9 +822,6 @@
       "netTwelve": "Queda tras los gastos (12 meses)",
       "netWorthIncomplete": "Faltan algunos saldos o tipos de cambio de este mes, así que no se muestra su patrimonio neto.",
       "changeLane": "al mes",
-      "windowLabel_one": "{{count}} mes hasta {{month}}",
-      "windowLabel_many": "{{count}} meses hasta {{month}}",
-      "windowLabel_other": "{{count}} meses hasta {{month}}",
       "payments": {
         "title": "Próximas cuotas"
       }
@@ -881,13 +879,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}.",
-      "findingGainOnly": "{{gainer}} es lo que más sumó, {{gain}}; nada bajó.",
-      "findingLossOnly": "Nada creció; {{loser}} es lo que más perdió, {{loss}}.",
-      "findingFlat": "Ninguna posición cambió en el periodo.",
-      "findingFx": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}, solo por el tipo de cambio.",
-      "findingLossOnlyFx": "Nada creció; {{loser}} es lo que más perdió, {{loss}}, solo por el tipo de cambio.",
-      "periodLabel": "Periodo",
       "period": {
         "month": "Mes",
         "quarter": "3 meses",
@@ -902,31 +893,7 @@
         "other": "Otros"
       },
       "since": "cambios desde {{date}}",
-      "decreasedValue": "Valor reducido",
-      "increasedValue": "Valor aumentado",
-      "waterfallTitle": "De qué se compuso el cambio",
-      "waterfallLabel": "El cambio de los activos posición a posición, de {{start}} a {{end}}",
-      "fxShort": "tipo",
-      "compositionTitle": "Composición",
-      "by": {
-        "type": "Por tipo",
-        "member": "Por titular",
-        "currency": "Por moneda"
-      },
-      "liquid": "En las cuentas bancarias hay <b>{{amount}}</b>.",
-      "historyTitle_one": "Activos en {{count}} mes",
-      "historyTitle_many": "Activos en {{count}} meses",
-      "historyTitle_other": "Activos en {{count}} meses",
-      "historyTitleYears_one": "Activos en {{count}} año",
-      "historyTitleYears_many": "Activos en {{count}} años",
-      "historyTitleYears_other": "Activos en {{count}} años",
-      "historySince": "desde {{month}} de {{year}}",
-      "historyEvent": "{{month}}: {{change}}, el mes de mayor cambio",
-      "historyMore": "Todo el historial",
       "holdingsTitle": "Cuentas e inmuebles",
-      "cols": {
-        "change": "Cambio {{period}}"
-      },
       "fxOnly": "solo el tipo de {{currency}}",
       "noChange": "sin cambios",
       "opened": "nueva en el periodo",
@@ -934,17 +901,22 @@
       "noRate": "sin tipo de cambio",
       "startNoRate": "sin tipo al inicio",
       "incomplete": "Algunos valores de activos no están disponibles para este periodo.",
-      "incompleteHistory": "Parte del historial del patrimonio no está disponible.",
       "comparisonUnavailable": "comparación no disponible",
-      "compositionHidden": "Las cuentas y los inmuebles con valor cero o negativo no se ven en las barras: {{count}}. Los totales sí los cuentan, y están en la lista de abajo.",
-      "liquidBroker": "Retirar el dinero de las cuentas de inversión lleva días.",
-      "liquidEstate": "Vender un inmueble lleva meses.",
       "one": {
         "real_estate": "Inmueble",
         "broker": "Cuenta de inversión",
         "bank": "Cuenta bancaria",
         "other": "Otro"
-      }
+      },
+      "shareOf": "{{share}} de los activos",
+      "missing": "sin saldo de este mes",
+      "flatYear": "En el último año no hubo cambios, por eso el gráfico abarca todo el periodo.",
+      "openAccount": "Abrir la cuenta",
+      "openProperty": "Abrir el inmueble",
+      "showFamily": "Mostrar toda la familia",
+      "showAll": "Mostrar todo",
+      "chartLabel": "{{name}}: valor por mes, de {{start}} a {{end}}",
+      "incompleteHistory": "Parte del historial del patrimonio no está disponible."
     },
     "accounts": {
       "noRate": "sin tipo de cambio: {{count}}"

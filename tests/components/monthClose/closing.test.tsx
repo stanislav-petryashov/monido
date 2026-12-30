@@ -36,9 +36,9 @@ describe('Month-close wizard', () => {
   it('offers to bring back accounts that earlier months had and this one lacks', async () => {
     stubState({ ...base, suggested: [{ name: 'Broker', member: 'Shared', currency: 'RUB', class: 'broker' }] }, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Add account: Broker (Shared)' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Add account: Broker (Joint)' }))
     expect(screen.getByLabelText('Balance: Broker')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Add account: Broker (Shared)' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add account: Broker (Joint)' })).toBeNull()
   })
 
   it('warns that rows already stored for this month will be replaced on closing', async () => {

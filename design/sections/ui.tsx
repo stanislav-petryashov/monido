@@ -9,6 +9,7 @@ import { Link } from '../../src/components/ui/Link'
 import { Loading } from '../../src/components/ui/Loading'
 import { MetaList } from '../../src/components/ui/MetaList'
 import { Notice } from '../../src/components/ui/Notice'
+import { SHARED_MEMBER } from '../../src/domain/names'
 import { OwnerAvatar } from '../../src/components/ui/OwnerAvatar'
 import { ProgressTrack } from '../../src/components/ui/ProgressTrack'
 import { Ring } from '../../src/components/ui/Ring'
@@ -41,7 +42,8 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'OwnerAvatar', use: 'A family member: the initial on the member tint; not for icons (Avatar).', kind: 'component', from: ui('OwnerAvatar.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'first member', render: () => <OwnerAvatar member="Alex" members={MEMBERS} /> },
     { label: 'second member', render: () => <OwnerAvatar member="Sam" members={MEMBERS} /> },
-    { label: 'no member', render: () => <OwnerAvatar member="" members={MEMBERS} name="Shared" /> },
+    { label: 'jointly owned', render: () => <OwnerAvatar member={SHARED_MEMBER} members={MEMBERS} /> },
+    { label: 'no member', render: () => <OwnerAvatar member="" members={MEMBERS} name="No member" /> },
   ] },
   { name: 'Link', use: 'Every in-app link (client routing); give it .link-accent in text; not for an action (a button).', kind: 'component', from: ui('Link.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'accent', render: () => <Link to="/design/" className="link-accent">What changed our net worth</Link> },

@@ -52,7 +52,7 @@ describe('dashboard pages in the shell', () => {
 
   it.each([
     ['/', 'What net worth is made of'],
-    ['/assets', 'Accounts and property'],
+    ['/assets', 'Whole family'],
     ['/cashflow', 'Where the money went'],
     ['/goals', 'Saved'],
     ['/health', 'Now'],
@@ -62,7 +62,7 @@ describe('dashboard pages in the shell', () => {
   })
 
   it('a page with data warnings', async () => {
-    await shell('/assets', 'Accounts and property', makeSnapshot())
+    await shell('/assets', 'Whole family', makeSnapshot())
     expect(screen.getByText(/^Data warnings/)).toBeInTheDocument()
     expect(await axeViolations()).toEqual([])
   })

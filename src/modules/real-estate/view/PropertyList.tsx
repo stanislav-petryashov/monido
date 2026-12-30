@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { propertyTotal, type PropertyEquity } from '../../../domain/realEstate'
 import { useMoney } from '../../../lib/privacy'
@@ -68,7 +69,7 @@ export function PropertyList({ label, properties, members, baseCurrency, selecte
           {p.member ? <OwnerAvatar member={p.member} members={members} /> : owned && <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
           <span className="record-row__name">{p.name}</span>
           <span className="record-row__bal num">{p.value === undefined ? '' : money(p.value, p.currency)}</span>
-          <span className="record-row__meta"><MetaList items={[p.member, several && p.currency]} /></span>
+          <span className="record-row__meta"><MetaList items={[p.member && ownerName(p.member), several && p.currency]} /></span>
           {!!p.change && p.year !== null && <span className="record-row__chg num">{t('modules.real_estate.changeFor', { change: signedMoney(p.change, p.currency), year: p.year })}</span>}
           {p.equity && baseCurrency && (
             <span className="re-row__eq">{t('modules.real_estate.equityOf', { equity: p.equity.equityBase === null ? '—' : money(p.equity.equityBase, baseCurrency) })}</span>

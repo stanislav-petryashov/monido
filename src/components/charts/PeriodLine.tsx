@@ -1,0 +1,61 @@
+import { fmtDate } from '../../lib/formatters'
+import { niceTicks } from '../../lib/niceTicks'
+import '../../styles/wchart.css'
+import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT } from './chartFrame'
+import { useChartFrame } from './useChartFrame'
+
+const H = 210
+const TOP = 12
+const BOTTOM = 26
+/** The least room between two month labels, in viewBox units */
+const LABEL_ROOM = 76
+
+interface PeriodLineProps {
+  /** Consecutive calendar months; null — no value that month, the line breaks there */
+  points: { month: string; value: number | null }[]
+  /** The month the chosen period starts at: from it on the line is blue; null — the whole line is quiet */
+  from: string | null
+  fmtCompact: (v: number, digits?: number) => string
+  label: string
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10
+
+/** A value by month as one line on a labelled scale: quiet, the chosen period in the primary colour up to a dot on the last value. */
+export function PeriodLine({ points, from, fmtCompact, label }: PeriodLineProps) {
+  const { ref, width: W } = useChartFrame(680)
+  const known = points.flatMap((p, i) => (p.value === null ? [] : [{ i, month: p.month, value: p.value }]))
+  if (!known.length) return null
+  const ticks = niceTicks(Math.min(...known.map(p => p.value)), Math.max(...known.map(p => p.value)))
+  const labels = distinctTickLabels(ticks, fmtCompact)
+  const left = Math.max(COMPACT_LEFT, labelLane(labels))
+  const last = points.length - 1
+  const x = (i: number) => left + (last ? i / last : 0.5) * (W - left - RIGHT)
+  const y = (v: number) => TOP + (1 - (v - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * (H - TOP - BOTTOM)
+  // one polyline per run of consecutive known months
+  const runs = (list: typeof known) => list.reduce<(typeof known)[]>((all, p) => {
+    const run = all.at(-1)
+    if (run && run[run.length - 1].i === p.i - 1) run.push(p)
+    else all.push([p])
+    return all
+  }, []).filter(run => run.length > 1)
+  const line = (run: typeof known) => run.map(p => `${round1(x(p.i))},${round1(y(p.value))}`).join(' ')
+  const end = known[known.length - 1]
+  const every = Math.max(1, Math.ceil(last / Math.max(1, Math.floor((W - left - RIGHT) / LABEL_ROOM))))
+  return (
+    <svg ref={ref} className="wchart period-line" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      {ticks.map((tick, k) => (
+        <g key={tick}>
+          <line className="wchart__tick" x1={left} x2={W - RIGHT} y1={round1(y(tick))} y2={round1(y(tick))} />
+          <text className="period-line__t" x={left - 10} y={round1(y(tick))} textAnchor="end" dominantBaseline="middle">{labels[k]}</text>
+        </g>
+      ))}
+      {runs(known).map(run => <polyline key={run[0].i} className="wchart__past" points={line(run)} />)}
+      {from !== null && runs(known.filter(p => p.month >= from)).map(run => <polyline key={run[0].i} className="wchart__now" points={line(run)} />)}
+      <circle className="wchart__dot" cx={round1(x(end.i))} cy={round1(y(end.value))} r={5} />
+      {points.map((p, i) => ((last - i) % every === 0 ? (
+        <text key={p.month} className="period-line__t" x={round1(x(i))} y={H - 6} textAnchor={i === last && last > 0 ? 'end' : i === 0 && last > 0 ? 'start' : 'middle'}>{fmtDate(p.month)}</text>
+      ) : null))}
+    </svg>
+  )
+}

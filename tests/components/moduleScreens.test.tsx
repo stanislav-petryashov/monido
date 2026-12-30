@@ -164,7 +164,7 @@ describe('Real estate screen', () => {
     expect(within(screen.getByRole('list', { name: 'About the property' })).queryByText(/Robin|Noa/)).toBeNull()
     await propertyMenu('Edit property')
     const owner = await screen.findByRole('radiogroup', { name: 'Owner' })
-    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin']))
+    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin', 'Joint']))
     // recorded without an owner before one was required: the form asks for it
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(owner).toHaveAccessibleDescription('Select an owner'))

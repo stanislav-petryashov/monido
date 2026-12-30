@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import { SegmentedPills } from '../../../components/ui/SegmentedPills'
 import { Field } from '../ui/Field'
 import type { ReactNode } from 'react'
@@ -30,7 +31,7 @@ export function OwnerChips({ accounts, members, who, onChange }: OwnerChipsProps
       items={[null, ...ownersOf(accounts, members)]} active={who} onSelect={onChange}
       label={m => m === null ? t('data.accounts.allCount', { count: accounts.length }) : <>
         {m && <OwnerAvatar member={m} members={members} />}
-        {t('data.accounts.ownerCount', { name: m || t('data.accounts.noOwner'), count: accounts.filter(a => a.acc.member === m).length })}
+        {t('data.accounts.ownerCount', { name: ownerName(m) || t('data.accounts.noOwner'), count: accounts.filter(a => a.acc.member === m).length })}
       </>} />
   )
 }
@@ -71,7 +72,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
       {a.acc.member ? <OwnerAvatar member={a.acc.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
       <span className="record-row__name">{a.acc.bank}</span>
       <span className="record-row__bal num">{a.balance === undefined ? '' : money(a.balance, a.acc.currency)}</span>
-      <span className="record-row__meta"><MetaList items={[a.acc.member, several && a.acc.currency, a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) })]} /></span>
+      <span className="record-row__meta"><MetaList items={[ownerName(a.acc.member), several && a.acc.currency, a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) })]} /></span>
       {a.change !== null && (
         <span className="record-row__chg num">
           {t('data.accounts.overMonth', { change: signed(a.change, v => money(v, a.acc.currency)) })}

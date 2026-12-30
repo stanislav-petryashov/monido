@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { classLabel, fmtDayNumeric } from '../../../lib/formatters'
 import { OwnerAvatar } from '../../../components/ui/OwnerAvatar'
@@ -26,7 +27,7 @@ export function PropertyHead({ name, member, members, currency, purchaseDate, en
       <div className="acc-head__text">
         <h2 className="acc-head__name">{name}</h2>
         <ul className="acc-head__tags" aria-label={t('modules.real_estate.tags')}>
-          {member && <li className="acc-tag"><OwnerAvatar member={member} members={members} />{member}</li>}
+          {member && <li className="acc-tag"><OwnerAvatar member={member} members={members} />{ownerName(member)}</li>}
           <li className="acc-tag"><i className="asset-swatch asset-tone--re" aria-hidden="true" />{classLabel('real_estate')}</li>
           {several && <li className="acc-tag">{currency}</li>}
           {purchaseDate && <li className="acc-tag">{t('modules.real_estate.bought', { date: fmtDayNumeric(purchaseDate) })}</li>}

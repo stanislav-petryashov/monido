@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { AdminReadNotice } from './ui/AdminReadNotice'
 import { focusInvalid } from './ui/focusInvalid'
 import { IconArrowLeft } from '@tabler/icons-react'
@@ -55,7 +56,7 @@ type BankAccount = AccountRef
 const WRITES = [tableQuery('assets').queryKey, tableQuery('monthly_cashflow').queryKey, tableQuery('account_transfers').queryKey, monthCloseQuery.queryKey, ['admin', 'availability']]
 
 const accKey = (a: BankAccount) => accountKey(a.bank, a.member)
-const accTitle = (a: BankAccount) => `${a.bank} (${a.member})`
+const accTitle = (a: BankAccount) => `${a.bank} (${ownerName(a.member)})`
 const isBalanceOf = (acc: BankAccount) => (r: Row) => String(r['name']) === acc.bank && String(r['member'] ?? '') === acc.member
 const isFlowOf = (acc: BankAccount) => (r: Row) => String(r['bank']) === acc.bank && String(r['member'] ?? '') === acc.member
 

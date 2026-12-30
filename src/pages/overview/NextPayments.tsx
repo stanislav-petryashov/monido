@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { accountKey } from '../../domain/accounts'
 import type { FinanceSnapshot } from '../../domain/types'
@@ -30,7 +31,7 @@ export function NextPayments({ snapshot, owner }: { snapshot: FinanceSnapshot; o
         <Avatar icon={rowIcon(type)} color="primary" size="md" />
         <div className="row-list__text">
           <strong>{href ? <Link to={href} className="link-quiet">{l.name}</Link> : l.name}</strong>
-          <span className="note"><MetaList items={[owner === null && l.member, monthPhrase(t, 'untilMonth', l.ends)]} /></span>
+          <span className="note"><MetaList items={[owner === null && ownerName(l.member), monthPhrase(t, 'untilMonth', l.ends)]} /></span>
         </div>
         {l.next && <span className="row-list__value">{money(l.next.payment, l.currency)}</span>}
       </li>

@@ -6,7 +6,7 @@ import { fmtCompactCurrency, fmtMonth, fmtMonthShort } from '../../../lib/format
 import { niceTicks } from '../../../lib/niceTicks'
 import { signed } from '../../../lib/pageHelpers'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../lib/privacy'
-import { COMPACT_LEFT, labelLane, MONTHLY_AXIS, RIGHT } from '../../overview/chartFrame'
+import { COMPACT_LEFT, labelLane, MONTHLY_AXIS, RIGHT } from '../../../components/charts/chartFrame'
 import type { AccountWindow } from './BalanceCard'
 import { useChartFrame } from '../../../components/charts/useChartFrame'
 

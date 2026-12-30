@@ -17,6 +17,7 @@
     "showAmounts": "Show amounts",
     "loading": "Loading…",
     "cancel": "Cancel",
+    "sharedOwner": "Joint",
     "noData": "No data",
     "currency": "Currency",
     "showIn": "Show in:",
@@ -809,8 +810,6 @@
       "netTwelve": "Left after expenses (12 months)",
       "netWorthIncomplete": "Some balances or exchange rates of this month are missing, so its net worth is not shown.",
       "changeLane": "per month",
-      "windowLabel_one": "{{count}} month to {{month}}",
-      "windowLabel_other": "{{count}} months to {{month}}",
       "payments": {
         "title": "Next payments"
       }
@@ -865,13 +864,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}.",
-      "findingGainOnly": "{{gainer}} added the most, {{gain}}; nothing fell.",
-      "findingLossOnly": "Nothing grew; {{loser}} lost the most, {{loss}}.",
-      "findingFlat": "No holding changed over the period.",
-      "findingFx": "{{gainer}} added the most, {{gain}}; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
-      "findingLossOnlyFx": "Nothing grew; {{loser}} lost the most, {{loss}}, on the exchange rate alone.",
-      "periodLabel": "Period",
       "period": {
         "month": "Month",
         "quarter": "3 months",
@@ -886,29 +878,7 @@
         "other": "Other"
       },
       "since": "changes since {{date}}",
-      "decreasedValue": "Decreased value",
-      "increasedValue": "Increased value",
-      "waterfallTitle": "What made up the change",
-      "waterfallLabel": "The change of the assets holding by holding, from {{start}} to {{end}}",
-      "fxShort": "rate",
-      "compositionTitle": "Composition",
-      "by": {
-        "type": "By type",
-        "member": "By owner",
-        "currency": "By currency"
-      },
-      "liquid": "The bank accounts hold <b>{{amount}}</b>.",
-      "historyTitle_one": "Assets over {{count}} month",
-      "historyTitle_other": "Assets over {{count}} months",
-      "historyTitleYears_one": "Assets over {{count}} year",
-      "historyTitleYears_other": "Assets over {{count}} years",
-      "historySince": "since {{month}} {{year}}",
-      "historyEvent": "{{month}}: {{change}}, the biggest month",
-      "historyMore": "Full history",
       "holdingsTitle": "Accounts and property",
-      "cols": {
-        "change": "Change {{period}}"
-      },
       "fxOnly": "the {{currency}} rate only",
       "noChange": "no change",
       "opened": "new in the period",
@@ -916,17 +886,22 @@
       "noRate": "no exchange rate",
       "startNoRate": "no rate at the start",
       "incomplete": "Some asset values are unavailable for this period.",
-      "incompleteHistory": "Some capital history is unavailable.",
       "comparisonUnavailable": "comparison unavailable",
-      "compositionHidden": "Accounts and property worth zero or less do not show on the bars: {{count}}. The totals count them, and they are in the list below.",
-      "liquidBroker": "Brokerage money takes days to withdraw.",
-      "liquidEstate": "Real estate takes months to sell.",
       "one": {
         "real_estate": "Real estate",
         "broker": "Brokerage account",
         "bank": "Bank account",
         "other": "Other"
-      }
+      },
+      "shareOf": "{{share}} of the assets",
+      "missing": "no balance for this month",
+      "flatYear": "There were no changes over the year, so the chart covers all time.",
+      "openAccount": "Open the account",
+      "openProperty": "Open the property",
+      "showFamily": "Show the whole family",
+      "showAll": "Show everything",
+      "chartLabel": "{{name}}: value by month, {{start}} to {{end}}",
+      "incompleteHistory": "Some capital history is unavailable."
     },
     "accounts": {
       "noRate": "without a rate: {{count}}"

@@ -10,6 +10,7 @@ import { advanceDraftRevision, draftRevision, requireDraftRevision, revisionReco
 import { insertStatement, logStatement, nextRowid, tableColumns, type Column } from './rows'
 import type { AccountIdentity, DraftRevisionRequest, MonthCloseState } from '../domain/api'
 import { accountKey, type AccountKey } from '../domain/accounts'
+import { ownerOptions } from '../domain/names'
 import { isoDate, MONTH_RE, monthEnd, monthOf, shiftMonth } from '../domain/dates'
 import {
   accountsFor, closingWrites, draftFromRows, draftTotals, flowHintsFor, hintsFor, incompleteMonths, loanPaymentsFor, monthCheck, openMonths, parseDraft, prevFinishedMonth,
@@ -64,7 +65,7 @@ export async function load(db: Database): Promise<Loaded> {
     flows, loans, earlyPayments, loanPayments,
     transfers: transfers.map(r => ({ rowid: Number(r.rowid), date: str(r.date), name: str(r.name), member: str(r.member), amount: Number(r.amount), currency: str(r.currency) })),
     cashflow: flows ? cashflow : [],
-    members: members.map(r => str(r.name)).sort(),
+    members: ownerOptions(members.map(r => str(r.name)).sort()),
     currencies: currencies.map(r => str(r.code)).sort(),
   }
 }

@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { Suspense, useMemo, useState } from 'react'
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
@@ -94,7 +95,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
       <SegmentedPills ariaLabel={t('data.accounts.ownerFilter')}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
         label={m => m === null ? t(key('family')) : <>
-          <OwnerAvatar member={m} members={snapshot.members} />{m}
+          <OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}
         </>} />
       {!first && <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
         items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />}

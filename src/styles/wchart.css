@@ -19,6 +19,9 @@
 .wchart__tagText { fill: var(--tooltip-text); font-size: 12px; font-weight: 500; font-family: var(--font); }
 .wchart--compact .wchart__x, .wchart--compact .wchart__tagText { font-size: 12px; }
 /* Phone: the compact frame (WindowChart's compact prop) has no room for the gridline labels; the tag stays */
+/* PeriodLine: the chosen period is the one thing to see on the line */
+.period-line .wchart__past { stroke: var(--text-3); stroke-width: 1.5; }
+.period-line .wchart__now { stroke-width: 3; }
 @media (max-width: 640px) {
   .wchart__tickLabel { display: none; }
 }

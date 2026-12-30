@@ -36,6 +36,11 @@ export const REGISTRY_FILES = ['design/sections/ui.tsx', 'design/sections/css.ts
 /** Exports and classes the catalog does not draw, each with the reason */
 export const NOT_SHOWN: Record<string, string> = {
   SUCCESS_MS: 'a constant: how long a success toast stays',
+  COMPACT_LEFT: 'the frame of the plain SVG charts',
+  RIGHT: 'the frame of the plain SVG charts',
+  MONTHLY_AXIS: 'the frame of the plain SVG charts',
+  labelLane: 'a helper: the lane of a chart\'s scale labels',
+  distinctTickLabels: 'a helper: the scale labels of a chart',
   memberTint: 'a helper: the tint of a member, seen in OwnerAvatar',
   toneStyle: 'a helper: the inline style of a semantic tone, seen in Avatar',
   toneTextStyle: 'a helper: the text colour of a semantic tone, seen in Chip',

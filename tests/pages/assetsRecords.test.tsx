@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { Assets } from '../../src/pages/Assets'
 import type { ClientModule } from '../../src/modules/client'
 import { makeSnapshot } from '../helpers/snapshot'
@@ -18,13 +18,17 @@ vi.mock('../../src/modules/client', async importOriginal => {
 vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
 vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
+const rowOf = (name: string) => screen.getByText(name, { selector: 'li .record-row__name' }).closest('button')!
+
 beforeEach(() => { stubSnapshotFetch() })
 
 describe('Assets record links through ClientModule.assetRecords', () => {
   it('links the rows of a module to the path it declares; accounts keep the core link', () => {
     renderPage(<Assets />, makeSnapshot())
-    expect(screen.getByRole('link', { name: 'City apartment' })).toHaveAttribute('href', `${FAKE_PATH}#City%20apartment`)
-    expect(screen.getByRole('link', { name: 'Lumiora Bank' })).toHaveAttribute('href', '/accounts#%5B%22Lumiora%20Bank%22%2C%22Ryan%22%5D')
+    fireEvent.click(rowOf('City apartment'))
+    expect(screen.getByRole('link', { name: 'Open the property' })).toHaveAttribute('href', `${FAKE_PATH}#City%20apartment`)
+    fireEvent.click(rowOf('Lumiora Bank'))
+    expect(screen.getByRole('link', { name: 'Open the account' })).toHaveAttribute('href', '/accounts#%5B%22Lumiora%20Bank%22%2C%22Ryan%22%5D')
   })
 })
 
@@ -37,14 +41,14 @@ it('keeps a missing balance discoverable without showing it as a loss or closure
     accountLifecycle: [{ name: account.name, member: account.member, firstObservedMonth: '2031-08', lastObservedMonth: '2031-08', closedMonth: null }],
     capitalCoverage: [{ month: '2031-08', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }, { month: '2031-09', assetsKnown: false, liquidKnown: false, capitalKnown: false, missingAccounts: [{ name: account.name, member: account.member, class: account.class, currency: account.currency, lastObservedMonth: '2031-08' }] }],
   }))
-  const row = screen.getByRole('link', { name: 'account97' }).closest('li')!
+  const row = rowOf('account97')
   expect(row).not.toHaveTextContent(/1,000,000,096|closed|−|0%/i)
   expect(row).toHaveTextContent('—')
 })
 
 it('keeps an account observed only inside the window in every available period', async () => {
   const { buildSnapshot } = await import('../../src/domain/snapshot')
-  const { fireEvent, within } = await import('@testing-library/react')
+  const { within } = await import('@testing-library/react')
   const bank = (month: string, name: string, value: number) => ({ date: `2031-${month}-28`, class: 'bank' as const, name, value, currency: 'USD', member: 'Robin' })
   const snapshot = buildSnapshot({ rows: {
     assets: [...['06', '07', '08', '09', '10'].map(m => bank(m, 'B', 100)), bank('08', 'A', 1000000096)],
@@ -57,7 +61,7 @@ it('keeps an account observed only inside the window in every available period',
   const periods = screen.getByRole('group', { name: 'Period of the changes' })
   for (const name of ['Month', '3 months', 'All time']) {
     fireEvent.click(within(periods).getByRole('button', { name }))
-    const row = screen.getByRole('link', { name: 'A' }).closest('li')!
+    const row = rowOf('A')
     expect(row).toHaveTextContent('—')
     expect(row).not.toHaveTextContent(/1,000,000,096|closed|0%/i)
     expect(container.querySelector('.assets-top')!).not.toHaveTextContent('1,000,000,096')
@@ -66,7 +70,7 @@ it('keeps an account observed only inside the window in every available period',
 
 it('shows a known holding after a missing start closes', async () => {
   const { buildSnapshot } = await import('../../src/domain/snapshot')
-  const { fireEvent, within } = await import('@testing-library/react')
+  const { within } = await import('@testing-library/react')
   const bank = (month: string, name: string, value: number) => ({ date: `2031-${month}-28`, class: 'bank' as const, name, value, currency: 'USD', member: 'Robin' })
   const snapshot = buildSnapshot({ rows: {
     assets: [bank('05', 'A', 500), bank('06', 'B', 100), bank('07', 'A', 0), bank('07', 'B', 100), bank('08', 'B', 100), bank('09', 'B', 120)],
@@ -78,7 +82,7 @@ it('shows a known holding after a missing start closes', async () => {
   }, rateAt: () => ({}), baseCurrency: 'USD', familyCurrency: 'USD', today: new Date('2031-10-01T00:00:00Z') })
   renderPage(<Assets />, snapshot)
   fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: '3 months' }))
-  const row = screen.getByRole('link', { name: 'B' }).closest('li')!
-  expect(row.querySelector('.holdings__val')).toHaveTextContent('$120')
-  expect(row.querySelector('.holdings__chg')).toHaveTextContent('+$20')
+  const row = rowOf('B')
+  expect(row.querySelector('.record-row__bal')).toHaveTextContent('$120')
+  expect(row.querySelector('.record-row__chg')).toHaveTextContent('+$20')
 })

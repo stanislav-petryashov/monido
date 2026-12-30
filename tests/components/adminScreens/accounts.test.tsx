@@ -159,7 +159,7 @@ describe('Accounts screen', () => {
       assets: [{ rowid: 1, date: '2031-05-31', class: 'broker', name: 'Broker', value: 28000, currency: 'RUB', member: 'Shared' }],
     })
     renderPage(<DataPage screen={AccountsView} />)
-    await waitFor(() => expect(document.querySelector('.record-row__meta')?.textContent).toBe('Shared RUB'))
+    await waitFor(() => expect(document.querySelector('.record-row__meta')?.textContent).toBe('Joint RUB'))
     expect(screen.getByText('Brokerage accounts')).toBeInTheDocument()
   })
 

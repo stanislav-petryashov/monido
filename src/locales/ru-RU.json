@@ -17,6 +17,7 @@
     "showAmounts": "Показать суммы",
     "loading": "Загрузка…",
     "cancel": "Отмена",
+    "sharedOwner": "Общее",
     "noData": "Нет данных",
     "currency": "Валюта",
     "showIn": "Показать в:",
@@ -833,10 +834,6 @@
       "netTwelve": "Осталось после расходов (12 месяцев)",
       "netWorthIncomplete": "За этот месяц не хватает остатков или курсов валют, поэтому капитал не показан.",
       "changeLane": "за месяц",
-      "windowLabel_one": "{{count}} месяц до {{month}}",
-      "windowLabel_few": "{{count}} месяца до {{month}}",
-      "windowLabel_many": "{{count}} месяцев до {{month}}",
-      "windowLabel_other": "{{count}} месяца до {{month}}",
       "payments": {
         "title": "Ближайшие платежи"
       }
@@ -897,13 +894,6 @@
       }
     },
     "assets": {
-      "finding": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; сильнее всего упал «{{loser}}»: {{loss}}.",
-      "findingGainOnly": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; ничего не упало.",
-      "findingLossOnly": "Ничего не выросло; сильнее всего упал актив «{{loser}}»: {{loss}}.",
-      "findingFlat": "За период ни один актив не изменился.",
-      "findingFx": "Сильнее всего вырос актив «{{gainer}}»: {{gain}}; сильнее всего упал «{{loser}}»: {{loss}}, только из-за курса.",
-      "findingLossOnlyFx": "Ничего не выросло; сильнее всего упал актив «{{loser}}»: {{loss}}, только из-за курса.",
-      "periodLabel": "Период",
       "period": {
         "month": "Месяц",
         "quarter": "3 месяца",
@@ -918,33 +908,7 @@
         "other": "Другое"
       },
       "since": "изменения с {{date}}",
-      "decreasedValue": "Уменьшили стоимость",
-      "increasedValue": "Увеличили стоимость",
-      "waterfallTitle": "Из чего сложилось изменение",
-      "waterfallLabel": "Изменение активов по каждому счёту и имуществу, с {{start}} до {{end}}",
-      "fxShort": "курс",
-      "compositionTitle": "Состав",
-      "by": {
-        "type": "По типу",
-        "member": "По владельцу",
-        "currency": "По валюте"
-      },
-      "liquid": "На банковских счетах <b>{{amount}}</b>.",
-      "historyTitle_one": "Активы за {{count}} месяц",
-      "historyTitle_few": "Активы за {{count}} месяца",
-      "historyTitle_many": "Активы за {{count}} месяцев",
-      "historyTitle_other": "Активы за {{count}} месяца",
-      "historyTitleYears_one": "Активы за {{count}} год",
-      "historyTitleYears_few": "Активы за {{count}} года",
-      "historyTitleYears_many": "Активы за {{count}} лет",
-      "historyTitleYears_other": "Активы за {{count}} года",
-      "historySince": "с {{month}} {{year}}",
-      "historyEvent": "{{month}}: {{change}}, самый большой месяц",
-      "historyMore": "Вся история",
       "holdingsTitle": "Счета и имущество",
-      "cols": {
-        "change": "Изменение {{period}}"
-      },
       "fxOnly": "только курс {{currency}}",
       "noChange": "без изменений",
       "opened": "появился за период",
@@ -952,17 +916,22 @@
       "noRate": "нет курса",
       "startNoRate": "нет курса на начало",
       "incomplete": "Некоторые значения активов за этот период недоступны.",
-      "incompleteHistory": "Некоторые данные истории капитала недоступны.",
       "comparisonUnavailable": "сравнение недоступно",
-      "compositionHidden": "Счета и имущество с нулём или минусом на полосках не видны: {{count}}. В суммах они учтены, а найти их можно в списке ниже.",
-      "liquidBroker": "Деньги с брокерских счетов выводят несколько дней.",
-      "liquidEstate": "Недвижимость продают месяцами.",
       "one": {
         "real_estate": "Недвижимость",
         "broker": "Брокерский счёт",
         "bank": "Банковский счёт",
         "other": "Другое"
-      }
+      },
+      "shareOf": "{{share}} активов",
+      "missing": "нет остатка за этот месяц",
+      "flatYear": "За год изменений не было, поэтому график за всё время.",
+      "openAccount": "Открыть счёт",
+      "openProperty": "Открыть объект",
+      "showFamily": "Показать всю семью",
+      "showAll": "Показать всё",
+      "chartLabel": "{{name}}: стоимость по месяцам, {{start}} – {{end}}",
+      "incompleteHistory": "Некоторые данные истории капитала недоступны."
     },
     "accounts": {
       "noRate": "без курса: {{count}}"

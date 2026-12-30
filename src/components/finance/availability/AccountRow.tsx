@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue } from '../../../domain/types'
@@ -56,7 +57,7 @@ export function AccountRow({ account, assessment, status, askAgain, month, membe
     {account.member ? <OwnerAvatar member={account.member} members={members} /> : <span className="lane__avatar" aria-hidden="true" />}
     <div className="avail-row__who">
       <div className="avail-row__name">{account.name}</div>
-      <div className="avail-row__meta"><MetaList items={[account.member, account.class !== 'bank' && classLabel(account.class), several && account.currency]} /></div>
+      <div className="avail-row__meta"><MetaList items={[ownerName(account.member), account.class !== 'bank' && classLabel(account.class), several && account.currency]} /></div>
     </div>
     <div className="avail-row__caption">{Array.isArray(caption) ? caption.length > 0 && <MetaList items={caption} /> : caption}</div>
     <div className="avail-row__bal">

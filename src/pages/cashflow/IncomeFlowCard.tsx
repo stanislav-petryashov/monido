@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { periodFlows } from '../../domain/cashflowPeriod'
@@ -47,7 +48,7 @@ export function IncomeFlowCard({ rows, extras, months, members, periodName, fmt,
       <div className="card-hd--row cf-card__head">
         <h2 className="card-hd" id={titleId}>{t(`${P}.title`)}</h2>
         {people.length > 1 && <SegmentedPills ariaLabel={t(`${P}.who`)} items={[null, ...people]} active={person} onSelect={setChosen}
-          label={m => m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={members} />{m}</>} />}
+          label={m => m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={members} />{ownerName(m)}</>} />}
       </div>
       {body}
     </section>

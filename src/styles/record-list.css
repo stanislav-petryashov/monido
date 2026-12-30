@@ -1,4 +1,6 @@
-/* Shared entity row. Variants describe layout; domain values stay with callers. */
+/* A pressable item of a list, then the shared entity row. Variants describe layout; domain values stay with callers. */
+.side-list__item { display: block; width: 100%; text-align: left; padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); }
+.side-list__item:hover { background: var(--hover); }
 .side-list__item.record-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--sp-15); row-gap: var(--sp-05); padding: var(--sp-15); border-radius: var(--r-tile); }
 .side-list__item.record-row[aria-current="true"] { background: var(--primary-16); }
 .record-row > .lane__avatar { grid-column: 1; grid-row: 1 / span 2; align-self: start; width: 28px; height: 28px; }
@@ -8,6 +10,12 @@
 /* no avatar in the list: the name starts at the edge */
 .side-list__item.record-row--plain { grid-template-columns: minmax(0, 1fr) auto; }
 .record-row--plain > :is(.record-row__meta, .record-row__chg, .re-row__eq) { grid-column: 1 / -1; }
+/* the row that names a group and sums it */
+.record-row--head .record-row__name { font-size: var(--fs-lg); font-weight: 600; }
+/* the change stands under the amount, the facts under the name */
+.record-row--change > .record-row__meta { grid-column: 2; }
+.record-row--plain.record-row--change > .record-row__meta { grid-column: 1; }
+.record-row--change > .record-row__chg { grid-column: -2 / -1; text-align: right; white-space: nowrap; }
 @container workspace (width < 20rem) {
   .side-list__item.record-row { grid-template-columns: 40px minmax(0, 1fr); }
   .record-row__name { grid-column: 2; grid-row: 1; }

@@ -16,6 +16,7 @@ import { ZoneBar } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
 import { WaterfallSvg } from '../../src/components/charts/WaterfallSvg'
+import { PeriodLine } from '../../src/components/charts/PeriodLine'
 import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
 import ClosedMonthResult from '../../src/components/finance/ClosedMonthResult'
@@ -81,6 +82,9 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'WindowChart', use: 'The chart of a selected history window and its monthly changes, on Overview, Assets and account records.', kind: 'component', from: 'src/pages/overview/WindowChart.tsx', owner: 'src/styles/wchart.css', variants: [
     { label: 'assets', render: () => <HistorySample window={monthWindow(snapshot.history, lastMonth, 13)} /> },
+  ] },
+  { name: 'PeriodLine', use: 'One value by month as a quiet line on a labelled scale, the chosen period in blue: on Assets.', kind: 'component', from: charts('PeriodLine.tsx'), owner: 'src/styles/wchart.css', variants: [
+    { label: 'the last month', render: () => <PeriodLine points={snapshot.history.slice(-13).map(p => ({ month: p.date.slice(0, 7), value: p.assets }))} from={snapshot.history.at(-2)!.date.slice(0, 7)} fmtCompact={v => `${Math.round(v / 1000)}K`} label="Assets by month" /> },
   ] },
   { name: 'AppNavigation', use: 'The application menu at desktop, tablet and phone widths: sidebar, drawer and bottom bar.', kind: 'pattern', from: 'src/components/layout/AppShell.tsx', owner: 'src/styles/shell.css', variants: [
     { label: 'responsive navigation', render: () => <NavigationSample /> },

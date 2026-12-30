@@ -1,6 +1,7 @@
 // "Breakdown by month" on the Categories screen: every account's income and expenses of a month with what of each total
 // the categories split, the AllocationEditor opened in place under its row, the loan payments (split by themselves), the
 // accounts without movement in one line, and the free sources ("Other sources") that are not accounts.
+import { ownerName } from '../../lib/ownerName'
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { Fragment, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
@@ -45,7 +46,7 @@ const allSplit = (a: Account) => a.items.length > 0 && [INCOME, EXPENSE].every(d
   return !over.length && rest !== null && Math.round(rest) === 0
 })
 
-const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} (${a.member})` : a.bank)
+const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} (${ownerName(a.member)})` : a.bank)
 
 export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEdit: boolean }) {
   const { t } = useTranslation()
@@ -149,7 +150,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                         <span className="breakdown-account">
                           {a.member ? <OwnerAvatar member={a.member} members={[...(snapshot?.members ?? [])]} /> : <span className="lane__avatar" aria-hidden="true" />}
                           <span><strong className="record-identity__name">{a.bank}</strong>{' '}
-                          <span className="record-identity__meta"><MetaList items={[a.member, several && a.currency]} /></span>
+                          <span className="record-identity__meta"><MetaList items={[ownerName(a.member), several && a.currency]} /></span>
                           {a.orphaned && <span className="close-table__meta">{t(`${P}.orphaned`)}</span>}</span>
                         </span>
                       </td>

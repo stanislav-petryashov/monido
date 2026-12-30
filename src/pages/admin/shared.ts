@@ -1,3 +1,4 @@
+import { ownerOptions } from '../../domain/names'
 import { useState } from 'react'
 import { apiSend } from '../../lib/api'
 import { useAdminRows } from './useAdminRows'
@@ -23,7 +24,7 @@ export function useReferenceLists() {
   if (!settled && !currencies.query.isPending && !members.query.isPending) setSettled(true)
   return {
     currencies: currencies.rows.map(r => r.code).sort(),
-    members: members.rows.map(r => r.name).sort(),
+    members: ownerOptions(members.rows.map(r => r.name).sort()),
     queries: [currencies.query, members.query],
     ready: currencies.query.data !== undefined && members.query.data !== undefined,
     settled,

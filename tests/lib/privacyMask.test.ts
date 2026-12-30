@@ -25,7 +25,7 @@ const ALLOWED = [
   'src/pages/admin/accounts/MonthTable.tsx',
   'src/pages/admin/journal.ts',
   'src/pages/admin/loans/view/EarlyPaymentEditor.tsx',
-  'src/pages/assets/HoldingsList.tsx',
+  'src/pages/assets/OwnerPanel.tsx',
   'src/pages/goals/AccumulationChart.tsx',
   'src/pages/goals/SharesCard.tsx',
   'src/pages/settings/HistoryImport.tsx',

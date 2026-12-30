@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
@@ -270,7 +271,7 @@ export function MonthCloseView() {
   const repeated = (name: string) => rows.filter(r => r.name === name).length > 1
   const label = (r: DraftRow) => rowLabel(r, rows)
   const filledOf = (r: DraftRow) => rowFilled(r, columns)
-  const named = (name: string, member: string) => (repeated(name) && member ? `${name} (${member})` : name)
+  const named = (name: string, member: string) => (repeated(name) && member ? `${name} (${ownerName(member)})` : name)
   // What blocks closing: unreadable fields (only the screen knows them) and the completeness rules
   const notFilled = rows.filter(r => !filledOf(r)).length
   /** The fields a row still lacks */
@@ -707,7 +708,7 @@ export function MonthCloseView() {
             <div className="close-suggest">
               <span>{t('data.close.suggested')}</span>
               {state.suggested.filter(a => !rows.some(r => accountKey(r.name, r.member) === accountKey(a.name, a.member))).map(a => {
-                const title = a.member ? `${a.name} (${a.member})` : a.name
+                const title = a.member ? `${a.name} (${ownerName(a.member)})` : a.name
                 return (
                   <button key={accountKey(a.name, a.member)} type="button" className="btn btn--ghost" aria-label={t('data.close.addSuggested', { name: title })}
                     onClick={() => m.add({ ...a, balance: null, active: null, passive: null, expense: null, closing: false, added: true })}>
@@ -738,7 +739,7 @@ export function MonthCloseView() {
                     const record = loanRecords?.find(x => x.name === l.name)
                     return <li key={l.name} className="row-list__row">
                       <Avatar icon={rowIcon(record?.type ?? '')} color="debt" size="md" />
-                      <div className="row-list__text"><strong>{l.name}</strong>{record?.member && <span className="note">{record.member}</span>}</div>
+                      <div className="row-list__text"><strong>{l.name}</strong>{record?.member && <span className="note">{ownerName(record.member)}</span>}</div>
                       <div className="close-loans__amount">
                         {canEdit ? (
                           <Amount

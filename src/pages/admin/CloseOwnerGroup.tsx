@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
@@ -14,7 +15,7 @@ interface CloseOwnerGroupProps {
 export function CloseOwnerGroup({ member, members, flows, children }: CloseOwnerGroupProps) {
   const { t } = useTranslation()
   const headingId = useId()
-  const name = member || t('pages.netWorth.noMember')
+  const name = ownerName(member) || t('pages.netWorth.noMember')
   return (
     <section className="close-owner" aria-labelledby={headingId}>
       <div className="close-owner__head">

@@ -8,6 +8,7 @@ import { advanceDraftRevision } from './draftRevision'
 import { CHANGE_LOG_INSERT, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
 import { planHistoryImport, type HistoryAccount, type HistoryInput, type HistoryPlan } from '../domain/historyImport'
 import { monthOf } from '../domain/dates'
+import { ownerOptions } from '../domain/names'
 import { buildMonthLines } from '../modules/monthLines'
 import { removalStatements } from './monthClose'
 import { linksStatement } from './statementLinks'
@@ -55,7 +56,7 @@ async function planFor(db: Database, body: unknown, now: Date): Promise<HistoryP
     closedMonths: closed.map(c => c.month),
     accounts: assets.map(a => ({ name: a.name, member: a.member ?? '', class: a.class, currency: a.currency })),
     currencies: currencies.map(r => String(r.code)),
-    members: members.map(r => String(r.name)),
+    members: ownerOptions(members.map(r => String(r.name))),
     categories: categories.map(categoryRow),
     loans: loans.map(l => ({ name: l.name, currency: l.currency })),
     today: now,

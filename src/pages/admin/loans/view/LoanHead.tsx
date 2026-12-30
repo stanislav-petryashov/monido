@@ -1,3 +1,4 @@
+import { ownerName } from '../../../../lib/ownerName'
 import type { ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import type { LoanRow } from '../../../../domain/loans'
@@ -38,7 +39,7 @@ export function LoanHead({ loan, members, collateral, early, menu, children }: L
         <div className="acc-head__text">
           <h2 className="acc-head__name">{loan.name}</h2>
           <ul className="acc-head__tags" aria-label={t('data.loans.head.tags')}>
-            <li className="acc-tag"><OwnerAvatar member={loan.member} members={members} />{loan.member}</li>
+            <li className="acc-tag"><OwnerAvatar member={loan.member} members={members} />{ownerName(loan.member)}</li>
             <li className="acc-tag">{type ? t(type) : String(loan.type ?? '—')}</li>
             {several && <li className="acc-tag">{loan.currency}</li>}
             <li className="acc-tag">{t('data.loans.head.rate', { rate: fmtPct(Number(loan.rate), { digits: 2 }) })}</li>

@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { withCurrent } from '../shared'
 import { Field } from './Field'
@@ -11,7 +12,7 @@ export function OwnerField({ value, members, submitted, onChange }: { value: str
   const missing = submitted && !value
   return (
     <Field label={t('data.field.owner')} group={isOptionGroup(options.length)} error={missing ? t(members.length ? 'data.accounts.memberRequired' : 'data.accounts.memberMissing') : undefined}>
-      <OptionPicker aria-invalid={missing || undefined} options={options.map(m => ({ value: m, label: m }))} value={value} onChange={onChange} />
+      <OptionPicker aria-invalid={missing || undefined} options={options.map(m => ({ value: m, label: ownerName(m) }))} value={value} onChange={onChange} />
     </Field>
   )
 }

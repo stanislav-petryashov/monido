@@ -9,18 +9,33 @@
 .asset-tone--bk-3 { --tone: var(--asset-bk-3); }
 .asset-tone--ot { --tone: var(--asset-ot); }
 
-/* The page's one period, then the headline beside what made up the change (one column under 1100px) */
+/* The page's one period, then the figure beside its chart, then a panel per owner */
 .assets-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15); margin-bottom: var(--sp-2); }
 /* the date the period starts sits in the row, not under it */
 .assets-period > .note { margin: 0; }
-.assets-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-2); }
-.assets-top__finding { margin-top: var(--sp-2); font-size: var(--fs-sm); line-height: 1.55; }
-@media (max-width: 1100px) { .assets-top { grid-template-columns: minmax(0, 1fr); } }
+/* two filled pills of text would not fit a narrow phone: the switch scrolls in its row */
+.assets-period .pills__item { flex: none; }
+.assets-top--chart { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); align-items: start; }
+.assets-top .panel-title { margin-bottom: var(--sp-05); }
+.assets-top__change { margin-top: var(--sp-05); color: var(--text-2); font-size: var(--fs-md); }
+.assets-top__more { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); margin-top: var(--sp-15); font-size: var(--fs-md); }
+.assets-kinds { margin-top: var(--sp-15); }
+.assets-kinds > div { display: flex; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) 0; }
+.assets-kinds > div + div { border-top: 1px solid var(--rule); }
+.assets-kinds dt { color: var(--text-2); }
+.owner-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: var(--sp-2); margin: var(--sp-2) 0; }
+.owner-panel { padding-block: var(--sp-15); }
+.owner-panel__head > .lane__avatar--pair { width: 44px; }
+.owner-panel__head > .lane__avatar--pair > .lane__avatar { width: 24px; height: 24px; top: 2px; }
+.owner-panel li + li, .owner-panel__head + ul { border-top: 1px solid var(--rule); }
+/* a row's pressed tint reaches past its text, which stays on the card's edge */
+.owner-panel .record-row { width: calc(100% + 2 * var(--sp-15)); margin-inline: calc(-1 * var(--sp-15)); }
+@media (max-width: 900px) { .assets-top--chart { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse) { .assets-top__more > * { display: inline-flex; align-items: center; min-height: 44px; } }
 
 /* The colour dot of a type or a currency beside its name */
 .asset-swatch { background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: var(--sp-1); border-radius: var(--r-control); vertical-align: -1px; }
 
-.assets-meta { color: var(--text-3); font-size: var(--fs-sm); }
 .wf { display: block; width: 100%; height: auto; }
 .wf__bar { fill: var(--tone); }
 .wf__bar--neutral { fill: var(--bar); }
@@ -31,78 +46,6 @@
 .wf__v { fill: var(--text-1); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
 .wf__v--zero { fill: var(--text-3); }
 
-/* The composition: a row per group — name, amount and share, the share as a long bar, the change and the count */
-/* the switch wraps under the title, and scrolls in its row rather than clip on a narrow phone; the period pills likewise */
-.comp__head { flex-wrap: wrap; }
-.comp__head .pills__item, .assets-period .pills__item { flex: none; }
-.comp { display: grid; gap: var(--sp-15); margin-top: var(--sp-15); }
-.comp__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-15); align-items: baseline; }
-.comp__name { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; font-size: var(--fs-sm); }
-.comp__val { font-size: var(--fs-sm); text-align: right; white-space: nowrap; }
-.comp__share { margin-left: var(--sp-1); color: var(--text-3); }
-.comp__bar { grid-column: 1 / -1; height: 10px; overflow: hidden; }
-.comp__fill { display: block; height: 100%; border-radius: var(--r-pill); background: var(--tone, var(--text-2)); }
-.comp__meta { grid-column: 1 / -1; color: var(--text-3); font-size: var(--fs-meta); }
-.comp__liquid { margin-top: var(--sp-3); padding-top: var(--sp-15); border-top: 1px solid var(--rule); color: var(--text-2); font-size: var(--fs-sm); }
-.comp__liquid b { color: var(--text-1); font-weight: 400; }
-
-/* The history around the period: the chart is WindowChart's (wchart.css), the link opens the History at the end */
-/* the Overview caps the chart's height in its column; here it spans the card */
-.assets-history .wchart { max-height: none; }
-.assets-more { display: inline-block; margin-top: var(--sp-15); font-size: var(--fs-sm); }
-
-/* The holdings, by type: three columns — who, value and share, change — two without a period */
-.holdings__row { display: grid; grid-template-columns: minmax(0, 1fr) 140px 150px; gap: var(--sp-2); }
-.holdings--still { grid-template-columns: minmax(0, 1fr) 140px; }
-.holdings__cols { margin-top: var(--sp-1); text-align: right; color: var(--text-3); font-size: var(--fs-meta); }
-.holdings__row { align-items: center; padding: var(--sp-15) 0; border-bottom: 1px solid var(--rule); }
 .holdings__noOwner { visibility: hidden; }
-/* no owner: the type's colour in the avatar's place */
-.holdings__mark { display: grid; flex: none; place-items: center; width: 28px; }
-.holdings__mark .asset-swatch { margin: 0; }
-.holdings__row:last-child { border-bottom: 0; }
-.holdings__who { display: flex; align-items: center; gap: var(--sp-15); min-width: 0; }
-.holdings__name { color: var(--text-1); font-weight: 500; }
-a.holdings__name:hover { color: var(--primary-text); }
-.holdings__meta { margin-top: var(--sp-05); color: var(--text-3); font-size: var(--fs-meta); }
-.holdings__val, .holdings__chg { text-align: right; }
-.holdings__val small, .holdings__chg small { display: block; color: var(--text-3); font-size: var(--fs-meta); }
-@media (max-width: 640px) {
-  .holdings__cols { display: none; }
-}
 
-@media (pointer: coarse) { a.holdings__name { display: inline-flex; align-items: center; min-height: 44px; } }
-@container workspace (width < 20rem) {
-  .card-hd--row:has(.assets-meta) { flex-wrap: wrap; }
-  .assets-meta { max-width: 100%; }
-}
-
-.shell__content--assets .card-hd--row { align-items: center; flex-wrap: wrap; row-gap: var(--sp-1); }
-.shell__content--assets .card-hd--row > .card-hd { margin-bottom: 0; }
-.comp__name .asset-swatch { margin-right: 0; }
-.assets-history .wchart__spanLabel { fill: var(--text-2); font-weight: 400; }
-.contributions { margin-top: var(--sp-3); }
-.contributions__group + .contributions__group { margin-top: var(--sp-3); }
-.contributions__heading { font-size: var(--fs-sm); font-weight: 600; color: var(--text-1); margin: 0 0 var(--sp-15); }
-.contributions__group ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(96px, max-content); column-gap: var(--sp-2); }
-.contributions__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--sp-2); row-gap: var(--sp-05); padding-bottom: var(--sp-2); }
-.contributions__row:last-child { padding-bottom: 0; }
-.contributions__name { grid-column: 1 / -1; overflow-wrap: anywhere; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-1); }
-.contributions__amount { text-align: right; font-size: var(--fs-sm); white-space: nowrap; color: var(--text-1); }
-.contributions__note { font-size: var(--fs-meta); color: var(--text-2); }
-.contributions__track { height: 6px; position: relative; background: var(--bar); border-radius: var(--r-mark); }
-.contributions__track i { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-mark); background: var(--tone, var(--text-2)); }
-.contributions__totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--rule); }
-.contributions__total { display: flex; flex-direction: column; gap: var(--sp-05); font-size: var(--fs-meta); color: var(--text-2); }
-.contributions__total .num { font-size: var(--fs-lg); color: var(--text-1); white-space: nowrap; }
-.contributions__total--current { text-align: right; }
-@media (max-width: 640px) {
-  .assets-period { gap: var(--sp-1); }
-  .holdings__row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-1); padding-block: var(--sp-2); }
-  .holdings__who { grid-column: 1 / -1; align-items: flex-start; }
-  .holdings__who > div { min-width: 0; }
-  .holdings__name { overflow-wrap: anywhere; }
-  .holdings__val { grid-column: 1; text-align: left; padding-left: calc(var(--sp-4) + var(--sp-1)); }
-  .holdings__chg { grid-column: 2; grid-row: 2; }
-}
-@media (pointer: coarse) { .assets-more { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 640px) { .assets-period { gap: var(--sp-1); } }

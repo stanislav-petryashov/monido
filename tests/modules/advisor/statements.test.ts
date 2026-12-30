@@ -393,7 +393,7 @@ describe('preview_statement refusals', () => {
   it('unknown_member and unknown_currency for an added account carry the lists', async () => {
     const t = await setup()
     const added = { name: 'New Bank', class: 'bank', added: true }
-    await t.refusedPreview({}, 400, 'unknown_member', { members: ['Annika', 'Ryan'] }, { ...added, member: 'Stranger', currency: 'USD' })
+    await t.refusedPreview({}, 400, 'unknown_member', { members: ['Annika', 'Ryan', 'Shared'] }, { ...added, member: 'Stranger', currency: 'USD' })
     await t.refusedPreview({}, 400, 'unknown_currency', { currencies: ['EUR', 'USD'] }, { ...added, member: 'Ryan', currency: 'XXX' })
     // a line is in the account's currency: one account, one currency
     await t.refusedPreview({ categories: [{ categoryId: t.food, amount: 1, currency: 'XXX' }] }, 409, 'advisor.currency_mismatch', { expected: 'USD', got: 'XXX' })

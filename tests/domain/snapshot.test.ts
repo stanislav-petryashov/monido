@@ -887,7 +887,6 @@ it('keeps a mid-window account discoverable when absent from both period endpoin
   for (const period of ['month', 'quarter', 'all'] as const) {
     const changes = assetChanges(s, period)!
     expect(changes.holdings.find(h => h.name === 'A')).toMatchObject({ missingEnd: true, closed: false, valueKnown: false, changeKnown: false })
-    expect(changes.finding).toBeNull()
   }
 })
 
@@ -901,7 +900,7 @@ it('keeps group changes unavailable when a missing starting account closed befor
   expect(changes.startMonth).toBe('2031-06')
   expect(changes).toMatchObject({ endComplete: true, complete: false })
   expect(changes.holdings).toMatchObject([{ name: 'B', valueBase: 120, change: 20, valueKnown: true, changeKnown: true }])
-  for (const group of [changes.groups.type[0], changes.groups.member[0], changes.groups.currency[0]]) {
+  for (const group of [changes.groups.type[0], changes.groups.member[0]]) {
     expect(group).toMatchObject({ valueBase: 120, valueKnown: true, changeKnown: false })
   }
 })

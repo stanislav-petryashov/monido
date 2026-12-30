@@ -341,7 +341,7 @@ export interface FinanceSnapshot {
   balanceHistory: {
     month: string
     accounts: Pick<AccountValue, 'name' | 'member' | 'valueBase'>[]
-    realEstate: Pick<RealEstateValue, 'member' | 'valueBase'>[]
+    realEstate: Pick<RealEstateValue, 'name' | 'member' | 'valueBase'>[]
     loans: Pick<LoanBalance, 'name' | 'member' | 'balanceBase'>[]
   }[]
   /** Closed observations and canonical closures through the capital endpoint. */

@@ -17,6 +17,7 @@
     "showAmounts": "显示金额",
     "loading": "正在加载…",
     "cancel": "取消",
+    "sharedOwner": "共有",
     "noData": "无数据",
     "currency": "货币",
     "showIn": "显示货币：",
@@ -797,7 +798,6 @@
       "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
       "changeLane": "每月",
-      "windowLabel_other": "截至{{month}}的{{count}}个月",
       "payments": {
         "title": "近期还款"
       }
@@ -849,13 +849,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}。",
-      "findingGainOnly": "{{gainer}}增加最多，{{gain}}；没有下降的。",
-      "findingLossOnly": "没有增长的；{{loser}}减少最多，{{loss}}。",
-      "findingFlat": "本期间没有资产项发生变化。",
-      "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
-      "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
-      "periodLabel": "期间",
       "period": {
         "month": "月",
         "quarter": "3 个月",
@@ -870,27 +863,7 @@
         "other": "其他"
       },
       "since": "自{{date}}以来的变化",
-      "decreasedValue": "价值减少",
-      "increasedValue": "价值增加",
-      "waterfallTitle": "变化的构成",
-      "waterfallLabel": "从{{start}}到{{end}}，各资产项的变化",
-      "fxShort": "汇率",
-      "compositionTitle": "构成",
-      "by": {
-        "type": "按类型",
-        "member": "按持有人",
-        "currency": "按货币"
-      },
-      "liquid": "银行账户中有 <b>{{amount}}</b>。",
-      "historyTitle_other": "{{count}}个月的资产",
-      "historyTitleYears_other": "{{count}}年的资产",
-      "historySince": "自{{year}}年{{month}}起",
-      "historyEvent": "{{month}}：{{change}}，变化最大的月份",
-      "historyMore": "全部历史",
       "holdingsTitle": "账户和房产",
-      "cols": {
-        "change": "{{period}}变化"
-      },
       "fxOnly": "仅{{currency}}汇率",
       "noChange": "无变化",
       "opened": "本期间新增",
@@ -898,17 +871,22 @@
       "noRate": "无汇率",
       "startNoRate": "期初无汇率",
       "incomplete": "本期间部分资产价值不可用。",
-      "incompleteHistory": "部分净资产历史不可用。",
       "comparisonUnavailable": "无法比较",
-      "compositionHidden": "价值为零或负数的账户和房产不显示在条形上：{{count}}个。合计已包含它们，可在下方列表中找到。",
-      "liquidBroker": "证券账户里的钱需要几天才能取出。",
-      "liquidEstate": "房产需要几个月才能卖出。",
       "one": {
         "real_estate": "房产",
         "broker": "证券账户",
         "bank": "银行账户",
         "other": "其他"
-      }
+      },
+      "shareOf": "占资产的 {{share}}",
+      "missing": "本月没有余额",
+      "flatYear": "过去一年没有变化，因此图表显示全部时间。",
+      "openAccount": "打开账户",
+      "openProperty": "打开房产",
+      "showFamily": "显示全家",
+      "showAll": "显示全部",
+      "chartLabel": "{{name}}：每月价值，{{start}}至{{end}}",
+      "incompleteHistory": "部分净资产历史不可用。"
     },
     "accounts": {
       "noRate": "无汇率：{{count}}"

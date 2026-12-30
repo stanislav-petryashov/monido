@@ -7,6 +7,8 @@ export const TONES = { real_estate: ['re', 're-2'], broker: ['br', 'br-2', 'br-3
 export const TYPES = ['real_estate', 'broker', 'bank', 'other'] as const
 
 export const holdingKey = (h: Pick<HoldingChange, 'kind' | 'name' | 'member'>) => h.kind + accountKey(h.name, h.member)
+/** The key of an owner's whole panel, beside the keys of holdings */
+export const ownerKey = (owner: string) => `owner${JSON.stringify(owner)}`
 
 /**
  * The tone of each holding, the same on the waterfall and the Accounts and Real estate lists: its rank by value within its

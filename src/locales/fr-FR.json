@@ -17,6 +17,7 @@
     "showAmounts": "Afficher les montants",
     "loading": "Chargement…",
     "cancel": "Annuler",
+    "sharedOwner": "En commun",
     "noData": "Pas de données",
     "currency": "Devise",
     "showIn": "Afficher en :",
@@ -821,9 +822,6 @@
       "netTwelve": "Reste après dépenses (12 mois)",
       "netWorthIncomplete": "Des soldes ou des taux de change de ce mois manquent : son patrimoine net n’est donc pas affiché.",
       "changeLane": "par mois",
-      "windowLabel_one": "{{count}} mois jusqu’en {{month}}",
-      "windowLabel_many": "{{count}} mois jusqu’en {{month}}",
-      "windowLabel_other": "{{count}} mois jusqu’en {{month}}",
       "payments": {
         "title": "Prochaines échéances"
       }
@@ -881,13 +879,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} a le plus progressé, {{gain}} ; {{loser}} a le plus perdu, {{loss}}.",
-      "findingGainOnly": "{{gainer}} a le plus progressé, {{gain}} ; rien n’a baissé.",
-      "findingLossOnly": "Rien n’a progressé ; {{loser}} a le plus perdu, {{loss}}.",
-      "findingFlat": "Aucune position n’a varié sur la période.",
-      "findingFx": "{{gainer}} a le plus progressé, {{gain}} ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
-      "findingLossOnlyFx": "Rien n’a progressé ; {{loser}} a le plus perdu, {{loss}}, du seul fait du taux de change.",
-      "periodLabel": "Période",
       "period": {
         "month": "Mois",
         "quarter": "3 mois",
@@ -902,31 +893,7 @@
         "other": "Autres"
       },
       "since": "variations depuis le {{date}}",
-      "decreasedValue": "Valeur en baisse",
-      "increasedValue": "Valeur en hausse",
-      "waterfallTitle": "De quoi se compose la variation",
-      "waterfallLabel": "La variation des actifs, position par position, de {{start}} à {{end}}",
-      "fxShort": "taux",
-      "compositionTitle": "Composition",
-      "by": {
-        "type": "Par type",
-        "member": "Par titulaire",
-        "currency": "Par devise"
-      },
-      "liquid": "Il y a <b>{{amount}}</b> sur les comptes bancaires.",
-      "historyTitle_one": "Actifs sur {{count}} mois",
-      "historyTitle_many": "Actifs sur {{count}} mois",
-      "historyTitle_other": "Actifs sur {{count}} mois",
-      "historyTitleYears_one": "Actifs sur {{count}} an",
-      "historyTitleYears_many": "Actifs sur {{count}} ans",
-      "historyTitleYears_other": "Actifs sur {{count}} ans",
-      "historySince": "depuis {{month}} {{year}}",
-      "historyEvent": "{{month}} : {{change}}, le mois le plus marqué",
-      "historyMore": "Tout l’historique",
       "holdingsTitle": "Comptes et biens",
-      "cols": {
-        "change": "Variation {{period}}"
-      },
       "fxOnly": "le taux {{currency}} seulement",
       "noChange": "aucune variation",
       "opened": "nouveau sur la période",
@@ -934,17 +901,22 @@
       "noRate": "pas de taux de change",
       "startNoRate": "pas de taux au début",
       "incomplete": "Certaines valeurs d’actifs sont indisponibles pour cette période.",
-      "incompleteHistory": "Une partie de l’historique du patrimoine net est indisponible.",
       "comparisonUnavailable": "comparaison indisponible",
-      "compositionHidden": "Les comptes et les biens qui valent zéro ou moins n’apparaissent pas sur les barres : {{count}}. Ils sont comptés dans les totaux et figurent dans la liste ci-dessous.",
-      "liquidBroker": "Retirer l’argent des comptes-titres prend quelques jours.",
-      "liquidEstate": "Vendre un bien immobilier prend des mois.",
       "one": {
         "real_estate": "Bien immobilier",
         "broker": "Compte-titres",
         "bank": "Compte bancaire",
         "other": "Autre"
-      }
+      },
+      "shareOf": "{{share}} des actifs",
+      "missing": "pas de solde pour ce mois",
+      "flatYear": "Rien n’a changé sur un an : le graphique couvre donc toute la période.",
+      "openAccount": "Ouvrir le compte",
+      "openProperty": "Ouvrir le bien",
+      "showFamily": "Afficher toute la famille",
+      "showAll": "Tout afficher",
+      "chartLabel": "{{name}} : valeur par mois, de {{start}} à {{end}}",
+      "incompleteHistory": "Une partie de l’historique du patrimoine net est indisponible."
     },
     "accounts": {
       "noRate": "sans taux : {{count}}"

@@ -3,7 +3,7 @@ import { signed } from '../../lib/pageHelpers'
 import { monthOf, monthsBetween } from '../../domain/dates'
 import type { HistoryPoint } from '../../domain/types'
 import { fmtDate, fmtMonthShort, fmtMonthYear } from '../../lib/formatters'
-import { COMPACT_LEFT, labelLane, MONTHLY_AXIS, RIGHT } from './chartFrame'
+import { COMPACT_LEFT, distinctTickLabels, labelLane, MONTHLY_AXIS, RIGHT } from '../../components/charts/chartFrame'
 import '../../styles/wchart.css'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { wrapChartText } from '../../components/charts/chartText'
@@ -76,18 +76,6 @@ interface WindowChartProps {
 const round1 = (n: number) => Math.round(n * 10) / 10
 
 /**
- * The decimals the gridline labels need to stay apart: a compact amount is in thousands, millions…, so a step of
- * 5 000 on a scale of millions needs three ('$1.135M', '$1.14M'); never fewer than the default two.
- */
-function tickDigits(ticks: number[]): number {
-  const step = ticks.length > 1 ? Math.abs(ticks[1] - ticks[0]) : 0
-  const top = Math.max(...ticks.map(Math.abs))
-  if (!step || !top) return 2
-  const unit = 1000 ** Math.floor(Math.log10(top) / 3)
-  return Math.max(2, Math.ceil(Math.log10(unit / step)))
-}
-
-/**
  * The net-worth window as a plain SVG: gridlines at the domain's ticks with compact labels, the past as a quiet
  * polyline, the last segment and the selected point in the primary colour on a tinted band, the value in a tag that
  * stays inside the drawing (below the point when there is no room above); under the line each month's change as a
@@ -107,13 +95,7 @@ export function WindowChart({ window: { points, index, ticks: sourceTicks, chang
   const ticks = unavailableMonths && points.some((_, i) => !isKnown(i)) ? niceTicks(Math.min(...values), Math.max(...values)) : sourceTicks.length > 5 ? niceTicks(sourceTicks[0], sourceTicks[sourceTicks.length - 1]) : sourceTicks
   const changes = unavailableMonths ? sourceChanges.map((c, i) => isKnown(i) && isKnown(i - 1) && monthsBetween(monthOf(points[i - 1].date), monthOf(points[i].date)) === 1 ? c : null) : sourceChanges
   const W = width, { H } = FRAMES[compact ? 'compact' : broad ? 'broad' : 'wide']
-  // the digits the units need, raised while two gridlines still read alike (zh-CN counts in 万 and 亿, not thousands)
-  let digits = tickDigits(ticks)
-  let tickLabels = ticks.map(tick => fmtCompact(tick, digits))
-  while (new Set(tickLabels).size < tickLabels.length && digits < 6) {
-    digits += 1
-    tickLabels = ticks.map(tick => fmtCompact(tick, digits))
-  }
+  const tickLabels = distinctTickLabels(ticks, fmtCompact)
   const LEFT = compact ? COMPACT_LEFT : Math.max(MIN_LEFT, labelLane([changeLabel, ...tickLabels]) + COL_MAX / 2)
   const low = ticks[0]
   const high = ticks[ticks.length - 1]

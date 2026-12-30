@@ -17,6 +17,7 @@
     "showAmounts": "Beträge anzeigen",
     "loading": "Wird geladen…",
     "cancel": "Abbrechen",
+    "sharedOwner": "Gemeinsam",
     "noData": "Keine Daten",
     "currency": "Währung",
     "showIn": "Anzeigen in:",
@@ -809,8 +810,6 @@
       "netTwelve": "Nach Ausgaben übrig (12 Monate)",
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
       "changeLane": "pro Monat",
-      "windowLabel_one": "{{count}} Monat bis {{month}}",
-      "windowLabel_other": "{{count}} Monate bis {{month}}",
       "payments": {
         "title": "Nächste Raten"
       }
@@ -865,13 +864,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}.",
-      "findingGainOnly": "{{gainer}} hat am meisten zugelegt, {{gain}}; nichts ist gefallen.",
-      "findingLossOnly": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}.",
-      "findingFlat": "Keine Position hat sich im Zeitraum verändert.",
-      "findingFx": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
-      "findingLossOnlyFx": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
-      "periodLabel": "Zeitraum",
       "period": {
         "month": "Monat",
         "quarter": "3 Monate",
@@ -886,29 +878,7 @@
         "other": "Sonstiges"
       },
       "since": "Änderungen seit {{date}}",
-      "decreasedValue": "Gesunkener Wert",
-      "increasedValue": "Gestiegener Wert",
-      "waterfallTitle": "Woraus sich die Änderung zusammensetzt",
-      "waterfallLabel": "Die Änderung der Vermögenswerte Position für Position, von {{start}} bis {{end}}",
-      "fxShort": "Kurs",
-      "compositionTitle": "Zusammensetzung",
-      "by": {
-        "type": "Nach Art",
-        "member": "Nach Inhaber",
-        "currency": "Nach Währung"
-      },
-      "liquid": "Auf den Bankkonten liegen <b>{{amount}}</b>.",
-      "historyTitle_one": "Vermögenswerte über {{count}} Monat",
-      "historyTitle_other": "Vermögenswerte über {{count}} Monate",
-      "historyTitleYears_one": "Vermögenswerte über {{count}} Jahr",
-      "historyTitleYears_other": "Vermögenswerte über {{count}} Jahre",
-      "historySince": "seit {{month}} {{year}}",
-      "historyEvent": "{{month}}: {{change}}, der stärkste Monat",
-      "historyMore": "Gesamter Verlauf",
       "holdingsTitle": "Konten und Immobilien",
-      "cols": {
-        "change": "Änderung {{period}}"
-      },
       "fxOnly": "nur der Kurs von {{currency}}",
       "noChange": "keine Änderung",
       "opened": "neu im Zeitraum",
@@ -916,17 +886,22 @@
       "noRate": "kein Wechselkurs",
       "startNoRate": "kein Kurs zu Beginn",
       "incomplete": "Einige Werte der Vermögenswerte sind für diesen Zeitraum nicht verfügbar.",
-      "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar.",
       "comparisonUnavailable": "Vergleich nicht verfügbar",
-      "compositionHidden": "Konten und Immobilien mit einem Wert von null oder weniger erscheinen nicht in den Balken: {{count}}. Die Summen zählen sie mit, und sie stehen in der Liste unten.",
-      "liquidBroker": "Geld aus Depots auszuzahlen dauert Tage.",
-      "liquidEstate": "Immobilien zu verkaufen dauert Monate.",
       "one": {
         "real_estate": "Immobilie",
         "broker": "Depot",
         "bank": "Bankkonto",
         "other": "Sonstiges"
-      }
+      },
+      "shareOf": "{{share}} des Vermögens",
+      "missing": "kein Saldo für diesen Monat",
+      "flatYear": "Im letzten Jahr gab es keine Änderung, daher zeigt das Diagramm den gesamten Zeitraum.",
+      "openAccount": "Konto öffnen",
+      "openProperty": "Immobilie öffnen",
+      "showFamily": "Ganze Familie anzeigen",
+      "showAll": "Alles anzeigen",
+      "chartLabel": "{{name}}: Wert nach Monaten, {{start}} bis {{end}}",
+      "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar."
     },
     "accounts": {
       "noRate": "ohne Kurs: {{count}}"

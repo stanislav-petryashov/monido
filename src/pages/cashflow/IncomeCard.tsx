@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import type { CategoryPeriod, PeriodFlows } from '../../domain/cashflowPeriod'
 import { Link } from '../../components/ui/Link'
@@ -73,7 +74,7 @@ export function IncomeCard({ income, flows, months, since, people, members, spli
           <tbody>
             {[...people].sort((a, b) => (b.income ?? -1) - (a.income ?? -1)).map(p => (
               <tr key={p.member}>
-                <td className="name"><span className="cf-who__name"><OwnerAvatar member={p.member} members={members} />{p.member}</span></td>
+                <td className="name"><span className="cf-who__name"><OwnerAvatar member={p.member} members={members} />{ownerName(p.member)}</span></td>
                 <td className="num">{money(p.income)}</td>
                 <td className="num">{money(p.expense)}</td>
               </tr>

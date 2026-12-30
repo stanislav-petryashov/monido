@@ -17,6 +17,7 @@
     "showAmounts": "Mostrar valores",
     "loading": "Carregando…",
     "cancel": "Cancelar",
+    "sharedOwner": "Em comum",
     "noData": "Sem dados",
     "currency": "Moeda",
     "showIn": "Mostrar em:",
@@ -821,9 +822,6 @@
       "netTwelve": "Sobra após as despesas (12 meses)",
       "netWorthIncomplete": "Faltam alguns saldos ou taxas de câmbio deste mês, então o patrimônio líquido dele não é mostrado.",
       "changeLane": "por mês",
-      "windowLabel_one": "{{count}} mês até {{month}}",
-      "windowLabel_many": "{{count}} meses até {{month}}",
-      "windowLabel_other": "{{count}} meses até {{month}}",
       "payments": {
         "title": "Próximas parcelas"
       }
@@ -881,13 +879,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}.",
-      "findingGainOnly": "{{gainer}} foi o que mais somou, {{gain}}; nada caiu.",
-      "findingLossOnly": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}.",
-      "findingFlat": "Nenhum item mudou no período.",
-      "findingFx": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
-      "findingLossOnlyFx": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
-      "periodLabel": "Período",
       "period": {
         "month": "Mês",
         "quarter": "3 meses",
@@ -902,31 +893,7 @@
         "other": "Outros"
       },
       "since": "variações desde {{date}}",
-      "decreasedValue": "Valor diminuiu",
-      "increasedValue": "Valor aumentou",
-      "waterfallTitle": "O que compôs a variação",
-      "waterfallLabel": "A variação dos ativos item por item, de {{start}} a {{end}}",
-      "fxShort": "câmbio",
-      "compositionTitle": "Composição",
-      "by": {
-        "type": "Por tipo",
-        "member": "Por titular",
-        "currency": "Por moeda"
-      },
-      "liquid": "As contas bancárias têm <b>{{amount}}</b>.",
-      "historyTitle_one": "Ativos em {{count}} mês",
-      "historyTitle_many": "Ativos em {{count}} meses",
-      "historyTitle_other": "Ativos em {{count}} meses",
-      "historyTitleYears_one": "Ativos em {{count}} ano",
-      "historyTitleYears_many": "Ativos em {{count}} anos",
-      "historyTitleYears_other": "Ativos em {{count}} anos",
-      "historySince": "desde {{month}} de {{year}}",
-      "historyEvent": "{{month}}: {{change}}, a maior variação",
-      "historyMore": "Todo o histórico",
       "holdingsTitle": "Contas e imóveis",
-      "cols": {
-        "change": "Variação {{period}}"
-      },
       "fxOnly": "só o câmbio de {{currency}}",
       "noChange": "sem variação",
       "opened": "novo no período",
@@ -934,17 +901,22 @@
       "noRate": "sem taxa de câmbio",
       "startNoRate": "sem câmbio no início",
       "incomplete": "Alguns valores de ativos não estão disponíveis para este período.",
-      "incompleteHistory": "Parte do histórico do patrimônio líquido não está disponível.",
       "comparisonUnavailable": "comparação indisponível",
-      "compositionHidden": "Contas e imóveis que valem zero ou menos não aparecem nas barras: {{count}}. Os totais contam com eles, e eles estão na lista abaixo.",
-      "liquidBroker": "Resgatar o dinheiro das contas de corretora leva dias.",
-      "liquidEstate": "Vender um imóvel leva meses.",
       "one": {
         "real_estate": "Imóvel",
         "broker": "Conta de corretora",
         "bank": "Conta bancária",
         "other": "Outro"
-      }
+      },
+      "shareOf": "{{share}} dos ativos",
+      "missing": "sem saldo neste mês",
+      "flatYear": "Não houve mudanças no último ano, por isso o gráfico mostra todo o período.",
+      "openAccount": "Abrir a conta",
+      "openProperty": "Abrir o imóvel",
+      "showFamily": "Mostrar toda a família",
+      "showAll": "Mostrar tudo",
+      "chartLabel": "{{name}}: valor por mês, de {{start}} a {{end}}",
+      "incompleteHistory": "Parte do histórico do patrimônio líquido não está disponível."
     },
     "accounts": {
       "noRate": "sem câmbio: {{count}}"

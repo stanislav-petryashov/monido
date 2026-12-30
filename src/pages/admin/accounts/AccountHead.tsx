@@ -1,3 +1,4 @@
+import { ownerName } from '../../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import type { AccountRef } from '../../../domain/accounts'
 import { classLabel } from '../../../lib/formatters'
@@ -25,7 +26,7 @@ export function AccountHead({ acc, tone, members, correct, menu }: AccountHeadPr
       <div className="acc-head__text">
         <h2 className="acc-head__name">{acc.bank}</h2>
         <ul className="acc-head__tags" aria-label={t('data.accounts.tags')}>
-          {acc.member && <li className="acc-tag"><OwnerAvatar member={acc.member} members={members} />{acc.member}</li>}
+          {acc.member && <li className="acc-tag"><OwnerAvatar member={acc.member} members={members} />{ownerName(acc.member)}</li>}
           <li className="acc-tag"><i className={`asset-swatch asset-tone--${tone}`} aria-hidden="true" />{classLabel(acc.class)}</li>
           {several && <li className="acc-tag">{acc.currency}</li>}
         </ul>

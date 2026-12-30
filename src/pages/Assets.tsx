@@ -1,13 +1,15 @@
+import { Link } from '../components/ui/Link'
 import { Loading } from '../components/ui/Loading'
-import { Suspense, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PeriodLine } from '../components/charts/PeriodLine'
 import { ErrorBoundary } from '../components/ErrorBoundary'
 import { PageError } from '../components/PageError'
 import { WarningsBanner } from '../components/WarningsBanner'
 import { Disclosure, DisclosureGroup } from '../components/ui/Disclosure'
 import { SegmentedPills } from '../components/ui/SegmentedPills'
 import { PageSkeleton } from '../components/ui/Skeleton'
-import { assetChanges, assetHistoryView, availablePeriods, currentHoldings, holdingGroups, type GroupBy, type HoldingChange } from '../domain/assetChanges'
+import { assetChanges, assetHistoryView, assetSeries, availablePeriods, currentHoldings, holdingGroups, ownerHoldings } from '../domain/assetChanges'
 import type { AssetPeriod } from '../domain/types'
 import { monthOf, monthsBetween } from '../domain/dates'
 import { lazyWithChunks } from '../i18n/lazyWithChunks'
@@ -15,16 +17,14 @@ import { initialCapitalHistoryState } from '../lib/capitalHistory'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtDayYear, fmtMonthYear, fmtPct } from '../lib/formatters'
 import { useHashFocus } from '../lib/pageFocus'
+import { ownerName } from '../lib/ownerName'
 import { periodSuffix, signed } from '../lib/pageHelpers'
 import { holdingHref } from '../lib/recordLink'
 import { calculationWarnings } from '../lib/snapshotSelectors'
 import { assetRecordPaths } from '../lib/assetRecords'
 import '../styles/assets.css'
-import { AssetHistoryCard } from './assets/AssetHistoryCard'
-import { ChangeWaterfall } from './assets/ChangeWaterfall'
-import { CompositionList } from './assets/CompositionList'
-import { HoldingsList } from './assets/HoldingsList'
-import { PHONE, useMedia } from '../lib/media'
+import { OwnerPanel } from './assets/OwnerPanel'
+import { holdingKey, ownerKey } from './assets/tones'
 import { useSnapshot } from '../lib/useFinanceData'
 
 /** ECharts is heavy and the full history is a second look: it loads only when its disclosure is opened. */
@@ -32,16 +32,20 @@ const CapitalHistoryPanel = lazyWithChunks(() => import('../components/charts/Ca
 
 const OVER = { month: 'common.overMonth', quarter: 'common.overQuarter', year: 'common.overYear' } as const
 
+/** The chart's year: the last month and the twelve before it */
+const YEAR = 13
+
 /**
- * What the family owns: the total, what it is made of, the accounts and properties, each a link to its record, and at the
- * end the net-worth history over time (balances only, so it is the core's).
+ * What the family owns: the total over one chart, then a panel per owner, what is held jointly first. A press on an owner,
+ * an account or a property turns the figure and the chart to it; at the end the net-worth history (balances only, so it is
+ * the core's).
  */
 export function Assets() {
   const { t } = useTranslation()
-  const { fmt } = useDashboard()
+  const { fmt, fmtCompact } = useDashboard()
   const [picked, setPeriod] = useState<AssetPeriod>('month')
-  const [by, setBy] = useState<GroupBy>('type')
-  const compact = useMedia(PHONE)
+  const [selected, setSelected] = useState<string | null>(null)
+  const top = useRef<HTMLElement>(null)
   const snapshotQuery = useSnapshot()
   const snapshot = snapshotQuery.data
   const [historyState, setHistoryState] = useState(initialCapitalHistoryState)
@@ -54,33 +58,43 @@ export function Assets() {
   if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
 
   const capital = snapshot.capital
-  const monthSuffix = periodSuffix(capital?.date)
   const periods = availablePeriods(snapshot)
   // the picked period while it has a start, else the first that has
   const period = periods.includes(picked) ? picked : periods[0] ?? picked
   const changes = assetChanges(snapshot, period)
-  // the domain gives the amounts as numbers: formatted here, so privacy mode masks them
-  const { gain, loss, gainer, loser, gainerMember, loserMember, ...findingParams } = changes?.finding?.params ?? {}
-  // a name two holdings share takes its owner, as `named` does
-  const who = (name: unknown, member: unknown) =>
-    typeof name === 'string' && member && changes!.holdings.filter(h => h.name === name).length > 1 ? `${name} (${String(member)})` : name
-  const finding = changes?.finding && t(changes.finding.key, {
-    ...findingParams, gainerMember, loserMember, gainer: who(gainer, gainerMember), loser: who(loser, loserMember),
-    gain: typeof gain === 'number' ? fmt(gain) : gain, loss: typeof loss === 'number' ? fmt(loss) : loss,
-  })
-  // one total for the headline and the shares
-  const total = changes ? changes.endTotal : capital?.assets ?? null
   const coverage = capital ? snapshot.capitalCoverage.find(c => c.month === monthOf(capital.date)) : undefined
-  const scopeKnown = !!coverage
   const totalKnown = changes ? changes.endComplete : coverage?.assetsKnown === true
-  const figure = total === null || !totalKnown ? '—' : fmt(total)
+  // one total for the headline and the shares
+  const total = totalKnown ? changes ? changes.endTotal : capital?.assets ?? null : null
   const changeScopeKnown = coverage?.assetsKnown === true && (!changes || snapshot.capitalCoverage.find(c => c.month === changes.startMonth)?.assetsKnown === true)
   const historyView = assetHistoryView(snapshot)
   const holdings = capital ? changes?.holdings ?? currentHoldings(capital, snapshot) : []
+  const groups = holdingGroups(holdings, !!coverage, changeScopeKnown)
+  const owners = ownerHoldings(holdings, snapshot.members)
   const overLabel = !changes ? '' : period === 'all' ? t('common.overAll', { month: fmtMonthYear(changes.startMonth) }) : t(OVER[period])
-  const recordPaths = assetRecordPaths()
-  /** The row's record: an account by its key (name + member), any other asset by its name */
-  const recordOf = (row: Pick<HoldingChange, 'kind' | 'name' | 'member'>) => holdingHref(recordPaths, row)
+
+  // what the figure and the chart show: everything until an owner or a holding is pressed, and again when it is gone
+  const holding = holdings.find(h => holdingKey(h) === selected)
+  const owner = owners.length > 1 ? owners.find(o => ownerKey(o.owner) === selected) : undefined
+  const group = owner && groups.member.find(g => g.key === owner.owner)
+  const shown = holding
+    ? { name: holding.name, value: holding.valueKnown ? holding.valueBase : null, change: holding.changeKnown ? holding.change : null, start: holding.startBase }
+    : group ? { name: group.key ? ownerName(group.key) : t('pages.netWorth.noMember'), value: group.valueKnown ? group.valueBase : null, change: group.changeKnown ? group.change : null, start: group.valueBase - group.change }
+      : { name: owners.length > 1 ? t('pages.overview.balances.family') : `${t('metrics.assets.title')}${periodSuffix(capital?.date)}`, value: total, change: changes?.complete ? changes.change : null, start: changes?.startTotal ?? 0 }
+  const figure = shown.value === null ? '—' : fmt(shown.value)
+  const all = assetSeries(snapshot, holding ?? (owner ? { owner: owner.owner } : null))
+  const year = all.slice(-YEAR)
+  // a year without a single move is a flat line: the whole history says more
+  const flat = all.length > YEAR && new Set(year.map(p => p.value)).size === 1
+  const points = period === 'all' || flat ? all : year
+  // before the first balance there is nothing to leave room for
+  const line = points.slice(Math.max(0, points.findIndex(p => p.value !== null)))
+  const record = holding && holdingHref(assetRecordPaths(), holding)
+  const select = (key: string | null) => {
+    setSelected(key === selected ? null : key)
+    // on a phone the chart is above the panels: bring it into view with what it now shows
+    top.current?.scrollIntoView?.({ block: 'nearest' })
+  }
   // the span, not the entries: a month without balances has none, and "9 months since January" would read as ending in September
   const firstMonth = snapshot.history[0]?.date.slice(0, 7)
   const lastMonth = snapshot.history.at(-1)?.date.slice(0, 7)
@@ -92,58 +106,47 @@ export function Assets() {
       {/* a period without balances at its start has nothing to compare with: it is not offered */}
       {changes ? (
         <div className="assets-period">
-          {periods.length > 1 && <>
-            <span className="control-caption" aria-hidden="true">{t('pages.assets.periodLabel')}</span>
-            <SegmentedPills overflow="scroll" ariaLabel={t('pages.assets.periodGroup')} items={periods} active={period} onSelect={setPeriod} label={p => t(`pages.assets.period.${p}`)} />
-          </>}
+          {periods.length > 1 && <SegmentedPills overflow="scroll" ariaLabel={t('pages.assets.periodGroup')} items={periods} active={period} onSelect={setPeriod} label={p => t(`pages.assets.period.${p}`)} />}
           <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>
         </div>
       ) : null}
-      <div className={changes ? 'assets-top' : undefined}>
-        <section className="card card--p" aria-label={t('metrics.assets.title')}>
-          <div className="figure-label">{`${t('metrics.assets.title')}${monthSuffix}`}</div>
+      <section ref={top} className={line.length > 1 ? 'card card--p assets-top assets-top--chart' : 'card card--p assets-top'} aria-labelledby="assets-shown">
+        <div aria-live="polite">
+          <h2 className="panel-title" id="assets-shown">{shown.name}</h2>
           <div className="hl__value" role="region" tabIndex={0} aria-label={figure}>{figure}</div>
-          {changes?.complete && (
-            <div className="hl__deltas">
-              <span className="delta-pair">
-                <span className="delta">{signed(changes.change, fmt)}</span>
-                <span className="delta-pair__label">{changes.changePct === null ? overLabel : `${overLabel}, ${fmtPct(changes.changePct, { sign: true })}`}</span>
-              </span>
-            </div>
+          {changes && shown.change !== null && (
+            <p className="assets-top__change">{shown.change === 0 ? t('pages.assets.noChange') : signed(shown.change, fmt)} {overLabel}
+              {shown.change !== 0 && shown.start > 0 && `, ${fmtPct((shown.change / shown.start) * 100, { sign: true })}`}</p>
           )}
-          {!totalKnown && capital && <p className="note">{t('pages.assets.incomplete')}</p>}
-          {finding && <p className="assets-top__finding">{finding}</p>}
+          {capital && shown.value === null && <p className="note">{t('pages.assets.incomplete')}</p>}
           {!capital && <p className="empty">{t('pages.netWorth.empty')}</p>}
-        </section>
-        {capital && changes && <ChangeWaterfall changes={changes} endMonth={monthOf(capital.date)} fmt={fmt} />}
-      </div>
+          {holding || owner ? <>
+            {flat && period !== 'all' && <p className="note">{t('pages.assets.flatYear')}</p>}
+            <div className="assets-top__more">
+              {record && <Link to={record} className="link-accent">{t(holding.kind === 'account' ? 'pages.assets.openAccount' : 'pages.assets.openProperty')}</Link>}
+              <button type="button" className="link-accent" onClick={() => select(null)}>{t(owners.length > 1 ? 'pages.assets.showFamily' : 'pages.assets.showAll')}</button>
+            </div>
+          </> : total !== null && total > 0 && (
+            <dl className="assets-kinds">
+              {groups.type.filter(g => g.valueBase > 0).map(g => (
+                <div key={g.key}><dt>{t(`pages.assets.type.${g.key}`)}</dt><dd className="num">{fmtPct((g.valueBase / total) * 100)}</dd></div>
+              ))}
+            </dl>
+          )}
+        </div>
+        {line.length > 1 && (
+          <PeriodLine points={line} from={changes?.startMonth ?? null} fmtCompact={fmtCompact}
+            label={t('pages.assets.chartLabel', { name: shown.name, start: fmtMonthYear(line[0].month), end: fmtMonthYear(line[line.length - 1].month) })} />
+        )}
+      </section>
 
-      {capital && total !== null && (
-        <>
-          <CompositionList
-            groups={holdingGroups(holdings, scopeKnown, changeScopeKnown)}
-            total={total}
-            totalKnown={totalKnown}
-            by={by}
-            onBy={setBy}
-            fmt={fmt}
-            members={snapshot.members}
-            liquid={capital.liquid}
-            overLabel={changes ? overLabel : null}
-            hidden={holdings.filter(h => h.valueKnown && !h.closed && h.valueBase <= 0).length}
-          />
-          <AssetHistoryCard snapshot={snapshot} period={period} changes={changes} overLabel={overLabel} compact={compact} />
-          <HoldingsList
-            holdings={holdings}
-            total={total}
-            totalKnown={totalKnown}
-            recordOf={recordOf}
-            fmt={fmt}
-            members={snapshot.members}
-            baseCurrency={snapshot.baseCurrency}
-            overLabel={changes ? overLabel : null}
-          />
-        </>
+      {holdings.length > 0 && (
+        <div className="owner-panels">
+          {owners.map(o => (
+            <OwnerPanel key={o.owner} owner={o.owner} holdings={o.holdings} group={groups.member.find(g => g.key === o.owner)!} total={total} alone={owners.length === 1}
+              members={snapshot.members} baseCurrency={snapshot.baseCurrency} compared={changes !== null} selected={selected} onSelect={select} fmt={fmt} />
+          ))}
+        </div>
       )}
 
       {/* one month has no history to draw */}

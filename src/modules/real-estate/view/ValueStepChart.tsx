@@ -4,7 +4,7 @@ import { fmtCompact, fmtCompactCurrency, fmtDayNumeric } from '../../../lib/form
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../lib/privacy'
 import { useChartFrame } from '../../../components/charts/useChartFrame'
 import { wrapChartText } from '../../../components/charts/chartText'
-import { labelLane } from '../../../pages/overview/chartFrame'
+import { labelLane } from '../../../components/charts/chartFrame'
 
 interface ValueStepChartProps {
   name: string

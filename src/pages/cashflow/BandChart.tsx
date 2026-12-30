@@ -6,7 +6,7 @@ import { useChartFrame } from '../../components/charts/useChartFrame'
 import { fmtDate, fmtMonth, fmtMonthShort } from '../../lib/formatters'
 import { niceTicks } from '../../lib/niceTicks'
 import { signed } from '../../lib/pageHelpers'
-import { COMPACT_LEFT, labelLane } from '../overview/chartFrame'
+import { COMPACT_LEFT, labelLane } from '../../components/charts/chartFrame'
 
 interface BandChartProps {
   /** The window's months (two or more), oldest first, ending at the period's end; a month with null totals (no rate) is a gap */
