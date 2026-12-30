@@ -125,13 +125,35 @@
   "modules": {
     "health": {
       "noInflation": "Für das reale Wachstum braucht es die Inflation und ihre Währung: Legen Sie sie unter <params>Einstellungen → Allgemein</params> fest.",
-      "byZone": "Kennzahlen nach Zone",
-      "zoneCount": "{{zone}}: {{count}}",
       "gap": {
         "savings_rate": "Bis {{goal}} der Einnahmen fehlen {{amount}} pro Monat.",
         "emergency_months": "Bis zu einer Rücklage für {{goal}} fehlen {{amount}}."
       },
-      "notYet": "Noch nicht"
+      "notYet": "Noch nicht",
+      "plain": {
+        "savings_rate": "Wie viel der Einnahmen Sie zurücklegen",
+        "emergency_months": "Wie lange das Geld ohne Einnahmen reicht",
+        "fi_rate": "Miete, Zinsen und Dividenden",
+        "debt_to_asset": "Schulden als Teil von allem, was Sie haben",
+        "real_growth_yoy": "Wie viel schneller das Nettovermögen wuchs als die Preise",
+        "avg_debt_rate": "Was die Banken im Jahr für die Kredite verlangen",
+        "consumer_debt_months": "Alle Kredite außer der Hypothek",
+        "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
+      },
+      "moreOn": "Mehr auf der Seite {{page}}",
+      "fine": "In Ordnung",
+      "ungraded": "Ohne Bewertung",
+      "summary": "Ergebnis",
+      "fineFigure": "{{fine}} von {{total}}",
+      "startWith": "Beginnen Sie hiermit",
+      "about": {
+        "title": "Über diese Zahlen",
+        "norms": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
+        "months": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
+        "forecast": "Szenario durchspielen"
+      },
+      "fineOf_one": "Kennzahl in Ordnung",
+      "fineOf_other": "Kennzahlen in Ordnung"
     }
   },
   "goalsPage": {

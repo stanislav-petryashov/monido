@@ -31,7 +31,7 @@ describe('periodMonths', () => {
 describe('periodFlows and usualMonth', () => {
   it('September 2026 against the median of March–August', () => {
     expect(periodFlows(rows, SEP)).toMatchObject({ income: 14092.5, expense: 10508.93, net: 3583.57 })
-    expect(periodFlows(rows, SEP)!.rate).toBeCloseTo(25.43, 2)
+    expect(periodFlows(rows, SEP)!.rate).toBe(25.4)
     const usual = usualMonth(rows, '2026-09')!
     expect(usual.months).toEqual(['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08'])
     expect(usual).toMatchObject({ income: 13966.29, expense: 11327.93, net: 2701.17 })

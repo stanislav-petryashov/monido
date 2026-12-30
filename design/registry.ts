@@ -78,7 +78,6 @@ export const NOT_SHOWN: Record<string, string> = {
   useChartFrame: 'a hook: a chart frame size',
   // src/components/finance
   MonthRecapTable: 'the month in figures, drawn inside ClosedMonthResult',
-  QuestionAnswer: 'the answer line of QuestionPanel, drawn there',
   AccountRow: 'an account of AvailabilityPanel, shown there',
   AssessmentEditor: 'the editor of an account of AvailabilityPanel, opened from its button (the catalog refuses its write: design/noApi.ts)',
   AskAgain: 'the question about an old answer in AvailabilityPanel, shown there once one is half a year old',

@@ -1,18 +1,18 @@
-.financial-question { margin-block: var(--sp-2); scroll-margin-top: var(--sp-3); }
 .financial-answer { scroll-margin-top: var(--sp-3); }
-.financial-question__heading { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--sp-1); }
 .financial-question__answer { font-size: var(--fs-lg); margin-bottom: var(--sp-2); }
 .pills + .financial-question__answer { margin-top: var(--sp-3); }
 .financial-values { display: grid; gap: var(--sp-1); margin-block: var(--sp-2); }
 .financial-values > div { display: flex; justify-content: space-between; gap: var(--sp-2); padding-block: var(--sp-1); border-bottom: 1px solid var(--rule); }
 .financial-values dd { font-variant-numeric: tabular-nums; text-align: right; font-weight: 400; }
+.health-group + .health-group { margin-top: var(--sp-3); }
+.health-group > .panel-title { margin-bottom: var(--sp-1); }
 .metric-meanings { display: grid; gap: var(--sp-15); margin-block: var(--sp-2); }
 .metric-meanings dt { color: var(--text-1); }
 .metric-meanings dd { margin: 0; color: var(--text-2); }
 .financial-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-2); margin-block: var(--sp-2); }
 .financial-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 
-.financial-question__heading, .financial-question__answer, .financial-values dd { color: var(--text-1); }
+.financial-question__answer, .financial-values dd { color: var(--text-1); }
 .financial-links .btn { max-width: 100%; white-space: normal; height: auto; text-align: left; }
 
 .capital-history__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); flex-wrap: wrap; }

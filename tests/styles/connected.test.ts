@@ -6,7 +6,7 @@ import { CSS_FILES, readCss } from '../helpers/css'
  */
 const OWNERS = new Set([
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/side-split.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/side-split.css', 'src/styles/status-card.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
 ])
 const SHARED = ['card', 'btn', 'chip', 'pills', 'pills__item', 'avatar', 'lane__avatar', 'notice', 'ring', 'alert', 'kpi', 'kpis', 'delta', 'note', 'empty', 'switch', 'floating-surface', 'progress-track', 'side-split', 'figure-meter', 'done-mark', 'row-list', 'row-list__row', 'row-list__text', 'row-list__value']
 /** What an element looks like; its size and place are the page's */

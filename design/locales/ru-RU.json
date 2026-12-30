@@ -141,12 +141,12 @@
       "StatusCard": "Карточка финансового состояния",
       "ZoneChip": "Оценка состояния",
       "ZoneBar": "Шкала состояния",
+      "ZoneScale": "Зоны показателя",
       "CapitalHistoryPanel": "История капитала",
       "ClosedMonthResult": "Итоги месяца",
       "AvailabilityPanel": "Доступные деньги",
-      "FinancialAnswers": "Финансовые вопросы",
       "ForecastPanel": "Прогноз",
-      "QuestionPanel": "Панель вопроса",
+      "QuestionAnswer": "Ответ на вопрос",
       "AllocationMeter": "Распределение средств"
     }
   },

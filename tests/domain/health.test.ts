@@ -20,7 +20,7 @@ describe('computeHealth', () => {
   it('computes all metrics, zones and the weighted composite', () => {
     const h = computeHealth({ capital, month, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics).toEqual({
-      savings_rate: { value: 43.75, zone: 'excellent' },
+      savings_rate: { value: 43.8, zone: 'excellent' },
       emergency_months: { value: 3, zone: 'amber' },
       fi_rate: { value: 19.44, zone: 'green' },
       debt_to_asset: { value: 20, zone: 'green' },

@@ -476,7 +476,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     growthBeyondSavings,
     cashflow: {
       closedMonth: closedTotals, rows: cfRows, avg3m, avg12m,
-      savingsRatePct: rounded(closedTotals && savingsRate(closedTotals.income, closedTotals.expense)),
+      savingsRatePct: closedTotals && savingsRate(closedTotals.income, closedTotals.expense),
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },

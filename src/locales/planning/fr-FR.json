@@ -126,13 +126,36 @@
   "modules": {
     "health": {
       "noInflation": "La croissance réelle a besoin de l’inflation et de sa devise : renseignez-les dans <params>Paramètres → Général</params>.",
-      "byZone": "Indicateurs par zone",
-      "zoneCount": "{{zone}} : {{count}}",
       "gap": {
         "savings_rate": "Il vous manque {{amount}} par mois pour atteindre {{goal}} des revenus.",
         "emergency_months": "Il vous manque {{amount}} pour avoir une réserve de {{goal}}."
       },
-      "notYet": "Pas encore"
+      "notYet": "Pas encore",
+      "plain": {
+        "savings_rate": "Part des revenus que vous mettez de côté",
+        "emergency_months": "Combien de temps l’argent dure sans revenu",
+        "fi_rate": "Loyers, intérêts et dividendes",
+        "debt_to_asset": "Les dettes par rapport à tout ce que vous avez",
+        "real_growth_yoy": "De combien le patrimoine net a augmenté plus vite que les prix",
+        "avg_debt_rate": "Ce que les banques prennent par an pour les crédits",
+        "consumer_debt_months": "Tous les crédits, hors crédit immobilier",
+        "debt_payment_ratio": "Part des revenus qui part dans les crédits"
+      },
+      "moreOn": "Plus de détails sur la page {{page}}",
+      "fine": "En bonne santé",
+      "ungraded": "Sans évaluation",
+      "summary": "Bilan",
+      "fineFigure": "{{fine}} sur {{total}}",
+      "startWith": "Commencez par ceci",
+      "about": {
+        "title": "À propos de ces chiffres",
+        "norms": "Les indicateurs suivent des repères généraux de l’application. Le montant d’épargne de précaution qu’il vous faut dépend des dépenses essentielles, des personnes à charge et de la stabilité des revenus.",
+        "months": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro.",
+        "forecast": "Essayer un scénario"
+      },
+      "fineOf_one": "indicateur en bonne santé",
+      "fineOf_many": "indicateurs en bonne santé",
+      "fineOf_other": "indicateurs en bonne santé"
     }
   },
   "goalsPage": {

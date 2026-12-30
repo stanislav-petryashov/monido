@@ -147,7 +147,7 @@ describe('buildSnapshot', () => {
     expect(s.history.map(h => h.netWorth)).toEqual([2050, 1700])
     expect(s.cashflow.closedMonth).toMatchObject({ income: 3600, expense: 2000, net: 1600 })
     expect(s.cashflow.avg3m).toMatchObject({ months: 2, expensePerMonth: 2475, netPerMonth: 1675 })
-    expect(s.health?.metrics.savings_rate?.value).toBe(44.44)
+    expect(s.health?.metrics.savings_rate?.value).toBe(44.4)
     // B's balance is missing in April: the liquid money is partial, so the cushion is unknown
     expect(s.health?.metrics.emergency_months?.value).toBeNull()
   })
@@ -534,7 +534,7 @@ describe('every module counts; income and expenses only while tracked', () => {
   it('the cash-flow numbers of the closed month match the health report', () => {
     const s = build(rows(data))
     // April: (3600 − 2000) ÷ 3600; the fund: liquid 1700 ÷ the year's average expenses, not April's 2000
-    expect(s.cashflow.savingsRatePct).toBe(44.44)
+    expect(s.cashflow.savingsRatePct).toBe(44.4)
     expect(s.cashflow.avg12m.expensePerMonth).not.toBe(2000)
     expect(emergencyFundMonths(s)).toBe(Math.round(1700 / s.cashflow.avg12m.expensePerMonth * 100) / 100)
     expect(s.cashflow.savingsRatePct).toBe(s.health?.metrics.savings_rate?.value)
@@ -811,7 +811,7 @@ describe('buildSnapshot on a long history', () => {
       currencies,
     }), 'USD', () => ({ RUB: 80, EUR: 0.9 }), 'USD')
     expect(s.capital?.netWorth).toBe(26743.68)
-    expect(s.cashflow.avg3m).toEqual({ months: 3, incomePerMonth: 11128.52, expensePerMonth: 6448.7, passivePerMonth: 212.4, netPerMonth: 4679.82, ratePct: 42.05 })
+    expect(s.cashflow.avg3m).toEqual({ months: 3, incomePerMonth: 11128.52, expensePerMonth: 6448.7, passivePerMonth: 212.4, netPerMonth: 4679.82, ratePct: 42.1 })
     expect(s.spending.months).toHaveLength(120)
     expect(s.spending.months.at(-1)).toMatchObject({
       month: '2030-12', allocatedBase: 3244.87, totalBase: 6370.8, unallocatedBase: 3125.94, coveragePct: 50.93,

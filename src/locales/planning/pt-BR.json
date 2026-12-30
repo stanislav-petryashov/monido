@@ -126,13 +126,36 @@
   "modules": {
     "health": {
       "noInflation": "O crescimento real precisa da inflação e da moeda dela: defina-as em <params>Configurações → Geral</params>.",
-      "byZone": "Indicadores por zona",
-      "zoneCount": "{{zone}}: {{count}}",
       "gap": {
         "savings_rate": "Faltam {{amount}} por mês para chegar a {{goal}} das receitas.",
         "emergency_months": "Faltam {{amount}} para ter uma reserva de {{goal}}."
       },
-      "notYet": "Ainda não"
+      "notYet": "Ainda não",
+      "plain": {
+        "savings_rate": "Quanto das receitas você guarda",
+        "emergency_months": "Quanto tempo o dinheiro dura sem receita",
+        "fi_rate": "Aluguéis, juros e dividendos",
+        "debt_to_asset": "As dívidas como parte de tudo o que você tem",
+        "real_growth_yoy": "Quanto o patrimônio líquido cresceu mais rápido que os preços",
+        "avg_debt_rate": "Quanto os bancos cobram pelos empréstimos em um ano",
+        "consumer_debt_months": "Todos os empréstimos, menos o financiamento imobiliário",
+        "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
+      },
+      "moreOn": "Mais na página {{page}}",
+      "fine": "Em ordem",
+      "ungraded": "Sem avaliação",
+      "summary": "Resumo",
+      "fineFigure": "{{fine}} de {{total}}",
+      "startWith": "Comece por isto",
+      "about": {
+        "title": "Sobre estes números",
+        "norms": "Os indicadores usam referências gerais do app. O tamanho da reserva de emergência de que você precisa depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
+        "months": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero.",
+        "forecast": "Testar um cenário"
+      },
+      "fineOf_one": "indicador em ordem",
+      "fineOf_many": "indicadores em ordem",
+      "fineOf_other": "indicadores em ordem"
     }
   },
   "goalsPage": {
