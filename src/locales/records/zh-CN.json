@@ -77,7 +77,6 @@
       "deleteText": "全部月度历史将被删除。",
       "settings": "账户设置",
       "menu": "账户操作",
-      "tags": "关于账户",
       "ownerFilter": "谁的账户",
       "allCount": "全部（{{count}}）",
       "ownerCount": "{{name}}（{{count}}）",
@@ -473,9 +472,7 @@
       "deleted": "贷款已删除",
       "deleteTitle": "删除贷款“{{name}}”？",
       "balanceAtIssue": "发放时余额",
-      "statusClosed": "已结清",
       "closedShort": "已结清",
-      "closedOn": "结清于{{date}}",
       "closedMismatch": "结清日期为{{stored}}；还款计划显示已于{{payoff}}还清。",
       "closedMismatchNoDate": "还款计划显示已于{{payoff}}还清。",
       "useCloseDate": "使用{{date}}",
@@ -511,8 +508,6 @@
       "ep": {
         "title": "提前还款",
         "addTitle": "提前还款",
-        "strategy": "减少了什么",
-        "paid": "已还",
         "newPayment": "新月供",
         "credited": "计入本金",
         "note": "备注",
@@ -523,9 +518,7 @@
         "added": "提前还款已添加",
         "saved": "提前还款已保存",
         "deleted": "提前还款已删除",
-        "meta_other": "{{count}}笔还款，{{total}}，最新的在前",
         "empty": "暂无",
-        "actions": "操作",
         "choose": "减少什么，以及效果如何",
         "lastPayment": "最后一笔还款{{date}}",
         "insteadTerm_other": "原为{{date}}，少还{{count}}期",
@@ -543,12 +536,12 @@
         "versusRepay": "按每年{{pct}}计，到{{date}}底提前还款多得{{amount}}",
         "versusLevel": "按每年{{pct}}计，到{{date}}底两种做法大致持平",
         "reduced": {
-          "reduce_term": "期限",
-          "reduce_payment": "月供"
-        }
+          "reduce_term": "缩短期限",
+          "reduce_payment": "降低月供"
+        },
+        "editOn": "编辑{{date}}的提前还款"
       },
       "schedule": {
-        "nextLabel": "下一笔还款",
         "balanceAfter": "还款后余额",
         "title": "还款计划",
         "payment": "还款",
@@ -558,12 +551,14 @@
         "closing": "期末余额",
         "empty": "没有还款计划数据。请检查贷款金额、利率、期限和发放日期",
         "next": "下一笔{{date}}",
-        "lastOn": "最后一笔还款{{date}}",
-        "near_other": "即将到期的还款（共{{count}}笔）",
         "recent": "最近的还款",
         "allRows_other": "{{count}}笔还款",
         "all": "完整计划",
-        "less": "仅即将到期的还款"
+        "less": "仅即将到期的还款",
+        "near": "近期还款",
+        "ofInterest": "其中利息{{amount}}",
+        "withEarly": "另有提前还款{{amount}}",
+        "left": "剩余{{amount}}"
       },
       "input": {
         "rate": "利率，每年 %",
@@ -580,7 +575,6 @@
       "collateralHint": "房产会显示家庭的房产净值以及贷款占其价值的比例。",
       "closeTotals": "共还款{{paid}}，其中利息{{interest}}。",
       "head": {
-        "tags": "贷款详情",
         "rate": "年利率{{rate}}",
         "issued": "发放于{{date}}",
         "collateral": "抵押物：<link/>",
@@ -589,53 +583,33 @@
         "delete": "删除贷款"
       },
       "kpi": {
-        "figures": "贷款数据",
         "balanceOn": "{{date}}的余额",
-        "balance": "余额",
-        "afterPayment": "{{date}}还款后",
         "payment": "月供",
-        "paymentMeta": "{{date}}，利息{{interest}}",
-        "paymentNone": "还款",
-        "noneLeft": "没有剩余还款",
         "last": "最后一笔还款",
         "left_other": "剩余{{count}}期",
         "interest": "还需支付的利息",
-        "toPay": "共需支付{{amount}}",
         "repaidOn": "还清于{{date}}",
         "totalPaid": "已还总额",
-        "ofInterest": "其中利息{{amount}}",
-        "earlier": "提前还清",
-        "scheduledUntil": "原计划至{{date}}"
+        "ofInterest": "其中利息{{amount}}"
       },
       "form": {
         "renames_other": "新名称也会应用到该贷款的{{count}}笔提前还款"
       },
       "list": "贷款",
       "listing": {
-        "until": "{{rate}}，至{{date}}",
         "closed": "结清于{{date}}",
-        "payments": "每月还款",
-        "paymentsShare": "{{payment}}，占收入的{{share}}",
-        "paymentsTrack": "每笔贷款在月度总额中的还款",
-        "ends": "何时结束",
-        "endsNext": "从{{month}}起每月只剩{{payment}}",
-        "endsLabel": "贷款期限：从发放到最后一笔还款"
+        "payment": "每月{{payment}}",
+        "paymentShare": "每月{{payment}}，占收入的{{share}}",
+        "then": "从{{month}}起为{{payment}}",
+        "repaid": "已还{{pct}}",
+        "until": "至{{month}}"
       },
-      "term": {
-        "title": "贷款期限",
-        "meta": "从发放到最后一笔还款",
-        "issued": "发放",
-        "today": "今天",
-        "last": "最后一笔还款",
-        "repaid": "已还清",
-        "without": "无提前还款",
-        "passed": "已还{{span}}",
-        "left": "还剩{{span}}",
-        "ofDebt": "负债{{amount}}",
-        "cut": "提前还款缩短了{{span}}",
-        "ofInterest": "利息 −{{amount}}",
-        "early_other": "{{count}}笔提前还款",
-        "ofPrincipal": "负债{{principal}}中的{{amount}}"
+      "summary": {
+        "of": "已还，{{principal}}中的{{amount}}",
+        "share": "已还",
+        "cut": "提前还款缩短了{{span}}，节省利息{{amount}}。",
+        "cutTerm": "提前还款缩短了{{span}}。",
+        "cutInterest": "提前还款节省利息{{amount}}。"
       }
     },
     "close": {
@@ -1144,12 +1118,10 @@
         }
       },
       "accountCategories": {
-        "title": "钱从哪里来、到哪里去",
-        "meta": "12个月内，按分类",
         "income": "流入",
         "expense": "流出",
         "uncategorised": "未分类",
-        "value": "{{amount}}（{{share}}）"
+        "overYear": "近一年{{amount}}"
       }
     },
     "real_estate": {
@@ -1173,78 +1145,13 @@
       "deleteTitle": "删除房产“{{name}}”？",
       "list": "房产",
       "empty": "还没有房产",
-      "valuations": "价值历史",
-      "valuationOf": "{{year}}年价值",
-      "changeFor": "{{year}}年{{change}}",
       "notInSnapshot": "有房产尚未计入净资产：结算一个月份后就会计入。",
-      "tags": "关于房产",
-      "bought": "购于{{date}}",
       "menu": "房产操作",
       "menuEdit": "编辑房产",
       "menuLoan": "贷款：{{name}}",
       "menuLink": "关联房贷：在“贷款”中的贷款表单里",
       "menuDelete": "删除房产",
       "enter": "录入{{year}}年价值",
-      "kpi": {
-        "figures": "房产数据",
-        "value": "价值",
-        "atRate": "按{{date}}汇率 ≈ {{amount}}",
-        "since": "自购买以来",
-        "ofPrice": "购买价格{{price}}的{{pct}}",
-        "perYear": "年均",
-        "overYears_other": "{{count}}年间：{{from}} → {{to}}",
-        "unchanged": "购买价格，此后未变"
-      },
-      "eq": {
-        "figures": "房产净值和贷款",
-        "equity": "房产净值",
-        "equityMeta": "价值减去{{date}}的贷款",
-        "madeOf": "价值{{value}}的构成",
-        "barLabel": "价值：房产净值{{equity}}，贷款{{loan}}",
-        "equityShare": "房产净值{{pct}}",
-        "loanShare": "贷款{{pct}}",
-        "equityMeta_mortgage": "价值减去{{date}}的房贷",
-        "loanShare_mortgage": "房贷{{pct}}",
-        "barLabel_mortgage": "价值：房产净值{{equity}}，房贷{{loan}}",
-        "debt": "贷款",
-        "debt_mortgage": "房贷",
-        "openLoan": "打开贷款"
-      },
-      "chart": {
-        "title": "按年价值",
-        "meta": "自购买以来",
-        "label": "{{name}}自购买以来的按年价值",
-        "purchase": "购买{{price}}，{{date}}",
-        "purchaseShort": "购买{{price}}",
-        "noValuation": "尚未填写价值",
-        "perYear": "每年",
-        "keyStep": "价值，全年有效",
-        "keyBuy": "购买价格",
-        "keyNow": "{{year}}年：仍按{{valued}}年的价值",
-        "keyBar": "与上一次价值相比的变化"
-      },
-      "wf": {
-        "title": "房产净值如何增长",
-        "label": "房产净值：购买时{{start}}，现在{{end}}",
-        "start": "购买时（{{date}}）",
-        "startNoLoan": "购买时（无贷款记录）",
-        "startShort": "购买时",
-        "borrowed": "借入于{{date}}",
-        "value": "价值变化：{{from}} → {{to}}",
-        "valueShort": "价值变化",
-        "repaid": "已还贷款：{{from}} → {{to}}",
-        "repaidShort": "已还",
-        "end": "现在（{{month}}）",
-        "endShort": "现在",
-        "repaidLoan": "已还{{loan}}：{{from}} → {{to}}",
-        "repaid_mortgage": "已还房贷：{{from}} → {{to}}",
-        "story": "购买时房产净值为{{start}}。此后已偿还贷款{{repaid}}；现在房产净值为{{end}}。",
-        "story_mortgage": "购买时房产净值为{{start}}。此后已偿还房贷{{repaid}}；现在房产净值为{{end}}。"
-      },
-      "tableMeta_other": "{{count}}条记录，最新的在前",
-      "vsPrevious": "与上一次价值相比",
-      "actions": "操作",
-      "equalsPrice": "= 购买价格",
       "live": {
         "last": "上一次价值，{{year}}年：{{value}}",
         "change": "与{{year}}年相比：{{change}} {{pct}}",
@@ -1255,7 +1162,36 @@
       "enterAny": "录入价值",
       "equityOf": "房产净值{{equity}}",
       "staleValue": "还没有{{year}}年的价值。按{{valued}}年的计算。",
-      "menuValue": "修改{{year}}年的价值"
+      "allOwn": "无贷款",
+      "editYear": "编辑{{year}}年的价值",
+      "facts": {
+        "value": "{{year}}年价值",
+        "atRate": "按{{date}}汇率 ≈ {{amount}}",
+        "since": "购入以来{{change}}",
+        "unchanged": "购买价格，此后未变",
+        "share": "房产净值",
+        "debt": "贷款余额",
+        "debt_mortgage": "房贷余额",
+        "debtOn": "截至{{date}}。",
+        "openLoan": "打开贷款",
+        "price": "购买价格"
+      },
+      "years": {
+        "title": "按年价值",
+        "price": "购买价格"
+      },
+      "grew": {
+        "title": "房产净值如何增长",
+        "start": "购买时，{{date}}",
+        "startNoLoan": "无贷款记录",
+        "borrowed": "借入，{{date}}",
+        "up": "房产升值",
+        "down": "房产贬值",
+        "repaid": "已还贷款",
+        "repaid_mortgage": "已还房贷",
+        "repaidLoan": "已还：{{loan}}",
+        "now": "现在"
+      }
     }
   },
   "ux": {
@@ -1263,70 +1199,36 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "余额在<b>{{count}}/{{of}}</b>个月中增长。",
-        "grewAll": "余额在全部<b>{{count}}/{{of}}</b>个月中都增长了。",
-        "expensePeak": "<b>{{month}}</b>支出高于平常：{{amount}}，平均为{{average}}。",
-        "belowAverage": "余额比其年平均值低{{amount}}。"
-      },
       "kpi": {
         "figures": "账户数据",
-        "balance": "余额，{{month}}",
+        "balance": "{{date}}余额",
         "atRate": "按{{date}}汇率 ≈ {{amount}}",
         "month": "当月",
         "year": "近一年",
-        "since": "自{{year}}年{{month}}末以来{{pct}}",
         "return": "年化收益率",
         "returnSince": "自{{year}}年{{month}}以来赚了{{gain}}",
         "returnShort_other": "{{count}}个月赚了{{gain}}；年化收益率需要 6 个月",
         "returnUnknown": "请在“月度结算”中填写转入或转出的金额",
-        "income": "进账，{{month}}",
-        "expense": "出账，{{month}}"
+        "balanceOf": "{{name}}，{{date}}余额"
       },
-      "range": {
-        "title": "近 12 个月：从<b>{{min}}</b>到<b>{{max}}</b>"
-      },
-      "yearAgo": "一年前",
       "balance": {
-        "title": "按月余额",
-        "period": "期间",
-        "window12": "12个月",
-        "windowAll": "全部时间",
-        "lastYear": "去年为虚线",
+        "lastYear": "去年",
         "label": "{{name}}：按月余额，{{from}} – {{to}}",
-        "biggest": "{{month}}：{{change}}，变化最大的月份"
-      },
-      "heat": {
-        "title": "逐月",
-        "meta_other": "{{count}}个月上升，{{down}}个月下降",
-        "label": "按月余额变化，{{from}} – {{to}}",
-        "less": "较少",
-        "more": "较多",
-        "note": "描边：最近一个已结算月份；虚线：无数据",
-        "biggestUp": "最大升幅：{{month}}，{{change}}。",
-        "biggestDown": "最大降幅：{{month}}，{{change}}。",
-        "unit": {
-          "one": "以{{currency}}计",
-          "thousand": "以千{{currency}}计",
-          "million": "以百万{{currency}}计"
-        }
+        "thisYear": "今年",
+        "show12": "12个月图表",
+        "showAll": "全部时间图表"
       },
       "flows": {
-        "title": "按月收入和支出",
-        "over12": "12个月内",
-        "overAll": "全部时间",
-        "meta": "{{over}}：收入{{income}}，支出{{expense}}，结余{{left}}",
-        "label": "{{name}}：按月收入和支出，{{from}} – {{to}}",
         "income": "收入",
-        "expense": "支出",
-        "left": "结余"
+        "expense": "支出"
       },
       "table": {
         "change": "变化",
-        "metaAll": "最新的在前，全部{{n}}个",
-        "metaLast": "最新的在前，最近{{n}}个",
+        "metaAll": "全部{{n}}个",
+        "metaLast": "最近{{n}}个，共{{total}}个",
         "noFlows": "此账户不保存收入或支出：只有月末余额。变化包括增长和存入。",
-        "amountsIn": "金额以{{currency}}计"
+        "amountsIn": "金额以{{currency}}计",
+        "transfers": "变化也包括账户之间的转账。"
       }
     }
   },

@@ -78,7 +78,6 @@
       "deleteText": "Der gesamte Monatsverlauf wird gelöscht.",
       "settings": "Kontoeinstellungen",
       "menu": "Aktionen für das Konto",
-      "tags": "Über das Konto",
       "ownerFilter": "Wessen Konten",
       "allCount": "Alle ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -489,9 +488,7 @@
       "deleted": "Kredit gelöscht",
       "deleteTitle": "Kredit „{{name}}“ löschen?",
       "balanceAtIssue": "Saldo bei Auszahlung",
-      "statusClosed": "Getilgt",
       "closedShort": "getilgt",
-      "closedOn": "Getilgt am {{date}}",
       "closedMismatch": "Als getilgt erfasst am {{stored}}; laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "closedMismatchNoDate": "Laut Tilgungsplan wurde er am {{payoff}} getilgt.",
       "useCloseDate": "{{date}} übernehmen",
@@ -527,8 +524,6 @@
       "ep": {
         "title": "Sondertilgungen",
         "addTitle": "Sondertilgung",
-        "strategy": "Was sie verringert hat",
-        "paid": "Gezahlt",
         "newPayment": "Neue Rate",
         "credited": "Auf die Tilgung angerechnet",
         "note": "Notiz",
@@ -539,10 +534,7 @@
         "added": "Sondertilgung hinzugefügt",
         "saved": "Sondertilgung gespeichert",
         "deleted": "Sondertilgung gelöscht",
-        "meta_one": "{{count}} Zahlung, {{total}}, neueste zuerst",
-        "meta_other": "{{count}} Zahlungen, {{total}}, neueste zuerst",
         "empty": "noch keine",
-        "actions": "Aktionen",
         "choose": "Was verringert wird und was es bringt",
         "lastPayment": "letzte Rate am {{date}}",
         "insteadTerm_one": "statt {{date}}, {{count}} Rate weniger",
@@ -561,12 +553,12 @@
         "versusRepay": "Bei {{pct}} pro Jahr bringt die Sondertilgung bis Ende {{date}} {{amount}} mehr",
         "versusLevel": "Bei {{pct}} pro Jahr liegen beide Wege bis Ende {{date}} etwa gleich auf",
         "reduced": {
-          "reduce_term": "Laufzeit",
-          "reduce_payment": "Rate"
-        }
+          "reduce_term": "kürzere Laufzeit",
+          "reduce_payment": "niedrigere Rate"
+        },
+        "editOn": "Sondertilgung vom {{date}} bearbeiten"
       },
       "schedule": {
-        "nextLabel": "Nächste Rate",
         "balanceAfter": "Saldo nach der Rate",
         "title": "Tilgungsplan",
         "payment": "Rate",
@@ -576,14 +568,15 @@
         "closing": "Restschuld",
         "empty": "Keine Daten für den Tilgungsplan. Prüfen Sie Kreditbetrag, Zinssatz, Laufzeit und Auszahlungsdatum",
         "next": "nächste Rate am {{date}}",
-        "lastOn": "letzte Rate am {{date}}",
-        "near_one": "Kommende Raten ({{count}} insgesamt)",
-        "near_other": "Kommende Raten ({{count}} insgesamt)",
         "recent": "Letzte Raten",
         "allRows_one": "{{count}} Rate",
         "allRows_other": "{{count}} Raten",
         "all": "Vollständiger Tilgungsplan",
-        "less": "Nur kommende Raten"
+        "less": "Nur kommende Raten",
+        "near": "Nächste Raten",
+        "ofInterest": "davon Zinsen {{amount}}",
+        "withEarly": "zuzüglich Sondertilgung {{amount}}",
+        "left": "danach {{amount}}"
       },
       "input": {
         "rate": "Zinssatz, % pro Jahr",
@@ -600,7 +593,6 @@
       "collateralHint": "Die Immobilie zeigt dann das Eigenkapital der Familie und den Anteil des Kredits an ihrem Wert.",
       "closeTotals": "Insgesamt gezahlt {{paid}}, davon Zinsen {{interest}}.",
       "head": {
-        "tags": "Details zum Kredit",
         "rate": "{{rate}} pro Jahr",
         "issued": "ausgezahlt am {{date}}",
         "collateral": "Sicherheit: <link/>",
@@ -609,24 +601,15 @@
         "delete": "Kredit löschen"
       },
       "kpi": {
-        "figures": "Zahlen zum Kredit",
         "balanceOn": "Saldo am {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "nach der Rate vom {{date}}",
         "payment": "Monatliche Rate",
-        "paymentMeta": "{{date}}, Zinsen {{interest}}",
-        "paymentNone": "Rate",
-        "noneLeft": "keine Raten mehr",
         "last": "Letzte Rate",
         "left_one": "noch {{count}} Rate",
         "left_other": "noch {{count}} Raten",
         "interest": "Noch zu zahlende Zinsen",
-        "toPay": "insgesamt {{amount}} zu zahlen",
         "repaidOn": "getilgt am {{date}}",
         "totalPaid": "Insgesamt gezahlt",
-        "ofInterest": "davon Zinsen {{amount}}",
-        "earlier": "Früher getilgt um",
-        "scheduledUntil": "der Tilgungsplan lief bis {{date}}"
+        "ofInterest": "davon Zinsen {{amount}}"
       },
       "form": {
         "renames_one": "Der neue Name gilt auch für die {{count}} Sondertilgung des Kredits",
@@ -634,31 +617,19 @@
       },
       "list": "Kredite",
       "listing": {
-        "until": "{{rate}}, bis {{date}}",
         "closed": "getilgt am {{date}}",
-        "payments": "Raten pro Monat",
-        "paymentsShare": "{{payment}}, {{share}} der Einnahmen",
-        "paymentsTrack": "Die Rate jedes Kredits in der Monatssumme",
-        "ends": "Wann sie enden",
-        "endsNext": "ab {{month}} bleiben nur {{payment}} pro Monat",
-        "endsLabel": "Laufzeiten der Kredite: von der Auszahlung bis zur letzten Rate"
+        "payment": "{{payment}} pro Monat",
+        "paymentShare": "{{payment}} pro Monat, {{share}} der Einnahmen",
+        "then": "Ab {{month}} sind es {{payment}}",
+        "repaid": "{{pct}} getilgt",
+        "until": "bis {{month}}"
       },
-      "term": {
-        "title": "Kreditlaufzeit",
-        "meta": "von der Auszahlung bis zur letzten Rate",
-        "issued": "ausgezahlt",
-        "today": "heute",
-        "last": "letzte Rate",
-        "repaid": "getilgt",
-        "without": "ohne Sondertilgungen",
-        "passed": "{{span}} lang gezahlt",
-        "left": "Noch {{span}}",
-        "ofDebt": "{{amount}} Schulden",
-        "cut": "Sondertilgungen haben {{span}} eingespart",
-        "ofInterest": "−{{amount}} Zinsen",
-        "early_one": "{{count}} Sondertilgung",
-        "early_other": "{{count}} Sondertilgungen",
-        "ofPrincipal": "{{amount}} von {{principal}} Schulden"
+      "summary": {
+        "of": "getilgt, {{amount}} von {{principal}}",
+        "share": "Getilgt",
+        "cut": "Sondertilgungen haben {{span}} und {{amount}} Zinsen eingespart.",
+        "cutTerm": "Sondertilgungen haben {{span}} eingespart.",
+        "cutInterest": "Sondertilgungen haben {{amount}} Zinsen eingespart."
       }
     },
     "close": {
@@ -1192,12 +1163,10 @@
         }
       },
       "accountCategories": {
-        "title": "Woher das Geld kommt und wohin es geht",
-        "meta": "über 12 Monate, nach Kategorie",
         "income": "Eingänge",
         "expense": "Ausgänge",
         "uncategorised": "Ohne Kategorie",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} im Jahr"
       }
     },
     "real_estate": {
@@ -1221,80 +1190,13 @@
       "deleteTitle": "Immobilie „{{name}}“ löschen?",
       "list": "Immobilien",
       "empty": "Noch keine Immobilien",
-      "valuations": "Wertverlauf",
-      "valuationOf": "Wert für {{year}}",
-      "changeFor": "{{change}} für {{year}}",
       "notInSnapshot": "Eine Immobilie ist noch nicht im Nettovermögen: Sie erscheint, sobald Sie einen Monat abschließen.",
-      "tags": "Über die Immobilie",
-      "bought": "gekauft am {{date}}",
       "menu": "Aktionen für die Immobilie",
       "menuEdit": "Immobilie bearbeiten",
       "menuLoan": "Kredit: {{name}}",
       "menuLink": "Hypothek verknüpfen: im Formular des Kredits unter Kredite",
       "menuDelete": "Immobilie löschen",
       "enter": "Wert für {{year}} eingeben",
-      "kpi": {
-        "figures": "Die Immobilie in Zahlen",
-        "value": "Wert",
-        "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
-        "since": "Seit dem Kauf",
-        "ofPrice": "{{pct}} des Preises {{price}}",
-        "perYear": "Durchschnitt pro Jahr",
-        "overYears_one": "über {{count}} Jahr: {{from}} → {{to}}",
-        "overYears_other": "über {{count}} Jahre: {{from}} → {{to}}",
-        "unchanged": "Kaufpreis, seither unverändert"
-      },
-      "eq": {
-        "figures": "Eigenkapital und Kredit",
-        "equity": "Eigenkapital",
-        "equityMeta": "Wert minus Kredit am {{date}}",
-        "madeOf": "Woraus sich der Wert {{value}} zusammensetzt",
-        "barLabel": "Der Wert: Eigenkapital {{equity}}, Kredit {{loan}}",
-        "equityShare": "Eigenkapital {{pct}}",
-        "loanShare": "Kredit {{pct}}",
-        "equityMeta_mortgage": "Wert minus Hypothek am {{date}}",
-        "loanShare_mortgage": "Hypothek {{pct}}",
-        "barLabel_mortgage": "Der Wert: Eigenkapital {{equity}}, Hypothek {{loan}}",
-        "debt": "Kredit",
-        "debt_mortgage": "Hypothek",
-        "openLoan": "Kredit öffnen"
-      },
-      "chart": {
-        "title": "Wert nach Jahr",
-        "meta": "seit dem Kauf",
-        "label": "Der Wert von {{name}} nach Jahr seit dem Kauf",
-        "purchase": "Kauf {{price}}, {{date}}",
-        "purchaseShort": "Kauf {{price}}",
-        "noValuation": "noch kein Wert",
-        "perYear": "pro Jahr",
-        "keyStep": "Wert, gilt für das ganze Jahr",
-        "keyBuy": "Kaufpreis",
-        "keyNow": "{{year}}: noch der Wert von {{valued}}",
-        "keyBar": "Änderung gegenüber dem vorherigen Wert"
-      },
-      "wf": {
-        "title": "Wie das Eigenkapital gewachsen ist",
-        "label": "Eigenkapital: {{start}} beim Kauf, {{end}} jetzt",
-        "start": "Beim Kauf ({{date}})",
-        "startNoLoan": "Beim Kauf (kein Kredit erfasst)",
-        "startShort": "Beim Kauf",
-        "borrowed": "Geliehen {{date}}",
-        "value": "Wertänderung: {{from}} → {{to}}",
-        "valueShort": "Wertänderung",
-        "repaid": "Kredit getilgt: {{from}} → {{to}}",
-        "repaidShort": "Getilgt",
-        "end": "Jetzt ({{month}})",
-        "endShort": "Jetzt",
-        "repaidLoan": "Getilgt {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Hypothek getilgt: {{from}} → {{to}}",
-        "story": "Beim Kauf betrug das Eigenkapital {{start}}. Seitdem wurden {{repaid}} des Kredits getilgt; das Eigenkapital beträgt jetzt {{end}}.",
-        "story_mortgage": "Beim Kauf betrug das Eigenkapital {{start}}. Seitdem wurden {{repaid}} der Hypothek getilgt; das Eigenkapital beträgt jetzt {{end}}."
-      },
-      "tableMeta_one": "{{count}} Eintrag, neueste zuerst",
-      "tableMeta_other": "{{count}} Einträge, neueste zuerst",
-      "vsPrevious": "gegenüber dem vorherigen Wert",
-      "actions": "Aktionen",
-      "equalsPrice": "= der Kaufpreis",
       "live": {
         "last": "der letzte Wert, {{year}}: {{value}}",
         "change": "gegenüber {{year}}: {{change}} {{pct}}",
@@ -1306,7 +1208,36 @@
       "enterAny": "Wert eingeben",
       "equityOf": "Eigenkapital {{equity}}",
       "staleValue": "Für {{year}} gibt es noch keinen Wert. Wir verwenden den von {{valued}}.",
-      "menuValue": "Wert für {{year}} bearbeiten"
+      "allOwn": "ohne Kredit",
+      "editYear": "Wert für {{year}} bearbeiten",
+      "facts": {
+        "value": "Wert für {{year}}",
+        "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
+        "since": "{{change}} seit dem Kauf",
+        "unchanged": "Der Kaufpreis, seitdem unverändert",
+        "share": "Eigenkapital",
+        "debt": "Restschuld des Kredits",
+        "debt_mortgage": "Restschuld der Hypothek",
+        "debtOn": "am {{date}}.",
+        "openLoan": "Kredit öffnen",
+        "price": "Kaufpreis"
+      },
+      "years": {
+        "title": "Wert nach Jahr",
+        "price": "Kaufpreis"
+      },
+      "grew": {
+        "title": "Wie das Eigenkapital gewachsen ist",
+        "start": "Beim Kauf, {{date}}",
+        "startNoLoan": "kein Kredit erfasst",
+        "borrowed": "Aufgenommen, {{date}}",
+        "up": "Die Immobilie wurde teurer",
+        "down": "Die Immobilie wurde billiger",
+        "repaid": "Kredit getilgt",
+        "repaid_mortgage": "Hypothek getilgt",
+        "repaidLoan": "Getilgt: {{loan}}",
+        "now": "Jetzt"
+      }
     }
   },
   "ux": {
@@ -1314,72 +1245,37 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "Der Saldo ist in <b>{{count}} von {{of}}</b> Monaten gestiegen.",
-        "grewAll": "Der Saldo ist in allen <b>{{count}} von {{of}}</b> Monaten gestiegen.",
-        "expensePeak": "Ausgaben über dem Üblichen <b>{{month}}</b>: {{amount}} gegenüber einem Durchschnitt von {{average}}.",
-        "belowAverage": "Der Saldo liegt {{amount}} unter seinem Jahresdurchschnitt."
-      },
       "kpi": {
         "figures": "Das Konto in Zahlen",
-        "balance": "Saldo, {{month}}",
+        "balance": "Saldo am {{date}}",
         "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
         "month": "Im Monat",
         "year": "Im Jahr",
-        "since": "{{pct}} seit Ende {{month}} {{year}}",
         "return": "Rendite pro Jahr",
         "returnSince": "{{gain}} verdient seit {{month}} {{year}}",
         "returnShort_one": "{{gain}} verdient in {{count}} Monat; die Jahresrendite braucht 6",
         "returnShort_other": "{{gain}} verdient in {{count}} Monaten; die Jahresrendite braucht 6",
         "returnUnknown": "Tragen Sie in „Monat abschließen“ ein, was eingezahlt oder entnommen wurde",
-        "income": "Eingegangen, {{month}}",
-        "expense": "Abgeflossen, {{month}}"
+        "balanceOf": "{{name}}, Saldo am {{date}}"
       },
-      "range": {
-        "title": "Über 12 Monate: von <b>{{min}}</b> bis <b>{{max}}</b>"
-      },
-      "yearAgo": "vor einem Jahr",
       "balance": {
-        "title": "Saldo nach Monat",
-        "period": "Zeitraum",
-        "window12": "12 Monate",
-        "windowAll": "Gesamter Zeitraum",
-        "lastYear": "Vorjahr gestrichelt",
+        "lastYear": "Vorjahr",
         "label": "{{name}}: der Saldo nach Monat, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, der stärkste Monat"
-      },
-      "heat": {
-        "title": "Monat für Monat",
-        "meta_one": "{{count}} Monat gestiegen, {{down}} gesunken",
-        "meta_other": "{{count}} Monate gestiegen, {{down}} gesunken",
-        "label": "Die Änderung des Saldos nach Monat, {{from}} – {{to}}",
-        "less": "weniger",
-        "more": "mehr",
-        "note": "umrandet: der letzte abgeschlossene Monat; gestrichelt: keine Daten",
-        "biggestUp": "Der größte Anstieg: {{month}}, {{change}}.",
-        "biggestDown": "Der größte Rückgang: {{month}}, {{change}}.",
-        "unit": {
-          "one": "in {{currency}}",
-          "thousand": "in Tausend {{currency}}",
-          "million": "in Millionen {{currency}}"
-        }
+        "thisYear": "dieses Jahr",
+        "show12": "Diagramm für 12 Monate",
+        "showAll": "Diagramm für den gesamten Zeitraum"
       },
       "flows": {
-        "title": "Einnahmen und Ausgaben nach Monat",
-        "over12": "über 12 Monate",
-        "overAll": "über den gesamten Zeitraum",
-        "meta": "{{over}}: Einnahmen {{income}}, Ausgaben {{expense}}, übrig {{left}}",
-        "label": "{{name}}: Einnahmen und Ausgaben nach Monat, {{from}} – {{to}}",
         "income": "Einnahmen",
-        "expense": "Ausgaben",
-        "left": "Übrig"
+        "expense": "Ausgaben"
       },
       "table": {
         "change": "Änderung",
-        "metaAll": "neueste zuerst, alle {{n}}",
-        "metaLast": "neueste zuerst, die letzten {{n}}",
+        "metaAll": "alle {{n}}",
+        "metaLast": "die letzten {{n}} von {{total}}",
         "noFlows": "Für dieses Konto werden keine Einnahmen oder Ausgaben geführt, nur der Saldo am Monatsende. Die Änderung ist Wachstum und Einzahlungen.",
-        "amountsIn": "Beträge in {{currency}}"
+        "amountsIn": "Beträge in {{currency}}",
+        "transfers": "Die Änderung enthält auch Umbuchungen zwischen Konten."
       }
     }
   },

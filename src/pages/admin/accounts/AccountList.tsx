@@ -8,12 +8,9 @@ import { fmtMonthYear } from '../../../lib/formatters'
 import { signed } from '../../../lib/pageHelpers'
 import { useMoney } from '../../../lib/privacy'
 import { OwnerAvatar } from '../../../components/ui/OwnerAvatar'
-import { TONES } from '../../assets/tones'
 import '../../../styles/assets.css'
 import '../../../styles/accounts.css'
 import { LIST_TYPES, listOrder, listType, ownersOf, type ListAccount } from './listOrder'
-import { MetaList } from '../../../components/ui/MetaList'
-import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 interface OwnerChipsProps {
   accounts: ListAccount[]
@@ -54,14 +51,13 @@ interface AccountListProps {
 }
 
 /**
- * The accounts screen's list: the groups by type, each with its tone and its subtotal in the snapshot's currency (an
+ * The accounts screen's list: the groups by type, each with its subtotal in the snapshot's currency (an
  * account without a rate is named, not counted as 0); a row — the owner's avatar, the name, the last closed month's
- * balance in its currency on the right, «owner, currency» (the code only when the family has several), the month's change. Keeps `side-list` / `side-list__item`: the record
+ * balance in its currency on the right, under them the owner and the month's change. Keeps `side-list` / `side-list__item`: the record
  * pane hides and refocuses through them.
  */
 export function AccountList({ label, accounts, members, baseCurrency, who, selected, onSelect, empty, query, onQuery, ownerFilter }: AccountListProps) {
   const { t } = useTranslation()
-  const several = useSeveralCurrencies()
   const money = useMoney()
   const shown = listOrder(accounts).filter(a => who === null || a.acc.member === who)
 
@@ -72,12 +68,10 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
       {a.acc.member ? <OwnerAvatar member={a.acc.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
       <span className="record-row__name">{a.acc.bank}</span>
       <span className="record-row__bal num">{a.balance === undefined ? '' : money(a.balance, a.acc.currency)}</span>
-      <span className="record-row__meta"><MetaList items={[ownerName(a.acc.member), several && a.acc.currency, a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) })]} /></span>
-      {a.change !== null && (
-        <span className="record-row__chg num">
-          {t('data.accounts.overMonth', { change: signed(a.change, v => money(v, a.acc.currency)) })}
-        </span>
-      )}
+      <span className="record-row__meta">{[
+        ownerName(a.acc.member), a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) }),
+        a.change !== null && t('data.accounts.overMonth', { change: signed(a.change, v => money(v, a.acc.currency)) }),
+      ].filter(Boolean).join(', ')}</span>
     </button>
   )
 
@@ -95,7 +89,7 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
         return (
           <div key={type} className="acc-group">
             <div className="acc-group__hd">
-              <span className="acc-group__title"><i className={`asset-swatch asset-tone--${TONES[type][0]}`} aria-hidden="true" />{t(`pages.assets.type.${type}`)}</span>
+              <h2 className="acc-group__title">{t(`pages.assets.type.${type}`)}</h2>
               {baseCurrency && <span className="num">{money(subtotal, baseCurrency)}{query?.trim() && `, ${t('data.accounts.filtered')}`}{noRate > 0 && `, ${t('pages.accounts.noRate', { count: noRate })}`}{older > 0 && `, ${t('data.accounts.olderBalance', { count: older })}`}</span>}
             </div>
             {rows.map(row)}

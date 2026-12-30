@@ -27,7 +27,7 @@ export const FOLDERS = ['src/components/ui', 'src/components/cards', 'src/pages/
 /** The shared stylesheets every block class of which must have an entry or a reason */
 export const SHARED_CSS = [
   'src/styles/controls.css', 'src/styles/unit-select.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ]
 
 /** The registry's source files, for the one-line check */
@@ -98,11 +98,13 @@ export const NOT_SHOWN: Record<string, string> = {
   '.disclosure': 'the surface of Disclosure, shown there',
   '.disclosure-group': 'the frame of DisclosureGroup, shown there',
   '.gl-chart': 'the frame of a chart on Goals, shown with its chart',
-  '.ln-chart': 'the frame of a chart on Loans, shown with its chart',
-  '.re-chart': 'the frame of a chart on Real estate, shown with its chart',
-  '.wchart': 'the frame of WindowChart, shown under WindowChart',
+  '.wchart': 'the frame of PeriodLine, shown there',
   '.cfband': 'the frame of the income and expenses band chart, shown with its chart',
-  '.acc-flows': 'the frame of an account flows chart, shown with its chart',
+  '.fact-list': 'the class of FactList, shown there',
+  '.bar-list': 'the class of BarList, shown there',
+  '.row-press': 'the press area over a whole row, seen only through the row it opens',
+  '.record-top': 'the layout of a record: the figure beside its facts, shown with Accounts, Real estate and Loans',
+  '.record-pair': 'the layout of a record: two cards side by side, shown with Accounts, Real estate and Loans',
   '.chart-key': 'a chart legend swatch, shown with its chart',
 }
 

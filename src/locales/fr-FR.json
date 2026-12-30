@@ -826,7 +826,6 @@
       "cushionOf": "objectif {{target}}",
       "netTwelve": "Reste après dépenses (12 mois)",
       "netWorthIncomplete": "Des soldes ou des taux de change de ce mois manquent : son patrimoine net n’est donc pas affiché.",
-      "changeLane": "par mois",
       "payments": {
         "title": "Prochaines échéances"
       }
@@ -1035,9 +1034,8 @@
     },
     "loans": {
       "title": "Crédits",
-      "calculatedNote": "Les soldes des crédits, les intérêts et les montants de remboursement sont calculés d’après l’échéancier. Vérifiez-les auprès de votre banque ; les montants réels peuvent différer.",
-      "owedOn": "Dû au {{date}}",
-      "inCapital": "{{amount}} fin {{month}}"
+      "calculatedNote": "Calculé d’après l’échéancier. Vérifiez auprès de votre banque.",
+      "owedOn": "Dû au {{date}}"
     },
     "real_estate": {
       "title": "Immobilier",

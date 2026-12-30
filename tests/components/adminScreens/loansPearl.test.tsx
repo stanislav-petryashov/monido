@@ -1,5 +1,5 @@
 // The Loans page on the demo family's loans as the mock-up drew them (today 10.11.2026, the closed month September 2026):
-// the family total, the rows, the KPIs, the early payments' effect, the preview of a new one for both
+// the family total, the rows, the loan's card, the early payments' effect, the preview of a new one for both
 // strategies, the close flow, the viewer, the phone's two screens.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
@@ -34,8 +34,8 @@ const SNAPSHOT = makeSnapshot({
 
 const stub = (tables: Record<string, unknown[]> = {}, answer = {}) => stubApi({ loans: [MORTGAGE, CAR], loan_early_payments: EPS, real_estate: [HOUSE], ...tables }, { answer: { '/api/snapshot': () => jsonResponse(SNAPSHOT), ...answer } })
 const render = (ui = <DataPage screen={LoansView} />) => renderAdmin(ui, { client: snapshotClient(SNAPSHOT), dashboard: true })
-/** The figure under a KPI's label, and the line under it */
-const kpi = (label: string) => { const v = screen.getAllByRole('term').find(t => t.textContent === label)!.nextElementSibling!; return [v.textContent, v.nextElementSibling?.textContent] }
+/** A fact's row in the loan's card: the label with its note, then the value */
+const fact = (label: string) => screen.getByText(label, { selector: 'dt' }).closest('div')!.textContent
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
@@ -44,41 +44,36 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); window.history.replaceState(null, '', '/') })
 
 describe('the Loans page on 10.11.2026', () => {
-  it('the list leads with the debt today and names the closed month’s figure under it', async () => {
+  it('the list leads with the debt today, the payments a month and what they become; a row gives the share repaid', async () => {
     stub()
     const { container } = render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on 11/10/2026$384,061$385,454 at the end of September')
+    expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on November 10$384,061$3,065 a month, 21.8% of income. From March 2029 it will be $2,570')
     const row = screen.getByRole('button', { name: new RegExp(MORTGAGE.name) })
     expect(row).toHaveTextContent('$371,728')
-    expect(row).toHaveTextContent('6.5%, until 06/15/2050')
+    expect(row).toHaveTextContent('11% repaid, until June 2050')
     expect(screen.getByRole('button', { name: /Car loan/ })).toHaveTextContent('$12,333')
-    expect(container.querySelector('.re-share')).toHaveTextContent('Payments a month$3,065, 21.8% of income')
-    expect(screen.getByText('from March 2029 only $2,570 a month is left')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Loan terms: from issue to the last payment' }).querySelectorAll('.ln-ends__bar')).toHaveLength(2)
   })
 
-  it('one balance per loan: the KPI, the row and the total agree; to pay − interest ahead = the balance', async () => {
+  it('one balance per loan: the card, the row and the total agree', async () => {
     stub()
     render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    expect(kpi('Balance on 11/10/2026')).toEqual(['$371,728', 'after the payment of 10/15/2026'])
-    expect(kpi('Monthly payment')).toEqual(['$2,570', '11/15/2026, interest $2,014'])
-    expect(kpi('Last payment')).toEqual(['06/15/2050', '284 payments left'])
-    expect(kpi('Interest still to pay')).toEqual(['$356,283', '$728,012 to pay in all'])
-    const term = screen.getByRole('region', { name: 'Loan term' })
-    expect([...term.querySelectorAll('.ln-time__rows > div')].map(r => r.textContent)).toEqual([
-      'Paid for 4 years 2 mo$44,272 of the $416,000 debt 10.6%', '23 years 7 mo left$371,728 of debt 89.4%', 'Early payments cut off 2 years 3 mo−$68,761 of interest', '4 early payments$22,500',
-    ])
-    expect(term).toHaveTextContent('without early payments09/15/2052')
+    expect(screen.getByRole('progressbar', { name: 'Repaid' })).toHaveAttribute('aria-valuetext', '11%')
+    expect(screen.getByText('repaid, $44,272 of $416,000')).toBeInTheDocument()
+    expect(screen.getByText('Early payments cut off 2 years 3 mo and $68,761 of interest.')).toBeInTheDocument()
+    expect(fact('Balance on November 10')).toBe('Balance on November 10$371,728')
+    expect(fact('Monthly payment')).toBe('Monthly paymentnext 11/15/2026$2,570')
+    expect(fact('Last payment')).toBe('Last payment284 payments left06/15/2050')
+    expect(fact('Interest still to pay')).toBe('Interest still to pay$356,283')
   })
 
-  it('the head: tags with the collateral as a link to Real estate, one primary, the menu', async () => {
+  it('the head: one line with the collateral as a link to Real estate, one primary, the menu', async () => {
     stub()
     render()
-    const tags = await screen.findByRole('list', { name: 'Loan details' })
-    expect(await within(tags).findByRole('link', { name: 'House on Maple Street' })).toHaveAttribute('href', '/real-estate#House%20on%20Maple%20Street')
-    expect([...tags.children].map(t => t.textContent)).toEqual(['RRyan', 'Mortgage', 'USD', '6.5% a year', 'issued 09/15/2022', 'collateral: House on Maple Street'])
+    const link = await screen.findByRole('link', { name: 'House on Maple Street' })
+    expect(link).toHaveAttribute('href', '/real-estate#House%20on%20Maple%20Street')
+    expect(link.parentElement).toHaveTextContent('Mortgage, Ryan, 6.5% a year, issued 09/15/2022, collateral: House on Maple Street')
     expect(screen.getByRole('button', { name: 'Early payment' })).toHaveClass('btn--primary')
   })
 
@@ -87,23 +82,21 @@ describe('the Loans page on 10.11.2026', () => {
     window.history.replaceState(null, '', `/loans#${encodeURIComponent(CAR.name)}`)
     render()
     expect(await screen.findByRole('heading', { name: CAR.name })).toBeInTheDocument()
-    expect(kpi('Balance on 11/10/2026')[0]).toBe('$12,333')
+    expect(fact('Balance on November 10')).toContain('$12,333')
     expect(screen.queryByText(/^Early payments of/)).toBeNull()
     expect(screen.getByText('none yet')).toBeInTheDocument()
   })
 
-  it('keeps the payment breakdown and bank figures labelled in the mobile records', async () => {
+  it('an early payment gives what it reduced and its note; a press opens it with the bank figures', async () => {
     stub()
-    const { container } = render()
-    await screen.findByRole('heading', { name: MORTGAGE.name })
-    const next = container.querySelector('.ln-sched [aria-current="true"]')!
-    expect(within(next as HTMLElement).getByText('Next payment')).toBeInTheDocument()
-    expect(next.querySelector('.ln-payment-amount')).toHaveAttribute('data-label', 'Payment')
-    expect(next.querySelector('.ln-payment-principal')).toHaveAttribute('data-label', 'Principal')
-    expect(next.querySelector('.ln-payment-balance')).toHaveAttribute('data-label', 'Balance after payment')
-    const bankRow = container.querySelector('.ln-eps tbody tr:last-child')!
-    expect([...bankRow.querySelectorAll('.ln-payment-bank')].map(l => l.textContent)).toEqual(['New payment: $2,597', 'Applied to principal: $4,991'])
-    expect(container.querySelector('.ln-eps tbody tr:first-child .ln-payment-bank')).toBeNull()
+    render()
+    const early = await screen.findByRole('region', { name: 'Early payments' })
+    expect(within(early).getAllByRole('listitem').map(r => r.textContent)).toEqual([
+      '02/09/2026shorter term$7,500', '08/14/2025lower payment$4,000', '02/08/2025shorter term$6,000', '02/20/2024lower payment$5,000',
+    ])
+    fireEvent.click(within(early).getByRole('button', { name: 'Edit the early payment of 02/20/2024' }))
+    expect(await within(early).findByLabelText(/^New payment/)).toHaveValue('2,597.36')
+    expect(within(early).getByLabelText(/^Applied to principal/)).toHaveValue('4,991.35')
   })
 
   it('privacy mode masks every amount, the list’s tracks keep their shapes', async () => {
@@ -111,8 +104,8 @@ describe('the Loans page on 10.11.2026', () => {
     stub()
     const { container } = render()
     await screen.findByRole('heading', { name: MORTGAGE.name })
-    for (const sel of ['.ln-list', '.kpis--facts', '.ln-time__rows', '.ln-eps', '.ln-sched']) expect(container.querySelector(sel)).not.toHaveTextContent(/\$\d/)
-    expect(container.querySelectorAll('.re-track i').length).toBeGreaterThan(0)
+    for (const sel of ['.ln-list', '.record-top', '.record-pair']) expect(container.querySelector(sel)).not.toHaveTextContent(/\$\d/)
+    expect(container.querySelectorAll('.ln-list .progress-track > i')).toHaveLength(2)
   })
 })
 
@@ -196,13 +189,10 @@ describe('the close flow', () => {
     expect(close).toHaveClass('btn--primary')
     expect(screen.queryByRole('button', { name: 'Early payment' })).toBeNull()
     expect(screen.getByText('The schedule says this loan was repaid on 10/20/2026. Confirm with your bank before closing it.')).toBeInTheDocument()
-    expect(kpi('Balance')).toEqual(['$0', 'repaid 10/20/2026'])
-    expect(kpi('Total paid')[1]).toMatch(/^of which interest \$3,59\d$/)
-    // the family figures leave it out at once: the debt, the payments, no «When they end» with one loan still paying
-    expect(screen.getByText('Owed on 11/10/2026').nextElementSibling).toHaveTextContent('$371,728')
-    expect(screen.getByText('Payments a month').nextElementSibling).toHaveTextContent('$2,570, 21.8% of income')
-    expect(screen.queryByText('When they end')).toBeNull()
-    expect(document.querySelector('.re-share .re-track')).toBeNull()
+    expect(screen.getByText('repaid 10/20/2026')).toBeInTheDocument()
+    expect(fact('Total paid')).toMatch(/^Total paidof which interest \$3,59\d\$28,61\d$/)
+    // the family figures leave it out at once: the debt, the payments, no «then» with one loan still paying
+    expect(document.querySelector('.ln-total')).toHaveTextContent(/^Owed on November 10\$371,728\$2,570 a month, 21\.8% of income$/)
     fireEvent.click(close)
     const dialog = await screen.findByRole('dialog')
     expect(dialog).toHaveTextContent(/Record the loan as closed on 10\/20\/2026\..*Total paid \$28,61\d, of which interest \$3,59\d\./)
@@ -239,7 +229,7 @@ describe('on a phone', () => {
       render()
       fireEvent.click(await screen.findByRole('button', { name: new RegExp(MORTGAGE.name) }))
       expect(await screen.findByRole('heading', { name: MORTGAGE.name })).toBeInTheDocument()
-      expect(screen.getByRole('region', { name: 'Loan term' })).toBeInTheDocument()
+      expect(screen.getByRole('region', { name: 'Next payments' })).toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: 'Early payment' }))
       fireEvent.change(within(document.querySelector<HTMLElement>('.ln-editor')!).getByLabelText(/^Amount \(/), { target: { value: '5000' } })
       fireEvent.click(screen.getByRole('button', { name: 'Loans' }))

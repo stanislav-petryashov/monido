@@ -141,7 +141,6 @@
 .side-list { padding: var(--sp-1); display: flex; flex-direction: column; gap: var(--sp-05); }
 
 .admin-panel {   padding: var(--card-pad); }
-.admin-chart { margin-top: var(--sp-2); }
 .admin-panel__name { color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; overflow-wrap: anywhere; }
 
 
@@ -389,7 +388,7 @@
 
 
 .close-view { container: close-form / inline-size; }
-@media (min-width: 901px) { .acc-split { grid-template-columns: clamp(320px, 30%, 420px) minmax(0, 1fr); } }
+@media (min-width: 901px) { .acc-split { grid-template-columns: 320px minmax(0, 1fr); } }
 @container workspace (width < 48rem) { .acc-split > .record-detail { display: none; } .acc-split.admin-split--detail > .record-detail { display: block; } .acc-split.admin-split--detail > .side-list { display: none; } .acc-split .record-detail__back { display: inline-flex; } }
 
 

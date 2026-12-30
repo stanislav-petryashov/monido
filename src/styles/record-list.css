@@ -6,10 +6,11 @@
 .record-row > .lane__avatar { grid-column: 1; grid-row: 1 / span 2; align-self: start; width: 28px; height: 28px; }
 .record-row__name { min-width: 0; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
 .record-row__bal { color: var(--text-1); font-size: var(--fs-sm); text-align: right; white-space: nowrap; }
-.record-row__meta, .record-row__chg, .re-row__eq { grid-column: 2 / -1; color: var(--text-3); font-size: var(--fs-meta); overflow-wrap: anywhere; }
+.record-row__bar { grid-column: 2 / -1; }
+.record-row__meta, .record-row__chg { grid-column: 2 / -1; color: var(--text-3); font-size: var(--fs-meta); overflow-wrap: anywhere; }
 /* no avatar in the list: the name starts at the edge */
 .side-list__item.record-row--plain { grid-template-columns: minmax(0, 1fr) auto; }
-.record-row--plain > :is(.record-row__meta, .record-row__chg, .re-row__eq) { grid-column: 1 / -1; }
+.record-row--plain > :is(.record-row__meta, .record-row__chg) { grid-column: 1 / -1; }
 /* the row that names a group and sums it */
 .record-row--head .record-row__name { font-size: var(--fs-lg); font-weight: 600; }
 /* the change stands under the amount, the facts under the name */
@@ -20,6 +21,7 @@
   .side-list__item.record-row { grid-template-columns: 40px minmax(0, 1fr); }
   .record-row__name { grid-column: 2; grid-row: 1; }
   .record-row__meta { grid-column: 2; grid-row: 2; }
-  .record-row__bal, .record-row__chg, .re-row__eq { grid-column: 1 / -1; text-align: left; max-width: 100%; white-space: normal; }
+  .record-row__bar { grid-row: 3; }
+  .record-row__bal, .record-row__chg { grid-column: 1 / -1; text-align: left; max-width: 100%; white-space: normal; }
   .record-row__bal { overflow-wrap: anywhere; }
 }

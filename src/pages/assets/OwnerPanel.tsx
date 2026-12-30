@@ -7,7 +7,7 @@ import { fmtMoney, fmtPct } from '../../lib/formatters'
 import { ownerName } from '../../lib/ownerName'
 import { signed } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
-import { holdingKey, ownerKey } from './tones'
+import { holdingKey, ownerKey } from './keys'
 
 interface OwnerPanelProps {
   owner: string

@@ -45,11 +45,9 @@ describe('shared UI ownership', () => {
     'src/components/finance/MonthRecapTable.tsx',
     'src/components/finance/availability/FlowBar.tsx',
     'src/modules/cashflow/BreakdownBlock.tsx',
-    'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',
     'src/pages/admin/accounts/MonthTable.tsx',
-    'src/pages/admin/loans/EarlyPaymentsTable.tsx',
-    'src/pages/admin/loans/ScheduleTable.tsx',
+    'src/pages/admin/loans/view/Schedule.tsx',
     'src/pages/cashflow/CapitalHistory.tsx',
     // the flow card's Table view: the catalog's reading table (.page-table), which has no component to go through
     'src/pages/cashflow/IncomeCard.tsx',

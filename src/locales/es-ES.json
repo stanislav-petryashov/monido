@@ -826,7 +826,6 @@
       "cushionOf": "objetivo {{target}}",
       "netTwelve": "Queda tras los gastos (12 meses)",
       "netWorthIncomplete": "Faltan algunos saldos o tipos de cambio de este mes, así que no se muestra su patrimonio neto.",
-      "changeLane": "al mes",
       "payments": {
         "title": "Próximas cuotas"
       }
@@ -1035,9 +1034,8 @@
     },
     "loans": {
       "title": "Préstamos",
-      "calculatedNote": "Los saldos, intereses e importes de amortización de los préstamos se calculan a partir del cuadro. Compruébalos con tu banco; los importes reales pueden diferir.",
-      "owedOn": "Pendiente a {{date}}",
-      "inCapital": "{{amount}} a finales de {{month}}"
+      "calculatedNote": "Calculado a partir del cuadro. Compruébalo con tu banco.",
+      "owedOn": "Pendiente a {{date}}"
     },
     "real_estate": {
       "title": "Inmuebles",

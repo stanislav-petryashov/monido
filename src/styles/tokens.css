@@ -59,17 +59,11 @@
   --debt-16:   #FAE6E9;
   --debt-text: #97313F;
 
-  /* Asset types on the Assets page, each a family of tones by rank (the largest holding takes the base tone): real
-     estate a teal, brokerage an amber, bank a blue. Not --primary: it would read as "selected". */
-  --asset-re:   #1F6E7C;
-  --asset-re-2: #86C1CB;
+  /* Asset types: a second broker on the Overview ring is amber; the parts of Available money that are spoken for are blues */
   --asset-br:   #A34B08;
-  --asset-br-2: #E2A56F;
-  --asset-br-3: #F0C9A4;
   --asset-bk:   var(--chart-7);
   --asset-bk-2: #8FB0E0;
   --asset-bk-3: #BCD0EE;
-  --asset-ot:   #6B767E;  /* other holdings (crypto): a neutral, no type colour of their own */
 
   /* People: four hues, ordered so neighbours are ≥60° apart (blue, amber, plum) */
   --member-1: #2B5F7A;
@@ -177,14 +171,9 @@
   --debt-16:   #40262C;
   --debt-text: #F5A9B3;
   /* the asset tones turn round on the dark ground: the base tones are the light ones, the ranks go darker */
-  --asset-re:   #3FA9BC;
-  --asset-re-2: #2C7C8B;
   --asset-br:   #E08A3C;
-  --asset-br-2: #B76A28;
-  --asset-br-3: #8C521F;
   --asset-bk-2: #5A7FB8;
   --asset-bk-3: #3F5E8F;
-  --asset-ot:   #87959D;
   --member-1: #7FBAD3;
   --member-2: #E3B964;
   --member-3: #C79BD6;
@@ -339,7 +328,7 @@ h2 { text-wrap: balance; }
   border-radius: var(--r-tile);
 }
 /* The bar track: shares, progress and terms; the page sets its height and what fills it */
-.cf-track, .re-track, .gl-track, .acc-where__bar, .household-review__track, .equity-breakdown__track, .ln-time__bar {
+.cf-track, .gl-track, .household-review__track {
   background: var(--track);
   border-radius: var(--r-pill);
 }
@@ -381,7 +370,7 @@ h2 { text-wrap: balance; }
 }
 .pills__item:disabled { color: var(--text-3); }
 .pills__item:has(> .lane__avatar) { display: inline-flex; align-items: center; gap: var(--sp-1); }
-.pills__item > .lane__avatar, .acc-tag .lane__avatar { width: 20px; height: 20px; font-size: var(--fs-meta); }
+.pills__item > .lane__avatar { width: 20px; height: 20px; font-size: var(--fs-meta); }
 
 .alert { border-radius: var(--r-card); padding: var(--sp-15) var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--fs-sm); }
 .alert--warning { background: var(--warning-16); color: var(--warning-text); }
@@ -624,7 +613,7 @@ summary:focus-visible {
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
-:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .ln-total__v, .avail-hero__big, .close-bar__value,
+:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .avail-hero__big, .close-bar__value,
   .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */
@@ -945,8 +934,8 @@ summary:focus-visible {
 /* what two people hold jointly: both initials overlapping in the place of one */
 .lane__avatar--pair { position: relative; background: none; }
 .lane__avatar--pair > .lane__avatar { position: absolute; top: 0; left: 0; width: 17px; height: 17px; font-size: var(--fs-meta); }
-:is(.pills__item, .acc-tag) .lane__avatar--pair { width: 32px; }
-:is(.pills__item, .acc-tag) .lane__avatar--pair > .lane__avatar { width: 20px; height: 20px; }
+.pills__item .lane__avatar--pair { width: 32px; }
+.pills__item .lane__avatar--pair > .lane__avatar { width: 20px; height: 20px; }
 .lane__avatar--pair > .lane__avatar + .lane__avatar { inset: auto 0 0 auto; }
 
 /* The twelve months' net: the figure above the bars */
@@ -1101,7 +1090,6 @@ summary:focus-visible {
 .kpi__meta--ok { color: var(--success-text); }
 .kpi__meta--late { color: var(--warning-text); }
 .kpis--facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-15) 0; margin: var(--sp-3) 0 0; border-top: 1px solid var(--rule); }
-.kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpis--facts .kpi { padding: var(--sp-15) var(--sp-2) 0 0; border-top: 0; }
 .kpis--facts .kpi + .kpi { padding-left: var(--sp-2); border-left: 1px solid var(--rule); }
 .kpis--facts .kpi__value { white-space: nowrap; }
@@ -1114,15 +1102,10 @@ summary:focus-visible {
 }
 /* in a record's panel the row follows the panel's width, not the window's */
 @container record (max-width: 46rem) {
-  .kpis--facts:not(.kpis--three) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpis--facts:not(.kpis--three) .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
-}
-/* three figures stay in one row while a sum fits a third */
-@container record (max-width: 36rem) {
-  .kpis--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpis--three .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  .kpis--facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis--facts .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
 }
 @container record (max-width: 25rem) {
-  .kpis--facts:not(.re-eq) { gap: var(--sp-2); border: 0; }
-  .kpis--facts:not(.re-eq) .kpi, .kpis--facts:not(.re-eq) .kpi + .kpi { padding: 0; border: 0; }
+  .kpis--facts { gap: var(--sp-2); border: 0; }
+  .kpis--facts .kpi, .kpis--facts .kpi + .kpi { padding: 0; border: 0; }
 }

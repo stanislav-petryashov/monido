@@ -70,7 +70,7 @@ describe('Accounts screen', () => {
     members: [{ rowid: 1, name: 'Robin' }],
   }, { answer })
 
-  it('shows the income and expenses chart for an account that has two months of flows', async () => {
+  it('shows the income and expense columns for an account that has flows', async () => {
     const flow = { bank: 'Brisaluna Bank', member: 'Robin', active_income: 0, passive_income: 500, expense: 1350, currency: 'EUR' }
     const balance = { class: 'bank', name: 'Brisaluna Bank', value: 5800, currency: 'EUR', member: 'Robin' }
     stubApi({
@@ -79,8 +79,8 @@ describe('Accounts screen', () => {
       currencies: [{ rowid: 1, code: 'EUR' }], members: [{ rowid: 1, name: 'Robin' }],
     })
     renderPage(<DataPage screen={AccountsView} />)
-    expect(await screen.findByRole('heading', { name: 'Income and expenses by month' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Brisaluna Bank: income and expenses by month, April 2031 – May 2031' })).toBeInTheDocument()
+    expect(await screen.findByRole('columnheader', { name: 'Income' })).toBeInTheDocument()
+    expect(screen.getByText('The change includes transfers between accounts.')).toBeInTheDocument()
   })
 
   it('defaults a new account to the family currency and keeps an existing account currency', async () => {
@@ -120,11 +120,11 @@ describe('Accounts screen', () => {
     expect(add).not.toHaveClass('btn--ghost')
   })
 
-  it('captions each account with member and currency, and marks the chosen one', async () => {
+  it('captions each account with its owner, and marks the chosen one', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
     const second = await screen.findByRole('button', { name: /Quillmark Bank/ })
-    expect(second.querySelector('.record-row__meta')?.textContent).toBe('Robin RUB')
+    expect(second.querySelector('.record-row__meta')?.textContent).toBe('Robin')
     expect(second).not.toHaveAttribute('aria-current')
     fireEvent.click(second)
     expect(second).toHaveAttribute('aria-current', 'true')
@@ -159,16 +159,15 @@ describe('Accounts screen', () => {
       assets: [{ rowid: 1, date: '2031-05-31', class: 'broker', name: 'Broker', value: 28000, currency: 'RUB', member: 'Shared' }],
     })
     renderPage(<DataPage screen={AccountsView} />)
-    await waitFor(() => expect(document.querySelector('.record-row__meta')?.textContent).toBe('Joint RUB'))
+    await waitFor(() => expect(document.querySelector('.record-row__meta')?.textContent).toBe('Joint'))
     expect(screen.getByText('Brokerage accounts')).toBeInTheDocument()
   })
 
-  it('heads the account with its tags and keeps settings, close and delete in the «···» menu', async () => {
+  it('heads the account with its name and keeps settings, close and delete in the «···» menu', async () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />)
     await screen.findByRole('button', { name: /Brisaluna Bank/ })
     expect(screen.getByRole('heading', { level: 2, name: 'Brisaluna Bank' })).toBeInTheDocument()
-    expect(within(screen.getByRole('list', { name: 'About the account' })).getAllByRole('listitem').map(li => li.textContent)).toEqual(['RRobin', 'Bank', 'EUR'])
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Account actions' }))
     expect(screen.getAllByRole('menuitem').map(i => i.textContent)).toEqual(['Account settings', 'Close account', 'Delete'])
@@ -449,7 +448,7 @@ describe('Accounts screen and the closed months', () => {
   it('marks a month the dashboard does not count yet', async () => {
     stub('2031-05')
     renderPage(<DataPage screen={AccountsView} />)
-    const row = (await screen.findByText('Jun 2031')).closest('tr') as HTMLElement
+    const row = (await screen.findByText('June 2031')).closest('tr') as HTMLElement
     expect(within(row).getByText('not closed: the dashboard does not count it')).toBeInTheDocument()
     expect(within(screen.getByText('May 2031').closest('tr') as HTMLElement).queryByText(/not closed/)).toBeNull()
   })
@@ -695,7 +694,7 @@ describe('Accounts screen account links', () => {
     stubApi({ assets })
     renderPage(<DataPage screen={AccountsView} />)
     const list = await screen.findByRole('group', { name: 'Accounts' })
-    await waitFor(() => expect(within(list).getAllByRole('button', { name: /USD/ })).toHaveLength(2))
+    await waitFor(() => expect(within(list).getAllByRole('button')).toHaveLength(2))
     expect(list.querySelector('[aria-current="true"]')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Account actions' })).toBeNull()
     fireEvent.click(within(list).getByRole('button', { name: /A\|B/ }))
@@ -821,22 +820,20 @@ describe('Accounts screen: the grouped list and the head', () => {
     }
   })
 
-  it('groups by type with the type\'s tone; a row shows the month\'s signed change in its currency', async () => {
+  it('groups by type; a row shows the month\'s signed change in its currency', async () => {
     stubApi(tables, { answer: lastClosed('2031-05') })
     const { container } = renderPage(<DataPage screen={AccountsView} />)
     await waitFor(() => expect(items()).toHaveLength(4))
     const groups = [...container.querySelectorAll('.acc-group__title')]
     expect(groups.map(g => g.textContent)).toEqual(['Bank accounts', 'Brokerage accounts'])
-    expect(groups[0].querySelector('.asset-tone--bk')).not.toBeNull()
-    expect(groups[1].querySelector('.asset-tone--br')).not.toBeNull()
     const harbor = screen.getByRole('button', { name: /Harborline Checking/ })
-    expect(within(harbor).getByText('+$1,720 this month')).not.toHaveClass('asset-up')
+    expect(within(harbor).getByText('Ryan, +$1,720 this month')).toBeInTheDocument()
     expect(within(harbor).getByText('$10,520')).toBeInTheDocument()
     fireEvent.click(harbor)
-    // the KPI strip's balance is the same month's
-    expect(await screen.findByText('Balance, May 2031')).toBeInTheDocument()
-    expect(screen.getByText('Balance, May 2031').nextElementSibling).toHaveTextContent('$10,520')
-    expect(within(screen.getByRole('button', { name: /Rheinau Bank/ })).getByText('+€210 this month')).toBeInTheDocument()
+    // the detail's balance is the same month's
+    expect(await screen.findByText('Ryan, balance on May 31')).toBeInTheDocument()
+    expect(screen.getByText('Ryan, balance on May 31').nextElementSibling).toHaveTextContent('$10,520')
+    expect(within(screen.getByRole('button', { name: /Rheinau Bank/ })).getByText('Annika, +€210 this month')).toBeInTheDocument()
   })
 
   const snapshotAccounts = [
@@ -852,8 +849,8 @@ describe('Accounts screen: the grouped list and the head', () => {
     withSnapshot('2031-06-30')
     renderPage(<DataPage screen={AccountsView} />)
     fireEvent.click(await screen.findByRole('button', { name: /Rheinau Bank/ }))
-    expect(await screen.findByText('Balance, May 2031')).toBeInTheDocument()
-    expect(screen.getByText('Balance, May 2031').parentElement).not.toHaveTextContent('≈')
+    expect(await screen.findByText('Annika, balance on May 31')).toBeInTheDocument()
+    expect(screen.getByText('Annika, balance on May 31').parentElement).not.toHaveTextContent('≈')
     expect(screen.queryByText(/at the rate of/)).toBeNull()
   })
 
@@ -863,11 +860,8 @@ describe('Accounts screen: the grouped list and the head', () => {
     // an account without a rate is named beside the subtotal, not counted as 0 silently
     await waitFor(() => expect([...container.querySelectorAll('.acc-group__hd .num')].map(n => n.textContent)).toEqual(['$26,513, without a rate: 1, not counted: 1 with an older balance', '$35,900']))
     // an account whose newest balance is older than the last closed month names that month
-    expect(screen.getByRole('button', { name: /Old Savings/ }).querySelector('.record-row__meta')?.textContent).toBe('Annika USD on Mar 2031')
-    // the larger bank account takes the base tone, the smaller the next one
-    fireEvent.click(screen.getByRole('button', { name: /Harborline Checking/ }))
-    expect(container.querySelector('.acc-head .asset-tone--bk-2')).not.toBeNull()
-    // the KPI strip: a foreign account in the snapshot currency at the snapshot's rate of the same month
+    expect(screen.getByRole('button', { name: /Old Savings/ }).querySelector('.record-row__meta')?.textContent).toBe('Annika, on Mar 2031')
+    // a foreign account in the snapshot currency at the snapshot's rate of the same month
     fireEvent.click(screen.getByRole('button', { name: /Rheinau Bank/ }))
     expect(await screen.findByText('≈ $15,993 at the rate of May 31, 2031')).toBeInTheDocument()
   })

@@ -24,7 +24,7 @@ import { calculationWarnings } from '../lib/snapshotSelectors'
 import { assetRecordPaths } from '../lib/assetRecords'
 import '../styles/assets.css'
 import { OwnerPanel } from './assets/OwnerPanel'
-import { holdingKey, ownerKey } from './assets/tones'
+import { holdingKey, ownerKey } from './assets/keys'
 import { useSnapshot } from '../lib/useFinanceData'
 
 /** ECharts is heavy and the full history is a second look: it loads only when its disclosure is opened. */

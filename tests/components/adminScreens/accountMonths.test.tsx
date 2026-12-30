@@ -38,22 +38,25 @@ const spending = {
 const withSpending = { answer: { '/api/spending': () => jsonResponse(spending) } }
 
 describe('Accounts: where the money comes from and goes', () => {
-  it('sums the account\'s lines over 12 months by category, with shares and the uncategorised rest', async () => {
+  it('sums the account\'s lines over 12 months by category, a card each way, with the uncategorised rest', async () => {
     stubApi(tables(), withSpending)
     renderPage(<DataPage screen={AccountsView} />)
-    const card = (await screen.findByRole('heading', { name: 'Where the money comes from and goes' })).closest('section') as HTMLElement
-    const rows = (side: string) => [...within(card).getByRole('heading', { name: new RegExp(`^${side}`) }).parentElement!.querySelectorAll('li')].map(li => li.textContent)
-    expect(within(card).getByRole('heading', { name: 'Comes in$2,000' })).toBeInTheDocument()
-    expect(rows('Comes in')).toEqual(['Salary$1,900 (95%)', 'Uncategorised$100 (5%)'])
-    expect(within(card).getByRole('heading', { name: 'Goes out$1,200' })).toBeInTheDocument()
-    expect(rows('Goes out')).toEqual(['Groceries$500 (42%)', 'Rent$100 (8%)', 'Uncategorised$600 (50%)'])
+    const card = async (name: string) => (await screen.findByRole('heading', { name })).closest('section') as HTMLElement
+    const rows = (of: HTMLElement) => [...of.querySelectorAll('li')].map(li => li.textContent)
+    const income = await card('Comes in'), expense = await card('Goes out')
+    expect(income).toHaveTextContent('$2,000 over the year')
+    expect(rows(income)).toEqual(['Salary$1,900', 'Uncategorised$100'])
+    expect(expense).toHaveTextContent('$1,200 over the year')
+    expect(rows(expense)).toEqual(['Groceries$500', 'Rent$100', 'Uncategorised$600'])
+    // a bar is the category's share of the side
+    expect(income.querySelector('.progress-track > i')).toHaveStyle({ width: '95%' })
   })
 
   it('is not drawn for an account without lines', async () => {
     stubApi(tables())
     renderPage(<DataPage screen={AccountsView} />)
-    await screen.findByRole('heading', { name: 'Income and expenses by month' })
-    expect(screen.queryByRole('heading', { name: 'Where the money comes from and goes' })).toBeNull()
+    await screen.findByRole('columnheader', { name: 'Income' })
+    expect(screen.queryByRole('heading', { name: 'Comes in' })).toBeNull()
   })
 })
 
@@ -67,7 +70,7 @@ describe('Accounts: the monthly table', () => {
     const t = await table()
     expect(within(t).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Month', 'Balance', 'Change', 'Income', 'Expenses', 'Edit'])
     expect(cells(t, 'May 2031')).toEqual(['May 2031', '1,200', '+200', '1,000', '600', ''])
-    expect(cells(t, 'Apr 2031')).toEqual(['Apr 2031', '1,000', '—', '1,000', '600', ''])
+    expect(cells(t, 'April 2031')).toEqual(['April 2031', '1,000', '—', '1,000', '600', ''])
     expect(screen.queryByText(/No income or expenses are kept/)).toBeNull()
   })
 

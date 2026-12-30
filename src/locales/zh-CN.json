@@ -802,7 +802,6 @@
       "cushionOf": "目标{{target}}",
       "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
-      "changeLane": "每月",
       "payments": {
         "title": "近期还款"
       }
@@ -1003,9 +1002,8 @@
     },
     "loans": {
       "title": "贷款",
-      "calculatedNote": "贷款余额、利息和结清金额根据还款计划计算。请与银行核对；实际金额可能不同。",
-      "owedOn": "{{date}}欠款",
-      "inCapital": "截至{{month}}底为{{amount}}"
+      "calculatedNote": "根据还款计划计算，请与银行核对。",
+      "owedOn": "{{date}}欠款"
     },
     "real_estate": {
       "title": "房产",

@@ -1,7 +1,6 @@
 import { OwnerAvatar } from '../src/components/ui/OwnerAvatar'
 import '../src/styles/accounts.css'
 import '../src/styles/finance.css'
-import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { routesFor } from '../src/routes'
 import { TitleRow } from '../src/components/layout/TitleRow'
@@ -9,12 +8,10 @@ import { Freshness } from '../src/components/layout/Freshness'
 import { CurrencySwitch } from '../src/components/layout/CurrencySwitch'
 import { Sidebar } from '../src/components/layout/Sidebar'
 import { BottomBar } from '../src/components/layout/BottomBar'
-import { WindowChart } from '../src/pages/overview/WindowChart'
 import { CloseOwnerGroup } from '../src/pages/admin/CloseOwnerGroup'
 import { AmountInput } from '../src/pages/admin/ui/AmountInput'
 import { DisclosureChevron } from '../src/components/ui/DisclosureChevron'
 import { fmtCurrency, fmtDay } from '../src/lib/formatters'
-import { useDashboard } from '../src/lib/dashboardState'
 import { onMediaChange, PHONE, useMedia } from '../src/lib/media'
 // Stateful samples for the catalog: the real components with a little local state, or behind a button when they block
 // the page (a modal). Components only (react-refresh).
@@ -135,13 +132,6 @@ export function CloseOwnerGroupSample() {
       </div>)}
     </div></td></tr>}
   </CloseOwnerGroup>
-}
-
-export function HistorySample({ window }: Pick<ComponentProps<typeof WindowChart>, 'window'>) {
-  const compact = useMedia(PHONE)
-  const { fmt, fmtCompact } = useDashboard()
-  return <WindowChart window={window} compact={compact} label="Assets history" field="assets"
-    fmtCompact={fmtCompact} value={fmt(window.points[window.index].assets)} />
 }
 
 export function NavigationSample() {

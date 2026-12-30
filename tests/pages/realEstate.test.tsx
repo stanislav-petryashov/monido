@@ -1,9 +1,10 @@
-// The Real estate page in the design code: list + detail, the notice, the KPIs, equity of a linked property, the
-// value chart, the equity waterfall, the editor in place, privacy, rights and the phone's two screens.
+// The Real estate page: list + detail, the missing valuation, the equity of a linked property, how it grew, the value by
+// year with its editor, privacy, rights and the phone's two screens.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../src/pages/admin/DataPage'
+import { EquityGrowth } from '../../src/modules/real-estate/view/EquityGrowth'
 import { RealEstateScreen } from '../../src/modules/real-estate/RealEstateScreen'
-import { EquityWaterfall } from '../../src/modules/real-estate/view/EquityWaterfall'
+import type { EquityStep } from '../../src/domain/realEstate'
 import { resetAuth, setAuth } from '../../src/lib/authState'
 import { jsonResponse, stubApi } from '../helpers/http'
 import { renderAdmin, stubPrivacyOn } from '../helpers/render'
@@ -43,24 +44,24 @@ function stub({ rows = ROWS, linked = true, extra = {} }: { rows?: unknown[]; li
 
 const render = () => renderAdmin(<DataPage screen={RealEstateScreen} />)
 const rowOf = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
-const kpi = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling?.textContent
+const card = (title: string) => within(screen.getByRole('region', { name: title }))
+/** A fact's row in the property's top card, its note included */
+const fact = (label: string) => screen.getByText(label, { selector: 'dt *, dt' }).closest('.fact-list > div')?.textContent
+const years = () => [...document.querySelectorAll('.bar-list__row')].map(r => r.textContent)
 /** The page once the snapshot came: the total over the list is drawn from it */
-const ready = async () => { await screen.findByText('Value', { selector: 'dt' }); await waitFor(() => expect(document.querySelector('.acc-group__hd .num')?.textContent).toMatch(/\$|•/)) }
+const ready = async () => { await screen.findByText(/^Value for \d{4}$/); await waitFor(() => expect(document.querySelector('.acc-group__hd .num')?.textContent).toMatch(/\$|•/)) }
 
 afterEach(() => { window.history.replaceState(null, '', '/'); vi.unstubAllGlobals() })
 
 describe('Real estate: the list', () => {
-  it('sorts by value, gives the latest change, an equity line only to the linked property', async () => {
+  it('sorts by value; under the name the owner and the equity, or that there is no loan', async () => {
     stub()
     render()
     await ready()
     const rows = screen.getAllByRole('button', { name: /House on Maple Street|Apartment in Leipzig/ }).filter(b => b.classList.contains('side-list__item'))
     expect(rows.map(r => r.querySelector('.record-row__name')!.textContent)).toEqual([HOUSE, FLAT])
-    expect(rows[0]).toHaveTextContent('Robin USD')
-    expect(rows[0]).toHaveTextContent('+$16,500 for 2025')
-    expect(rows[0]).toHaveTextContent('equity $195,718')
-    expect(rows[1]).toHaveTextContent('+€10,500 for 2025')
-    expect(rows[1]).not.toHaveTextContent('equity')
+    expect(rows[0]).toHaveTextContent('Robin, equity $195,718')
+    expect(rows[1]).toHaveTextContent('Noa, no loan')
     expect(rows[0]).toHaveAttribute('aria-current', 'true')
   })
 
@@ -73,7 +74,7 @@ describe('Real estate: the list', () => {
   })
 })
 
-describe('Real estate: the head and the KPIs', () => {
+describe('Real estate: the head and the top card', () => {
   it('a valuation older than the closed month says so, with the primary for the year', async () => {
     stub()
     render()
@@ -82,7 +83,7 @@ describe('Real estate: the head and the KPIs', () => {
     expect(screen.getByRole('button', { name: 'Enter the 2026 value' })).toHaveClass('btn--primary')
   })
 
-  it('a valuation of the closed month\'s year: no notice, no band, a quiet button that names no year before the next one begins', async () => {
+  it('a valuation of the closed month\'s year: no notice, a quiet button that names no year before the next one begins', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-27T12:00:00Z'))
     onTestFinished(() => { vi.useRealTimers() })
@@ -91,47 +92,41 @@ describe('Real estate: the head and the KPIs', () => {
     await ready()
     expect(screen.queryByText(/No value for 2026/)).toBeNull()
     expect(screen.queryByRole('button', { name: /^Enter the/ })).toBeNull()
-    expect(document.querySelector('.re-chart__band')).toBeNull()
     const add = screen.getByRole('button', { name: 'Enter a value' })
     expect(add).toHaveClass('btn--ghost')
     fireEvent.click(add)
     expect(screen.getByRole('textbox', { name: 'Year' })).toHaveValue('')
   })
 
-  it('the three KPIs; a foreign property gives its value in the base currency at the rate', async () => {
+  it('the value with its change since purchase; a foreign property also in the base currency at the rate', async () => {
     stub()
     render()
     await ready()
-    expect(kpi('Value')).toBe('$568,000')
-    expect(kpi('Since purchase')).toBe('+$48,000')
-    expect(screen.getByText('+9.2% of the price $520,000')).toBeInTheDocument()
-    expect(kpi('Average per year')).toBe('+$16,000')
-    expect(screen.getByText('over 3 years: 2022 → 2025')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '$568,000' })).toBeInTheDocument()
+    expect(screen.getByText('+$48,000 since purchase, +9.2%')).toBeInTheDocument()
     fireEvent.click(rowOf(FLAT))
     expect(await screen.findByText('≈ $345,094 at the rate of 09/30/2026')).toBeInTheDocument()
+    expect(fact('Purchase price')).toContain('€216,000')
   })
 
-  it('the equity row of a linked property: equity, the debt with the loan linked, the bar', async () => {
+  it('a linked property: the share owned as a bar, the debt with the loan linked', async () => {
     stub()
     render()
     await ready()
-    expect(kpi('Equity')).toBe('$195,718')
-    expect(kpi('Mortgage')).toBe('$372,282')
-    expect(screen.getByText('value for 2025', { selector: 'dd' })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Equity' })).toHaveAttribute('aria-valuetext', '34.5%')
+    expect(fact('Left on the mortgage')).toContain('$372,282')
     expect(screen.getByRole('link', { name: 'Open the loan' })).toHaveAttribute('href', `/loans#${encodeURIComponent(MORTGAGE)}`)
-    expect(screen.getByRole('img', { name: 'The value: equity 34.5%, mortgage 65.5%' })).toBeInTheDocument()
     fireEvent.click(rowOf(FLAT))
     await screen.findByRole('heading', { name: FLAT })
-    expect(screen.queryByText('Equity', { selector: 'dt' })).toBeNull()
+    expect(screen.queryByRole('progressbar', { name: 'Equity' })).toBeNull()
   })
 
   it('a linked loan that is not a mortgage is called a loan', async () => {
     stub({ extra: { securedLoans: [{ name: 'Home equity line', property: HOUSE, currency: 'USD', type: 'consumer', principal: 50000, issueDate: '2024-03-01', balance: 40000, balanceBase: 40000 }] } })
     render()
     await ready()
-    expect(kpi('Loan')).toBe('$40,000')
+    expect(fact('Left on the loan')).toContain('$40,000')
     expect(rowOf(HOUSE)).toHaveTextContent('equity $528,000')
-    expect(screen.getByText('value minus the loan on 09/30/2026')).toBeInTheDocument()
   })
 
   it('the «···» menu points to the linked loan, or to the loan form when unlinked', async () => {
@@ -156,106 +151,95 @@ describe('Real estate: the head and the KPIs', () => {
       expect(screen.queryByRole('button', { name: /^Enter the/ })).toBeNull()
       expect(screen.queryByRole('button', { name: 'Property actions' })).toBeNull()
       expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
-      expect(kpi('Equity')).toBe('$195,718')
+      expect(screen.queryByRole('button', { name: 'Edit the 2025 value' })).toBeNull()
+      expect(years()[0]).toContain('$568,000')
     } finally { act(() => resetAuth()) }
   })
 
-  it('privacy mode masks the list, the KPIs, equity, the chart labels, the waterfall and the table', async () => {
+  it('privacy mode masks the list, the top card, how the equity grew and the value by year', async () => {
     stubPrivacyOn()
     stub()
     renderAdmin(<DataPage screen={RealEstateScreen} />, { dashboard: true })
     await ready()
     const page = document.querySelector('.admin-split') as HTMLElement
     expect(page).not.toHaveTextContent(/568,000|195,718|372,282|104,000|48,000|16,500|520,000|\$/)
-    expect(kpi('Equity')).toBe('•••')
-    expect(document.querySelectorAll('.wf__bar')).toHaveLength(2)
-    expect(document.querySelectorAll('.re-chart__cb').length).toBeGreaterThan(0)
+    expect(fact('Now')).toContain('•••')
   })
 })
 
 describe('Real estate: a property still at its purchase price', () => {
-  it('one row of value, equity and debt, a sentence for the equity, no zeros, chart or table', async () => {
+  it('says the price is unchanged; the equity grew by the repayments alone', async () => {
     stub({ rows: [house(1, 2022, 520000)], extra: { realEstate: [{ name: HOUSE, member: 'Robin', currency: 'USD', value: 520000, valueBase: 520000 }] } })
     render()
     await ready()
-    expect(screen.getAllByRole('term').map(d => d.textContent)).toEqual(['Value', 'Equity', 'Mortgage', 'What the value $520,000 is made of'])
-    expect(screen.getByText('the purchase price, unchanged since')).toBeInTheDocument()
-    expect(rowOf(HOUSE)).not.toHaveTextContent('for 2022')
-    expect(screen.getByText('At purchase the equity was $104,000. $43,718 of the mortgage has been repaid since; the equity is now $147,718.')).toBeInTheDocument()
-    expect(screen.queryByRole('img', { name: /by year since purchase/ })).toBeNull()
-    expect(screen.queryByRole('table')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Property actions' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Edit the 2022 value' }))
-    expect(await screen.findByRole('textbox', { name: 'Value (USD)' })).toHaveValue('520,000')
+    expect(screen.getByText('The purchase price, unchanged since')).toBeInTheDocument()
+    expect(card('How the equity grew').getAllByRole('term').map(d => d.textContent)).toEqual(['At purchase, 09/15/2022', 'Mortgage repaid', 'Now'])
+    expect(years()).toEqual([expect.stringContaining('purchase price')])
   })
-  it('a note beside the only valuation keeps the table that shows it', async () => {
-    stub({ rows: [house(1, 2022, 520000, 'Agency')], linked: false })
-    render()
-    await ready()
-    expect(screen.getByRole('table')).toHaveTextContent('Agency')
-    expect(screen.queryByRole('img', { name: /by year since purchase/ })).toBeNull()
-  })
-  it('without a loan leaves the value alone; one valuation above the price keeps the chart and the table', async () => {
+  it('without a loan the purchase stands beside the value', async () => {
     stub({ rows: [house(1, 2022, 520000)], linked: false })
-    const { unmount } = render()
-    await ready()
-    expect(screen.getAllByRole('term').map(d => d.textContent)).toEqual(['Value'])
-    unmount()
-    stub({ rows: [house(1, 2022, 540000)], linked: false })
     render()
     await ready()
-    expect(kpi('Since purchase')).toBe('+$20,000')
-    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(fact('Purchase price')).toContain('$520,000')
+    expect(screen.queryByRole('region', { name: 'How the equity grew' })).toBeNull()
   })
 })
 
-describe('Real estate: the charts', () => {
-  it('steps from the purchase year to the closed month\'s, a dot per valuation, the band for the missing year', async () => {
+describe('Real estate: how the equity grew', () => {
+  it('the house: purchase, value change, repaid, now; none for Leipzig', async () => {
     stub()
     render()
     await ready()
-    const chart = screen.getByRole('img', { name: `The value of ${HOUSE} by year since purchase` })
-    expect(chart.querySelectorAll('.re-chart__dot')).toHaveLength(4)
-    expect(chart.querySelector('.re-chart__band')).not.toBeNull()
-    expect(chart).toHaveTextContent('no value yet')
-    expect([...chart.querySelectorAll('.re-chart__t--now')].map(t => t.textContent)).toEqual(['2026'])
-    expect(chart).toHaveTextContent('purchase $520,000, 09/15/2022')
-    expect([...chart.querySelectorAll('.re-chart__cl')].map(t => t.textContent)).toEqual(['0', '+15.5K', '+16K', '+16.5K', '—'])
-  })
-
-  it('the equity waterfall of the house: purchase, value change, repaid, now; none for Leipzig', async () => {
-    stub()
-    render()
-    await ready()
-    const wf = screen.getByRole('img', { name: 'Equity: $104,000 at purchase, $195,718 now' })
-    expect([...wf.querySelectorAll('.wf__n')].map(n => n.textContent)).toEqual(['At purchase (09/15/2022)', 'Value change: 520,000 → $568,000', 'Mortgage repaid: 416,000 → $372,282', 'Now (September 2026)'])
-    expect([...wf.querySelectorAll('.wf__v')].map(n => n.textContent)).toEqual(['$104,000', '+$48,000', '+$43,718', '$195,718'])
-    expect(screen.getByText('$104,000 → $195,718')).toBeInTheDocument()
+    const grew = card('How the equity grew')
+    expect(grew.getAllByRole('term').map(d => d.textContent)).toEqual(['At purchase, 09/15/2022', 'The property rose in value', 'Mortgage repaid', 'Now'])
+    expect(grew.getAllByRole('definition').map(d => d.textContent)).toEqual(['$104,000', '+$48,000', '+$43,718', '$195,718'])
     fireEvent.click(rowOf(FLAT))
     await screen.findByRole('heading', { name: FLAT })
-    expect(screen.queryByRole('heading', { name: 'How the equity grew' })).toBeNull()
+    expect(screen.queryByRole('region', { name: 'How the equity grew' })).toBeNull()
   })
 
-  it('a loan in another currency hides the waterfall but keeps equity in the base currency', async () => {
+  it('a later loan and a fallen value are subtracted; several loans are named', () => {
+    const steps: EquityStep[] = [
+      { kind: 'start', date: '2022-01-01', amount: 100, noLoan: true },
+      { kind: 'borrowed', loan: 'Loan', date: '2023-01-01', amount: -40 },
+      { kind: 'value', from: 100, to: 80, amount: -20 },
+      { kind: 'repaid', loan: 'Loan', from: 40, to: 30, amount: 10 },
+      { kind: 'repaid', loan: 'Line', from: 5, to: 5, amount: 0 },
+      { kind: 'end', amount: 50 },
+    ]
+    renderAdmin(<EquityGrowth steps={steps} currency="USD" mortgage={false} />)
+    expect(screen.getAllByRole('definition').map(d => d.textContent)).toEqual(['$100', '−$40', '−$20', '+$10', '$50'])
+    expect(screen.getByText('The property fell in value')).toBeInTheDocument()
+    expect(screen.getByText('no loan recorded')).toBeInTheDocument()
+    expect(screen.getByText('Repaid: Loan')).toBeInTheDocument()
+  })
+
+  it('a loan in another currency hides the card but keeps the equity in the base currency', async () => {
     stub({ extra: { securedLoans: [{ name: MORTGAGE, property: HOUSE, currency: 'EUR', type: 'mortgage', principal: 380000, issueDate: '2022-09-15', balance: 320000, balanceBase: 368800 }] } })
     render()
     await ready()
-    expect(kpi('Equity')).toBe('$199,200')
-    expect(screen.queryByRole('heading', { name: 'How the equity grew' })).toBeNull()
+    expect(rowOf(HOUSE)).toHaveTextContent('equity $199,200')
+    expect(screen.queryByRole('region', { name: 'How the equity grew' })).toBeNull()
   })
 })
 
-describe('Real estate: the valuations and the editor', () => {
-  it('lists each valuation newest first with its change; the first equal to the price says so', async () => {
+describe('Real estate: the value by year and the editor', () => {
+  it('newest first with the change in percent; the first equal to the price says so', async () => {
     stub()
     render()
     await ready()
-    const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1)
-    expect(rows.map(r => r.querySelector('td')!.textContent)).toEqual(['2025', '2024', '2023', '2022'])
-    expect(rows[0]).toHaveTextContent('+$16,500 +3%')
-    expect(rows[3]).toHaveTextContent('= the purchase price')
-    expect(rows[3]).toHaveTextContent('Agency')
-    expect(screen.getByText('4 entries, newest first, USD')).toBeInTheDocument()
+    expect(years().map(r => r!.slice(0, 4))).toEqual(['2025', '2024', '2023', '2022'])
+    expect(years()[0]).toContain('+3%')
+    expect(years()[3]).toContain('purchase price')
+  })
+
+  it('a press on a year opens its editor with the note, in place of the row', async () => {
+    stub()
+    render()
+    await ready()
+    fireEvent.click(screen.getByRole('button', { name: 'Edit the 2022 value' }))
+    expect(await screen.findByRole('textbox', { name: 'Note' })).toHaveValue('Agency')
+    expect(years()).toHaveLength(3)
   })
 
   it('the new valuation: the year prefilled, the last one as placeholder, the live comparison; the primary goes quiet', async () => {
@@ -357,28 +341,3 @@ describe('Real estate: privacy and a missing snapshot', () => {
   })
 })
 
-
-describe('Real estate: mobile equity breakdown', () => {
-  const steps = [
-    { kind: 'start' as const, date: '2022-01-01', amount: 100, noLoan: true },
-    { kind: 'borrowed' as const, loan: 'Loan', date: '2023-01-01', amount: -40 },
-    { kind: 'value' as const, from: 100, to: 80, amount: -20 },
-    { kind: 'repaid' as const, loan: 'Loan', from: 40, to: 30, amount: 10 },
-    { kind: 'end' as const, amount: 50 },
-  ]
-  it('preserves negative contributions and endpoints, and scales all bars together', () => {
-    const { container } = renderAdmin(<EquityWaterfall steps={steps} currency="USD" month="2026-09" compact mortgage={false} />, { dashboard: true })
-    const items = [...container.querySelectorAll('.equity-breakdown__step')]
-    expect(items.map(item => item.querySelector('.num')!.textContent)).toEqual(['−$40', '−$20', '+$10'])
-    expect(items.map(item => item.querySelector('i')!.style.width)).toEqual(['100%', '50%', '25%'])
-    expect(items[1].querySelector('i')).toHaveClass('asset-tone--re')
-    expect(items[2].querySelector('i')).toHaveClass('asset-tone--re-2')
-    expect([...container.querySelectorAll('.equity-breakdown__total .num')].map(e => e.textContent)).toEqual(['$100', '$50'])
-    expect(container.querySelector('.wf')).toBeNull()
-  })
-  it('masks amounts in the mobile breakdown', () => {
-    stubPrivacyOn()
-    const { container } = renderAdmin(<EquityWaterfall steps={steps} currency="USD" month="2026-09" compact mortgage={false} />, { dashboard: true })
-    expect([...container.querySelectorAll('.equity-breakdown .num')].map(e => e.textContent)).toEqual(Array(5).fill('•••'))
-  })
-})

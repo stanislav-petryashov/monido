@@ -79,7 +79,6 @@
       "deleteText": "Se eliminará todo el historial mensual.",
       "settings": "Ajustes de la cuenta",
       "menu": "Acciones de la cuenta",
-      "tags": "Sobre la cuenta",
       "ownerFilter": "De quién son las cuentas",
       "allCount": "Todas ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -505,9 +504,7 @@
       "deleted": "Préstamo eliminado",
       "deleteTitle": "¿Eliminar el préstamo «{{name}}»?",
       "balanceAtIssue": "Saldo al concederse",
-      "statusClosed": "Cerrado",
       "closedShort": "cerrado",
-      "closedOn": "Cerrado el {{date}}",
       "closedMismatch": "Cerrado el {{stored}}; según el cuadro se amortizó el {{payoff}}.",
       "closedMismatchNoDate": "Según el cuadro se amortizó el {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
@@ -543,8 +540,6 @@
       "ep": {
         "title": "Amortizaciones anticipadas",
         "addTitle": "Amortización anticipada",
-        "strategy": "Qué redujo",
-        "paid": "Pagado",
         "newPayment": "Nueva cuota",
         "credited": "Aplicado al capital",
         "note": "Nota",
@@ -555,11 +550,7 @@
         "added": "Amortización anticipada añadida",
         "saved": "Amortización anticipada guardada",
         "deleted": "Amortización anticipada eliminada",
-        "meta_one": "{{count}} pago, {{total}}, los más recientes primero",
-        "meta_many": "{{count}} pagos, {{total}}, los más recientes primero",
-        "meta_other": "{{count}} pagos, {{total}}, los más recientes primero",
         "empty": "aún ninguna",
-        "actions": "Acciones",
         "choose": "Qué reducir y qué se consigue",
         "lastPayment": "última cuota {{date}}",
         "insteadTerm_one": "en lugar de {{date}}, {{count}} cuota menos",
@@ -579,12 +570,12 @@
         "versusRepay": "Al {{pct}} anual, amortizar deja {{amount}} más a finales de {{date}}",
         "versusLevel": "Al {{pct}} anual, las dos opciones quedan casi iguales a finales de {{date}}",
         "reduced": {
-          "reduce_term": "Plazo",
-          "reduce_payment": "Cuota"
-        }
+          "reduce_term": "plazo más corto",
+          "reduce_payment": "cuota más baja"
+        },
+        "editOn": "Editar la amortización anticipada del {{date}}"
       },
       "schedule": {
-        "nextLabel": "Próxima cuota",
         "balanceAfter": "Saldo tras la cuota",
         "title": "Cuadro de amortización",
         "payment": "Cuota",
@@ -594,16 +585,16 @@
         "closing": "Saldo final",
         "empty": "No hay datos para el cuadro. Revisa el importe del préstamo, el interés, el plazo y la fecha de concesión",
         "next": "próxima {{date}}",
-        "lastOn": "última cuota {{date}}",
-        "near_one": "Próximas cuotas ({{count}} en total)",
-        "near_many": "Próximas cuotas ({{count}} en total)",
-        "near_other": "Próximas cuotas ({{count}} en total)",
         "recent": "Últimas cuotas",
         "allRows_one": "{{count}} cuota",
         "allRows_many": "{{count}} cuotas",
         "allRows_other": "{{count}} cuotas",
         "all": "Cuadro completo",
-        "less": "Solo las próximas cuotas"
+        "less": "Solo las próximas cuotas",
+        "near": "Próximas cuotas",
+        "ofInterest": "de los cuales intereses {{amount}}",
+        "withEarly": "más amortización anticipada de {{amount}}",
+        "left": "quedarán {{amount}}"
       },
       "input": {
         "rate": "Interés, % anual",
@@ -620,7 +611,6 @@
       "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
-        "tags": "Detalles del préstamo",
         "rate": "{{rate}} anual",
         "issued": "concedido el {{date}}",
         "collateral": "garantía: <link/>",
@@ -629,25 +619,16 @@
         "delete": "Eliminar préstamo"
       },
       "kpi": {
-        "figures": "Cifras del préstamo",
         "balanceOn": "Saldo a {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "tras la cuota del {{date}}",
         "payment": "Cuota mensual",
-        "paymentMeta": "{{date}}, intereses {{interest}}",
-        "paymentNone": "Cuota",
-        "noneLeft": "no quedan cuotas",
         "last": "Última cuota",
         "left_one": "Queda {{count}} cuota",
         "left_many": "Quedan {{count}} cuotas",
         "left_other": "Quedan {{count}} cuotas",
         "interest": "Intereses por pagar",
-        "toPay": "{{amount}} por pagar en total",
         "repaidOn": "amortizado el {{date}}",
         "totalPaid": "Total pagado",
-        "ofInterest": "de los cuales intereses {{amount}}",
-        "earlier": "Amortizado con antelación",
-        "scheduledUntil": "el cuadro llegaba hasta el {{date}}"
+        "ofInterest": "de los cuales intereses {{amount}}"
       },
       "form": {
         "renames_one": "El nuevo nombre se aplica también a {{count}} amortización anticipada del préstamo",
@@ -656,32 +637,19 @@
       },
       "list": "Préstamos",
       "listing": {
-        "until": "{{rate}}, hasta el {{date}}",
         "closed": "cerrado el {{date}}",
-        "payments": "Cuotas al mes",
-        "paymentsShare": "{{payment}}, {{share}} de los ingresos",
-        "paymentsTrack": "La cuota de cada préstamo en el total mensual",
-        "ends": "Cuándo terminan",
-        "endsNext": "desde {{month}} solo quedan {{payment}} al mes",
-        "endsLabel": "Plazos de los préstamos: desde la concesión hasta la última cuota"
+        "payment": "{{payment}} al mes",
+        "paymentShare": "{{payment}} al mes, {{share}} de los ingresos",
+        "then": "Desde {{month}} serán {{payment}}",
+        "repaid": "{{pct}} amortizado",
+        "until": "hasta {{month}}"
       },
-      "term": {
-        "title": "Plazo del préstamo",
-        "meta": "desde la concesión hasta la última cuota",
-        "issued": "concedido",
-        "today": "hoy",
-        "last": "última cuota",
-        "repaid": "amortizado",
-        "without": "sin amortizaciones anticipadas",
-        "passed": "Pagado durante {{span}}",
-        "left": "Quedan {{span}}",
-        "ofDebt": "{{amount}} de deuda",
-        "cut": "Las amortizaciones anticipadas han recortado {{span}}",
-        "ofInterest": "−{{amount}} de intereses",
-        "early_one": "{{count}} amortización anticipada",
-        "early_many": "{{count}} amortizaciones anticipadas",
-        "early_other": "{{count}} amortizaciones anticipadas",
-        "ofPrincipal": "{{amount}} de {{principal}} de deuda"
+      "summary": {
+        "of": "amortizado, {{amount}} de {{principal}}",
+        "share": "Amortizado",
+        "cut": "Las amortizaciones anticipadas han recortado {{span}} y {{amount}} de intereses.",
+        "cutTerm": "Las amortizaciones anticipadas han recortado {{span}}.",
+        "cutInterest": "Las amortizaciones anticipadas han recortado {{amount}} de intereses."
       }
     },
     "close": {
@@ -1240,12 +1208,10 @@
         }
       },
       "accountCategories": {
-        "title": "De dónde viene el dinero y adónde va",
-        "meta": "en 12 meses, por categorías",
         "income": "Entradas",
         "expense": "Salidas",
         "uncategorised": "Sin categoría",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} en el año"
       }
     },
     "real_estate": {
@@ -1269,82 +1235,13 @@
       "deleteTitle": "¿Eliminar el inmueble «{{name}}»?",
       "list": "Inmuebles",
       "empty": "Aún no hay inmuebles",
-      "valuations": "Historial de valor",
-      "valuationOf": "valor de {{year}}",
-      "changeFor": "{{change}} en {{year}}",
       "notInSnapshot": "Un inmueble aún no está en el patrimonio neto: aparecerá cuando cierres un mes.",
-      "tags": "Sobre el inmueble",
-      "bought": "comprado el {{date}}",
       "menu": "Acciones del inmueble",
       "menuEdit": "Editar inmueble",
       "menuLoan": "Préstamo: {{name}}",
       "menuLink": "Vincular una hipoteca: en el formulario del préstamo, en Préstamos",
       "menuDelete": "Eliminar inmueble",
       "enter": "Introducir el valor de {{year}}",
-      "kpi": {
-        "figures": "El inmueble en cifras",
-        "value": "Valor",
-        "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
-        "since": "Desde la compra",
-        "ofPrice": "{{pct}} del precio {{price}}",
-        "perYear": "Media anual",
-        "overYears_one": "en {{count}} año: {{from}} → {{to}}",
-        "overYears_many": "en {{count}} años: {{from}} → {{to}}",
-        "overYears_other": "en {{count}} años: {{from}} → {{to}}",
-        "unchanged": "precio de compra, sin cambios desde entonces"
-      },
-      "eq": {
-        "figures": "Capital propio y préstamo",
-        "equity": "Capital propio",
-        "equityMeta": "valor menos el préstamo a {{date}}",
-        "madeOf": "De qué se compone el valor {{value}}",
-        "barLabel": "El valor: capital propio {{equity}}, préstamo {{loan}}",
-        "equityShare": "capital propio {{pct}}",
-        "loanShare": "préstamo {{pct}}",
-        "equityMeta_mortgage": "valor menos la hipoteca a {{date}}",
-        "loanShare_mortgage": "hipoteca {{pct}}",
-        "barLabel_mortgage": "El valor: capital propio {{equity}}, hipoteca {{loan}}",
-        "debt": "Préstamo",
-        "debt_mortgage": "Hipoteca",
-        "openLoan": "Abrir el préstamo"
-      },
-      "chart": {
-        "title": "Valor por año",
-        "meta": "desde la compra",
-        "label": "El valor de {{name}} por año desde la compra",
-        "purchase": "compra {{price}}, {{date}}",
-        "purchaseShort": "compra {{price}}",
-        "noValuation": "sin valor todavía",
-        "perYear": "al año",
-        "keyStep": "valor, vale para todo el año",
-        "keyBuy": "precio de compra",
-        "keyNow": "{{year}}: aún con el valor de {{valued}}",
-        "keyBar": "cambio respecto al valor anterior"
-      },
-      "wf": {
-        "title": "Cómo creció el capital propio",
-        "label": "Capital propio: {{start}} al comprar, {{end}} ahora",
-        "start": "Al comprar ({{date}})",
-        "startNoLoan": "Al comprar (sin préstamo registrado)",
-        "startShort": "Al comprar",
-        "borrowed": "Préstamo del {{date}}",
-        "value": "Cambio de valor: {{from}} → {{to}}",
-        "valueShort": "Cambio de valor",
-        "repaid": "Préstamo amortizado: {{from}} → {{to}}",
-        "repaidShort": "Amortizado",
-        "end": "Ahora ({{month}})",
-        "endShort": "Ahora",
-        "repaidLoan": "Amortizado {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Hipoteca amortizada: {{from}} → {{to}}",
-        "story": "En la compra el capital propio era de {{start}}. Desde entonces se han amortizado {{repaid}} del préstamo; ahora el capital propio es de {{end}}.",
-        "story_mortgage": "En la compra el capital propio era de {{start}}. Desde entonces se han amortizado {{repaid}} de la hipoteca; ahora el capital propio es de {{end}}."
-      },
-      "tableMeta_one": "{{count}} entrada, las más recientes primero",
-      "tableMeta_many": "{{count}} entradas, las más recientes primero",
-      "tableMeta_other": "{{count}} entradas, las más recientes primero",
-      "vsPrevious": "frente al valor anterior",
-      "actions": "Acciones",
-      "equalsPrice": "= el precio de compra",
       "live": {
         "last": "el último valor, {{year}}: {{value}}",
         "change": "frente a {{year}}: {{change}} {{pct}}",
@@ -1357,7 +1254,36 @@
       "enterAny": "Introducir un valor",
       "equityOf": "capital propio {{equity}}",
       "staleValue": "Aún no hay valor de {{year}}. Usamos el de {{valued}}.",
-      "menuValue": "Editar el valor de {{year}}"
+      "allOwn": "sin préstamo",
+      "editYear": "Editar el valor de {{year}}",
+      "facts": {
+        "value": "Valor de {{year}}",
+        "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
+        "since": "{{change}} desde la compra",
+        "unchanged": "El precio de compra, sin cambios desde entonces",
+        "share": "Capital propio",
+        "debt": "Queda del préstamo",
+        "debt_mortgage": "Queda de la hipoteca",
+        "debtOn": "al {{date}}.",
+        "openLoan": "Abrir el préstamo",
+        "price": "Precio de compra"
+      },
+      "years": {
+        "title": "Valor por año",
+        "price": "precio de compra"
+      },
+      "grew": {
+        "title": "Cómo creció el capital propio",
+        "start": "En la compra, {{date}}",
+        "startNoLoan": "sin préstamo registrado",
+        "borrowed": "Tomado en préstamo, {{date}}",
+        "up": "El inmueble subió de valor",
+        "down": "El inmueble bajó de valor",
+        "repaid": "Préstamo amortizado",
+        "repaid_mortgage": "Hipoteca amortizada",
+        "repaidLoan": "Amortizado: {{loan}}",
+        "now": "Ahora"
+      }
     }
   },
   "ux": {
@@ -1365,74 +1291,38 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "El saldo creció en <b>{{count}} de {{of}}</b> meses.",
-        "grewAll": "El saldo creció en todos los meses: <b>{{count}} de {{of}}</b>.",
-        "expensePeak": "Gastos por encima de lo habitual <b>{{month}}</b>: {{amount}} frente a una media de {{average}}.",
-        "belowAverage": "El saldo está {{amount}} por debajo de su media anual."
-      },
       "kpi": {
         "figures": "La cuenta en cifras",
-        "balance": "Saldo, {{month}}",
+        "balance": "Saldo al {{date}}",
         "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
         "month": "En el mes",
         "year": "En el año",
-        "since": "{{pct}} desde finales de {{month}} de {{year}}",
         "return": "Rentabilidad anual",
         "returnSince": "ganado {{gain}} desde {{month}} de {{year}}",
         "returnShort_one": "ganado {{gain}} en {{count}} mes; la rentabilidad anual necesita 6",
         "returnShort_many": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
         "returnShort_other": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
         "returnUnknown": "indica en «Cerrar el mes» lo que se aportó o se retiró",
-        "income": "Entradas, {{month}}",
-        "expense": "Salidas, {{month}}"
+        "balanceOf": "{{name}}, saldo al {{date}}"
       },
-      "range": {
-        "title": "En 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>"
-      },
-      "yearAgo": "hace un año",
       "balance": {
-        "title": "Saldo por mes",
-        "period": "Periodo",
-        "window12": "12 meses",
-        "windowAll": "Todo",
-        "lastYear": "año anterior discontinuo",
+        "lastYear": "año anterior",
         "label": "{{name}}: el saldo por mes, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, el mayor cambio"
-      },
-      "heat": {
-        "title": "Mes a mes",
-        "meta_one": "{{count}} mes al alza, {{down}} a la baja",
-        "meta_many": "{{count}} meses al alza, {{down}} a la baja",
-        "meta_other": "{{count}} meses al alza, {{down}} a la baja",
-        "label": "El cambio del saldo por mes, {{from}} – {{to}}",
-        "less": "menos",
-        "more": "más",
-        "note": "con contorno: el último mes cerrado; discontinuo: sin datos",
-        "biggestUp": "La mayor subida: {{month}}, {{change}}.",
-        "biggestDown": "La mayor bajada: {{month}}, {{change}}.",
-        "unit": {
-          "one": "en {{currency}}",
-          "thousand": "en miles de {{currency}}",
-          "million": "en millones de {{currency}}"
-        }
+        "thisYear": "este año",
+        "show12": "Gráfico de 12 meses",
+        "showAll": "Gráfico de todo el historial"
       },
       "flows": {
-        "title": "Ingresos y gastos por mes",
-        "over12": "en 12 meses",
-        "overAll": "en todo el periodo",
-        "meta": "{{over}}: ingresos {{income}}, gastos {{expense}}, queda {{left}}",
-        "label": "{{name}}: ingresos y gastos por mes, {{from}} – {{to}}",
         "income": "Ingresos",
-        "expense": "Gastos",
-        "left": "Queda"
+        "expense": "Gastos"
       },
       "table": {
         "change": "Cambio",
-        "metaAll": "los más recientes primero, los {{n}}",
-        "metaLast": "los más recientes primero, los últimos {{n}}",
+        "metaAll": "los {{n}}",
+        "metaLast": "los últimos {{n}} de {{total}}",
         "noFlows": "En esta cuenta no se guardan ingresos ni gastos: solo el saldo a final de mes. El cambio es crecimiento y aportaciones.",
-        "amountsIn": "importes en {{currency}}"
+        "amountsIn": "importes en {{currency}}",
+        "transfers": "El cambio incluye también las transferencias entre cuentas."
       }
     }
   },
