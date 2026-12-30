@@ -13,7 +13,6 @@
 .overview-capital__chart .capital-chart { position: relative; flex: 1; min-height: 270px; }
 .overview-capital__chart .capital-chart__plot { position: absolute; inset: 0; }
 .overview-capital__first { display: grid; align-content: center; gap: var(--sp-05); flex: 1; }
-.overview-capital__first .empty__title { font-size: var(--fs-md); }
 .overview-capital__first p { justify-self: center; max-width: 48ch; }
 .overview-capital__first p:nth-child(3) { margin-top: var(--sp-2); }
 @media (max-width: 1000px) { .overview-capital__trend { gap: var(--sp-2); grid-template-columns: minmax(0,1fr); } }

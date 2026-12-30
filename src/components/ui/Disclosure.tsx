@@ -2,9 +2,12 @@ import { useState, type ReactNode } from 'react'
 import { DisclosureChevron } from './DisclosureChevron'
 import '../../styles/disclosure.css'
 
-/** One card around neighbouring rows: the screen reads as one list, not a stack of empty boxes. */
-export function DisclosureGroup({ children }: { children: ReactNode }) {
-  return <div className="disclosure-group">{children}</div>
+/**
+ * One card around neighbouring rows: the screen reads as one list, not a stack of empty boxes. Inside a card it is `plain`
+ * (no surface of its own) or `ruled` (plain, with a line above the first row too).
+ */
+export function DisclosureGroup({ children, look }: { children: ReactNode; look?: 'plain' | 'ruled' }) {
+  return <div className={look ? `disclosure-group disclosure-group--${look}` : 'disclosure-group'}>{children}</div>
 }
 
 interface DisclosureProps {
@@ -24,6 +27,8 @@ interface DisclosureProps {
   focusable?: boolean
   /** A row's content that must stay mounted while folded, as an inline one's does */
   eager?: boolean
+  /** A row's title: `quiet` is the text of a list row, `danger` a section that deletes data */
+  look?: 'quiet' | 'danger'
   className?: string
   onToggle?: (open: boolean) => void
 }
@@ -32,12 +37,12 @@ interface DisclosureProps {
  * Secondary content behind a chevron. A row mounts expensive details on demand, then keeps their drafts intact when
  * folded; deep links open it immediately. The first opening is instant, because the content only arrives with it.
  */
-export function Disclosure({ title, hint, children, variant = 'row', titleAs: Title = 'h2', open: openProp, anchor, initiallyOpen = false, focusable = false, eager = false, className, onToggle }: DisclosureProps) {
+export function Disclosure({ title, hint, children, variant = 'row', titleAs: Title = 'h2', open: openProp, anchor, initiallyOpen = false, focusable = false, eager = false, look, className, onToggle }: DisclosureProps) {
   const inline = variant === 'inline'
   const [openState, setOpenState] = useState(() => initiallyOpen || (!!anchor && window.location.hash === `#${anchor}`))
   const open = openProp ?? openState
   const [visited, setVisited] = useState(open || inline || eager)
-  const classes = ['disclosure', `disclosure--${variant}`, className].filter(Boolean).join(' ')
+  const classes = ['disclosure', `disclosure--${variant}`, look && `disclosure--${look}`, className].filter(Boolean).join(' ')
   return <details id={focusable ? anchor : undefined} tabIndex={focusable ? -1 : undefined} className={classes} data-visited={visited || undefined} open={open} onToggle={event => {
     const next = event.currentTarget.open
     setOpenState(next)

@@ -112,7 +112,7 @@ export function ClaudeConnection() {
       {hadAccess && !mine && <Notice tone="warning" title={t('modules.advisor.connect.revoked')}>{t('modules.advisor.connect.revokedHint')}</Notice>}
       {steps}
     </>}
-    <DisclosureGroup>
+    <DisclosureGroup look="ruled">
       {mine && family && <Disclosure title={t('modules.advisor.connect.anotherApp')} titleAs="h3"><div className="form-stack">{steps}</div></Disclosure>}
       <Disclosure title={t(mine ? 'modules.advisor.connect.access' : 'modules.advisor.connect.help')} titleAs="h3">
         <div className="form-stack">

@@ -1,5 +1,7 @@
 /* What folds: a row in one shared card, or a quiet label. Colours and sizes: tokens only. See Disclosure.tsx */
 .disclosure-group { margin-block: var(--sp-2); border-radius: var(--r-card); background: var(--paper); }
+.disclosure-group--plain, .disclosure-group--ruled { margin: 0; background: transparent; }
+.disclosure-group--ruled > .disclosure { border-top: 1px solid var(--rule); }
 .disclosure--row + .disclosure--row { border-top: 1px solid var(--rule); }
 /* no overflow on the group, a metric's explanation must not be cut: the corners belong to the first and the last row */
 .disclosure-group > .disclosure--row:first-child > summary { border-start-start-radius: var(--r-card); border-start-end-radius: var(--r-card); }
@@ -9,6 +11,10 @@
 .disclosure--row > summary:focus-visible { outline-offset: -2px; }
 .disclosure--row > summary > .disclosure__chevron { grid-column: 3; }
 .disclosure__title { margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; }
+.disclosure--quiet > summary > .disclosure__title { font-size: var(--fs-sm); font-weight: 400; }
+.disclosure--danger > summary { color: var(--error-text); }
+.disclosure--danger > summary > :is(.disclosure__title, .disclosure__chevron) { color: inherit; }
+.disclosure--danger > summary > .disclosure__title { font-size: var(--fs-section); }
 .disclosure__hint { color: var(--text-2); font-size: var(--fs-sm); text-align: right; }
 .disclosure--row > .disclosure__body { padding: var(--sp-1) var(--sp-3) var(--sp-3); min-width: 0; }
 .disclosure--inline > summary { display: inline-flex; align-items: center; gap: var(--sp-05); min-height: 32px; color: var(--text-2); font-size: var(--fs-sm); }

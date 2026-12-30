@@ -330,6 +330,8 @@ h2 { text-wrap: balance; }
   background: var(--track);
   border-radius: var(--r-tile);
 }
+/* a field on a --track well steps up to --paper */
+.avail-ed .admin-input:not(:focus-visible), .re-editor :is(.admin-input, .option-picker) { background: var(--paper); }
 /* The bar track: shares, progress and terms; the page sets its height and what fills it */
 .household-review__track {
   background: var(--track);
@@ -855,6 +857,7 @@ summary:focus-visible {
    line in a dashed frame; --block is a section's first screen with a title, text and actions */
 .empty { padding: var(--sp-4) var(--sp-2); color: var(--text-2); font-size: var(--fs-sm); text-align: center; text-wrap: pretty; }
 .empty__title { color: var(--text-1); font-weight: 500; }
+.empty--chart .empty__title { font-size: var(--fs-md); }
 .empty--tile { padding: var(--sp-3) var(--sp-2); border: 1px dashed var(--bar-soft); border-radius: var(--r-tile); font-weight: 500; }
 .empty--block { display: grid; gap: var(--sp-15); padding: var(--sp-4) var(--sp-3); text-align: left; }
 .empty--block .empty__title { font-size: var(--fs-lg); font-weight: 600; }

@@ -57,7 +57,7 @@ export function DangerZone() {
 
   return (
     <>
-      <Disclosure className="data-danger" title={t('data.danger.title')}>
+      <Disclosure look="danger" className="data-danger" title={t('data.danger.title')}>
         <Notice tone="warning">{t('data.danger.backupFirst')}</Notice>
         <div className="data-task">
           <div><h3>{t('data.danger.demo.title')}</h3><p className="note">{t('data.danger.demo.summary')}</p></div>
