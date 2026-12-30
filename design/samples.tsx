@@ -35,6 +35,7 @@ export function SwitchSample({ disabled = false }: { disabled?: boolean }) {
 }
 
 const PERIODS = ['month', 'quarter', 'year', 'all'] as const
+
 export function PillsSample() {
   const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
   return <SegmentedPills items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" />

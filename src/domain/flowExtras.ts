@@ -1,4 +1,4 @@
-// What a month's "Where the income went" needs beyond its cash flow: the loan payments and the scheduled principal inside
+// What a month's "Where the money came from and where it went" needs beyond its cash flow: the loan payments and the scheduled principal inside
 // them, the net deposits into investment accounts, the spending groups and the loans opened, for the family or for one of
 // its members. Built server-side (the schedules, the transfers and the category lines live there) at the flows' rate, the
 // month's first day: a foreign loan's payment and its principal at one rate, so a currency's move is not interest (it is

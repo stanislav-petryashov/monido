@@ -8,7 +8,7 @@ describe('the Overview stylesheet', () => {
   })
 
   it('lets the text-sized chart frame determine its height without shrinking labels', () => {
-    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .wchart, .cfband, .cf-detail__chart')
+    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .wchart, .cf-months, .cf-detail__chart')
     expect(chart).toMatch(/width:\s*100%/)
     expect(chart).toMatch(/height:\s*auto/)
     expect(chart).not.toMatch(/max-height:/)

@@ -10,15 +10,15 @@ it('updates both page readers while retaining unrelated parameters, hash and his
   window.history.replaceState(state, '', '/cashflow?keep=1#section')
   const { result } = renderHook(() => ({ period: usePageState(), goal: useParam('goal') }))
   const length = window.history.length
-  act(() => result.current.period[1]({ kind: 'year', month: '2026-10', category: 7 }))
+  act(() => result.current.period[1]({ kind: 'year', month: '2026-10', who: null, category: 7 }))
   act(() => setQueryParams({ goal: 'Trip & home' }))
-  expect(result.current.period[0]).toEqual({ kind: 'year', month: '2026-10', category: 7 })
+  expect(result.current.period[0]).toEqual({ kind: 'year', month: '2026-10', who: null, category: 7 })
   expect(result.current.goal).toBe('Trip & home')
   expect(window.location.hash).toBe('#section')
   expect(new URLSearchParams(window.location.search).get('keep')).toBe('1')
   expect(window.history.state).toEqual(state)
   expect(window.history.length).toBe(length)
-  act(() => result.current.period[1]({ kind: 'month', month: null, category: null }))
+  act(() => result.current.period[1]({ kind: 'month', month: null, who: null, category: null }))
   expect(window.location.search).toBe('?keep=1&goal=Trip+%26+home')
 })
 

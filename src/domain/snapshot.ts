@@ -338,14 +338,18 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
 
   // the family's, and with several people each one's own: a free-source line (a card, cash) names nobody, so it is in the family's only
   const people = [...new Set(cfRows.map(r => r.member).filter(Boolean))]
-  const flowExtras = [null, ...(people.length > 1 ? people : [])].flatMap(member => {
+  const memberCategories = (people.length > 1 ? people : []).map(member => {
+    const lines = { categorySpending: [], flowLines: rows.flowLines.filter(l => l.member === member) }
+    const months = (direction: 'income' | 'expense') => categorisedMonths(lines, rows.spendingCategories, cfRows.filter(r => r.member === member), direction, rateAt, base)
+    return { member, spending: months('expense'), income: months('income') }
+  })
+  const flowExtras = [null, ...memberCategories.map(m => m.member)].flatMap(member => {
     const own = <T extends { member: string | null }>(list: T[]) => (member === null ? list : list.filter(x => x.member === member))
     const cashflow = own(cfRows), transfers = own(rows.accountTransfers)
     const has = new Set([...cashflow.map(r => r.month), ...(member === null ? [] : transfers.map(t => monthOf(t.date)))])
     return monthFlowExtras({
       member, months: [...closedSet].sort().filter(month => has.has(month)), cashflow, transfers, schedules, loans: own(rows.loans), rateAt, base,
-      spending: member === null ? spendingByMonth
-        : categorisedMonths({ categorySpending: [], flowLines: own(rows.flowLines) }, rows.spendingCategories, cashflow, 'expense', rateAt, base),
+      spending: memberCategories.find(m => m.member === member)?.spending ?? spendingByMonth,
     })
   })
 
@@ -460,6 +464,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     capitalBack: latest ? { quarter: back(3), year: yearAgo, all: history[0] !== latest ? history[0] : null } : {},
     capitalChange,
     flowExtras,
+    memberCategories,
     fundHistory,
     milestones: found.milestones,
     markCrossings: found.crossings,

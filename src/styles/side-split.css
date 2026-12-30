@@ -19,7 +19,7 @@
 .done-mark--on { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 
 /* The column is narrow and its button fills it: the words need the room more than the edges do */
-.side-split__body > .btn { padding-inline: var(--sp-1); }
+.side-split__body > .btn { padding-inline: var(--sp-1); text-wrap: balance; }
 @media (max-width: 1200px) {
   .side-split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
   .side-split__side { grid-area: 1 / 1; padding: 0 0 var(--sp-3); border: 0; border-bottom: 1px solid var(--rule); }

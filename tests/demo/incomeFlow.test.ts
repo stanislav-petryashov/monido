@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildFamily, familyCurrency } from '../../src/demo/family'
-import { flowMonths, periodFlows, periodMonths } from '../../src/domain/cashflowPeriod'
+import { flowMonths, flowsOf, periodFlows, periodMonths } from '../../src/domain/cashflowPeriod'
 import { incomeFlow } from '../../src/domain/incomeFlow'
 import { ASSET_PERIODS } from '../../src/domain/types'
 import { LANGUAGES } from '../../src/i18n/languages'
@@ -31,19 +31,20 @@ async function snapshotOf(key: (typeof LANGUAGES)[number]) {
   }
 }
 
-describe.each(LANGUAGES)('where the income went, the %s family', key => {
-  it('every period kind balances as shown for the family and each of its people, every part above zero', async () => {
+describe.each(LANGUAGES)('where the money came from and went, the %s family', key => {
+  it('every period kind balances for the family and each of its people, every part above zero', async () => {
     const snapshot = await snapshotOf(key)
     const all = flowMonths(snapshot.cashflow.rows)
     for (const kind of ASSET_PERIODS) {
       const months = periodMonths(all, all.at(-1)!, kind)
       for (const member of [null, ...snapshot.members]) {
-        const rows = snapshot.cashflow.rows.filter(r => member === null || r.member === member)
-        const flow = incomeFlow(periodFlows(rows, months), months, snapshot.flowExtras, member)
+        const own = member === null ? snapshot : flowsOf(snapshot, member)
+        const flow = incomeFlow(periodFlows(own.cashflow.rows, months), own.income.months, months, snapshot.flowExtras, member)
         if ('problem' in flow) throw new Error(`${kind} ${member}: ${flow.problem}`)
-        expect(flow.spent + flow.net + flow.paidDown, `${kind} ${member}`).toBe(flow.income)
-        expect(total(flow.spentOn), `${kind} ${member}`).toBe(flow.spent)
-        for (const p of [...flow.parts, ...flow.spentOn, ...flow.moved]) expect(p.amount, p.key).toBeGreaterThan(0)
+        // but for the parts under half a unit, which are not shown
+        expect(Math.abs(total(flow.sources) - flow.total), `${kind} ${member}`).toBeLessThan(1)
+        expect(Math.abs(total(flow.uses) - flow.total), `${kind} ${member}`).toBeLessThan(1)
+        for (const p of [...flow.sources, ...flow.uses]) expect(p.amount, p.key).toBeGreaterThan(0)
       }
     }
   }, 30_000)

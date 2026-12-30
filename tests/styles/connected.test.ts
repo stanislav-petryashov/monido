@@ -34,8 +34,6 @@ const SURFACE_ALLOWED: Record<string, string> = {
   '.radio-menu__text': 'the button that opens a RadioMenu',
   '.input-compound': 'the frame of an amount with its currency',
   '.tag': 'a removable value of a list field',
-  '.month-ledger__entry': 'a month of the year strip, coloured by its status',
-  '.month-ledger__arrow': 'the year strip\'s arrow',
   '.setup-progress': 'a native <progress>, which takes no shared class for its inner bar',
   '.capital-chart__tooltip': 'the chart tooltip',
   '.ln-opt': 'a radio card of the early-payment choice',

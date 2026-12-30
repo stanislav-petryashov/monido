@@ -1132,12 +1132,6 @@
       "flows": {
         "coverage": {
           "years": "Año",
-          "earlierYears": "Años anteriores",
-          "laterYears": "Años posteriores",
-          "future": "Futuro",
-          "outsideHistory": "Sin registros",
-          "partial": "Parcial",
-          "complete": "Repartido",
           "fill": "Rellenar mes",
           "notClosed": "Sin cerrar",
           "missingTotals": "Faltan totales",
@@ -1156,8 +1150,6 @@
           "incomeOnly": "solo ingresos"
         },
         "categories": {
-          "showAll": "Mostrar las {{count}} categorías",
-          "protected": "Sistema (de préstamos)",
           "direction": "Dirección",
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",
@@ -1165,7 +1157,16 @@
           "oneOffHint": "Una paga extra, una devolución de impuestos, un premio: ingresos que no se esperan cada mes.",
           "incomeKindHint": "Activos: salario, negocio. Pasivos: dividendos, intereses, alquiler, prestaciones.",
           "fixedHint": "La dirección y el tipo de ingreso no se pueden cambiar: ya hay líneas que dependen de ellos.",
-          "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir"
+          "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir",
+          "showAll": "Mostrar todas: {{count}}",
+          "list": "Lista de categorías",
+          "as": {
+            "mandatory": "obligatorio",
+            "optional": "opcional",
+            "active": "activo",
+            "passive": "pasivo",
+            "system": "del sistema (de los préstamos)"
+          }
         },
         "direction": {
           "income": "Ingresos",
@@ -1177,14 +1178,9 @@
         },
         "breakdown": {
           "title": "Categorías por mes",
-          "account": "Cuenta",
           "income": "Ingresos",
           "expenses": "Gastos",
-          "of": "{{allocated}} de {{total}}",
-          "ofTotal": "de {{total}}",
-          "remaining": "quedan {{amount}}",
           "unknownTotal": "Total sin introducir",
-          "noActivity": "Sin movimientos",
           "overTotal": "Las categorías suman más que el total. Revísalas.",
           "otherSource": "Otro origen",
           "orphaned": "la cuenta no está en este mes",
@@ -1200,11 +1196,19 @@
           "deleteTitle": "¿Eliminar las líneas de {{name}}?",
           "deleteText": "Estas líneas pertenecen a una cuenta que ya no está en el mes, así que no cuentan en ningún sitio.",
           "deleted": "Líneas eliminadas",
-          "split": "repartido",
+          "split": "todo repartido",
           "loansAuto": "se reparten solos",
-          "noMovement": "Sin movimientos {{month}}: {{names}}.",
           "addSource": "Añadir otro origen",
-          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela."
+          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela.",
+          "leftBoth": "ingresos: quedan {{income}}, gastos: {{expense}}",
+          "leftIncome": "ingresos: quedan {{amount}}",
+          "leftExpense": "gastos: quedan {{amount}}",
+          "expensesSplit": "de los gastos de {{month}} repartido",
+          "incomeSplit": "de los ingresos de {{month}} repartido",
+          "leftExpenses": "Gastos por repartir",
+          "leftIncomes": "Ingresos por repartir",
+          "idle": "Sin movimientos: {{names}}.",
+          "paidLoan": "con ella se pagó un préstamo"
         }
       },
       "accountCategories": {

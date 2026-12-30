@@ -18,7 +18,6 @@ import { ZoneBar, ZoneScale } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
 import { PeriodLine } from '../../src/components/charts/PeriodLine'
-import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
 import ClosedMonthResult from '../../src/components/finance/ClosedMonthResult'
 import { ForecastPanel } from '../../src/components/finance/ForecastPanel'
@@ -217,8 +216,5 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'QuestionAnswer', use: 'The answer of a question that a Disclosure row asks; hidden whole in privacy mode.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <QuestionAnswer answer="Yes, in 14 months of saving." /> },
-  ] },
-  { name: 'AllocationMeter', use: 'How much of a total is split into categories: a meter with the rest.', kind: 'component', from: finance('AllocationMeter.tsx'), owner: 'src/styles/allocation.css', variants: [
-    { label: 'part allocated', render: () => <AllocationMeter label="Expenses" summary={{ total: 1000, allocated: 700, rest: 300, over: [] }} /> },
   ] },
 ]

@@ -1087,12 +1087,6 @@
       "flows": {
         "coverage": {
           "years": "Year",
-          "earlierYears": "Earlier years",
-          "laterYears": "Later years",
-          "future": "Upcoming",
-          "outsideHistory": "No records",
-          "partial": "Partial",
-          "complete": "Split",
           "fill": "Fill month",
           "notClosed": "Not closed",
           "missingTotals": "Totals missing",
@@ -1111,8 +1105,6 @@
           "incomeOnly": "income only"
         },
         "categories": {
-          "showAll": "Show all {{count}} categories",
-          "protected": "System (from loans)",
           "direction": "Direction",
           "incomeKind": "Income kind",
           "oneOff": "one-off",
@@ -1120,7 +1112,16 @@
           "oneOffHint": "A bonus, a tax refund, a prize: income not expected every month.",
           "incomeKindHint": "Active: salary, business. Passive: dividends, interest, rent, benefits.",
           "fixedHint": "The direction and the income kind cannot change: lines already depend on them.",
-          "mandatoryHint": "From these the Advisor works out how much is left to live on"
+          "mandatoryHint": "From these the Advisor works out how much is left to live on",
+          "showAll": "Show all: {{count}}",
+          "list": "Category list",
+          "as": {
+            "mandatory": "mandatory",
+            "optional": "optional",
+            "active": "active",
+            "passive": "passive",
+            "system": "system (from loans)"
+          }
         },
         "direction": {
           "income": "Income",
@@ -1132,14 +1133,9 @@
         },
         "breakdown": {
           "title": "Categories by month",
-          "account": "Account",
           "income": "Income",
           "expenses": "Expenses",
-          "of": "{{allocated}} of {{total}}",
-          "ofTotal": "of {{total}}",
-          "remaining": "{{amount}} left",
           "unknownTotal": "Total not entered",
-          "noActivity": "No activity",
           "overTotal": "The categories add up to more than the total. Check them.",
           "otherSource": "Other source",
           "orphaned": "the account is not in this month",
@@ -1155,11 +1151,19 @@
           "deleteTitle": "Delete the lines of {{name}}?",
           "deleteText": "These lines belong to an account that is no longer in the month, so they count nowhere.",
           "deleted": "Lines deleted",
-          "split": "split",
+          "split": "all split",
           "loansAuto": "split by themselves",
-          "noMovement": "No movement {{month}}: {{names}}.",
           "addSource": "Add other source",
-          "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels."
+          "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels.",
+          "leftBoth": "income: {{income}} left, expenses: {{expense}}",
+          "leftIncome": "income: {{amount}} left",
+          "leftExpense": "expenses: {{amount}} left",
+          "expensesSplit": "of {{month}} expenses split",
+          "incomeSplit": "of {{month}} income split",
+          "leftExpenses": "Expenses left",
+          "leftIncomes": "Income left",
+          "idle": "No movement: {{names}}.",
+          "paidLoan": "a loan was paid from it"
         }
       },
       "accountCategories": {

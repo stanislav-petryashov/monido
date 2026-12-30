@@ -22,7 +22,7 @@ export const cashflowClient: ClientModule = {
   routes: [
     {
       section: 'dashboard', path: '/cashflow', group: 'money', bottomBar: 40, bottomBarTitle: 'modules.cashflow.short', title: 'modules.cashflow.route', icon: IconArrowsExchange, order: 30,
-      subtitle: CashflowSubtitle, primary: CashflowPrimary,
+      subtitle: CashflowSubtitle,
       page: lazyWithChunks(() => import('../../pages/CashFlow').then(m => ({ default: m.CashFlow })), 'analysis', 'planning', 'records'),
     },
     {

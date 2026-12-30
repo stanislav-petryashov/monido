@@ -1087,12 +1087,6 @@
       "flows": {
         "coverage": {
           "years": "Jahr",
-          "earlierYears": "Frühere Jahre",
-          "laterYears": "Spätere Jahre",
-          "future": "Bevorstehend",
-          "outsideHistory": "Keine Einträge",
-          "partial": "Teilweise",
-          "complete": "Aufgeteilt",
           "fill": "Monat ausfüllen",
           "notClosed": "Nicht abgeschlossen",
           "missingTotals": "Summen fehlen",
@@ -1111,8 +1105,6 @@
           "incomeOnly": "nur Einnahmen"
         },
         "categories": {
-          "showAll": "Alle {{count}} Kategorien anzeigen",
-          "protected": "System (aus Krediten)",
           "direction": "Richtung",
           "incomeKind": "Art der Einnahmen",
           "oneOff": "einmalig",
@@ -1120,7 +1112,16 @@
           "oneOffHint": "Ein Bonus, eine Steuererstattung, ein Gewinn: Einnahmen, die nicht jeden Monat zu erwarten sind.",
           "incomeKindHint": "Aktiv: Gehalt, Geschäft. Passiv: Dividenden, Zinsen, Miete, Sozialleistungen.",
           "fixedHint": "Richtung und Art der Einnahmen lassen sich nicht ändern: Es hängen bereits Zeilen davon ab.",
-          "mandatoryHint": "Daraus berechnet der Berater, wie viel zum Leben bleibt"
+          "mandatoryHint": "Daraus berechnet der Berater, wie viel zum Leben bleibt",
+          "showAll": "Alle anzeigen: {{count}}",
+          "list": "Liste der Kategorien",
+          "as": {
+            "mandatory": "notwendig",
+            "optional": "freiwillig",
+            "active": "aktiv",
+            "passive": "passiv",
+            "system": "System (aus Krediten)"
+          }
         },
         "direction": {
           "income": "Einnahmen",
@@ -1132,14 +1133,9 @@
         },
         "breakdown": {
           "title": "Kategorien nach Monat",
-          "account": "Konto",
           "income": "Einnahmen",
           "expenses": "Ausgaben",
-          "of": "{{allocated}} von {{total}}",
-          "ofTotal": "von {{total}}",
-          "remaining": "{{amount}} übrig",
           "unknownTotal": "Summe nicht eingegeben",
-          "noActivity": "Keine Bewegung",
           "overTotal": "Die Kategorien ergeben zusammen mehr als die Summe. Prüfen Sie sie.",
           "otherSource": "Andere Quelle",
           "orphaned": "das Konto ist nicht in diesem Monat",
@@ -1155,11 +1151,19 @@
           "deleteTitle": "Die Zeilen von {{name}} löschen?",
           "deleteText": "Diese Zeilen gehören zu einem Konto, das nicht mehr im Monat ist, und zählen daher nirgends.",
           "deleted": "Zeilen gelöscht",
-          "split": "aufgeteilt",
+          "split": "alles aufgeteilt",
           "loansAuto": "werden automatisch aufgeteilt",
-          "noMovement": "Keine Bewegung {{month}}: {{names}}.",
           "addSource": "Andere Quelle hinzufügen",
-          "editorNote": "Kontosummen ändern sich hier nicht: Sie stammen aus „Monat abschließen“. Enter speichert, Esc bricht ab."
+          "editorNote": "Kontosummen ändern sich hier nicht: Sie stammen aus „Monat abschließen“. Enter speichert, Esc bricht ab.",
+          "leftBoth": "Einnahmen: noch {{income}}, Ausgaben: {{expense}}",
+          "leftIncome": "Einnahmen: noch {{amount}}",
+          "leftExpense": "Ausgaben: noch {{amount}}",
+          "expensesSplit": "der Ausgaben im {{month}} aufgeteilt",
+          "incomeSplit": "der Einnahmen im {{month}} aufgeteilt",
+          "leftExpenses": "Ausgaben übrig",
+          "leftIncomes": "Einnahmen übrig",
+          "idle": "Keine Bewegung: {{names}}.",
+          "paidLoan": "davon wurde ein Kredit bezahlt"
         }
       },
       "accountCategories": {

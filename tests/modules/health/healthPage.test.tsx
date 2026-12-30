@@ -176,7 +176,7 @@ describe('Financial health page', () => {
   it('links a card to the page that owns its metric; the emergency fund has no other owner', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(within(card('savings_rate')!).getByRole('link', { name: 'More on the Income and expenses page' })).toHaveAttribute('href', '/cashflow')
-    expect(within(card('fi_rate')!).getByRole('link')).toHaveAttribute('href', '/cashflow#income')
+    expect(within(card('fi_rate')!).getByRole('link')).toHaveAttribute('href', '/cashflow')
     // the debts to the Loans page, plain: a hash there selects a record; the growth to History
     expect(within(card('debt_to_asset')!).getByRole('link', { name: 'More on the Loans page' })).toHaveAttribute('href', '/loans')
     expect(within(card('avg_debt_rate')!).getByRole('link')).toHaveAttribute('href', '/loans')

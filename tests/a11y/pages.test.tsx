@@ -53,7 +53,7 @@ describe('dashboard pages in the shell', () => {
   it.each([
     ['/', 'What net worth is made of'],
     ['/assets', 'Whole family'],
-    ['/cashflow', 'Where the money went'],
+    ['/cashflow', 'Expenses by category'],
     ['/goals', 'Deadline'],
     ['/health', 'In good shape'],
   ])('%s', async (path, marker) => {
