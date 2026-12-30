@@ -27,7 +27,6 @@
   --secondary-16: rgb(var(--secondary-ch) / .16);
   --success-16:   rgb(var(--success-ch) / .16);
   --error-16:     rgb(var(--error-ch) / .16);
-  --error-24:     rgb(var(--error-ch) / .24);
   --warning-16:   rgb(var(--warning-ch) / .16);
   --info-16:      rgb(var(--info-ch) / .16);
 
@@ -1015,11 +1014,11 @@ summary:focus-visible {
 }
 
 
-/* Inline state notices: context and consequence, never a decorative card. */
-.notice--state { display: block; padding: var(--sp-15) var(--sp-2); border-radius: var(--r-control); font-size: var(--fs-help); line-height: 1.5385; }
-.notice--neutral { background: var(--primary-8); color: var(--text-1); }
-.notice--warning { background: var(--warning-16); color: var(--warning-text); }
-.notice--info { background: var(--info-16); color: var(--info-text); }
+/* Inline state notices: lines of text on the card they stand on, never a plate of their own */
+.notice--state { display: block; padding: 0; background: none; border-radius: 0; font-size: var(--fs-help); line-height: 1.5385; }
+.notice--neutral { color: var(--text-1); }
+.notice--warning { color: var(--warning-text); }
+.notice--info { color: var(--info-text); }
 .notice--state .notice__title { display: block; margin: 0 0 calc(var(--sp-05) / 2); color: inherit; font-size: inherit; }
 .notice--state .notice__text { display: block; color: inherit; font-size: inherit; }
 .tag__note { color: var(--text-2); font-size: var(--fs-meta); }
