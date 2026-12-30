@@ -11,7 +11,6 @@
 .re-editor { display: grid; gap: var(--sp-15); margin-bottom: var(--sp-15); padding: var(--sp-2); }
 .re-editor__fields { display: flex; flex-wrap: wrap; gap: var(--sp-15); align-items: start; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .re-editor .option-picker__text { white-space: nowrap; }
-.re-editor :is(.admin-input, .option-picker) { background: var(--paper); }
 .re-editor__live { margin-right: auto; color: var(--text-2); font-size: var(--fs-sm); }
 .re-editor .form-actions { flex-wrap: wrap; align-items: center; margin-top: 0; }
 

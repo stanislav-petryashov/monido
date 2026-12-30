@@ -55,9 +55,10 @@ export const CSS_ENTRIES: DesignEntry[] = [
     { label: 'default', render: () => <p>Data through <a className="link-quiet" href="#links">September 2026</a></p> },
   ] },
   { name: '.section-label', use: 'The class of SectionLabel; use the component.', kind: 'css', owner: T, variants: [] },
-  { name: '.empty', use: 'An empty state, one class: the base inside a table, a list or a panel; .empty--tile alone in a card (one line, dashed frame); .empty--block a section\'s first screen with .empty__title, text and .empty__acts; no page-specific empty class.', kind: 'css', owner: T, variants: [
+  { name: '.empty', use: 'An empty state, one class: the base inside a table, a list or a panel; .empty--tile alone in a card (one line, dashed frame); .empty--chart in place of a chart that has too little to draw; .empty--block a section\'s first screen with .empty__title, text and .empty__acts; no page-specific empty class.', kind: 'css', owner: T, variants: [
     { label: 'base', render: () => <p className="empty">No early payments yet.</p> },
     { label: '--tile', render: () => <p className="empty empty--tile">Enter account balances in Close month</p> },
+    { label: '--chart', render: () => <div className="empty empty--chart"><p className="empty__title">The chart appears after the second month</p><p>Close November to see it.</p></div> },
     { label: '--block', render: () => <section className="card empty empty--block"><h2 className="empty__title">No goals yet</h2><p>A goal is an amount by a date.</p><div className="empty__acts"><button type="button" className="btn btn--primary">Goal</button></div></section> },
   ] },
   { name: '.page-table', use: 'A reading table on a dashboard page, a goal or a record; the one reading table (editable records use EntryTable): a page adds layout hooks beside it, never its own table look.', kind: 'css', owner: T, variants: [

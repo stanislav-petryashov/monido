@@ -3,8 +3,6 @@
 .settings-section__panel > .advisor-subhead:first-child { margin-top: 0; }
 /* Settings → Connect Claude: the state and the steps speak at the size of the other settings, the folded rows are flush with them */
 .claude-settings .advisor-step { margin: 0; color: var(--text-1); font-size: var(--fs-section); line-height: 1.5; font-weight: 600; }
-.claude-settings .disclosure-group { margin: 0; background: transparent; }
-.claude-settings .disclosure-group > .disclosure { border-top: 1px solid var(--rule); }
 .claude-settings .disclosure-group .disclosure__body, .claude-settings .disclosure-group .disclosure > summary { padding-inline: 0; }
 .advisor-list { margin: 0 0 var(--sp-2); padding-inline-start: var(--sp-3); list-style: disc; color: var(--text-1); font-size: var(--fs-sm); }
 ol.advisor-list { list-style: decimal; }

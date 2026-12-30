@@ -94,7 +94,7 @@ export function JournalView() {
   /** One change: its fields, the undo and the technical details inside */
   const row = (e: ChangeEntry, nested = false) => {
     const fields = journalFields(e, hidden)
-    return <Disclosure key={e.id} className="journal-entry" titleAs="span" title={title(e, journalAction(e, entries.find(o => o.id === e.reverts_id), hidden), nested)}>
+    return <Disclosure key={e.id} look="quiet" className="journal-entry" titleAs="span" title={title(e, journalAction(e, entries.find(o => o.id === e.reverts_id), hidden), nested)}>
       {fields && <p className="journal-fields">{fields}</p>}
       {canEdit && isRevertible(e, canManage) && !reverted.has(e.id) && <div className="journal-undo">
         <p><strong>{t('data.journal.undoNotice')}</strong>{journalUndoEffect(e, hidden)}</p>
@@ -109,7 +109,7 @@ export function JournalView() {
   /** Several changes of one minute as one row: the names, then every change with its own fields and undo */
   const groupRow = (group: ChangeEntry[]) => {
     const names = journalNames(group)
-    return <Disclosure key={group[0].id} className="journal-entry" titleAs="span" title={title(group[0], journalGroupAction(group))}>
+    return <Disclosure key={group[0].id} look="quiet" className="journal-entry" titleAs="span" title={title(group[0], journalGroupAction(group))}>
       {names.length > 0 && <p className="journal-fields">{names.slice(0, NAMES_SHOWN).join(', ')}{names.length > NAMES_SHOWN && '…'}</p>}
       <Disclosure variant="inline" className="journal-all" title={t('data.journal.showAll', { count: group.length })}>{group.map(e => row(e, true))}</Disclosure>
     </Disclosure>

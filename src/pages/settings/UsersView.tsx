@@ -32,7 +32,7 @@ export function UsersView() {
   return <div className="general-settings family-settings">
     <AdminReadNotice queries={[query, members.query, telegram]} />
     <SettingsSection title={t('family.membersTitle')} description={t('family.membersHint')}>
-      <DisclosureGroup>{[...members.rows].sort((a, b) => a.name.localeCompare(b.name)).map(member => {
+      <DisclosureGroup look="plain">{[...members.rows].sort((a, b) => a.name.localeCompare(b.name)).map(member => {
         const user = data.users.find(u => u.member === member.name)
         return <FamilyMember key={member.rowid} member={member} user={user} preferences={telegram.data?.users.find(u => u.userId === user?.id)} bot={data.bot} provider={data.provider} mode={data.mode} current={!!user && user.id === data.meId} onInvited={() => void query.refetch()} />
       })}</DisclosureGroup>

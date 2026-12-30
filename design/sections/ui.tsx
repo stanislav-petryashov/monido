@@ -97,11 +97,13 @@ export const UI_ENTRIES: DesignEntry[] = [
     { label: 'empty', render: () => <PasswordSample /> },
     { label: 'invalid', render: () => <PasswordSample invalid /> },
   ] },
-  { name: 'Disclosure', use: 'A section that opens on demand (row) or a quiet note (inline); not an accordion of cards.', kind: 'component', from: ui('Disclosure.tsx'), owner: 'src/styles/disclosure.css', variants: [
+  { name: 'Disclosure', use: 'A section that opens on demand (row) or a quiet note (inline); not an accordion of cards. look="quiet" for a list row, look="danger" for a section that deletes data.', kind: 'component', from: ui('Disclosure.tsx'), owner: 'src/styles/disclosure.css', variants: [
     { label: 'row in a group', render: () => <DisclosureGroup><Disclosure title="History" hint="12 months"><p>Rows appear here.</p></Disclosure></DisclosureGroup> },
+    { label: 'plain and ruled groups', render: () => <Card>{(['plain', 'ruled'] as const).map(look => <DisclosureGroup key={look} look={look}><Disclosure title={look}><p>Rows appear here.</p></Disclosure></DisclosureGroup>)}</Card> },
+    { label: 'quiet and danger', render: () => <DisclosureGroup><Disclosure look="quiet" title="A list row"><p>Its fields.</p></Disclosure><Disclosure look="danger" title="Delete data"><p>What is deleted.</p></Disclosure></DisclosureGroup> },
     { label: 'inline', render: () => <Disclosure variant="inline" title="2 earlier milestones"><p>Folded content.</p></Disclosure> },
   ] },
-  { name: 'DisclosureGroup', use: 'The frame of several row Disclosures in one card; shown under Disclosure.', kind: 'component', from: ui('Disclosure.tsx'), owner: 'src/styles/disclosure.css', variants: [] },
+  { name: 'DisclosureGroup', use: 'The frame of several row Disclosures in one card; inside a card look="plain", or "ruled" with a line above the first row; shown under Disclosure.', kind: 'component', from: ui('Disclosure.tsx'), owner: 'src/styles/disclosure.css', variants: [] },
   { name: 'DisclosureChevron', use: 'The chevron of a disclosure or an expandable row; not a navigation arrow.', kind: 'component', from: ui('DisclosureChevron.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: '18 and 16', render: () => <span><DisclosureChevron /> <DisclosureChevron size={16} /></span> },
   ] },

@@ -1,5 +1,4 @@
 /* Family shares General's sheet, type scale and inset controls. */
-.family-settings .disclosure-group { margin: 0; background: transparent; }
 .family-member > summary { padding-inline: 0; min-height: 76px; }
 .family-person { display: flex; align-items: center; gap: var(--sp-15); min-width: 0; }
 .family-person > span:last-child { min-width: 0; }

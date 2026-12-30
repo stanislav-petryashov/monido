@@ -36,8 +36,6 @@
 .avail-ed .pills__item { white-space: normal; text-align: left; }
 .avail-ed__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: var(--sp-15); align-items: end; }
 .avail-ed__field { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-meta); }
-/* the field (admin.css) is --track at rest: on the editor's --track it takes --paper */
-.avail-ed .admin-input:not(:focus-visible) { background: var(--paper); }
 .avail-ed__left { color: var(--text-2); font-size: var(--fs-sm); }
 .avail-ed__left b { display: block; color: var(--text-1); font-size: var(--fs-lg); font-weight: 400; }
 .avail-ed__left.is-bad, .avail-ed__left.is-bad b, .avail-ed__error { color: var(--error-text); }

@@ -43,7 +43,7 @@ function FirstMonth({ month, openMonths }: { month: string; openMonths: string[]
   const canEdit = useCan('edit')
   const demo = useAuth().mode === 'demo'
   const next = shiftMonth(month, 1)
-  return <div className="empty overview-capital__first">
+  return <div className="empty empty--chart overview-capital__first">
     <p className="empty__title">{t(key('chartAfter'), { month: fmtMonthOf(next) })}</p>
     <p>{t(key(openMonths.includes(next) ? 'chartNeedsOpen' : 'chartNeeds'), { month: capitalize(fmtMonthName(next)), day: fmtDay(`${shiftMonth(next, 1)}-01`) })}</p>
     {canEdit && !demo && <p><Trans i18nKey="pages.overview.balances.chartImport" components={{ import: <Link to="/settings/data" className="link-accent" /> }} /></p>}
