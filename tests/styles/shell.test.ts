@@ -99,11 +99,9 @@ describe('the account at the sidebar foot', () => {
 describe('windows float', () => {
   const admin = readCss('src/styles/admin.css')
   const surfaces = readCss('src/styles/ui-surfaces.css')
-  const sheets = { tokens, shell, admin, surfaces }
+  const sheets = { tokens, surfaces }
   it.each([
-    ['surfaces', '.dialog'], ['surfaces', '.floating-surface'], ['tokens', '.explain__panel'],
-    ['shell', '.warnings-list'], ['shell', '.demo-panel'],
-    ['admin', '.currency-combo__list'],
+    ['surfaces', '.dialog'], ['surfaces', '.floating-surface, .warnings-list, .demo-panel, .currency-combo__list, .close-bar'], ['tokens', '.explain__panel'],
   ] as const)('every window floats on --raised with --shadow-float and no border (%s.css %s)', (sheet, selector) => {
     const r = rule(sheets[sheet], selector)
     expect(r).toMatch(/background:\s*var\(--raised\)/)
@@ -122,7 +120,7 @@ describe('windows float', () => {
     expect(media).toMatch(/\.user-menu__panel/)
     expect(media).toMatch(/\.toast\b/)
   })
-  it('the toast is ink with no border and a violet dot', () => {
+  it('the toast is ink with no border and a blue dot', () => {
     const toast = rule(tokens, '.toast')
     expect(toast).toMatch(/background:\s*var\(--tooltip-bg\)/)
     expect(toast).toMatch(/color:\s*var\(--tooltip-text\)/)
@@ -134,13 +132,10 @@ describe('windows float', () => {
     for (const sel of ['.toast__title', '.toast__text', '.toast__close']) expect(rule(tokens, sel)).not.toMatch(/--text-/)
     expect(rule(tokens, '.toast__close:hover')).not.toMatch(/--text-|--hover/)
   })
-  it('the month-close bar floats at the foot of the page: sticky, --raised with --shadow-float, no edge; the old foot is gone', () => {
+  it('the month-close bar floats at the foot of the page, sticky, with no edge of its own; the old foot is gone', () => {
     const bar = rule(admin, '.close-bar')
     expect(bar).toMatch(/position:\s*sticky/)
     expect(bar).toMatch(/bottom:\s*var\(--sp-2\)/)
-    expect(bar).toMatch(/background:\s*var\(--raised\)/)
-    expect(bar).toMatch(/box-shadow:\s*var\(--shadow-float\)/)
-    expect(bar).toMatch(/border-radius:\s*var\(--r-card\)/)
     expect(bar).not.toMatch(/border:\s*1px/)
     expect(admin).not.toMatch(/\.close-foot\s*\{/)
     // on a phone it rides above the menu bar

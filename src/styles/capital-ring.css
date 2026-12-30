@@ -1,0 +1,33 @@
+/* What net worth is made of (CapitalRing): the rows, the ring of a hundred ticks and the lines between them. */
+.capital__flow { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(60px, .3fr) minmax(0, 1fr); align-items: center; }
+.capital-row { padding-inline: var(--sp-1); transition: background .15s; }
+.capital__flow > div:first-child { margin-inline-start: calc(-1 * var(--sp-1)); }
+.capital-row.is-hot { background: var(--hover); }
+.capital-row__trend { flex: none; width: 84px; height: 26px; overflow: visible; }
+.capital-row__trend path { stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.capital-dial { position: relative; container-type: inline-size; grid-column: 3; justify-self: end; width: 100%; max-width: 480px; aspect-ratio: 1; }
+.capital-dial svg { display: block; width: 100%; height: 100%; }
+.capital-dial path, .capital__wires g { transition: opacity .15s; }
+.capital-dial__track { stroke: var(--track); stroke-width: 6; }
+.capital-dial__center { position: absolute; inset: 22%; display: grid; align-content: center; justify-items: center; gap: var(--sp-05); text-align: center; pointer-events: none; }
+.capital-dial__center strong { color: var(--text-1); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.capital-dial__center .note { margin: 0; }
+.capital__wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.capital__wires path { fill: none; stroke-width: 1.3; }
+.capital__wires circle { fill: var(--paper); stroke-width: 2; }
+.capital__flow--dim :is(.capital-dial path, .capital__wires g):not(.is-hot) { opacity: .18; }
+.capital__totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--sp-15) var(--sp-2); margin: var(--sp-2) 0 0; padding-top: var(--sp-2); border-top: 1px solid var(--rule); }
+.capital__totals dt { color: var(--text-2); font-size: var(--fs-sm); }
+.capital__totals dd { margin: 0; color: var(--text-1); font-size: var(--fs-md); white-space: nowrap; }
+@media (max-width: 1300px) { .capital-row__trend { width: 52px; } }
+@media (max-width: 1100px) {
+  .capital__flow { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .capital__wires { display: none; }
+  .capital-dial { grid-column: 1; grid-row: 1; justify-self: center; max-width: 360px; }
+}
+@media (max-width: 640px) {
+  .capital-row__trend { width: 32px; }
+  .capital__totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .capital-row, .capital-dial path, .capital__wires g { transition: none; } }
+@media (forced-colors: active) { .capital-dial, .capital__wires, .capital-row__trend { forced-color-adjust: none; } }

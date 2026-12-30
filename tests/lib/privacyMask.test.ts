@@ -28,7 +28,6 @@ const ALLOWED = [
   'src/pages/assets/HoldingsList.tsx',
   'src/pages/goals/AccumulationChart.tsx',
   'src/pages/goals/SharesCard.tsx',
-  'src/pages/overview/OverviewAccounts.tsx',
   'src/pages/settings/HistoryImport.tsx',
 ]
 

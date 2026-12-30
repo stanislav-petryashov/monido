@@ -1,5 +1,7 @@
 // The CSS primitives: classes with no component of their own. Their sample markup is written here; the classes are
 // the app's. Data only (react-refresh).
+import { IconBuildingBank, IconHomeDollar } from '@tabler/icons-react'
+import { Avatar } from '../../src/components/ui/Avatar'
 import type { DesignEntry } from '../registry'
 import { Amounts } from '../samples'
 
@@ -7,6 +9,12 @@ const T = 'src/styles/tokens.css'
 const C = 'src/styles/controls.css'
 
 export const CSS_ENTRIES: DesignEntry[] = [
+  { name: '.row-list', use: 'A list inside a card: an Avatar md or a date, the name over its note, the figure or a chip at the end; hairlines between rows. Records to choose from are .record-row, figures in columns are a table.', kind: 'css', owner: T, variants: [
+    { label: 'default', render: () => <Amounts>{a => <ul className="row-list">
+      <li className="row-list__row"><Avatar icon={IconBuildingBank} color="primary" size="md" /><div className="row-list__text"><strong>Savings</strong><span className="note">Alex</span></div><p className="row-list__value">{a('$12,400')}<span className="note">{a('+$310')}</span></p></li>
+      <li className="row-list__row"><Avatar icon={IconHomeDollar} color="debt" size="md" /><div className="row-list__text"><strong>Mortgage</strong><span className="note">Sam</span></div><p className="row-list__value">{a('−$180,000')}</p></li>
+    </ul>}</Amounts> },
+  ] },
   { name: '.btn', use: 'Every button; one .btn--primary commit per screen plus every "Add …" button except "add a row" inside an open form, .btn--ghost or .btn--quiet for the rest, .btn--danger-solid only to confirm a deletion.', kind: 'css', owner: T, variants: [
     { label: 'default', render: () => <button type="button" className="btn">Save draft</button> },
     { label: '--primary', render: () => <button type="button" className="btn btn--primary">Close March</button> },

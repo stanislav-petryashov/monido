@@ -123,7 +123,7 @@ html, body { margin: 0; width: ${size.width}px; height: ${size.height}px; overfl
 h1 { margin: 0; font-weight: 500; letter-spacing: -0.025em; line-height: 1.06; }
 .sub { margin: 14px 0 0; color: var(--text-2); font-size: 20px; line-height: 1.45; }
 .shot { position: absolute; overflow: hidden; border-radius: var(--r-dialog); background: var(--paper);
-  box-shadow: 0 1px 2px rgb(27 26 36 / .06), 0 24px 60px -12px rgb(42 30 120 / .22); }
+  box-shadow: 0 1px 2px rgb(22 38 47 / .06), 0 24px 60px -12px rgb(22 60 80 / .22); }
 .shot img { display: block; width: 100%; }
 .top { position: absolute; left: 72px; top: 60px; right: 72px; display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
 ${css}
@@ -153,7 +153,7 @@ function heroHtml(lang: Language, caption: { title: string; sub: string }, holdi
 h1 { font-size: 56px; }
 ul { position: absolute; left: 72px; top: ${top}px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: ${gap}px; width: 470px; }
 li { height: ${rowH}px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--paper); border-radius: 14px; font-size: 17px; }
-li.debt { background: none; outline: 1.5px dashed var(--rule); outline-color: rgb(27 26 36 / .2); }
+li.debt { background: none; outline: 1.5px dashed var(--rule); outline-color: rgb(22 38 47 / .2); }
 .who { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600;
   background: color-mix(in srgb, var(--primary) 14%, var(--paper)); color: var(--primary-text); }
 .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -187,7 +187,7 @@ function phoneHtml(lang: Language, caption: { title: string; sub: string }, ligh
 h1 { font-size: 52px; }
 .sub { margin: 0; }
 .phone { position: absolute; width: 330px; height: 714px; overflow: hidden; border-radius: 52px; outline: 10px solid var(--text-1);
-  box-shadow: 0 30px 70px -18px rgb(42 30 120 / .35); }
+  box-shadow: 0 30px 70px -18px rgb(22 60 80 / .35); }
 .phone img { display: block; width: 100%; }`)
 }
 
@@ -204,7 +204,7 @@ h1 { margin-top: 36px; font-size: 50px; }
 .sub { font-size: 19px; }
 ul { position: absolute; left: 64px; bottom: 48px; width: 560px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 li { display: flex; gap: 8px; padding: 9px 12px; background: var(--paper); border-radius: 12px; font-size: 15px; }
-li.debt { background: none; outline: 1.5px dashed rgb(27 26 36 / .2); }
+li.debt { background: none; outline: 1.5px dashed rgb(22 38 47 / .2); }
 .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card { left: 680px; top: 160px; width: 560px; }`)
 }

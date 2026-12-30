@@ -22,7 +22,7 @@ export const healthClient: ClientModule = {
           label: t(`modules.health.todo.${key}`, { context, value: healthValueText(key, metric.value), zone: zoneTitle(metric.zone).toLocaleLowerCase(currentLanguage()) }) }]
       })
       : []),
-    cards: [{ placement: 'family', order: 40, Card: StabilityCard, visible: s => s.history.length > 0 }],
+    cards: [{ placement: 'beside', order: 40, Card: StabilityCard, visible: s => s.history.length > 0 }],
   },
   routes: [{
     section: 'dashboard', path: '/health', group: 'planning', bottomBar: 70, bottomBarTitle: 'modules.health.short', title: 'modules.health.route', icon: IconHeartbeat, order: 50,

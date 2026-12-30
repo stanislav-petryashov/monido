@@ -46,7 +46,7 @@ export function IncomeFlowCard({ rows, extras, months, members, periodName, fmt,
     <section className="card card--p cf-card cf-flow" aria-labelledby={titleId}>
       <div className="card-hd--row cf-card__head">
         <h2 className="card-hd" id={titleId}>{t(`${P}.title`)}</h2>
-        {people.length > 1 && <SegmentedPills appearance="owners" ariaLabel={t(`${P}.who`)} items={[null, ...people]} active={person} onSelect={setChosen}
+        {people.length > 1 && <SegmentedPills ariaLabel={t(`${P}.who`)} items={[null, ...people]} active={person} onSelect={setChosen}
           label={m => m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={members} />{m}</>} />}
       </div>
       {body}

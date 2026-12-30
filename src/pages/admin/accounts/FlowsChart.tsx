@@ -33,7 +33,7 @@ interface FlowsChartProps {
 
 /**
  * «Income and expenses by month», for an account that has any: income columns up and expense columns down from one zero
- * line, the month's «left» (income less expense) as a violet line; a month without a flow row is a gap; the meta sums the
+ * line, the month's «left» (income less expense) as a blue line; a month without a flow row is a gap; the meta sums the
  * window, which starts where the balance card's does. Not drawn for a single month: the KPIs say it. A plain SVG with classes.
  */
 export function FlowsChart({ name, currency, flows, lastMonth, window, firstMonth, compact: phone }: FlowsChartProps) {

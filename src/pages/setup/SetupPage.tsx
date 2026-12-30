@@ -17,5 +17,5 @@ export function SetupPage() {
   useEffect(() => { if (demo) navigate('/', { replace: true }) }, [demo])
   if (demo) return null
   if (!canRun) return <ViewOnlyNote right={canManage ? 'edit' : 'manage'} />
-  return <Card className="setup-card controls--square"><SetupWizard again /></Card>
+  return <Card className="setup-card"><SetupWizard again /></Card>
 }

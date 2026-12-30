@@ -23,7 +23,7 @@ const UPDATE_COMMAND = 'docker compose pull && docker compose up -d'
 
 /**
  * The row at the top of every page, in place of a top bar: the title (`#page-title`, the focus target on navigation) with its subtitle, and at the end the demo
- * pill, the notices, the privacy eye, the screen's primary action and the currency pills. Nothing pins.
+ * pill, the notices, the privacy eye, the currency pills and, last, the screen's primary action. Nothing pins.
  */
 export function TitleRow({ title, subtitle, primary, actions }: TitleRowProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -53,8 +53,8 @@ export function TitleRow({ title, subtitle, primary, actions }: TitleRowProps) {
       </div>
       {subtitle ? <p className="title-row__subtitle">{subtitle}</p> : null}
       {(primary || actions) && <div className="title-row__end">
-        {primary}
         {actions}
+        {primary}
       </div>}
     </div>
   )

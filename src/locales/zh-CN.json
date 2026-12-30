@@ -728,7 +728,6 @@
         "family": "全家",
         "familyCapital": "家庭净资产",
         "personalCapital": "个人净资产",
-        "meaning": "你拥有的一切，减去负债",
         "assets": "你拥有的一切（资产）",
         "cash": "账户及现金",
         "investments": "投资",
@@ -749,38 +748,30 @@
         "chartAfter": "图表将在{{month}}之后出现",
         "chartNeeds": "折线需要两个已结算的月份。{{month}}可从{{day}}起结算。",
         "chartNeedsOpen": "折线需要两个已结算的月份。{{month}}现在就可以结算。",
-        "chartImport": "有银行账单，或之前用表格记录余额？<import>导入历史数据</import>，图表马上就有。"
+        "chartImport": "有银行账单，或之前用表格记录余额？<import>导入历史数据</import>，图表马上就有。",
+        "composition": "净资产构成",
+        "ringNote": "净资产：你拥有的一切，减去负债。",
+        "tick": "每一格代表你拥有的一切的 1%，红色为负债。",
+        "tickNoDebts": "每一格代表你拥有的一切的 1%。",
+        "tickDebts": "负债超过了你拥有的一切。每一格代表负债的 1%，红色为负债。",
+        "rest": "其余（{{total}}）",
+        "restLoans": "其他贷款（{{total}}）",
+        "showAll": "显示全部（{{total}}）"
       },
       "ledger": {
-        "title": "账户和负债",
-        "name": "名称",
-        "balanceMonth": "余额，{{month}}变化",
-        "shortHistory": "数据不足",
         "trendRange": "{{from}}：{{start}}，{{to}}：{{end}}",
         "noAccounts": "暂无账户",
-        "noLoans": "暂无贷款",
-        "unchanged": "无变化",
-        "over": {
-          "3m": "近 3 个月",
-          "6m": "近 6 个月",
-          "12m": "近一年",
-          "all": "全部时间"
-        },
-        "nextPayment": "下一笔还款",
-        "nextOn": "{{day}}，{{name}}",
-        "ends": "最后一笔还款"
+        "unchanged": "无变化"
       },
       "household": {
         "title": "家庭{{month}}回顾",
         "capital": "净资产变动",
-        "change": "本月变动",
-        "spent": "本月支出",
-        "drivers": "净资产变动原因",
-        "categories": "分类支出",
         "all": "所有分类（{{total}}）",
         "less": "收起",
         "incomplete": "计算本月支出需要所有账户的支出记录和当月汇率。",
-        "split": "未拆分，<split>按分类拆分</split>"
+        "split": "未拆分，<split>按分类拆分</split>",
+        "month": "本月",
+        "monthVs": "本月，{{inMonth}}为{{amount}}"
       },
       "loadError": "数据加载失败",
       "closeCta": "结算{{month}}",
@@ -804,7 +795,10 @@
       "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
       "changeLane": "每月",
-      "windowLabel_other": "截至{{month}}的{{count}}个月"
+      "windowLabel_other": "截至{{month}}的{{count}}个月",
+      "payments": {
+        "title": "近期还款"
+      }
     },
     "netWorth": {
       "empty": "在“月度结算”中录入账户余额",

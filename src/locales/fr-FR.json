@@ -750,7 +750,6 @@
         "family": "Toute la famille",
         "familyCapital": "Patrimoine net de la famille",
         "personalCapital": "Patrimoine net personnel",
-        "meaning": "tout ce que vous avez, moins les dettes",
         "assets": "Tout ce que vous avez (actifs)",
         "cash": "Comptes et espèces",
         "investments": "Placements",
@@ -773,38 +772,30 @@
         "chartAfter": "Le graphique apparaîtra après {{month}}",
         "chartNeeds": "Il faut deux mois clôturés pour tracer une courbe. Vous pourrez clôturer {{month}} à partir du {{day}}.",
         "chartNeedsOpen": "Il faut deux mois clôturés pour tracer une courbe. Vous pouvez déjà clôturer {{month}}.",
-        "chartImport": "Vous avez des relevés bancaires ou suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt."
+        "chartImport": "Vous avez des relevés bancaires ou suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt.",
+        "composition": "De quoi se compose le patrimoine net",
+        "ringNote": "Patrimoine net : tout ce que vous avez, moins les dettes.",
+        "tick": "Un trait représente 1 % de tout ce que vous avez ; les traits rouges sont les dettes.",
+        "tickNoDebts": "Un trait représente 1 % de tout ce que vous avez.",
+        "tickDebts": "Les dettes dépassent tout ce que vous avez. Un trait représente 1 % des dettes ; les traits rouges sont les dettes.",
+        "rest": "Le reste ({{total}})",
+        "restLoans": "Autres crédits ({{total}})",
+        "showAll": "Tout afficher ({{total}})"
       },
       "ledger": {
-        "title": "Comptes et dettes",
-        "name": "Nom",
-        "balanceMonth": "Solde, variation en {{month}}",
-        "shortHistory": "Historique limité",
         "trendRange": "{{from}} : {{start}}, {{to}} : {{end}}",
         "noAccounts": "Aucun compte",
-        "noLoans": "Aucun crédit",
-        "unchanged": "Inchangé",
-        "over": {
-          "3m": "Sur 3 mois",
-          "6m": "Sur 6 mois",
-          "12m": "Sur un an",
-          "all": "Depuis le début"
-        },
-        "nextPayment": "Prochaine échéance",
-        "nextOn": "{{day}}, {{name}}",
-        "ends": "Dernière échéance"
+        "unchanged": "Inchangé"
       },
       "household": {
         "title": "{{month}} pour la famille",
         "capital": "Variation du patrimoine net",
-        "change": "Variation du mois",
-        "spent": "Dépenses du mois",
-        "drivers": "Facteurs de variation du patrimoine net",
-        "categories": "Dépenses par catégorie",
         "all": "Toutes les catégories ({{total}})",
         "less": "Réduire",
         "incomplete": "Le calcul des dépenses du mois nécessite les dépenses de chaque compte et les taux de change du mois.",
-        "split": "Non réparti, <split>Répartir par catégorie</split>"
+        "split": "Non réparti, <split>Répartir par catégorie</split>",
+        "month": "sur le mois",
+        "monthVs": "sur le mois, {{amount}} {{inMonth}}"
       },
       "loadError": "Échec du chargement des données",
       "closeCta": "Clôturer {{month}}",
@@ -830,7 +821,10 @@
       "changeLane": "par mois",
       "windowLabel_one": "{{count}} mois jusqu’en {{month}}",
       "windowLabel_many": "{{count}} mois jusqu’en {{month}}",
-      "windowLabel_other": "{{count}} mois jusqu’en {{month}}"
+      "windowLabel_other": "{{count}} mois jusqu’en {{month}}",
+      "payments": {
+        "title": "Prochaines échéances"
+      }
     },
     "netWorth": {
       "empty": "Saisissez les soldes des comptes dans « Clôturer le mois »",

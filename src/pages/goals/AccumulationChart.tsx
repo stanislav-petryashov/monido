@@ -38,7 +38,7 @@ const LABEL_W = 140
 /**
  * «How it accumulates»: the plan in ink from today's saved amount (the goal's monthly shares), a dashed pace line to the
  * target at the deadline, the target as a dotted rule and the deadline as a thin line; the hollow point is what it holds by
- * the deadline when it is late, the filled one the month it is reached; today is the violet line. Independence draws the
+ * the deadline when it is late, the filled one the month it is reached; today is the blue line. Independence draws the
  * server's forecast at 8% in ink and its two strategies in grey (+ more a month thin, 10% dashed), their months in the key.
  * Without the saving only the pace line stays. Amounts are masked in privacy mode; the shapes and months stay.
  */

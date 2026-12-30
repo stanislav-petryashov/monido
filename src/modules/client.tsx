@@ -22,10 +22,10 @@ export interface KpiSlot {
   Cell: ComponentType
 }
 
-/** A card of the Overview's grid; `visible` says before rendering whether the snapshot gives it anything to show */
+/** A card of the Overview: `family` the full width, `beside` in the column next to the month's review; `visible` says before rendering whether the snapshot gives it anything to show */
 export interface CardSlot {
   order: number
-  placement?: 'family'
+  placement?: 'family' | 'beside'
   Card: ComponentType
   visible?: (s: FinanceSnapshot) => boolean
 }

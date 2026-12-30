@@ -41,7 +41,7 @@ describe('TitleRow', () => {
     expect(document.querySelector('.title-row__end')).toBeNull()
   })
 
-  it('renders the primary action before the currency pills, after the eye; no period pills', () => {
+  it('renders the eye, the currency pills and, last, the primary action; no period pills', () => {
     renderRow(makeSnapshot(), { primary: <button>Close month</button>, actions: <CurrencySwitch /> })
     const end = document.querySelector('.title-row__end')!
     const eye = screen.getByRole('button', { name: 'Hide amounts' })
@@ -49,8 +49,8 @@ describe('TitleRow', () => {
     const pills = screen.getByRole('group', { name: 'Currency' })
     expect(end).toContainElement(primary)
     expect(end).toContainElement(pills)
-    expect(eye.compareDocumentPosition(primary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(primary.compareDocumentPosition(pills) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(eye.compareDocumentPosition(pills) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(pills.compareDocumentPosition(primary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.queryByRole('group', { name: 'Period' })).toBeNull()
   })
 

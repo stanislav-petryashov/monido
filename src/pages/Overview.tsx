@@ -16,7 +16,7 @@ import { useClientModules } from '../modules/client'
 import { useSnapshot } from '../lib/useFinanceData'
 import { CapitalSummary } from './overview/CapitalSummary'
 import { HouseholdReview } from './overview/HouseholdReview'
-import { OverviewAccounts } from './overview/OverviewAccounts'
+import { NextPayments } from './overview/NextPayments'
 import '../styles/overview.css'
 
 /** A notice with a bold title, a sentence and the button to act on it */
@@ -48,9 +48,10 @@ export function Overview() {
   if (snapshotQuery.isLoading) return <PageSkeleton />
   if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching}>{t('pages.overview.loadError')}</PageError>
 
-  const familyCards = parts.flatMap(p => p.overview?.cards ?? [])
-    .filter(c => c.placement === 'family' && (!c.visible || c.visible(snapshot)))
+  const cardsAt = (placement: 'family' | 'beside') => parts.flatMap(p => p.overview?.cards ?? [])
+    .filter(c => c.placement === placement && (!c.visible || c.visible(snapshot)))
     .sort((a, b) => a.order - b.order)
+    .map(c => createElement(c.Card, { key: c.order }))
   const yearHref = (year: number) => parts.map(p => p.overview?.yearHref?.(snapshot, year)).find(Boolean) ?? null
   const requested = new URLSearchParams(window.location.search).get('month') ?? ''
   const resultMonth = MONTH_RE.test(requested) ? requested : null
@@ -73,9 +74,14 @@ export function Overview() {
           text={!demo && <Trans i18nKey="pages.overview.importOld" components={{ import: <Link to="/settings/data" className="link-accent" /> }} />} />
       ) : <Card><p className="empty empty--tile">{t('pages.netWorth.empty')}</p></Card>}
       {milestone && <p className="note">{milestoneText(t, milestone, fmtIn)}</p>}
-      {familyCards.length > 0 && <div className="overview-family-cards">{familyCards.map(c => createElement(c.Card, { key: c.order }))}</div>}
-      {owner === null && <HouseholdReview snapshot={snapshot} />}
-      <OverviewAccounts snapshot={snapshot} owner={owner} preset={preset} />
+      <div className="overview-pair">
+        {owner === null && <HouseholdReview snapshot={snapshot} />}
+        <div className="overview-pair__side">
+          {cardsAt('beside')}
+          <NextPayments snapshot={snapshot} owner={owner} />
+        </div>
+      </div>
+      {cardsAt('family')}
     </div>
   )
 }

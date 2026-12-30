@@ -28,7 +28,7 @@ interface BalanceCardProps {
 
 /**
  * «Balance by month»: the account's month-end balances through the shared WindowChart (no ECharts here) — the line, the
- * monthly change strip with the last month in violet, the biggest month named only when it stands out (`labelOnlyStandout`) —, the window switch
+ * monthly change strip with the last month in blue, the biggest month named only when it stands out (`labelOnlyStandout`) —, the window switch
  * 12 months / All time and, in the 12-month window, the balance a year earlier as a dashed line (a checkbox, on by
  * default; the scale covers both years).
  */

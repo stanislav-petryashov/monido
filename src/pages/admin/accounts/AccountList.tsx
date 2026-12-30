@@ -26,7 +26,7 @@ interface OwnerChipsProps {
 export function OwnerChips({ accounts, members, who, onChange }: OwnerChipsProps) {
   const { t } = useTranslation()
   return (
-    <SegmentedPills appearance="owners" ariaLabel={t('data.accounts.ownerFilter')}
+    <SegmentedPills ariaLabel={t('data.accounts.ownerFilter')}
       items={[null, ...ownersOf(accounts, members)]} active={who} onSelect={onChange}
       label={m => m === null ? t('data.accounts.allCount', { count: accounts.length }) : <>
         {m && <OwnerAvatar member={m} members={members} />}

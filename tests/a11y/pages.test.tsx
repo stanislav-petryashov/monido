@@ -51,7 +51,7 @@ describe('dashboard pages in the shell', () => {
   }
 
   it.each([
-    ['/', 'Accounts and debts'],
+    ['/', 'What net worth is made of'],
     ['/assets', 'Accounts and property'],
     ['/cashflow', 'Where the money went'],
     ['/goals', 'Saved'],
@@ -69,7 +69,7 @@ describe('dashboard pages in the shell', () => {
 
   it('the account menu open', async () => {
     setAuth({ mode: 'telegram', authenticated: true, me: { name: 'Anna', rights: { edit: true, manage: true } } })
-    await shell('/', 'Accounts and debts')
+    await shell('/', 'What net worth is made of')
     const trigger = screen.getByRole('button', { name: /, account menu$/ })
     fireEvent.click(trigger)
     expect(trigger).toHaveAttribute('aria-expanded', 'true')

@@ -4,8 +4,8 @@ const css = readCss('src/styles/overview.css')
 const wchart = readCss('src/styles/wchart.css')
 
 describe('the Overview stylesheet', () => {
-  it('lets the family panels fit a phone width', () => {
-    expect(rule(css, '.overview-family-cards')).toMatch(/minmax\(min\(100%, 355px\), 1fr\)/)
+  it('puts the paired cards one under another on a narrow page', () => {
+    expect(css).toMatch(/@media \(max-width: 1000px\) \{ \.overview-pair \{ grid-template-columns: minmax\(0, 1fr\)/)
   })
 
   it('strokes the window chart\'s last segment in the primary and tints its band', () => {

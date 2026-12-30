@@ -56,7 +56,7 @@ export function SetupScreen({ brand, tools }: { brand: ReactNode; tools: ReactNo
           </button>
         </div>
       </div>
-      <Card className="setup-card controls--square"><SetupWizard again={false} /></Card>
+      <Card className="setup-card"><SetupWizard again={false} /></Card>
     </main>
   )
 }

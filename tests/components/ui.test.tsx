@@ -134,8 +134,8 @@ describe('PasswordInput', () => {
 describe('Ring', () => {
   it('draws N segments, fills by share and writes the percent in the centre', () => {
     const { container } = render(<Ring pct={10.25} label="FIRE" />)
-    expect(container.querySelectorAll('.ring__track')).toHaveLength(12)
-    expect(container.querySelectorAll('.ring__fill')).toHaveLength(2)
+    expect(container.querySelectorAll('.ring__track')).toHaveLength(40)
+    expect(container.querySelectorAll('.ring__fill')).toHaveLength(5)
     expect(screen.getByRole('img', { name: 'FIRE: 10.3%' })).toHaveTextContent('10.3%')
   })
 

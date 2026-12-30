@@ -239,7 +239,7 @@ describe('Month-close wizard', () => {
 })
 
 describe('Month-close action bar', () => {
-  it('keeps the violet fill: closing a month is a commit action', async () => {
+  it('keeps the blue fill: closing a month is a commit action', async () => {
     stubState(base)
     renderScreen()
     expect(await screen.findByRole('button', { name: 'Close ' + fmtMonth('2031-06') })).toHaveClass('btn--primary')

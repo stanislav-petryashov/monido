@@ -47,16 +47,6 @@ describe('Overview in privacy mode', () => {
     expect(container.querySelector('.overview-capital__facts')).not.toHaveTextContent(/\d{3}/)
   })
 
-  it('removes the asset amounts from the composition bar in privacy mode', () => {
-    const snapshot = makeSnapshot()
-    const visible = renderPage(<Overview />, snapshot)
-    expect(visible.container.querySelector('.overview-capital__bar i')).toBeInTheDocument()
-    visible.unmount()
-    hide()
-    const masked = renderPage(<Overview />, snapshot)
-    expect(masked.container.querySelector('.overview-capital__bar')).toBeNull()
-  })
-
   it('keeps goal percentages legible while masking the amount saved', () => {
     hide()
     renderPage(<Overview />, withGoals())
@@ -101,20 +91,22 @@ describe('Overview', () => {
     // the apartment has no owner: it is in the family's figures, with no button of its own
     expect(within(filter).queryByRole('button', { name: 'No member' })).toBeNull()
     fireEvent.click(within(filter).getByRole('button', { name: new RegExp(owner) }))
-    expect(screen.getByRole('heading', { name: 'Personal net worth' })).toBeInTheDocument()
+    expect(screen.getByText('Personal net worth')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Family goals' })).toBeInTheDocument()
-    const ledger = screen.getByRole('region', { name: 'Accounts and debts' })
+    const list = document.querySelector<HTMLElement>('.capital .row-list')!
     // the owner is chosen in the filter above: the rows do not repeat the name
-    expect(within(ledger).queryByText(owner)).toBeNull()
+    expect(within(list).queryByText(owner)).toBeNull()
+    const trend = () => within(list).getAllByRole('img')[0]!.getAttribute('aria-label')
+    const year = trend()
     fireEvent.click(screen.getByRole('button', { name: '3 months' }))
-    expect(within(ledger).getAllByRole('columnheader', { name: 'Over 3 months' }).length).toBeGreaterThan(0)
+    expect(trend()).toBe(year) // the history has two months: both windows show them
   })
 
   it('says how much net worth grew over the months it knows', () => {
     const point = (date: string, netWorth: number) => ({ date, netWorth, assets: netWorth, liabilities: 0 })
     const caption = (history: ReturnType<typeof point>[]) => {
       const { container, unmount } = renderPage(<Overview />, makeSnapshot({ history }))
-      const line = container.querySelector('.overview-capital__chart > .note')?.textContent
+      const line = container.querySelector('.overview-capital__chart .note')?.textContent
       unmount()
       return line
     }
@@ -143,7 +135,7 @@ describe('Overview', () => {
       expect(screen.getByRole('link', { name: 'Import your history' })).toHaveAttribute('href', '/settings/data')
       expect(screen.queryByRole('group', { name: 'Chart period' })).toBeNull()
       expect(screen.queryByRole('button', { name: '3 months' })).toBeNull()
-      expect(screen.queryByRole('columnheader', { name: /^Over/ })).toBeNull()
+      expect(document.querySelector('.capital-row__trend')).toBeNull()
     })
 
     it('says that the next month can be closed once it is over', () => {
@@ -340,7 +332,7 @@ describe('the requested month', () => {
     expect(heading.parentElement).toHaveTextContent('Net worth: $127,500')
     expect(heading.parentElement).toHaveTextContent('Income: $120. Expenses: $50. Left after expenses: $70')
     expect(heading.parentElement).not.toHaveTextContent('$900')
-    expect(follows(heading, screen.getByRole('heading', { name: 'Accounts and debts' }))).toBe(true)
+    expect(follows(heading, screen.getByRole('heading', { name: 'What net worth is made of' }))).toBe(true)
   })
 
   it('names an overspent month as such in its results', async () => {
@@ -378,7 +370,7 @@ describe('the latest milestone for the partner', () => {
 
   it('says nothing for a month closed by an import', async () => {
     renderPage(<Overview />, withMilestone({ celebrated: false, announced: false }).snapshot)
-    await screen.findByRole('heading', { name: 'Accounts and debts' })
+    await screen.findByRole('heading', { name: 'What net worth is made of' })
     expect(screen.queryByText('Car loan paid off.')).toBeNull()
   })
 

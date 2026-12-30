@@ -3,7 +3,7 @@
 .family-member > summary { padding-inline: 0; min-height: 76px; }
 .family-person { display: flex; align-items: center; gap: var(--sp-15); min-width: 0; }
 .family-person > span:last-child { min-width: 0; }
-.family-avatar { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--track); color: var(--text-2); font-size: var(--fs-sm); }
+.family-avatar { flex: 0 0 36px; height: 36px; font-size: var(--fs-sm); }
 .family-name { display: block; font-size: var(--fs-sm); font-weight: 500; overflow-wrap: anywhere; }
 .family-status { display: block; margin-top: var(--sp-05); color: var(--text-2); font-size: var(--fs-meta); font-weight: 400; overflow-wrap: anywhere; }
 .family-you { color: var(--text-2); font-size: var(--fs-meta); font-weight: 400; }

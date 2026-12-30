@@ -1,18 +1,34 @@
+import { IconArrowsExchange, IconBuilding, IconBuildingBank, IconChartLine, IconCreditCard, IconCurrencyDollar, IconPigMoney, IconQuestionMark, type TablerIcon } from '@tabler/icons-react'
+import type { TFunction } from 'i18next'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import { Avatar } from '../../components/ui/Avatar'
 import { Link } from '../../components/ui/Link'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { isMonthChange } from '../../domain/capitalChange'
 import { shiftMonth } from '../../domain/dates'
 import { monthFlow } from '../../domain/financialAnalysis'
-import type { FinanceSnapshot } from '../../domain/types'
+import type { ChangeRowKey, FinanceSnapshot, MonthChange } from '../../domain/types'
 import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
 import { signed } from '../../lib/pageHelpers'
 import { usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
 import '../../styles/household-review.css'
-import { capitalize, fmtMonthName } from '../../lib/formatters'
+import { capitalize, fmtInMonth, fmtMonthName } from '../../lib/formatters'
+
+const ICONS: Record<ChangeRowKey, TablerIcon> = {
+  saved: IconPigMoney, accounts: IconBuildingBank, debtPaid: IconCreditCard, earlyInterest: IconCreditCard, investments: IconChartLine,
+  fx: IconCurrencyDollar, property: IconBuilding, moves: IconArrowsExchange, unexplained: IconQuestionMark,
+}
+/** What a cause is made of: the records behind it by name, the two largest and how many more */
+function about(change: MonthChange, id: ChangeRowKey, t: TFunction): string | undefined {
+  if (id === 'saved') return t('capitalChange.rows.savedSub')
+  if (!(id in change.items)) return undefined
+  const items = [...(change.items[id as keyof MonthChange['items']] ?? [])].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
+  const names = [...new Set(items.map(i => i.name))]
+  return names.slice(0, 2).join(', ') + (names.length > 2 ? `, +${names.length - 2}` : '') || undefined
+}
 
 const views = ['capital', 'spending'] as const
 const key = (name: string) => `pages.overview.household.${name}`
@@ -38,7 +54,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const capital = change && (!hasSpending || selected === 'capital')
   const flow = hasSpending ? monthFlow(snapshot, month) : null
   const categories = snapshot.spending.months.find(s => s.month === month)
-  const rows: { id: string; name: string; amount: number }[] = []
+  const rows: { id: string; name: string; amount: number; icon?: TablerIcon; about?: string }[] = []
   let total: number | null = null
   let previous: number | null = null
   /** What no category explains yet: said last, outside the bars' scale */
@@ -49,7 +65,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       total = change.end - change.start
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
       for (const [id, amount] of Object.entries(change.rows)) {
-        if (amount) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount })
+        if (amount) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey, t) })
       }
     } else {
       note = capitalize(t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) }))
@@ -75,34 +91,35 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const title = t(key('title'), { month: period })
 
   return <section className="card card--p household-review" aria-labelledby="household-review-title">
-    <header className="household-review__header">
+    <header className="overview__head">
       <h2 className="overview__title" id="household-review-title">{title}</h2>
       {change && hasSpending && <SegmentedPills items={views} active={selected} onSelect={setSelected} ariaLabel={title}
         label={v => v === 'capital' ? t(key('capital')) : t('charts.expenses')} />}
     </header>
-    <div className="household-review__body">
-      <div>
-        <p className="note">{t(key(capital ? 'change' : 'spent'))}</p>
-        <strong className="household-review__total num">{total === null ? '—' : amountText(total)}</strong>
-        {previous !== null && <p className="household-review__previous note"><span>{monthTitle(t, prevMonth)}</span>{amountText(previous)}</p>}
-      </div>
-      {note ? <p className="note">{note}</p> : (rows.length > 0 || rest !== 0) && <div>
-        <h3>{t(key(capital ? 'drivers' : 'categories'))}</h3>
-        <ul className="household-review__rows">{visible.map(row => <li key={row.id}>
-          <div className="household-review__row"><span>{row.name}</span><b className="num">{amountText(row.amount)}</b></div>
+    <p className="household-review__sum">
+      <strong className="household-review__total num">{total === null ? '—' : amountText(total)}</strong>
+      <span className="note">{previous === null ? t(key('month')) : t(key('monthVs'), { inMonth: fmtInMonth(prevMonth), amount: amountText(previous) })}</span>
+    </p>
+    {note ? <p className="note">{note}</p> : (rows.length > 0 || rest !== 0) && <>
+      <ul className="row-list household-review__rows">{visible.map(row => <li key={row.id} className="row-list__row">
+        {row.icon && <Avatar icon={row.icon} color="primary" size="md" />}
+        <div className="row-list__text">
+          <strong>{row.name}</strong>
+          {row.about && <span className="note">{row.about}</span>}
           {!hidden && <div aria-hidden="true" className={`household-review__track${capital ? ' household-review__track--signed' : ''}`}>
             <i className={row.amount < 0 ? 'is-negative' : undefined} style={{ width: `${Math.abs(row.amount) / max * (capital ? 50 : 100)}%` }} />
           </div>}
-        </li>)}
-          {rest !== 0 && <li className="household-review__row household-review__rest">
-            <span>{canEdit ? <Trans i18nKey="pages.overview.household.split" components={{ split: <Link to={`/cashflow/categories?month=${month}`} className="link-accent" /> }} /> : t('cashflowPage.expenses.unallocated')}</span>
-            <b className="num">{fmt(rest)}</b>
-          </li>}
-        </ul>
-        {!capital && rows.length > 4 && <button type="button" className="btn btn--quiet btn--flush" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          {t(key(expanded ? 'less' : 'all'), { total: rows.length })}
-        </button>}
-      </div>}
-    </div>
+        </div>
+        <span className="row-list__value">{amountText(row.amount)}</span>
+      </li>)}
+        {rest !== 0 && <li className="row-list__row">
+          <span className="row-list__text note">{canEdit ? <Trans i18nKey="pages.overview.household.split" components={{ split: <Link to={`/cashflow/categories?month=${month}`} className="link-accent" /> }} /> : t('cashflowPage.expenses.unallocated')}</span>
+          <span className="row-list__value">{fmt(rest)}</span>
+        </li>}
+      </ul>
+      {!capital && rows.length > 4 && <button type="button" className="btn btn--quiet btn--flush" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {t(key(expanded ? 'less' : 'all'), { total: rows.length })}
+      </button>}
+    </>}
   </section>
 }

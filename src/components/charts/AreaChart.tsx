@@ -132,7 +132,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
           series: plotted.flatMap(s => {
             const last = s.values.findLastIndex(v => v !== null), previous = s.values.findLastIndex((v, i) => v !== null && i < last)
             const hue = resolveColor(TOKENS[s.key])
-            // Net worth is the main series: its past is ink (--bar), only the last segment and the end dot are violet. That is a
+            // Net worth is the main series: its past is ink (--bar), only the last segment and the end dot are blue. That is a
             // second series over the same months, which keeps the axis tooltip and the accessible summary as they are: both
             // read the months, not the series. Assets and loans keep their hue whole, so the three lines stay apart.
             const now = s.key === 'capital'
@@ -141,7 +141,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
               id, name: t(key(s.key)), type: 'line', smooth: false, connectNulls, showSymbol: true, symbol: 'emptyCircle', lineStyle: { width: 2, color, type: s.key === 'capitalReal' ? 'dashed' : 'solid' }, itemStyle: { color },
               data: data.map((value, i) => ({ value, symbolSize: marker && value !== null && i === last ? 7 : 0 })),
             })
-            if (!now || overview) return [line(s.key, hue, s.values, false, true)]
+            if (!now || overview) return [{ ...line(s.key, hue, s.values, false, true), ...(overview && { areaStyle: { color: resolveColor('--primary-16'), origin: 'start' } }) }]
             // the last segment: the end point and the one before it (a missing month between them is bridged)
             const ends = s.values.map((v, i) => (i === last || i === previous ? v : null))
             return [line(s.key, resolveColor('--bar'), s.values, false, false), line(`${s.key}-now`, hue, ends, true, true)]
