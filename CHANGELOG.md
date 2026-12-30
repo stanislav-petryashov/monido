@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Income and expenses: when loan payments grew the most, the line under the title named them `loan_payments` instead of "Loan payments" in the family's language.
 
+### Security
+
+- The image runs on Node.js 24.24.0, a security release of 2026-12-09.
+
 ## [2.5.1] - 2026-12-30
 
 ### Fixed
