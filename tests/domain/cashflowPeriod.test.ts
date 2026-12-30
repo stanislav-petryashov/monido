@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import {
-  cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, unsplitTotals, usualMonth,
-} from '../../src/domain/cashflowPeriod'
+import { cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, usualMonth } from '../../src/domain/cashflowPeriod'
+import { unsplitTotals } from '../../src/domain/unsplitTotals'
 import type { CategorisedMonth } from '../../src/domain/spending'
 import type { CashflowRowBase } from '../../src/domain/types'
 import { demoFamilyData } from '../helpers/demoFamily'

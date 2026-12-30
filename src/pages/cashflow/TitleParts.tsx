@@ -1,7 +1,7 @@
 // The Income and expenses title row's finding (RouteDef.subtitle), and "Split <amount> <month>" on Close month, while the
 // last closed month has amounts without a category. Loaded with the analysis chunk (CashflowTitle.tsx).
 import { useTranslation } from 'react-i18next'
-import { unsplitTotals } from '../../domain/cashflowPeriod'
+import { unsplitTotals } from '../../domain/unsplitTotals'
 import { Freshness } from '../../components/layout/Freshness'
 import { Link } from '../../components/ui/Link'
 import { useDashboard } from '../../lib/dashboardState'

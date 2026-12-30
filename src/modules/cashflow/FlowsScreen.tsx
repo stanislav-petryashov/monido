@@ -19,7 +19,6 @@ import { Field } from '../../pages/admin/ui/Field'
 import { FormDialog } from '../../pages/admin/ui/FormDialog'
 import { OptionPicker } from '../../pages/admin/ui/OptionPicker'
 import { RowMenu } from '../../pages/admin/ui/RowMenu'
-import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { BreakdownBlock } from './BreakdownBlock'
 import { SPENDING_BASE, spendingQuery, useCategoryTitle, useSpendingLists, useSpendingWrite, useStandardCategories } from './spendingWrites'
 
@@ -44,7 +43,7 @@ export function FlowsScreen() {
   const [categoryDialog, setCategoryDialog] = useState<'add' | SpendingCategory | null>(null)
 
   const [catalogExpanded, setCatalogExpanded] = useState(false)
-  const catalogId = useId()
+  const catalogId = useId(), titleId = useId()
 
   const data = spending.data
   const categories = data?.categories ?? []
@@ -75,14 +74,14 @@ export function FlowsScreen() {
     await send(() => apiSend(`${SPENDING_BASE}/categories/${c.id}`, 'DELETE'), [t(`${P}.categories.deleted`), c.name], t('data.common.deleteFailed'))
   }
 
-  /** The kind column: an income category's flow or an expense one's kind, then "· one-off" */
+  /** The line under a category's name: its kind, then "one-off" */
   const kindText = (c: SpendingCategory) => {
-    const kind = c.kind === 'loan_payment' ? t(`${F}.categories.protected`) : c.flow === 'expense' ? t(`${P}.kind.${c.kind}`) : t(`${F}.kind.${c.flow}`)
+    const kind = t(`${F}.categories.as.${c.kind === 'loan_payment' ? 'system' : c.flow === 'expense' ? c.kind : c.flow}`)
     return c.oneOff ? `${kind}, ${t(`${F}.categories.oneOff`)}` : kind
   }
 
   return (
-    <div>
+    <div className="cat-page">
       <AdminReadNotice queries={[spending, ...lists.queries]} />
       <ViewOnlyNote right="edit" />
 
@@ -90,40 +89,49 @@ export function FlowsScreen() {
       {!data && spending.isPending && <Loading className="empty" />}
       {data && <BreakdownBlock data={data} canEdit={canEdit} />}
 
-      {data && <SettingsSection title={t(`${P}.categories.title`)} stacked actions={canEdit ? <>
-        <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button>
-        {!fewOwn && missing.length > 0 && <RowMenu label={t(`${P}.categories.title`)} items={[{ label: t(`${P}.categories.addStandard`), onSelect: () => void addStandard() }]} />}
-      </> : undefined}>
+      {data && <section className="card card--p" aria-labelledby={titleId}>
+        <div className="panel-head">
+          <h2 className="panel-title" id={titleId}>{t(`${F}.categories.list`)}</h2>
+          {canEdit && <div className="category-catalog__actions">
+            <button type="button" className="btn btn--primary" onClick={() => setCategoryDialog('add')}>{t(`${P}.categories.add`)}</button>
+            {!fewOwn && missing.length > 0 && <RowMenu label={t(`${F}.categories.list`)} items={[{ label: t(`${P}.categories.addStandard`), onSelect: () => void addStandard() }]} />}
+          </div>}
+        </div>
         {categories.length === 0 ? <p className="empty">{t(`${P}.categories.empty`)}</p> : (
-          <div id={catalogId} className={`category-catalog${catalogExpanded ? ' category-catalog--expanded' : ''}`} role="group" aria-label={t(`${P}.categories.title`)}>
-            {DIRECTIONS.filter(direction => categories.some(c => directionOf(c.flow) === direction)).map(direction => {
+          <div id={catalogId} className={catalogExpanded ? 'category-catalog category-catalog--expanded' : 'category-catalog'}>
+            {DIRECTIONS.map(direction => {
               const group = categories.filter(c => directionOf(c.flow) === direction)
+              if (group.length === 0) return null
               const editable = group.filter(c => c.kind !== 'loan_payment')
+              const loans = group.filter(c => c.kind === 'loan_payment')
               const preview = (editable.length ? editable : group).slice(0, 2)
+              const heading = t(`${F}.direction.${direction}`)
               return (
-              <section key={direction} className={`category-catalog__group category-catalog__group--${direction}`}>
-                <h3 className="category-catalog__heading">{t(`${F}.direction.${direction}`)} <span className="category-catalog__count">{group.length}</span></h3>
-                <ul className="category-catalog__list" aria-label={`${t(`${P}.categories.title`)}: ${t(`${F}.direction.${direction}`)}`}>
-                  {group.map(c => <li key={c.id} className={`category-catalog__item${preview.includes(c) ? ' category-catalog__item--preview' : ''}${preview[0] === c ? ' category-catalog__item--first' : ''}`}>
-                    <div className="category-catalog__identity"><span className="category-catalog__name">{title(c)}</span><span className="category-catalog__kind" title={c.kind === 'mandatory' ? t(`${F}.categories.mandatoryHint`) : undefined}>{kindText(c)}</span></div>
-                    {canEdit && c.kind !== 'loan_payment' && <RowMenu label={c.name} items={[
-                      { label: t('data.common.edit'), onSelect: () => setCategoryDialog(c) },
-                      { label: t('data.common.delete'), danger: true, onSelect: () => void deleteCategory(c) },
-                    ]} />}
-                  </li>)}
-                </ul>
-              </section>
-            )})}
+                <section key={direction}>
+                  <h3 className="category-catalog__heading">{`${heading}, ${group.length}`}</h3>
+                  <ul className="row-list" aria-label={`${t(`${F}.categories.list`)}: ${heading}`}>
+                    {[...editable, ...loans].map(c => (
+                      <li key={c.id} className={preview.includes(c) ? 'row-list__row' : 'row-list__row category-catalog__rest'}>
+                        <div className="row-list__text"><strong>{title(c)}</strong><span className="note" title={c.kind === 'mandatory' ? t(`${F}.categories.mandatoryHint`) : undefined}>{kindText(c)}</span></div>
+                        {canEdit && c.kind !== 'loan_payment' && <RowMenu label={c.name} items={[
+                          { label: t('data.common.edit'), onSelect: () => setCategoryDialog(c) },
+                          { label: t('data.common.delete'), danger: true, onSelect: () => void deleteCategory(c) },
+                        ]} />}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
           </div>
         )}
-        {categories.length > 0 && <ShowAll className="category-catalog__toggle" expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
+        {categories.length > 0 && <ShowAll expanded={catalogExpanded} onToggle={() => setCatalogExpanded(value => !value)} controls={catalogId} label={t(`${F}.categories.showAll`, { count: categories.length })} />}
         {canEdit && fewOwn && missing.length > 0 && (
           <div className="form-actions form-actions--start">
             <button type="button" className="btn btn--primary" disabled={adding} onClick={() => void addStandard()}>{t(`${P}.categories.addStandard`)}</button>
           </div>
         )}
-      </SettingsSection>}
-
+      </section>}
 
       {canEdit && categoryDialog && (
         <CategoryDialog target={categoryDialog} onSave={saveCategory} onCancel={() => setCategoryDialog(null)} />

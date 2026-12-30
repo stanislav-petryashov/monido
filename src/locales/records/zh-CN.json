@@ -1068,12 +1068,6 @@
       "flows": {
         "coverage": {
           "years": "年",
-          "earlierYears": "更早的年份",
-          "laterYears": "更晚的年份",
-          "future": "未来",
-          "outsideHistory": "无记录",
-          "partial": "部分",
-          "complete": "已拆分",
           "fill": "填写月份",
           "notClosed": "未结算",
           "missingTotals": "缺少合计",
@@ -1092,8 +1086,6 @@
           "incomeOnly": "仅收入"
         },
         "categories": {
-          "showAll": "显示全部{{count}}个分类",
-          "protected": "系统（来自贷款）",
           "direction": "方向",
           "incomeKind": "收入类型",
           "oneOff": "一次性",
@@ -1101,7 +1093,16 @@
           "oneOffHint": "奖金、退税、奖品：不是每月都有的收入。",
           "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、补贴。",
           "fixedHint": "方向和收入类型无法更改：已有明细行依赖它们。",
-          "mandatoryHint": "顾问据此算出还剩多少钱用于生活"
+          "mandatoryHint": "顾问据此算出还剩多少钱用于生活",
+          "showAll": "显示全部：{{count}}",
+          "list": "分类列表",
+          "as": {
+            "mandatory": "必要",
+            "optional": "可选",
+            "active": "主动",
+            "passive": "被动",
+            "system": "系统（来自贷款）"
+          }
         },
         "direction": {
           "income": "收入",
@@ -1113,14 +1114,9 @@
         },
         "breakdown": {
           "title": "按月分类",
-          "account": "账户",
           "income": "收入",
           "expenses": "支出",
-          "of": "{{allocated}}/{{total}}",
-          "ofTotal": "/ {{total}}",
-          "remaining": "剩余{{amount}}",
           "unknownTotal": "未录入合计",
-          "noActivity": "无变动",
           "overTotal": "各分类相加超过了合计。请检查。",
           "otherSource": "其他来源",
           "orphaned": "该账户不在本月中",
@@ -1136,11 +1132,19 @@
           "deleteTitle": "删除{{name}}的明细行？",
           "deleteText": "这些明细行属于一个已不在本月中的账户，因此不计入任何地方。",
           "deleted": "明细行已删除",
-          "split": "已拆分",
+          "split": "已全部拆分",
           "loansAuto": "自动拆分",
-          "noMovement": "{{month}}无变动：{{names}}。",
           "addSource": "添加其他来源",
-          "editorNote": "账户合计不在这里修改：它们来自“月度结算”。Enter 保存，Esc 取消。"
+          "editorNote": "账户合计不在这里修改：它们来自“月度结算”。Enter 保存，Esc 取消。",
+          "leftBoth": "收入：剩余 {{income}}，支出：{{expense}}",
+          "leftIncome": "收入：剩余 {{amount}}",
+          "leftExpense": "支出：剩余 {{amount}}",
+          "expensesSplit": "的{{month}}支出已拆分",
+          "incomeSplit": "的{{month}}收入已拆分",
+          "leftExpenses": "剩余支出",
+          "leftIncomes": "剩余收入",
+          "idle": "无变动：{{names}}。",
+          "paidLoan": "用于偿还贷款"
         }
       },
       "accountCategories": {

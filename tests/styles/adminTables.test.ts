@@ -8,12 +8,6 @@ function selectorsWith(decl: RegExp): string[] {
 }
 
 describe('admin tables', () => {
-  it('the wrapping cell class is not overridden by the nowrap rule for every cell', () => {
-    // `.admin-table td` (0,1,1) sets nowrap; the wrapping rule must be at least as specific
-    expect(selectorsWith(/white-space:\s*nowrap/)).toContain('.admin-table td')
-    expect(selectorsWith(/white-space:\s*normal/)).toContain('.admin-table td.td-wrap')
-  })
-
   it('a table wider than its card scrolls inside the card at any width', () => {
     // the row menu is drawn over the page, so there is nothing left to clip it with a scroll container
     expect(selectorsWith(/overflow-x:\s*auto/)).toContain('.admin-table-scroll')
@@ -107,18 +101,6 @@ describe('spending by category', () => {
   it('on a phone the category takes its own row and the amount with its currency the next', () => {
     expect(phoneRule('.spending-line')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\) auto/)
     expect(phoneRule('.spending-line > .field:first-child')).toMatch(/grid-column:\s*1 \/ -1/)
-  })
-
-  it('on a phone the tables stack each row instead of scrolling it out of sight', () => {
-    expect(phoneRule('.spending-table thead')).toMatch(/display:\s*none/)
-    expect(phoneRule('.spending-table tr')).toMatch(/display:\s*grid/)
-    // as specific as the wrapping cell's 200px minimum (0,2,1), and later in the file
-    expect(phoneRule('.admin-table.spending-table td')).toMatch(/min-width:\s*0/)
-  })
-
-  it('on a phone the menu spans exactly the cells of its row: four in the breakdown table, three in the categories one', () => {
-    expect(phoneRule('.admin-table.spending-table td.td-actions')).toMatch(/grid-row:\s*1 \/ span 4/)
-    expect(phoneRule('.admin-table.spending-table--3 td.td-actions')).toMatch(/grid-row:\s*1 \/ span 3/)
   })
 })
 

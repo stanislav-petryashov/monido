@@ -44,7 +44,6 @@ describe('shared UI ownership', () => {
   const TABLE_FILES = [
     'src/components/finance/MonthRecapTable.tsx',
     'src/components/finance/availability/FlowBar.tsx',
-    'src/modules/cashflow/BreakdownBlock.tsx',
     'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',
     'src/pages/admin/accounts/MonthTable.tsx',
@@ -74,10 +73,7 @@ describe('shared UI ownership', () => {
     expect(violations).toEqual([])
   })
 
-  it('keeps migrated fields and progress bars on the shared components', () => {
-    const allocation = readFileSync(`${ROOT}/src/components/finance/AllocationMeter.tsx`, 'utf8')
-    expect(allocation).toContain('<ProgressTrack ')
-    expect(allocation).not.toContain('role="progressbar"')
+  it('ends the title line of every page with its actions', () => {
     const shell = readCss('src/styles/shell.css')
     // every page's action cluster ends the title's line (order 3, after the tools); the title row has no per-page layout
     expect(shell).toMatch(/\.title-row__end\s*\{[^}]*order:\s*3/)

@@ -1164,12 +1164,6 @@
       "flows": {
         "coverage": {
           "years": "Ano",
-          "earlierYears": "Anos anteriores",
-          "laterYears": "Anos seguintes",
-          "future": "Em breve",
-          "outsideHistory": "Sem registros",
-          "partial": "Parcial",
-          "complete": "Dividido",
           "fill": "Preencher o mês",
           "notClosed": "Não fechado",
           "missingTotals": "Faltam totais",
@@ -1188,8 +1182,6 @@
           "incomeOnly": "só receitas"
         },
         "categories": {
-          "showAll": "Mostrar todas as {{count}} categorias",
-          "protected": "Sistema (de empréstimos)",
           "direction": "Direção",
           "incomeKind": "Tipo de receita",
           "oneOff": "pontual",
@@ -1197,7 +1189,16 @@
           "oneOffHint": "Um bônus, uma restituição de imposto, um prêmio: receita que não se espera todo mês.",
           "incomeKindHint": "Ativa: salário, negócio. Passiva: dividendos, juros, aluguel, benefícios.",
           "fixedHint": "A direção e o tipo de receita não podem mudar: já há linhas que dependem deles.",
-          "mandatoryHint": "Com elas, o Consultor calcula quanto sobra para viver"
+          "mandatoryHint": "Com elas, o Consultor calcula quanto sobra para viver",
+          "showAll": "Mostrar todas: {{count}}",
+          "list": "Lista de categorias",
+          "as": {
+            "mandatory": "obrigatória",
+            "optional": "opcional",
+            "active": "ativa",
+            "passive": "passiva",
+            "system": "do sistema (dos empréstimos)"
+          }
         },
         "direction": {
           "income": "Receitas",
@@ -1209,14 +1210,9 @@
         },
         "breakdown": {
           "title": "Categorias por mês",
-          "account": "Conta",
           "income": "Receitas",
           "expenses": "Despesas",
-          "of": "{{allocated}} de {{total}}",
-          "ofTotal": "de {{total}}",
-          "remaining": "faltam {{amount}}",
           "unknownTotal": "Total não informado",
-          "noActivity": "Sem movimento",
           "overTotal": "As categorias somam mais que o total. Revise-as.",
           "otherSource": "Outra origem",
           "orphaned": "a conta não está neste mês",
@@ -1232,11 +1228,19 @@
           "deleteTitle": "Excluir as linhas de {{name}}?",
           "deleteText": "Estas linhas pertencem a uma conta que não está mais no mês, então não contam em lugar nenhum.",
           "deleted": "Linhas excluídas",
-          "split": "dividido",
+          "split": "tudo dividido",
           "loansAuto": "divididos automaticamente",
-          "noMovement": "Sem movimento {{month}}: {{names}}.",
           "addSource": "Adicionar outra origem",
-          "editorNote": "Os totais das contas não mudam aqui: eles vêm de Fechar o mês. Enter salva, Esc cancela."
+          "editorNote": "Os totais das contas não mudam aqui: eles vêm de Fechar o mês. Enter salva, Esc cancela.",
+          "leftBoth": "receitas: faltam {{income}}, despesas: {{expense}}",
+          "leftIncome": "receitas: faltam {{amount}}",
+          "leftExpense": "despesas: faltam {{amount}}",
+          "expensesSplit": "das despesas de {{month}} divididas",
+          "incomeSplit": "das receitas de {{month}} divididas",
+          "leftExpenses": "Despesas restantes",
+          "leftIncomes": "Receitas restantes",
+          "idle": "Sem movimento: {{names}}.",
+          "paidLoan": "pagou um empréstimo"
         }
       },
       "accountCategories": {

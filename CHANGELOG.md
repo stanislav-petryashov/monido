@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Overview" names the accounts and loans behind each cause of the month's change, and "Next payments" lists the next payment of every loan.
 - "Assets" is a panel per owner under one figure and one chart. Press a person, an account or a property to see its year; the switch by type, owner and currency and the separate change and composition charts are gone.
 - "Income and expenses" opens with where the money came from and where it went, drawn as a flow, with the figures of the period beside it. When more was spent than came in, it shows what was taken from savings. Choose one person beside the period and the whole page is theirs. The chart by month starts at zero; the split of income into active and passive is no longer on this page.
+- "Categories": the months are one row with the share split, and each account says only what is left to split, with the month's share and what is left beside the list. A month still being closed is split in "Close month". Categories show two of each kind until "Show all".
 - The savings rate is rounded once, so "Financial health" and "Income and expenses" show the same figure.
 - "Close month": the accounts are one list with a summary beside it: the share filled in, the accounts left, the change since last month and the close button, always in view.
 - "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.

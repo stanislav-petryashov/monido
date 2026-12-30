@@ -1164,12 +1164,6 @@
       "flows": {
         "coverage": {
           "years": "Année",
-          "earlierYears": "Années précédentes",
-          "laterYears": "Années suivantes",
-          "future": "À venir",
-          "outsideHistory": "Aucune écriture",
-          "partial": "Partiel",
-          "complete": "Réparti",
           "fill": "Remplir le mois",
           "notClosed": "Non clôturé",
           "missingTotals": "Totaux manquants",
@@ -1188,8 +1182,6 @@
           "incomeOnly": "revenus uniquement"
         },
         "categories": {
-          "showAll": "Afficher les {{count}} catégories",
-          "protected": "Système (issue des crédits)",
           "direction": "Sens",
           "incomeKind": "Type de revenus",
           "oneOff": "exceptionnel",
@@ -1197,7 +1189,16 @@
           "oneOffHint": "Une prime, un remboursement d’impôt, un gain : un revenu qui n’est pas attendu chaque mois.",
           "incomeKindHint": "Actifs : salaire, entreprise. Passifs : dividendes, intérêts, loyers, prestations.",
           "fixedHint": "Le sens et le type de revenus ne peuvent pas changer : des lignes en dépendent déjà.",
-          "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre"
+          "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre",
+          "showAll": "Tout afficher : {{count}}",
+          "list": "Liste des catégories",
+          "as": {
+            "mandatory": "obligatoire",
+            "optional": "facultative",
+            "active": "actif",
+            "passive": "passif",
+            "system": "système (depuis les crédits)"
+          }
         },
         "direction": {
           "income": "Revenus",
@@ -1209,14 +1210,9 @@
         },
         "breakdown": {
           "title": "Catégories par mois",
-          "account": "Compte",
           "income": "Revenus",
           "expenses": "Dépenses",
-          "of": "{{allocated}} sur {{total}}",
-          "ofTotal": "sur {{total}}",
-          "remaining": "{{amount}} restant",
           "unknownTotal": "Total non saisi",
-          "noActivity": "Aucune activité",
           "overTotal": "Les catégories dépassent le total. Vérifiez-les.",
           "otherSource": "Autre source",
           "orphaned": "le compte ne figure pas dans ce mois",
@@ -1232,11 +1228,19 @@
           "deleteTitle": "Supprimer les lignes de {{name}} ?",
           "deleteText": "Ces lignes appartiennent à un compte qui ne figure plus dans le mois : elles ne comptent nulle part.",
           "deleted": "Lignes supprimées",
-          "split": "réparti",
+          "split": "tout est réparti",
           "loansAuto": "répartis automatiquement",
-          "noMovement": "Aucun mouvement {{month}} : {{names}}.",
           "addSource": "Ajouter une autre source",
-          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ». Entrée enregistre, Échap annule."
+          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ». Entrée enregistre, Échap annule.",
+          "leftBoth": "revenus : reste {{income}}, dépenses : {{expense}}",
+          "leftIncome": "revenus : reste {{amount}}",
+          "leftExpense": "dépenses : reste {{amount}}",
+          "expensesSplit": "des dépenses réparties, {{month}}",
+          "incomeSplit": "des revenus répartis, {{month}}",
+          "leftExpenses": "Dépenses restantes",
+          "leftIncomes": "Revenus restants",
+          "idle": "Aucun mouvement : {{names}}.",
+          "paidLoan": "un crédit a été payé avec"
         }
       },
       "accountCategories": {

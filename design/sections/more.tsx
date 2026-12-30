@@ -17,7 +17,6 @@ import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryP
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
 import { WaterfallSvg } from '../../src/components/charts/WaterfallSvg'
 import { PeriodLine } from '../../src/components/charts/PeriodLine'
-import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
 import ClosedMonthResult from '../../src/components/finance/ClosedMonthResult'
 import { FinancialAnswers } from '../../src/components/finance/FinancialAnswers'
@@ -213,8 +212,5 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'QuestionPanel', use: 'One question and its answer in a card; the frame of FinancialAnswers.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <QuestionPanel question="Can we afford a car?" answer={<QuestionAnswer>Yes, in 14 months of saving.</QuestionAnswer>} /> },
-  ] },
-  { name: 'AllocationMeter', use: 'How much of a total is split into categories: a meter with the rest.', kind: 'component', from: finance('AllocationMeter.tsx'), owner: 'src/styles/allocation.css', variants: [
-    { label: 'part allocated', render: () => <AllocationMeter label="Expenses" summary={{ total: 1000, allocated: 700, rest: 300, over: [] }} /> },
   ] },
 ]

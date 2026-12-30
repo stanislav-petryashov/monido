@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import '../../styles/summary-split.css'
 import { ProgressTrack } from './ProgressTrack'
 
-/** A card with the list or the picture on the left and its summary on the right; on a narrow screen the summary stands above. */
-export function SummarySplit({ side, children, labelledBy }: { side: ReactNode; children: ReactNode; labelledBy: string }) {
+/** A card with the list or the picture on the left and its summary on the right; on a narrow screen the summary stands above. Without a summary it is a plain card. */
+export function SummarySplit({ side, children, labelledBy }: { side: ReactNode | null; children: ReactNode; labelledBy: string }) {
+  if (side === null) return <section className="card card--p" aria-labelledby={labelledBy}>{children}</section>
   return (
     <section className="card card--p summary-split" aria-labelledby={labelledBy}>
       <div className="summary-split__main">{children}</div>

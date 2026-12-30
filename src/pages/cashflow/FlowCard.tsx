@@ -57,7 +57,7 @@ export function FlowCard({ flow, flows, usual, income, months, calendarMonths, s
     {income.months.length > 0 && income.months.length < months.length && since && <p className="note">{t('cashflowPage.income.coverage', { start: since, count: income.months.length, of: months.length })}</p>}
     {oneOff.length > 0 && <p className="note">{t('cashflowPage.income.oneOff', { amount: fmt(oneOff.reduce((n, r) => n + r.value!, 0)), names: oneOff.map(r => r.name).join(', ') })}</p>}
   </>
-  if (!flows) return <section className="card card--p" aria-labelledby={ID}>{main}</section>
+  if (!flows) return <SummarySplit labelledBy={ID} side={null}>{main}</SummarySplit>
 
   const against = (pick: 'income' | 'expense') => {
     const params = { avg: fmt(flows.perMonth[pick]), usual: usual ? fmt(usual[pick]) : '' }

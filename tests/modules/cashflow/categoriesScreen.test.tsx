@@ -42,7 +42,7 @@ function render(data = snapshot) {
   client.setQueryData(snapshotQueryKey(null), data)
   return { ...renderAdmin(<FlowsScreen />, { client }), client }
 }
-const table = () => screen.findByRole('table', { name: 'Categories by month' })
+const table = () => screen.findByRole('list', { name: /^Categories by month: / })
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
@@ -55,14 +55,24 @@ describe('the categories screen on the demo family', () => {
   it('opens on September 2026, the last closed month with something to split, not on the open October', async () => {
     stub()
     render()
-    expect(within(await table()).getByText('September 2026')).toBeInTheDocument()
+    expect(await table()).toHaveAccessibleName('Categories by month: September 2026')
     expect(screen.getByRole('button', { name: /^September 2026:/ })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: /^October 2026:/ })).toHaveTextContent('Not closed')
-    // the cells say how much of each closed month's expenses is split, as progress; no status fills
-    expect(screen.getByRole('button', { name: /^September 2026:/ })).toHaveTextContent('89.1% of expenses')
-    expect(screen.getByRole('button', { name: /^March 2026:/ })).toHaveTextContent('83.9% of expenses')
-    // a month with nothing recorded is only named; its state is in the button's name
-    expect(screen.getByRole('button', { name: 'December 2026: Upcoming' })).toHaveTextContent(/^DecemberDec$/)
+    // the open month is split in Close month
+    expect(screen.queryByRole('button', { name: /^October 2026:/ })).toBeNull()
+    // whole percent in the row, the exact share in the button's name
+    expect(screen.getByRole('button', { name: 'September 2026: 89.1% of expenses' })).toHaveTextContent('Sep89%')
+    expect(screen.getByRole('button', { name: 'March 2026: 83.9% of expenses' })).toHaveTextContent('Mar84%')
+    expect(screen.queryByRole('button', { name: /^December 2026:/ })).toBeNull()
+  })
+
+  it('the summary beside the rows: the share split and what is left, as the lead says it', async () => {
+    stub()
+    render()
+    await table()
+    const card = screen.getByRole('region', { name: 'Categories by month' })
+    expect(card).toHaveTextContent('89%of September expenses split')
+    expect(card).toHaveTextContent('Expenses left$1,144')
+    expect(card).toHaveTextContent('Income left$280')
   })
 
   it('what is left to split is said once, under the title, for the month shown', async () => {
@@ -75,7 +85,15 @@ describe('the categories screen on the demo family', () => {
     fireEvent.click(screen.getByRole('button', { name: /^July 2026:/ }))
     expect(screen.getByTestId('lead')).toHaveTextContent(/^July 2026: /)
     expect(window.location.search).toBe('?month=2026-07')
-    fireEvent.click(screen.getByRole('button', { name: /^October 2026:/ }))
+  })
+
+  it('an open month asked for by the address says it is not closed, and the lead names no month', async () => {
+    window.history.replaceState({}, '', '/cashflow/categories?month=2026-10')
+    stub()
+    const client = testClient()
+    client.setQueryData(snapshotQueryKey(null), snapshot)
+    renderAdmin(<><p data-testid="lead"><CategoriesLead /></p><FlowsScreen /></>, { client })
+    expect(await screen.findByRole('button', { name: 'October 2026: Not closed' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByTestId('lead')).toHaveTextContent('Split your income and expenses by category.')
   })
 
@@ -97,29 +115,32 @@ describe('the categories screen on the demo family', () => {
     stub(undefined, undefined, noMarch)
     render(noMarch)
     await table()
-    expect(screen.getByRole('button', { name: /^March 2026:/ })).toHaveTextContent('income only')
+    expect(screen.getByRole('button', { name: 'March 2026: income only' })).toBeInTheDocument()
   })
 
   it('opens on ?month= when given', async () => {
     window.history.replaceState({}, '', '/cashflow/categories?month=2026-07')
     stub()
     render()
-    expect(within(await table()).getByText('July 2026')).toBeInTheDocument()
+    expect(await table()).toHaveAccessibleName('Categories by month: July 2026')
   })
 
-  it('accounts with their split progress; no idle account on the demo; loan payments split by themselves', async () => {
+  it('accounts with what each leaves; no idle account on the demo; loan payments split by themselves, the cards they were paid from under them', async () => {
     stub()
     render()
-    const rows = within(await table()).getAllByRole('row').slice(1).map(r => within(r).getAllByRole('cell')[0]!.textContent)
-    expect(rows).toEqual([
-      'ABluefinch High-Yield Savings Annika USD', 'RHarborline Checking Ryan USD', 'RKestrel Brokerage Ryan USD', 'ARheinau Bank Annika EUR',
-      'Loan payments Car loan, Maple Street mortgage', 'Brisaluna card (Annika)Other source', 'Harborline card (Ryan)Other source',
+    const rows = within(await table()).getAllByRole('listitem')
+    expect(rows.map(r => `${r.querySelector('strong')!.textContent}: ${[...r.querySelectorAll('.note')].map(x => x.textContent).join('; ')}`)).toEqual([
+      'Bluefinch High-Yield Savings: expenses: $510 left',
+      'Harborline Checking: income: $280 left, expenses: $300',
+      'Kestrel Brokerage: all split',
+      'Rheinau Bank: expenses: €290 left',
+      'Loan payments: split by themselves',
+      'Brisaluna card (Annika): a loan was paid from it',
+      'Harborline card (Ryan): a loan was paid from it',
     ])
-    const harborline = within(await table()).getByText('Harborline Checking').closest('tr')!
-    expect(harborline).toHaveTextContent('$3,230 of $3,530$300 left')
+    expect(rows.find(r => r.textContent.includes('Loan payments'))).toHaveTextContent('$3,065')
     // every demo account moves every month (the line itself is covered by FlowsScreen.test.tsx)
-    expect(screen.queryByText(/^No movement in September/)).toBeNull()
-    expect(within(await table()).getByText('Loan payments').closest('tr')).toHaveTextContent('$3,065split by themselves')
+    expect(screen.queryByText(/^No movement/)).toBeNull()
   })
 
   it('the editor opens in place; the remainder follows the typing; Save sends the lines with their base', async () => {

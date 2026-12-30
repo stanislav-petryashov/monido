@@ -22,7 +22,6 @@
 .admin-table td .select { display: inline-block; }
 .admin-table td .admin-select { width: auto; }
 .admin-table td :is(.field__hint, .field__error) { white-space: normal; }
-.admin-table td.td-wrap { white-space: normal; overflow-wrap: anywhere; min-width: 200px; max-width: 480px; }
 .td-num { text-align: right; font-variant-numeric: tabular-nums; }
 .td-name { font-weight: 600; }
 .admin-table td.td-muted { color: var(--text-3); }
@@ -118,13 +117,6 @@
 .disclosure__body > .settings-section + .settings-section { border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
 /* The section owns its surface; an inner table needs row rules, not a second card. */
 .settings-section__panel > .admin-table-wrap { border-radius: 0; }
-.record-identity__name { display: block; font-size: var(--fs-md); font-weight: 500; }
-.record-identity__meta { display: block; color: var(--text-2); font-size: var(--fs-sm); margin-top: var(--sp-05); }
-.breakdown-table th:first-child { width: 42%; }
-.admin-table.breakdown-table td { padding-block: var(--sp-2); }
-.breakdown-table .td-num { width: 26%; vertical-align: top; }
-.admin-table.breakdown-table .td-num { text-align: left; }
-.breakdown-table .td-actions { vertical-align: top; }
 
 @media (max-width: 900px) { .settings-section { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } }
 /* Stacked: the label above a full-width panel; the description keeps a readable measure instead of a column */
@@ -280,30 +272,11 @@
 .spending-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--sp-1); align-items: start; }
 /* the button sits at the middle of the 58px field beside it */
 .spending-line > .icon-btn { margin-top: var(--sp-1); color: var(--text-3); }
-/* the breakdown table sits in the narrow column beside its caption: the month cell wraps its "not closed" note, the account may wrap and the cells are snug, so the amounts and the menu stay on screen */
-@media (min-width: 641px) {
-  .admin-table.spending-table td:first-child { white-space: normal; }
-  .admin-table.spending-table td.td-wrap { min-width: 9rem; }
-  .admin-table.spending-table th, .admin-table.spending-table td { padding-inline: var(--sp-1); }
-}
 @media (max-width: 640px) {
   /* the category on a row of its own; the amount on the next, the remove button after it */
   .spending-line { grid-template-columns: minmax(0, 1fr) auto; }
   .spending-line > .field:first-child { grid-column: 1 / -1; }
-  /* the tables stack a row's cells, the menu on the right, instead of scrolling the totals out of sight */
-  .spending-table thead { display: none; }
-  .spending-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-1); padding: var(--sp-15) var(--sp-2); }
-  .admin-table.spending-table td { grid-column: 1; height: auto; min-width: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }
-  .admin-table.spending-table td.td-actions { grid-column: 2; grid-row: 1 / span 4; width: auto; align-self: start; }
-  /* the categories table has three cells, not four: a fourth grid row would leave an empty gap under each row */
-  .admin-table.spending-table--3 td.td-actions { grid-row: 1 / span 3; }
-  /* a cell with a caption (the breakdown's account and amounts) says what it is above its value */
-  .admin-table.spending-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-3); font-size: var(--fs-sm); margin-bottom: var(--sp-05); }
-  .admin-table.spending-table td.td-num { text-align: left; }
 }
-
-/* A switch with its caption on one line, as under a table's add row */
-.switch-field { display: flex; align-items: center; gap: var(--sp-15); font-size: var(--fs-sm); color: var(--text-2); }
 
 /* OptionPicker: a short choice as a segmented control — radios unseen, each label a pill; the chosen one is on --paper over --track */
 /* an option never breaks mid-word: one too wide for its share goes whole to the next line */
@@ -348,17 +321,6 @@
 }
 
 .close-entry-help { color: var(--text-2); font-size: var(--fs-sm); }
-
-/* Allocation records keep account identity above two comparable directions on small screens. */
-@media (max-width: 640px) {
-  .breakdown-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-15); }
-  .admin-table.breakdown-table td { width: auto; }
-  .admin-table.breakdown-table td:first-child { grid-column: 1 / span 2; }
-  .admin-table.breakdown-table td:first-child::before { display: none; }
-  .admin-table.breakdown-table td:nth-child(2) { grid-column: 1; }
-  .admin-table.breakdown-table td:nth-child(3) { grid-column: 2; }
-  .admin-table.breakdown-table td.td-actions { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; }
-}
 
 
 @container workspace (width < 48rem) {

@@ -1,37 +1,37 @@
-// "Breakdown by month" on the Categories screen: every account's income and expenses of a month with what of each total
-// the categories split, the AllocationEditor opened in place under its row, the loan payments (split by themselves), the
-// accounts without movement in one line, and the free sources ("Other sources") that are not accounts.
+// "Categories by month" on the Categories screen: a month's accounts with what each still leaves without a category, the
+// AllocationEditor opened in place under its row, the loan payments (split by themselves) with the cards they were paid
+// from, and the free sources ("Other sources") that are not accounts; beside them the month's share split and what is left.
 import { ownerName } from '../../lib/ownerName'
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
-import { Fragment, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { accountKey } from '../../domain/accounts'
 import { monthTotals } from '../../domain/cashflow'
+import { unsplitTotals } from '../../domain/unsplitTotals'
 import type { SpendingRecords } from '../../domain/api'
 import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
 import { allocationSummary } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
 import { setQueryParams } from '../../lib/queryAddress'
-import { fmtInMonth, fmtMonth } from '../../lib/formatters'
+import { fmtMonth, fmtMonthOf, fmtPct } from '../../lib/formatters'
 import { useConfirm } from '../../lib/notifyState'
 import { useMoney } from '../../lib/privacy'
-import { useSnapshot, useSeveralCurrencies } from '../../lib/useFinanceData'
+import { useSnapshot } from '../../lib/useFinanceData'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { Link } from '../../components/ui/Link'
-import { AllocationMeter } from '../../components/finance/AllocationMeter'
+import { BigFigure, FactRows, SummarySplit } from '../../components/ui/SummarySplit'
 import { useLoadFailedToast, monthCloseQuery } from '../../pages/admin/adminQuery'
 import { RowMenu } from '../../pages/admin/ui/RowMenu'
-import { SettingsSection } from '../../pages/admin/ui/SettingsSection'
 import { MonthOverview } from './MonthOverview'
 import type { MonthCoverage } from './monthCoverage'
 import { useBreakdownMonth } from './useBreakdownMonth'
 import { AllocationEditor, type AllocationItem } from './AllocationEditor'
 import { SourceDialog, type Source, type SourceItem } from './SourceDialog'
 import { SPENDING_BASE, useSpendingLists, useSpendingWrite } from './spendingWrites'
-import { MetaList } from '../../components/ui/MetaList'
+import { wholeShare } from './wholeShare'
 
 const P = 'modules.cashflow.flows.breakdown'
 type Account = SpendingRecords['accounts'][number]
@@ -46,11 +46,13 @@ const allSplit = (a: Account) => a.items.length > 0 && [INCOME, EXPENSE].every(d
   return !over.length && rest !== null && Math.round(rest) === 0
 })
 
+type Summary = ReturnType<typeof allocationSummary>
+
 const accountName = (a: Pick<Account, 'bank' | 'member'>) => (a.member ? `${a.bank} (${ownerName(a.member)})` : a.bank)
 
 export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEdit: boolean }) {
   const { t } = useTranslation()
-  const several = useSeveralCurrencies()
+  const titleId = useId(), monthId = useId()
   const confirm = useConfirm()
   const send = useSpendingWrite()
   const lists = useSpendingLists()
@@ -70,14 +72,26 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
 
   const categories = data.categories
   const expenseCategories = categories.filter(c => c.flow === 'expense')
+  const loanCategory = categories.find(c => c.kind === 'loan_payment')?.id
   const usable = categories.some(c => c.kind !== 'loan_payment')
   const ready = lists.ready
   const hasLines = data.accounts.some(a => a.items.length > 0) || data.sources.length > 0
   const ofMonth = (source: { month: string; coveragePct: number | null; unallocatedBase: number | null }[] | undefined, ym: string) => source?.find(m => m.month === ym)
   const share = (ym: string) => ({ expense: ofMonth(snapshot?.spending?.months, ym)?.coveragePct ?? null, income: ofMonth(snapshot?.income?.months, ym)?.coveragePct ?? null })
 
-  function cell(a: Account, direction: CategoryDirection) {
-    return <AllocationMeter summary={allocationSummary(a.allocated, a.totals, direction)} currency={a.currency} label={`${t(`${P}.${direction === 'income' ? 'income' : 'expenses'}`)}: ${accountName(a)}`} />
+  /** What an account still leaves without a category, a line for each direction that has something to say */
+  function state(a: Account): ReactNode {
+    if (a.orphaned) return <span className="note note--error">{t(`${P}.orphaned`)}</span>
+    const [income, expense] = [INCOME, EXPENSE].map(direction => allocationSummary(a.allocated, a.totals, direction)) as [Summary, Summary]
+    const amount = (rest: number) => money(rest, a.currency ?? undefined)
+    const open = (s: Summary) => !s.over.length && s.rest !== null && Math.round(s.rest) > 0
+    if (open(income) && open(expense)) return <span className="note">{t(`${P}.leftBoth`, { income: amount(income.rest!), expense: amount(expense.rest!) })}</span>
+    const lines = ([[income, 'income'], [expense, 'expenses']] as const).flatMap(([s, name]) => {
+      if (s.over.length) return [<span key={name} className="note note--error">{`${t(`${P}.${name}`)}: ${t(`${P}.overTotal`)}`}</span>]
+      if (s.rest === null) return [<span key={name} className="note">{`${t(`${P}.${name}`)}: ${t(`${P}.unknownTotal`)}`}</span>]
+      return open(s) ? [<span key={name} className="note">{t(name === 'income' ? `${P}.leftIncome` : `${P}.leftExpense`, { amount: amount(s.rest) })}</span>] : []
+    })
+    return lines.length > 0 ? lines : <span className="note">{t(`${P}.split`)}</span>
   }
 
   const label = (a: Account) => `${accountName(a)}, ${fmtMonth(a.month)}`
@@ -116,112 +130,110 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
     await send(() => apiSend(`${SPENDING_BASE}/months/${ym}/${encodeURIComponent(source)}`, 'DELETE', { base }), [t('modules.cashflow.spending.months.deleted'), name], t('data.common.deleteFailed'))
   }
 
-  const actions = (<th className="td-actions"><span className="sr-only">{t('modules.cashflow.spending.actions')}</span></th>)
-  const columns = canEdit ? 4 : 3
+  const sourceMenu = (s: Source) => canEdit && (
+    <RowMenu label={`${s.source}, ${fmtMonth(s.month)}`} items={[
+      // a legacy statement source: the server refuses a save under that name, it can only be deleted
+      ...(s.source.startsWith(STATEMENT_SOURCE_PREFIX) ? [] : [{ label: t('data.common.edit'), onSelect: () => setSourceDialog({ edit: s }) }]),
+      { label: t('data.common.delete'), danger: true, onSelect: () => void deleteSource(s.month, s.source, s.items) },
+    ]} />
+  )
 
   function renderMonth(item: MonthCoverage) {
     const month = item.month
-    const accounts = data.accounts.filter(a => a.month === month)
-    const shown = accounts.filter(a => !still(a))
-    const quiet = accounts.filter(still)
-    const sources = data.sources.filter(s => s.month === month)
+    const shown = data.accounts.filter(a => a.month === month && !still(a))
     const loans = (snapshot?.cashflow?.rows ?? []).filter(r => r.loan && r.month === month)
     // null — a payment has no rate
     const loanTotal = monthTotals(loans, month)?.expense ?? null
+    // the cards the loans were paid from: their sums are inside the loan payments, not beside them
+    const paidLoan = (s: Source) => loans.length > 0 && s.items.length > 0 && s.items.every(i => i.categoryId === loanCategory)
+    const sources = data.sources.filter(s => s.month === month)
+    const sums = (s: Source) => <p className="row-list__value">{s.totals.map(x => money(x.amount, x.currency)).join(', ')}</p>
     return <>
       {item.status === 'notClosed' && <p className="note month-ledger__notice">{t('data.accounts.notClosed')}{' '}<Link className="link-accent" to="/close">{t(`modules.cashflow.flows.coverage.${(wizard.data?.month ?? wizard.data?.queue?.[0]) === item.month ? 'fill' : 'close'}`)}</Link></p>}
       {(item.status === 'noRecords' || item.status === 'missingTotals') && <p className="note month-ledger__notice">{t('modules.cashflow.flows.coverage.noRecordsNote')}{' '}<Link className="link-accent" to="/accounts">{t('modules.cashflow.flows.coverage.accounts')}</Link></p>}
       {item.selectable && (
-        <div className="admin-table-wrap">
-          <div className="admin-table-scroll">
-            <table className="admin-table admin-table--fit spending-table spending-table--3 breakdown-table" aria-label={t(`${P}.title`)}>
-              <caption className="sr-only">{month && fmtMonth(month)}</caption>
-              <thead>
-                <tr>
-                  <th>{t(`${P}.account`)}</th><th className="td-num">{t(`${P}.income`)}</th><th className="td-num">{t(`${P}.expenses`)}</th>
-                  {canEdit && actions}
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map(a => (
-                  <Fragment key={`a|${keyOf(a)}`}>
-                    <tr className={editing === keyOf(a) ? 'breakdown-table__open' : undefined}>
-                      <td className="td-wrap" data-label={t(`${P}.account`)}>
-                        <span className="breakdown-account">
-                          {a.member ? <OwnerAvatar member={a.member} members={[...(snapshot?.members ?? [])]} /> : <span className="lane__avatar" aria-hidden="true" />}
-                          <span><strong className="record-identity__name">{a.bank}</strong>{' '}
-                          <span className="record-identity__meta"><MetaList items={[ownerName(a.member), several && a.currency]} /></span>
-                          {a.orphaned && <span className="close-table__meta">{t(`${P}.orphaned`)}</span>}</span>
-                        </span>
-                      </td>
-                      <td className="td-num" data-label={t(`${P}.income`)}>{a.orphaned ? '—' : cell(a, INCOME)}</td>
-                      <td className="td-num" data-label={t(`${P}.expenses`)}>{a.orphaned ? '—' : cell(a, EXPENSE)}</td>
-                      {canEdit && (
-                        <td className="td-actions">
-                          {!a.orphaned && editing !== keyOf(a) && <button type="button" className={`btn btn--${allSplit(a) ? 'quiet' : 'ghost'}`} aria-label={`${action(a)}: ${label(a)}`} onClick={() => setEditing(keyOf(a))}>{action(a)}</button>}
-                          {(a.orphaned || a.items.length > 0) && <RowMenu label={label(a)} items={a.orphaned
-                            ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
-                            : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
-                        </td>
-                      )}
-                    </tr>
-                    {canEdit && editing === keyOf(a) && (
-                      <tr className="breakdown-table__editor"><td colSpan={columns}>
-                        <InlineEditor account={a} categories={categories} onCancel={() => setEditing(null)}
-                          onSave={async (items, base) => { const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) setEditing(null); return done }} />
-                      </td></tr>
-                    )}
-                  </Fragment>
-                ))}
-                {loans.length > 0 && (
-                  <tr>
-                    <td className="td-wrap" data-label={t(`${P}.account`)}><strong className="record-identity__name">{t('modules.cashflow.spending.loanPayments')}</strong>{' '}<span className="record-identity__meta">{loans.map(r => r.bank).join(', ')}</span></td>
-                    <td className="td-num" data-label={t(`${P}.income`)}>—</td>
-                    <td className="td-num" data-label={t(`${P}.expenses`)}><div className="allocation-meter"><div className="allocation-meter__amount"><strong>{loanTotal === null ? '—' : fmt(loanTotal)}</strong></div><p className="note note--help">{t(`${P}.loansAuto`)}</p></div></td>
-                    {canEdit && <td className="td-actions" />}
-                  </tr>
-                )}
-                {sources.map(s => (
-                  <tr key={`s|${month}|${s.source}`}>
-                    <td className="td-wrap" data-label={t(`${P}.account`)}>
-                      <strong className="record-identity__name">{s.source}</strong>
-                      <span className="close-table__meta">{t(`${P}.otherSource`)}</span>
-                    </td>
-                    <td className="td-num" data-label={t(`${P}.income`)}>—</td>
-                    <td className="td-num td-wrap" data-label={t(`${P}.expenses`)}>{s.totals.map(x => money(x.amount, x.currency)).join(', ')}</td>
-                    {canEdit && (
-                      <td className="td-actions">
-                        <RowMenu label={`${s.source}, ${fmtMonth(s.month)}`} items={[
-                          // a legacy statement source: the server refuses a save under that name, it can only be deleted
-                          ...(s.source.startsWith(STATEMENT_SOURCE_PREFIX) ? [] : [{ label: t('data.common.edit'), onSelect: () => setSourceDialog({ edit: s }) }]),
-                          { label: t('data.common.delete'), danger: true, onSelect: () => void deleteSource(s.month, s.source, s.items) },
-                        ]} />
-                      </td>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <ul className="row-list cat-rows" aria-label={`${t(`${P}.title`)}: ${fmtMonth(month)}`}>
+          {shown.map(a => {
+            const open = canEdit && editing === keyOf(a)
+            return (
+              <li key={`a|${keyOf(a)}`} className={open ? 'row-list__row cat-row--open' : 'row-list__row'}>
+                <OwnerAvatar member={a.member} members={snapshot?.members ?? []} />
+                <div className="row-list__text"><strong>{a.bank}</strong>{a.member && <span className="sr-only">{ownerName(a.member)}</span>}{state(a)}</div>
+                {canEdit && <>
+                  {!a.orphaned && !open && <button type="button" className={`btn btn--${allSplit(a) ? 'quiet' : 'ghost'}`} aria-label={`${action(a)}: ${label(a)}`} onClick={() => setEditing(keyOf(a))}>{action(a)}</button>}
+                  {(a.orphaned || a.items.length > 0) && <RowMenu label={label(a)} items={a.orphaned
+                    ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
+                    : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
+                </>}
+                {open && <InlineEditor account={a} categories={categories} onCancel={() => setEditing(null)}
+                  onSave={async (items, base) => { const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) setEditing(null); return done }} />}
+              </li>
+            )
+          })}
+          {sources.filter(s => !paidLoan(s)).map(s => (
+            <li key={`s|${s.source}`} className="row-list__row">
+              <div className="row-list__text"><strong>{s.source}</strong><span className="note">{t(`${P}.otherSource`)}</span></div>
+              {sums(s)}{sourceMenu(s)}
+            </li>
+          ))}
+          {loans.length > 0 && (
+            <li className="row-list__row">
+              <div className="row-list__text"><strong>{t('modules.cashflow.spending.loanPayments')}</strong><span className="note">{t(`${P}.loansAuto`)}</span></div>
+              <p className="row-list__value">{loanTotal === null ? '—' : fmt(loanTotal)}</p>
+              {canEdit && sources.some(paidLoan) && <span className="row-menu__trigger" aria-hidden="true" />}
+            </li>
+          )}
+          {sources.filter(paidLoan).map(s => (
+            <li key={`l|${s.source}`} className="row-list__row cat-row--sub">
+              <div className="row-list__text"><strong>{s.source}</strong><span className="note">{t(`${P}.paidLoan`)}</span></div>
+              {sums(s)}{sourceMenu(s)}
+            </li>
+          ))}
+        </ul>
       )}
-      {quiet.length > 0 && <p className="note">{t(`${P}.noMovement`, { month: fmtInMonth(month), names: quiet.map(a => a.bank).join(', ') })}</p>}
-      {canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null, month })}>{t(`${P}.addSource`)}</button></div>}
     </>
   }
 
+  /** The month beside its rows: the share split, what is left, the accounts without movement; null — nothing of it is known */
+  function summary(item: MonthCoverage): ReactNode {
+    const part = item.status === 'notClosed' ? { expense: null, income: null } : share(item.month)
+    const pct = part.expense ?? part.income
+    const left = item.status !== 'notClosed' && snapshot && pct !== null ? unsplitTotals(snapshot, item.month) : null
+    const facts = left ? ([['leftExpenses', left.expense], ['leftIncomes', left.income]] as const)
+      .filter(([, v]) => v === null || Math.round(v) > 0).map(([key, v]) => ({ label: t(`${P}.${key}`), value: v === null ? '—' : fmt(v) })) : []
+    const quiet = data.accounts.filter(a => a.month === item.month && still(a))
+    if (pct === null && quiet.length === 0) return null
+    return <>
+      {pct !== null && <BigFigure value={fmtPct(wholeShare(pct), { digits: 0 })} pct={pct} label={t(part.expense !== null ? `${P}.expensesSplit` : `${P}.incomeSplit`, { month: fmtMonthOf(item.month) })} />}
+      {facts.length > 0 && <FactRows items={facts} />}
+      {quiet.length > 0 && <p className="note">{t(`${P}.idle`, { names: quiet.map(a => a.bank).join(', ') })}</p>}
+    </>
+  }
+
+  const title = t(`${P}.title`)
   return (
-    <SettingsSection title={t(`${P}.title`)} stacked>
-      {coverage.length === 0 && canEdit && ready && usable && <div className="form-actions"><button type="button" className="btn btn--primary" onClick={() => setSourceDialog({ edit: null })}>{t(`${P}.addSource`)}</button></div>}
-      {coverage.length > 0 ? <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); showMonth(m) }} share={share}>{renderMonth}</MonthOverview> : <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>}
-      {!hasLines && data.accounts.length > 0 && <p className="empty">{t(`${P}.empty`)}</p>}
+    <SummarySplit labelledBy={titleId} side={shown ? summary(shown) : null}>
+      {shown
+        ? <>
+          <MonthOverview items={coverage} selected={month} onSelect={m => { setEditing(null); showMonth(m) }} share={share} title={title} titleId={titleId} controls={monthId} />
+          <div id={monthId}>
+            <h3 className="sr-only" aria-live="polite">{fmtMonth(month)}</h3>
+            {renderMonth(shown)}
+          </div>
+        </>
+        : <>
+          <div className="panel-head"><h2 className="panel-title" id={titleId}>{title}</h2></div>
+          <p className="note"><Trans i18nKey={`${P}.noMonths`} components={{ close: <Link to="/close" className="link-accent" /> }} /></p>
+        </>}
+      {!hasLines && data.accounts.length > 0 && <p className="note">{t(`${P}.empty`)}</p>}
       {canEdit && ready && !usable && <p className="note">{t('modules.cashflow.spending.months.needCategories')}</p>}
+      {canEdit && ready && usable && <button type="button" className="link-button cat-rows__add" onClick={() => setSourceDialog({ edit: null, ...(shown ? { month } : {}) })}>{t(`${P}.addSource`)}</button>}
 
       {canEdit && sourceDialog && (
         <SourceDialog ready={ready} categories={expenseCategories} currencies={lists.currencies} currency={lists.familyCurrency} entries={data.sources}
           edit={sourceDialog.edit} month={sourceDialog.month} onSave={saveSource} onCancel={() => setSourceDialog(null)} />
       )}
-    </SettingsSection>
+    </SummarySplit>
   )
 }
 

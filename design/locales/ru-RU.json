@@ -146,8 +146,7 @@
       "AvailabilityPanel": "Доступные деньги",
       "FinancialAnswers": "Финансовые вопросы",
       "ForecastPanel": "Прогноз",
-      "QuestionPanel": "Панель вопроса",
-      "AllocationMeter": "Распределение средств"
+      "QuestionPanel": "Панель вопроса"
     }
   },
   "relatedElements": "Связанные элементы",
