@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Overview" and "Goals" name the same amount to add a month so that every goal makes its deadline.
 - "Income and expenses" names a large one-off category when that is what raised the spending, and marks a category that has no usual amount.
+- A month with a balance between two months without one shows as a point on the charts of "Accounts" and "Assets".
 - The chart of an owner whose last account is closed goes to zero instead of stopping.
 - The savings rate is the same on "Financial health" and "Income and expenses": one of them could be 0.1% lower because it was rounded twice.
 - The figures at the top of "Loans" and "Real estate" kept their columns on a narrow screen only after "Accounts" had been opened.

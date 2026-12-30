@@ -24,4 +24,7 @@
   .record-row__bar { grid-row: 3; }
   .record-row__bal, .record-row__chg { grid-column: 1 / -1; text-align: left; max-width: 100%; white-space: normal; }
   .record-row__bal { overflow-wrap: anywhere; }
+  .record-row--change > .record-row__chg { grid-column: 1 / -1; text-align: left; white-space: normal; }
+  .side-list__item.record-row--plain { grid-template-columns: minmax(0, 1fr); }
+  .record-row--plain > .record-row__name { grid-column: 1; }
 }

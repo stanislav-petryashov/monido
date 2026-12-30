@@ -46,8 +46,12 @@ export function PeriodLine({ points, from, before, fmtCompact, label }: PeriodLi
     if (run && run[run.length - 1].i === p.i - 1) run.push(p)
     else all.push([p])
     return all
-  }, []).filter(run => run.length > 1)
+  }, [])
   const line = (run: typeof known) => run.map(p => `${round1(x(p.i))},${round1(y(p.value))}`).join(' ')
+  /** A run as a line, a month alone between empty ones as a point */
+  const mark = (run: typeof known) => run.length > 1
+    ? <polyline key={run[0].i} points={line(run)} />
+    : <circle key={run[0].i} cx={round1(x(run[0].i))} cy={round1(y(run[0].value))} r={1.5} />
   const end = known[known.length - 1]
   const pastEnd = past.at(-1)
   const every = Math.max(1, Math.ceil(last / Math.max(1, Math.floor((W - left - RIGHT) / LABEL_ROOM))))
@@ -59,10 +63,10 @@ export function PeriodLine({ points, from, before, fmtCompact, label }: PeriodLi
           <text className="period-line__t" x={left - 10} y={round1(y(tick))} textAnchor="end" dominantBaseline="middle">{labels[k]}</text>
         </g>
       ))}
-      {runs(past).map(run => <polyline key={run[0].i} className="wchart__before" points={line(run)} />)}
+      {past.length > 0 && <g className="wchart__before">{runs(past).map(mark)}</g>}
       {pastEnd && <circle className="wchart__dot wchart__dot--before" cx={round1(x(pastEnd.i))} cy={round1(y(pastEnd.value))} r={4} />}
-      {runs(known).map(run => <polyline key={run[0].i} className="wchart__past" points={line(run)} />)}
-      {from !== null && runs(known.filter(p => p.month >= from)).map(run => <polyline key={run[0].i} className="wchart__now" points={line(run)} />)}
+      <g className="wchart__past">{runs(known).map(mark)}</g>
+      {from !== null && <g className="wchart__now">{runs(known.filter(p => p.month >= from)).map(mark)}</g>}
       <circle className="wchart__dot" cx={round1(x(end.i))} cy={round1(y(end.value))} r={5} />
       {points.map((p, i) => ((last - i) % every === 0 ? (
         <text key={p.month} className="period-line__t" x={round1(x(i))} y={H - 6} textAnchor={i === last && last > 0 ? 'end' : i === 0 && last > 0 ? 'start' : 'middle'}>{(before ? fmtMonthShort : fmtDate)(p.month)}</text>

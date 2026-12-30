@@ -22,15 +22,15 @@ describe('BalanceChart', () => {
   it('draws the last 12 months, or the whole history', () => {
     const { container, rerender } = renderWithClient(chart('12'))
     expect(screen.getByRole('img', { name: 'Harborline: the balance by month, June 2030 – May 2031' })).toBeInTheDocument()
-    expect(pointsOf(container.querySelector('.wchart__now')!)).toHaveLength(12)
+    expect(pointsOf(container.querySelector('.wchart__now polyline')!)).toHaveLength(12)
     rerender(chart('all'))
     expect(screen.getByRole('img', { name: 'Harborline: the balance by month, June 2028 – May 2031' })).toBeInTheDocument()
-    expect(pointsOf(container.querySelector('.wchart__now')!)).toHaveLength(36)
+    expect(pointsOf(container.querySelector('.wchart__now polyline')!)).toHaveLength(36)
   })
 
   it('draws the year before on the same scale, only beside 12 months, and says which line is which', () => {
     const { container, rerender } = renderWithClient(chart('12'))
-    const before = container.querySelector('.wchart__before')!
+    const before = container.querySelector('.wchart__before polyline')!
     expect(pointsOf(before)).toHaveLength(12)
     const lowest = Math.max(...[...container.querySelectorAll('.wchart__tick')].map(l => Number(l.getAttribute('y1'))))
     expect(Math.max(...pointsOf(before).map(([, y]) => y))).toBeLessThanOrEqual(lowest)
@@ -48,7 +48,7 @@ describe('BalanceChart', () => {
   it('starts at the first balance, breaks at a missing month, and is not drawn for one month', () => {
     const { container, rerender } = renderWithClient(chart('12', rising.slice(-5).filter(b => b.month !== '2031-03')))
     expect(screen.getByRole('img', { name: /January 2031 – May 2031/ })).toBeInTheDocument()
-    expect([...container.querySelectorAll('.wchart__now')].map(l => pointsOf(l).length)).toEqual([2, 2])
+    expect([...container.querySelectorAll('.wchart__now polyline')].map(l => pointsOf(l).length)).toEqual([2, 2])
     rerender(chart('12', rising.slice(-1)))
     expect(container.querySelector('svg')).toBeNull()
   })

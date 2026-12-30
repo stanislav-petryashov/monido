@@ -238,7 +238,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
       )}
     </>
   )
-  return <section className="card card--p" aria-labelledby={titleId}>{side ? <SideSplit label={t('ux.summary')} side={side}>{main}</SideSplit> : main}</section>
+  return <section className="card card--p" aria-labelledby={titleId}><SideSplit label={t('ux.summary')} side={side}>{main}</SideSplit></section>
 }
 
 /**

@@ -36,12 +36,12 @@ const SOCIAL = { width: 1280, height: 640, maxBytes: 1024 * 1024 }
 const GALLERY: { key: Exclude<ScreenshotKey, 'hero' | 'phone'>; route: string; from: string }[] = [
   { key: 'close', route: '/close', from: 'main .card' },
   { key: 'goals', route: '/goals', from: 'main .card' },
-  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .side-split' },
+  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .card' },
   { key: 'assets', route: '/assets', from: 'main .card' },
-  { key: 'health', route: '/health', from: 'main h2' },
+  { key: 'health', route: '/health', from: 'main .card' },
 ]
 /** Close month is shot with this many accounts filled in from last month's figures, so the wizard is caught at work. */
-const FILLED = 4
+const FILLED = 3
 
 type Theme = 'light' | 'dark'
 interface Holding { owner: string; name: string; currency: string; value: number; debt: boolean }
@@ -243,25 +243,28 @@ async function cropFrom(page: Page, from: string): Promise<Buffer> {
   const start = await page.locator(from).first().boundingBox()
   if (!main || !start) throw new Error(`${page.url()}: no ${from} to crop from`)
   const view = page.viewportSize()!
-  const y = Math.max(0, start.y - 24)
+  const y = Math.max(0, start.y - 12)
   return page.screenshot({ clip: { x: main.x, y, width: view.width - main.x, height: view.height - y } })
 }
 
-/** Close month with the first accounts filled from the hints of last month's figures, then shot from its progress card. */
+/** Close month with the first accounts filled from last month's balance, which stands under the account's name, then shot from its card. */
 async function shootClose(context: BrowserContext, base: string): Promise<Buffer> {
   const page = await open(context, `${base}/close`)
-  for (const input of await page.locator('main input').all()) {
-    const filled = /(\d+)\D{1,6}6\b/.exec(await page.locator('main .card').first().innerText())
-    if (filled && Number(filled[1]) >= FILLED) break
-    if (!(await input.isVisible()) || (await input.inputValue()) !== '') continue
-    // a field's own hint ("in September: 5,450"; Chinese writes a full-width colon) sits within two levels of it; a field without one (a broker's
-    // contributions) gets 0, never the account's balance from the heading further up
-    const around = await input.locator('xpath=ancestor::*[position() <= 2][contains(., ":") or contains(., "\uFF1A")][1]').innerText().catch(() => '')
-    const hint = /[:\uFF1A]\s*([\d\s\u00a0\u202f.,]*\d)/.exec(around)?.[1] ?? '0'
-    await input.fill(hint.replace(/[\s\u00a0\u202f]/g, ''))
-    await input.blur()
+  for (const row of (await page.locator('.close-table__row').all()).slice(0, FILLED)) {
+    // "October 31: $94,138": whole amounts, so the digits are the number
+    const last = Number((await row.locator('.close-table__meta').first().innerText()).split(':').pop()!.replace(/\D/g, ''))
+    // about 1% more came in: an account is filled once it has a balance and a flow, and the two agree
+    const step = 10 ** Math.max(0, String(last).length - 3), income = Math.round(last / 100 / step) * step
+    await row.locator('.close-table__balance input').first().fill(String(last + income))
+    const flows = row.locator('button[aria-controls$="-flows"]')
+    const panel = `#${await flows.getAttribute('aria-controls')}`.replace(/:/g, '\\:')
+    await flows.click()
+    await page.locator(`${panel} input`).first().fill(String(income))
+    await flows.click()
     await page.waitForTimeout(120)
   }
+  // no row stands lit under the pointer
+  await page.mouse.move(0, 0)
   await page.waitForTimeout(800)
   const png = await cropFrom(page, 'main .card')
   await page.close()

@@ -56,3 +56,10 @@ it('raises the digits of the scale until no two labels read alike (zh-CN counts 
     expect(new Set(labels).size).toBe(labels.length)
   })
 })
+
+it('draws a month alone between empty ones as a point', () => {
+  const points = [10, null, 20, 30].map((value, i) => ({ month: `2026-0${i + 1}`, value }))
+  const { container } = renderWithClient(<PeriodLine points={points} from={null} fmtCompact={String} label="History" />)
+  expect(container.querySelectorAll('.wchart__past circle')).toHaveLength(1)
+  expect(container.querySelectorAll('.wchart__past polyline')).toHaveLength(1)
+})
