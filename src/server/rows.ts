@@ -8,6 +8,7 @@ import type { Database, PreparedStatement } from './db'
 import { commitMutation, type MutationPlan } from './mutations'
 import { InputError, plainObject, requireRight, type Actor } from './http'
 import { quoteIdent as q } from './tables'
+import { SHARED_MEMBER } from '../domain/names'
 import { assertNotFamilyCurrency } from './familyCurrency'
 import { tableOwner } from '../modules/catalog'
 import { checkModuleDelete, checkModuleRow } from '../modules/rowChecks'
@@ -461,6 +462,12 @@ export async function revertChange(db: Database, id: number, actor: Actor): Prom
     // Putting a balance back (or moving it back) must not give its account a second one that month.
     if (table === 'assets' && before && (entry.op === 'delete' || differs(ACCOUNT_MONTH_KEY, current, before))) {
       await assertAccountMonthFree(db, before, entry.op === 'delete' ? null : entry.row_id)
+    }
+
+    // the owner put back must still be in the family: renamed or removed since, the record would belong to nobody
+    if (before?.member && before.member !== SHARED_MEMBER && (entry.op === 'delete' || before.member !== current?.member)
+      && !await db.prepare('SELECT 1 FROM members WHERE name = ?').bind(before.member).first()) {
+      throw new InputError('unknown_member', 409)
     }
 
     // One line of an account rename (each balance, flow, transfer and category line is journaled on its own) put back

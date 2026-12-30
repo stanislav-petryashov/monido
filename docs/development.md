@@ -109,7 +109,8 @@ The script builds the app first (a reused `dist/` could shoot old code). Then, f
 
 How the screens are staged:
 - **The data date.** The browser clock is set to the 25th of the open month, so the data reads as a month old rather than stale.
-- **Close month** is shot with four accounts filled from last month's figures.
+- **Close month** is shot with three accounts filled from last month's figures.
+- **Assets** is shot over the year, as its caption says.
 - **Goals** is shot with the independence goal selected.
 
 Each image is a headline and a subtitle from the family's `screenshots` captions in `src/demo/<lang>.json`, placed over a crop of the real screen. The hero instead shows the family's accounts, properties and loans from `/api/snapshot` running into the net worth card; the same image is copied to `public/demo/hero-<lang>.webp` for the demo's sign-in page. A local HTML page lays out each image. The server and the temporary directory are removed at the end, also on failure.

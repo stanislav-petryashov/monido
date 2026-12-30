@@ -83,11 +83,11 @@ Competitor features as of November 2026, from their own websites and documentati
 
 ## Features
 
-- **Net worth and cash flow:** monthly history, allocation by owner, currency and asset type, income and expense categories, savings rates; balances alone are enough to start.
+- **Net worth and cash flow:** monthly history, allocation by owner and asset type, income and expense categories, savings rates; balances alone are enough to start.
 - **Loans and property:** loan schedules, early-payment comparisons and property valuations.
 - **Goals and financial independence:** progress, forecasts, alternatives and the calculation behind each date.
 - **Financial health:** indicators with their thresholds and inputs; missing data is shown, never read as zero.
-- **For the family:** shared records, sign-in with a family password or per person through Telegram, rights per member, reminders in Telegram.
+- **For the family:** shared records, sign-in with a family password or per person through Telegram or your own identity provider (OpenID Connect), rights per member, reminders in Telegram.
 - **Self-hosting:** backups and restore, all data exportable to CSV, change history with undo, multiple currencies, seven languages, light and dark themes.
 
 ## Privacy and AI

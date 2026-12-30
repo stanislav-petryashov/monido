@@ -7,6 +7,9 @@ const LABEL_CHAR = 7
 const LABEL_GAP = 12
 export const RIGHT = 16
 
+/** An SVG coordinate to a tenth */
+export const round1 = (n: number) => Math.round(n * 10) / 10
+
 /** The left lane that fits the longest of `labels` and the gap to its line */
 export const labelLane = (labels: string[]) => Math.ceil(Math.max(...labels.map(l => l.length)) * LABEL_CHAR) + LABEL_GAP
 

@@ -16,7 +16,7 @@ export function AboutMetrics({ snapshot }: { snapshot: FinanceSnapshot }) {
     <p className="note note--help">{t('modules.health.about.months', { capital: capitalDate ? fmtMonth(capitalDate.slice(0, 7)) : '—', flow: closedMonth ? fmtMonth(closedMonth) : '—' })}</p>
     <div className="financial-links">
       <Link className="link-accent" to="/available-money">{t('financialQuestions.reserveLink')}</Link>
-      {snapshot.trackFlows && <Link className="link-accent" to="/cashflow#forecast">{t('modules.health.about.forecast')}</Link>}
+      {snapshot.trackFlows && snapshot.cashflow.rows.length > 0 && <Link className="link-accent" to="/cashflow#forecast">{t('modules.health.about.forecast')}</Link>}
     </div>
   </Disclosure>
 }

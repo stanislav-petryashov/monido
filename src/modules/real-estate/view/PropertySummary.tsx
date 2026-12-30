@@ -44,7 +44,7 @@ export function PropertySummary({ latest, purchase, gain, base, equity, loanHref
         <span className="figure-label">{t('modules.real_estate.facts.value', { year: latest.year })}</span>
         <div className="hl__value" role="region" tabIndex={0} aria-label={value}>{value}</div>
         {gain && <p>{gain.amount === 0 ? t('modules.real_estate.facts.unchanged')
-          : [t('modules.real_estate.facts.since', { change: signedMoney(gain.amount, gain.currency) }), gain.percent !== null && fmtPct(gain.percent, { sign: true })].filter(Boolean).join(', ')}</p>}
+          : [t('modules.real_estate.facts.since', { change: signedMoney(gain.amount, gain.currency) }), gain.percent !== null && fmtPct(gain.percent, { sign: true, preserveNonzero: true })].filter(Boolean).join(', ')}</p>}
         {base !== null && base.valueBase !== null && base.currency !== latest.currency && (
           <p className="note">{t('modules.real_estate.facts.atRate', { amount: money(base.valueBase, base.currency), date: fmtDayNumeric(base.date) })}</p>
         )}
@@ -53,8 +53,8 @@ export function PropertySummary({ latest, purchase, gain, base, equity, loanHref
         <div>
           {share !== null && (
             <div className="re-share">
-              <div className="progress-label"><span>{t('modules.real_estate.facts.share')}</span><b>{fmtPct(share)}</b></div>
-              <ProgressTrack pct={share} label={t('modules.real_estate.facts.share')} valueText={fmtPct(share)} />
+              <div className="progress-label"><span>{t('modules.real_estate.facts.share')}</span><b>{fmtPct(share, { preserveNonzero: true })}</b></div>
+              <ProgressTrack pct={share} label={t('modules.real_estate.facts.share')} valueText={fmtPct(share, { preserveNonzero: true })} />
             </div>
           )}
           {rows.length > 0 && <FactList rows={rows} />}

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- "Loans": the family's total debt with a loan in another currency was off, by up to a tenth, when an account in that currency held almost nothing.
+- "Change history": undoing a deleted category line no longer takes the month's categories over the account's total, and undoing a deleted loan or property no longer brings back an owner who is not in the family any more. Both are refused with the reason.
+- "Available money" with amounts hidden no longer shows a card whose presence told whether the money covers the emergency fund's goal.
+- "Financial health" links to the forecast only when there are months with income and expenses to forecast from.
+- The dot at the end of the "Assets" chart is grey when the chosen period has no known value.
+- A property's change or share under the last digit reads "<1%", not "0%".
+- "Categories": the chosen month is visible in Windows high contrast.
+- Spanish: the note on the month that overspent most speaks of the months shown. French: the count of answered accounts reads right for one account.
+
 ## [2.5.0] - 2026-12-30
 
 ### Added

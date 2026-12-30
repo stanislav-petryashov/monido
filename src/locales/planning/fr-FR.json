@@ -75,9 +75,9 @@
     "captionNegativeOther": "une dette : non comptée dans l’argent disponible immédiatement",
     "leftToAnswer": "Reste à répondre",
     "counted": "compté",
-    "countedOf_one": "{{counted}} compte sur {{count}} compté",
-    "countedOf_many": "{{counted}} comptes sur {{count}} comptés",
-    "countedOf_other": "{{counted}} comptes sur {{count}} comptés"
+    "countedOf_one": "Comptés : {{counted}} sur {{count}}",
+    "countedOf_many": "Comptés : {{counted}} sur {{count}}",
+    "countedOf_other": "Comptés : {{counted}} sur {{count}}"
   },
   "pages": {
     "netWorth": {

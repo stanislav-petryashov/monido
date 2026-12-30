@@ -83,11 +83,11 @@ Características de la competencia a fecha de noviembre de 2026, extraídas de s
 
 ## Funciones
 
-- **Patrimonio neto e ingresos y gastos:** historial mensual, distribución por titular, moneda y tipo de activo, categorías de ingresos y gastos, tasas de ahorro; para empezar bastan los saldos.
+- **Patrimonio neto e ingresos y gastos:** historial mensual, distribución por titular y tipo de activo, categorías de ingresos y gastos, tasas de ahorro; para empezar bastan los saldos.
 - **Préstamos e inmuebles:** cuadros de amortización, comparativas de amortización anticipada y valoraciones de inmuebles.
 - **Objetivos e independencia financiera:** progreso, previsiones, alternativas y el cálculo detrás de cada fecha.
 - **Salud financiera:** indicadores con sus umbrales y sus datos de entrada; los datos que faltan se muestran, nunca se toman como cero.
-- **Para la familia:** registros compartidos, inicio de sesión con una contraseña familiar o por persona a través de Telegram, permisos por miembro, recordatorios en Telegram.
+- **Para la familia:** registros compartidos, inicio de sesión con una contraseña familiar o por persona a través de Telegram o de tu propio proveedor de identidad (OpenID Connect), permisos por miembro, recordatorios en Telegram.
 - **Autoalojamiento:** copias de seguridad y restauración, todos los datos exportables a CSV, historial de cambios con deshacer, varias monedas, siete idiomas, temas claro y oscuro.
 
 ## Privacidad e IA

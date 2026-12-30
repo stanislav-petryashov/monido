@@ -5,6 +5,7 @@ import type { CategoryRow, categorySeries, categorySources } from '../../domain/
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
 import { Link } from '../../components/ui/Link'
 import { useChartFrame } from '../../components/charts/useChartFrame'
+import { round1 } from '../../components/charts/chartFrame'
 import { fmtInMonth, fmtMonth, fmtMonthShort, fmtMonthOf } from '../../lib/formatters'
 
 interface CategoryDetailProps {
@@ -28,7 +29,6 @@ interface CategoryDetailProps {
 const H = 150, TOP = 22, BOTTOM = 22
 /** The room one bar's amount takes, in viewBox units */
 const VALUE_ROOM = 78
-const round1 = (n: number) => Math.round(n * 10) / 10
 
 /**
  * One category opened: its months since categories began as bars (the period's primary, the values in ink on top where they fit), its

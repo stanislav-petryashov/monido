@@ -33,7 +33,8 @@ export function familyTotals(items: LoanItem[], snapshot: FinanceSnapshot | unde
       ...(capital?.accounts ?? []).map(a => [a.currency, a.value, a.valueBase] as const),
       ...(capital?.realEstate ?? []).map(r => [r.currency, r.value, r.valueBase] as const),
     ]
-    const found = pairs.find(([c, value, base]) => c === code && value > 0 && base !== null && base > 0)
+    // base values are rounded to the cent: the largest record gives the most exact ratio
+    const found = pairs.filter(([c, value, base]) => c === code && value > 0 && base !== null && base > 0).sort((a, b) => b[1] - a[1])[0]
     return found ? found[2]! / found[1] : null
   }
   const toBase = (value: number, code: string) => {

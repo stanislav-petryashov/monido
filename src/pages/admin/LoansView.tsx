@@ -254,7 +254,7 @@ export function LoansView() {
       setEditingLoan(true)
       const data = {
         ...Object.fromEntries(LOAN_FIELDS.map(([f]) =>
-          [f, f === 'principal' || f === 'monthly_payment' ? amountText(loan[f] as number | null) : String(loan[f] ?? '')])),
+          [f, f === 'principal' || f === 'monthly_payment' ? amountText(loan[f]) : String(loan[f] ?? '')])),
         secured_by: loan.secured_by ?? '',
       }
       setLoanBaseline(data)

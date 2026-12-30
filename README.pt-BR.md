@@ -83,11 +83,11 @@ Recursos dos concorrentes em novembro de 2026, extraídos de seus próprios site
 
 ## Recursos
 
-- **Patrimônio líquido, receitas e despesas:** histórico mensal, distribuição por titular, moeda e tipo de ativo, categorias de receitas e despesas, taxas de poupança; para começar, bastam os saldos.
+- **Patrimônio líquido, receitas e despesas:** histórico mensal, distribuição por titular e tipo de ativo, categorias de receitas e despesas, taxas de poupança; para começar, bastam os saldos.
 - **Empréstimos e imóveis:** cronogramas de empréstimos, comparação de amortizações antecipadas e o valor dos imóveis.
 - **Metas e independência financeira:** progresso, previsões, alternativas e o cálculo por trás de cada data.
 - **Saúde financeira:** indicadores com seus limites e dados de entrada; dados ausentes aparecem como ausentes, nunca são lidos como zero.
-- **Para a família:** registros compartilhados, login com a senha da família ou individual pelo Telegram, direitos por membro, lembretes no Telegram.
+- **Para a família:** registros compartilhados, login com a senha da família ou individual pelo Telegram ou pelo seu próprio provedor de identidade (OpenID Connect), direitos por membro, lembretes no Telegram.
 - **Auto-hospedagem:** backup e restauração, todos os dados exportáveis em CSV, histórico de alterações com desfazer, várias moedas, sete idiomas, temas claro e escuro.
 
 ## Privacidade e IA

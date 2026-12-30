@@ -68,7 +68,7 @@ On every screen wider than a phone the menu stays in view. The button beside the
 | --- | --- | --- |
 | Top of the menu | Overview | How are we doing: the years of net worth, the chosen month with its change and its window, the key figures and one card per other page |
 | Top of the menu | Close month | Enter the balances and flows of a finished month |
-| Money | Assets | What do we own: the total with its change over a chosen period, what made up the change, the composition by type, owner or currency, the history around the period and the accounts and properties by type |
+| Money | Assets | What do we own: the total with its change over a chosen period, the share of each asset type, the chart around the period and a panel per owner with their accounts and properties |
 | Money | Loans | How much do we owe today and when will it end: the debt today, the payments a month and what they become once the first loan ends; a selected loan shows how much of it is repaid and what early payments cut off, what is left, the early payments (a new one previewed for both strategies; for a payment still to make, "And if you invested it instead?" says that repaying earns the loan's rate for certain and, at the yearly return you type (8% to start; after tax, in the loan's currency), which of the two leaves more money by the loan's own last payment) and the next payments with the full schedule |
 | Money | Income and expenses | What comes in and goes out over a period you pick, against a usual month: where it came from and went, by category and by person, the savings rate, what changed in net worth |
 | Planning | Goals | Are we on track to the goals and to financial independence |

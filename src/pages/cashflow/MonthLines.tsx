@@ -1,11 +1,11 @@
 import { useId, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MonthFlow, MonthTotals } from '../../domain/types'
-import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT } from '../../components/charts/chartFrame'
+import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT, round1 } from '../../components/charts/chartFrame'
 import { fitAxisLabels } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { monthPhrase } from '../../i18n/dates'
-import { fmtDate, fmtInMonth, fmtMonth, fmtMonthShort } from '../../lib/formatters'
+import { capitalize, fmtDate, fmtInMonth, fmtMonth, fmtMonthShort } from '../../lib/formatters'
 import { niceTicks } from '../../lib/niceTicks'
 
 interface MonthLinesProps {
@@ -20,7 +20,6 @@ interface MonthLinesProps {
 const H = 230, TOP = 12, BOTTOM = 26
 /** The least room between two month labels, in viewBox units */
 const LABEL_ROOM = 72
-const round1 = (n: number) => Math.round(n * 10) / 10
 const known = (m: MonthFlow | undefined): m is MonthTotals => !!m && m.net !== null
 
 /**
@@ -77,9 +76,8 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
         <span className="cf-key--income"><i />{t('cashflowPage.chart.income')}</span>
         <span className="cf-key--expense"><i />{t('cashflowPage.chart.expenses')}</span>
       </div>
-      {worst && <p className="note">{t(overspent.length > 1 ? 'cashflowPage.chart.overspentMost' : 'cashflowPage.chart.overspent', { month: capital(worst.month.slice(0, 4) === end.month.slice(0, 4) ? fmtInMonth(worst.month) : monthPhrase(t, 'inMonthYear', worst.month)), amount: fmt(-worst.net) })}</p>}
+      {worst && <p className="note">{t(overspent.length > 1 ? 'cashflowPage.chart.overspentMost' : 'cashflowPage.chart.overspent', { month: capitalize(worst.month.slice(0, 4) === end.month.slice(0, 4) ? fmtInMonth(worst.month) : monthPhrase(t, 'inMonthYear', worst.month)), amount: fmt(-worst.net) })}</p>}
     </section>
   )
 }
 
-const capital = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1)

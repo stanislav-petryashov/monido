@@ -981,6 +981,7 @@ summary:focus-visible {
   :root .sidebar__row[aria-current="page"],
   :root .tile[aria-current="page"],
   :root .pills__item[aria-pressed="true"],
+  :root .month-ledger__entry[aria-pressed="true"],
   :root .pills__item[aria-checked="true"],
   :root .radio-menu__item[aria-checked="true"],
   :root .currency-combo__option[aria-selected="true"],

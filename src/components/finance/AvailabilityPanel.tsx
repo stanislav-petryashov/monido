@@ -86,6 +86,7 @@ export function AvailabilityPanel({ snapshot }: { snapshot: FinanceSnapshot }) {
         </ul>
       </SideSplit>
     </Card>
-    {parts && cushion && (cushion.split || cushion.free) && <AvailabilityShares baseCurrency={snapshot.baseCurrency} parts={parts} cushion={cushion} links={links} money={money} />}
+    {/* the card comes with a fund past its goal: shown over hidden amounts it would tell which side they are on */}
+    {!hidden && parts && cushion && (cushion.split || cushion.free) && <AvailabilityShares baseCurrency={snapshot.baseCurrency} parts={parts} cushion={cushion} links={links} money={money} />}
   </>
 }

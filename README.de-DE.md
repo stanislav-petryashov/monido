@@ -83,11 +83,11 @@ Funktionen der anderen Produkte mit Stand November 2026, von deren eigenen Websi
 
 ## Funktionen
 
-- **Nettovermögen, Einnahmen und Ausgaben:** Monatsverlauf, Aufteilung nach Inhaber, Währung und Anlageart, Kategorien für Einnahmen und Ausgaben, Sparquoten; für den Anfang genügen die Salden.
+- **Nettovermögen, Einnahmen und Ausgaben:** Monatsverlauf, Aufteilung nach Inhaber und Anlageart, Kategorien für Einnahmen und Ausgaben, Sparquoten; für den Anfang genügen die Salden.
 - **Kredite und Immobilien:** Tilgungspläne, Vergleiche von Sondertilgungen und Immobilienbewertungen.
 - **Ziele und finanzielle Unabhängigkeit:** Fortschritt, Prognosen, Alternativen und die Rechnung hinter jedem Termin.
 - **Finanzielle Gesundheit:** Kennzahlen mit ihren Schwellenwerten und Eingangsdaten; fehlende Daten werden angezeigt und nie als null gewertet.
-- **Für die Familie:** gemeinsame Einträge, Anmeldung mit einem Familienpasswort oder einzeln über Telegram, Rechte pro Mitglied, Erinnerungen in Telegram.
+- **Für die Familie:** gemeinsame Einträge, Anmeldung mit einem Familienpasswort oder einzeln über Telegram oder Ihren eigenen Identitätsanbieter (OpenID Connect), Rechte pro Mitglied, Erinnerungen in Telegram.
 - **Selbst hosten:** Sicherung und Wiederherstellung, alle Daten als CSV exportierbar, Änderungsverlauf mit Rückgängig, mehrere Währungen, sieben Sprachen, helles und dunkles Design.
 
 ## Datenschutz und KI
