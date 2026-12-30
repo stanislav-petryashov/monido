@@ -531,7 +531,9 @@
       "note": "Rempli d’après l’échéancier de chaque crédit. Modifiez un montant si la banque a prélevé autre chose ; zéro si rien n’a été payé.",
       "amount": "Montant",
       "scheduled": "Selon l’échéancier : {{amount}}",
-      "expenseHint": "Dépenses : n’incluez pas les mensualités de crédit, elles se saisissent dans le bloc ci-dessous."
+      "expenseHint": "Dépenses : n’incluez pas les mensualités de crédit, elles se saisissent dans le bloc ci-dessous.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} des revenus"
     },
     "field": {
       "balance": "solde",

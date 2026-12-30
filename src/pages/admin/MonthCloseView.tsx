@@ -6,13 +6,15 @@ import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
-import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum } from '../../lib/formatters'
+import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum, fmtPct } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
+import { usePageTitle } from '../../lib/pageTitle'
 import { useCan } from '../../lib/rights'
 import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot, useSeveralCurrencies } from '../../lib/useFinanceData'
+import { Avatar } from '../../components/ui/Avatar'
 import { Link } from '../../components/ui/Link'
 import { RecordKpis } from '../../components/cards/RecordKpis'
 import { MetaList } from '../../components/ui/MetaList'
@@ -27,8 +29,11 @@ import { NumberInput } from './ui/NumberInput'
 import { draftAccountOrError, loanFieldId, useMonthClose } from './useMonthClose'
 import { DisclosureChevron } from '../../components/ui/DisclosureChevron'
 import { Disclosure } from '../../components/ui/Disclosure'
+import { CloseCheck } from './CloseCheck'
 import { CloseOwnerGroup } from './CloseOwnerGroup'
 import { CloseProgress } from './CloseProgress'
+import { CloseBar, CloseMeter, CloseSide } from './CloseSummary'
+import { PageAction } from './ui/PageAction'
 import { StatementDialog } from './StatementDialog'
 import { useMonthCloseAnnouncement } from './useMonthCloseAnnouncement'
 import { CatchUpGrid } from './CatchUpGrid'
@@ -36,7 +41,11 @@ import { PageError } from '../../components/PageError'
 import { ApiError } from '../../lib/api'
 import { useClientModules } from '../../modules/client'
 import { useCatchUp } from './useCatchUp'
+import { rowIcon } from '../overview/rowIcons'
 import { closeColumns, loanInputId, rowFilled, rowInputId, rowLabel } from './closeRows'
+
+/** Below this the summary leaves the side of the accounts for a bar at the foot of the page */
+const BESIDE = '(max-width: 1359px)'
 
 /** A flow above zero: there is something to break down by category */
 const hasFlow = (r: DraftRow) => [r.active, r.passive, r.expense].some(v => (v ?? 0) > 0)
@@ -112,7 +121,8 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
   // text that is not a number is said in the list of what blocks closing, not as "not filled"
   const unfilled = missing && !invalid
   let line = compactHint(amount, currency, hidden)
-  const offered = suggestion && amount === null && !invalid ? suggestion : undefined
+  // a zero is not offered: an empty flow beside a typed one closes as zero, and "No income or expenses" sets all three
+  const offered = suggestion?.value && amount === null && !invalid ? suggestion : undefined
   const offeredFigure = offered && (hidden ? PRIVACY_MASK : fmtMoney(offered.value))
   if (scheduled !== undefined) line = amount === scheduled ? undefined : t('monthClose.loans.scheduled', { amount: hidden ? PRIVACY_MASK : fmtMoney(scheduled) })
   if (offered) line = t('data.close.lastFlow', { inMonth: fmtInMonth(offered.month), value: offeredFigure })
@@ -159,6 +169,8 @@ export function MonthCloseView() {
   const several = useSeveralCurrencies()
   const problemsId = useId()
   const loansId = useId()
+  const checkId = useId()
+  const accountsId = useId()
   const toast = useToast()
   const confirm = useConfirm()
   const m = useMonthClose()
@@ -196,12 +208,14 @@ export function MonthCloseView() {
   /** The account whose breakdown is open: one at a time */
   const [open, setOpen] = useState<AccountKey | null>(null)
   const [flowPanel, setFlowPanel] = useState<string | null>(null)
+  /** Counts the jumps, so one to a panel already open moves the cursor too */
+  const [flowJump, setFlowJump] = useState(0)
   /** The account a bank statement is being loaded for */
   const [statement, setStatement] = useState<AccountKey | null>(null)
   const flowEditor = useRef<HTMLTableRowElement>(null)
   useEffect(() => {
     if (flowPanel) flowEditor.current?.querySelector<HTMLInputElement>('input')?.focus()
-  }, [flowPanel])
+  }, [flowPanel, flowJump])
   const excess = m.state?.flows ? alloc.excessOf(m.rows) : []
   // an account whose lines came to exceed a total opens its panel, where the fix is
   const offending = [...new Set(excess.map(e => accountKey(e.name, e.member)))]
@@ -216,7 +230,8 @@ export function MonthCloseView() {
   const doneId = useId()
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
-  const narrow = useMedia('(max-width: 1199px)')
+  const loanRecords = useSnapshot(s => s.capital?.loans).data
+  const narrow = useMedia(BESIDE)
   const modules = useClientModules()
   const statementsPath = modules.find(mod => mod.statementsPath)?.statementsPath
   const phone = useMedia(PHONE)
@@ -224,6 +239,8 @@ export function MonthCloseView() {
   const [catchingUp, setCatchingUp] = useState(false)
   const catchUp = useCatchUp(catchingUp)
   const [typedCells, setTypedCells] = useState<Record<string, string>>({})
+
+  usePageTitle(m.loaded && m.state?.month ? t('data.close.enterTitle', { month: fmtMonthName(m.state.month) }) : null)
 
   if (!m.loaded || !m.state) return <LoadingScreen action={t('routes.close')} />
   const { state, rows } = m
@@ -253,7 +270,7 @@ export function MonthCloseView() {
   const repeated = (name: string) => rows.filter(r => r.name === name).length > 1
   const label = (r: DraftRow) => rowLabel(r, rows)
   const filledOf = (r: DraftRow) => rowFilled(r, columns)
-  const named = (name: string, member: string) => (repeated(name) && member ? t('data.close.quotedMember', { name, member }) : t('data.close.quoted', { name }))
+  const named = (name: string, member: string) => (repeated(name) && member ? `${name} (${member})` : name)
   // What blocks closing: unreadable fields (only the screen knows them) and the completeness rules
   const notFilled = rows.filter(r => !filledOf(r)).length
   /** The fields a row still lacks */
@@ -263,51 +280,57 @@ export function MonthCloseView() {
     const missing = missingOf(key)
     return missing.length < columns.length ? missing : []
   }
-  /** No field of the row has a value yet */
-  const untouched = (key: string) => missingOf(key).length === columns.length
-  // a field typed but unreadable makes the row started: its own "not a number" line names it
-  const notStarted = rows.filter(r => untouched(accountKey(r.name, r.member)) && !m.unreadable.some(id => id.startsWith(`${accountKey(r.name, r.member)}|`)))
+  /** A row with a value the close refuses: not a number, negative, or lines over their total */
+  const brokenKey = (key: AccountKey) => m.unreadable.some(id => id.startsWith(`${key}|`)) || problems.some(p => p.key === key && p.problem.code !== 'missing')
+    || alloc.invalid.some(a => accountKey(a.name, a.member) === key)
+  const doneOf = (r: DraftRow) => filledOf(r) && !brokenKey(accountKey(r.name, r.member))
+  const flowScope = (key: AccountKey) => JSON.stringify([month, reloadVersion, key])
+  /** To what the account still needs: its balance, or its income and expenses once the balance is in */
+  const jumpToAccount = (key: AccountKey) => {
+    const row = rows.find(r => accountKey(r.name, r.member) === key)
+    const balanceDone = row?.balance != null && !['balance', 'deposited'].some(x => m.unreadable.includes(`${key}|${x}`))
+    if (!m.flows || !balanceDone) return jumpTo(rowInputId(key))
+    setFlowPanel(flowScope(key))
+    setFlowJump(n => n + 1)
+  }
   /** An account's (or a loan's) name in an obstacle line: a link to its first field */
-  const link = (name: string, target: string) => (
-    <a href={`#${target}`} className="link-quiet" onClick={e => { e.preventDefault(); jumpTo(target) }}>{name}</a>
+  const link = (name: string, target: string, jump = () => jumpTo(target)) => (
+    <a href={`#${target}`} className="link-quiet" onClick={e => { e.preventDefault(); jump() }}>{name}</a>
   )
+  const accountLink = (name: string, member: string) => {
+    const key = accountKey(name, member)
+    return link(named(name, member), rowInputId(key), () => jumpToAccount(key))
+  }
   const obstacles: Obstacle[] = [
     ...rows.flatMap(r => columns
       .filter(([field]) => m.unreadable.includes(`${accountKey(r.name, r.member)}|${field}`))
       .map(([field]) => ({
         id: `${accountKey(r.name, r.member)}|${field}`,
-        line: <Trans i18nKey="data.close.notNumber" values={{ field: t(`monthClose.field.${field}`) }} components={{ account: link(named(r.name, r.member), rowInputId(accountKey(r.name, r.member))) }} />,
+        line: <Trans i18nKey="data.close.notNumber" values={{ field: t(`monthClose.field.${field}`) }} components={{ account: accountLink(r.name, r.member) }} />,
       }))),
     ...rows.filter(r => m.unreadable.includes(`${accountKey(r.name, r.member)}|deposited`)).map(r => ({
       id: `${accountKey(r.name, r.member)}|deposited`,
-      line: <Trans i18nKey="data.close.notNumber" values={{ field: t('data.close.deposited') }} components={{ account: link(named(r.name, r.member), rowInputId(accountKey(r.name, r.member))) }} />,
+      line: <Trans i18nKey="data.close.notNumber" values={{ field: t('data.close.deposited') }} components={{ account: accountLink(r.name, r.member) }} />,
     })),
     ...loans.filter(l => unreadableLoan(l.name)).map(l => ({
       id: loanFieldId(l.name),
-      line: <Trans i18nKey="data.close.notNumber" values={{ field: t('monthClose.loans.amount') }} components={{ account: link(t('data.close.quoted', { name: l.name }), loanInputId(l.name)) }} />,
+      line: <Trans i18nKey="data.close.notNumber" values={{ field: t('monthClose.loans.amount') }} components={{ account: link(l.name, loanInputId(l.name)) }} />,
     })),
     ...alloc.invalid.map(a => ({
       id: `${accountKey(a.name, a.member)}|lines`,
-      line: <Trans i18nKey="data.close.breakDownNotNumber" components={{ account: link(named(a.name, a.member), rowInputId(accountKey(a.name, a.member))) }} />,
+      line: <Trans i18nKey="data.close.breakDownNotNumber" components={{ account: accountLink(a.name, a.member) }} />,
     })),
-    // an untouched account goes in the one "Not started" line below, a started one says what it still lacks
-    ...problems.filter(p => !(p.problem.code === 'missing' && untouched(p.key)) && !(p.problem.code === 'loan_payment' && unreadableLoan(p.problem.name ?? ''))).map(p => {
+    // what is still empty is no obstacle yet: the row says it, and the summary names the account
+    ...problems.filter(p => p.problem.code !== 'missing' && !(p.problem.code === 'loan_payment' && unreadableLoan(p.problem.name ?? ''))).map(p => {
       // privacy hides the amounts a problem names (lines over a total), as everywhere else on the screen
       const text = problemText(t, p.problem, hidden ? PRIVACY_MASK : undefined)
       return {
         id: `${p.key}|${text}`,
         line: p.name
-          ? <Trans i18nKey="data.close.obstacleLine" values={{ text }} components={{ account: link(named(p.name, p.member), rowInputId(accountKey(p.name, p.member))) }} />
+          ? <Trans i18nKey="data.close.obstacleLine" values={{ text }} components={{ account: accountLink(p.name, p.member) }} />
           : capital(text),
       }
     }),
-    ...(notStarted.length > 0 ? [{
-      id: 'not-started',
-      line: <Trans i18nKey="data.close.notStarted" components={{ names: <>{notStarted.map((r, i) => {
-        const key = accountKey(r.name, r.member)
-        return <Fragment key={key}>{i > 0 && ', '}{link(label(r), rowInputId(key))}</Fragment>
-      })}</> }} />,
-    }] : []),
   ]
 
   async function close() {
@@ -346,11 +369,10 @@ export function MonthCloseView() {
 
   const blocked = obstacles.length > 0 || notFilled > 0 || m.conflict || m.reloading || alloc.transitioning
   const whyId = `${problemsId}-why`
-  // accounts not started yet are progress, which the bar counts: the block opens with a real problem, then names them too
-  const showObstacles = canEdit && rows.length > 0 && obstacles.some(o => o.id !== 'not-started')
+  const showObstacles = canEdit && rows.length > 0 && obstacles.length > 0
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
   const reopenButton = reopenable && (
-    <button className={month ? 'btn btn--quiet close-head__reopen' : 'btn btn--quiet'} disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
+    <button className="btn btn--quiet" disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
       {t('data.close.reopen', { month: fmtMonthOf(reopenable) })}
     </button>
   )
@@ -371,7 +393,7 @@ export function MonthCloseView() {
     const missing = canEdit ? partlyMissingOf(key) : []
     const toggleBreakdown = () => setOpen(expanded ? null : key)
     const flowId = panelId + '-flows'
-    const scope = JSON.stringify([month, reloadVersion, key])
+    const scope = flowScope(key)
     const showFlows = flowPanel === scope
     const flowFields = ['active', 'passive', 'expense'] as const
     const { active, passive, expense } = r
@@ -384,10 +406,17 @@ export function MonthCloseView() {
     const canUndo = m.canUndoUnchanged(r) && (!m.flows || (alloc.loaded && !hasAllocations))
     const balanceTitle = month ? t('data.close.balanceAt', { date: fmtDay(monthEnd(month)) }) : t('data.field.balance')
     const flowText = (value: number, expense: boolean) => hidden ? PRIVACY_MASK : (value > 0 ? expense ? '−' : '+' : '') + fmtCurrency(value, r.currency)
-    const summary = allFlows ? <span className="close-ops__summary">
-      <span className="close-ops__income">{t('charts.income')} <b>{flowText((active ?? 0) + (passive ?? 0), false)}</b></span>
-      <span className="close-ops__expense">{t('data.field.expense')} <b>{flowText(expense ?? 0, true)}</b></span>
-    </span> : t(canEdit ? 'data.close.enterFlows' : 'data.close.operations')
+    const summary = allFlows ? <><span className="close-ops__summary">
+      <span>{t('charts.income')} <b>{flowText((active ?? 0) + (passive ?? 0), false)}</b></span>
+      <span>{t('data.field.expense')} <b>{flowText(expense ?? 0, true)}</b></span>
+    </span> <span className="sr-only">{t('data.close.operations')}: {label(r)}</span></> : <span>{t('data.close.operations')}<span className="sr-only">: {label(r)}</span></span>
+    const deposits = canEdit && tracksTransfers(r.class)
+    const brokerHelp = (deposits || (m.flows && r.class === 'broker')) && (
+      <Disclosure variant="inline" className="close-table__help" title={t('ux.details')}>
+        {m.flows && r.class === 'broker' && <span className="close-table__meta">{t('data.close.brokerHint')}</span>}
+        {deposits && <span className="close-table__meta">{t('data.close.depositedHint')}</span>}
+      </Disclosure>
+    )
     const toggleFlows = () => setFlowPanel(showFlows ? null : scope)
     const foldFlows = () => {
       setFlowPanel(null)
@@ -395,24 +424,19 @@ export function MonthCloseView() {
     }
     return (
       <Fragment key={JSON.stringify([month, key])}>
-      <tr>
+      <tr className="close-table__row">
         <td>
-          <span className="close-table__account">
-            {filledOf(r) && <IconCheck className="close-table__filled" size={16} stroke={2} role="img" aria-label={t('data.close.rowFilled')} />}
-            {r.name}
-          </span>
+          {doneOf(r)
+            ? <span className="close-table__state close-table__state--filled"><IconCheck size={18} stroke={2.2} role="img" aria-label={t('data.close.rowFilled')} /></span>
+            : <span className="close-table__state" aria-hidden="true" />}
+          <span className="close-table__account">{r.name}</span>
           <span className="close-table__meta">
             <MetaList items={[
               previous ? fmtDay(monthEnd(previous.month)) + ': ' + lastFigure : several && r.currency, !previous && kind,
               r.closing && t('data.close.closingNow'), r.added && t('data.close.newAccount'),
             ]} />
           </span>
-          {((m.flows && r.class === 'broker') || (canEdit && tracksTransfers(r.class))) && (
-            <Disclosure variant="inline" className="close-table__help" title={t('ux.details')}>
-              {m.flows && r.class === 'broker' && <span className="close-table__meta">{t('data.close.brokerHint')}</span>}
-              {canEdit && tracksTransfers(r.class) && <span className="close-table__meta">{t('data.close.depositedHint')}</span>}
-            </Disclosure>
-          )}
+          {!deposits && brokerHelp}
         </td>
         <td className="td-num close-table__balance" data-label={balanceTitle}
           onKeyDown={e => {
@@ -427,34 +451,22 @@ export function MonthCloseView() {
             wrong={false} signed currency={r.currency} problemsId={problemsId} previous={previous}
             missing={missing.includes('balance')} onChange={(v, invalid) => m.edit(key, 'balance', v, invalid)} />
             : r.balance === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(r.balance, r.currency)}
-          {canEdit && tracksTransfers(r.class) && <div className="close-table__deposit">
-            <span className="close-table__meta">{t('data.close.deposited')}</span>
-            <Amount label={t('data.close.deposited') + ': ' + label(r)} value={r.deposited ?? null} signed currency={r.currency} problemsId={problemsId}
-              wrong={false} onChange={(v, invalid) => m.edit(key, 'deposited', v, invalid)} />
-          </div>}
+          {canEdit && (canCopy || canUndo) && <button type="button" className="link-button close-table__unchanged" disabled={!actionsAvailable}
+            aria-label={t(canUndo ? 'data.close.undoUnchanged' : 'data.close.unchanged') + ': ' + label(r)}
+            onClick={() => canUndo ? m.undoUnchanged(key) : m.markUnchanged(key)}>
+            {t(canUndo ? 'data.close.undoUnchanged' : 'data.close.unchanged')}
+          </button>}
         </td>
         {m.flows && <td className="close-ops" data-label={t('data.close.operations')}>
-          <button type="button" className="btn btn--quiet close-ops__toggle" aria-expanded={showFlows} aria-controls={flowId}
-            aria-label={(allFlows || !canEdit ? '' : t('data.close.enterFlows') + ': ') + t('data.close.operations') + ': ' + label(r)} onClick={toggleFlows}>
+          <button type="button" className="btn btn--quiet close-ops__toggle" aria-expanded={showFlows} aria-controls={flowId} onClick={toggleFlows}>
             {summary}<DisclosureChevron />
           </button>
+          {!showFlows && flowFields.some(x => missing.includes(x)) && <div className="field__hint close-table__unfilled">{t('data.close.fieldMissing')}</div>}
         </td>}
         <td className="td-actions">
           {canEdit && <div className="close-table__actions">
-            {(canCopy || canUndo) && <button type="button" className="btn btn--quiet close-table__unchanged" disabled={!actionsAvailable}
-              aria-label={t(canUndo ? 'data.close.undoUnchanged' : 'data.close.unchanged') + ': ' + label(r)}
-              onClick={() => canUndo ? m.undoUnchanged(key) : m.markUnchanged(key)}>
-              {t(canUndo ? 'data.close.undoUnchanged' : 'data.close.unchanged')}
-            </button>}
-            {breakable && (
-              <button type="button" className="btn btn--quiet" aria-expanded={expanded} aria-controls={expanded ? panelId : undefined}
-                aria-label={t('data.close.breakDownFor', { account: label(r) })} onClick={toggleBreakdown}>
-                {t('data.close.breakDown')}
-              </button>
-            )}
-            {/* below 1200px the text actions hide (CSS) and the row menu offers them instead */}
             <RowMenu label={label(r)} items={[
-              ...(narrow && breakable ? [{ label: t(expanded ? 'data.close.hideBreakDown' : 'data.close.breakDown'), onSelect: () => { if (!terminalBusy) toggleBreakdown() } }] : []),
+              ...(breakable ? [{ label: t(expanded ? 'data.close.hideBreakDown' : 'data.close.breakDown'), onSelect: () => { if (!terminalBusy) toggleBreakdown() } }] : []),
               ...(steady.length ? [{ label: t('data.close.fillSteady', { count: steady.length }), onSelect: () => { if (!terminalBusy) for (const [f, v] of steady) m.edit(key, f, v, false) } }] : []),
               r.closing
                 ? { label: t('data.close.keepAccount'), onSelect: () => { if (!terminalBusy) m.setClosing(key, false) } }
@@ -469,12 +481,19 @@ export function MonthCloseView() {
           </div>}
         </td>
       </tr>
+      {deposits && <tr className="close-table__deposit">
+        <td><span className="close-table__meta">{t('data.close.depositedLabel')}</span>{brokerHelp}</td>
+        <td className="td-num">
+          <Amount label={t('data.close.deposited') + ': ' + label(r)} value={r.deposited ?? null} signed currency={r.currency} problemsId={problemsId}
+            wrong={false} onChange={(v, invalid) => m.edit(key, 'deposited', v, invalid)} />
+        </td>
+      </tr>}
       {m.flows && <tr hidden={!showFlows} className="close-ops__panel" id={flowId} ref={showFlows ? flowEditor : undefined}><td colSpan={4}>
         <div className="close-ops__fields">{flowFields.map(field => {
           const title = t('data.field.' + field)
           const suggestion = flowHint?.[field]
           return <div key={field} className="close-ops__field">
-            <Disclosure variant="inline" title={<span className={field === 'expense' ? 'close-ops__expense' : 'close-ops__income'}>{title}</span>}>
+            <Disclosure variant="inline" title={title}>
               {t('data.close.' + field + 'Help')}
             </Disclosure>
             {canEdit ? <Amount label={title + ': ' + label(r)} value={r[field]} wrong={(r[field] ?? 0) < 0} signed={false}
@@ -490,6 +509,8 @@ export function MonthCloseView() {
             onClick={() => setStatement(key)}>{t('data.statement.open')}</button>}
           {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--quiet" disabled={!actionsAvailable}
             onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.noFlows')}</button>}
+          {breakable && <button type="button" className="btn btn--quiet" aria-expanded={expanded} aria-controls={expanded ? panelId : undefined}
+            aria-label={t('data.close.breakDownFor', { account: label(r) })} onClick={toggleBreakdown}>{t('data.close.breakDown')}</button>}
           <button type="button" className="btn btn--quiet" onClick={foldFlows}>{t('data.close.foldOperations')}</button>
         </div>
       </td></tr>}
@@ -537,25 +558,62 @@ export function MonthCloseView() {
   const owners = [...new Set(rows.map(r => r.member))]
   const order = familyOrder ?? state.members
 
-  // a zero says nothing in the summary: neither the figure nor a currency that has only zeros
-  const shownTotals = state.totals.map(total => ({
-    ...total,
-    items: [
-      m.flows && total.income !== 0 && t('data.close.totalIncome', { income: hidden ? PRIVACY_MASK : fmtMoney(total.income) }),
-      m.flows && total.expense !== 0 && t(loans.some(l => l.currency === total.currency && l.amount) ? 'data.close.totalExpenseLoans' : 'data.close.totalExpense', { expense: hidden ? PRIVACY_MASK : fmtMoney(total.expense) }),
-      total.balanceChange !== 0 && t('data.close.totals', { change: hidden ? PRIVACY_MASK : withSign(total.balanceChange) }),
-    ].filter(item => item !== false),
-  })).filter(total => total.items.length > 0)
-  const totals = shownTotals.length > 0 && (
-    <div className="close-bar__totals">
-      {shownTotals.map(total => (
-        <div key={total.currency} className="close-bar__total">
-          {several && <span className="close-bar__currency">{total.currency}</span>}
-          <MetaList className="num" items={total.items} />
-        </div>
-      ))}
-    </div>
-  )
+  const failed = !!m.saveError || !!alloc.failure
+  const mismatch = notFilled === 0 && state.check?.material ? state.check : null
+  const status = <>
+    {/* the check card is below the accounts, out of sight of the button */}
+    {mismatch && !failed && <p className="close-status"><button type="button" className="link-button close-status__check" onClick={() => document.getElementById(checkId)?.scrollIntoView({ block: 'center' })}>
+      {t('data.close.check.gap')} {hidden ? PRIVACY_MASK : fmtCurrency(Math.abs(mismatch.gap), mismatch.currency)}
+    </button></p>}
+    {canEdit && (
+      <p className={failed ? 'close-status' : 'close-status close-status--quiet'}>
+        {/* "Saved" only once both the draft and the breakdown's lines are through */}
+        {m.saveError
+          ? <span className="close-status__error" role="alert">{t('data.close.notSaved', { error: m.saveError })}</span>
+          : alloc.failure ? <span className="close-status__error">{t('data.close.breakDownFailed', { error: alloc.failure })}</span>
+          : m.saving || alloc.saving ? t('data.close.saving')
+          : accountDirty || m.dirty || alloc.pending || m.unreadable.length > 0 ? t('data.close.unsaved')
+          : state.draftSavedAt ? t('data.close.savedAtAuto', { time: new Date(state.draftSavedAt).toLocaleTimeString(currentLanguage(), { hour: '2-digit', minute: '2-digit' }) })
+          : t('data.close.autosave')}
+      </p>
+    )}
+    {/* why the close is off: the accounts left are named beside it, so that reason is only read out */}
+    {canEdit && blocked && month && <p id={whyId} className={notFilled > 0 ? 'sr-only' : 'close-status close-status--why'}>
+      {t(notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}
+    </p>}
+  </>
+  const actions = canEdit && month && <>
+    {/* only after a failed save: everything else saves on its own; on a phone a text button, so the bar keeps one filled one */}
+    {(m.saveError || (alloc.failure && alloc.pending)) && !m.conflict && (
+      <button className={phone ? 'btn btn--quiet close-action__retry' : 'btn btn--ghost close-action__retry'} disabled={m.saving || alloc.saving || m.reloading} onClick={() => void (m.saveError ? m.save() : alloc.flush())}>
+        {t('data.close.retry')}
+      </button>
+    )}
+    {(m.saveError || alloc.pending || alloc.failure) && (
+      <button className="btn btn--quiet close-action__reload" disabled={m.saving || m.closing || m.reloading} onClick={async () => {
+        if (await m.reloadDiscardingEdits(alloc.prepareReload)) { setReloadVersion(v => v + 1); setOpen(null) }
+      }}>{t('data.close.reloadDraft')}</button>
+    )}
+    {/* blocked, the close stays focusable (aria-disabled) so its reason is read out; a press does nothing */}
+    <button className="btn btn--primary close-action__close" disabled={m.closing || m.reopening} aria-disabled={blocked || undefined}
+      aria-describedby={blocked ? [whyId, showObstacles ? problemsId : ''].filter(Boolean).join(' ') : undefined}
+      onClick={() => { if (!blocked) void close() }}>
+      <span className="btn__well"><IconCheck size={16} stroke={2} aria-hidden="true" /></span>
+      {t('data.close.closeMonth', { month: phone ? fmtMonthName(month) : fmtMonth(month) })}
+    </button>
+  </>
+  const summary = {
+    filled: rows.filter(doneOf).length, total: rows.length,
+    left: failed && narrow ? [] : rows.filter(r => !doneOf(r)).map(r => ({ key: accountKey(r.name, r.member), label: label(r) })),
+    onJump: canEdit ? jumpToAccount : undefined,
+    totals: state.totals, since: state.lastClosed && t(`dates.monthTo.${Number(state.lastClosed.month.slice(5, 7))}`),
+    status, actions,
+  }
+
+  // the loans' own card: a total only where it adds something, their share of the income once the month is complete
+  const paid = new Map<string, number>()
+  for (const l of loans) paid.set(l.currency, (paid.get(l.currency) ?? 0) + (l.amount ?? 0))
+  const share = state.check && paid.size === 1 && notFilled === 0 && state.check.income > 0 ? state.check.loans / state.check.income * 100 : null
 
   return (
     <>
@@ -602,9 +660,9 @@ export function MonthCloseView() {
       )}
       {month && (
         <>
-          <CloseProgress rows={rows} filledOf={filledOf} month={month} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
-            statementsPath={canEdit && !state.lastClosed ? statementsPath : undefined}
-            later={state.queue.slice(1)} action={reopenButton} onJump={canEdit ? key => jumpTo(rowInputId(key)) : undefined} />
+          <CloseProgress month={month} empty={rows.length === 0} flows={m.flows} loans={loans.length > 0} first={!state.lastClosed}
+            statementsPath={canEdit && !state.lastClosed ? statementsPath : undefined} later={state.queue.slice(1)} />
+          {reopenButton && <PageAction>{reopenButton}</PageAction>}
           {state.strayRows > 0 && (
             <p className="note note--help mb-2">
               {t('data.close.stray', { count: state.strayRows })}
@@ -618,14 +676,24 @@ export function MonthCloseView() {
               {canEdit && <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.addInClose')}</button>}
             </div>
           )) : (
-            owners.map(member => (
-              <CloseOwnerGroup key={member} member={member} members={order} month={month} flows={m.flows}>
-                {rows.map((r, index) => r.member === member && accountRow(r, index))}
-              </CloseOwnerGroup>
-            ))
+            <section className="card card--p" aria-labelledby={accountsId}>
+              <h2 id={accountsId} className="panel-title">{t('data.close.accountsOn', { date: fmtDay(monthEnd(month)) })}</h2>
+              {narrow && <CloseMeter filled={summary.filled} total={summary.total} />}
+              <div className={narrow ? undefined : 'close-split'}>
+                <div>
+                  {owners.map(member => (
+                    <CloseOwnerGroup key={member} member={member} members={order} flows={m.flows}>
+                      {rows.map((r, index) => r.member === member && accountRow(r, index))}
+                    </CloseOwnerGroup>
+                  ))}
+                  {canEdit && !adding && <button className="btn btn--primary close-add" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>}
+                </div>
+                {!narrow && <CloseSide {...summary} />}
+              </div>
+            </section>
           )}
 
-          {!canEdit ? null : adding ? (
+          {canEdit && adding && (
             <AccountForm
               members={state.members} currencies={state.currencies}
               suggestions={[...new Set([...rows.map(r => r.name), ...state.suggested.map(a => a.name)])]}
@@ -633,10 +701,6 @@ export function MonthCloseView() {
               onDirtyChange={onAccountDirty} beforeCancel={accountDirty ? confirmDiscard : undefined}
               busy={alloc.transitioning || m.closing || m.reopening}
             />
-          ) : rows.length === 0 ? null : (
-            <div className="admin-toolbar admin-toolbar--tight">
-              <button className="btn btn--primary" onClick={() => setAdding(true)}>{t('data.accounts.add')}</button>
-            </div>
           )}
 
           {canEdit && state.suggested.length > 0 && (
@@ -654,30 +718,6 @@ export function MonthCloseView() {
             </div>
           )}
 
-          {/* loans are not accounts: their card follows the accounts, their "Add account" and suggestions */}
-          {m.flows && loans.length > 0 && (
-            <section className="card card--p close-loans" aria-labelledby={loansId}>
-              <h2 id={loansId} className="close-loans__title">{t('monthClose.loans.title')}</h2>
-              <p className="note note--help mb-2">{t('monthClose.loans.note')}</p>
-              <ul className="close-loans__list">
-                {loans.map(l => (
-                  <li key={l.name} className="close-loan">
-                    <span className="close-table__account">{l.name}</span>
-                    <div className="close-loan__amount">
-                      {canEdit ? (
-                        <Amount
-                          id={loanInputId(l.name)} label={`${t('monthClose.loans.amount')}: ${l.name}`} value={l.amount}
-                          wrong={l.amount === null || l.amount < 0} signed={false} currency={l.currency} problemsId={problemsId}
-                          scheduled={l.scheduled} onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
-                        />
-                      ) : l.amount === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(l.amount, l.currency)}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {showObstacles && (
             <div id={problemsId} className="alert alert--warning close-problems">
               <h2 id={obstaclesTitleId} className="close-problems__title">{t('data.close.obstacles')}</h2>
@@ -686,6 +726,40 @@ export function MonthCloseView() {
               </ul>
             </div>
           )}
+
+          <div className="close-pair">
+            {state.check && <CloseCheck id={checkId} check={state.check} month={month} total={rows.length} />}
+            {m.flows && loans.length > 0 && (
+              <section className="card card--p" aria-labelledby={loansId}>
+                <h2 id={loansId} className="panel-title">{t('monthClose.loans.title')}</h2>
+                <p className="note note--help">{t('monthClose.loans.note')}</p>
+                <ul className="row-list close-loans">
+                  {loans.map(l => {
+                    const record = loanRecords?.find(x => x.name === l.name)
+                    return <li key={l.name} className="row-list__row">
+                      <Avatar icon={rowIcon(record?.type ?? '')} color="debt" size="md" />
+                      <div className="row-list__text"><strong>{l.name}</strong>{record?.member && <span className="note">{record.member}</span>}</div>
+                      <div className="close-loans__amount">
+                        {canEdit ? (
+                          <Amount
+                            id={loanInputId(l.name)} label={`${t('monthClose.loans.amount')}: ${l.name}`} value={l.amount}
+                            wrong={l.amount === null || l.amount < 0} signed={false} currency={l.currency} problemsId={problemsId}
+                            scheduled={l.scheduled} onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
+                          />
+                        ) : l.amount === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(l.amount, l.currency)}
+                      </div>
+                    </li>
+                  })}
+                </ul>
+                {(loans.length > 1 || share !== null) && [...paid].map(([currency, amount]) => (
+                  <p key={currency} className="close-loans__total">
+                    <span>{share !== null ? t('monthClose.loans.totalShare', { share: fmtPct(share) }) : t('monthClose.loans.total')}</span>
+                    <span>{hidden ? PRIVACY_MASK : fmtCurrency(amount, currency)}</span>
+                  </p>
+                ))}
+              </section>
+            )}
+          </div>
         </>
       )}
 
@@ -707,61 +781,7 @@ export function MonthCloseView() {
         </Disclosure>
       )}
 
-      {month && totals && <Disclosure className="close-mobile-summary" title={t('data.close.monthSummary')}>
-        {totals}
-      </Disclosure>}
-
-      {/* one floating bar: how far the filling is, the month's totals, the save state and the two actions */}
-      {month && (rows.length > 0 || state.totals.length > 0) && (
-        <div className="close-bar" role="region" aria-label={t('data.close.totalsLabel')}>
-          {rows.length > 0 && (
-            <div className="close-bar__fig">
-              <span className="close-bar__value">{t('data.close.filledFigure', { filled: fmtNum(rows.length - notFilled, 0), count: fmtNum(rows.length, 0) })}</span>
-              <span className="close-bar__label">{t('data.close.filledLabel', { count: rows.length })}</span>
-            </div>
-          )}
-          <div className="close-bar__body">
-            {totals}
-            {canEdit && (
-              <p className={m.saveError || alloc.failure ? 'close-bar__status' : 'close-bar__status close-bar__hint'}>
-                {/* "Saved" only once both the draft and the breakdown's lines are through */}
-                {m.saveError
-                  ? <span className="close-foot__error" role="alert">{t('data.close.notSaved', { error: m.saveError })}</span>
-                  : alloc.failure ? <span className="close-foot__error">{t('data.close.breakDownFailed', { error: alloc.failure })}</span>
-                  : m.saving || alloc.saving ? t('data.close.saving')
-                  : accountDirty || m.dirty || alloc.pending || m.unreadable.length > 0 ? t('data.close.unsaved')
-                  : state.draftSavedAt ? t('data.close.savedAtAuto', { time: new Date(state.draftSavedAt).toLocaleTimeString(currentLanguage(), { hour: '2-digit', minute: '2-digit' }) })
-                  : t('data.close.autosave')}
-              </p>
-            )}
-            {canEdit && m.saveError && <p className="close-bar__status">{t('data.close.saveUncertain')}</p>}
-            {/* why the close is off, said beside it: a greyed button alone does not tell where to go */}
-            {canEdit && blocked && <p id={whyId} className="close-bar__why close-bar__hint">{t(rows.length === 0 ? 'data.close.addFirst' : notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}</p>}
-          </div>
-          {canEdit && (
-            <div className="close-bar__actions">
-              {(m.saveError || alloc.pending || alloc.failure) && (
-                <button className="btn btn--ghost close-bar__reload" disabled={m.saving || m.closing || m.reloading} onClick={async () => {
-                  if (await m.reloadDiscardingEdits(alloc.prepareReload)) { setReloadVersion(v => v + 1); setOpen(null) }
-                }}>{t('data.close.reloadDraft')}</button>
-              )}
-              {/* only after a failed save: everything else saves on its own; on a phone a text button, so the bar keeps one filled one */}
-              {(m.saveError || (alloc.failure && alloc.pending)) && !m.conflict && (
-                <button className={phone ? 'btn btn--quiet close-bar__retry' : 'btn btn--ghost close-bar__retry'} disabled={m.saving || alloc.saving || m.reloading} onClick={() => void (m.saveError ? m.save() : alloc.flush())}>
-                  {t('data.close.retry')}
-                </button>
-              )}
-              {/* blocked, the close stays focusable (aria-disabled) so its reason is read out; a press does nothing */}
-              <button className="btn btn--primary close-bar__close" disabled={m.closing || m.reopening} aria-disabled={blocked || undefined}
-                aria-describedby={blocked ? [whyId, showObstacles ? problemsId : ''].filter(Boolean).join(' ') : undefined}
-                onClick={() => { if (!blocked) void close() }}>
-                <span className="btn__well"><IconCheck size={16} stroke={2} aria-hidden="true" /></span>
-                {t('data.close.closeMonth', { month: phone ? fmtMonthName(month) : fmtMonth(month) })}
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+      {month && narrow && rows.length > 0 && <CloseBar {...summary} />}
     </fieldset>
     </>
   )

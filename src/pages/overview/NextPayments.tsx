@@ -21,7 +21,7 @@ export function NextPayments({ snapshot, owner }: { snapshot: FinanceSnapshot; o
   if (!loans.length) return null
   const paths = assetRecordPaths()
   return <Card className="card--p">
-    <h2 className="overview__title">{t('pages.overview.payments.title')}</h2>
+    <h2 className="panel-title">{t('pages.overview.payments.title')}</h2>
     <ul className="row-list">{loans.map(l => {
       const href = holdingHref(paths, { kind: 'loan', name: l.name, member: l.member })
       const type = snapshot.capital?.loans.find(c => c.name === l.name && c.member === l.member)?.type ?? ''

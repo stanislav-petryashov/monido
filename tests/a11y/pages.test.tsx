@@ -112,7 +112,7 @@ describe('Records and Settings screens', () => {
 
   it('Close month: the wizard', async () => {
     stubState(base)
-    expect(await screenOnly(<DataPage screen={MonthCloseView} />, () => screen.findByRole('heading', { level: 2, name: /^Close (May|June|July)$/ }))).toEqual([])
+    expect(await screenOnly(<DataPage screen={MonthCloseView} />, () => screen.findByRole('heading', { level: 2, name: /^Accounts on / }))).toEqual([])
   })
 
   it('Close month: the catch-up grid', async () => {

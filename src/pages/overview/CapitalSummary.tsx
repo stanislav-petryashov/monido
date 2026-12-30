@@ -103,8 +103,8 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
     <CapitalRing snapshot={snapshot} owner={owner} preset={preset} net={net} change={change} />
     <Card className="card--p overview-capital__trend">
       <div className="overview-capital__chart">
-        <div className="overview__head">
-          <h2 className="overview__title">{t(key('trend'))}</h2>
+        <div className="panel-head">
+          <h2 className="panel-title">{t(key('trend'))}</h2>
           {growth && <p className="note">{growth}</p>}
         </div>
         {first ? <FirstMonth month={monthOf(first.date)} openMonths={snapshot.asOf.openMonths} /> : model.selected.some(m => m.point)

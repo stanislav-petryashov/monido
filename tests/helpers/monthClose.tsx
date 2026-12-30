@@ -1,3 +1,4 @@
+import { fireEvent, screen } from '@testing-library/react'
 import { DataPage } from '../../src/pages/admin/DataPage'
 import { MonthCloseView } from '../../src/pages/admin/MonthCloseView'
 import type { MonthCloseState, SpendingRecords, CatchUpState } from '../../src/domain/api'
@@ -17,6 +18,7 @@ export const base: MonthCloseState = {
   hints: { '["Quillmark Bank","Robin"]': 5800, '["Deposit","Robin"]': 500 },
   flowHints: {},
   totals: [],
+  check: null,
   problems: [
     { key: '["Quillmark Bank","Robin"]', name: 'Quillmark Bank', member: 'Robin', problem: { code: 'missing' as const, fields: ['balance' as const] } },
     { key: '["Deposit","Robin"]', name: 'Deposit', member: 'Robin', problem: { code: 'missing' as const, fields: ['balance' as const] } },
@@ -45,8 +47,15 @@ export const renderScreen = () => renderAdmin(<DataPage screen={MonthCloseView} 
 /** “Close <month>” can be pressed: not disabled (a write running) and not blocked (aria-disabled: it keeps the focus, so its reason is read out) */
 export const closable = (button: HTMLElement) => !button.matches(':disabled') && button.getAttribute('aria-disabled') !== 'true'
 
-/** The floating bar's figure as one string: "1 of 2" and its label, run together ("1 of 2accounts filled") */
-export const barFigure = () => document.querySelector('.close-bar .close-bar__fig')?.textContent ?? null
+/** The summary's count: "filled, 1 of 2 accounts" */
+export const barFigure = () => document.querySelector('.close-meter__label')?.textContent ?? null
+
+/** Opens an account's income and expenses and returns the button there that splits them by category */
+export async function breakDownButton(name: string) {
+  const toggle = await screen.findByRole('button', { name: (label: string) => label.endsWith(`Income and expenses: ${name}`) })
+  if (toggle.getAttribute('aria-expanded') !== 'true') fireEvent.click(toggle)
+  return screen.findByRole('button', { name: `By category: ${name}` })
+}
 
 /** The lines of the obstacles card, each as its whole text (an account's name in it is a link) */
 export const obstacleLines = (list: HTMLElement) => [...list.querySelectorAll('li')].map(li => li.textContent)

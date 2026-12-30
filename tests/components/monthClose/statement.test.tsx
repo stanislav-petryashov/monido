@@ -36,7 +36,7 @@ function stub(state: MonthCloseState) {
 }
 
 async function openDialog() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
+  fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
   fireEvent.click((await screen.findAllByRole('button', { name: 'Load a bank statement' }))[0])
   return screen.findByRole('dialog', { name: 'Bank statement: Quillmark Bank' })
 }

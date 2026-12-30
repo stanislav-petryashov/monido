@@ -1,5 +1,5 @@
 .household-review { display: flex; flex-direction: column; }
-.household-review .overview__title::first-letter { text-transform: uppercase; }
+.household-review .panel-title::first-letter { text-transform: uppercase; }
 .household-review__sum { margin: 0 0 var(--sp-1); }
 .household-review__total { margin-inline-end: var(--sp-1); color: var(--text-1); font-size: var(--fs-xl); font-weight: 400; overflow-wrap: anywhere; }
 /* beside a taller column the rows share its height */

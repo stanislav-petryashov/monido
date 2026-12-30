@@ -88,7 +88,7 @@ export function NumberInput({ id, label, value, onChange, decimals, signed = fal
       {input}
       {(suffix || signButton) && (
         <span className="input-unit__end">
-          {signButton && <SignButton value={value} onToggle={setValue} />}
+          {signButton && <SignButton label={label} value={value} onToggle={setValue} />}
           {suffix && <span className="input-unit__suffix" aria-hidden="true">{suffix}</span>}
         </span>
       )}

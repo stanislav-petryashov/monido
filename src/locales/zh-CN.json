@@ -515,7 +515,9 @@
       "note": "根据每笔贷款的还款计划填写。如果银行扣款金额不同，请修改金额；未还款则填零。",
       "amount": "金额",
       "scheduled": "按计划：{{amount}}",
-      "expenseHint": "支出：不要包含贷款还款，贷款还款在下方单独录入。"
+      "expenseHint": "支出：不要包含贷款还款，贷款还款在下方单独录入。",
+      "total": "合计",
+      "totalShare": "合计，占收入的{{share}}"
     },
     "field": {
       "balance": "余额",

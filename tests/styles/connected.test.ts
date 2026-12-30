@@ -33,7 +33,6 @@ const SURFACE_ALLOWED: Record<string, string> = {
   '.sidebar__tiles .sidebar__floor': 'the panel of a menu tile\'s pages',
   '.radio-menu__text': 'the button that opens a RadioMenu',
   '.input-compound': 'the frame of an amount with its currency',
-  '.input-btn': 'the calendar button inside a date field',
   '.tag': 'a removable value of a list field',
   '.acc-tag': 'a fact about a record beside its name: neutral, not a status Chip',
   '.month-ledger__entry': 'a month of the year strip, coloured by its status',

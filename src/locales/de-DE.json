@@ -523,7 +523,9 @@
       "note": "Aus dem Tilgungsplan jedes Kredits ausgefüllt. Ändern Sie einen Betrag, wenn die Bank etwas anderes abgebucht hat; null, wenn nichts gezahlt wurde.",
       "amount": "Betrag",
       "scheduled": "Laut Tilgungsplan: {{amount}}",
-      "expenseHint": "Ausgaben: ohne Kreditraten, diese werden im Block unten eingegeben."
+      "expenseHint": "Ausgaben: ohne Kreditraten, diese werden im Block unten eingegeben.",
+      "total": "Gesamt",
+      "totalShare": "Gesamt, {{share}} der Einnahmen"
     },
     "field": {
       "balance": "Saldo",

@@ -531,7 +531,9 @@
       "note": "Se rellena a partir del cuadro de amortización de cada préstamo. Cambia un importe si el banco cobró otra cosa; cero si no se pagó nada.",
       "amount": "Importe",
       "scheduled": "Según el cuadro: {{amount}}",
-      "expenseHint": "Gastos: no incluyas las cuotas de préstamos, se introducen en el bloque de abajo."
+      "expenseHint": "Gastos: no incluyas las cuotas de préstamos, se introducen en el bloque de abajo.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} de los ingresos"
     },
     "field": {
       "balance": "saldo",

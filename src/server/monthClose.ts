@@ -2,17 +2,19 @@
 // as one batch — balances, flows, journal and the closed mark land together or not at all.
 import type { Database, PreparedStatement } from './db'
 import { allRows, str, loadAssets, loadCashflow, loadClosedMonths, loadClosures, loadEarlyPayments, loadLoanPayments, loadLoans, readTrackFlows } from './data'
+import { readFamilyCurrency } from './familyCurrency'
+import { ensureRates } from './fx'
 import { InputError, type Actor } from './http'
 import { commitMutation } from './mutations'
 import { advanceDraftRevision, draftRevision, requireDraftRevision, revisionRecords } from './draftRevision'
 import { insertStatement, logStatement, nextRowid, tableColumns, type Column } from './rows'
 import type { AccountIdentity, DraftRevisionRequest, MonthCloseState } from '../domain/api'
 import { accountKey, type AccountKey } from '../domain/accounts'
-import { MONTH_RE, monthOf, shiftMonth } from '../domain/dates'
+import { isoDate, MONTH_RE, monthEnd, monthOf, shiftMonth } from '../domain/dates'
 import {
-  accountsFor, closingWrites, draftFromRows, draftTotals, flowHintsFor, hintsFor, incompleteMonths, loanPaymentsFor, openMonths, parseDraft, prevFinishedMonth,
+  accountsFor, closingWrites, draftFromRows, draftTotals, flowHintsFor, hintsFor, incompleteMonths, loanPaymentsFor, monthCheck, openMonths, parseDraft, prevFinishedMonth,
   problemsIn, suggestedAccounts,
-  type AccountClosure, type ClosedMonth, type MonthDraft,
+  type AccountClosure, type ClosedMonth, type DraftLoanPayment, type DraftRow, type MonthDraft,
 } from '../domain/monthClose'
 import type { LoanEarlyPayment, LoanRow } from '../domain/loans'
 import type { AccountTransferInput, AssetInput, CashflowInput, LoanPaymentInput } from '../domain/types'
@@ -138,6 +140,7 @@ async function stateFrom(db: Database, data: Loaded, now: Date, pendingDraft?: M
   return {
     queue, catchUp: queue.length >= 2 && await catchUpOffered(db, data, now, pendingDraft && month ? { [month]: pendingDraft } : {}), month, rows, loanPayments, hints, flowHints,
     totals: draftTotals(rows, hints, data.flows, loanPayments),
+    check: month && prev && data.flows ? await checkOf(db, data, month, now, rows, hints, loanPayments) : null,
     problems: month ? problemsIn(rows, data.flows, loanPayments) : [],
     draftRevision: month ? await draftRevision(db, month, {
       rows, loanPayments, typedLoans: draft?.loans ?? [], hints,
@@ -161,6 +164,17 @@ async function stateFrom(db: Database, data: Loaded, now: Date, pendingDraft?: M
     flows: data.flows,
     history: historyState(data, now),
   }
+}
+
+async function checkOf(db: Database, data: Loaded, month: string, now: Date, rows: DraftRow[], hints: MonthCloseState['hints'], loanPayments: DraftLoanPayment[]) {
+  const currencyOf = new Map(data.loans.map(l => [l.name, l.currency]))
+  const early = data.earlyPayments.filter(e => monthOf(e.payment_date) === month && currencyOf.has(e.loan_name))
+    .map(e => ({ amount: Number(e.amount), currency: currencyOf.get(e.loan_name)! }))
+  const base = await readFamilyCurrency(db, data.currencies)
+  const used = [...new Set([base, ...[...rows, ...loanPayments, ...early].map(x => x.currency)])]
+  // null: nothing is downloaded while a month is being typed, the snapshot has fetched what there is
+  const rates = used.length > 1 ? (await ensureRates(db, [monthEnd(month)], used, isoDate(now), null)).lookup(monthEnd(month)) : {}
+  return monthCheck(rows, hints, loanPayments, early, rates, base)
 }
 
 function historyState(data: Loaded, now: Date): MonthCloseState['history'] {

@@ -523,7 +523,9 @@
       "note": "Filled in from each loan’s schedule. Change an amount if the bank charged something else; zero if nothing was paid.",
       "amount": "Amount",
       "scheduled": "By schedule: {{amount}}",
-      "expenseHint": "Expenses: leave out loan payments, they are entered in the block below."
+      "expenseHint": "Expenses: leave out loan payments, they are entered in the block below.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} of income"
     },
     "field": {
       "balance": "balance",

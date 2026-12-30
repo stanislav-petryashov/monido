@@ -10,12 +10,12 @@ test('marks an untouched account unchanged, fills its balance and lets the user 
   await expect(copy).toBeVisible()
   const account = (await copy.getAttribute('aria-label'))!.slice('No changes: '.length)
   const balance = page.getByRole('textbox', { name: `Balance: ${account}`, exact: true })
-  const progress = page.locator('.close-bar__value')
-  const before = (await progress.innerText()).match(/^(\d+) of (\d+)$/)!
+  const progress = page.locator('.close-meter__label')
+  const before = (await progress.innerText()).match(/^filled, (\d+) of (\d+) accounts?$/)!
   await expect(balance).toHaveValue('')
   await copy.click()
   await expect(balance).toHaveValue(/\d/)
-  await expect(progress).toHaveText(`${Number(before[1]) + 1} of ${before[2]}`)
+  await expect(progress).toContainText(`filled, ${Number(before[1]) + 1} of ${before[2]} `)
 
   await page.getByRole('button', { name: `Undo: ${account}`, exact: true }).click()
   await expect(balance).toHaveValue('')

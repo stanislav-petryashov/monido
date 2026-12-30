@@ -35,7 +35,7 @@ export function StabilityCard() {
   if (!health || QUESTIONS.every(q => !known(health, q.metrics).length)) {
     return (
       <Card className="card--p">
-        <h2 className="overview__title">{title}</h2>
+        <h2 className="panel-title">{title}</h2>
         <p className="empty">{t('modules.health.noData')}</p>
       </Card>
     )
@@ -49,7 +49,7 @@ export function StabilityCard() {
   }
   return (
     <Card className="card--p">
-      <div className="overview__head"><h2 className="overview__title">{title}</h2><Link to="/health" className="link-quiet note">{t('modules.health.all')}</Link></div>
+      <div className="panel-head"><h2 className="panel-title">{title}</h2><Link to="/health" className="link-quiet note">{t('modules.health.all')}</Link></div>
       <div className="row-list">
         {QUESTIONS.map(({ key, metrics, icon }) => {
           const found = known(health, metrics)

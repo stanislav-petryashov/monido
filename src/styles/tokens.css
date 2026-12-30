@@ -45,8 +45,6 @@
   --primary-hover:    #234F66;
 
   /* Chart categories: not "good/bad", just different series */
-  --flow-income-mark: #187569;  /* Income marker in account entry. */
-  --flow-expense-mark: #714C84; /* Expense marker in account entry. */
   --chart-1: #2B5F7A;
   --chart-2: #2F8F86;
   --chart-3: #B27F24;
@@ -167,8 +165,6 @@
   --tooltip-bg:   #EEF3F6;
   --tooltip-text: #16262F;
 
-  --flow-income-mark: #75C8BA;
-  --flow-expense-mark: #CAA4D9;
   --chart-1: #7FBAD3;
   --chart-2: #5CC2B7;
   --chart-3: #E3B964;
@@ -282,6 +278,20 @@ h2 { text-wrap: balance; }
   border-radius: var(--r-card);
 }
 .card--p   { padding: var(--card-pad); }
+
+/* a panel's title, larger than a card's */
+.panel-title {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.28;
+}
+/* a card's head: the title, and at the right a note, a switch or a link */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-05) var(--sp-2); margin-bottom: var(--sp-15); }
+.panel-head > .note { margin: 0; }
+.panel-head:has(> .pills) { align-items: center; }
 
 /* ── Primitives ───────────────────────────────────────────────────────── */
 .section-label {

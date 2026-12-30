@@ -164,7 +164,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'missing', render: () => <OwnerField value="" members={['Alex', 'Robin']} submitted onChange={noop} /> },
   ] },
   { name: 'SignButton', use: 'The ± button of a signed amount on a touchscreen; NumberInput draws it itself, never by hand.', kind: 'component', from: admin('SignButton.tsx'), owner: A, variants: [
-    { label: 'default', render: () => <SignButton value="120" onToggle={noop} /> },
+    { label: 'default', render: () => <SignButton label="Balance" value="120" onToggle={noop} /> },
   ] },
   { name: 'TagList', use: 'A reference list as removable tags with an add field (currencies, members).', kind: 'component', from: admin('TagList.tsx'), owner: A, variants: [
     { label: 'with add field', render: () => <Stateful initial="">{(v, set) => <TagList label="Members" tags={[{ key: 1, text: 'Alex' }, { key: 2, text: 'Sam', fixed: true }]} onRemove={noop} value={v} onChange={set} onAdd={noop} placeholder="Name" />}</Stateful> },

@@ -12,17 +12,18 @@ describe('Month-close wizard', () => {
     stubState({ ...base, rows })
     renderScreen()
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
-    expect(obstacleLines(list)).toContain('“Quillmark Bank”: negative value: expenses')
-    expect(within(list).queryByText(/“Deposit”/)).toBeNull()
-    expect(barFigure()).toBe('1 of 2accounts filled')
+    expect(obstacleLines(list)).toEqual(['Quillmark Bank: negative value: expenses'])
+    // a row with a wrong value is not done, and stays among the accounts left
+    expect(barFigure()).toBe('filled, 0 of 2 accounts')
+    expect(document.querySelectorAll('.close-table__state--filled')).toHaveLength(0)
     // an untouched row has no mark of its own: the progress card counts it
     const deposit = screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!
     expect(within(deposit).queryByText('not filled')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('the obstacles are a warning card, the account’s name a link that puts the cursor in its fields', async () => {
+  it('the obstacles are a warning card, the account’s name a link to what it needs: with the balance in, its income and expenses', async () => {
     stubState({ ...base, rows: [{ ...base.rows[0], balance: 1, active: 0, passive: 0, expense: -5 }, base.rows[1]] })
     renderScreen()
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
@@ -30,10 +31,10 @@ describe('Month-close wizard', () => {
     expect(card).toHaveClass('alert', 'alert--warning')
     expect(within(card).getByRole('heading', { name: 'What prevents closing the month' })).toBeInTheDocument()
     const field = screen.getByLabelText('Balance: Quillmark Bank')
-    const [link] = within(list).getAllByRole('link', { name: '“Quillmark Bank”' })
+    const [link] = within(list).getAllByRole('link', { name: 'Quillmark Bank' })
     expect(link).toHaveAttribute('href', `#${field.id}`)
     fireEvent.click(link)
-    expect(field).toHaveFocus()
+    expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
   })
 
   it('accounts not started yet are counted by the bar, not listed as an obstacle', async () => {
@@ -41,7 +42,7 @@ describe('Month-close wizard', () => {
     stubState({ ...base, rows: names.map(account), problems: names.map(n => ({ key: JSON.stringify([n, 'Robin']), name: n, member: 'Robin', problem: { code: 'missing' as const, fields: ['balance' as const] } })) })
     renderScreen()
     await screen.findByLabelText('Balance: A')
-    expect(barFigure()).toBe('0 of 6accounts filled')
+    expect(barFigure()).toBe('filled, 0 of 6 accounts')
     expect(screen.queryByRole('list', { name: 'What prevents closing the month' })).toBeNull()
     expect(screen.queryAllByText('not filled')).toHaveLength(0)
   })
@@ -56,14 +57,14 @@ describe('Month-close wizard', () => {
     renderScreen()
     const field = (label: string) => screen.getByLabelText(label).closest<HTMLElement>('.close-ops__field, td')!
     await screen.findByLabelText('Balance: Quillmark Bank')
-    fireEvent.click(screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('close-table__unfilled')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAccessibleDescription('RUB not filled')
     for (const label of ['Active income: Quillmark Bank', 'Passive income: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
     // the name cell no longer lists what is missing
     expect(within(screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('td')!).queryByText(/not filled/i)).toBeNull()
     expect(within(screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!).queryByText('not filled')).toBeNull()
-    expect(barFigure()).toBe('0 of 2accounts filled')
+    expect(barFigure()).toBe('filled, 0 of 2 accounts')
   })
 
   it('the disabled close names invalid values, not missing ones, when everything is filled in', async () => {
@@ -75,7 +76,7 @@ describe('Month-close wizard', () => {
     // the reason, then the obstacles card it points at
     expect(button).toHaveAccessibleDescription(/^Fix the invalid values to close June 2031/)
     expect(button.getAttribute('aria-describedby')?.split(' ')).toContain(document.querySelector('.close-problems')?.id)
-    expect(barFigure()).toBe('2 of 2accounts filled')
+    expect(barFigure()).toBe('filled, 0 of 2 accounts')
   })
 
   it('the disabled close says why', async () => {
@@ -88,13 +89,19 @@ describe('Month-close wizard', () => {
     expect(screen.queryByRole('list', { name: 'What prevents closing the month' })).toBeNull()
   })
 
-  it('a started row says what it lacks, an untouched one is only named as not started', async () => {
-    stubState({ ...base, rows: [{ ...base.rows[0], passive: 0 }, base.rows[1]] })
+  it('a row with only its balance says that income and expenses are missing, without a warning card; the summary leads there', async () => {
+    stubState({ ...base, rows: [{ ...base.rows[0], balance: 1 }, base.rows[1]] })
     renderScreen()
-    const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
-    expect(obstacleLines(list)).toEqual(['“Quillmark Bank”: not filled in: balance', 'Not started: Deposit'])
-    expect(within(list).getByRole('link', { name: '“Quillmark Bank”' })).toHaveAttribute('href', `#${screen.getByLabelText('Balance: Quillmark Bank').id}`)
-    expect(within(list).getByRole('link', { name: 'Deposit' })).toHaveAttribute('href', `#${screen.getByLabelText('Balance: Deposit').id}`)
+    await screen.findByLabelText('Balance: Quillmark Bank')
+    const toggle = screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' })
+    expect(toggle.nextElementSibling).toHaveTextContent('not filled')
+    expect(screen.queryByRole('list', { name: 'What prevents closing the month' })).toBeNull()
+    const jump = within(screen.getByRole('complementary')).getByRole('button', { name: 'Quillmark Bank' })
+    for (let press = 0; press < 2; press++) {
+      fireEvent.click(jump)
+      expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
+      screen.getByLabelText('Balance: Deposit').focus()
+    }
   })
 
   it('the previous balance sits in the meta line under the account name', async () => {
@@ -123,23 +130,21 @@ describe('Month-close wizard in Russian', () => {
       expect(closable(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))).toBe(false)
       expect(screen.getByText(ru('data.close.later', { months: fmtMonth('2031-07') }))).toBeInTheDocument()
       expect(screen.getByLabelText(`${ru('data.field.balance')}: Quillmark Bank`)).toHaveValue('')
-      expect(barFigure()).toBe(ru('data.close.filledFigure', { count: '2', filled: '0' }) + ru('data.close.filledLabel', { count: 2 }))
+      expect(barFigure()).toBe(ru('data.close.filledShare', { count: 2, filled: '0' }))
       expect(screen.getByText(ru('data.close.hintEntry'))).toBeInTheDocument()
     })
   })
 
-  it('names what blocks closing with the Russian quotes and field words', async () => {
+  it('names what blocks closing with the Russian field words', async () => {
     await withLanguage('ru-RU', async () => {
       const field = ru('monthClose.field.expense')
       stubState({ ...base, rows: [{ ...base.rows[0], balance: 1, active: 0, passive: 0, expense: -5 }, base.rows[1]] })
       renderScreen()
       const list = await screen.findByRole('list', { name: ru('data.close.obstacles') })
-      const quoted = ru('data.close.quoted', { name: 'Quillmark Bank' })
-      expect(quoted).not.toBe('“Quillmark Bank”')
-      expect(obstacleLines(list)).toContain(`${quoted}: ${ru('monthClose.problem.negative', { fields: field })}`)
+      expect(obstacleLines(list)).toContain(`Quillmark Bank: ${ru('monthClose.problem.negative', { fields: field })}`)
       // no field is marked as not filled (Quillmark Bank is filled, the untouched Deposit is counted in the progress card only)
       expect(screen.queryByText(ru('data.close.fieldMissing'))).toBeNull()
-      expect(barFigure()).toBe(ru('data.close.filledFigure', { count: '2', filled: '1' }) + ru('data.close.filledLabel', { count: 2 }))
+      expect(barFigure()).toBe(ru('data.close.filledShare', { count: 2, filled: '0' }))
     })
   })
 
@@ -152,7 +157,7 @@ describe('Month-close wizard in Russian', () => {
       stubState({ ...base, rows: [{ ...base.rows[0], active: 0 }, base.rows[1]], problems })
       renderScreen()
       await screen.findByLabelText(`${ru('data.field.balance')}: Quillmark Bank`)
-      fireEvent.click(screen.getByRole('button', { name: ru('data.close.operations') + ': Quillmark Bank' }))
+      fireEvent.click(screen.getByRole('button', { name: (label: string) => label.endsWith(ru('data.close.operations') + ': Quillmark Bank') }))
       expect(screen.getAllByText(ru('data.close.fieldMissing'))).toHaveLength(1)
     })
   })
@@ -176,7 +181,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     const { typeText } = await import('../../helpers/adminScreens')
     stubState({ ...base, rows: [{ ...account('Quillmark Bank'), balance: 1 }, { ...account('Deposit'), balance: 1, active: 0, passive: 0, expense: 0 }] }, (_url, init) => ({ ...base, rows: JSON.parse(String(init.body)).rows }))
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Enter: Income and expenses: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     expect(marks()).not.toEqual([])
     expect(screen.queryByRole('button', { name: 'No income or expenses this month' })).toBeNull()
@@ -198,12 +203,12 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
       return current
     })
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
+    fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
     await screen.findByRole('button', { name: 'Close May 2031' })
-    fireEvent.click(screen.getByRole('button', { name: 'Income and expenses: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveValue('20'))
     expect(marks()).toEqual([])
   })

@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { typeText } from '../../helpers/adminScreens'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { MonthCloseView } from '../../../src/pages/admin/MonthCloseView'
-import { fmtMonth } from '../../../src/lib/formatters'
+import { fmtCurrency, fmtMonth } from '../../../src/lib/formatters'
 import { useMonthClose } from '../../../src/pages/admin/useMonthClose'
 import { deferred, jsonResponse } from '../../helpers/http'
 import { ru, withLanguage } from '../../helpers/i18n'
@@ -11,7 +11,7 @@ import { renderAdmin, snapshotClient, stubPrivacyOn, testClient } from '../../he
 import { makeSnapshot } from '../../helpers/snapshot'
 import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
 import type { FinanceSnapshot } from '../../../src/domain/types'
-import { base, renderScreen, stubState, closable } from '../../helpers/monthClose'
+import { account, base, renderScreen, stubState, closable } from '../../helpers/monthClose'
 
 afterEach(() => { act(() => { resetAuth() }) })
 
@@ -50,9 +50,8 @@ describe('Month-close wizard', () => {
   it('puts “Reopen” beside the month’s title, above the accounts, and names the waiting months', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
-    const title = await screen.findByRole('heading', { level: 2, name: 'Close June' })
-    const undo = screen.getByRole('button', { name: 'Reopen May' })
-    expect(title.parentElement).toContainElement(undo)
+    const undo = await screen.findByRole('button', { name: 'Reopen May' })
+    expect(undo.parentElement).toHaveClass('page-action-slot')
     expect(undo.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
   })
@@ -245,18 +244,20 @@ describe('Month-close action bar', () => {
     expect(await screen.findByRole('button', { name: 'Close ' + fmtMonth('2031-06') })).toHaveClass('btn--primary')
   })
 
-  it('one floating bar holds the figure, the totals, the save state, and a blocked but focusable Close', async () => {
-    stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }, { currency: 'USD', income: 0, expense: 0, balanceChange: 10 }] })
+  it('beside the accounts stand the share, the accounts left, the change, the save state, and a blocked but focusable Close', async () => {
+    stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }, { currency: 'USD', income: 0, expense: 0, balanceChange: -10 }] })
     renderScreen()
     const close = await screen.findByRole('button', { name: 'Close June 2031' })
-    const bar = screen.getByRole('region', { name: 'Month totals' })
-    expect(bar).toHaveClass('close-bar')
-    expect(bar).toContainElement(close)
-    expect(bar.querySelector('.close-bar__fig')).toHaveTextContent('0 of 2accounts filled')
-    expect(bar.querySelectorAll('.close-bar__total')).toHaveLength(2)
-    expect(within(bar).getByText('Changes save on their own')).toHaveClass('close-bar__status')
+    const side = screen.getByRole('complementary', { name: 'Month totals' })
+    expect(side).toContainElement(close)
+    expect(side.querySelector('.close-meter')).toHaveTextContent('0%filled, 0 of 2 accounts')
+    expect([...side.querySelectorAll('dt')].map(x => x.textContent)).toEqual(['Added since May', 'Down since May'])
+    expect([...side.querySelectorAll('dd')].map(x => x.textContent)).toEqual(['+' + fmtCurrency(300, 'RUB'), fmtCurrency(-10, 'USD')])
+    expect(within(side).getByText('Changes save on their own')).toHaveClass('close-status')
     expect(close).toHaveClass('btn--primary')
-    expect(within(bar).getAllByRole('button')).toEqual([close])
+    // an account left puts the cursor in its field
+    fireEvent.click(within(side).getByRole('button', { name: 'Deposit' }))
+    expect(screen.getByLabelText('Balance: Deposit')).toHaveFocus()
     // blocked: focusable, aria-disabled, its reason read out; a press does nothing
     expect(close).not.toBeDisabled()
     expect(close).toHaveAttribute('aria-disabled', 'true')
@@ -264,8 +265,27 @@ describe('Month-close action bar', () => {
     expect(closable(close)).toBe(false)
     fireEvent.click(close)
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(document.querySelector('.close-foot')).toBeNull()
-    expect(screen.getByRole('table').compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.querySelector('.close-bar')).toBeNull()
+  })
+
+  it('names six accounts left and counts the rest', async () => {
+    stubState({ ...base, rows: Array.from({ length: 9 }, (_, i) => account(`Account ${i + 1}`)), problems: [] })
+    renderScreen()
+    const side = await screen.findByRole('complementary', { name: 'Month totals' })
+    expect(within(side).getAllByRole('listitem').map(x => x.textContent)).toEqual([...Array.from({ length: 6 }, (_, i) => `Account ${i + 1}`), 'and 3 more'])
+  })
+
+  it('on a narrow screen the share stands above the accounts and a bar at the foot holds the rest', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 1359px)', addEventListener: () => {}, removeEventListener: () => {} }))
+    stubState(base)
+    renderScreen()
+    const bar = await screen.findByRole('region', { name: 'Month totals' })
+    expect(bar).toHaveClass('close-bar')
+    expect(bar.querySelector('.close-bar__fig')).toHaveTextContent('0 of 2accounts filled')
+    expect(bar).toHaveTextContent('Left to fill in: Quillmark Bank, Deposit')
+    expect(within(bar).getByRole('button', { name: 'Close June 2031' })).toHaveClass('btn--primary')
+    expect(document.querySelector('.close-side')).toBeNull()
+    expect(document.querySelector('.close-meter')!.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('draws no bar with no rows and no totals', async () => {
@@ -276,7 +296,7 @@ describe('Month-close action bar', () => {
   })
 
   it('offers “Retry” only after a failed save; on a phone it is a text button', async () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 640px)', addEventListener: () => {}, removeEventListener: () => {} }))
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 640px)' || query === '(max-width: 1359px)', addEventListener: () => {}, removeEventListener: () => {} }))
     stubState(base, () => { throw new Error('offline') })
     renderScreen()
     const input = await screen.findByLabelText('Balance: Quillmark Bank')
@@ -285,28 +305,50 @@ describe('Month-close action bar', () => {
     fireEvent.blur(input)
     expect(await screen.findByRole('button', { name: 'Retry' })).toHaveClass('btn--quiet')
     // the failed save is drawn on the phone; why the close is off is only read out
-    expect(screen.getByRole('alert').closest('.close-bar__status')).not.toHaveClass('close-bar__hint')
+    expect(screen.getByRole('alert').closest('.close-status')).not.toHaveClass('close-status--quiet')
     const close = screen.getByRole('button', { name: 'Close June' })
     expect(close).toHaveAccessibleDescription(/^Fill in every account/)
-    expect(document.querySelector('.close-bar__why')).toHaveClass('close-bar__hint')
   })
 
-  it('formats the month totals as money under a label', async () => {
-    stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }] })
-    renderScreen()
-    const totals = await screen.findByRole('region', { name: 'Month totals' })
-    expect(totals).toHaveTextContent('RUB')
-    expect(totals).toHaveTextContent(/income 1,200\s*expenses 51\s*balance change \+300/)
-    expect(totals).not.toHaveTextContent('·')
-  })
-
-  it('masks the month totals in privacy mode', async () => {
+  it('masks the month’s change in privacy mode', async () => {
     stubPrivacyOn()
     stubState({ ...base, totals: [{ currency: 'RUB', income: 1200, expense: 50.5, balanceChange: 300 }] })
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
-    const totals = await screen.findByRole('region', { name: 'Month totals' })
-    expect(totals).toHaveTextContent(/income •••\s*expenses •••\s*balance change •••/)
-    expect(totals).not.toHaveTextContent('1,200')
+    const side = await screen.findByRole('complementary', { name: 'Month totals' })
+    expect(side.querySelector('dd')).toHaveTextContent(/^•••$/)
+  })
+
+  const check = { currency: 'RUB', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, expected: 350, actual: 300, gap: 50, material: true, depositsUnknown: false }
+  const sum = async () => (await screen.findByRole('heading', { name: 'Does June add up?' })).closest('section')!
+  it('says by how much the month does not add up, and what may be missing', async () => {
+    stubState({ ...base, check })
+    renderScreen()
+    const card = await sum()
+    expect(card).toHaveTextContent('Loan payments')
+    expect(card).not.toHaveTextContent('Early loan payments')
+    expect(within(card).getByText('Does not add up by').parentElement).toHaveClass('close-check-sum__gap--wrong')
+    expect(within(card).getByText(/^An expense may be missing/)).toBeInTheDocument()
+    // said by the close button too only once no account is left
+    expect(screen.queryByRole('button', { name: /^Does not add up by/ })).toBeNull()
+  })
+
+  it('a full month that does not add up says so beside the close button', async () => {
+    stubState({ ...base, check, problems: [], rows: base.rows.map(r => ({ ...r, balance: 1, active: 0, passive: 0, expense: 0 })) })
+    renderScreen()
+    expect(await screen.findByRole('button', { name: `Does not add up by ${fmtCurrency(50, 'RUB')}` })).toBeInTheDocument()
+    expect(closable(screen.getByRole('button', { name: 'Close June 2031' }))).toBe(true)
+  })
+
+  it.each([
+    [{ ...check, accounts: 1 }, 'Difference so far'],
+    [{ ...check, gap: 0, material: false }, 'It adds up'],
+    [{ ...check, gap: 2, material: false }, 'Does not add up by'],
+  ])('does not warn about an unfinished month or a small difference', async (value, label) => {
+    stubState({ ...base, check: value })
+    renderScreen()
+    const card = await sum()
+    expect(within(card).getByText(label).parentElement).not.toHaveClass('close-check-sum__gap--wrong')
+    expect(within(card).queryByText(/may be missing/)).toBeNull()
   })
 
   it.each(['12', '12.'])('warns before discarding numeric input %s when reopening before autosave', async value => {

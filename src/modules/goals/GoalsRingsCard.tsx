@@ -23,7 +23,7 @@ export function GoalsRingsCard() {
   const roomy = goals.items.length < MAX_GOALS
   return (
     <Card className="card--p rings-card">
-      <h2 className="overview__title">{t('pages.overview.family.goals')}</h2>
+      <h2 className="panel-title">{t('pages.overview.family.goals')}</h2>
       <ul className="rings">
         {goals.items.slice(0, MAX_GOALS).map(g => (
           <li key={g.id} className="rings__item">

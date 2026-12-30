@@ -10,18 +10,6 @@
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
-.overview__title {
-  margin: 0;
-  color: var(--text-1);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  letter-spacing: -.025em;
-  line-height: 1.28;
-}
-/* a card's head: the title, and at the right a note, a switch or a link */
-.overview__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-05) var(--sp-2); margin-bottom: var(--sp-15); }
-.overview__head > .note { margin: 0; }
-.overview__head:has(> .pills) { align-items: center; }
 /* the month's review beside the column of short lists; alone, the lists stand side by side */
 .overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
 .overview-pair__side { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-2); min-width: 0; }

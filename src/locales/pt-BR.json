@@ -531,7 +531,9 @@
       "note": "Preenchido pelo cronograma de cada empréstimo. Altere um valor se o banco cobrou outro; zero se nada foi pago.",
       "amount": "Valor",
       "scheduled": "Pelo cronograma: {{amount}}",
-      "expenseHint": "Despesas: não inclua as parcelas de empréstimos, elas são informadas no bloco abaixo."
+      "expenseHint": "Despesas: não inclua as parcelas de empréstimos, elas são informadas no bloco abaixo.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} das receitas"
     },
     "field": {
       "balance": "saldo",
