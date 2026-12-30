@@ -14,8 +14,8 @@ const NAMED_IN_BAR = 2
 export function CloseMeter({ filled, total }: { filled: number; total: number }) {
   const { t } = useTranslation()
   const label = t('data.close.filledShare', { filled: fmtNum(filled, 0), count: total })
-  // rounded down: 100% only once every account is in
-  const pct = Math.floor(filled / total * 100)
+  // rounded down, but not to zero: 100% only once every account is in
+  const pct = Math.max(filled > 0 ? 1 : 0, Math.floor(filled / total * 100))
   return (
     <div className="close-meter">
       <span className="close-meter__value">{fmtPct(pct, { digits: 0 })}</span>

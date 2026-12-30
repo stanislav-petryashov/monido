@@ -463,7 +463,7 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-table--owners tbody > .close-table__row:not(:first-child) { border-top: 1px solid var(--rule); }
 .close-owner .close-table--owners tbody > tr > td { min-width: 0; width: auto; max-width: none; height: auto; padding: var(--sp-15) 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
 .close-owner .close-table--owners .close-table__deposit > td { padding-top: 0; }
-.close-table--owners :is(.close-table__row, .close-table__deposit) > td:first-child { position: relative; padding-inline-start: calc(28px + var(--sp-15)); }
+.close-table--owners :is(.close-table__row, .close-table__deposit) > td:first-child { position: relative; padding-inline-start: calc(var(--sp-3) + var(--sp-05) + var(--sp-15)); }
 .close-table__state {
   position: absolute; inset-inline-start: 0; top: calc(50% - 14px); display: inline-grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px;
   border: 2px solid var(--text-3); border-radius: var(--r-pill);
@@ -482,7 +482,7 @@ html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
 .close-ops__summary > span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--sp-1); }
 .close-ops__summary b { color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { grid-column: 1 / -1; }
-.close-owner .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { padding: 0 0 var(--sp-2); padding-inline-start: calc(28px + var(--sp-15)); }
+.close-owner .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { padding: 0 0 var(--sp-2); padding-inline-start: calc(var(--sp-3) + var(--sp-05) + var(--sp-15)); }
 .close-ops__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--sp-2); }
 .close-ops__field { min-width: 0; }
 .close-ops__tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-1); }
@@ -504,6 +504,7 @@ html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
   .close-table__row .td-actions .btn { min-width: 44px; min-height: 44px; }
   .close-bar__left .link-button { padding-block: var(--sp-1); }
 }
+@media (pointer: coarse) { .close-table--owners :is(.admin-input, .close-ops__toggle) { min-height: 44px; } }
 /* a phone: the currency and the ± button leave half a row no room for a seven-digit balance */
 @container close-form (max-width: 480px) {
   .close-table--owners .close-table__row > .close-table__balance, .close-table--owners .close-table__deposit > td { grid-column: 1 / -1; }

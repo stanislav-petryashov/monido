@@ -420,7 +420,7 @@ export function MonthCloseView() {
     const toggleFlows = () => setFlowPanel(showFlows ? null : scope)
     const foldFlows = () => {
       setFlowPanel(null)
-      document.getElementById(flowId)?.previousElementSibling?.querySelector<HTMLButtonElement>('.close-ops__toggle')?.focus()
+      document.querySelector<HTMLButtonElement>(`[aria-controls="${CSS.escape(flowId)}"]`)?.focus()
     }
     return (
       <Fragment key={JSON.stringify([month, key])}>
