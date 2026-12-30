@@ -129,7 +129,7 @@ export const METRICS: Catalog = {
         money('target', f.targetBase),
         // the plan's month with the 8% return; unknown savings — no data, never reached — unreachable
         f.reached ? fact('text')('forecastMonth', 'metrics.factValue.reached')
-          : f.series !== null && f.forecastMonth === null
+          : f.atDeadlineBase !== null && f.forecastMonth === null
           ? fact('text')('forecastMonth', 'metrics.factValue.unreachable')
           : fact('month')('forecastMonth', f.forecastMonth),
         pct('actualGrowth', f.actualCagr === null ? null : f.actualCagr * 100),

@@ -822,7 +822,7 @@
     "goals": {
       "seeNetWorth": "查看历史",
       "forecasts": "预测",
-      "forecastsHint": "每年{{actual}}，需要{{required}}",
+      "forecastsHint": "净资产每年增长{{actual}}",
       "coast": {
         "title": "会自行增长的资本",
         "reached": "已达成",

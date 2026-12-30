@@ -62,13 +62,13 @@ describe('Goals v2', () => {
     expect(screen.queryByText('Forecasts')).toBeNull()
   })
 
-  it('a goal past its deadline: all that is left, never $0 a month, and the month the plan reaches it', () => {
+  it('a goal past its deadline: said so, never $0 a month, and the month the plan reaches it', () => {
     window.history.replaceState(null, '', '/goals?goal=late')
     const late = { id: 'late', name: 'Late', target: 5000, current: 1000, target_date: '2026-06-30', emoji: null, currency: 'USD' }
     const { container } = renderPage(<Goals />, goalsSnapshot({ goals: [late, ...DEMO_GOALS] }))
-    const need = [...container.querySelectorAll('.kpis--facts .kpi')].find(k => k.textContent?.startsWith('Needed a month'))!
-    expect(need).toHaveTextContent('Needed a month$4,000deadline passed: all that is left')
-    expect(container.querySelector('.gl-verdict')).toHaveTextContent('The deadline (June 2026) has passed; on the plan the goal is reached in January 2027.')
+    const facts = [...container.querySelectorAll('.gl-facts li')].map(k => k.textContent)
+    expect(facts[0]).toBe('Deadlinedeadline passedJune 2026')
+    expect(facts[1]).toBe('Forecast7 mo after the deadlineJanuary 2027')
     expect(pageText(container)).not.toContain('$0 a month')
   })
 
@@ -141,15 +141,6 @@ describe('Goals v2', () => {
     const { container } = renderPage(<Goals />, fireSnapshot())
     expect(pageText(container)).toContain('May 2028')
     expect(container.querySelector('.chip, [data-color]')).toBeNull()
-  })
-
-  it('says in words whether savings cover the goals, as a warning only when they fall short', () => {
-    const { container, unmount } = renderPage(<Goals />, fireSnapshot())
-    expect(container.querySelector('.gl-total .gl-late')).toHaveTextContent('a month short: Emergency fund')
-    unmount()
-    const covered = renderPage(<Goals />, goalsSnapshot({ saving: 14000 }))
-    expect(covered.container.querySelector('.gl-total .gl-late')).toBeNull()
-    expect(covered.container.querySelector('.gl-total .gl-ok')).toHaveTextContent('enough, $61 to spare')
   })
 })
 

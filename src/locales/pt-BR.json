@@ -850,7 +850,7 @@
     "goals": {
       "seeNetWorth": "Ver o histórico",
       "forecasts": "Previsões",
-      "forecastsHint": "{{actual}} ao ano, {{required}} necessário",
+      "forecastsHint": "o patrimônio cresce {{actual}} ao ano",
       "coast": {
         "title": "Capital que vai crescer sozinho",
         "reached": "Alcançado",

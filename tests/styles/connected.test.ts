@@ -45,7 +45,6 @@ const SURFACE_ALLOWED: Record<string, string> = {
   '.ln-payment-section .ln-payment-row': 'a table row turned into a card on a phone',
   '.ln-payment-section .re-edrow': 'a table row turned into a card on a phone',
   '.ln-sched tbody tr': 'a table row turned into a card on a phone',
-  '.gl-shares tr.gl-shares__sel': 'the selected row of a table turned into cards on a phone',
 }
 
 describe('the rule itself', () => {

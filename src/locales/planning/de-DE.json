@@ -163,34 +163,30 @@
     "list": {
       "label": "Ziele",
       "saving": "Sie sparen pro Monat",
-      "savingMeta": "der Durchschnitt von {{months}}",
-      "need": "nötig {{amount}}",
-      "bullet": "Ersparnisse von {{saving}} gegenüber den {{need}}, die die Ziele brauchen",
+      "savingMeta_one": "im Durchschnitt über {{count}} Monat.",
+      "savingMeta_other": "im Durchschnitt über {{count}} Monate.",
+      "savingMetaOne": "für {{months}}.",
+      "extra": "Um alle Fristen zu halten, fehlen noch {{amount}}",
+      "enough": "Das reicht für alle Fristen, {{amount}} bleiben übrig",
       "needOff": "Nötig pro Monat",
       "needOffMeta": "um die Fristen zu halten; wie viel Sie sparen: keine Daten",
-      "progress": "Gespart {{pct}}",
-      "lack": "{{amount}} pro Monat fehlen: {{names}}",
-      "enough": "reicht, {{amount}} übrig",
-      "savingMetaOne": "für {{months}}"
+      "progress": "Gespart {{pct}}"
     },
     "status": {
       "done": "erreicht",
       "unknown": "rechtzeitig oder nicht: keine Daten",
       "noRate": "kein Wechselkurs für {{currency}}, nicht im Plan",
+      "makes": "rechtzeitig, {{month, month}}",
+      "misses": "zu spät, {{month, month}}",
+      "never": "wird nicht erreicht",
       "unreachableWhy": {
         "no_savings": "nicht erreichbar: in den letzten abgeschlossenen Monaten wurde nichts gespart",
         "taken_ahead": "nicht erreichbar: Ziele mit früherer Frist nehmen alle Ersparnisse",
         "over_horizon": "mit den aktuellen Ersparnissen auch in 100 Jahren nicht erreichbar"
-      },
-      "makes": "rechtzeitig",
-      "misses": "nicht rechtzeitig"
+      }
     },
     "head": {
-      "tags": "Über das Ziel",
-      "by": "bis {{month, month}}",
-      "in": "noch {{span}}",
       "overdue": "Frist abgelaufen",
-      "order": "Platz {{n}} in der Reihenfolge",
       "update": "Gespartes aktualisieren",
       "menu": "Aktionen für das Ziel",
       "edit": "Ziel bearbeiten",
@@ -200,86 +196,24 @@
     },
     "kpi": {
       "figures": "Die Zahlen des Ziels",
-      "saved": "Gespart",
-      "savedMeta": "von {{target}}",
-      "need": "Nötig pro Monat",
-      "needMeta": "{{left}} fehlen, noch {{span}}",
-      "needOverdue": "Frist abgelaufen: alles, was fehlt",
-      "gets": "Dafür jetzt gespart",
-      "getsLater": "ab {{month, month}}: {{amount}}",
-      "getsLaterNext": "ab {{month, month}}: {{amount}}, dann {{next}}",
-      "getsUntil": "bis {{month, month}}",
+      "saved": "für dieses Ziel gespart",
+      "savedOf": "für dieses Ziel gespart, {{saved}} von {{target}}",
+      "atDeadline": "Bis zur Frist sind es {{amount}}, das sind {{pct}} des Ziels.",
+      "move": "Frist auf {{month, month}} verschieben",
+      "deadline": "Frist",
+      "forecast": "Prognose",
+      "now": "Fließt jetzt hinein",
+      "perMonth": "pro Monat",
       "getsNone": "nichts: andere Ziele nehmen die Ersparnisse",
-      "unknown": "Ersparnisse unbekannt",
-      "reached": "Erreicht",
-      "onTime": "rechtzeitig",
-      "lateBy": "{{span}} nach der Frist",
-      "never": "nicht mit den aktuellen Ersparnissen",
-      "needFlows": "braucht Einnahmen und Ausgaben",
-      "forecast": "Prognose ({{rate}} % Wachstum pro Jahr)",
-      "getsOne": "Monatlich gespart",
-      "getsShort": "es fehlen {{amount}}"
-    },
-    "verdict": {
-      "late": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat oder <move>verschieben Sie die Frist auf {{reached, month}}</move>.",
-      "lateNoMove": "Nach Plan sind es bis {{deadline, month}} {{atDeadline}}, es fehlen {{gap}}. Um es zu schaffen, sparen Sie {{meet}} pro Monat.",
-      "overdue": "Die Frist ({{deadline, month}}) ist abgelaufen; nach Plan wird das Ziel im {{reached, month}} erreicht.",
-      "overdueNever": "Die Frist ({{deadline, month}}) ist abgelaufen; mit den aktuellen Ersparnissen wird das Ziel nicht erreicht.",
-      "onTrackFirst": "Es bekommt alles, was es braucht: {{amount}} pro Monat bis {{month, month}}. Es steht an erster Stelle: Seine Frist ist die nächste.",
-      "onTrack": "Es bekommt alles, was es braucht, und ist bis {{month, month}} erreicht.",
-      "done": "Ziel erreicht: mindestens der Zielbetrag ist gespart.",
-      "fireWaits": "Bis {{month, month}} nehmen die Ziele mit näheren Fristen die Ersparnisse. Danach ergeben die Ersparnisse und {{rate}} % pro Jahr bis zur Frist {{atDeadline}}, {{pct}} des Ziels.",
-      "fireNow": "Die Ersparnisse und {{rate}} % pro Jahr ergeben bis zur Frist {{atDeadline}}, {{pct}} des Ziels."
+      "need": "Nötig pro Monat"
     },
     "notice": "Einnahmen und Ausgaben werden nicht erfasst, daher ist unbekannt, wie viel Sie sparen, und wann ein Ziel erreicht wird, lässt sich nicht berechnen. <settings>Einstellungen → Allgemein</settings>",
     "noticeNoMonths": "Da noch kein Monat mit Einnahmen und Ausgaben abgeschlossen ist, ist nicht bekannt, wie viel Sie sparen, und es lässt sich nicht berechnen, wann ein Ziel erreicht ist. Schließen Sie einen Monat unter „Monat abschließen“ ab, um dies zu sehen.",
-    "basisRecent": "{{months}}; in den letzten drei davon {{recent}} im Monat",
-    "calcOff": "Der gesparte Betrag wird von Hand eingetragen.",
-    "calcFire": "{{rate}} % pro Jahr ist eine Modellannahme, kein Versprechen.",
     "noRate": "Ein Ziel in {{currency}} braucht den Wechselkurs der Währung: Ohne ihn ist das Ziel nicht im Plan.",
     "empty": {
       "title": "Legen Sie Ihr erstes Ziel an",
       "text": "Ein Ziel ist, wie viel bis zu welchem Monat gespart werden soll. Diese Seite zeigt, wie viel Sie dafür pro Monat zurücklegen müssen, ob die aktuellen Ersparnisse dafür reichen und wie sich mehrere Ziele dieses Geld teilen: die nächste Frist zuerst.",
       "fire": "Das Ziel der finanziellen Unabhängigkeit wird im Formular mit einem Schalter markiert; dafür zeigt die Seite eine Prognose mit Rendite."
-    },
-    "chart": {
-      "title": "Wie es sich ansammelt",
-      "fireTitle": "Wann es erreicht wird",
-      "meta": "nach Monat, ausgehend vom heute Gesparten",
-      "fireMeta": "mit den Beiträgen, die die Reihenfolge der Ziele übrig lässt",
-      "label": "Wie sich „{{name}}“ nach Plan ansammelt",
-      "fireLabel": "Die Prognose der Ersparnisse für „{{name}}“",
-      "deadline": "Frist {{month}}",
-      "target": "Ziel",
-      "atDeadline": "{{amount}} bis zur Frist",
-      "keyPlan": "nach Plan",
-      "keyPace": "um es bis {{month, month}} zu schaffen: {{amount}} pro Monat",
-      "keyOnTime": "rechtzeitig",
-      "keyTarget": "Ziel {{amount}}",
-      "keyToday": "heute, {{date}}",
-      "keyForecast": "Prognose ({{rate}} % Wachstum pro Jahr): {{month}}",
-      "never": "nicht erreicht",
-      "keyRange": "{{low}}–{{high}} % Rendite: {{early}} – {{late}}"
-    },
-    "shares": {
-      "title": "Wie sich die Ziele {{saving}} pro Monat teilen",
-      "titleOff": "Wie sich die Ziele die Ersparnisse teilen",
-      "meta": "die nächste Frist zuerst, {{count}} Monate",
-      "label": "Wie sich die Ziele die Ersparnisse nach Monat teilen",
-      "bar": "{{name}}: {{amount}}, {{month}}",
-      "goal": "Ziel",
-      "need": "Nötig pro Monat",
-      "now": "Jetzt",
-      "later": "Später",
-      "reached": "Erreicht",
-      "laterValue": "ab {{month, month}}: {{amount}}",
-      "total": "Summe",
-      "spare": "{{amount}} übrig",
-      "note": "Der Anteil eines erreichten Ziels geht an das nächste.",
-      "off": "Ohne erfasste Einnahmen und Ausgaben ist unbekannt, wie viel gespart wird, und die Reihenfolge der Ziele lässt sich nicht bilden. Die Ziele brauchen pro Monat: {{list}}.",
-      "offItem": "{{amount}} für {{name}}",
-      "reachedLate": "{{month}}, nach der Frist",
-      "noteFire": "Die Unabhängigkeitsprognose rechnet mit {{rate}} % pro Jahr, die übrigen Ziele ohne Rendite."
     },
     "form": {
       "editTitle": "Ziel bearbeiten",
@@ -325,16 +259,52 @@
     },
     "askAdvisor": "Den Berater fragen",
     "whatIf": {
-      "label": "Und wenn wir monatlich sparen",
-      "hint": "Dies ist ein Probelauf: Nichts wird gespeichert.",
+      "label": "Pro Monat für alle Ziele",
+      "hint": "Ein Test für alle Ziele zugleich, nichts wird gespeichert.",
       "reset": "Zurück zu {{amount}}, was Sie sparen",
       "saving": "Wenn wir monatlich sparen",
-      "savingMeta": "ein Was-wäre-wenn; Sie sparen den Durchschnitt von {{months}}"
+      "savingMeta": "Ein Test: Sie sparen den Durchschnitt von {{months}}."
     },
     "onTime_one": "{{onTime}} von {{count}} Ziel ist rechtzeitig.",
     "onTime_other": "{{onTime}} von {{count}} Zielen sind rechtzeitig.",
     "onTimeOff": "Ob die Ziele rechtzeitig sind, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
-    "onAccounts": "Auf den Bankkonten liegen jetzt {{amount}}."
+    "when": {
+      "onTime": "rechtzeitig",
+      "earlyBy": "{{span}} vor der Frist",
+      "lateBy": "{{span}} nach der Frist"
+    },
+    "stage": {
+      "only": "{{amount}} pro Monat",
+      "first": "{{amount}}",
+      "later": "ab {{month, month}} {{amount}}"
+    },
+    "pace": {
+      "title": "Wenn Sie mehr oder weniger sparen",
+      "step": "Wie viel mehr oder weniger",
+      "toDeadline": "Zur Frist",
+      "other": "Anderer",
+      "amount": "Betrag pro Monat",
+      "faster": "Schneller",
+      "now": "Wie jetzt",
+      "slower": "Langsamer",
+      "more": "{{amount}} mehr pro Monat",
+      "each": "{{amount}} pro Monat",
+      "plan": "Beiträge nach Plan",
+      "nothing": "ohne Beiträge",
+      "less": "{{amount}} weniger pro Monat",
+      "lessFrom": "{{amount}} weniger ab {{month, month}}",
+      "never": "nicht erreicht",
+      "growth": "{{rate}} % Wachstum pro Jahr sind eine Annahme.",
+      "note": "Nur der Beitrag zu diesem Ziel ändert sich.",
+      "chart": "Wann „{{name}}“ erreicht ist, wenn Sie mehr, wie jetzt oder weniger sparen",
+      "deadline": "Frist"
+    },
+    "queue": {
+      "title": "Reihenfolge der Ziele",
+      "meta": "die nächste Frist zuerst",
+      "late": "nach der Frist",
+      "need": "braucht {{amount}} pro Monat"
+    }
   }
 }

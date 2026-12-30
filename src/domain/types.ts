@@ -136,10 +136,6 @@ export interface FireSummary {
   forecastMonth: string | null
   /** What it holds by its deadline month on the plan; null — the savings are unknown */
   atDeadlineBase: number | null
-  /** The plan re-run at the low and high returns (fireReturnRange): the month each reaches it (null — never, or unknown) */
-  strategies: { low: string | null; high: string | null }
-  /** What it holds month by month (index 0 today) on the plan and at the low and high returns, to the month each reaches it or the horizon; null — the savings are unknown */
-  series: { pace: number[]; low: number[]; high: number[] } | null
   coastFire: CoastFire
   actualCagr: number | null
   requiredCagr: number | null

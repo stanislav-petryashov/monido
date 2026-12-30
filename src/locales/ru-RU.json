@@ -864,7 +864,7 @@
     "goals": {
       "seeNetWorth": "Смотреть историю",
       "forecasts": "Прогнозы",
-      "forecastsHint": "{{actual}} в год, нужно {{required}}",
+      "forecastsHint": "капитал растёт на {{actual}} в год",
       "coast": {
         "title": "Капитал, который дорастёт сам",
         "reached": "Достигнут",

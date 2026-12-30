@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Financial health" is one list with the zone of every indicator in sight, and beside it how many are in good shape and the one to start with. Indicators that need work no longer open by themselves.
 - "Advisor" is one card: what you can ask, and beside it the ready-made question to copy.
 - Notes and warnings inside a card are plain lines of text without a coloured plate, "Replace or delete data" in Settings included.
+- "Goals" shows the share saved large, says how much more a month makes every deadline, and names the month each goal is reached in the list. The shares chart and table became a short queue: who gets how much, from when and by what month. The 5–11% return band, the needed amount per goal and the three-month average are gone.
 - The main button of a page stands last in the title row, after the currency switch.
 
 ### Fixed

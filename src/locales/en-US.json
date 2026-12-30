@@ -836,7 +836,7 @@
     "goals": {
       "seeNetWorth": "See the history",
       "forecasts": "Forecasts",
-      "forecastsHint": "{{actual}} a year, {{required}} needed",
+      "forecastsHint": "net worth grows {{actual}} a year",
       "coast": {
         "title": "Capital that will grow on its own",
         "reached": "Reached",

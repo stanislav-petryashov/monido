@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   ANNUAL_RETURN, allocateGoals as allocate, computeCagr, computeCoastFire, fireValues, firstShare, goalsInBase, isFireGoal, planPreview, savingToMeet as meet, shareSteps, unknownSavingsPlan,
-  expectedReturn, fireReturnRange, monthsUntil, realReturn, requiredCagr, todaysMoneyFactor, savingsTakenAhead,
+  extraToMeet, goalPace, paceSteps, roundedUp, shareStages,
+  expectedReturn, monthsUntil, realReturn, requiredCagr, todaysMoneyFactor, savingsTakenAhead,
 } from '../../src/domain/goals'
-import { fireSummary } from '../../src/domain/snapshot'
 import type { GoalRow, HistoryPoint, Rates } from '../../src/domain/types'
 
 const RATES: Rates = { RUB: 75, EUR: 75 / 90 }
@@ -11,7 +11,7 @@ const RATES: Rates = { RUB: 75, EUR: 75 / 90 }
 // the plan at the default return unless a test names another: the domain functions take it explicitly
 const allocateGoals = (goals: GoalRow[], saving: number, at: Date, rates: Rates, base: string, cut?: Parameters<typeof allocate>[5], annualReturn = ANNUAL_RETURN) =>
   allocate(goals, saving, at, rates, base, cut, annualReturn)
-const savingToMeet = (...args: [GoalRow[], string, number | null, Date, Rates, string]) => meet(...args, ANNUAL_RETURN)
+const savingToMeet = (goals: GoalRow[], id: string, saving: number | null, at: Date, rates: Rates, base: string) => meet(goals, [id], saving, at, rates, base, ANNUAL_RETURN)
 
 function goal(o: Partial<GoalRow> & { id: string }): GoalRow {
   return {
@@ -214,9 +214,9 @@ describe('allocateGoals: independence with its return (the demo, 12.11.2026)', (
     const f = by(plan, 'fire')
     expect(Math.round(fireValues(205000, f.shares, ANNUAL_RETURN, f.monthsToDeadline)[f.monthsToDeadline])).toBe(1190083)
   })
-  it('the return band re-runs the plan: 07.2042 at 11%, 01.2053 at 5%', () => {
-    expect(by(allocateGoals(DEMO, SAVING, today, {}, 'USD', undefined, fireReturnRange().high), 'fire').projectedDate).toBe('2042-07')
-    expect(by(allocateGoals(DEMO, SAVING, today, {}, 'USD', undefined, fireReturnRange().low), 'fire').projectedDate).toBe('2053-01')
+  it('a higher return brings it forward, a lower one puts it off: 07.2042 at 11%, 01.2053 at 5%', () => {
+    expect(by(allocateGoals(DEMO, SAVING, today, {}, 'USD', undefined, 0.11), 'fire').projectedDate).toBe('2042-07')
+    expect(by(allocateGoals(DEMO, SAVING, today, {}, 'USD', undefined, 0.05), 'fire').projectedDate).toBe('2053-01')
   })
   it('a goal after independence is funded from its month', () => {
     // the advisor fixture: 2026-10-25, saving 2 137,74; independence 2046-04, then the boat of 60 000 by 2045-12
@@ -300,6 +300,63 @@ describe('savingToMeet and shareSteps (the demo, 12.11.2026)', () => {
       { ...goal({ id: 'b', currency: 'XYZ' }), targetBase: null, currentBase: null },
     ]
     expect(goalsInBase(items, 'USD')).toEqual([{ ...goal({ id: 'a' }), target: 1000, current: 100, currency: 'USD' }])
+  })
+})
+
+describe('one goal at another pace', () => {
+  const NOW = '2030-01'
+  it('without a change it is reached in the plan\'s month, with and without a return', () => {
+    const today = new Date('2030-01-10T09:00:00Z')
+    const goals = [goal({ id: 'trip', target: 1000, target_date: '2030-08-31' }), goal({ id: 'fire', target: 50000, current: 9000, target_date: '2036-12-31' })]
+    for (const a of allocateGoals(goals, 300, today, {}, 'USD').allocations) {
+      expect(goalPace(a.goal.current, a.goal.target, a.shares, isFireGoal(a.goal) ? ANNUAL_RETURN : 0, NOW, 0).month).toBe(a.projectedDate)
+    }
+  })
+  it('more brings it forward; less puts it off, and the last whole contribution goes on after the plan\'s end', () => {
+    // the plan: 100 a month, the fifth month only the 50 still missing
+    const shares = [100, 100, 100, 100, 50]
+    expect(goalPace(0, 450, shares, 0, NOW, 50)).toEqual({ values: [0, 150, 300, 450], month: '2030-04' })
+    expect(goalPace(0, 450, shares, 0, NOW, -40).month).toBe('2030-09')
+  })
+  it('a step at or above the contribution leaves nothing: never reached without a return, later with one', () => {
+    expect(goalPace(0, 400, [100, 100, 100, 100], 0, NOW, -150).month).toBeNull()
+    expect(goalPace(200, 400, [100, 100], 0.08, NOW, -150).month).not.toBeNull()
+  })
+  it('nothing saved: only the faster pace gets there', () => {
+    expect(goalPace(0, 400, [0], 0, NOW, 0).month).toBeNull()
+    expect(goalPace(0, 400, [0], 0, NOW, 100).month).toBe('2030-05')
+  })
+  it('the extra that makes the deadline makes it exactly, with a return too; none is named for a goal on time or past its deadline', () => {
+    for (const [held, target, shares, rate] of [[0, 1200, [0, 0, 50], 0], [5000, 60000, [0, 200, 200], 0.08]] as [number, number, number[], number][]) {
+      const extra = extraToMeet(held, target, shares, rate, 24)!
+      expect(goalPace(held, target, shares, rate, NOW, extra).month).toBe('2032-01')
+      expect(goalPace(held, target, shares, rate, NOW, extra * 0.98).month! > '2032-01').toBe(true)
+    }
+    expect(extraToMeet(0, 400, [100], 0, 4)).toBeNull()
+    expect(extraToMeet(0, 400, [100], 0, 0)).toBeNull()
+  })
+  it('one saving for all the late goals: every deadline is made with it, not with less; null once one has passed', () => {
+    const today = new Date('2030-01-10T09:00:00Z')
+    const goals = [goal({ id: 'a', target: 1000, target_date: '2030-06-30' }), goal({ id: 'b', target: 5000, target_date: '2030-12-31' })]
+    const need = meet(goals, ['a', 'b'], 100, today, {}, 'USD', ANNUAL_RETURN)!
+    const late = (saving: number) => allocateGoals(goals, saving, today, {}, 'USD').allocations.filter(a => a.status !== 'on_track').length
+    expect(late(need)).toBe(0)
+    expect(late(need * 0.99)).toBeGreaterThan(0)
+    expect(meet([...goals, goal({ id: 'past', target_date: '2029-12-31' })], ['a', 'b', 'past'], 100, today, {}, 'USD', ANNUAL_RETURN)).toBeNull()
+  })
+  it('the stages of a contribution: what lasts, not the month in between or the last remainder', () => {
+    expect(shareStages([0, 0, 40, 70, 70, 120, 120, 30], NOW)).toEqual([{ month: '2030-02', perMonthBase: 0 }, { month: '2030-05', perMonthBase: 70 }, { month: '2030-07', perMonthBase: 120 }])
+    expect(shareStages([100, 100.4, 100.8, 40], NOW)).toHaveLength(1)
+    // one single payment is still named
+    expect(shareStages([0, 0, 500], NOW)[1]).toEqual({ month: '2030-04', perMonthBase: 500 })
+    expect(shareStages([], NOW)).toEqual([{ month: '2030-02', perMonthBase: 0 }])
+  })
+  it('round amounts: steps around a third of the contribution, a need rounded up', () => {
+    expect(paceSteps(76000)).toEqual([10000, 25000, 50000])
+    expect(paceSteps(915)).toEqual([100, 250, 500])
+    expect(paceSteps(300000)).toEqual([50000, 100000, 250000])
+    expect(paceSteps(0)).toEqual([5, 10, 25])
+    expect([31512, 385, 32000, 4.2, 0].map(roundedUp)).toEqual([32000, 390, 32000, 5, 0])
   })
 })
 
@@ -401,14 +458,6 @@ describe('expectedReturn', () => {
     expect(expectedReturn({ expected_return: 0 })).toBe(0)
     expect(expectedReturn({ expected_return: 45 })).toBe(0.08)
     expect(expectedReturn({ expected_return: -1 })).toBe(0.08)
-  })
-})
-
-describe('fireReturnRange', () => {
-  it('is the base three points lower and higher, the lower never below zero', () => {
-    expect(fireReturnRange(0.08).low).toBeCloseTo(0.05, 10)
-    expect(fireReturnRange(0.08).high).toBeCloseTo(0.11, 10)
-    expect(fireReturnRange(0.02)).toEqual({ low: 0, high: 0.05 })
   })
 })
 
@@ -554,12 +603,5 @@ describe('allocateGoals: the independence goal needs what its growth leaves', ()
     expect(of(plan([{ ...fire, current: 4000000 }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
     expect(of(plan([{ ...fire, target_date: '2026-01-31' }], 0), 'FIRE').requiredMonthlyBase).toBe(0)
     expect(of(plan([{ ...fire, current: 1000, target_date: '9900-12-31' }], 10, 0.3), 'FIRE').requiredMonthlyBase).toBe(0)
-  })
-
-  it('a lower return delays it: the plan stays the one made at the expected return', () => {
-    const s = fireSummary([fire, goal({})], {}, 'USD', 14125, now, [], new Set(), 0.08)!
-    expect(s.forecastMonth).toBe('2036-12')
-    expect(s.strategies.low! > s.forecastMonth!).toBe(true)
-    expect(s.strategies.high! < s.forecastMonth!).toBe(true)
   })
 })

@@ -14,7 +14,7 @@ interface WhatIfSavingProps {
 }
 
 /**
- * "What if we saved X a month": a field under the saving that re-runs the whole goals plan on the page (nothing is saved),
+ * "A month for all goals": a field under the goals that re-runs the whole goals plan on the page (nothing is saved),
  * and "Back to <actual>" while it holds an amount. A goal on time does not get earlier with more: it already gets what it
  * needs by its deadline.
  */

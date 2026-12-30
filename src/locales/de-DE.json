@@ -836,7 +836,7 @@
     "goals": {
       "seeNetWorth": "Verlauf ansehen",
       "forecasts": "Prognosen",
-      "forecastsHint": "{{actual}} pro Jahr, {{required}} nötig",
+      "forecastsHint": "das Vermögen wächst um {{actual}} pro Jahr",
       "coast": {
         "title": "Kapital, das von selbst wächst",
         "reached": "Erreicht",
