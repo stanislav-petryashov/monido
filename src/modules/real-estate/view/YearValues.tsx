@@ -1,5 +1,6 @@
-import { Fragment, useId, type Dispatch, type ReactNode, type SetStateAction } from 'react'
+import { useId, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
+import { BarList } from '../../../components/cards/BarList'
 import type { Valuation, ValuationChange } from '../../../domain/realEstate'
 import { fmtNum, fmtPct } from '../../../lib/formatters'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../../lib/privacy'
@@ -9,7 +10,6 @@ import { Field } from '../../../pages/admin/ui/Field'
 import { RowMenu } from '../../../pages/admin/ui/RowMenu'
 import { CurrencyUnit } from './fields'
 import { useSignedMoney } from './money'
-import { useWithCurrency } from '../../../lib/withCurrency'
 
 type Fields = Record<string, string>
 
@@ -32,7 +32,7 @@ interface ValuationEditorProps {
 }
 
 /**
- * A valuation's fields in a full-width table row: year, value with its currency inside, currency, note; with a compared
+ * A valuation's fields in a well over the list: year, value with its currency inside, currency, note; with a compared
  * valuation a live line — the change against it and since purchase. Enter in a field saves, Escape cancels.
  */
 export function ValuationEditor({ data, setData, currencies, saving, submitDisabled, compare, placeholder, saveLabel, onSave, onCancel }: ValuationEditorProps) {
@@ -51,9 +51,7 @@ export function ValuationEditor({ data, setData, currencies, saving, submitDisab
       ...(compare.priceCurrency === currency ? [t('modules.real_estate.live.since', { change: signedMoney(typed - compare.price, currency) })] : []),
     ].join('; ')
   return (
-    <tr className="re-edrow">
-      <td colSpan={5}>
-        <div className="re-editor" onKeyDown={e => {
+    <div className="re-editor" onKeyDown={e => {
           if (e.key === 'Escape') { e.preventDefault(); onCancel() }
           else if (e.key === 'Enter' && !e.defaultPrevented && e.target instanceof HTMLInputElement) { e.preventDefault(); onSave() }
         }}>
@@ -77,72 +75,42 @@ export function ValuationEditor({ data, setData, currencies, saving, submitDisab
             <button type="button" className="btn btn--ghost" disabled={saving} onClick={onCancel}>{t('common.cancel')}</button>
             <button type="button" className="btn btn--primary" disabled={saving || submitDisabled} onClick={onSave}>{saveLabel}</button>
           </div>
-        </div>
-      </td>
-    </tr>
+    </div>
   )
 }
 
-interface ValuationsTableProps {
+interface YearValuesProps {
   /** Newest first */
   valuations: TableValuation[]
-  currency: string
-  /** The new valuation's editor, drawn as the top row */
-  adding: ReactNode
-  /** The row being edited and its editor */
-  editing: { rowid: number; editor: ReactNode } | null
-  /** The row menu's actions; null — none (a viewer) */
+  /** The open editor: a new valuation, or the one of `rowid`, whose row it replaces */
+  editor: { rowid: number | null; form: ReactNode } | null
+  /** The rows' actions; null — none (a viewer) */
   actions: { edit: (v: TableValuation) => void; remove: (v: TableValuation) => void } | null
 }
 
-/** «Valuations by year»: year, value, the change against the previous valuation (the first: the purchase), note, «···». */
-export function ValuationsTable({ valuations, currency, adding, editing, actions }: ValuationsTableProps) {
+/** «Value by year»: a bar per year against the largest value, the change on the one before in percent; a press edits the year, «···» deletes it too. */
+export function YearValues({ valuations, editor, actions }: YearValuesProps) {
   const { t } = useTranslation()
-  const withCurrency = useWithCurrency()
   const money = useMoney()
-  const signedMoney = useSignedMoney()
   const titleId = useId()
+  /** Bars compare only values of one currency */
+  const largest = (currency: string) => Math.max(...valuations.filter(v => v.currency === currency).map(v => v.value))
+  const rows = valuations.filter(v => v.rowid !== editor?.rowid).map(v => ({
+    key: v.rowid,
+    name: actions ? <button type="button" className="bar-list__press" aria-label={t('modules.real_estate.editYear', { year: v.year })} onClick={() => actions.edit(v)}>{v.year}</button> : v.year,
+    pct: v.value / largest(v.currency) * 100,
+    value: money(v.value, v.currency),
+    note: v.againstPurchase && v.change === 0 ? t('modules.real_estate.years.price') : v.pct !== null && fmtPct(v.pct, { sign: true, digits: 0 }),
+    action: actions && <RowMenu label={String(v.year)} items={[
+      { label: t('data.common.edit'), onSelect: () => actions.edit(v) },
+      { label: t('data.common.delete'), danger: true, onSelect: () => actions.remove(v) },
+    ]} />,
+  }))
   return (
-    <section className="admin-panel admin-chart" aria-labelledby={titleId}>
-      <div className="card-hd--row acc-card__hd">
-        <h2 className="card-hd" id={titleId}>{t('modules.real_estate.valuations')}</h2>
-        <span className="acc-card__meta">{withCurrency(t('modules.real_estate.tableMeta', { count: valuations.length }), currency)}</span>
-      </div>
-      <div className="admin-table-scroll" role="region" aria-label={t('modules.real_estate.valuations')} tabIndex={0}>
-      <table className="page-table re-vals" role="table">
-        <thead role="rowgroup">
-          <tr>
-            <th>{t('modules.real_estate.field.year')}</th>
-            <th className="num">{t('modules.real_estate.field.value')}</th>
-            <th className="num">{t('modules.real_estate.vsPrevious')}</th>
-            <th className="re-vals__note">{t('modules.real_estate.field.notes')}</th>
-            <th><span className="sr-only">{t('modules.real_estate.actions')}</span></th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          {adding}
-          {valuations.map(v => (editing?.rowid === v.rowid ? <Fragment key={v.rowid}>{editing.editor}</Fragment> : (
-            <tr key={v.rowid} className="re-vals__row" role="row">
-              <td className="re-vals__yr">{v.year}</td>
-              <td className="num">{money(v.value, v.currency)}</td>
-              <td className="num">
-                {v.change === null ? '—' : v.againstPurchase && v.change === 0 ? <span className="re-vals__mut">{t('modules.real_estate.equalsPrice')}</span> : (
-                  <>{signedMoney(v.change, v.currency)}{v.pct !== null && <span className="re-vals__mut"> {fmtPct(v.pct, { sign: true, digits: 0 })}</span>}</>
-                )}
-              </td>
-              <td className="re-vals__note">{v.notes ?? ''}</td>
-              <td className="re-vals__act">
-                {actions && <RowMenu label={String(v.year)} items={[
-                  { label: t('data.common.edit'), onSelect: () => actions.edit(v) },
-                  { label: t('data.common.delete'), danger: true, onSelect: () => actions.remove(v) },
-                ]} />}
-              </td>
-            </tr>
-          )))}
-          {valuations.length === 0 && !adding && <tr><td colSpan={5} className="empty">{t('modules.real_estate.noValuations')}</td></tr>}
-        </tbody>
-      </table>
-      </div>
+    <section className="admin-panel" aria-labelledby={titleId}>
+      <div className="panel-head"><h2 className="panel-title" id={titleId}>{t('modules.real_estate.years.title')}</h2></div>
+      {editor?.form}
+      {rows.length > 0 ? <BarList rows={rows} /> : !editor && <p className="empty">{t('modules.real_estate.noValuations')}</p>}
     </section>
   )
 }

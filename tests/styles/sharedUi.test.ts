@@ -45,7 +45,6 @@ describe('shared UI ownership', () => {
     'src/components/finance/MonthRecapTable.tsx',
     'src/components/finance/availability/FlowBar.tsx',
     'src/modules/cashflow/BreakdownBlock.tsx',
-    'src/modules/real-estate/view/ValuationsTable.tsx',
     'src/pages/admin/ManualRates.tsx',
     'src/pages/admin/accounts/MonthTable.tsx',
     'src/pages/admin/loans/EarlyPaymentsTable.tsx',

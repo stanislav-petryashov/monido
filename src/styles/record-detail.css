@@ -21,6 +21,16 @@
 .bar-list__name { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
 .bar-list__value { color: var(--text-1); text-align: end; white-space: nowrap; }
 .bar-list__value > .note { display: block; margin: 0; }
+/* the name is the button and its press area the whole row, under the row's menu */
+.bar-list__press { color: inherit; font: inherit; text-align: start; }
+.bar-list__press::after { position: absolute; inset: 0; content: ''; }
+.bar-list__row:hover .bar-list__press { color: var(--text-1); }
+.bar-list__value ~ * { position: relative; z-index: 1; }
+.bar-list__value ~ :has([aria-expanded="true"]) { z-index: 2; }
+@media (pointer: coarse) {
+  .bar-list__row:has(.bar-list__press) { min-height: 44px; }
+  .fact-list .link-accent { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 @container record (max-width: 44rem) {
   .record-top, .record-pair { grid-template-columns: minmax(0, 1fr); }

@@ -16,7 +16,6 @@ import { ZoneChip } from '../../src/components/cards/ZoneChip'
 import { ZoneBar } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
-import { WaterfallSvg } from '../../src/components/charts/WaterfallSvg'
 import { PeriodLine } from '../../src/components/charts/PeriodLine'
 import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
@@ -199,9 +198,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'CapitalHistoryPanel', use: 'The net-worth history with its switches (Assets); the ECharts area chart inside.', kind: 'component', from: charts('CapitalHistoryPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <CapitalHistoryPanel history={snapshot.history} state={initialCapitalHistoryState()} onChange={noop} /> },
   ] },
-  { name: 'WaterfallSvg', use: 'A waterfall of changes from a start to an end total, in plain SVG.', kind: 'component', from: charts('WaterfallSvg.tsx'), owner: 'src/styles/assets.css', variants: [
-    { label: 'default', render: () => <Amounts>{a => <WaterfallSvg label="Change of assets" start={{ name: 'Start', value: 100, label: a('$100') }} steps={[{ key: 'a', name: 'Savings', from: 100, to: 130, label: a('+$30') }, { key: 'b', name: 'Broker', from: 130, to: 120, label: a('−$10') }]} end={{ name: 'End', value: 120, label: a('$120') }} />}</Amounts> },
-  ] },
+
   // finance
   { name: 'ClosedMonthResult', use: 'The summary of a month just closed (Overview with ?month=): what we did, milestones, the recap.', kind: 'component', from: finance('ClosedMonthResult.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'the last month', render: () => <ClosedMonthResult month={lastMonth} snapshot={snapshot} /> },

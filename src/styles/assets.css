@@ -1,15 +1,4 @@
-/* The Assets page. The type tones (tokens.css --asset-*): `--tone`, a fill; a swatch, a bar, a waterfall bar paints with them */
-.asset-tone--re { --tone: var(--asset-re); }
-.asset-tone--re-2 { --tone: var(--asset-re-2); }
-.asset-tone--br { --tone: var(--asset-br); }
-.asset-tone--br-2 { --tone: var(--asset-br-2); }
-.asset-tone--br-3 { --tone: var(--asset-br-3); }
-.asset-tone--bk { --tone: var(--asset-bk); }
-.asset-tone--bk-2 { --tone: var(--asset-bk-2); }
-.asset-tone--bk-3 { --tone: var(--asset-bk-3); }
-.asset-tone--ot { --tone: var(--asset-ot); }
-
-/* The page's one period, then the figure beside its chart, then a panel per owner */
+/* The Assets page: the page's one period, then the figure beside its chart, then a panel per owner */
 .assets-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15); margin-bottom: var(--sp-2); }
 /* the date the period starts sits in the row, not under it */
 .assets-period > .note { margin: 0; }
@@ -32,19 +21,6 @@
 .owner-panel .record-row { width: calc(100% + 2 * var(--sp-15)); margin-inline: calc(-1 * var(--sp-15)); }
 @media (max-width: 900px) { .assets-top--chart { grid-template-columns: minmax(0, 1fr); } }
 @media (pointer: coarse) { .assets-top__more > * { display: inline-flex; align-items: center; min-height: 44px; } }
-
-/* The colour dot of a type or a currency beside its name */
-.asset-swatch { background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: var(--sp-1); border-radius: var(--r-control); vertical-align: -1px; }
-
-.wf { display: block; width: 100%; height: auto; }
-.wf__bar { fill: var(--tone); }
-.wf__bar--neutral { fill: var(--bar); }
-.wf__tick { fill: var(--text-2); }
-.wf__tick--now { fill: var(--primary); }
-.wf__link { stroke: var(--text-3); stroke-dasharray: 2 2; }
-.wf__n { fill: var(--text-2); font-size: var(--fs-meta); }
-.wf__v { fill: var(--text-1); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
-.wf__v--zero { fill: var(--text-3); }
 
 .holdings__noOwner { visibility: hidden; }
 

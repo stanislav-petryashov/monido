@@ -35,7 +35,6 @@ const FROZEN: Record<string, string> = {
 const ALLOWED: Record<string, string> = {
   'cf-row__delta': 'the grid cell of a category row; its colour is .delta',
   'ln-eps__note': 'a table cell of the loan payments, laid out by the table',
-  're-vals__note': 'a table cell of the property values, laid out by the table',
   'admin-table': 'the entry table itself: admin.css is its one home',
   'close-table': 'the month-close layout on .admin-table',
   'history-import__table': 'a scroll wrapper around the import table',
@@ -50,7 +49,6 @@ const ALLOWED: Record<string, string> = {
   'financial-links': 'a row of links (layout)',
   'result__links': 'a row of links (layout)',
   'title-row': 'the shell title row',
-  'wf__link': 'a holding link inside the waterfall SVG',
 }
 
 describe('segments', () => {
