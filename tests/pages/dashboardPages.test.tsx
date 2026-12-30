@@ -67,7 +67,7 @@ describe('key figures from the snapshot', () => {
     expect([...document.querySelectorAll('.cf-people li')].map(r => r.textContent)).toEqual([
       'RRobincame in $6,320, went out $2,018$4,302saved, 68.1%', expect.stringMatching(/Jointcame in \$400, went out \$600\$200overspent$/),
     ])
-    expect(within(screen.getByRole('group', { name: 'Whose income and expenses' })).getAllByRole('button').map(b => b.textContent)).toEqual(['Whole family', 'Robin', 'Joint'])
+    expect(within(screen.getByRole('group', { name: 'Whose income and expenses' })).getAllByRole('button').map(b => b.textContent)).toEqual(['Whole family', 'RRobin', 'RAJoint'])
   })
 })
 

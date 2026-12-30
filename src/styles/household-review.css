@@ -10,3 +10,5 @@
 .household-review__track--signed i { left: 50%; }
 .household-review__track--signed i.is-negative { left: auto; right: 50%; background: var(--text-3); }
 .household-review > .btn { align-self: flex-start; margin-top: var(--sp-1); }
+/* one width for the amounts: the bars beside them share a zero */
+.household-review .row-list__value { min-width: 6.5rem; }

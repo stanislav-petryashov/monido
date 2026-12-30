@@ -5,6 +5,7 @@
 /* The period, "‹ month ›" and whose income and expenses */
 .cf-filters, .cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); min-width: 0; }
 .cf-page .pills__item { flex: none; }
+.cf-filters { justify-content: space-between; }
 .cf-period__step { display: flex; align-items: center; gap: var(--sp-05); }
 .cf-period__step .icon-btn:disabled { opacity: .35; cursor: default; }
 .cf-period__step .cf-period__range { min-width: 7rem; text-align: center; }
@@ -12,11 +13,13 @@
 
 /* Where the money came from and where it went (MoneyFlow.tsx): text sizes are viewBox units, a unit a CSS pixel at the measured width */
 .cf-flow > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* beside a taller summary the picture stands in the middle of its room */
+.side-split__main:has(> .cf-flow) { display: flex; flex-direction: column; }
+.side-split__main > .cf-flow { margin-block: auto; }
 .cf-flow > .fact-list { margin-bottom: var(--sp-2); }
 .cf-flow text { fill: var(--text-3); font-size: 13px; font-family: var(--font); }
 .cf-flow .cf-flow__name { fill: var(--text-1); font-weight: 500; }
 /* the total stands over the bands when they rise steeply */
-.cf-flow > svg > .cf-flow__name { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .cf-flow__whole { fill: var(--text-1); }
 .cf-flow__end { fill: var(--chart-6); }
 .cf-flow__end--saved { fill: var(--primary); }

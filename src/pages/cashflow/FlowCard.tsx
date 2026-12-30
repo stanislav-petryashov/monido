@@ -75,7 +75,7 @@ export function FlowCard({ flow, flows, usual, income, months, calendarMonths, s
       { label: t(`${K}.interest`), value: flow.interest },
       {
         label: t(invested < 0 ? `${K}.withdrawn` : `${K}.invested`), value: Math.abs(invested),
-        note: invested <= 0 ? null : flows.net >= invested ? t(`${K}.fromSaved`) : t(`${K}.fromAccounts`, { amount: fmt(invested - Math.max(0, flows.net)) }),
+        note: invested <= 0 ? null : flows.net >= invested ? t(`${K}.fromSaved`) : flows.net <= 0 ? t(`${K}.fromAccountsAll`) : t(`${K}.fromAccounts`, { amount: fmt(invested - Math.max(0, flows.net)) }),
       },
     ].filter(x => Math.round(x.value) > 0).map(x => ({ ...x, value: fmt(x.value) }))),
   ]

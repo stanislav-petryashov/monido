@@ -760,7 +760,7 @@
         "3m": "3 Monate",
         "6m": "6 Monate",
         "12m": "Jahr",
-        "all": "Gesamtzeitraum",
+        "all": "Gesamter Zeitraum",
         "savedIn": "Zurückgelegt {{inMonth}}",
         "overspentIn": "Mehr ausgegeben als eingenommen {{inMonth}}",
         "savedYear": "{{amount}} in 12 Monaten",

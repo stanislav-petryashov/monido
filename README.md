@@ -48,7 +48,7 @@ The data is kept in a Docker volume named after the folder (`monido_data`); `doc
 
 ![Where the income went: a year of income by source, flowing to what you saved, the spending groups and loan interest.][Screens/en-US/cashflow]
 
-![What the family owns, and whose it is. By type, owner and currency, with what changed over the month.][Screens/en-US/assets]
+![What the family owns, and whose it is. A panel per owner, joint property included, with what changed over the year.][Screens/en-US/assets]
 
 ![How solid are we? Emergency fund, debt load and savings rate, each with its threshold and formula.][Screens/en-US/health]
 

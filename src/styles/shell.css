@@ -28,7 +28,7 @@
 .tile:hover { background: var(--raised); color: var(--text-1); }
 .tile:active { transform: scale(.98); }
 .tile[aria-current="page"] { background: var(--primary); color: var(--on-primary); font-weight: 500; }
-.tile__label { min-width: 0; overflow-wrap: anywhere; }
+.tile__label { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .tile__sub { font-size: var(--fs-meta); font-weight: 400; color: var(--text-3); }
 .tile[aria-current="page"] .tile__sub { color: inherit; }
 .tile__count { position: absolute; top: var(--sp-1); right: var(--sp-1); min-width: 20px; height: 20px; padding: 0 var(--sp-05); border-radius: var(--r-pill); background: var(--warning-16); color: var(--warning-text); font-size: var(--fs-meta); font-weight: 600; line-height: 20px; text-align: center; }
@@ -385,8 +385,7 @@ html { scroll-padding-top: var(--sp-2); }
 
 .sidebar { padding-top: calc(var(--sp-3) + env(safe-area-inset-top, 0px)); padding-bottom: calc(var(--sp-15) + env(safe-area-inset-bottom, 0px)); padding-left: calc(var(--sp-15) + env(safe-area-inset-left, 0px)); padding-right: calc(var(--sp-15) + env(safe-area-inset-right, 0px)); }
 
-.shell__content--general { max-width: 1168px; padding-inline: var(--sp-3); }
-@media (max-width: 760px) { .shell__content--general { padding-inline: var(--sp-2); } }
+.shell__content--general { max-width: 1168px; margin-inline: 0; }
 
 .sidebar__floor--area .sidebar__row { min-height: 40px; align-items: center; line-height: 1.4286; }
 /* The pages of Settings stand under the tiles, with a title; its row at the foot takes the soft fill, the open page the strong one */

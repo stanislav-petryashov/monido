@@ -48,7 +48,7 @@ Die Daten liegen in einem Docker-Volume, das nach dem Ordner benannt ist (`monid
 
 ![Wohin das Einkommen floss: ein Jahr Einkommen nach Herkunft, aufgeschlüsselt nach Ersparnissen, Ausgabenkategorien und Darlehenszinsen.][Screens/de-DE/cashflow]
 
-![Was der Familie gehört, und wem. Nach Art, Eigentümer und Währung, mit den Veränderungen des Monats.][Screens/de-DE/assets]
+![Was der Familie gehört, und wem. Je Eigentümer eine Karte, Gemeinsames inklusive, mit den Veränderungen des Jahres.][Screens/de-DE/assets]
 
 ![Wie solide stehen wir da? Notgroschen, Schuldenlast und Sparquote, jeweils mit Schwelle und Formel.][Screens/de-DE/health]
 

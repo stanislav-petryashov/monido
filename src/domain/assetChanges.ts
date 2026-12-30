@@ -164,6 +164,9 @@ export function assetSeries(snapshot: FinanceSnapshot, pick: AssetPick): { month
   const records = new Map(snapshot.balanceHistory.map(r => [r.month, r]))
   const coverage = new Map(snapshot.capitalCoverage.map(c => [c.month, c]))
   const family = new Map(snapshot.history.map(p => [monthOf(p.date), p.assets]))
+  // an owner whose last holding is closed has 0, one who holds nothing yet has no line
+  const firstHeld = new Map<string, string>()
+  for (const r of snapshot.balanceHistory) for (const h of [...r.accounts, ...r.realEstate]) if (r.month < (firstHeld.get(h.member) ?? '9999')) firstHeld.set(h.member, r.month)
   const valueAt = (month: string): number | null => {
     const known = coverage.get(month)
     if (!known) return null
@@ -173,7 +176,8 @@ export function assetSeries(snapshot: FinanceSnapshot, pick: AssetPick): { month
     if ('owner' in pick) {
       if (known.missingAccounts.some(a => a.member === pick.owner)) return null
       const values = [...record.accounts, ...record.realEstate].filter(r => r.member === pick.owner).map(r => r.valueBase)
-      return values.length && values.every(v => v !== null) ? sum(values) : null
+      if (!values.length) return month > (firstHeld.get(pick.owner) ?? month) ? 0 : null
+      return values.every(v => v !== null) ? sum(values) : null
     }
     const list = pick.kind === 'account' ? record.accounts : record.realEstate
     return list.find(r => r.name === pick.name && r.member === pick.member)?.valueBase ?? null

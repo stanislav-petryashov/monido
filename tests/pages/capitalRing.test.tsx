@@ -102,6 +102,12 @@ describe('CapitalRing', () => {
     expect(within(row).queryByText(members[0]!)).toBeNull()
   })
 
+  it('says who holds what is held jointly in the family\'s language', () => {
+    const s = family([100])
+    show({ ...s, capital: { ...s.capital!, accounts: s.capital!.accounts.map(a => ({ ...a, member: 'Shared' })) } })
+    expect(within(screen.getByText('A0').closest('li')!).getByText('Joint')).toBeInTheDocument()
+  })
+
   it('distinguishes an account without a conversion rate from a zero balance', () => {
     show(family([100, null]))
     const row = screen.getByText('A1').closest('li')!

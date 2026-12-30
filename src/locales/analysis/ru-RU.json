@@ -61,7 +61,9 @@
       "expenseAbove": "Расходы выше обычного на {{amount}}.",
       "expenseAboveTop": "Расходы выше обычного на {{amount}}, больше всего выросла категория «{{category}}»: {{delta}}.",
       "expenseAbovePerMonth": "Расходы выше обычного на {{amount}} в месяц.",
-      "expenseAbovePerMonthTop": "Расходы выше обычного на {{amount}} в месяц, больше всего выросла категория «{{category}}»: {{delta}}."
+      "expenseAbovePerMonthTop": "Расходы выше обычного на {{amount}} в месяц, больше всего выросла категория «{{category}}»: {{delta}}.",
+      "expenseAboveRare": "Расходы выше обычного на {{amount}}, больше всего ушло на «{{category}}»: {{spent}}.",
+      "expenseAbovePerMonthRare": "Расходы выше обычного на {{amount}} в месяц, больше всего ушло на «{{category}}»: {{spent}}."
     },
     "split": "Разложить {{amount}} за {{month}}",
     "kpi": {
@@ -87,7 +89,8 @@
       "usualNote_one": "Обычно: как в {{count}} месяц до {{month}}.",
       "usualNote_few": "Обычно: как в {{count}} месяца до {{month}}.",
       "usualNote_many": "Обычно: как в {{count}} месяцев до {{month}}.",
-      "usualNote_other": "Обычно: как в {{count}} месяца до {{month}}."
+      "usualNote_other": "Обычно: как в {{count}} месяца до {{month}}.",
+      "fromAccountsAll": "со счетов"
     },
     "chart": {
       "label": "Доходы и расходы по месяцам: {{from}} – {{to}}",
@@ -113,7 +116,8 @@
       "noRate": "У строки нет курса: её сумма и полосы не посчитаны.",
       "usualHint": "Обычный уровень это медиана: половина этих месяцев была выше, половина ниже.",
       "againstUsual": "разница с обычным месяцем",
-      "againstUsualPerMonth": "разница с обычным месяцем, в месяц"
+      "againstUsualPerMonth": "разница с обычным месяцем, в месяц",
+      "noUsual": "обычно нет"
     },
     "category": {
       "summary": "{{name}}: {{amount}} за {{period}}.",

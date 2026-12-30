@@ -201,14 +201,15 @@ const F = 'cashflowPage.finding'
 
 /**
  * The finding under the title: the expenses against the usual month — per month for a longer period, with the category
- * that grew most when they grew. Null — no usual month to compare with. What was saved is the page's own figures.
+ * behind most of it when they grew: the one that grew most, or `rare`, one with no usual month (a repair). Null — no usual month to compare with. What was saved is the page's own figures.
  */
-export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null): Finding | null {
+export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null, rare: CategoryRow | null = null): Finding | null {
   if (!usual) return null
   const diff = round2(flows.perMonth.expense - usual.expense)
   const each = flows.months > 1 ? 'PerMonth' : ''
   if (Math.round(diff) === 0) return { key: `${F}.expenseUsual`, params: {} }
   if (diff < 0) return { key: `${F}.expenseBelow${each}`, params: { amount: -diff } }
+  if (rare && rare.perMonth! > Math.max(0, grew?.delta ?? 0)) return { key: `${F}.expenseAbove${each}Rare`, params: { amount: diff, category: rare.name, spent: rare.perMonth! } }
   if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, category: grew.name, delta: grew.delta } }
   return { key: `${F}.expenseAbove${each}`, params: { amount: diff } }
 }
@@ -274,13 +275,14 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
   const usual = months[0] === undefined ? null : usualMonth(rows, months[0])
   const expenses = categoryUsual(s.spending.months, months)
   const grew = expenses.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
+  const rare = expenses.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
   const window = all.filter(m => m <= end).slice(-Math.min(WINDOW[kind], all.length))
   const flowOf = new Map(trend(rows).map(m => [m.month, m]))
   return {
     last, end, months, all, calendarMonths, flows, usual, expenses, income: categoryUsual(s.income.months, months),
     members: periodMembers(rows, months),
     chart: window.map(m => flowOf.get(m) ?? { month: m, income: 0, active: 0, passive: 0, expense: 0, net: 0 }),
-    finding: flows ? cashflowFinding(flows, usual, grew) : null,
+    finding: flows ? cashflowFinding(flows, usual, grew, rare) : null,
   }
 }
 

@@ -112,10 +112,11 @@
       "manual": {
         "heading": "Claude zum Geld der Familie fragen",
         "text": "Kopieren Sie die fertige Frage und fügen Sie sie in Ihren Chat mit Claude ein. Monido selbst sendet nichts.",
-        "preview": "Frage ansehen",
+        "preview": "Frage zum Vermögen der Familie",
         "note": "Die Frage enthält die echten Beträge, auch wenn sie auf dem Bildschirm ausgeblendet sind."
       },
-      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden."
+      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden.",
+      "copyQuestion": "Kopieren: {{question}}"
     }
   }
 }

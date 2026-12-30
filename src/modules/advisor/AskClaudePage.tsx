@@ -5,6 +5,7 @@ import { useSnapshot } from '../../lib/useFinanceData'
 import { Disclosure, DisclosureGroup } from '../../components/ui/Disclosure'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { IconCopy } from '@tabler/icons-react'
 import '../../styles/admin.css'
 import './advisor.css'
 import { useToast } from '../../lib/notifyState'
@@ -94,6 +95,7 @@ function UseBlock() {
 function Examples() {
   const { t } = useTranslation()
   const id = useId()
+  const copy = useCopy()
   const snapshot = useSnapshot().data
   if (!snapshot) return null
   const { car, mortgage, currency } = examplePrices(snapshot)
@@ -105,7 +107,7 @@ function Examples() {
         t('modules.advisor.use.examples.2', { amount: fmtCurrency(mortgage, currency) }),
         t('modules.advisor.use.examples.3'),
         t('modules.advisor.use.examples.4', { month: fmtMonthName(exampleMonth(snapshot)) }),
-      ].map(question => <li key={question} className="row-list__row"><span className="row-list__text">{question}</span></li>)}
+      ].map(question => <li key={question} className="row-list__row"><span className="row-list__text">{question}</span><button type="button" className="icon-btn" aria-label={t('modules.advisor.copyQuestion', { question })} onClick={() => void copy(question)}><IconCopy size={18} stroke={1.75} aria-hidden="true" /></button></li>)}
     </ul>
   </>
 }

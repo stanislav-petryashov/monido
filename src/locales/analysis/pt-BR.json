@@ -60,7 +60,9 @@
       "expenseAbove": "As despesas estão {{amount}} acima do habitual.",
       "expenseAboveTop": "As despesas estão {{amount}} acima do habitual, principalmente {{category}} {{delta}}.",
       "expenseAbovePerMonth": "As despesas estão {{amount}} por mês acima do habitual.",
-      "expenseAbovePerMonthTop": "As despesas estão {{amount}} por mês acima do habitual, principalmente {{category}} {{delta}}."
+      "expenseAbovePerMonthTop": "As despesas estão {{amount}} por mês acima do habitual, principalmente {{category}} {{delta}}.",
+      "expenseAboveRare": "As despesas estão {{amount}} acima do habitual, a maior parte em {{category}}: {{spent}}.",
+      "expenseAbovePerMonthRare": "As despesas estão {{amount}} por mês acima do habitual, a maior parte em {{category}}: {{spent}}."
     },
     "split": "Dividir {{amount}} de {{month}}",
     "kpi": {
@@ -85,7 +87,8 @@
       "splitIncome": "Dividir receitas, {{amount}}",
       "usualNote_one": "Normalmente: como em {{count}} mês antes de {{month}}.",
       "usualNote_many": "Normalmente: como nos {{count}} meses antes de {{month}}.",
-      "usualNote_other": "Normalmente: como nos {{count}} meses antes de {{month}}."
+      "usualNote_other": "Normalmente: como nos {{count}} meses antes de {{month}}.",
+      "fromAccountsAll": "das contas"
     },
     "chart": {
       "label": "Receitas e despesas por mês: {{from}} – {{to}}",
@@ -111,7 +114,8 @@
       "noRate": "Uma linha não tem taxa de câmbio: o valor dela e as barras não foram calculados.",
       "usualHint": "O habitual é a mediana: metade desses meses ficou acima, metade abaixo.",
       "againstUsual": "diferença para um mês comum",
-      "againstUsualPerMonth": "diferença para um mês comum, por mês"
+      "againstUsualPerMonth": "diferença para um mês comum, por mês",
+      "noUsual": "não habitual"
     },
     "category": {
       "summary": "{{name}}: {{amount}} em {{period}}.",

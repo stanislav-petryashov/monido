@@ -49,7 +49,7 @@
     "close": { "title": "Once a month, a balance per account.", "sub": "The wizard checks that every account is filled in, then adds the month to the dashboard. Saved as you type." },
     "goals": { "title": "When you reach each goal.", "sub": "Dates from what the family actually saves, and what would move them." },
     "cashflow": { "title": "Where did the income go?", "sub": "A year at a glance: what you saved, what you spent and what the loans cost." },
-    "assets": { "title": "What the family owns, and whose it is.", "sub": "By type, owner and currency, with what changed over the month." },
+    "assets": { "title": "What the family owns, and whose it is.", "sub": "A panel per owner, joint property included, with what changed over the year." },
     "health": { "title": "How solid are we?", "sub": "Emergency fund, debt load and savings rate, each with its threshold and formula." },
     "phone": { "title": "The same numbers on your phone.", "sub": "Every page works on a small screen, in light and dark." }
   }

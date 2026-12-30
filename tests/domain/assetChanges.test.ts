@@ -218,6 +218,11 @@ describe('assetSeries', () => {
     expect(values({ owner: 'Noa' })).toEqual([10, null, null, 12])
     expect(values({ owner: 'Robin' })).toEqual([20, 21, null, null])
   })
+  it('an owner whose last holding is closed has 0, and nothing before the first one', () => {
+    const later = { ...s, capitalCoverage: s.capitalCoverage.map(c => ({ ...c, missingAccounts: [] })) }
+    expect(assetSeries(later, { owner: 'Noa' }).map(p => p.value)).toEqual([10, 0, null, 12])
+    expect(assetSeries({ ...later, balanceHistory: later.balanceHistory.slice(1) }, { owner: 'Noa' }).map(p => p.value)).toEqual([null, null, null, 12])
+  })
   it('one holding goes by its own balances', () => {
     expect(values({ kind: 'realEstate', name: 'House', member: 'Shared' })).toEqual([70, 70, null, 72])
     expect(values({ kind: 'account', name: 'Card', member: 'Robin' })).toEqual([20, 21, null, null])

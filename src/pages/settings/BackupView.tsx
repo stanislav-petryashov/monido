@@ -147,7 +147,7 @@ export function BackupView() {
           <button className="btn btn--ghost" disabled={busy} onClick={downloadCsv}>{t('data.params.csvExport')}</button>
         </div>}
         {!demo && <Notice tone="subtle">{t('data.params.filesPrivacy')}</Notice>}
-        {demo && <a className="link-accent" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>}
+        {demo && <a className="link-button" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>}
       </SettingsSection>
       {!demo && (
         <SettingsSection title={t('data.params.restoreSection')} description={canManage ? t('data.params.restoreNote') : undefined}>
@@ -155,7 +155,7 @@ export function BackupView() {
           {canManage && <>
             <div className="form-actions form-actions--start">
               <button className="btn btn--ghost" disabled={busy} onClick={() => picker.current?.click()}>{t('data.params.restoreFromFile')}</button>
-              <a className="link-accent" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>
+              <a className="link-button" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>
             </div>
             <Notice tone="warning">{t('data.params.restoreWarning')}</Notice>
             {selected && <RestoreDialog onBackup={backup.download} backupLabel={backup.label} busy={busy} file={selected.file} preview={selected.preview} onConfirm={restore} onClose={() => { if (!busy) setSelected(null) }} />}

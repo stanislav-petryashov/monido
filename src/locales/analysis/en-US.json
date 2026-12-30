@@ -59,7 +59,9 @@
       "expenseAbove": "Expenses are {{amount}} above the usual.",
       "expenseAboveTop": "Expenses are {{amount}} above the usual, most of all {{category}} {{delta}}.",
       "expenseAbovePerMonth": "Expenses are {{amount}} a month above the usual.",
-      "expenseAbovePerMonthTop": "Expenses are {{amount}} a month above the usual, most of all {{category}} {{delta}}."
+      "expenseAbovePerMonthTop": "Expenses are {{amount}} a month above the usual, most of all {{category}} {{delta}}.",
+      "expenseAboveRare": "Expenses are {{amount}} above the usual, most of it {{category}}: {{spent}}.",
+      "expenseAbovePerMonthRare": "Expenses are {{amount}} a month above the usual, most of it {{category}}: {{spent}}."
     },
     "split": "Split {{amount}} of {{month}}",
     "kpi": {
@@ -83,7 +85,8 @@
       "splitExpense": "Split expenses, {{amount}}",
       "splitIncome": "Split income, {{amount}}",
       "usualNote_one": "Usually: as in {{count}} month before {{month}}.",
-      "usualNote_other": "Usually: as in the {{count}} months before {{month}}."
+      "usualNote_other": "Usually: as in the {{count}} months before {{month}}.",
+      "fromAccountsAll": "from the accounts"
     },
     "chart": {
       "label": "Income and expenses by month: {{from}} – {{to}}",
@@ -109,7 +112,8 @@
       "noRate": "A line has no exchange rate: its amount and the bars are not counted.",
       "usualHint": "The usual is the median: half of those months were higher, half lower.",
       "againstUsual": "difference from a usual month",
-      "againstUsualPerMonth": "difference from a usual month, per month"
+      "againstUsualPerMonth": "difference from a usual month, per month",
+      "noUsual": "not usual"
     },
     "category": {
       "summary": "{{name}}: {{amount}} for {{period}}.",

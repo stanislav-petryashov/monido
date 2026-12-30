@@ -113,10 +113,11 @@
       "manual": {
         "heading": "Perguntar ao Claude sobre o dinheiro da família",
         "text": "Copie a pergunta pronta e cole no seu chat com o Claude. O Monido em si não envia nada.",
-        "preview": "Ver prévia da pergunta",
+        "preview": "Pergunta sobre o patrimônio da família",
         "note": "A pergunta traz os valores reais, mesmo quando eles estão ocultos na tela."
       },
-      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo."
+      "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo.",
+      "copyQuestion": "Copiar: {{question}}"
     }
   }
 }

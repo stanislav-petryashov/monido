@@ -1,6 +1,6 @@
 import { isoDate, monthOf, monthsBetween, shiftMonth } from './dates'
 import { convert, round2 } from './fx'
-import type { CoastFire, GoalAllocation, GoalItem, GoalRow, GoalStatus, GoalsPlan, HistoryPoint, Rates } from './types'
+import type { CoastFire, FinanceSnapshot, GoalAllocation, GoalItem, GoalRow, GoalStatus, GoalsPlan, HistoryPoint, Rates } from './types'
 
 /** The nominal yearly return the independence goal grows at when the family has not set its own (`expected_return`). */
 export const ANNUAL_RETURN = 0.08
@@ -112,10 +112,6 @@ export function fireValues(pv: number, shares: number[], annualReturn: number, m
 /** Whether the plan misses the goal's deadline: reached later, or never */
 export const missesDeadline = (a: Pick<GoalAllocation, 'status'>): boolean => a.status === 'at_risk' || a.status === 'unreachable'
 
-/** What the goals that miss their deadlines lack a month now: each one's need less what the plan gives it */
-export const lackPerMonth = (allocations: GoalAllocation[]): number =>
-  round2(allocations.filter(missesDeadline).reduce((s, a) => s + Math.max(0, a.requiredMonthlyBase - a.allocBase), 0))
-
 /** The plan while the savings are unknown (income and expenses not tracked): what the goals need, no shortfall, no pace. */
 export function unknownSavingsPlan(plan: GoalsPlan): GoalsPlan {
   return {
@@ -165,6 +161,13 @@ export function savingToMeet(goals: GoalRow[], ids: string[], saving: number | n
     else lo = mid
   }
   return hi
+}
+
+/** What to add to `saving` a month so that every goal makes its deadline, rounded up: Overview and Goals say the same figure; null as in savingToMeet */
+export function extraForAll(s: Pick<FinanceSnapshot, 'asOf' | 'goals' | 'baseCurrency' | 'expectedReturn'>, saving: number | null): number | null {
+  const goals = goalsInBase(s.goals.items, s.baseCurrency)
+  const meets = savingToMeet(goals, goals.map(g => g.id), saving, new Date(`${s.asOf.today}T12:00:00Z`), {}, s.baseCurrency, s.expectedReturn)
+  return meets === null || saving === null ? null : roundedUp(meets - saving)
 }
 
 /** What a goal gets a month from `month` on */

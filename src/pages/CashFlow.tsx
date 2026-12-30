@@ -11,6 +11,7 @@ import { ForecastPanel } from '../components/finance/ForecastPanel'
 import { PageError } from '../components/PageError'
 import { Disclosure, DisclosureGroup } from '../components/ui/Disclosure'
 import { Link } from '../components/ui/Link'
+import { OwnerAvatar } from '../components/ui/OwnerAvatar'
 import { SegmentedPills } from '../components/ui/SegmentedPills'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { assetRecordPaths } from '../lib/assetRecords'
@@ -130,10 +131,10 @@ export function CashFlow() {
   return (
     <div className="cf-page">
       <div className="cf-filters">
+        {people.length > 0 && <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} items={[null, ...people]} active={person}
+          onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}
           onKind={kind => setState({ kind, category: null })} onMonth={pick} />
-        {people.length > 0 && <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} items={[null, ...people]} active={person}
-          onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : ownerName(m))} />}
       </div>
 
       <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.usual} income={view.income}

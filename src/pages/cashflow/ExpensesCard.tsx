@@ -48,7 +48,7 @@ export function ExpensesCard({ expenses, flows, months, since, splitTo, open, on
     onToggle(null)
   }
 
-  const deltaText = (r: CategoryRow) => (r.delta === null ? '' : Math.round(r.delta) === 0 ? t('cashflowPage.expenses.asUsual') : signed(r.delta, plain))
+  const deltaText = (r: CategoryRow) => (r.usual === null ? t('cashflowPage.expenses.noUsual') : r.delta === null ? '' : Math.round(r.delta) === 0 ? t('cashflowPage.expenses.asUsual') : signed(r.delta, plain))
 
   return (
     <section className="card card--p" aria-labelledby="cf-expenses" onKeyDown={onKeyDown}>

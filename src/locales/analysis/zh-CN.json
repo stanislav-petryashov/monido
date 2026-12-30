@@ -58,7 +58,9 @@
       "expenseAbove": "支出比平常多{{amount}}。",
       "expenseAboveTop": "支出比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
       "expenseAbovePerMonth": "支出每月比平常多{{amount}}。",
-      "expenseAbovePerMonthTop": "支出每月比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。"
+      "expenseAbovePerMonthTop": "支出每月比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
+      "expenseAboveRare": "支出比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。",
+      "expenseAbovePerMonthRare": "支出每月比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。"
     },
     "split": "拆分{{month}}的{{amount}}",
     "kpi": {
@@ -81,7 +83,8 @@
       "fromAccounts": "其中 {{amount}} 取自账户",
       "splitExpense": "拆分支出，{{amount}}",
       "splitIncome": "拆分收入，{{amount}}",
-      "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。"
+      "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。",
+      "fromAccountsAll": "取自账户"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -107,7 +110,8 @@
       "noRate": "有一行缺少汇率：其金额和条形未计算。",
       "usualHint": "平常值是中位数：这些月份中一半更高，一半更低。",
       "againstUsual": "与平常月份的差额",
-      "againstUsualPerMonth": "与平常月份的差额（每月）"
+      "againstUsualPerMonth": "与平常月份的差额（每月）",
+      "noUsual": "平常没有"
     },
     "category": {
       "summary": "{{name}}：{{period}}共{{amount}}。",

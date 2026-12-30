@@ -379,7 +379,7 @@ export function AccountsView() {
         members={familyOrder}
         baseCurrency={capital ? snapshot?.baseCurrency ?? null : null}
         who={filterable ? who : null}
-        selected={sel ? accKey(sel) : null}
+        selected={sel && paneVisible ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
         empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
       />
@@ -457,7 +457,7 @@ export function AccountsView() {
               )
             } />
         </div>
-      ) : (
+      ) : accounts.length > 0 && !paneVisible ? null : (
         <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : wizard.isPending || firstClosePending ? null : t('data.accounts.addFirst')}</div>
       )}
     </>}

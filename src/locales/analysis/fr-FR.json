@@ -60,7 +60,9 @@
       "expenseAbove": "Les dépenses sont supérieures de {{amount}} à l’habitude.",
       "expenseAboveTop": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout {{category}} {{delta}}.",
       "expenseAbovePerMonth": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude.",
-      "expenseAbovePerMonthTop": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout {{category}} {{delta}}."
+      "expenseAbovePerMonthTop": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout {{category}} {{delta}}.",
+      "expenseAboveRare": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout pour {{category}} : {{spent}}.",
+      "expenseAbovePerMonthRare": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout pour {{category}} : {{spent}}."
     },
     "split": "Répartir {{amount}} ({{month}})",
     "kpi": {
@@ -85,7 +87,8 @@
       "splitIncome": "Répartir les revenus, {{amount}}",
       "usualNote_one": "D’habitude : comme sur {{count}} mois avant {{month}}.",
       "usualNote_many": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}."
+      "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
+      "fromAccountsAll": "pris sur les comptes"
     },
     "chart": {
       "label": "Revenus et dépenses par mois : {{from}} – {{to}}",
@@ -111,7 +114,8 @@
       "noRate": "Une ligne n’a pas de taux de change : son montant et les barres ne sont pas calculés.",
       "usualHint": "L’habituel est la médiane : la moitié de ces mois étaient au-dessus, l’autre moitié en dessous.",
       "againstUsual": "écart avec un mois habituel",
-      "againstUsualPerMonth": "écart avec un mois habituel, par mois"
+      "againstUsualPerMonth": "écart avec un mois habituel, par mois",
+      "noUsual": "inhabituel"
     },
     "category": {
       "summary": "{{name}} : {{amount}} pour {{period}}.",

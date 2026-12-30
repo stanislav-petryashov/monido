@@ -410,7 +410,7 @@ export function MonthCloseView() {
     const flowText = (value: number, expense: boolean) => hidden ? PRIVACY_MASK : (value > 0 ? expense ? '−' : '+' : '') + fmtCurrency(value, r.currency)
     const summary = allFlows ? <><span className="close-ops__summary">
       <span>{t('charts.income')} <b>{flowText((active ?? 0) + (passive ?? 0), false)}</b></span>
-      <span>{t('data.field.expense')} <b>{flowText(expense ?? 0, true)}</b></span>
+      <span>{t('charts.expenses')} <b>{flowText(expense ?? 0, true)}</b></span>
     </span> <span className="sr-only">{t('data.close.operations')}: {label(r)}</span></> : <span>{t('data.close.operations')}<span className="sr-only">: {label(r)}</span></span>
     const deposits = canEdit && tracksTransfers(r.class)
     const brokerHelp = (deposits || (m.flows && r.class === 'broker')) && (

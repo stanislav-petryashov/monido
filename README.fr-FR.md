@@ -48,7 +48,7 @@ Les données sont conservées dans un volume Docker nommé d’après le dossier
 
 ![Où sont passés les revenus : un an de revenus par source, répartis entre votre épargne, les catégories de dépenses et les intérêts d’emprunt.][Screens/fr-FR/cashflow]
 
-![Ce que possède la famille, et à qui. Par type, propriétaire et devise, avec ce qui a changé sur le mois.][Screens/fr-FR/assets]
+![Ce que possède la famille, et à qui. Un panneau par propriétaire, biens communs compris, avec ce qui a changé sur l’année.][Screens/fr-FR/assets]
 
 ![Sommes-nous solides ? Épargne de précaution, endettement et taux d’épargne, chacun avec son seuil et sa formule.][Screens/fr-FR/health]
 

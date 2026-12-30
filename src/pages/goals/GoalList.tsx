@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ProgressTrack } from '../../components/ui/ProgressTrack'
-import { roundedUp } from '../../domain/goals'
 import { fmtPct } from '../../lib/formatters'
 import { statusLine } from './text'
 import { progressOf, type GoalLine } from './view'
@@ -12,7 +11,7 @@ interface GoalListProps {
   saving: number | null
   /** What the goals need a month to make their deadlines */
   need: number
-  /** What to add to the saving so that every goal makes its deadline (savingToMeet); null: they all do, or one cannot any more */
+  /** What to add to the saving so that every goal makes its deadline (extraForAll); null: they all do, or one cannot any more */
   extra: number | null
   /** What of the saving no goal takes (0 or below: nothing) */
   spare: number
@@ -42,7 +41,7 @@ export function GoalList({ lines, saving, need, extra, spare, basis, selected, o
         <div className="gl-total__v num">{fmt(saving ?? need)}</div>
         <p className="gl-total__m">
           {saving === null ? t('goalsPage.list.needOffMeta') : basis}
-          {extra !== null && ` ${t('goalsPage.list.extra', { amount: fmt(roundedUp(extra)) })}`}
+          {extra !== null && ` ${t('goalsPage.list.extra', { amount: fmt(extra) })}`}
           {saving !== null && need > 0 && allInTime && Math.round(spare) > 0 && ` ${t('goalsPage.list.enough', { amount: fmt(spare) })}`}
         </p>
       </div>

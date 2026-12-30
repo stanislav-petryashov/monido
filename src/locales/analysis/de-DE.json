@@ -59,7 +59,9 @@
       "expenseAbove": "Die Ausgaben liegen {{amount}} über dem Üblichen.",
       "expenseAboveTop": "Die Ausgaben liegen {{amount}} über dem Üblichen, am meisten {{category}} {{delta}}.",
       "expenseAbovePerMonth": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen.",
-      "expenseAbovePerMonthTop": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, am meisten {{category}} {{delta}}."
+      "expenseAbovePerMonthTop": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, am meisten {{category}} {{delta}}.",
+      "expenseAboveRare": "Die Ausgaben liegen {{amount}} über dem Üblichen, das meiste ging an {{category}}: {{spent}}.",
+      "expenseAbovePerMonthRare": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, das meiste ging an {{category}}: {{spent}}."
     },
     "split": "{{amount}} von {{month}} aufteilen",
     "kpi": {
@@ -83,7 +85,8 @@
       "splitExpense": "Ausgaben aufteilen, {{amount}}",
       "splitIncome": "Einnahmen aufteilen, {{amount}}",
       "usualNote_one": "Üblich: wie in {{count}} Monat vor {{month}}.",
-      "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}."
+      "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}.",
+      "fromAccountsAll": "von den Konten"
     },
     "chart": {
       "label": "Einnahmen und Ausgaben nach Monat: {{from}} – {{to}}",
@@ -109,7 +112,8 @@
       "noRate": "Für eine Zeile fehlt der Wechselkurs: Ihr Betrag und die Balken sind nicht berechnet.",
       "usualHint": "Das Übliche ist der Median: Die Hälfte dieser Monate lag höher, die Hälfte niedriger.",
       "againstUsual": "Unterschied zu einem üblichen Monat",
-      "againstUsualPerMonth": "Unterschied zu einem üblichen Monat, pro Monat"
+      "againstUsualPerMonth": "Unterschied zu einem üblichen Monat, pro Monat",
+      "noUsual": "sonst nicht"
     },
     "category": {
       "summary": "{{name}}: {{amount}} für {{period}}.",

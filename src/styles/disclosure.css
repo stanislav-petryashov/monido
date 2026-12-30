@@ -9,7 +9,7 @@
 .disclosure--row > summary:focus-visible { outline-offset: -2px; }
 .disclosure--row > summary > .disclosure__chevron { grid-column: 3; }
 .disclosure__title { margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; }
-.disclosure__hint { color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.disclosure__hint { color: var(--text-2); font-size: var(--fs-sm); text-align: right; }
 .disclosure--row > .disclosure__body { padding: var(--sp-1) var(--sp-3) var(--sp-3); min-width: 0; }
 .disclosure--inline > summary { display: inline-flex; align-items: center; gap: var(--sp-05); min-height: 32px; color: var(--text-2); font-size: var(--fs-sm); }
 .disclosure--inline > summary:hover { color: var(--text-1); }

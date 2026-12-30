@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { PageError } from '../components/PageError'
 import { WarningsBanner } from '../components/WarningsBanner'
 import { PageSkeleton } from '../components/ui/Skeleton'
-import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
+import { allocateGoals, extraForAll, goalsInBase } from '../domain/goals'
 import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtMonthRange } from '../lib/formatters'
@@ -78,11 +78,7 @@ export function Goals() {
   const need = whatIfPlan?.totalRequiredBase ?? snapshot?.goals.plan.totalRequiredBase ?? 0
   const spare = (whatIfPlan ?? snapshot?.goals.plan)?.surplusBase ?? 0
   // what to add so that every goal makes its deadline: up to fifty runs of the plan
-  const extra = useMemo(() => {
-    if (!snapshot || saving === null) return null
-    const meets = savingToMeet(goalsInBase(snapshot.goals.items, snapshot.baseCurrency), lines.map(l => l.id), saving, planToday(snapshot), {}, snapshot.baseCurrency, snapshot.expectedReturn)
-    return meets === null ? null : meets - saving
-  }, [snapshot, lines, saving])
+  const extra = useMemo(() => (snapshot ? extraForAll(snapshot, saving) : null), [snapshot, saving])
 
   if (m.isLoading || snapshotQuery.isLoading) return <PageSkeleton />
   if (m.error || !m.data || !snapshot) return <PageError onRetry={() => { void m.refetch(); void snapshotQuery.refetch() }} retrying={m.isFetching || snapshotQuery.isFetching} />

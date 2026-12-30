@@ -36,7 +36,7 @@ const SOCIAL = { width: 1280, height: 640, maxBytes: 1024 * 1024 }
 const GALLERY: { key: Exclude<ScreenshotKey, 'hero' | 'phone'>; route: string; from: string }[] = [
   { key: 'close', route: '/close', from: 'main .card' },
   { key: 'goals', route: '/goals', from: 'main .card' },
-  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .summary-split' },
+  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .side-split' },
   { key: 'assets', route: '/assets', from: 'main .card' },
   { key: 'health', route: '/health', from: 'main h2' },
 ]
@@ -164,7 +164,7 @@ li.debt { background: none; outline: 1.5px dashed var(--rule); outline-color: rg
 .flow path { stroke: var(--primary); stroke-opacity: .4; stroke-width: 1.5; }
 .flow path.debt { stroke: var(--text-1); stroke-opacity: .5; stroke-dasharray: 4 5; }
 .flow circle { fill: var(--primary); }
-.card { left: 792px; top: ${top + target - 165}px; width: 576px; }`)
+.card { left: 792px; top: ${top + target - 280}px; width: 560px; padding: 32px; }`)
 }
 
 /** A gallery image: the caption over a crop of the real screen, cut off by the bottom edge. */
@@ -206,7 +206,7 @@ ul { position: absolute; left: 64px; bottom: 48px; width: 560px; margin: 0; padd
 li { display: flex; gap: 8px; padding: 9px 12px; background: var(--paper); border-radius: 12px; font-size: 15px; }
 li.debt { background: none; outline: 1.5px dashed rgb(22 38 47 / .2); }
 .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card { left: 680px; top: 160px; width: 560px; }`)
+.card { left: 736px; top: 80px; width: 480px; padding: 28px; }`)
 }
 
 /** A signed-in browser context at the family's language, with the clock on the 25th of the open month: the data is then a
@@ -278,12 +278,12 @@ async function shootGoals(context: BrowserContext, base: string, fire: string): 
   return png
 }
 
-/** The left part of the Overview's net worth card: the figure, its changes and the owned-versus-loans bar. */
+/** The Overview's ring with the net worth in its middle. */
 async function shootCard(context: BrowserContext, base: string): Promise<Buffer> {
   const page = await open(context, base)
-  const box = await page.locator('.nw').first().boundingBox()
-  if (!box) throw new Error('Overview: no net worth card')
-  const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: Math.min(box.width * 0.5, 620), height: box.height } })
+  // the lines lead to a list the picture leaves out
+  await page.addStyleTag({ content: '.capital__wires { visibility: hidden }' })
+  const png = await page.locator('.capital-dial').first().screenshot()
   await page.close()
   return png
 }

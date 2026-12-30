@@ -11,6 +11,8 @@ interface Side { name: string; lines: string[]; note: string; amount: number; to
 /** The least height of the picture and the part of it that stands for the whole amount */
 const MIN_HEIGHT = 340, BODY = 270
 const BAR = 10, GAP = 12, LINE = 17
+/** The line above the picture that names its middle bar */
+const CAPTION = 24
 /** The room of the names on each side; narrower than HALF there is none on the left */
 const LEFT = 178, RIGHT = 190, HALF = 560
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -74,7 +76,7 @@ export function MoneyFlow({ flow, fmt }: { flow: Flow; fmt: (v: number) => strin
   return (
     <div ref={ref} className="cf-flow">
       {half && <FactList rows={sources.map(s => ({ key: s.name, label: s.name, value: s.note }))} />}
-      <svg viewBox={`0 0 ${round1(W)} ${H}`} role="img" aria-label={t('cashflowPage.flow.describe', { sources: list(sources), uses: list(uses) })}>
+      <svg viewBox={half ? `0 0 ${round1(W)} ${H}` : `0 -${CAPTION} ${round1(W)} ${H + CAPTION}`} role="img" aria-label={t('cashflowPage.flow.describe', { sources: list(sources), uses: list(uses) })}>
         {left.map(s => (
           <g key={s.name}>
             <path className={`cf-flow__band cf-flow__band--${s.tone}`} d={band(lx + BAR, s.y, mx, s.mid, s.h)} />
@@ -90,7 +92,7 @@ export function MoneyFlow({ flow, fmt }: { flow: Flow; fmt: (v: number) => strin
           </g>
         ))}
         <rect className="cf-flow__whole" x={mx} y={top} width={BAR} height={BODY} rx={2} />
-        {!half && <text className="cf-flow__name" x={mx + BAR / 2} y={top - 12} textAnchor="middle">{t(overspent ? 'cashflowPage.flow.wentOut' : 'cashflowPage.flow.cameIn', { amount: fmt(flow.total) })}</text>}
+        {!half && <text className="cf-flow__name" x={mx + BAR / 2} y={12 - CAPTION} textAnchor="middle">{t(overspent ? 'cashflowPage.flow.wentOut' : 'cashflowPage.flow.cameIn', { amount: fmt(flow.total) })}</text>}
       </svg>
     </div>
   )
