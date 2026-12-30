@@ -12,12 +12,13 @@ import { Notice } from '../../src/components/ui/Notice'
 import { SHARED_MEMBER } from '../../src/domain/names'
 import { OwnerAvatar } from '../../src/components/ui/OwnerAvatar'
 import { ProgressTrack } from '../../src/components/ui/ProgressTrack'
+import { BigFigure, SummarySplit } from '../../src/components/ui/SummarySplit'
 import { Ring } from '../../src/components/ui/Ring'
 import { SectionLabel } from '../../src/components/ui/SectionLabel'
 import { PageSkeleton, Skeleton } from '../../src/components/ui/Skeleton'
 import type { DesignEntry } from '../registry'
 import { ShowAll } from '../../src/components/ui/ShowAll'
-import { ConfirmSample, DialogSample, PasswordSample, OwnerPillsSample, PillsSample, RadioMenuSample, SwitchSample, ToastSample } from '../samples'
+import { ConfirmSample, DialogSample, PasswordSample, FactsSample, OwnerPillsSample, PillsSample, RadioMenuSample, SwitchSample, ToastSample } from '../samples'
 
 const MEMBERS = ['Alex', 'Sam']
 const ui = (file: string) => `src/components/ui/${file}`
@@ -57,6 +58,19 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (blue fill).', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
     { label: 'compact', render: () => <ProgressTrack pct={42} label="Emergency fund" valueText="42%" /> },
     { label: 'tall, full', render: () => <ProgressTrack pct={100} label="Car" valueText="100%" size="tall" /> },
+  ] },
+  { name: 'SummarySplit', use: 'A card whose list or picture has its totals and its one button beside it; for a plain card use Card.', kind: 'component', from: ui('SummarySplit.tsx'), owner: 'src/styles/summary-split.css', variants: [
+    { label: 'default', render: () => (
+      <SummarySplit labelledBy="design-split" side={<><BigFigure value="93%" label="of October's expenses split" pct={93} /><FactsSample /></>}>
+        <h2 className="panel-title" id="design-split">Categories by month</h2>
+      </SummarySplit>
+    ) },
+  ] },
+  { name: 'BigFigure', use: 'The one large figure of a summary: a share with its bar; not for an amount.', kind: 'component', from: ui('SummarySplit.tsx'), owner: 'src/styles/summary-split.css', variants: [
+    { label: 'default', render: () => <BigFigure value="35.7%" label="of income saved, usually 34.1%" pct={35.7} /> },
+  ] },
+  { name: 'FactRows', use: 'A summary\'s lines, each a name with its amount; a row of figures at the head of a record is RecordKpis.', kind: 'component', from: ui('SummarySplit.tsx'), owner: 'src/styles/summary-split.css', variants: [
+    { label: 'default', render: () => <FactsSample /> },
   ] },
   { name: 'Ring', use: 'One score in a ring (financial health); not a chart of several values.', kind: 'component', from: ui('Ring.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'large', render: () => <Ring pct={72} label="Health" /> },

@@ -1,0 +1,20 @@
+/* A card in two: the list or the picture, and its summary (src/components/ui/SummarySplit.tsx) */
+.summary-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-4); }
+.summary-split__main, .summary-split__side { min-width: 0; }
+.summary-split__side { display: grid; align-content: start; gap: var(--sp-2); padding-inline-start: var(--sp-4); border-inline-start: 1px solid var(--rule); }
+.summary-split__side > .btn { padding-block: var(--sp-05); text-wrap: balance; }
+.summary-split__side > .note { margin: 0; }
+.big-figure { display: grid; }
+.big-figure__value { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.75); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.big-figure__label { margin-bottom: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
+.fact-rows { margin: 0; }
+.fact-rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); padding-block: var(--sp-15); }
+.fact-rows > div + div { border-top: 1px solid var(--rule); }
+.fact-rows dt { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.fact-rows dt > small { display: block; color: var(--text-3); font-size: var(--fs-sm); }
+.fact-rows dd { margin: 0; color: var(--text-1); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container workspace (width < 48rem) {
+  .summary-split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .summary-split__side { order: -1; padding: 0 0 var(--sp-3); border: 0; border-bottom: 1px solid var(--rule); }
+  .big-figure__value { font-size: calc(var(--fs-2xl) * 1.25); }
+}

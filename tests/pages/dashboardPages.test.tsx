@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { SHARED_MEMBER } from '../../src/domain/names'
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { Overview } from '../../src/pages/Overview'
 import { Assets } from '../../src/pages/Assets'
@@ -16,7 +17,7 @@ vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 const PAGES: [string, ReactElement, string[]][] = [
   ['Overview', <Overview />, ['What net worth is made of', 'Financial health']],
   ['Assets', <Assets />, ['Whole family', 'City apartment']],
-  ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
+  ['CashFlow', <CashFlow />, ['Came in', 'Spent more than came in', 'Expenses by category', 'Where the money came from and where it went']],
   ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Saved for it now']],
 ]
 
@@ -55,24 +56,18 @@ describe('load failure', () => {
 describe('key figures from the snapshot', () => {
   const row = { month: '2031-06', member: 'Robin', currency: 'USD', active: 0, passive: 0, activeBase: 0, passiveBase: 0 }
 
-  it('CashFlow breaks the flows down by member', () => {
-    const snapshot = flowsSnapshot()
-    const { container } = renderPage(<CashFlow />, snapshot)
-    const who = container.querySelector('.cf-who')!
-    expect(within(who as HTMLElement).getByText(snapshot.members[0])).toBeInTheDocument()
-    expect(who).toHaveTextContent('$10,480')
-    expect(screen.queryByText('No data')).toBeNull()
-  })
-
   it('CashFlow counts loan payments to the loan owner, not as an account', () => {
     const base = makeSnapshot()
     const rows = [
       { ...row, bank: 'Lumiora Bank', active: 6320, activeBase: 6320, expense: 1480, expenseBase: 1480 },
       { ...row, bank: 'Car loan', expense: 538, expenseBase: 538, loan: true as const },
+      { ...row, member: SHARED_MEMBER, bank: 'Brisaluna Bank', active: 400, activeBase: 400, expense: 600, expenseBase: 600 },
     ]
-    const { container } = renderPage(<CashFlow />, makeSnapshot({ cashflow: { ...base.cashflow, rows } }))
-    expect([...container.querySelectorAll('.cf-who tbody tr')].map(r => r.textContent)).toEqual(['RRobin$6,320$2,018'])
-    expect(screen.getByText("Loan payments count to the loan's owner.")).toBeInTheDocument()
+    renderPage(<CashFlow />, makeSnapshot({ cashflow: { ...base.cashflow, rows } }))
+    expect([...document.querySelectorAll('.cf-people li')].map(r => r.textContent)).toEqual([
+      'RRobincame in $6,320, went out $2,018$4,302saved, 68.1%', expect.stringMatching(/Jointcame in \$400, went out \$600\$200overspent$/),
+    ])
+    expect(within(screen.getByRole('group', { name: 'Whose income and expenses' })).getAllByRole('button').map(b => b.textContent)).toEqual(['Whole family', 'Robin', 'Joint'])
   })
 })
 
@@ -86,19 +81,19 @@ describe('CashFlow spending by category', () => {
     ],
     allocatedBase: 3238, totalBase: 3809, unallocatedBase: 571, coveragePct: 85,
   }]) => flowsSnapshot({ spending: { months, mandatory } })
-  const card = () => within(screen.getByRole('region', { name: 'Where the money went' }))
+  const card = () => within(screen.getByRole('region', { name: 'Expenses by category' }))
 
   it('shows the categories by kind and what is not split; no mandatory line (its 3 months are the cushion\'s rule, not this page\'s usual)', () => {
     renderPage(<CashFlow />, spending({ perMonthBase: 2400, months: 3 }))
-    expect(card().getByText('$3,809')).toBeInTheDocument()
+    expect(screen.getByText('Went out')).toBeInTheDocument()
     expect(card().getByRole('button', { name: /^Housing/ })).toHaveTextContent('$2,400')
     // the reserved category is titled by its translation key, not by the stored name
     expect(card().getByRole('button', { name: /^Loan payments/ })).toBeInTheDocument()
     expect(card().queryByText('loan_payments')).toBeNull()
-    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Not split, Split$571')
+    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Expenses without a category$571')
     expect(screen.queryByText(/Mandatory spending:/)).toBeNull()
   })
-  it('a line without a rate: the sums are unknown, not zero — dashes, no track, and the card says why', () => {
+  it('a line without a rate: the sums are unknown, not zero — dashes, no bars, and the card says why', () => {
     const months: CategorisedMonth[] = [{
       month: '2031-06',
       categories: [
@@ -108,13 +103,12 @@ describe('CashFlow spending by category', () => {
       allocatedBase: 300, totalBase: null, unallocatedBase: null, coveragePct: null,
     }]
     renderPage(<CashFlow />, spending(null, months))
-    expect(card().getByText('A line has no exchange rate: its amount and the shares are not counted.')).toBeInTheDocument()
-    expect(card().queryByRole('img', { name: /Mandatory, loans/ })).toBeNull()
+    expect(card().getByText('A line has no exchange rate: its amount and the bars are not counted.')).toBeInTheDocument()
     expect(card().getByRole('button', { name: /^Housing/ })).toHaveTextContent('—')
-    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Not split, Split—')
+    expect([...document.querySelectorAll('.cf-group')].at(-1)).toHaveTextContent('Expenses without a category—')
     expect(card().getByRole('button', { name: /^Cafes/ })).toHaveTextContent('$300')
   })
-  it('has no Not split row when the categories cover the month', () => {
+  it('has no remainder row when the categories cover the month', () => {
     const full = [{
       month: '2031-06',
       categories: [{ categoryId: 2, name: 'Housing', kind: 'mandatory' as const, flow: 'expense' as const, oneOff: false, amountBase: 2400 }],
@@ -122,7 +116,7 @@ describe('CashFlow spending by category', () => {
     }]
     renderPage(<CashFlow />, spending(null, full))
     expect(card().getByRole('button', { name: /^Housing/ })).toBeInTheDocument()
-    expect(card().queryByText('Not split')).toBeNull()
+    expect(card().queryByText('Expenses without a category')).toBeNull()
   })
 
   it('without category data the card says so and links to /cashflow/categories', () => {
@@ -142,25 +136,22 @@ describe('CashFlow income by source', () => {
     allocatedBase: 6200, totalBase: 6730, unallocatedBase: 530, coveragePct: 92.1, ...over,
   })
   const withIncome = (months: CategorisedMonth[]) => flowsSnapshot({ income: { months } })
-  const card = () => within(screen.getByRole('region', { name: 'Where it came from' }))
+  const card = () => within(screen.getByRole('region', { name: 'Where the money came from and where it went' }))
 
   it('shows the sources, the unsplit rest and the one-off line; the heading is the #income anchor', () => {
     renderPage(<CashFlow />, withIncome([month()]))
-    expect(screen.getByRole('heading', { name: 'Where it came from' }).id).toBe('income')
-    expect(card().getByText('Salary')).toBeInTheDocument()
-    expect(card().getByText('Rent')).toBeInTheDocument()
-    expect(card().getByText(/^Not split/).closest('li')).toHaveTextContent('$530')
+    expect(screen.getByRole('heading', { name: 'Where the money came from and where it went' }).id).toBe('income')
+    expect(card().getByRole('img', { name: /Salary \$5,000; Bonus \$800; Income without a category \$530; Rent \$400|Salary \$5,000; Bonus \$800; Rent \$400; Income without a category \$530/ })).toBeInTheDocument()
     expect(card().getByText('One-off income $800 (Bonus) is not counted in forecasts.')).toBeInTheDocument()
   })
-  it('has no Not split row when everything is split, and no one-off line without one-off sources', () => {
+  it('has no remainder when everything is split, and no one-off line without one-off sources', () => {
     renderPage(<CashFlow />, withIncome([month({ categories: [cat(1, 'Salary', 'active', 6730)], allocatedBase: 6730, unallocatedBase: 0, coveragePct: 100 })]))
-    expect(card().queryByText(/^Not split/)).toBeNull()
+    expect(card().queryByText(/^Income without/)).toBeNull()
     expect(card().queryByText(/One-off income/)).toBeNull()
   })
-  it('without income lines in the month: active and passive, and the card says the income is not split', () => {
+  it('without income lines in the month all of it has no category', () => {
     renderPage(<CashFlow />, withIncome([month({ month: '2031-05' })]))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320Passive $410 (6.1%)')
-    expect(card().getByText('Income of the period is not split by category.')).toBeInTheDocument()
+    expect(card().getByRole('img')).toHaveAccessibleName(expect.stringContaining('Income without a category $6,730'))
   })
 })
 
@@ -195,17 +186,10 @@ describe('module-dependent blocks', () => {
     expect(screen.getByRole('link', { name: 'Settings → General' })).toHaveAttribute('href', '/settings/general')
   })
 
-  it('CashFlow without health still shows the savings rate', () => {
+  it('CashFlow without health still says what was overspent', () => {
     renderPage(<CashFlow />, flowsSnapshot({ health: null }))
-    expect(screen.getByText('Savings rate').closest('.kpi')).toHaveTextContent('−55.7%')
+    expect(document.querySelector('.cf-over')).toHaveTextContent('$3,750')
   })
-
-  it('CashFlow without health still shows passive income and no emergency fund', () => {
-    renderPage(<CashFlow />, flowsSnapshot({ health: null }))
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Passive $410')
-    expect(screen.queryByText(/Emergency fund/)).toBeNull()
-  })
-
 })
 
 describe('one owner page per metric', () => {

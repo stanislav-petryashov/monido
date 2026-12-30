@@ -339,7 +339,7 @@ h2 { text-wrap: balance; }
   border-radius: var(--r-tile);
 }
 /* The bar track: shares, progress and terms; the page sets its height and what fills it */
-.cf-track, .re-track, .gl-track, .acc-where__bar, .household-review__track, .equity-breakdown__track, .ln-time__bar {
+.re-track, .gl-track, .acc-where__bar, .household-review__track, .equity-breakdown__track, .ln-time__bar {
   background: var(--track);
   border-radius: var(--r-pill);
 }

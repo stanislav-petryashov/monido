@@ -60,7 +60,7 @@ describe('windowRows / summarize', () => {
   })
   it('averages over months that have data', () => {
     expect(summarize(converted, '2030-04', 3)).toEqual({
-      months: 2, incomePerMonth: 2334, expensePerMonth: 1290, passivePerMonth: 84, netPerMonth: 1044, ratePct: 44.73,
+      months: 2, incomePerMonth: 2334, expensePerMonth: 1290, passivePerMonth: 84, netPerMonth: 1044, ratePct: 44.7,
     })
     expect(summarize(converted, '2030-04', 1)).toMatchObject({ months: 1, ratePct: 60 })
   })

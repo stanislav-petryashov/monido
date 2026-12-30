@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ProgressTrack } from '../../components/ui/ProgressTrack'
+import { BigFigure } from '../../components/ui/SummarySplit'
 import type { AccountKey } from '../../domain/accounts'
 import type { MonthCloseState } from '../../domain/api'
 import { fmtNum, fmtPct } from '../../lib/formatters'
@@ -16,13 +16,7 @@ export function CloseMeter({ filled, total }: { filled: number; total: number })
   const label = t('data.close.filledShare', { filled: fmtNum(filled, 0), count: total })
   // rounded down, but not to zero: 100% only once every account is in
   const pct = Math.max(filled > 0 ? 1 : 0, Math.floor(filled / total * 100))
-  return (
-    <div className="close-meter">
-      <span className="close-meter__value">{fmtPct(pct, { digits: 0 })}</span>
-      <span className="close-meter__label">{label}</span>
-      <ProgressTrack pct={pct} label={label} size="tall" />
-    </div>
-  )
+  return <BigFigure value={fmtPct(pct, { digits: 0 })} label={label} pct={pct} />
 }
 
 interface CloseSummaryProps {

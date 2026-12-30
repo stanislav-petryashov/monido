@@ -48,7 +48,7 @@ export const renderScreen = () => renderAdmin(<DataPage screen={MonthCloseView} 
 export const closable = (button: HTMLElement) => !button.matches(':disabled') && button.getAttribute('aria-disabled') !== 'true'
 
 /** The summary's count: "filled, 1 of 2 accounts" */
-export const barFigure = () => document.querySelector('.close-meter__label')?.textContent ?? null
+export const barFigure = () => document.querySelector('.big-figure__label')?.textContent ?? null
 
 /** Opens an account's income and expenses and returns the button there that splits them by category */
 export async function breakDownButton(name: string) {

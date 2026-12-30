@@ -14,7 +14,7 @@ describe('the Overview stylesheet', () => {
   })
 
   it('lets the text-sized window frame determine its height without shrinking labels', () => {
-    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .re-chart, .wchart, .cfband, .cf-detail__chart, .ln-ends__chart, .acc-flows')
+    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .re-chart, .wchart, .cf-months, .cf-detail__chart, .ln-ends__chart, .acc-flows')
     expect(chart).toMatch(/width:\s*100%/)
     expect(chart).toMatch(/height:\s*auto/)
     expect(chart).not.toMatch(/max-height:/)

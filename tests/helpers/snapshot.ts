@@ -112,7 +112,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     trackFlows: true,
     warnings: [{ code: 'fx_fallback', ref: 'RUB 2031-07-01', params: { currency: 'RUB', date: '2031-07-01', used: '2031-06-30' } }],
     moneyAtHand: null, goalMoney: 0, answersDue: false,
-    capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],
+    capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], memberCategories: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],
     ...over,
   }
   // buildSnapshot says these of every closed month; here each month of the history or with flows is complete

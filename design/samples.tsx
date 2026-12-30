@@ -23,6 +23,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Dialog } from '../src/components/ui/Dialog'
 import { PasswordInput } from '../src/components/ui/PasswordInput'
 import { RadioMenu } from '../src/components/ui/RadioMenu'
+import { FactRows } from '../src/components/ui/SummarySplit'
 import { SegmentedPills } from '../src/components/ui/SegmentedPills'
 import { Switch } from '../src/components/ui/Switch'
 import { useModalDialog } from '../src/components/ui/useModalDialog'
@@ -37,6 +38,11 @@ export function SwitchSample({ disabled = false }: { disabled?: boolean }) {
 }
 
 const PERIODS = ['month', 'quarter', 'year', 'all'] as const
+export function FactsSample() {
+  const { fmt } = useDashboard()
+  return <FactRows items={[{ label: 'Came in', note: `usually ${fmt(4714)}`, value: fmt(4721) }, { label: 'Went out', note: `usually ${fmt(3125)}`, value: fmt(3038) }]} />
+}
+
 export function PillsSample() {
   const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
   return <SegmentedPills items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" />

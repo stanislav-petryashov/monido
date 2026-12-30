@@ -1,5 +1,5 @@
 import { latestMonth, monthOf, shiftMonth } from './dates'
-import { convertRounded, round2 } from './fx'
+import { convertRounded, round2, roundTo } from './fx'
 import type { CashflowInput, CashflowRowBase, LoanPaymentInput, MonthFlow, MonthTotals, RateLookup, SavingsSummary } from './types'
 
 /** Every row converted to the `base` currency at the rate of the first day of its month. */
@@ -87,9 +87,9 @@ export function windowRows(rows: CashflowRowBase[], endMonth: string | null, sta
   return rows.filter(r => r.month >= start && r.month <= endMonth)
 }
 
-/** Savings rate, %: (income − expenses) ÷ income; null without income. One formula for cash flow and health. */
+/** Savings rate, %: (income − expenses) ÷ income, to the tenth every screen shows, so that none rounds it a second time; null without income. One formula for cash flow and health. */
 export function savingsRate(income: number, expense: number): number | null {
-  return income > 0 ? ((income - expense) / income) * 100 : null
+  return income > 0 ? roundTo(((income - expense) / income) * 100, 1) : null
 }
 
 /** How many months of expenses liquid money covers; null without expenses. */

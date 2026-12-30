@@ -426,9 +426,6 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-status__check { color: var(--warning-text); }
 .close-side__body > .btn { justify-content: center; }
 .close-side__body > .close-status { margin-top: calc(var(--sp-2) * -1); text-align: center; }
-.close-meter { display: grid; margin-top: var(--sp-1); }
-.close-meter__value { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.75); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
-.close-meter__label { margin-bottom: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
 .close-add { margin-top: var(--sp-2); }
 
 /* the month's sum and the loan payments side by side; alone, a card takes the row */
@@ -496,7 +493,6 @@ html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
   .close-table--owners .close-ops__toggle:has(.close-ops__summary) { padding-inline: 0; }
   .close-ops__summary + .disclosure__chevron { display: none; }
   .close-table--owners .admin-input { min-height: 44px; }
-  .close-meter__value { font-size: calc(var(--fs-2xl) * 1.25); }
   .close-ops__fields { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
   .close-ops__toggle, .close-ops__tools button, .close-table__unchanged { min-height: 44px; }
   .close-table__row .td-actions .btn { min-width: 44px; min-height: 44px; }

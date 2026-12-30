@@ -27,7 +27,7 @@ export const FOLDERS = ['src/components/ui', 'src/components/cards', 'src/pages/
 /** The shared stylesheets every block class of which must have an entry or a reason */
 export const SHARED_CSS = [
   'src/styles/controls.css', 'src/styles/unit-select.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/summary-split.css', 'src/styles/record-charts.css',
 ]
 
 /** The registry's source files, for the one-line check */
@@ -87,6 +87,9 @@ export const NOT_SHOWN: Record<string, string> = {
   FlowBar: 'the family flow bar of AvailabilityPanel, shown there',
   '.dialog': 'the surface of Dialog, shown there',
   '.card': 'the surface of Card, shown there',
+  '.summary-split': 'the card of SummarySplit, shown there',
+  '.big-figure': 'the figure of BigFigure, shown there',
+  '.fact-rows': 'the lines of FactRows, shown there',
   '.progress-track': 'the track of ProgressTrack, shown there',
   '.floating-surface': 'the surface of menus and popovers, shown under RadioMenu',
   '.warnings-list': 'a floating surface: the notices under the title row',
@@ -101,7 +104,8 @@ export const NOT_SHOWN: Record<string, string> = {
   '.ln-chart': 'the frame of a chart on Loans, shown with its chart',
   '.re-chart': 'the frame of a chart on Real estate, shown with its chart',
   '.wchart': 'the frame of WindowChart, shown under WindowChart',
-  '.cfband': 'the frame of the income and expenses band chart, shown with its chart',
+  '.cf-months': 'the frame of the chart of income and expenses by month, shown with its chart',
+  '.cfband': 'the marks of the chart of a category opened on Income and expenses, shown with its chart',
   '.acc-flows': 'the frame of an account flows chart, shown with its chart',
   '.chart-key': 'a chart legend swatch, shown with its chart',
 }

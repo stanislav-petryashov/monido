@@ -358,8 +358,10 @@ export interface FinanceSnapshot {
   analysisMonths: { month: string; capital: boolean; cashflow: boolean }[]
   /** Every closed month's net-worth change by cause, oldest first (src/domain/capitalChange.ts) */
   capitalChange: (MonthChange | MonthChangeGap)[]
-  /** Every closed month with cash flow, for the family and, with several people, for each: what "Where the income went" needs beyond the flows (src/domain/flowExtras.ts) */
+  /** Every closed month with cash flow, for the family and, with several people, for each: what the money-flow diagram needs beyond the flows (src/domain/flowExtras.ts) */
   flowExtras: FlowExtra[]
+  /** The categorised months of each person's accounts, in a family where several have income or expenses; a free source (a card, cash) names nobody, so it is in the family's only */
+  memberCategories: { member: string; spending: CategorisedMonth[]; income: CategorisedMonth[] }[]
   /** The emergency fund in months of the 12-month average expense, each closed month (the health list's rule) */
   fundHistory: { month: string; months: number | null }[]
   /** The closed months' milestones and the marks markets carried, in the family currency (src/domain/milestones.ts) */

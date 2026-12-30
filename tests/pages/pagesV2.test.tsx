@@ -1,5 +1,4 @@
 import { fireEvent, screen } from '@testing-library/react'
-import { compareView } from '../../src/lib/snapshotSelectors'
 import { CashFlow } from '../../src/pages/CashFlow'
 import { Goals } from '../../src/pages/Goals'
 import { Assets } from '../../src/pages/Assets'
@@ -16,24 +15,11 @@ const BROKEN = /NaN|Infinity|undefined/
 beforeEach(() => { stubSnapshotFetch() })
 
 describe('CashFlow v2', () => {
-  const kpi = (label: string) => screen.getByText(label, { selector: '.figure-label' }).closest('.kpi') as HTMLElement
-
-  it('leads with the closed month and shows its savings rate', () => {
-    const snapshot = flowsSnapshot()
-    renderPage(<CashFlow />, snapshot)
+  it('leads with the closed month and what it overspent', () => {
+    renderPage(<CashFlow />, flowsSnapshot())
     // the page's month; the closed scenario below lists months too
     expect(screen.getAllByText('June 2031')[0].closest('details')).toBeNull()
-    const rate = compareView(snapshot, 'savings_rate', String).value
-    expect(rate).toBe('−55.7%')
-    expect(kpi('Savings rate')).toHaveTextContent(rate)
-    expect(kpi('Came in')).toHaveTextContent('$6,730')
-    expect(kpi('Went out')).toHaveTextContent('$10,480')
-  })
-
-  it('splits income into active and passive in one bar', () => {
-    renderPage(<CashFlow />, flowsSnapshot())
-    expect(screen.getByRole('img', { name: 'Active and passive income' })).toBeInTheDocument()
-    expect(document.querySelector('.cf-ap')).toHaveTextContent('Active $6,320Passive $410 (6.1%)')
+    expect(document.querySelector('.fact-rows')).toHaveTextContent('Came in$6,730Went out$10,480')
   })
 
   it('keeps sums neutral: no verdict colours on the page', () => {
@@ -159,26 +145,20 @@ describe('the month result', () => {
     const rows = [{ month: '2031-06', bank: 'Lumiora Bank', member: 'Robin', currency: 'USD', active: 1000, passive: 0, expense: 1000 - net, activeBase: 1000, passiveBase: 0, expenseBase: 1000 - net }]
     return makeSnapshot({ cashflow: { ...base.cashflow, rows, closedMonth: { ...base.cashflow.closedMonth!, income: 1000, active: 1000, passive: 0, expense: 1000 - net, net } } })
   }
-  const saved = () => document.querySelectorAll('.kpis--facts .kpi')[2] as HTMLElement
-
   it('does not call it overspending when the difference rounds to nothing', () => {
     renderPage(<CashFlow />, withNet(-0.3))
-    expect(saved()).toHaveTextContent(/^Saved/)
+    expect(document.querySelector('.cf-over')).toBeNull()
   })
 
-  it('names what is saved when income covers the expenses', () => {
+  it('names the share saved when income covers the expenses', () => {
     renderPage(<CashFlow />, withNet(300))
-    expect(saved()).toHaveTextContent(/^Saved\$300/)
+    expect(document.querySelector('.big-figure')).toHaveTextContent('30%of income saved')
   })
 
-  it('calls it overspending, with a plain amount in the error ink, when expenses exceed income', () => {
+  it('calls it overspending, with a plain amount, when expenses exceed income', () => {
     renderPage(<CashFlow />, withNet(-300))
-    expect(saved().querySelector('.kpi__value')).toHaveTextContent(/^\$300$/)
-    expect(saved().querySelector('.kpi__value')).toHaveClass('kpi__value--bad')
-    expect(saved()).toHaveTextContent(/^Overspent/)
+    expect(document.querySelector('.cf-over')).toHaveTextContent('Spent more than came in$300')
   })
-
-
 })
 
 describe('an empty database', () => {

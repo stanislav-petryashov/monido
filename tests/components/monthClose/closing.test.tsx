@@ -250,7 +250,7 @@ describe('Month-close action bar', () => {
     const close = await screen.findByRole('button', { name: 'Close June 2031' })
     const side = screen.getByRole('complementary', { name: 'Month totals' })
     expect(side).toContainElement(close)
-    expect(side.querySelector('.close-meter')).toHaveTextContent('0%filled, 0 of 2 accounts')
+    expect(side.querySelector('.big-figure')).toHaveTextContent('0%filled, 0 of 2 accounts')
     expect([...side.querySelectorAll('dt')].map(x => x.textContent)).toEqual(['Added since May', 'Down since May'])
     expect([...side.querySelectorAll('dd')].map(x => x.textContent)).toEqual(['+' + fmtCurrency(300, 'RUB'), fmtCurrency(-10, 'USD')])
     expect(within(side).getByText('Changes save on their own')).toHaveClass('close-status')
@@ -285,7 +285,7 @@ describe('Month-close action bar', () => {
     expect(bar).toHaveTextContent('Left to fill in: Quillmark Bank, Deposit')
     expect(within(bar).getByRole('button', { name: 'Close June 2031' })).toHaveClass('btn--primary')
     expect(document.querySelector('.close-side')).toBeNull()
-    expect(document.querySelector('.close-meter')!.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.querySelector('.big-figure')!.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('draws no bar with no rows and no totals', async () => {

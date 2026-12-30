@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, expenseGroups, flowMonths, periodFlows, periodMembers, periodMonths, unsplitTotals, usualMonth,
+  cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, unsplitTotals, usualMonth,
 } from '../../src/domain/cashflowPeriod'
 import type { CategorisedMonth } from '../../src/domain/spending'
 import type { CashflowRowBase } from '../../src/domain/types'
@@ -31,7 +31,7 @@ describe('periodMonths', () => {
 describe('periodFlows and usualMonth', () => {
   it('September 2026 against the median of March–August', () => {
     expect(periodFlows(rows, SEP)).toMatchObject({ income: 14092.5, expense: 10508.93, net: 3583.57 })
-    expect(periodFlows(rows, SEP)!.rate).toBeCloseTo(25.43, 2)
+    expect(periodFlows(rows, SEP)!.rate).toBe(25.4)
     const usual = usualMonth(rows, '2026-09')!
     expect(usual.months).toEqual(['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08'])
     expect(usual).toMatchObject({ income: 13966.29, expense: 11327.93, net: 2701.17 })
@@ -158,7 +158,31 @@ describe('periodMembers', () => {
     const m = periodMembers(rows, SEP)
     expect(m.reduce((n, x) => n + x.income!, 0)).toBeCloseTo(14092.5, 2)
     expect(m.reduce((n, x) => n + x.expense!, 0)).toBeCloseTo(10508.93, 2)
-    expect(m.find(x => x.member === 'Ryan')).toMatchObject({ income: 7240, expense: 6099.75 })
+    expect(m.find(x => x.member === 'Ryan')).toMatchObject({ income: 7240, expense: 6099.75, net: 1140.25, rate: 15.7 })
+  })
+
+  it('a member with a row without a rate has unknown figures, not zeros', () => {
+    expect(periodMembers([row('2026-09', 100, 40, { expenseBase: null })], SEP)).toEqual([{ member: 'Robin', income: null, expense: null, net: null, rate: null }])
+  })
+})
+
+describe('one person of the family', () => {
+  it('are offered in the family’s order, and only when several have flows', () => {
+    expect(flowPeople(snapshot)).toEqual(snapshot.members)
+    expect(flowPeople({ members: snapshot.members, cashflow: { ...snapshot.cashflow, rows: rows.filter(r => r.member === 'Ryan') } })).toEqual([])
+  })
+
+  it('their flows and categories add up to the family’s, but for the sources without an account', () => {
+    const own = snapshot.members.map(m => cashflowPeriodView(flowsOf(snapshot, m), 'month', null, months)!)
+    expect(own.reduce((n, v) => n + v.flows!.expense, 0)).toBeCloseTo(10508.93, 2)
+    const travel = (v: ReturnType<typeof cashflowPeriodView>) => v!.expenses.rows.find(r => r.id === TRAVEL)?.value ?? 0
+    expect(own.reduce((n, v) => n + travel(v), 0)).toBeCloseTo(travel(cashflowPeriodView(snapshot, 'month', null)), 2)
+  })
+
+  it('keep the family’s months: one without their flows reads zero, not a hole', () => {
+    const noJuly = { ...snapshot, cashflow: { ...snapshot.cashflow, rows: rows.filter(r => r.member !== 'Ryan' || r.month !== '2026-07') } }
+    const view = cashflowPeriodView(flowsOf(noJuly, 'Ryan'), 'month', null, months)!
+    expect(view.chart.find(m => m.month === '2026-07')).toEqual({ month: '2026-07', income: 0, active: 0, passive: 0, expense: 0, net: 0 })
   })
 })
 
@@ -244,17 +268,17 @@ describe('expenseGroups', () => {
   const period = (categories: ReturnType<typeof cat>[], unallocatedBase: number | null, totalBase: number) =>
     categoryUsual([{ month: '2026-09', categories, unallocatedBase, totalBase } as unknown as CategorisedMonth], SEP)
 
-  it('a kind with its sum and share, the bars of the largest category, then what is not split', () => {
+  it('a kind with its sum, the bars of the largest category, then what is not split', () => {
     const groups = expenseGroups(period([cat(1, 'mandatory', 300), cat(2, 'mandatory', 100), cat(3, 'optional', 400)], 200, 1000))
-    expect(groups.map(g => [g.kind, g.amount, g.share, g.rows.map(r => r.bar)])).toEqual([
-      ['mandatory', 400, 40, [75, 25]], ['optional', 400, 40, [100]], ['unallocated', 200, 20, []],
+    expect(groups.map(g => [g.kind, g.amount, g.rows.map(r => r.bar)])).toEqual([
+      ['mandatory', 400, [75, 25]], ['optional', 400, [100]], ['unallocated', 200, []],
     ])
   })
 
-  it('all split: no remainder; an amount without a rate leaves its sum and every share unknown', () => {
+  it('all split: no remainder; an amount without a rate leaves its sum unknown and no bars', () => {
     expect(expenseGroups(period([cat(1, 'mandatory', 300)], 0.3, 300)).map(g => g.kind)).toEqual(['mandatory'])
-    expect(expenseGroups(period([cat(1, 'mandatory', null), cat(3, 'optional', 400)], null, 1000)).map(g => [g.amount, g.share, g.rows[0]?.bar])).toEqual([
-      [null, null, 0], [400, null, 0], [null, null, undefined],
+    expect(expenseGroups(period([cat(1, 'mandatory', null), cat(3, 'optional', 400)], null, 1000)).map(g => [g.amount, g.rows[0]?.bar])).toEqual([
+      [null, 0], [400, 0], [null, undefined],
     ])
   })
 })
