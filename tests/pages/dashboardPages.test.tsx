@@ -48,7 +48,7 @@ describe('load failure', () => {
   it.each(PAGES)('%s says the data failed to load', async (_, page) => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'boom' }), { status: 500 })))
     renderPage(page)
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Failed to load/)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Could not load the data/)
   })
 })
 

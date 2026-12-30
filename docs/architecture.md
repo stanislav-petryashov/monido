@@ -369,7 +369,7 @@ src/lib/
   sidebarState.ts          useSidebarCompact() → [compact, toggle], saved choice `fc.sidebar` (`compact` or `wide`); without one the menu is icons only under 1024px
   media.ts                 mediaMatches, onMediaChange, useMedia(): the only place with matchMedia; `PHONE`: the one phone width (640px), the same as the stylesheets' `@media (max-width: 640px)`
 
-src/routes.ts             CORE_ROUTES, routesFor({ demo }) (core plus the modules, without the `notInDemo` ones in the demo; for menu, router, document.title), matchRoute, redirectFor (`MOVED`: the pages that moved since 1.0, `/goals/edit` → `/goals`, keep the query and the hash; an unknown address → `/`), `Section` (the frame of a page: dashboard, data, settings), `MENU_GROUPS`, `GROUP_LABEL` (`RouteDef.group`, the side menu); titles are locale keys (`routes.*`); `RouteDef.badge`, `RouteDef.actionInTitle` (the screen draws its main action into the title row: Accounts, Real estate, Loans), `RouteDef.noAmounts` (a page without amounts: no rate, no currency switch in its title row: the Advisor), `RouteDef.menu: false` (hidden routes: /advisor/connect, /setup), inMenu(routes)
+src/routes.ts             CORE_ROUTES, routesFor({ demo }) (core plus the modules, without the `notInDemo` ones in the demo; for menu, router, document.title), matchRoute, redirectFor (`MOVED`: the pages that moved since 1.0, `/goals/edit` → `/goals`, keep the query and the hash; null for an unknown address, where `AppShell` shows `NotFound`), `Section` (the frame of a page: dashboard, data, settings), `MENU_GROUPS`, `GROUP_LABEL` (`RouteDef.group`, the side menu); titles are locale keys (`routes.*`); `RouteDef.badge`, `RouteDef.actionInTitle` (the screen draws its main action into the title row: Accounts, Real estate, Loans), `RouteDef.noAmounts` (a page without amounts: no rate, no currency switch in its title row: the Advisor), `RouteDef.menu: false` (hidden routes: /advisor/connect, /setup), inMenu(routes)
 
 src/App.tsx           providers (I18nextProvider, theme, TanStack Query `queryClient` of src/lib/queryClient.ts, currency, dashboard, notifications), AuthGate, SetupGate around AppShell; App subscribes to language changes and recreates child elements without changing component keys, so formatting redraws while editor input, cache, dashboard state and route survive
 
@@ -382,8 +382,8 @@ src/components/
   SetupGate.tsx       between AuthGate and AppShell: while `auth.setup === 'pending'` and useCanRunSetup() shows the lazy SetupScreen (`lazyWithChunks(…, 'records')`, out of the first bundle; receives LogoMark, ThemeToggle, UserMenu)
   demo/               the public demo's client only: DemoPill (countdown in the title row), DemoEnded (end-of-session Dialog in App.tsx; Escape does not close it)
   WarningsBanner.tsx: banner of remarks that distort the totals; the rest are in WarningsMenu
-  PageError.tsx       "Failed to load" of a dashboard page (role="alert")
-  ErrorBoundary.tsx: catches a page render error inside AppShell and shows message and stack
+  PageError.tsx       a failed load (role="alert"): with `onRetry` and no className a card in place of the page, otherwise a line inside a section
+  ErrorBoundary.tsx: catches a page render error inside AppShell: a card with a reload button and the stack behind "Technical details"
   NotifyProvider.tsx: notifications and confirmation window for the whole app (in App.tsx above AppShell); while a modal window is open the Toaster's wrapper (one element, portal target of the stack, moved by appendChild so the toasts and the live region keep their nodes and timers) sits in the topmost one (`useTopModalDialog`), otherwise in body: outside it the page is inert, a toast would sit under the backdrop, unclickable and unannounced
   charts/             ThemedChart (`ThemedChart.tsx`: the shared ECharts shell; `buildOption` runs after the theme is read so colours follow it), AreaChart (height required), theme.ts: ECharts theme from tokens, useChartTheme; tooltipHtml.ts: escapeHtml for tooltip values; echarts.ts: the one `echarts/core` instance (`core.use([...])`)
 
@@ -513,7 +513,7 @@ The routes (`CORE_ROUTES` plus the modules'; `routesFor({ demo })` returns them 
 | Settings | `/settings/history` | Change history | core |
 | Settings | `/settings/data` | Settings → Data: copies, export, setup wizard, danger zone | core |
 
-No page address may start with `/assets/`: the server keeps it for built files (`src/server/static.ts`). Addresses that moved since 1.0 (`/goals/edit`) and `/admin` are redirected by `redirectFor` (`src/routes.ts`); the ones that moved before 1.0 are unknown addresses and open Overview. `tests/lib/routes.test.ts` pins each redirect and that `/advisor/connect` and `/setup` are routable but not in the menu.
+No page address may start with `/assets/`: the server keeps it for built files (`src/server/static.ts`). Addresses that moved since 1.0 (`/goals/edit`) and `/admin` are redirected by `redirectFor` (`src/routes.ts`); the ones that moved before 1.0 are unknown addresses: the shell shows "No such page" (`NotFound`). `tests/lib/routes.test.ts` pins each redirect and that `/advisor/connect` and `/setup` are routable but not in the menu.
 
 ## Adding a translation key / a language
 

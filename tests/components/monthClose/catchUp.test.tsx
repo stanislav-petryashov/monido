@@ -141,7 +141,7 @@ describe('the catch-up grid', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Catch up 2 months' }))
     // the way back carries the wizard's name: wait for the failed table, the wizard has a button of that name too
-    await screen.findByText('Failed to load')
+    await screen.findByText('Could not load the data. Check the connection and try again.')
     fireEvent.click(screen.getByRole('button', { name: 'Close month' }))
     expect(await screen.findByRole('heading', { level: 2, name: /^Accounts on / })).toBeInTheDocument()
   })

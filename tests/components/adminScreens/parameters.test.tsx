@@ -484,7 +484,7 @@ describe('Parameters screen', () => {
       }))
       renderPage(<DataPage screen={ParametersView} />)
       const alert = await screen.findByRole('alert')
-      expect(alert).toHaveTextContent('Failed to load')
+      expect(alert).toHaveTextContent('Could not load the data. Check the connection and try again.')
       expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
       expect(screen.queryByText('No rates yet')).not.toBeInTheDocument()
     })

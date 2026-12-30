@@ -24,9 +24,10 @@
     "familyCurrencyHint": "the family’s main currency",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Failed to load",
+    "pageLoadError": "Could not load the data. Check the connection and try again.",
     "reloadPage": "Reload page",
     "errorDetails": "Technical details",
-    "renderError": "Could not display the page",
+    "renderError": "Could not display the page. Your saved data is in place.",
     "dismissNotification": "Dismiss notification",
     "notifications": "Notifications",
     "version": "Version {{value}}",
@@ -179,7 +180,12 @@
       "askManager": "To get more rights, ask a family member who manages users."
     },
     "more": "More",
-    "bottomBar": "Main sections"
+    "bottomBar": "Main sections",
+    "notFound": {
+      "title": "No such page",
+      "text": "The address may have changed or has a typo.",
+      "action": "Open Overview"
+    }
   },
   "theme": {
     "label": "Theme",
@@ -788,7 +794,6 @@
         "month": "this month",
         "monthVs": "this month, {{amount}} {{inMonth}}"
       },
-      "loadError": "Failed to load data",
       "closeCta": "Close {{month}}",
       "setupPending": "The family's setup has not been finished yet. A member who manages users and settings and can enter data will do it.",
       "setupSkipped": "Finish setting up the app",

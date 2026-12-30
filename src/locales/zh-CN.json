@@ -24,9 +24,10 @@
     "familyCurrencyHint": "家庭的主要货币",
     "labelValue": "{{label}}：{{value}}",
     "loadError": "加载失败",
+    "pageLoadError": "无法加载数据。请检查网络连接后重试。",
     "reloadPage": "重新加载页面",
     "errorDetails": "技术详情",
-    "renderError": "无法显示页面",
+    "renderError": "无法显示页面。已保存的数据仍在。",
     "dismissNotification": "关闭通知",
     "notifications": "通知",
     "version": "版本{{value}}",
@@ -176,7 +177,12 @@
       "askManager": "如需更多权限，请询问管理用户的家庭成员。"
     },
     "more": "更多",
-    "bottomBar": "主要栏目"
+    "bottomBar": "主要栏目",
+    "notFound": {
+      "title": "没有这个页面",
+      "text": "地址可能已更改或有拼写错误。",
+      "action": "打开“概览”"
+    }
   },
   "theme": {
     "label": "主题",
@@ -776,7 +782,6 @@
         "month": "本月",
         "monthVs": "本月，{{inMonth}}为{{amount}}"
       },
-      "loadError": "数据加载失败",
       "closeCta": "结算{{month}}",
       "setupPending": "家庭的设置尚未完成。将由一位能管理用户和设置并能录入数据的成员完成。",
       "setupSkipped": "完成应用设置",

@@ -24,9 +24,10 @@
     "familyCurrencyHint": "la devise principale de la famille",
     "labelValue": "{{label}} : {{value}}",
     "loadError": "Échec du chargement",
+    "pageLoadError": "Impossible de charger les données. Vérifiez la connexion et réessayez.",
     "reloadPage": "Recharger la page",
     "errorDetails": "Détails techniques",
-    "renderError": "Impossible d’afficher la page",
+    "renderError": "Impossible d’afficher la page. Vos données enregistrées sont intactes.",
     "dismissNotification": "Fermer la notification",
     "notifications": "Notifications",
     "version": "Version {{value}}",
@@ -182,7 +183,12 @@
       "askManager": "Pour obtenir plus de droits, demandez à un membre de la famille qui gère les utilisateurs."
     },
     "more": "Plus",
-    "bottomBar": "Sections principales"
+    "bottomBar": "Sections principales",
+    "notFound": {
+      "title": "Cette page n’existe pas",
+      "text": "L’adresse a peut-être changé ou contient une faute de frappe.",
+      "action": "Ouvrir « Vue d’ensemble »"
+    }
   },
   "theme": {
     "label": "Thème",
@@ -800,7 +806,6 @@
         "month": "sur le mois",
         "monthVs": "sur le mois, {{amount}} {{inMonth}}"
       },
-      "loadError": "Échec du chargement des données",
       "closeCta": "Clôturer {{month}}",
       "setupPending": "La configuration de la famille n’est pas encore terminée. Un membre qui gère les utilisateurs et les paramètres et peut saisir des données s’en chargera.",
       "setupSkipped": "Terminez la configuration de l’application",

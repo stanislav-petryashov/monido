@@ -14,7 +14,7 @@ describe('DataPage', () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'boom' }, 500)))
     renderPage(<DataPage screen={AccountsView} />)
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent('Failed to load')
+    expect(alert).toHaveTextContent('Could not load the data. Check the connection and try again.')
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
     expect(screen.getAllByRole('alert')).toHaveLength(1)
   })
@@ -542,7 +542,7 @@ describe('Data screens and the query cache', () => {
     const fetchMock = stubApi({}, { answer: { '/api/admin/assets': (_init, next) => fail ? jsonResponse({ error: 'boom' }, 500) : next() } })
     const client = appClient()
     renderPage(<DataPage screen={AccountsView} />, { client })
-    expect(await screen.findByRole('alert')).toHaveTextContent('Failed to load')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the data. Check the connection and try again.')
     await settled(client)
     expect(screen.getAllByRole('alert')).toHaveLength(1)
     const before = sent(fetchMock, 'GET').length

@@ -24,9 +24,10 @@
     "familyCurrencyHint": "la moneda principal de la familia",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "No se ha podido cargar",
+    "pageLoadError": "No se han podido cargar los datos. Compruebe la conexión e inténtelo de nuevo.",
     "reloadPage": "Recargar la página",
     "errorDetails": "Detalles técnicos",
-    "renderError": "No se ha podido mostrar la página",
+    "renderError": "No se ha podido mostrar la página. Los datos guardados siguen en su sitio.",
     "dismissNotification": "Descartar notificación",
     "notifications": "Notificaciones",
     "version": "Versión {{value}}",
@@ -182,7 +183,12 @@
       "askManager": "Para tener más derechos, pídeselos a un miembro de la familia que gestione usuarios."
     },
     "more": "Más",
-    "bottomBar": "Secciones principales"
+    "bottomBar": "Secciones principales",
+    "notFound": {
+      "title": "Esta página no existe",
+      "text": "Puede que la dirección haya cambiado o tenga un error.",
+      "action": "Abrir «Resumen»"
+    }
   },
   "theme": {
     "label": "Tema",
@@ -800,7 +806,6 @@
         "month": "en el mes",
         "monthVs": "en el mes, {{amount}} {{inMonth}}"
       },
-      "loadError": "No se han podido cargar los datos",
       "closeCta": "Cerrar {{month}}",
       "setupPending": "La configuración de la familia aún no se ha terminado. La hará un miembro que gestione usuarios y ajustes y pueda introducir datos.",
       "setupSkipped": "Termina de configurar la aplicación",

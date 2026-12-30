@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Assets" is a panel per owner under one figure and one chart. Press a person, an account or a property to see its year; the switch by type, owner and currency and the separate change and composition charts are gone.
 - "Close month": the accounts are one list with a summary beside it: the share filled in, the accounts left, the change since last month and the close button, always in view.
 - "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.
+- An address without a page says "No such page" with a way to "Overview" instead of opening "Overview" silently. A failed load and a page that could not be shown look the same way and say what to do.
 - The main button of a page stands last in the title row, after the currency switch.
 
 ### Fixed

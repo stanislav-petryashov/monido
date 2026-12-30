@@ -24,9 +24,10 @@
     "familyCurrencyHint": "die Hauptwährung der Familie",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Laden fehlgeschlagen",
+    "pageLoadError": "Die Daten konnten nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "reloadPage": "Seite neu laden",
     "errorDetails": "Technische Details",
-    "renderError": "Die Seite konnte nicht angezeigt werden",
+    "renderError": "Die Seite konnte nicht angezeigt werden. Ihre gespeicherten Daten sind noch da.",
     "dismissNotification": "Benachrichtigung schließen",
     "notifications": "Benachrichtigungen",
     "version": "Version {{value}}",
@@ -179,7 +180,12 @@
       "askManager": "Für mehr Rechte fragen Sie ein Familienmitglied, das Benutzer verwaltet."
     },
     "more": "Mehr",
-    "bottomBar": "Hauptbereiche"
+    "bottomBar": "Hauptbereiche",
+    "notFound": {
+      "title": "Diese Seite gibt es nicht",
+      "text": "Vielleicht hat sich die Adresse geändert oder enthält einen Tippfehler.",
+      "action": "„Übersicht“ öffnen"
+    }
   },
   "theme": {
     "label": "Design",
@@ -788,7 +794,6 @@
         "month": "in diesem Monat",
         "monthVs": "in diesem Monat, {{inMonth}} {{amount}}"
       },
-      "loadError": "Daten konnten nicht geladen werden",
       "closeCta": "{{month}} abschließen",
       "setupPending": "Die Einrichtung der Familie ist noch nicht abgeschlossen. Das erledigt ein Mitglied, das Benutzer und Einstellungen verwaltet und Daten eingeben darf.",
       "setupSkipped": "Schließen Sie die Einrichtung der App ab",

@@ -108,8 +108,8 @@ export function matchRoute(path: string, routes: RouteDef[]): RouteDef | null {
 }
 
 /**
- * Where to send an address with no page: a trailing "/", a moved page (the query and the hash stay), the old admin, an
- * unknown address (also a page absent in the demo). The address may carry a `?query` and a `#hash`.
+ * Where to send an address with no page: a trailing "/", a moved page (the query and the hash stay), the old admin. Null for
+ * a page and for an unknown address (also a page absent in the demo), where the shell says so. The address may carry a `?query` and a `#hash`.
  */
 export function redirectFor(address: string, routes: RouteDef[]): string | null {
   const [beforeHash, hash] = splitAt(address, '#')
@@ -119,7 +119,7 @@ export function redirectFor(address: string, routes: RouteDef[]): string | null 
   const target = MOVED[trimmed] ?? trimmed
   if (target && matchRoute(target, routes)) return target + query + hash
   if (path === '/admin' || path.startsWith('/admin/')) return '/accounts'
-  return '/'
+  return target ? null : '/'
 }
 
 /** The text before the first `mark`, and the rest starting with `mark` ('' when there is none). */

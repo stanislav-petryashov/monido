@@ -602,14 +602,8 @@ summary:focus-visible {
 /* a section's loading lines (Loading with a className): left-aligned also in a centred box */
 .skeleton-lines { display: grid; gap: var(--sp-1); justify-items: start; text-align: left; }
 
-/* The render-error screen (ErrorBoundary) */
-.error-boundary { padding: var(--sp-6); }
-.error-boundary__title { margin-bottom: var(--sp-1); color: var(--error-text); font-weight: 600; }
+/* The stack in the render-error card (ErrorBoundary) */
 .error-boundary__stack {
-  padding: var(--sp-3);
-  background: var(--hover);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card);
   color: var(--text-2);
   font-size: var(--fs-sm);
   white-space: pre-wrap;
@@ -820,6 +814,13 @@ summary:focus-visible {
 /* A page that loads for too long (Loading, public/theme-init.js): the words and another try */
 .slow-load { display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-2); color: var(--text-2); text-align: center; }
 .page-error { padding: var(--sp-6); color: var(--error-text); }
+/* A card in place of the page: no such page, a failed load or render, and what to do next */
+.page-message { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-1); color: var(--text-2); }
+.page-message > :first-child { flex-basis: 100%; margin: 0; }
+/* inside a panel (a wizard step, the catch-up grid) it is a line of that panel, not a second surface */
+:is(.card, .admin-panel) .page-message { padding: 0; background: none; }
+.page-message > .disclosure { min-width: 0; max-width: 100%; }
+.page-message > .disclosure[open] { flex-basis: 100%; }
 .link-accent { color: var(--primary-text); }
 /* An action that reads as a link ("Make it 12%", "move the deadline"): a text button in the link color, never a submit */
 .link-button { padding: 0; border: 0; background: none; color: var(--primary-text); font: inherit; text-align: left; cursor: pointer; }

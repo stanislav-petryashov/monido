@@ -144,13 +144,13 @@ describe('MembersStep with a failed read', () => {
       answer: { 'GET /api/admin/members': () => up ? jsonResponse({ rows: [{ rowid: 1, name: 'Robin' }], columns: ['name'] }) : jsonResponse({ error: { code: 'boom' } }, 500) },
     })
     renderWizard({ step: 'members' })
-    expect(await screen.findByText('Failed to load')).toBeInTheDocument()
+    expect(await screen.findByText('Could not load the data. Check the connection and try again.')).toBeInTheDocument()
     expect(screen.queryByText('Add at least one person')).toBeNull()
     expect(next()).toBeDisabled()
     up = true
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
     expect(await step().findByText('Robin')).toBeInTheDocument()
-    expect(screen.queryByText('Failed to load')).toBeNull()
+    expect(screen.queryByText('Could not load the data. Check the connection and try again.')).toBeNull()
     await waitFor(() => expect(next()).toBeEnabled())
   })
 })

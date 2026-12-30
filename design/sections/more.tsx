@@ -1,4 +1,5 @@
 import { Freshness } from '../../src/components/layout/Freshness'
+import { NotFound } from '../../src/components/layout/NotFound'
 import { PageError } from '../../src/components/PageError'
 import { WarningsBanner } from '../../src/components/WarningsBanner'
 import { SetupBar } from '../../src/pages/setup/SetupBar'
@@ -65,6 +66,9 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'PageError', use: 'A failed page read, with optional retry; a Records query is adapted by AdminReadNotice.', kind: 'component', from: 'src/components/PageError.tsx', owner: T, variants: [
     { label: 'retry', render: () => <PageError onRetry={noop} /> },
     { label: 'retry in progress', render: () => <PageError onRetry={noop} retrying /> },
+  ] },
+  { name: 'NotFound', use: 'The card the shell shows at an address without a page.', kind: 'component', from: 'src/components/layout/NotFound.tsx', owner: T, variants: [
+    { label: 'unknown address', render: () => <NotFound /> },
   ] },
   { name: 'SetupLoadError', use: 'A failed wizard read with step-specific recovery text.', kind: 'component', from: 'src/pages/setup/SetupLoadError.tsx', owner: 'src/styles/setup.css', variants: [
     { label: 'step error', render: () => <SetupLoadError onRetry={noop} /> },

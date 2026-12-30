@@ -114,9 +114,9 @@ describe('routes', () => {
     expect(redirectFor('/admin/loans', allRoutes)).toBe('/accounts')
   })
 
-  it('a trailing slash is dropped, unknown paths go to the overview', () => {
-    expect(redirectFor('/net-worth/', allRoutes)).toBe('/')
-    expect(redirectFor('/nope', allRoutes)).toBe('/')
+  it('an unknown path is not redirected, with a trailing slash or without', () => {
+    expect(redirectFor('/net-worth/', allRoutes)).toBeNull()
+    expect(redirectFor('/nope', allRoutes)).toBeNull()
   })
 })
 

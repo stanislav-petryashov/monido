@@ -21,9 +21,9 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children
     if (this.props.fallback) return this.props.fallback
     return (
-      <div className="error-boundary">
-        <div className="error-boundary__title" role="alert">{t('common.renderError')}</div>
-        <button type="button" className="btn btn--ghost" onClick={() => window.location.reload()}>{t('common.reloadPage')}</button>
+      <div className="card card--p page-message">
+        <div role="alert">{t('common.renderError')}</div>
+        <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>{t('common.reloadPage')}</button>
         <Disclosure variant="inline" title={t('common.errorDetails')}>
           <pre className="error-boundary__stack">{error.message}{'\n\n'}{error.stack}</pre>
         </Disclosure>

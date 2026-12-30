@@ -17,6 +17,8 @@ interface TitleRowProps {
   primary?: ReactNode
   /** The dashboard's currency pills */
   actions?: ReactNode
+  /** `false`: a screen without figures has no notices and no privacy eye */
+  tools?: boolean
 }
 
 const UPDATE_COMMAND = 'docker compose pull && docker compose up -d'
@@ -25,7 +27,7 @@ const UPDATE_COMMAND = 'docker compose pull && docker compose up -d'
  * The row at the top of every page, in place of a top bar: the title (`#page-title`, the focus target on navigation) with its subtitle, and at the end the demo
  * pill, the notices, the privacy eye, the currency pills and, last, the screen's primary action. Nothing pins.
  */
-export function TitleRow({ title, subtitle, primary, actions }: TitleRowProps) {
+export function TitleRow({ title, subtitle, primary, actions, tools = true }: TitleRowProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (titleRef.current) consumePageFocus(titleRef.current) }, [])
   const warnings = useWarnings()
@@ -48,8 +50,8 @@ export function TitleRow({ title, subtitle, primary, actions }: TitleRowProps) {
       <div className="title-row__tools">
         <DemoPill />
         {/* the remarks that distort the totals are the banner under the row; a short history is no remark at all */}
-        <WarningsMenu warnings={(warnings.data ?? []).filter(w => !isDistorting(w) && w.code !== 'short_history')} notices={notices} />
-        <PrivacyToggle />
+        {tools && <WarningsMenu warnings={(warnings.data ?? []).filter(w => !isDistorting(w) && w.code !== 'short_history')} notices={notices} />}
+        {tools && <PrivacyToggle />}
       </div>
       {subtitle ? <p className="title-row__subtitle">{subtitle}</p> : null}
       {(primary || actions) && <div className="title-row__end">

@@ -47,7 +47,7 @@ describe('routes from modules', () => {
     expect(inMenu(routes).map(r => r.path)).toContain('/advisor')
     // the demo has neither: an unknown address
     expect(matchRoute('/advisor/connect', demo)).toBeNull()
-    expect(redirectFor('/advisor/connect', demo)).toBe('/')
+    expect(redirectFor('/advisor/connect', demo)).toBeNull()
   })
 
   it('core titles and section labels are locale keys with a text in every language', () => {
@@ -76,7 +76,8 @@ describe('routes from modules', () => {
     const routes = all
     expect(redirectFor('/loans/', routes)).toBe('/loans')
     expect(redirectFor('/admin', routes)).toBe('/accounts')
-    expect(redirectFor('/nowhere', routes)).toBe('/')
+    expect(redirectFor('/nowhere', routes)).toBeNull()
+    expect(redirectFor('//', routes)).toBe('/')
   })
 })
 
@@ -90,8 +91,8 @@ describe('old bookmarks', () => {
   })
 
   it('an address that moved before 1.0 is an unknown address now', () => {
-    expect(redirectFor('/data/loans', routes)).toBe('/')
-    expect(redirectFor('/settings', routes)).toBe('/')
+    expect(redirectFor('/data/loans', routes)).toBeNull()
+    expect(redirectFor('/settings', routes)).toBeNull()
     expect(redirectFor('/#history', routes)).toBeNull()
   })
 

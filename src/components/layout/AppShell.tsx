@@ -16,6 +16,7 @@ import { AreaNavigation } from './AreaNavigation'
 import { BottomBar } from './BottomBar'
 import { CurrencySwitch } from './CurrencySwitch'
 import { Freshness } from './Freshness'
+import { NotFound } from './NotFound'
 import { Sidebar } from './Sidebar'
 import { TitleRow } from './TitleRow'
 import { Loading } from '../ui/Loading'
@@ -52,15 +53,15 @@ export function AppShell() {
   }, [redirect])
 
   useEffect(() => {
-    if (!route) return
-    document.title = `${t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} | ${t('app.title')}`
+    if (redirect) return
+    document.title = `${t(!route ? 'nav.notFound.title' : route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} | ${t('app.title')}`
     // Compare with the previous path rather than a "first time" flag: StrictMode runs the effect twice.
     const previous = shownPath.current
-    shownPath.current = route.path
-    if (previous === null || previous === route.path) return
+    shownPath.current = path
+    if (previous === null || previous === path) return
     window.scrollTo(0, 0)
     requestPageFocus()
-  }, [route, t])
+  }, [route, path, redirect, t])
 
   // The sheet is the phone's only: close it when the window widens.
   useEffect(() => onMediaChange(PHONE, matches => { if (!matches) setDrawerOpen(false) }), [])
@@ -82,7 +83,19 @@ export function AppShell() {
     target?.focus()
   }, [drawerOpen, path])
 
-  if (!route) return null
+  if (redirect) return null
+  if (!route) return (
+    <div className="shell">
+      <Sidebar path={path} routes={routes} open={drawerOpen} onClose={closeDrawer} />
+      <div className="shell__main" inert={drawerOpen}>
+        <main className="shell__content">
+          <TitleRow title={t('nav.notFound.title')} tools={false} />
+          <NotFound />
+        </main>
+        {phone && <BottomBar path={path} routes={routes} moreOpen={drawerOpen} onMore={openDrawerFrom} />}
+      </div>
+    </div>
+  )
 
   // the title names the page itself (Accounts on /accounts, not its area)
   const title = ownTitle ?? t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)

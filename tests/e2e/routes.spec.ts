@@ -17,7 +17,7 @@ for (const route of ROUTES) {
   test(`${route} opens`, async ({ page }) => {
     await page.goto(route)
     await expectPageShown(page)
-    // an unknown address is sent to the Overview: a route that vanished would pass the checks above
+    // a moved address lands on its new page, any other keeps its own
     expect(new URL(page.url()).pathname).toBe(LANDS_ON[route] ?? route)
   })
 }

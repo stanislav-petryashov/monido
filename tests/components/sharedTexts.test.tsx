@@ -75,8 +75,8 @@ describe('ErrorBoundary', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     function Boom(): never { throw new Error('kaboom') }
     render(<ErrorBoundary><Boom /></ErrorBoundary>)
-    expect(screen.getByText('Could not display the page')).toBeInTheDocument()
-    expect(screen.getByRole('alert')).toHaveTextContent('Could not display the page')
+    expect(screen.getByText('Could not display the page. Your saved data is in place.')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not display the page. Your saved data is in place.')
     expect(screen.getByText(/kaboom/).closest('details')).not.toHaveAttribute('open')
     expect(screen.getByRole('button', { name: 'Reload page' })).toBeEnabled()
   })
