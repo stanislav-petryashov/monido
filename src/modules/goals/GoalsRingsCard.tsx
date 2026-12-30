@@ -1,7 +1,8 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
 import { Ring } from '../../components/ui/Ring'
-import { lackPerMonth } from '../../domain/goals'
+import { extraForAll } from '../../domain/goals'
 import { monthPhrase } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
 import { useSnapshot } from '../../lib/useFinanceData'
@@ -13,17 +14,17 @@ const MAX_GOALS = 3
 export function GoalsRingsCard() {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
-  const goals = useSnapshot(s => s.goals).data
+  const snapshot = useSnapshot().data
+  const lack = useMemo(() => (snapshot ? extraForAll(snapshot, snapshot.goals.plan.monthlySavingsBase) : null), [snapshot])
+  const goals = snapshot?.goals
   if (!goals) return null
-  // the Goals page's own figure: only the goals that miss their deadlines lack money
-  const lack = lackPerMonth(goals.plan.allocations)
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
   const amount = (g: typeof goals.items[number]) => t('pages.overview.family.amount', { current: money(g.currentBase), target: money(g.targetBase) })
   // one or two goals leave room for the month they are due
   const roomy = goals.items.length < MAX_GOALS
   return (
     <Card className="card--p rings-card">
-      <h2 className="overview__title">{t('pages.overview.family.goals')}</h2>
+      <h2 className="panel-title">{t('pages.overview.family.goals')}</h2>
       <ul className="rings">
         {goals.items.slice(0, MAX_GOALS).map(g => (
           <li key={g.id} className="rings__item">
@@ -33,7 +34,7 @@ export function GoalsRingsCard() {
           </li>
         ))}
       </ul>
-      {Math.round(lack) > 0 && <p className="overview-deadline">{t(`pages.overview.family.${goals.items.length === 1 ? 'shortOne' : 'short'}`, { amount: fmt(lack) })}</p>}
+      {lack !== null && <p className="overview-deadline">{t(`pages.overview.family.${goals.items.length === 1 ? 'shortOne' : 'short'}`, { amount: fmt(lack) })}</p>}
     </Card>
   )
 }

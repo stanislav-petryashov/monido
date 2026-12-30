@@ -100,14 +100,14 @@ describe('metric catalog', () => {
     // without inflation the net worths are the snapshot's own
     expect(METRICS.real_growth_yoy.facts(makeSnapshot({ inflation: null })))
       .toContainEqual({ label: 'metrics.fact.capitalYearAgo', value: 127500, kind: 'money' })
-    // the savings unknown (no series): no month; known and never reached: unreachable; else the plan's month
+    // the savings unknown (nothing held by the deadline): no month; known and never reached: unreachable; else the plan's month
     const fire = s.goals.fire!
     const withFire = (f: Partial<typeof fire>) => makeSnapshot({ goals: { ...s.goals, fire: { ...fire, ...f } } })
-    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: null, series: null })))
+    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: null, atDeadlineBase: null })))
       .toContainEqual({ label: 'metrics.fact.forecastMonth', value: null, kind: 'month' })
-    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: null, series: { pace: [], low: [], high: [] } })))
+    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: null, atDeadlineBase: 1 })))
       .toContainEqual({ label: 'metrics.fact.forecastMonth', value: 'metrics.factValue.unreachable', kind: 'text' })
-    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: '2046-05', series: { pace: [], low: [], high: [] } })))
+    expect(METRICS.fire_progress.facts(withFire({ forecastMonth: '2046-05', atDeadlineBase: 1 })))
       .toContainEqual({ label: 'metrics.fact.forecastMonth', value: '2046-05', kind: 'month' })
   })
 

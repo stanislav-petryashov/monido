@@ -110,10 +110,12 @@
       },
       "manual": {
         "heading": "向 Claude 询问家庭的财务",
-        "text": "Claude 是一个 AI 助手。看一下准备好的问题，复制后粘贴到你与 Claude 的聊天中。Monido 本身不会发送任何内容。问题中包含真实金额，即使它们在屏幕上被隐藏。",
-        "preview": "预览问题"
+        "text": "复制准备好的问题，粘贴到你与 Claude 的聊天中。Monido 本身不会发送任何内容。",
+        "preview": "关于家庭净资产的问题",
+        "note": "问题中包含真实金额，即使它们在屏幕上被隐藏。"
       },
-      "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。"
+      "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。",
+      "copyQuestion": "复制：{{question}}"
     }
   }
 }

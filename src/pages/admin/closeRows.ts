@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import type { AccountKey } from '../../domain/accounts'
 import { missingFields, type DraftRow } from '../../domain/monthClose'
 import type { NumberField } from './useMonthClose'
@@ -21,7 +22,7 @@ export const rowInputId = (key: AccountKey) => `close-row-${encodeURIComponent(k
 
 /** A row's name, with its member when another row has the same name */
 export const rowLabel = (row: DraftRow, rows: readonly DraftRow[]) =>
-  row.member && rows.filter(r => r.name === row.name).length > 1 ? `${row.name} (${row.member})` : row.name
+  row.member && rows.filter(r => r.name === row.name).length > 1 ? `${row.name} (${ownerName(row.member)})` : row.name
 
 /** The id of a loan's amount field: what a line of the obstacles card links to */
 export const loanInputId = (name: string) => `close-loan-${encodeURIComponent(name)}`

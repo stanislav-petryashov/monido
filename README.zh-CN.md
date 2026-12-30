@@ -48,7 +48,7 @@ docker compose up -d
 
 ![收入流向：按来源划分的年度收入，流向储蓄、各项支出以及贷款利息。][Screens/zh-CN/cashflow]
 
-![家里有什么，归谁所有。 按类型、持有人和币种，以及本月的变化。][Screens/zh-CN/assets]
+![家里有什么，归谁所有。 每位持有人一个面板，共有的也有，并显示一年来的变化。][Screens/zh-CN/assets]
 
 ![我们的财务稳不稳？ 应急资金、负债水平和储蓄率，每项都有阈值和公式。][Screens/zh-CN/health]
 

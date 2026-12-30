@@ -48,7 +48,7 @@ Los datos se guardan en un volumen de Docker con el nombre de la carpeta (`monid
 
 ![A dónde fueron a parar los ingresos: un año de ingresos por fuente, que se destinan a lo que has ahorrado, a los grupos de gasto y a los intereses de los préstamos.][Screens/es-ES/cashflow]
 
-![Qué tiene la familia y de quién es. Por tipo, titular y moneda, con lo que cambió en el mes.][Screens/es-ES/assets]
+![Qué tiene la familia y de quién es. Un panel por titular, también para lo común, con lo que cambió en el año.][Screens/es-ES/assets]
 
 ![¿Qué tan sólidos estamos? Fondo de emergencia, carga de deuda y tasa de ahorro, cada uno con su umbral y su fórmula.][Screens/es-ES/health]
 

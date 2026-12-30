@@ -17,15 +17,17 @@
     "showAmounts": "显示金额",
     "loading": "正在加载…",
     "cancel": "取消",
+    "sharedOwner": "共有",
     "noData": "无数据",
     "currency": "货币",
     "showIn": "显示货币：",
     "familyCurrencyHint": "家庭的主要货币",
     "labelValue": "{{label}}：{{value}}",
     "loadError": "加载失败",
+    "pageLoadError": "无法加载数据。请检查网络连接后重试。",
     "reloadPage": "重新加载页面",
     "errorDetails": "技术详情",
-    "renderError": "无法显示页面",
+    "renderError": "无法显示页面。已保存的数据仍在。",
     "dismissNotification": "关闭通知",
     "notifications": "通知",
     "version": "版本{{value}}",
@@ -175,7 +177,12 @@
       "askManager": "如需更多权限，请询问管理用户的家庭成员。"
     },
     "more": "更多",
-    "bottomBar": "主要栏目"
+    "bottomBar": "主要栏目",
+    "notFound": {
+      "title": "没有这个页面",
+      "text": "地址可能已更改或有拼写错误。",
+      "action": "打开“概览”"
+    }
   },
   "theme": {
     "label": "主题",
@@ -515,7 +522,9 @@
       "note": "根据每笔贷款的还款计划填写。如果银行扣款金额不同，请修改金额；未还款则填零。",
       "amount": "金额",
       "scheduled": "按计划：{{amount}}",
-      "expenseHint": "支出：不要包含贷款还款，贷款还款在下方单独录入。"
+      "expenseHint": "支出：不要包含贷款还款，贷款还款在下方单独录入。",
+      "total": "合计",
+      "totalShare": "合计，占收入的{{share}}"
     },
     "field": {
       "balance": "余额",
@@ -773,7 +782,6 @@
         "month": "本月",
         "monthVs": "本月，{{inMonth}}为{{amount}}"
       },
-      "loadError": "数据加载失败",
       "closeCta": "结算{{month}}",
       "setupPending": "家庭的设置尚未完成。将由一位能管理用户和设置并能录入数据的成员完成。",
       "setupSkipped": "完成应用设置",
@@ -794,8 +802,6 @@
       "cushionOf": "目标{{target}}",
       "netTwelve": "支出后结余（12 个月）",
       "netWorthIncomplete": "本月缺少部分余额或汇率，因此不显示其净资产。",
-      "changeLane": "每月",
-      "windowLabel_other": "截至{{month}}的{{count}}个月",
       "payments": {
         "title": "近期还款"
       }
@@ -820,7 +826,7 @@
     "goals": {
       "seeNetWorth": "查看历史",
       "forecasts": "预测",
-      "forecastsHint": "每年{{actual}}，需要{{required}}",
+      "forecastsHint": "净资产每年增长{{actual}}",
       "coast": {
         "title": "会自行增长的资本",
         "reached": "已达成",
@@ -847,13 +853,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}。",
-      "findingGainOnly": "{{gainer}}增加最多，{{gain}}；没有下降的。",
-      "findingLossOnly": "没有增长的；{{loser}}减少最多，{{loss}}。",
-      "findingFlat": "本期间没有资产项发生变化。",
-      "findingFx": "{{gainer}}增加最多，{{gain}}；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
-      "findingLossOnlyFx": "没有增长的；{{loser}}减少最多，{{loss}}，仅因汇率变动。",
-      "periodLabel": "期间",
       "period": {
         "month": "月",
         "quarter": "3 个月",
@@ -868,27 +867,7 @@
         "other": "其他"
       },
       "since": "自{{date}}以来的变化",
-      "decreasedValue": "价值减少",
-      "increasedValue": "价值增加",
-      "waterfallTitle": "变化的构成",
-      "waterfallLabel": "从{{start}}到{{end}}，各资产项的变化",
-      "fxShort": "汇率",
-      "compositionTitle": "构成",
-      "by": {
-        "type": "按类型",
-        "member": "按持有人",
-        "currency": "按货币"
-      },
-      "liquid": "银行账户中有 <b>{{amount}}</b>。",
-      "historyTitle_other": "{{count}}个月的资产",
-      "historyTitleYears_other": "{{count}}年的资产",
-      "historySince": "自{{year}}年{{month}}起",
-      "historyEvent": "{{month}}：{{change}}，变化最大的月份",
-      "historyMore": "全部历史",
       "holdingsTitle": "账户和房产",
-      "cols": {
-        "change": "{{period}}变化"
-      },
       "fxOnly": "仅{{currency}}汇率",
       "noChange": "无变化",
       "opened": "本期间新增",
@@ -896,17 +875,22 @@
       "noRate": "无汇率",
       "startNoRate": "期初无汇率",
       "incomplete": "本期间部分资产价值不可用。",
-      "incompleteHistory": "部分净资产历史不可用。",
       "comparisonUnavailable": "无法比较",
-      "compositionHidden": "价值为零或负数的账户和房产不显示在条形上：{{count}}个。合计已包含它们，可在下方列表中找到。",
-      "liquidBroker": "证券账户里的钱需要几天才能取出。",
-      "liquidEstate": "房产需要几个月才能卖出。",
       "one": {
         "real_estate": "房产",
         "broker": "证券账户",
         "bank": "银行账户",
         "other": "其他"
-      }
+      },
+      "shareOf": "占资产的 {{share}}",
+      "missing": "本月没有余额",
+      "flatYear": "过去一年没有变化，因此图表显示全部时间。",
+      "openAccount": "打开账户",
+      "openProperty": "打开房产",
+      "showFamily": "显示全家",
+      "showAll": "显示全部",
+      "chartLabel": "{{name}}：每月价值，{{start}}至{{end}}",
+      "incompleteHistory": "部分净资产历史不可用。"
     },
     "accounts": {
       "noRate": "无汇率：{{count}}"
@@ -1018,9 +1002,8 @@
     },
     "loans": {
       "title": "贷款",
-      "calculatedNote": "贷款余额、利息和结清金额根据还款计划计算。请与银行核对；实际金额可能不同。",
-      "owedOn": "{{date}}欠款",
-      "inCapital": "截至{{month}}底为{{amount}}"
+      "calculatedNote": "根据还款计划计算，请与银行核对。",
+      "owedOn": "{{date}}欠款"
     },
     "real_estate": {
       "title": "房产",
@@ -1040,7 +1023,6 @@
     },
     "health": {
       "route": "财务健康",
-      "moreOn": "更多内容见{{page}}页面",
       "label": {
         "savings_rate": "储蓄率",
         "emergency_months": "应急资金",
@@ -1054,19 +1036,7 @@
       "noData": "数据不足，无法评估",
       "noDataText": "要计算指标，至少需要一个月的账户余额以及收入和支出。请在以下页面录入：",
       "noDataLink": "月度结算",
-      "now": "现在",
-      "independence": "靠被动收入实现财务自由",
       "short": "健康",
-      "plain": {
-        "savings_rate": "收入中存下了多少",
-        "emergency_months": "没有任何收入时，钱能撑多久",
-        "fi_rate": "租金、利息和股息覆盖的支出",
-        "debt_to_asset": "负债占你所拥有一切的比例",
-        "real_growth_yoy": "净资产增长比物价快多少",
-        "avg_debt_rate": "银行每年对贷款收取多少",
-        "consumer_debt_months": "还清房贷以外的所有贷款需要几个月的收入",
-        "debt_payment_ratio": "收入中有多少用于还贷"
-      },
       "reserveNote": "计算方式与“可用资金”页面相同：只计入可立即动用、且未分配给目标或付款的钱。如果你有“应急资金”目标，它只计入你们自己记在其中的金额。",
       "all": "全部指标",
       "question": {
@@ -1302,17 +1272,7 @@
   },
   "financialQuestions": {
     "months_other": "{{count}}个月",
-    "goalsQuestion": "我们的目标是否按计划进行？",
-    "qualityNote": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。",
-    "healthNote": "这些指标采用应用的通用准则。需要多少应急资金取决于必要开支、受抚养人和收入的稳定性。",
-    "goalsNote": "目标进度使用为每个目标录入的金额。账户中预留的资金单独显示，不会重复计入。",
-    "reserveLink": "可用资金和应急资金",
-    "forecastLink": "试算情景",
-    "categoriesLink": "按分类拆分收入和支出",
-    "goalsAnswer": "需要关注的目标：{{count}}",
-    "goalsUnknown": "记录月收入和支出，以评估资金计划。",
-    "recordedOptional": "已记录{{month}}的数据。分类为可选。",
-    "categoriesOptional": "分类为可选。"
+    "reserveLink": "可用资金和应急资金"
   },
   "ux": {
     "settingsGeneral": "常规",
@@ -1322,8 +1282,7 @@
     "allAuthors": "所有作者",
     "noMatchingChanges": "没有符合这些筛选条件的修改。",
     "areaNavigation": "栏目",
-    "summary": "摘要",
-    "calculationDetails": "关于这些数据"
+    "summary": "摘要"
   },
   "familyTelegram": {
     "bot": {

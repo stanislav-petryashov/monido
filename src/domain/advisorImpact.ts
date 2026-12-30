@@ -1,7 +1,8 @@
 // The advisor's evaluation of one scenario: the key numbers now and after, the credit, the goals that move, the stress
 // test, the currency risk, the risk level from the health zones and the data gaps, and the alternatives, each evaluated the
 // same way. Codes and numbers only, no text.
-import { MAX_AMOUNT, SHARED_MEMBER, type AdvisorContext, type Scenario } from './advisor'
+import { MAX_AMOUNT, type AdvisorContext, type Scenario } from './advisor'
+import { SHARED_MEMBER } from './names'
 import { emergencyMonths } from './cashflow'
 import { isoDate, monthEnd, monthOf, monthsBetween, shiftMonth } from './dates'
 import { convert, round2 } from './fx'

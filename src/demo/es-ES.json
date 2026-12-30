@@ -69,7 +69,7 @@
     "close": { "title": "Una vez al mes, un saldo por cuenta.", "sub": "El asistente comprueba que todas las cuentas estén completas y añade el mes al panel. Se guarda mientras escribes." },
     "goals": { "title": "Cuándo alcanzarás cada objetivo.", "sub": "Fechas según lo que la familia ahorra de verdad, y qué las movería." },
     "cashflow": { "title": "¿A dónde fueron los ingresos?", "sub": "Un año de un vistazo: lo que ahorraste, lo que gastaste y lo que costaron los préstamos." },
-    "assets": { "title": "Qué tiene la familia y de quién es.", "sub": "Por tipo, titular y moneda, con lo que cambió en el mes." },
+    "assets": { "title": "Qué tiene la familia y de quién es.", "sub": "Un panel por titular, también para lo común, con lo que cambió en el año." },
     "health": { "title": "¿Qué tan sólidos estamos?", "sub": "Fondo de emergencia, carga de deuda y tasa de ahorro, cada uno con su umbral y su fórmula." },
     "phone": { "title": "Las mismas cifras en tu móvil.", "sub": "Cada página funciona en pantallas pequeñas, en modo claro y oscuro." }
   }

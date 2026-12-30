@@ -17,15 +17,17 @@
     "showAmounts": "Beträge anzeigen",
     "loading": "Wird geladen…",
     "cancel": "Abbrechen",
+    "sharedOwner": "Gemeinsam",
     "noData": "Keine Daten",
     "currency": "Währung",
     "showIn": "Anzeigen in:",
     "familyCurrencyHint": "die Hauptwährung der Familie",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Laden fehlgeschlagen",
+    "pageLoadError": "Die Daten konnten nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "reloadPage": "Seite neu laden",
     "errorDetails": "Technische Details",
-    "renderError": "Die Seite konnte nicht angezeigt werden",
+    "renderError": "Die Seite konnte nicht angezeigt werden. Ihre gespeicherten Daten sind noch da.",
     "dismissNotification": "Benachrichtigung schließen",
     "notifications": "Benachrichtigungen",
     "version": "Version {{value}}",
@@ -178,7 +180,12 @@
       "askManager": "Für mehr Rechte fragen Sie ein Familienmitglied, das Benutzer verwaltet."
     },
     "more": "Mehr",
-    "bottomBar": "Hauptbereiche"
+    "bottomBar": "Hauptbereiche",
+    "notFound": {
+      "title": "Diese Seite gibt es nicht",
+      "text": "Vielleicht hat sich die Adresse geändert oder enthält einen Tippfehler.",
+      "action": "„Übersicht“ öffnen"
+    }
   },
   "theme": {
     "label": "Design",
@@ -523,7 +530,9 @@
       "note": "Aus dem Tilgungsplan jedes Kredits ausgefüllt. Ändern Sie einen Betrag, wenn die Bank etwas anderes abgebucht hat; null, wenn nichts gezahlt wurde.",
       "amount": "Betrag",
       "scheduled": "Laut Tilgungsplan: {{amount}}",
-      "expenseHint": "Ausgaben: ohne Kreditraten, diese werden im Block unten eingegeben."
+      "expenseHint": "Ausgaben: ohne Kreditraten, diese werden im Block unten eingegeben.",
+      "total": "Gesamt",
+      "totalShare": "Gesamt, {{share}} der Einnahmen"
     },
     "field": {
       "balance": "Saldo",
@@ -751,7 +760,7 @@
         "3m": "3 Monate",
         "6m": "6 Monate",
         "12m": "Jahr",
-        "all": "Gesamtzeitraum",
+        "all": "Gesamter Zeitraum",
         "savedIn": "Zurückgelegt {{inMonth}}",
         "overspentIn": "Mehr ausgegeben als eingenommen {{inMonth}}",
         "savedYear": "{{amount}} in 12 Monaten",
@@ -785,7 +794,6 @@
         "month": "in diesem Monat",
         "monthVs": "in diesem Monat, {{inMonth}} {{amount}}"
       },
-      "loadError": "Daten konnten nicht geladen werden",
       "closeCta": "{{month}} abschließen",
       "setupPending": "Die Einrichtung der Familie ist noch nicht abgeschlossen. Das erledigt ein Mitglied, das Benutzer und Einstellungen verwaltet und Daten eingeben darf.",
       "setupSkipped": "Schließen Sie die Einrichtung der App ab",
@@ -806,9 +814,6 @@
       "cushionOf": "Ziel {{target}}",
       "netTwelve": "Nach Ausgaben übrig (12 Monate)",
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
-      "changeLane": "pro Monat",
-      "windowLabel_one": "{{count}} Monat bis {{month}}",
-      "windowLabel_other": "{{count}} Monate bis {{month}}",
       "payments": {
         "title": "Nächste Raten"
       }
@@ -835,7 +840,7 @@
     "goals": {
       "seeNetWorth": "Verlauf ansehen",
       "forecasts": "Prognosen",
-      "forecastsHint": "{{actual}} pro Jahr, {{required}} nötig",
+      "forecastsHint": "das Vermögen wächst um {{actual}} pro Jahr",
       "coast": {
         "title": "Kapital, das von selbst wächst",
         "reached": "Erreicht",
@@ -863,13 +868,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}.",
-      "findingGainOnly": "{{gainer}} hat am meisten zugelegt, {{gain}}; nichts ist gefallen.",
-      "findingLossOnly": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}.",
-      "findingFlat": "Keine Position hat sich im Zeitraum verändert.",
-      "findingFx": "{{gainer}} hat am meisten zugelegt, {{gain}}; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
-      "findingLossOnlyFx": "Nichts ist gewachsen; {{loser}} hat am meisten verloren, {{loss}}, allein durch den Wechselkurs.",
-      "periodLabel": "Zeitraum",
       "period": {
         "month": "Monat",
         "quarter": "3 Monate",
@@ -884,29 +882,7 @@
         "other": "Sonstiges"
       },
       "since": "Änderungen seit {{date}}",
-      "decreasedValue": "Gesunkener Wert",
-      "increasedValue": "Gestiegener Wert",
-      "waterfallTitle": "Woraus sich die Änderung zusammensetzt",
-      "waterfallLabel": "Die Änderung der Vermögenswerte Position für Position, von {{start}} bis {{end}}",
-      "fxShort": "Kurs",
-      "compositionTitle": "Zusammensetzung",
-      "by": {
-        "type": "Nach Art",
-        "member": "Nach Inhaber",
-        "currency": "Nach Währung"
-      },
-      "liquid": "Auf den Bankkonten liegen <b>{{amount}}</b>.",
-      "historyTitle_one": "Vermögenswerte über {{count}} Monat",
-      "historyTitle_other": "Vermögenswerte über {{count}} Monate",
-      "historyTitleYears_one": "Vermögenswerte über {{count}} Jahr",
-      "historyTitleYears_other": "Vermögenswerte über {{count}} Jahre",
-      "historySince": "seit {{month}} {{year}}",
-      "historyEvent": "{{month}}: {{change}}, der stärkste Monat",
-      "historyMore": "Gesamter Verlauf",
       "holdingsTitle": "Konten und Immobilien",
-      "cols": {
-        "change": "Änderung {{period}}"
-      },
       "fxOnly": "nur der Kurs von {{currency}}",
       "noChange": "keine Änderung",
       "opened": "neu im Zeitraum",
@@ -914,17 +890,22 @@
       "noRate": "kein Wechselkurs",
       "startNoRate": "kein Kurs zu Beginn",
       "incomplete": "Einige Werte der Vermögenswerte sind für diesen Zeitraum nicht verfügbar.",
-      "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar.",
       "comparisonUnavailable": "Vergleich nicht verfügbar",
-      "compositionHidden": "Konten und Immobilien mit einem Wert von null oder weniger erscheinen nicht in den Balken: {{count}}. Die Summen zählen sie mit, und sie stehen in der Liste unten.",
-      "liquidBroker": "Geld aus Depots auszuzahlen dauert Tage.",
-      "liquidEstate": "Immobilien zu verkaufen dauert Monate.",
       "one": {
         "real_estate": "Immobilie",
         "broker": "Depot",
         "bank": "Bankkonto",
         "other": "Sonstiges"
-      }
+      },
+      "shareOf": "{{share}} des Vermögens",
+      "missing": "kein Saldo für diesen Monat",
+      "flatYear": "Im letzten Jahr gab es keine Änderung, daher zeigt das Diagramm den gesamten Zeitraum.",
+      "openAccount": "Konto öffnen",
+      "openProperty": "Immobilie öffnen",
+      "showFamily": "Ganze Familie anzeigen",
+      "showAll": "Alles anzeigen",
+      "chartLabel": "{{name}}: Wert nach Monaten, {{start}} bis {{end}}",
+      "incompleteHistory": "Ein Teil des Verlaufs des Nettovermögens ist nicht verfügbar."
     },
     "accounts": {
       "noRate": "ohne Kurs: {{count}}"
@@ -1037,9 +1018,8 @@
     },
     "loans": {
       "title": "Kredite",
-      "calculatedNote": "Kreditsalden, Zinsen und Ablösebeträge werden aus dem Tilgungsplan berechnet. Gleichen Sie sie mit Ihrer Bank ab; die tatsächlichen Beträge können abweichen.",
-      "owedOn": "Geschuldet am {{date}}",
-      "inCapital": "{{amount}} Ende {{month}}"
+      "calculatedNote": "Aus dem Tilgungsplan berechnet. Gleichen Sie es mit Ihrer Bank ab.",
+      "owedOn": "Geschuldet am {{date}}"
     },
     "real_estate": {
       "title": "Immobilien",
@@ -1059,7 +1039,6 @@
     },
     "health": {
       "route": "Finanzielle Gesundheit",
-      "moreOn": "Mehr auf der Seite {{page}}",
       "label": {
         "savings_rate": "Sparquote",
         "emergency_months": "Notgroschen",
@@ -1073,19 +1052,7 @@
       "noData": "Nicht genug Daten für eine Einschätzung",
       "noDataText": "Für die Kennzahlen braucht es Kontosalden sowie Einnahmen und Ausgaben für mindestens einen Monat. Geben Sie sie ein unter",
       "noDataLink": "Monat abschließen",
-      "now": "Jetzt",
-      "independence": "Unabhängigkeit durch passives Einkommen",
       "short": "Gesundheit",
-      "plain": {
-        "savings_rate": "Wie viel der Einnahmen Sie zurücklegen",
-        "emergency_months": "Wie lange das Geld ohne Einnahmen reichen würde",
-        "fi_rate": "Ausgaben, die durch Miete, Zinsen und Dividenden gedeckt sind",
-        "debt_to_asset": "Schulden als Teil von allem, was Sie haben",
-        "real_growth_yoy": "Wie viel schneller das Nettovermögen wuchs als die Preise",
-        "avg_debt_rate": "Was die Banken im Jahr für die Kredite verlangen",
-        "consumer_debt_months": "Wie viele Monatseinnahmen nötig sind, um alle Kredite außer Hypotheken zu tilgen",
-        "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
-      },
       "reserveNote": "Gezählt wird wie unter „Verfügbares Geld“: nur, was sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist. Ein Ziel „Notgroschen“, falls Sie eines haben, zählt nur, was Sie selbst darin erfasst haben.",
       "all": "Alle Kennzahlen",
       "question": {
@@ -1323,17 +1290,7 @@
   "financialQuestions": {
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate",
-    "goalsQuestion": "Liegen unsere Ziele im Plan?",
-    "qualityNote": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
-    "healthNote": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
-    "goalsNote": "Der Fortschritt der Ziele beruht auf den für jedes Ziel eingetragenen Beträgen. Auf Konten zweckgebundenes Geld wird separat gezeigt und nicht erneut addiert.",
-    "reserveLink": "Verfügbares Geld und Notgroschen",
-    "forecastLink": "Szenario durchspielen",
-    "categoriesLink": "Einnahmen und Ausgaben nach Kategorie aufteilen",
-    "goalsAnswer": "Ziele, die Aufmerksamkeit brauchen: {{count}}",
-    "goalsUnknown": "Erfassen Sie monatliche Einnahmen und Ausgaben, um den Finanzierungsplan zu bewerten.",
-    "recordedOptional": "Daten für {{month}} erfasst. Die Zuordnung zu Kategorien ist optional.",
-    "categoriesOptional": "Die Zuordnung zu Kategorien ist optional."
+    "reserveLink": "Verfügbares Geld und Notgroschen"
   },
   "ux": {
     "settingsGeneral": "Allgemein",
@@ -1343,8 +1300,7 @@
     "allAuthors": "Alle Autoren",
     "noMatchingChanges": "Keine Änderungen passen zu diesen Filtern.",
     "areaNavigation": "Bereiche",
-    "summary": "Übersicht",
-    "calculationDetails": "Über diese Zahlen"
+    "summary": "Übersicht"
   },
   "familyTelegram": {
     "bot": {

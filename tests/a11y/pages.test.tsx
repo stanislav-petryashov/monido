@@ -52,17 +52,17 @@ describe('dashboard pages in the shell', () => {
 
   it.each([
     ['/', 'What net worth is made of'],
-    ['/assets', 'Accounts and property'],
-    ['/cashflow', 'Where the money went'],
-    ['/goals', 'Saved'],
-    ['/health', 'Now'],
+    ['/assets', 'Whole family'],
+    ['/cashflow', 'Expenses by category'],
+    ['/goals', 'Deadline'],
+    ['/health', 'In good shape'],
   ])('%s', async (path, marker) => {
     await shell(path, marker)
     expect(await axeViolations()).toEqual([])
   })
 
   it('a page with data warnings', async () => {
-    await shell('/assets', 'Accounts and property', makeSnapshot())
+    await shell('/assets', 'Whole family', makeSnapshot())
     expect(screen.getByText(/^Data warnings/)).toBeInTheDocument()
     expect(await axeViolations()).toEqual([])
   })
@@ -112,7 +112,7 @@ describe('Records and Settings screens', () => {
 
   it('Close month: the wizard', async () => {
     stubState(base)
-    expect(await screenOnly(<DataPage screen={MonthCloseView} />, () => screen.findByRole('heading', { level: 2, name: /^Close (May|June|July)$/ }))).toEqual([])
+    expect(await screenOnly(<DataPage screen={MonthCloseView} />, () => screen.findByRole('heading', { level: 2, name: /^Accounts on / }))).toEqual([])
   })
 
   it('Close month: the catch-up grid', async () => {

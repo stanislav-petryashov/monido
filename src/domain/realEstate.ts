@@ -10,8 +10,6 @@ export interface PropertyGain {
   amount: number
   /** `amount` as a percentage of the purchase price; null for a free purchase (price 0) */
   percent: number | null
-  /** `amount` per year held (the valuation's year minus the purchase year); null when under a year passed or the purchase year is unknown */
-  perYear: number | null
   currency: string
 }
 
@@ -25,19 +23,15 @@ export function latestValuation(valuations: Valuation[]): Valuation | null {
  * or the two are in different currencies (the domain does not guess a rate for a past purchase).
  */
 export function propertyGain(
-  purchase: { price: number; date: string; currency: string },
+  purchase: { price: number; currency: string },
   valuations: Valuation[],
 ): PropertyGain | null {
   const latest = latestValuation(valuations)
   if (!latest || !Number.isFinite(purchase.price) || latest.currency !== purchase.currency) return null
   const amount = latest.value - purchase.price
-  // an empty or unreadable purchase date has no year: no per-year figure rather than a gain spread over ~2000 years
-  const boughtIn = Number(String(purchase.date ?? '').slice(0, 4))
-  const years = Number.isFinite(boughtIn) && boughtIn > 0 ? latest.year - boughtIn : NaN
   return {
     amount,
     percent: purchase.price > 0 ? (amount / purchase.price) * 100 : null,
-    perYear: years >= 1 ? amount / years : null,
     currency: latest.currency,
   }
 }
@@ -101,21 +95,13 @@ export function propertyEquity(capital: Pick<CapitalSnapshot, 'realEstate' | 'se
   }
 }
 
-/** The equity's story while only the loans' repayment moved it (the value never changed, nothing was borrowed later): three figures say it; null — something else did, or nothing was repaid */
-export function repaidOnly(steps: EquityStep[]): { start: number; repaid: number; end: number } | null {
-  const start = steps[0], end = steps.at(-1)
-  if (start?.kind !== 'start' || end?.kind !== 'end' || steps.some(s => s.kind === 'borrowed' || (s.kind === 'value' && s.amount !== 0))) return null
-  const repaid = round2(end.amount - start.amount)
-  return repaid > 0 ? { start: start.amount, repaid, end: end.amount } : null
-}
-
 /** Whether every loan linked to a property is a mortgage: the page then names them so («Mortgage»), else «Loan» */
 export const securedByMortgage = (loans: Pick<SecuredLoan, 'type'>[]): boolean => loans.length > 0 && loans.every(l => l.type === 'mortgage')
 
 /** A loan issued up to this many days after the purchase (or before it) paid for the purchase */
 const WITH_PURCHASE_DAYS = 31
 
-/** A row of the "How the equity grew" waterfall; every amount is in the property's currency */
+/** A row of "How the equity grew"; every amount is in the property's currency */
 export type EquityStep =
   /** equity at purchase: the price less the loans issued with it; `noLoan` — none was */
   | { kind: 'start'; date: string; amount: number; noLoan: boolean }

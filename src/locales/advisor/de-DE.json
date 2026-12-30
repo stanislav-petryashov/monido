@@ -111,10 +111,12 @@
       },
       "manual": {
         "heading": "Claude zum Geld der Familie fragen",
-        "text": "Claude ist ein KI-Assistent. Sehen Sie sich die fertige Frage an, kopieren Sie sie und fügen Sie sie in Ihren Chat mit Claude ein. Monido selbst sendet nichts. Die Frage enthält die echten Beträge, auch wenn sie auf dem Bildschirm ausgeblendet sind.",
-        "preview": "Frage ansehen"
+        "text": "Kopieren Sie die fertige Frage und fügen Sie sie in Ihren Chat mit Claude ein. Monido selbst sendet nichts.",
+        "preview": "Frage zum Vermögen der Familie",
+        "note": "Die Frage enthält die echten Beträge, auch wenn sie auf dem Bildschirm ausgeblendet sind."
       },
-      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden."
+      "switchNotice": "Ein Wechsel der Anmeldung trennt Claude für alle: Jede Person muss Claude erneut verbinden.",
+      "copyQuestion": "Kopieren: {{question}}"
     }
   }
 }

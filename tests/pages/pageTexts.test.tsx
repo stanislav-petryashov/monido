@@ -54,10 +54,10 @@ describe('the login screen', () => {
 describe('dashboard pages in Russian', () => {
   it('the cash-flow page speaks the language of the app and follows a switch', async () => {
     renderPage(<CashFlow />, flowsSnapshot())
-    expect(screen.getByText('Where the money went')).toBeInTheDocument()
+    expect(screen.getByText('Expenses by category')).toBeInTheDocument()
     await withLanguage('ru-RU', async () => {
       await waitFor(() => expect(screen.getByText(ru('cashflowPage.expenses.title'))).toBeInTheDocument())
-      expect(screen.getByText(ru('cashflowPage.kpi.income'), { selector: '.figure-label' })).toBeInTheDocument()
+      expect(document.querySelector('.fact-list')).toHaveTextContent(ru('cashflowPage.kpi.income'))
       expect(screen.getByRole('button', { name: ru('cashflowPage.period.quarter') })).toBeInTheDocument()
       expect(screen.getByText(ru('cashflowPage.flow.title'))).toBeInTheDocument()
     })
@@ -90,8 +90,8 @@ describe('dashboard pages in Russian', () => {
       expect(text).toContain(ru('pages.goals.coast.title'))
       expect(text).toContain(ru('pages.goals.real.note', { rate: '8', inflation: '3,1', currency: 'USD' }))
       // Russian groups thousands with a space and puts the sign after the number; months are numeric
-      expect(text).toContain(ru('goalsPage.kpi.savedMeta', { target: '2 000 000 $', pct: '10,3%' }))
-      expect(text).toContain(ru('goalsPage.kpi.forecast', { rate: '8' }))
+      expect(text).toContain(ru('goalsPage.kpi.savedOf', { saved: '205 000 $', target: '2 000 000 $' }))
+      expect(text).toContain(ru('goalsPage.pace.growth', { rate: '8' }))
     })
     window.history.replaceState(null, '', '/')
   })

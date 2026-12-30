@@ -1,4 +1,4 @@
-import { equitySteps, latestValuation, repaidOnly, propertyEquity, propertyGain, propertyTotal, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
+import { equitySteps, latestValuation, propertyEquity, propertyGain, propertyTotal, valuationChanges, type EquityStep } from '../../src/domain/realEstate'
 
 const purchase = { price: 200000, date: '2027-06-15', currency: 'EUR' }
 const vals = [
@@ -13,19 +13,8 @@ describe('latestValuation', () => {
 })
 
 describe('propertyGain', () => {
-  it('gives the amount, the percent and the amount per year held', () => {
-    expect(propertyGain(purchase, vals)).toEqual({ amount: 60000, percent: 30, perYear: 15000, currency: 'EUR' })
-  })
-  it('has no per-year figure inside the first year', () => {
-    expect(propertyGain(purchase, [{ year: 2027, value: 210000, currency: 'EUR' }])?.perYear).toBeNull()
-  })
-  it('has no per-year figure for a valuation before the purchase year', () => {
-    expect(propertyGain(purchase, [{ year: 2026, value: 190000, currency: 'EUR' }])).toMatchObject({ amount: -10000, perYear: null })
-  })
-  it('has no per-year figure without a readable purchase year', () => {
-    for (const date of ['', 'unknown', '0000-01-01']) {
-      expect(propertyGain({ ...purchase, date }, vals)).toMatchObject({ amount: 60000, perYear: null })
-    }
+  it('gives the amount and the percent of the price, whatever the order', () => {
+    expect(propertyGain(purchase, vals)).toEqual({ amount: 60000, percent: 30, currency: 'EUR' })
   })
   it('has no percent for a free purchase', () => {
     expect(propertyGain({ ...purchase, price: 0 }, vals)?.percent).toBeNull()
@@ -110,17 +99,5 @@ describe('propertyTotal', () => {
     expect(propertyTotal([Infinity])).toBeNull()
     expect(propertyTotal([0, 0])).toBe(0)
     expect(propertyTotal([10, 20])).toBe(30)
-  })
-})
-
-describe('repaidOnly', () => {
-  const steps = (value: number, loans = [mortgage]) => equitySteps(house, { value, currency: 'USD' }, loans)!
-  it('three figures while only the repayments moved the equity', () => {
-    expect(repaidOnly(steps(520000))).toEqual({ start: 104000, repaid: 43718.47, end: 147718.47 })
-  })
-  it('is null once the value changed, a loan came later or nothing was repaid', () => {
-    expect(repaidOnly(steps(568000))).toBeNull()
-    expect(repaidOnly(steps(520000, [{ ...mortgage, issueDate: '2025-09-15' }]))).toBeNull()
-    expect(repaidOnly(steps(520000, [{ ...mortgage, balance: mortgage.principal }]))).toBeNull()
   })
 })

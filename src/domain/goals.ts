@@ -1,6 +1,6 @@
 import { isoDate, monthOf, monthsBetween, shiftMonth } from './dates'
 import { convert, round2 } from './fx'
-import type { CoastFire, GoalAllocation, GoalItem, GoalRow, GoalStatus, GoalsPlan, HistoryPoint, Rates } from './types'
+import type { CoastFire, FinanceSnapshot, GoalAllocation, GoalItem, GoalRow, GoalStatus, GoalsPlan, HistoryPoint, Rates } from './types'
 
 /** The nominal yearly return the independence goal grows at when the family has not set its own (`expected_return`). */
 export const ANNUAL_RETURN = 0.08
@@ -9,19 +9,11 @@ export const MAX_EXPECTED_RETURN_PCT = 30
 
 /**
  * The family's expected yearly return as a fraction: the `expected_return` parameter (% a year, 0 to MAX_EXPECTED_RETURN_PCT),
- * else ANNUAL_RETURN. The independence goal grows at it; its band is it ∓ FIRE_RETURN_SPREAD.
+ * else ANNUAL_RETURN. The independence goal grows at it.
  */
 export function expectedReturn(parameters: Readonly<Record<string, number>>): number {
   const pct = parameters.expected_return
   return typeof pct === 'number' && Number.isFinite(pct) && pct >= 0 && pct <= MAX_EXPECTED_RETURN_PCT ? pct / 100 : ANNUAL_RETURN
-}
-
-/** The independence goal's return range around the base: lower and higher by this much a year (the lower never below zero) */
-export const FIRE_RETURN_SPREAD = 0.03
-
-/** The low and high yearly returns the independence goal is also forecast at: base ∓ FIRE_RETURN_SPREAD, the low clamped at 0. */
-export function fireReturnRange(base = ANNUAL_RETURN): { low: number; high: number } {
-  return { low: Math.max(0, base - FIRE_RETURN_SPREAD), high: base + FIRE_RETURN_SPREAD }
 }
 
 /** An under-funded goal the savings would take longer than this to reach is unreachable: no projected month (and no Date out of range). */
@@ -54,7 +46,7 @@ const REACHED_TOLERANCE = 1e-9
  * a goal whose deadline is beyond the horizon and that got its whole share every month: `on_track` at its deadline month.
  * The independence goal (isFireGoal; the first one) also grows at `fireReturn` a year, compounded monthly, on what it holds:
  * it is reached, and stops taking, the month that value reaches its target. So it needs less than an even split, only what
- * that growth leaves (monthlyNeed, at `planReturn`: a run at another return keeps the family's plan); it also takes what no
+ * that growth leaves (monthlyNeed); it also takes what no
  * goal needs that month, up to the even split, which brings its date forward. `shares` is each goal's share month by month
  * (index 0 is the month after today) up to the month it is reached or the horizon.
  * `cut` lowers the savings of the first `cut.months` months by `cut.perMonthBase` (a new loan's payment over its term; the pool
@@ -63,9 +55,9 @@ const REACHED_TOLERANCE = 1e-9
  */
 export function allocateGoals(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn: number, planReturn = fireReturn,
+  cut: { perMonthBase: number; months: number } = { perMonthBase: 0, months: 0 }, fireReturn: number,
 ): GoalsPlan {
-  const { plans, sim, pool } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn, planReturn)
+  const { plans, sim, pool } = simulate(goals, monthlySavingsBase, today, rates, base, cut, fireReturn)
   const thisMonth = monthOf(isoDate(today))
   const allocations: GoalAllocation[] = sim.map(({ b, reachedAt, first, onSchedule, shares }) => {
     let status: GoalAllocation['status']
@@ -120,10 +112,6 @@ export function fireValues(pv: number, shares: number[], annualReturn: number, m
 /** Whether the plan misses the goal's deadline: reached later, or never */
 export const missesDeadline = (a: Pick<GoalAllocation, 'status'>): boolean => a.status === 'at_risk' || a.status === 'unreachable'
 
-/** What the goals that miss their deadlines lack a month now: each one's need less what the plan gives it */
-export const lackPerMonth = (allocations: GoalAllocation[]): number =>
-  round2(allocations.filter(missesDeadline).reduce((s, a) => s + Math.max(0, a.requiredMonthlyBase - a.allocBase), 0))
-
 /** The plan while the savings are unknown (income and expenses not tracked): what the goals need, no shortfall, no pace. */
 export function unknownSavingsPlan(plan: GoalsPlan): GoalsPlan {
   return {
@@ -148,31 +136,111 @@ export function goalsInBase(items: GoalItem[], base: string): GoalRow[] {
 const MEET_STEPS = 50
 
 /**
- * The smallest monthly saving with which the plan (allocateGoals, the same arguments) reaches `goalId` by its deadline
- * (`on_track`): a binary search between 0 and what the goals at or ahead of it in the plan need a month (a goal past its
- * deadline: all it still needs), which always makes it. Null — it is on track or done already, it is not in the plan (no
- * rate), the savings are unknown, or even that bound does not make it (a goal past its deadline is late whatever is saved).
+ * The smallest monthly saving with which the plan (allocateGoals, the same arguments) reaches every one of `ids` by its
+ * deadline (`on_track` or done already): a binary search between 0 and what the goals up to the last of them in the plan need
+ * a month (a goal past its deadline: all it still needs), which always makes it. Null: they all make it now, none is in the
+ * plan (no rate), the savings are unknown, or even that bound does not make it (a goal past its deadline is late whatever is saved).
  */
-export function savingToMeet(goals: GoalRow[], goalId: string, saving: number | null, today: Date, rates: Rates, base: string, fireReturn: number): number | null {
+export function savingToMeet(goals: GoalRow[], ids: string[], saving: number | null, today: Date, rates: Rates, base: string, fireReturn: number): number | null {
   if (saving === null) return null
-  const statusAt = (s: number) => allocateGoals(goals, s, today, rates, base, undefined, fireReturn).allocations.find(a => a.goal.id === goalId)?.status
-  const plan = allocateGoals(goals, saving, today, rates, base, undefined, fireReturn)
-  const at = plan.allocations.findIndex(a => a.goal.id === goalId)
-  const status = plan.allocations[at]?.status
-  if (status === undefined || status === 'on_track' || status === 'done') return null
-  const bound = plan.allocations.slice(0, at + 1).reduce((s, a) => {
+  const wanted = (list: GoalAllocation[]) => list.filter(a => ids.includes(a.goal.id))
+  const makes = (s: number) => !wanted(allocateGoals(goals, s, today, rates, base, undefined, fireReturn).allocations).some(missesDeadline)
+  const { allocations } = allocateGoals(goals, saving, today, rates, base, undefined, fireReturn)
+  if (!wanted(allocations).some(missesDeadline)) return null
+  const at = allocations.findLastIndex(a => ids.includes(a.goal.id))
+  const bound = allocations.slice(0, at + 1).reduce((s, a) => {
     if (a.status === 'done') return s
     if (a.monthsToDeadline > 0) return s + a.requiredMonthlyBase
     return s + Math.max(0, (convert(a.goal.target - a.goal.current, a.goal.currency, base, rates) ?? 0))
   }, 0)
-  if (statusAt(bound) !== 'on_track') return null
+  if (!makes(bound)) return null
   let lo = 0, hi = bound
   for (let k = 0; k < MEET_STEPS; k++) {
     const mid = (lo + hi) / 2
-    if (statusAt(mid) === 'on_track') hi = mid
+    if (makes(mid)) hi = mid
     else lo = mid
   }
   return hi
+}
+
+/** What to add to `saving` a month so that every goal makes its deadline, rounded up: Overview and Goals say the same figure; null as in savingToMeet */
+export function extraForAll(s: Pick<FinanceSnapshot, 'asOf' | 'goals' | 'baseCurrency' | 'expectedReturn'>, saving: number | null): number | null {
+  const goals = goalsInBase(s.goals.items, s.baseCurrency)
+  const meets = savingToMeet(goals, goals.map(g => g.id), saving, new Date(`${s.asOf.today}T12:00:00Z`), {}, s.baseCurrency, s.expectedReturn)
+  return meets === null || saving === null ? null : roundedUp(meets - saving)
+}
+
+/** What a goal gets a month from `month` on */
+export interface ShareStage { month: string; perMonthBase: number }
+
+/**
+ * A goal's `shares` (index 0 the month after `thisMonth`) as the amounts it settles on: the first month's, then each later one
+ * that lasts two months or more and differs by over 1%. A one-month amount in between (a nearer goal passing on what it
+ * leaves, the last remainder) is no stage, unless it is all the goal ever gets.
+ */
+export function shareStages(shares: number[], thisMonth: string): ShareStage[] {
+  const same = (a: number, b: number) => Math.abs(a - b) <= Math.max(SHARE_CENT, b * 0.01)
+  let last: ShareStage = { month: shiftMonth(thisMonth, 1), perMonthBase: shares[0] ?? 0 }
+  const stages = [last]
+  shares.forEach((v, i) => {
+    const next = shares[i + 1]
+    if (i > 0 && next !== undefined && same(next, v) && !same(v, last.perMonthBase)) stages.push(last = { month: shiftMonth(thisMonth, i + 1), perMonthBase: v })
+  })
+  const only = shares.findIndex(v => v > SHARE_CENT)
+  if (stages.length === 1 && only > 0) stages.push({ month: shiftMonth(thisMonth, only + 1), perMonthBase: shares[only]! })
+  return stages
+}
+
+/** The goal's planned contributions with no end: past the month the plan reaches it, the last whole one goes on (the reaching month's is only what was left) */
+function plannedShare(shares: number[]): (i: number) => number {
+  const last = shares.length - 1
+  const lasting = Math.max(shares[last] ?? 0, shares[last - 1] ?? 0)
+  return i => (i < last ? shares[i]! : lasting)
+}
+
+/** A goal at one pace: what it holds month by month (index 0 now) up to the month it is reached; `month` null: not within the horizon */
+export interface GoalPace { values: number[]; month: string | null }
+
+/**
+ * One goal saved for at its planned contributions plus `extra` a month (negative: less, never below nothing), the other goals
+ * left as they are. It grows at `annualReturn` compounded monthly (0 for a goal other than independence). With `extra` 0 it is
+ * reached in the plan's own month.
+ */
+export function goalPace(held: number, target: number, shares: number[], annualReturn: number, thisMonth: string, extra: number): GoalPace {
+  const planned = plannedShare(shares)
+  const growth = 1 + annualReturn / 12
+  const values = [held]
+  for (let n = 1, value = held; n <= PROJECTION_HORIZON_MONTHS; n++) {
+    value = value * growth + Math.max(0, planned(n - 1) + extra)
+    values.push(value)
+    if (value >= target * (1 - REACHED_TOLERANCE)) return { values, month: shiftMonth(thisMonth, n) }
+  }
+  return { values, month: null }
+}
+
+/** What to add to the goal's planned contributions every month to hold its target in `months`; null: no month is left, or they make it already */
+export function extraToMeet(held: number, target: number, shares: number[], annualReturn: number, months: number): number | null {
+  if (months <= 0) return null
+  const planned = plannedShare(shares)
+  const reached = fireValues(held, Array.from({ length: months }, (_, i) => planned(i)), annualReturn, months)[months]!
+  return reached >= target * (1 - REACHED_TOLERANCE) ? null : monthlyNeed(0, target - reached, months, annualReturn)
+}
+
+/** An amount to save, rounded up to two significant figures: 31 512 → 32 000, 385 → 390 */
+export function roundedUp(amount: number): number {
+  if (amount <= 0) return 0
+  const unit = Math.max(1, 10 ** (Math.floor(Math.log10(amount)) - 1))
+  return Math.ceil(amount / unit - REACHED_TOLERANCE) * unit
+}
+
+/** Three round amounts (1, 2.5 or 5 × 10ⁿ) to add to a contribution or take off it: the middle one is about a third of it */
+export function paceSteps(contribution: number): [number, number, number] {
+  const third = Math.max(10, contribution / 3)
+  const exp = Math.floor(Math.log10(third))
+  const nice = [exp - 1, exp, exp + 1].flatMap(e => [1, 2.5, 5].map(k => k * 10 ** e))
+  const at = nice.findLastIndex(v => v <= third * (1 + REACHED_TOLERANCE))
+  // the third lies within the middle decade: both neighbours exist
+  return [nice[at - 1]!, nice[at]!, nice[at + 1]!]
 }
 
 /**
@@ -219,7 +287,7 @@ function monthlyNeed(held: number, target: number, months: number, annualReturn:
 /** The month-by-month run behind allocateGoals and firstShare: the goals in funding order and what each got. */
 function simulate(
   goals: GoalRow[], monthlySavingsBase: number, today: Date, rates: Rates, base: string,
-  cut: { perMonthBase: number; months: number }, fireReturn: number, planReturn = fireReturn,
+  cut: { perMonthBase: number; months: number }, fireReturn: number,
 ) {
   const fireId = goals.find(isFireGoal)?.id
   const growth = 1 + fireReturn / 12
@@ -232,7 +300,7 @@ function simulate(
       const months = monthsUntil(g.target_date, today)
       const remainingBase = Math.max(0, targetBase - currentBase)
       const done = currentBase >= targetBase
-      const required = done || months <= 0 ? 0 : g.id === fireId ? monthlyNeed(currentBase, targetBase, months, planReturn) : remainingBase / months
+      const required = done || months <= 0 ? 0 : g.id === fireId ? monthlyNeed(currentBase, targetBase, months, fireReturn) : remainingBase / months
       return { g, targetBase, currentBase, months, remainingBase, done, required }
     })
 
@@ -249,7 +317,7 @@ function simulate(
     let free = poolOf(n)
     let open = false
     const evenShare = (s: (typeof sim)[number]) => s.left / Math.max(1, s.b.months - n + 1)
-    const shareOf = (s: (typeof sim)[number]) => (s.fire && n <= s.b.months ? monthlyNeed(s.value, s.b.targetBase, s.b.months - n + 1, planReturn) : evenShare(s))
+    const shareOf = (s: (typeof sim)[number]) => (s.fire && n <= s.b.months ? monthlyNeed(s.value, s.b.targetBase, s.b.months - n + 1, fireReturn) : evenShare(s))
     const spare = Math.max(0, sim.reduce((rest, s) => (s.reachedAt === null ? rest - shareOf(s) : rest), free))
     sim.forEach(s => {
       const { b } = s

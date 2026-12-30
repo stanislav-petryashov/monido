@@ -1,85 +1,77 @@
-/* The Income and expenses page (src/pages/CashFlow.tsx, src/pages/cashflow/*). Income and expenses have no hue: the lines
-   are ink greys, the kinds three greys and a hatch; blue only on the period, the selected points, the period's bars;
-   --error only for an overspent month. */
+/* The Income and expenses page (src/pages/CashFlow.tsx, src/pages/cashflow/*). Blue is what was saved, the income's line and
+   the bars of the categories; grey the rest; --warning only for what was taken from savings. */
+.cf-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
 
-/* The period control: the pills, "‹ month ›" */
-.cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-3); }
-.cf-period .pills__item { flex: none; }
-.cf-period__step { display: flex; align-items: center; gap: var(--sp-1); }
+/* The period, "‹ month ›" and whose income and expenses */
+.cf-filters, .cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); min-width: 0; }
+.cf-page .pills__item { flex: none; }
+.cf-filters { justify-content: space-between; }
+.cf-period__step { display: flex; align-items: center; gap: var(--sp-05); }
 .cf-period__step .icon-btn:disabled { opacity: .35; cursor: default; }
-.cf-period__step .cf-period__range { min-width: 10rem; text-align: center; }
-.cf-period__range { color: var(--text-1); font-size: var(--fs-sm); }
+.cf-period__step .cf-period__range { min-width: 7rem; text-align: center; }
+.cf-period__range { color: var(--text-1); }
 
-.cf-page .kpis + .note { margin-top: var(--sp-2); }
+/* Where the money came from and where it went (MoneyFlow.tsx): text sizes are viewBox units, a unit a CSS pixel at the measured width */
+.cf-flow > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* beside a taller summary the picture stands in the middle of its room */
+.side-split__main:has(> .cf-flow) { display: flex; flex-direction: column; }
+.side-split__main > .cf-flow { margin-block: auto; }
+.cf-flow > .fact-list { margin-bottom: var(--sp-2); }
+.cf-flow text { fill: var(--text-3); font-size: 13px; font-family: var(--font); }
+.cf-flow .cf-flow__name { fill: var(--text-1); font-weight: 500; }
+/* the total stands over the bands when they rise steeply */
+.cf-flow__whole { fill: var(--text-1); }
+.cf-flow__end { fill: var(--chart-6); }
+.cf-flow__end--saved { fill: var(--primary); }
+.cf-flow__band { opacity: .6; }
+.cf-flow__band--income { fill: var(--bar); opacity: .45; }
+.cf-flow__band--savings { fill: var(--warning); opacity: .45; }
+.cf-flow__band--saved { fill: var(--primary); opacity: .85; }
+.cf-flow__band--loans { fill: color-mix(in srgb, var(--primary) 52%, var(--paper)); }
+.cf-flow__band--mandatory { fill: color-mix(in srgb, var(--primary) 44%, var(--paper)); }
+.cf-flow__band--optional { fill: color-mix(in srgb, var(--primary) 36%, var(--paper)); }
+.cf-flow__band--notSplit { fill: var(--chart-6); }
+.cf-over { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
+.cf-over > strong { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.15); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 
-/* The band chart (BandChart.tsx): text sizes are viewBox units, a unit a CSS pixel at the measured width */
-.cfband-wrap { margin-top: var(--sp-1); }
-.cfband__grid, .cfband__zero { stroke: var(--rule); stroke-width: 1; }
-.cfband__end { fill: var(--text-2); }
-.cfband__period { fill: var(--primary-16); }
-.cfband__hatch { stroke: var(--bar); stroke-width: 1.5; }
-.cfband__hatch--over { stroke: var(--error); }
-.cfband__gap--over { stroke: var(--error); stroke-width: 0.5; }
-.cfband__line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.cfband__line--income { stroke: var(--chart-4); }
-.cfband__line--expense { stroke: var(--chart-6); }
-.cfband__dot { fill: var(--primary); }
-.cfband__net { fill: var(--bar); }
-.cfband__net--now { fill: var(--primary); }
-.cfband__net--over { fill: var(--error); }
-.cfband__hit { fill: transparent; cursor: pointer; }
-.cfband__hit:focus-visible { outline: none; stroke: var(--primary); stroke-width: 2; }
-.cfband__swatch--income { background: var(--chart-4); }
-.cfband__swatch--expense { background: var(--chart-6); }
-.cfband__swatch--saved { background: repeating-linear-gradient(45deg, var(--bar) 0 1.5px, transparent 1.5px 4px); }
-.cfband__swatch--over { background: var(--error); }
-.cfband__swatch--now { background: var(--primary); }
+/* The expenses by category beside the months, the people and the rows that open */
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
+.cf-grid__col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.cf-meta { color: var(--text-3); font-size: var(--fs-sm); line-height: 1.5; }
+.cf-people { margin-top: var(--sp-05); }
+.cf-grid__col > .disclosure-group { margin-block: 0; }
 
-/* The cards under the chart: where the money went (2/3) beside where it came from (1/3); one column under 1100px */
-.cf-page { display: flex; flex-direction: column; gap: var(--sp-2); }
-.cf-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-2); align-items: start; }
-@media (max-width: 1100px) { .cf-grid { grid-template-columns: minmax(0, 1fr); } }
-.cf-card { container: cf-card / inline-size; min-width: 0; }
-.cf-card__head { flex-wrap: wrap; margin-bottom: var(--sp-15); align-items: baseline; gap: var(--sp-1); }
-.cf-card__head .card-hd { margin-bottom: 0; }
-.cf-meta { color: var(--text-3); font-size: var(--fs-sm); }
-.cf-card .note { margin: var(--sp-1) 0 0; }
+/* Income and expenses by month (MonthLines.tsx) */
+.cf-months { margin-top: var(--sp-15); }
+.cf-months__grid { stroke: var(--rule); }
+.cf-months__income, .cf-months__expense { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cf-months__expense { stroke: var(--chart-6); }
+.cf-months__dot { fill: var(--primary); }
+.cf-months__dot--expense { fill: var(--chart-6); }
+.cf-months__hit { fill: transparent; cursor: pointer; }
+.cf-months__hit:focus-visible { outline: none; stroke: var(--primary); stroke-width: 2; }
+.cf-key--income > i { border-color: var(--primary); }
+.cf-key--expense > i { border-color: var(--chart-6); }
 
-/* A track of parts: the kinds of expenses, active and passive income. No hue: three ink greys and a hatch */
-.cf-track { display: flex; height: 8px; overflow: hidden; }
-.cf-track--tall { height: 10px; }
-.cf-track > i { display: block; min-width: 0; }
-.cf-track > i + i { border-left: 2px solid var(--paper); }
-.cf-kind--mandatory { background: var(--chart-4); }
-.cf-kind--loan { background: var(--chart-5); }
-.cf-kind--optional { background: var(--chart-6); }
-.cf-kind--unallocated { background: repeating-linear-gradient(45deg, var(--bar) 0 2px, var(--track) 2px 5px); }
-.cf-swatch { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: var(--sp-05); border-radius: var(--r-mark); }
-.cf-ap { display: flex; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
-.cf-ap b { color: var(--text-1); font-weight: 400; display: block; margin-top: var(--sp-05); }
-
-/* A kind of expense: its name, sum and share over its category rows (name, a bar against the largest category, the amount,
-   the usual, the change in ink) */
-.cf-list { display: flex; flex-direction: column; margin-top: var(--sp-2); }
-.cf-list--plain { list-style: none; padding: 0; }
-.cf-group { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(3rem, auto); align-items: baseline; gap: var(--sp-1); margin-top: var(--sp-2); padding: var(--sp-1) 0; border-bottom: 1px solid var(--rule); color: var(--text-1); font-size: var(--fs-sm); }
-.cf-group__share { color: var(--text-3); text-align: right; }
-.cf-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(5.5rem, auto) minmax(0, 1.3fr) minmax(5rem, auto); align-items: center; gap: var(--sp-15); width: 100%; min-height: 40px; padding: var(--sp-05) var(--sp-1); border: 0; border-radius: var(--r-control); background: none; color: var(--text-1); font: inherit; font-size: var(--fs-sm); text-align: left; }
-button.cf-row { cursor: pointer; }
-button.cf-row:hover { background: var(--primary-8); }
-.cf-row--open, button.cf-row--open:hover { background: var(--primary-16); }
-.cf-list--no-usual .cf-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr) minmax(7rem, auto); }
-.cf-row--short { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(5rem, auto); padding-inline: 0; }
+/* A kind of expense with its sum over its category rows: the name, a bar against the largest category, the amount, the difference from the usual */
+.cf-list { display: flex; flex-direction: column; }
+.cf-group { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-15); margin-top: var(--sp-2); padding-block: var(--sp-05); color: var(--text-1); }
+.cf-group > h3 { margin: 0; font-size: var(--fs-md); font-weight: 600; }
+.cf-group > .num { white-space: nowrap; }
+.cf-row { display: grid; grid-template-columns: minmax(0, 1fr) 20% minmax(6rem, auto) 6rem; align-items: center; gap: var(--sp-15); width: calc(100% + 2 * var(--sp-1)); min-height: 40px; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-05) var(--sp-1); border: 0; border-radius: var(--r-control); background: none; color: var(--text-2); font: inherit; text-align: left; cursor: pointer; }
+.cf-row:hover { background: var(--primary-8); }
+.cf-row--open, .cf-row--open:hover { background: var(--primary-16); }
+.cf-list--no-usual .cf-row { grid-template-columns: minmax(0, 1fr) 26% minmax(6rem, auto); }
 .cf-row__name { min-width: 0; overflow-wrap: anywhere; }
-.cf-row__bar { display: block; height: 6px; border-radius: var(--r-mark); background: var(--bar-soft); overflow: hidden; }
-.cf-row__bar > i { display: block; height: 100%; background: var(--chart-4); }
-.cf-row__bar--unallocated > i { background: var(--bar); }
-.cf-row__value { text-align: right; }
-.cf-row__usual { color: var(--text-3); font-size: var(--fs-meta); text-align: right; }
-.cf-row__delta { font-size: var(--fs-meta); text-align: right; }
+.cf-row__value { color: var(--text-1); text-align: right; white-space: nowrap; }
+.cf-row__delta { margin: 0; text-align: right; }
+@media (pointer: coarse) { .cf-row { min-height: 44px; } }
 
 /* A category opened under its row: its months, the sentence, the accounts that hold it */
-.cf-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-2) 0 var(--sp-15); border-bottom: 1px solid var(--rule); }
+.cf-detail { display: grid; gap: var(--sp-2); padding: var(--sp-2) 0; }
+.cfband__zero { stroke: var(--rule); stroke-width: 1; }
+.cfband__net { fill: var(--bar); }
+.cfband__net--now { fill: var(--primary); }
 .cf-detail__usual { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 4 3; }
 .cf-detail__text { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); line-height: 1.55; }
 .cf-detail__text p { margin: 0; }
@@ -89,40 +81,17 @@ button.cf-row:hover { background: var(--primary-8); }
 .cf-sources li { display: flex; align-items: center; gap: var(--sp-1); }
 .cf-sources__name { flex: 1; min-width: 0; }
 .cf-sources b { font-weight: 400; }
-.cf-back { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--sp-05); }
+.cf-back { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-05); }
 
-/* Who brought and who spent */
-.cf-who { margin-top: var(--sp-2); }
-/* a narrow card has no room for a name beside two amounts: the name takes a line of its own */
-@container cf-card (width < 22rem) {
-  .cf-who tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cf-who th:first-child { display: none; }
-  .cf-who tbody .name { grid-column: 1 / -1; padding-bottom: 0; white-space: normal; }
-  .cf-who tbody .num { padding-top: var(--sp-05); border-top: 0; }
-}
-.cf-who__name { display: inline-flex; align-items: center; gap: var(--sp-1); }
-
-
-.cf-meta { line-height:1.5; }
-.cf-list .cf-group:first-child { margin-top:0; }
-.cf-who .name { font-weight:400; }
+@container workspace (width < 62rem) { .cf-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
-  .cf-period > .pills { display: flex; width: 100%; }
-  .cf-period > .pills .pills__item { flex: 1 1 auto; }
-  .cf-period__step { width: 100%; justify-content: space-between; }
-  .cf-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "usual delta" "bar bar"; row-gap: var(--sp-1); padding: var(--sp-15) 0; }
-  .cf-row__name { grid-area: name; }
-  .cf-row__value { grid-area: value; white-space: nowrap; }
-  .cf-row__bar { grid-area: bar; height: 4px; }
-  .cf-row__usual { grid-area: usual; text-align: left; }
-  .cf-row__delta { grid-area: delta; }
-  .cf-row__usual, .cf-row__delta { line-height: 1.5; }
+  .cf-period, .cf-period > .pills { max-width: 100%; }
+  .cf-row { grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: var(--sp-1); padding-block: var(--sp-1); }
   .cf-list--no-usual .cf-row { grid-template-columns: minmax(0, 1fr) auto; }
-  :is(.cf-list--no-usual .cf-row, .cf-row--short) { grid-template-areas: "name value" "bar bar"; }
-  .cf-detail { grid-template-columns: minmax(0, 1fr); border-bottom: 0; gap: var(--sp-2); padding-top: var(--sp-1); }
- .cf-sources li { display:grid; grid-template-columns:28px minmax(0,1fr); gap:var(--sp-05) var(--sp-1); padding-block:var(--sp-1); }
- .cf-sources .lane__avatar { grid-row:1/3; align-self:start; }
- .cf-sources b { grid-column:2; }
+  .cf-row__bar { grid-row: 2; grid-column: 1 / -1; }
+  .cf-sources li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-05) var(--sp-1); padding-block: var(--sp-1); }
+  .cf-sources .lane__avatar { grid-row: 1 / 3; align-self: start; }
+  .cf-sources b { grid-column: 2; }
 }
 
 
@@ -191,16 +160,3 @@ button.cc-row:hover { background: var(--primary-8); }
 .cc-milestones__list { margin: 0; padding-left: var(--sp-3); list-style: disc; font-size: var(--fs-sm); color: var(--text-1); }
 .cc-milestones__list li + li { margin-top: var(--sp-05); }
 @media (pointer: coarse) { .cf-detail__edit { min-height: 44px; } }
-
-/* "Where the income went": one bar of what was saved and paid down, in hues, and what was spent, in ink; its parts as lists */
-.cf-flow__finding { margin: 0 0 var(--sp-2); color: var(--text-1); font-size: var(--fs-md); line-height: 1.5; }
-.cf-flow__bar { height: 24px; border-radius: var(--r-control); }
-.cf-flow__saved { background: var(--chart-2); }
-.cf-flow__paid { background: var(--chart-7); }
-.cf-flow__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--sp-2) var(--sp-3); align-items: start; margin-top: var(--sp-2); }
-.cf-flow__columns dl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(3rem, auto); column-gap: var(--sp-1); margin: 0; font-size: var(--fs-sm); }
-.cf-flow__columns dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: var(--sp-1) 0; }
-.cf-flow__columns dl > div + div { border-top: 1px solid var(--rule); }
-.cf-flow__columns dd { margin: 0; text-align: right; white-space: nowrap; }
-.cf-flow__share { color: var(--text-3); }
-.cf-flow__sum dt { font-weight: 500; }

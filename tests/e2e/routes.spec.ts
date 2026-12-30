@@ -17,16 +17,17 @@ for (const route of ROUTES) {
   test(`${route} opens`, async ({ page }) => {
     await page.goto(route)
     await expectPageShown(page)
-    // an unknown address is sent to the Overview: a route that vanished would pass the checks above
+    // a moved address lands on its new page, any other keeps its own
     expect(new URL(page.url()).pathname).toBe(LANDS_ON[route] ?? route)
   })
 }
 
-test('Income and expenses for a year shows where the income went, for the family and one person', async ({ page }) => {
+test('Income and expenses for a year shows where the money went, for the family and one person', async ({ page }) => {
   await page.goto('/cashflow?p=year')
   await expectPageShown(page)
-  const card = page.getByRole('region', { name: 'Where the income went' })
-  const family = await card.locator('.cf-flow__finding').textContent()
-  await card.getByRole('button', { name: 'Whole family' }).locator('~ button').first().click()
-  await expect(card.locator('.cf-flow__finding')).not.toHaveText(family!)
+  const card = page.getByRole('region', { name: 'Where the money came from and where it went' })
+  const picture = card.getByRole('img', { name: /^Came from/ })
+  const family = await picture.getAttribute('aria-label')
+  await page.getByRole('button', { name: 'Whole family' }).locator('~ button').first().click()
+  await expect(picture).not.toHaveAttribute('aria-label', family!)
 })

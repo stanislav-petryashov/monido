@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { Disclosure } from '../../components/ui/Disclosure'
 import { Loading } from '../../components/ui/Loading'
 import { useId, useState, type ChangeEvent } from 'react'
@@ -51,7 +52,7 @@ export function HistoryImport() {
   const { history, members, currencies } = state.data
   // a name two recorded accounts share is told apart by its owner, in the template's header and when a sheet is read
   const shared = new Set(history.accounts.map(a => a.name).filter((name, i, all) => all.indexOf(name) !== i))
-  const labelOf = (a: { name: string; member: string }) => (shared.has(a.name) ? `${a.name} (${a.member || t('data.history.noMember')})` : a.name)
+  const labelOf = (a: { name: string; member: string }) => (shared.has(a.name) ? `${a.name} (${ownerName(a.member) || t('data.history.noMember')})` : a.name)
 
   function read(next: string, mark = decimal) {
     setText(next)
@@ -155,7 +156,7 @@ export function HistoryImport() {
                     <td><input className="admin-input" aria-label={t('data.field.name')} value={a.name} onChange={e => edit(i, { name: e.target.value })} /></td>
                     <td><Select aria-label={t('data.field.member')} value={a.member} onChange={e => edit(i, { member: e.target.value })}>
                       {!a.member && <option value="">{t(history.accounts.some(h => h.name === a.name.trim() && !h.member) ? 'data.history.noMember' : 'data.accounts.memberRequired')}</option>}
-                      {members.map(m => <option key={m} value={m}>{m}</option>)}
+                      {members.map(m => <option key={m} value={m}>{ownerName(m)}</option>)}
                     </Select></td>
                     <td><Select aria-label={t('data.field.type')} value={a.class} onChange={e => edit(i, { class: e.target.value })}>
                       {ACCOUNT_CLASSES.map(c => <option key={c} value={c}>{classLabel(c)}</option>)}

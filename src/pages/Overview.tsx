@@ -46,7 +46,7 @@ export function Overview() {
   const [preset, setPreset] = useState<CapitalHistoryPreset>('12m')
 
   if (snapshotQuery.isLoading) return <PageSkeleton />
-  if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching}>{t('pages.overview.loadError')}</PageError>
+  if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
 
   const cardsAt = (placement: 'family' | 'beside') => parts.flatMap(p => p.overview?.cards ?? [])
     .filter(c => c.placement === placement && (!c.visible || c.visible(snapshot)))

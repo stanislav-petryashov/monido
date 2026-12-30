@@ -38,4 +38,6 @@ export async function expectPageShown(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle')
   await expect(page.getByText('Could not display the page')).toHaveCount(0)
   await expect(page.getByText('Failed to load')).toHaveCount(0)
+  await expect(page.getByText('Could not load the data')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'No such page' })).toHaveCount(0)
 }

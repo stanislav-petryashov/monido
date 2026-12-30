@@ -100,8 +100,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
       plan: { allocations: [], totalRequiredBase: 7240, monthlySavingsBase: 0, surplusBase: -7240 },
       fire: {
         goalId: 'fire', targetBase: 910000, currentBase: 372000, progressPct: 40.9,
-        reached: false, forecastMonth: '2043-07', atDeadlineBase: 640000, strategies: { low: '2045-03', high: '2041-11' },
-        series: { pace: [372000, 500000, 910000], low: [372000, 450000, 800000, 910000], high: [372000, 600000, 910000] },
+        reached: false, forecastMonth: '2043-07', atDeadlineBase: 640000,
         coastFire: { reached: false, gapBase: 301200 },
         actualCagr: 0.0719, requiredCagr: 0.118,
       },
@@ -112,7 +111,7 @@ export function makeSnapshot(over: Partial<FinanceSnapshot> = {}): FinanceSnapsh
     trackFlows: true,
     warnings: [{ code: 'fx_fallback', ref: 'RUB 2031-07-01', params: { currency: 'RUB', date: '2031-07-01', used: '2031-06-30' } }],
     moneyAtHand: null, goalMoney: 0, answersDue: false,
-    capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],
+    capitalBack: {}, balanceHistory: [], capitalChange: [], flowExtras: [], memberCategories: [], openLoans: [], fundHistory: [], milestones: [], markCrossings: [],
     ...over,
   }
   // buildSnapshot says these of every closed month; here each month of the history or with flows is complete

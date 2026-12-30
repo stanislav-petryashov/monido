@@ -5,7 +5,7 @@ import { buildSnapshot, requiredRateCurrencies, requiredRateDates } from '../../
 import { capitalHistory } from '../../src/domain/capital'
 import { computeGrowthBeyondSavings } from '../../src/domain/returns'
 import { isoDate, monthEnd, monthOf, shiftMonth } from '../../src/domain/dates'
-import { ANNUAL_RETURN, allocateGoals, fireReturnRange, computeCoastFire, fireValues, monthsUntil, requiredCagr } from '../../src/domain/goals'
+import { ANNUAL_RETURN, allocateGoals, computeCoastFire, fireValues, monthsUntil, requiredCagr } from '../../src/domain/goals'
 import { emergencyFundMonths, HEALTH_KEYS } from '../../src/domain/health'
 import type { AssetInput, CashflowInput, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, RateLookup, Rates } from '../../src/domain/types'
 import { loanRow } from '../helpers/rows'
@@ -147,7 +147,7 @@ describe('buildSnapshot', () => {
     expect(s.history.map(h => h.netWorth)).toEqual([2050, 1700])
     expect(s.cashflow.closedMonth).toMatchObject({ income: 3600, expense: 2000, net: 1600 })
     expect(s.cashflow.avg3m).toMatchObject({ months: 2, expensePerMonth: 2475, netPerMonth: 1675 })
-    expect(s.health?.metrics.savings_rate?.value).toBe(44.44)
+    expect(s.health?.metrics.savings_rate?.value).toBe(44.4)
     // B's balance is missing in April: the liquid money is partial, so the cushion is unknown
     expect(s.health?.metrics.emergency_months?.value).toBeNull()
   })
@@ -211,13 +211,12 @@ describe('buildSnapshot', () => {
     expect(METRICS.fire_progress.facts(s)).toContainEqual({ label: 'metrics.fact.forecastMonth', value: 'metrics.factValue.reached', kind: 'text' })
   })
 
-  it('grows independence at the family\'s expected return when set, its band three points either side', () => {
+  it('grows independence at the family\'s expected return when set', () => {
     const own = build({ ...twoMonths, parameters: { ...twoMonths.parameters, expected_return: 5 } })
     expect(own.expectedReturn).toBeCloseTo(0.05, 10)
     const goal = twoMonths.goals.find(g => g.id === 'fire')!
     const plan = (rate: number) => allocateGoals([goal], 1675, TODAY, {}, 'USD', undefined, rate).allocations[0].projectedDate
     expect(own.goals.fire!.forecastMonth).toBe(plan(0.05))
-    expect(own.goals.fire!.strategies).toEqual({ low: plan(0.02), high: plan(0.08) })
     expect(build(twoMonths).expectedReturn).toBe(ANNUAL_RETURN)
   })
 
@@ -225,16 +224,12 @@ describe('buildSnapshot', () => {
     const fire = build(twoMonths).goals.fire!
     const months = monthsUntil('2041-05-31', TODAY)
     // net worth in this snapshot is 1,700; the goal has saved 35,000
-    // the forecast is the plan's own month with the 8% return; the strategies re-run that plan
+    // the forecast is the plan's own month with the 8% return
     const goal = twoMonths.goals.find(g => g.id === 'fire')!
-    const plan = (saving: number, rate = ANNUAL_RETURN) => allocateGoals([goal], saving, TODAY, {}, 'USD', undefined, rate).allocations[0]
+    const plan = (saving: number) => allocateGoals([goal], saving, TODAY, {}, 'USD', undefined, ANNUAL_RETURN).allocations[0]
     expect(fire.forecastMonth).toBe(plan(1675).projectedDate)
     expect(fire.forecastMonth).not.toBeNull()
-    expect(fire.strategies).toEqual({ low: plan(1675, fireReturnRange().low).projectedDate, high: plan(1675, fireReturnRange().high).projectedDate })
     expect(fire.atDeadlineBase).toBeCloseTo(fireValues(35000, plan(1675).shares, ANNUAL_RETURN, months)[months], 2)
-    expect(fire.series!.pace[0]).toBe(35000)
-    expect(fire.series!.pace.at(-1)).toBeGreaterThanOrEqual(140000)
-    expect(fire.series!.pace).toHaveLength(plan(1675).shares.length + 1)
     expect(fire.coastFire).toEqual(computeCoastFire(35000, 140000, ANNUAL_RETURN, months))
     expect(fire.requiredCagr).toBe(requiredCagr(35000, 140000, months))
   })
@@ -521,7 +516,7 @@ describe('every module counts; income and expenses only while tracked', () => {
     expect(s.goals.plan).toMatchObject({ monthlySavingsBase: null, surplusBase: null })
     expect(s.goals.plan.totalRequiredBase).toBeGreaterThan(0)
     expect(s.goals.plan.allocations.map(a => [a.goal.id, a.status, a.projectedDate]).sort()).toEqual([['fire', null, null], ['roof', null, null]])
-    expect(s.goals.fire).toMatchObject({ forecastMonth: null, atDeadlineBase: null, series: null, strategies: { low: null, high: null } })
+    expect(s.goals.fire).toMatchObject({ forecastMonth: null, atDeadlineBase: null })
     expect(s.goals.plan.allocations.every(a => a.shares.length === 0)).toBe(true)
   })
 
@@ -534,7 +529,7 @@ describe('every module counts; income and expenses only while tracked', () => {
   it('the cash-flow numbers of the closed month match the health report', () => {
     const s = build(rows(data))
     // April: (3600 − 2000) ÷ 3600; the fund: liquid 1700 ÷ the year's average expenses, not April's 2000
-    expect(s.cashflow.savingsRatePct).toBe(44.44)
+    expect(s.cashflow.savingsRatePct).toBe(44.4)
     expect(s.cashflow.avg12m.expensePerMonth).not.toBe(2000)
     expect(emergencyFundMonths(s)).toBe(Math.round(1700 / s.cashflow.avg12m.expensePerMonth * 100) / 100)
     expect(s.cashflow.savingsRatePct).toBe(s.health?.metrics.savings_rate?.value)
@@ -811,7 +806,7 @@ describe('buildSnapshot on a long history', () => {
       currencies,
     }), 'USD', () => ({ RUB: 80, EUR: 0.9 }), 'USD')
     expect(s.capital?.netWorth).toBe(26743.68)
-    expect(s.cashflow.avg3m).toEqual({ months: 3, incomePerMonth: 11128.52, expensePerMonth: 6448.7, passivePerMonth: 212.4, netPerMonth: 4679.82, ratePct: 42.05 })
+    expect(s.cashflow.avg3m).toEqual({ months: 3, incomePerMonth: 11128.52, expensePerMonth: 6448.7, passivePerMonth: 212.4, netPerMonth: 4679.82, ratePct: 42.1 })
     expect(s.spending.months).toHaveLength(120)
     expect(s.spending.months.at(-1)).toMatchObject({
       month: '2030-12', allocatedBase: 3244.87, totalBase: 6370.8, unallocatedBase: 3125.94, coveragePct: 50.93,
@@ -887,7 +882,6 @@ it('keeps a mid-window account discoverable when absent from both period endpoin
   for (const period of ['month', 'quarter', 'all'] as const) {
     const changes = assetChanges(s, period)!
     expect(changes.holdings.find(h => h.name === 'A')).toMatchObject({ missingEnd: true, closed: false, valueKnown: false, changeKnown: false })
-    expect(changes.finding).toBeNull()
   }
 })
 
@@ -901,7 +895,7 @@ it('keeps group changes unavailable when a missing starting account closed befor
   expect(changes.startMonth).toBe('2031-06')
   expect(changes).toMatchObject({ endComplete: true, complete: false })
   expect(changes.holdings).toMatchObject([{ name: 'B', valueBase: 120, change: 20, valueKnown: true, changeKnown: true }])
-  for (const group of [changes.groups.type[0], changes.groups.member[0], changes.groups.currency[0]]) {
+  for (const group of [changes.groups.type[0], changes.groups.member[0]]) {
     expect(group).toMatchObject({ valueBase: 120, valueKnown: true, changeKnown: false })
   }
 })

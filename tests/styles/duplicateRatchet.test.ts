@@ -8,7 +8,7 @@ import { CSS_FILES, classesIn, classesOf } from '../helpers/css'
  */
 const OWNERS = [
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/side-split.css', 'src/styles/status-card.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ]
 const BLOCK_WORDS = new Set(['empty', 'note', 'kpi', 'table', 'delta', 'label', 'link', 'title'])
 const ELEMENT_WORDS = new Set(['note', 'delta', 'empty', 'table', 'link'])
@@ -34,25 +34,18 @@ const FROZEN: Record<string, string> = {
 }
 const ALLOWED: Record<string, string> = {
   'cf-row__delta': 'the grid cell of a category row; its colour is .delta',
-  'contributions__note': 'an inline aside inside a holding name, not a paragraph',
-  'ln-eps__note': 'a table cell of the loan payments, laid out by the table',
-  're-vals__note': 'a table cell of the property values, laid out by the table',
   'admin-table': 'the entry table itself: admin.css is its one home',
   'close-table': 'the month-close layout on .admin-table',
   'history-import__table': 'a scroll wrapper around the import table',
-  'spending-table': 'the spending layout on .admin-table',
   'record-empty': 'a layout hook: hides the empty record panel beside a list',
   'ln-payment-empty': 'a layout hook: hides an empty payment cell',
   'ln-editor__note': 'only places a .note in the loan editor grid',
   're-editor__note': 'only places a .note in the property editor grid',
   'admin-table-scroll': 'the scroll wrapper of the entry table',
-  'breakdown-table': 'the categories screen layout on .admin-table',
-  'acc-heat__note': 'only places a .note in the heatmap head',
   'family-invite-link': 'the invitation address shown as text to copy',
   'financial-links': 'a row of links (layout)',
   'result__links': 'a row of links (layout)',
   'title-row': 'the shell title row',
-  'wf__link': 'a holding link inside the waterfall SVG',
 }
 
 describe('segments', () => {

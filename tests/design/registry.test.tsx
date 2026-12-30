@@ -93,7 +93,6 @@ describe('the design registry', () => {
     const shared = [
       'src/components/PageError.tsx', 'src/components/WarningsBanner.tsx',
       'src/components/layout/Freshness.tsx', 'src/pages/setup/SetupBar.tsx',
-      'src/pages/overview/WindowChart.tsx',
     ]
     for (const from of shared) {
       const name = from.split('/').pop()!.replace('.tsx', '')

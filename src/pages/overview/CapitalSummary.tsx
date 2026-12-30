@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { Suspense, useMemo, useState } from 'react'
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
@@ -94,7 +95,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
       <SegmentedPills ariaLabel={t('data.accounts.ownerFilter')}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
         label={m => m === null ? t(key('family')) : <>
-          <OwnerAvatar member={m} members={snapshot.members} />{m}
+          <OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}
         </>} />
       {!first && <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
         items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />}
@@ -103,8 +104,8 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
     <CapitalRing snapshot={snapshot} owner={owner} preset={preset} net={net} change={change} />
     <Card className="card--p overview-capital__trend">
       <div className="overview-capital__chart">
-        <div className="overview__head">
-          <h2 className="overview__title">{t(key('trend'))}</h2>
+        <div className="panel-head">
+          <h2 className="panel-title">{t(key('trend'))}</h2>
           {growth && <p className="note">{growth}</p>}
         </div>
         {first ? <FirstMonth month={monthOf(first.date)} openMonths={snapshot.asOf.openMonths} /> : model.selected.some(m => m.point)

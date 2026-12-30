@@ -8,6 +8,7 @@ import { navigate, useRoute } from '../../lib/router'
 import { matchRoute, redirectFor, routesFor } from '../../routes'
 import { useAuth } from '../../lib/authState'
 import { requestPageFocus } from '../../lib/pageFocus'
+import { PageTitle } from '../../lib/pageTitle'
 import { PHONE, onMediaChange, useMedia } from '../../lib/media'
 import { bannerWarnings } from '../../lib/snapshotSelectors'
 import { useWarnings } from '../../lib/useFinanceData'
@@ -15,6 +16,7 @@ import { AreaNavigation } from './AreaNavigation'
 import { BottomBar } from './BottomBar'
 import { CurrencySwitch } from './CurrencySwitch'
 import { Freshness } from './Freshness'
+import { NotFound } from './NotFound'
 import { Sidebar } from './Sidebar'
 import { TitleRow } from './TitleRow'
 import { Loading } from '../ui/Loading'
@@ -39,6 +41,7 @@ export function AppShell() {
   // the query and the hash go along: an old bookmark keeps its month, its record or its card anchor
   const redirect = redirectFor(path + window.location.search + window.location.hash, routes)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [ownTitle, setOwnTitle] = useState<string | null>(null)
   const [recordActionSlot, setRecordActionSlot] = useState<HTMLDivElement | null>(null)
   /** Who opened the menu and from which page: closing it hands the focus back, unless a link in it led to another page */
   const drawerOpener = useRef<{ button: HTMLButtonElement; path: string } | null>(null)
@@ -50,15 +53,15 @@ export function AppShell() {
   }, [redirect])
 
   useEffect(() => {
-    if (!route) return
-    document.title = `${t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} | ${t('app.title')}`
+    if (redirect) return
+    document.title = `${t(!route ? 'nav.notFound.title' : route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)} | ${t('app.title')}`
     // Compare with the previous path rather than a "first time" flag: StrictMode runs the effect twice.
     const previous = shownPath.current
-    shownPath.current = route.path
-    if (previous === null || previous === route.path) return
+    shownPath.current = path
+    if (previous === null || previous === path) return
     window.scrollTo(0, 0)
     requestPageFocus()
-  }, [route, t])
+  }, [route, path, redirect, t])
 
   // The sheet is the phone's only: close it when the window widens.
   useEffect(() => onMediaChange(PHONE, matches => { if (!matches) setDrawerOpen(false) }), [])
@@ -80,10 +83,22 @@ export function AppShell() {
     target?.focus()
   }, [drawerOpen, path])
 
-  if (!route) return null
+  if (redirect) return null
+  if (!route) return (
+    <div className="shell">
+      <Sidebar path={path} routes={routes} open={drawerOpen} onClose={closeDrawer} />
+      <div className="shell__main" inert={drawerOpen}>
+        <main className="shell__content">
+          <TitleRow title={t('nav.notFound.title')} tools={false} />
+          <NotFound />
+        </main>
+        {phone && <BottomBar path={path} routes={routes} moreOpen={drawerOpen} onMore={openDrawerFrom} />}
+      </div>
+    </div>
+  )
 
   // the title names the page itself (Accounts on /accounts, not its area)
-  const title = t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)
+  const title = ownTitle ?? t(route.path === '/settings/general' ? 'ux.settingsGeneral' : route.title)
   const actionInTitle = route.actionInTitle === true
   const settingsArea = route.path === '/settings/general' || route.area === '/settings/general'
   const areaNavigation = <AreaNavigation path={path} routes={routes} />
@@ -112,7 +127,9 @@ export function AppShell() {
               </>
             ) : (
               <Suspense fallback={<Loading />}>
-                <DataPage screen={route.page} actionSlot={actionInTitle ? recordActionSlot : undefined}>{areaNavigation}</DataPage>
+                <PageTitle.Provider value={setOwnTitle}>
+                  <DataPage screen={route.page} actionSlot={actionInTitle ? recordActionSlot : undefined}>{areaNavigation}</DataPage>
+                </PageTitle.Provider>
               </Suspense>
             )}
           </ErrorBoundary>

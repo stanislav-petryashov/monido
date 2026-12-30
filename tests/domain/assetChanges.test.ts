@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assetChanges, availablePeriods, currentHoldings } from '../../src/domain/assetChanges'
+import { assetSeries, ownerHoldings, assetChanges, availablePeriods, currentHoldings } from '../../src/domain/assetChanges'
 import type { CapitalSnapshot, FinanceSnapshot } from '../../src/domain/types'
 import { makeSnapshot } from '../helpers/snapshot'
 
@@ -54,48 +54,18 @@ describe('assetChanges', () => {
     expect(c.changePct).toBeNull()
   })
 
-  it('names the largest gain and loss, the rate when the loss is the rate alone', () => {
-    expect(assetChanges(snap(start()), 'month')!.finding).toEqual({
-      key: 'pages.assets.findingFx',
-      params: { gainer: 'City apartment', gainerMember: '', gain: 4000, loser: 'Lumiora Bank', loserMember: lumiora.member, loss: 252.4 },
-    })
-    const up = start({ accounts: [{ ...lumiora, valueBase: 15000 }, { ...brisaluna }] })
-    expect(assetChanges(snap(up), 'month')!.finding)
-      .toEqual({ key: 'pages.assets.findingGainOnly', params: { gainer: 'City apartment', gainerMember: '', gain: 4000 } })
-    expect(assetChanges(snap({ ...end, date: '2031-05-31' }), 'month')!.finding)
-      .toEqual({ key: 'pages.assets.findingFlat', params: {} })
-    const down = start({ accounts: [{ ...lumiora }, { ...brisaluna, value: 4000, valueBase: 4000 }], realEstate: end.realEstate })
-    expect(assetChanges(snap(down), 'month')!.finding)
-      .toEqual({ key: 'pages.assets.findingLossOnly', params: { loser: 'Brisaluna Bank', loserMember: brisaluna.member, loss: 480 } })
-  })
-
-  it('a transfer is no gain: the finding skips opened and closed holdings', () => {
-    // Lumiora is new (+15 748) and Old Bank gone (−500): the finding is between the holdings held throughout
-    const snapshot = snap(start({ accounts: [{ ...lumiora, name: 'Old Bank', valueBase: 500 }, { ...brisaluna, value: 2500, valueBase: 2900.3 }] }))
-    snapshot.accountLifecycle!.find(a => a.name === 'Old Bank')!.closedMonth = '2031-06'
-    const c = assetChanges(snapshot, 'month')!
-    expect(c.finding).toEqual({ key: 'pages.assets.findingGainOnly', params: { gainer: 'City apartment', gainerMember: '', gain: 4000 } })
-  })
-
-  it('the rate alone with nothing grown has its own key', () => {
-    const c = assetChanges(snap(start({ accounts: [{ ...lumiora, valueBase: 16000.4 }, brisaluna], realEstate: end.realEstate })), 'month')!
-    expect(c.finding?.key).toBe('pages.assets.findingLossOnlyFx')
-  })
-
   it('a holding without a rate at the end counts nowhere', () => {
     const c = assetChanges(snap(start(), {}, { ...end, accounts: [{ ...lumiora, valueBase: null }, brisaluna] }), 'month')!
     expect(c.holdings.find(h => h.name === 'Lumiora Bank')).toMatchObject({ noRate: true, valueBase: 0, startBase: 0, change: 0 })
     expect(c.endTotal).toBe(brisaluna.valueBase! + 134000)
-    expect(c.finding).toBeNull()
   })
 
-  it('a holding whose start lacks a rate counts like an opened one, outside the finding', () => {
+  it('a holding whose start lacks a rate counts like an opened one', () => {
     const c = assetChanges(snap(start({ accounts: [{ ...lumiora, valueBase: null }, brisaluna] })), 'month')!
     const lumioraEnd = lumiora.valueBase!
     expect(c.holdings.find(h => h.name === 'Lumiora Bank')).toMatchObject({ noRate: false, startNoRate: true, valueBase: lumioraEnd, startBase: 0, change: lumioraEnd })
     expect(c.endTotal).toBeCloseTo(lumioraEnd + brisaluna.valueBase! + 134000, 2)
     expect(c.change).toBeCloseTo(c.endTotal - c.startTotal, 2)
-    expect(c.finding).toBeNull()
   })
 
   it('takes the percentage over the start\'s magnitude', () => {
@@ -133,7 +103,7 @@ describe('incomplete asset evidence', () => {
     })
     const changes = assetChanges(snapshot, 'month')!
     expect(changes.holdings[0]).toMatchObject({ missingEnd: true, closed: false, valueKnown: false, changeKnown: false })
-    expect(changes).toMatchObject({ endComplete: false, complete: false, finding: null })
+    expect(changes).toMatchObject({ endComplete: false, complete: false })
   })
 })
 
@@ -179,15 +149,13 @@ describe('lifecycle provenance', () => {
       ['month', '2031-08', 100, 50, true], ['quarter', '2031-06', 200, -50, false],
       ['year', '2030-12', 300, -150, true], ['all', '2029-01', 400, -250, false],
     ] as const) {
-      const result = assetChanges(s, period)!
-      expect(result).toMatchObject({ startMonth, startTotal, endTotal: 150, change, endComplete: true, complete: startComplete })
-      if (!startComplete) expect(result.finding).toBeNull()
+      expect(assetChanges(s, period)!).toMatchObject({ startMonth, startTotal, endTotal: 150, change, endComplete: true, complete: startComplete })
     }
   })
   it('unknown start or end FX does not become a categorical change', () => {
     const noStart = fixture({ previousCapital: { ...before, accounts: [{ ...old, valueBase: null }] }, capital: { ...after, accounts: [old] } })
     const noEnd = fixture({ capital: { ...after, accounts: [{ ...old, valueBase: null }] } })
-    for (const s of [noStart, noEnd]) expect(assetChanges(s, 'month')).toMatchObject({ complete: false, finding: null })
+    for (const s of [noStart, noEnd]) expect(assetChanges(s, 'month')).toMatchObject({ complete: false })
   })
   it('incomplete group and history facts are not complete totals', async () => {
     const { assetHistoryView } = await import('../../src/domain/assetChanges')
@@ -213,4 +181,51 @@ it('does not claim complete group totals when endpoint provenance is absent', as
   const { holdingGroups } = await import('../../src/domain/assetChanges')
   const groups = holdingGroups(currentHoldings(end, makeSnapshot({ capitalCoverage: [] })), false, false)
   expect(groups.type.every(g => !g.valueKnown && !g.changeKnown)).toBe(true)
+})
+
+describe('ownerHoldings', () => {
+  const held = (name: string, member: string, valueBase: number, closed = false) => ({ ...currentHoldings(end, makeSnapshot())[0], name, member, valueBase, closed })
+  it('puts what is held jointly first, then the members in their order, other names and no owner last', () => {
+    const groups = ownerHoldings([held('a', '', 9), held('b', 'Guest', 8), held('c', 'Noa', 7), held('d', 'Robin', 6), held('e', 'Shared', 5)], ['Robin', 'Noa'])
+    expect(groups.map(g => g.owner)).toEqual(['Shared', 'Robin', 'Noa', 'Guest', ''])
+  })
+  it('lists the largest first and a closed holding last', () => {
+    const [group] = ownerHoldings([held('gone', 'Noa', 0, true), held('debt', 'Noa', -5), held('big', 'Noa', 7)], ['Noa'])
+    expect(group.holdings.map(h => h.name)).toEqual(['big', 'debt', 'gone'])
+  })
+})
+
+describe('assetSeries', () => {
+  const account = (name: string, member: string, valueBase: number | null) => ({ name, member, valueBase })
+  const months = ['2031-04', '2031-05', '2031-07']
+  const known = { assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }
+  const missing = { name: 'Safe', member: 'Noa', class: 'bank' as const, currency: 'USD', lastObservedMonth: '2031-04' }
+  const s = makeSnapshot({
+    history: months.map((m, i) => ({ date: `${m}-28`, assets: 100 + i, liabilities: 0, netWorth: 100 + i })),
+    capitalCoverage: months.map(month => ({ month, ...known, ...(month === '2031-05' && { assetsKnown: false, missingAccounts: [missing] }) })),
+    balanceHistory: [
+      { month: '2031-04', accounts: [account('Safe', 'Noa', 10), account('Card', 'Robin', 20)], realEstate: [account('House', 'Shared', 70)], loans: [] },
+      { month: '2031-05', accounts: [account('Card', 'Robin', 21)], realEstate: [account('House', 'Shared', 70)], loans: [] },
+      { month: '2031-07', accounts: [account('Safe', 'Noa', 12), account('Card', 'Robin', null)], realEstate: [account('House', 'Shared', 72)], loans: [] },
+    ],
+  })
+  const values = (pick: Parameters<typeof assetSeries>[1]) => assetSeries(s, pick).map(p => p.value)
+  it('keeps a slot for a month that was not closed and for one with a missing balance', () => {
+    expect(assetSeries(s, null)).toEqual([{ month: '2031-04', value: 100 }, { month: '2031-05', value: null }, { month: '2031-06', value: null }, { month: '2031-07', value: 102 }])
+  })
+  it('one owner is unknown only when their own balance or rate is', () => {
+    expect(values({ owner: 'Shared' })).toEqual([70, 70, null, 72])
+    expect(values({ owner: 'Noa' })).toEqual([10, null, null, 12])
+    expect(values({ owner: 'Robin' })).toEqual([20, 21, null, null])
+  })
+  it('an owner whose last holding is closed has 0, and nothing before the first one', () => {
+    const later = { ...s, capitalCoverage: s.capitalCoverage.map(c => ({ ...c, missingAccounts: [] })) }
+    expect(assetSeries(later, { owner: 'Noa' }).map(p => p.value)).toEqual([10, 0, null, 12])
+    expect(assetSeries({ ...later, balanceHistory: later.balanceHistory.slice(1) }, { owner: 'Noa' }).map(p => p.value)).toEqual([null, null, null, 12])
+  })
+  it('one holding goes by its own balances', () => {
+    expect(values({ kind: 'realEstate', name: 'House', member: 'Shared' })).toEqual([70, 70, null, 72])
+    expect(values({ kind: 'account', name: 'Card', member: 'Robin' })).toEqual([20, 21, null, null])
+  })
+  it('an empty history has no points', () => { expect(assetSeries(makeSnapshot({ history: [] }), null)).toEqual([]) })
 })

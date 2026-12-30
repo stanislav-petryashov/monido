@@ -1,4 +1,5 @@
 // Page-shaped views over the one snapshot the dashboard loads. Pure functions.
+import { ownerName } from './ownerName'
 import { emergencyMonths, trend, windowRows } from '../domain/cashflow'
 import { emergencyFundMonths } from '../domain/health'
 import { accountKey } from '../domain/accounts'
@@ -228,7 +229,7 @@ export function calculationWarnings(s: FinanceSnapshot, sources: readonly ('capi
 
 /** A warning's text in the UI language; the open-month one lists its months with their accounts. */
 export function warningText(w: Warning): string {
-  const params = w.params ?? {}
+  const params = typeof w.params?.member === 'string' ? { ...w.params, member: ownerName(w.params.member) } : w.params ?? {}
   if (w.code !== 'open_month_rows') return t(`warnings.${w.code}`, params)
   const months = (params.months ?? []) as readonly string[]
   const list = months

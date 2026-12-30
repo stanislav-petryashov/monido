@@ -8,6 +8,7 @@ import { loanPaymentsBase } from './health'
 import { MAX_TERM_MONTHS } from './loans'
 import type { MandatorySpending } from './spending'
 import type { FinanceSnapshot, GoalRow } from './types'
+import { SHARED_MEMBER } from './names'
 
 /**
  * One plan to evaluate: a purchase from own money (`goalId` — the goal the money was put aside for), a purchase on
@@ -38,9 +39,6 @@ const LOAN_TYPES = ['consumer', 'mortgage'] as const
 export const MAX_AMOUNT = 1e9
 /** A goal name, like a category or source name: 1–60 characters, no control or format characters */
 const BAD_TEXT = /[\p{Cc}\p{Cf}]/u
-
-/** The member that owns joint accounts (migration 0002): its income is nobody's salary. */
-export const SHARED_MEMBER = 'Shared'
 
 /**
  * @public Checks a scenario from outside (a tool call, a request body) and returns it typed. Throws `ScenarioError`: `missing_param`

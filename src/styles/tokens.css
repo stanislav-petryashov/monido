@@ -27,7 +27,6 @@
   --secondary-16: rgb(var(--secondary-ch) / .16);
   --success-16:   rgb(var(--success-ch) / .16);
   --error-16:     rgb(var(--error-ch) / .16);
-  --error-24:     rgb(var(--error-ch) / .24);
   --warning-16:   rgb(var(--warning-ch) / .16);
   --info-16:      rgb(var(--info-ch) / .16);
 
@@ -45,8 +44,6 @@
   --primary-hover:    #234F66;
 
   /* Chart categories: not "good/bad", just different series */
-  --flow-income-mark: #187569;  /* Income marker in account entry. */
-  --flow-expense-mark: #714C84; /* Expense marker in account entry. */
   --chart-1: #2B5F7A;
   --chart-2: #2F8F86;
   --chart-3: #B27F24;
@@ -61,17 +58,11 @@
   --debt-16:   #FAE6E9;
   --debt-text: #97313F;
 
-  /* Asset types on the Assets page, each a family of tones by rank (the largest holding takes the base tone): real
-     estate a teal, brokerage an amber, bank a blue. Not --primary: it would read as "selected". */
-  --asset-re:   #1F6E7C;
-  --asset-re-2: #86C1CB;
+  /* Asset types: a second broker on the Overview ring is amber; the parts of Available money that are spoken for are blues */
   --asset-br:   #A34B08;
-  --asset-br-2: #E2A56F;
-  --asset-br-3: #F0C9A4;
   --asset-bk:   var(--chart-7);
   --asset-bk-2: #8FB0E0;
   --asset-bk-3: #BCD0EE;
-  --asset-ot:   #6B767E;  /* other holdings (crypto): a neutral, no type colour of their own */
 
   /* People: four hues, ordered so neighbours are ≥60° apart (blue, amber, plum) */
   --member-1: #2B5F7A;
@@ -167,8 +158,6 @@
   --tooltip-bg:   #EEF3F6;
   --tooltip-text: #16262F;
 
-  --flow-income-mark: #75C8BA;
-  --flow-expense-mark: #CAA4D9;
   --chart-1: #7FBAD3;
   --chart-2: #5CC2B7;
   --chart-3: #E3B964;
@@ -181,14 +170,9 @@
   --debt-16:   #40262C;
   --debt-text: #F5A9B3;
   /* the asset tones turn round on the dark ground: the base tones are the light ones, the ranks go darker */
-  --asset-re:   #3FA9BC;
-  --asset-re-2: #2C7C8B;
   --asset-br:   #E08A3C;
-  --asset-br-2: #B76A28;
-  --asset-br-3: #8C521F;
   --asset-bk-2: #5A7FB8;
   --asset-bk-3: #3F5E8F;
-  --asset-ot:   #87959D;
   --member-1: #7FBAD3;
   --member-2: #E3B964;
   --member-3: #C79BD6;
@@ -277,11 +261,25 @@ h2 { text-wrap: balance; }
 }
 
 /* ── Card: the one surface, --paper on the ground with no border and no shadow: the tone step is its edge ── */
-.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings, .status-grid {
+.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings {
   background: var(--paper);
   border-radius: var(--r-card);
 }
 .card--p   { padding: var(--card-pad); }
+
+/* a panel's title, larger than a card's */
+.panel-title {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.28;
+}
+/* a card's head: the title, and at the right a note, a switch or a link */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-05) var(--sp-2); margin-bottom: var(--sp-15); }
+.panel-head > .note { margin: 0; }
+.panel-head:has(> .pills) { align-items: center; }
 
 /* ── Primitives ───────────────────────────────────────────────────────── */
 .section-label {
@@ -315,8 +313,12 @@ h2 { text-wrap: balance; }
 .row-list__row { display: flex; align-items: center; gap: var(--sp-15); min-height: 60px; padding-block: var(--sp-1); }
 .row-list__row + .row-list__row { border-top: 1px solid var(--rule); }
 .row-list__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* a status drops under its text before it squeezes it */
+.row-list__row:has(> .chip) { flex-wrap: wrap; }
+.row-list__row:has(> .chip) > .row-list__text { flex-basis: 13rem; }
+.row-list__row > .chip { margin-inline-start: auto; }
 .row-list__text > :is(strong, h3) { display: block; margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; line-height: 1.35; hyphens: auto; hyphenate-limit-chars: 12 5 4; }
-.row-list__text .note { display: block; margin: 0; line-height: 1.4; }
+.row-list__text .note { display: block; margin: 0; line-height: 1.4; hyphens: auto; hyphenate-limit-chars: 12 5 4; }
 .row-list__text .note > strong { color: var(--text-1); font-weight: 500; }
 .row-list__date { flex: none; width: 5.5rem; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
 @media (max-width: 1300px) { .row-list__date { width: 4rem; } }
@@ -324,12 +326,12 @@ h2 { text-wrap: balance; }
 .row-list__value .note { display: block; margin: 0; }
 
 /* The well: a sunken block inside a card (an editor, a remark, a preview, a choice), one look for all */
-.avail-ed, .re-editor, .breakdown-editor, .gl-notice, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {
+.avail-ed, .re-editor, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {
   background: var(--track);
   border-radius: var(--r-tile);
 }
 /* The bar track: shares, progress and terms; the page sets its height and what fills it */
-.cf-track, .re-track, .gl-track, .comp__bar, .acc-where__bar, .household-review__track, .equity-breakdown__track, .ln-time__bar {
+.household-review__track {
   background: var(--track);
   border-radius: var(--r-pill);
 }
@@ -371,7 +373,9 @@ h2 { text-wrap: balance; }
 }
 .pills__item:disabled { color: var(--text-3); }
 .pills__item:has(> .lane__avatar) { display: inline-flex; align-items: center; gap: var(--sp-1); }
-.pills__item > .lane__avatar, .acc-tag .lane__avatar { width: 20px; height: 20px; font-size: var(--fs-meta); }
+.pills__item > .lane__avatar { width: 20px; height: 20px; font-size: var(--fs-meta); }
+/* on the pills' track and on a selected row the tile would melt into its ground */
+:is(.pills__item:not([aria-pressed="true"], [aria-checked="true"]), .side-list__item[aria-current="true"]) .lane__avatar:not(.lane__avatar--pair) { background: var(--paper); }
 
 .alert { border-radius: var(--r-card); padding: var(--sp-15) var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--fs-sm); }
 .alert--warning { background: var(--warning-16); color: var(--warning-text); }
@@ -592,14 +596,8 @@ summary:focus-visible {
 /* a section's loading lines (Loading with a className): left-aligned also in a centred box */
 .skeleton-lines { display: grid; gap: var(--sp-1); justify-items: start; text-align: left; }
 
-/* The render-error screen (ErrorBoundary) */
-.error-boundary { padding: var(--sp-6); }
-.error-boundary__title { margin-bottom: var(--sp-1); color: var(--error-text); font-weight: 600; }
+/* The stack in the render-error card (ErrorBoundary) */
 .error-boundary__stack {
-  padding: var(--sp-3);
-  background: var(--hover);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card);
   color: var(--text-2);
   font-size: var(--fs-sm);
   white-space: pre-wrap;
@@ -620,7 +618,7 @@ summary:focus-visible {
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
-:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .ln-total__v, .avail-hero__big, .close-bar__value,
+:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value, .close-bar__value,
   .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */
@@ -810,6 +808,13 @@ summary:focus-visible {
 /* A page that loads for too long (Loading, public/theme-init.js): the words and another try */
 .slow-load { display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-2); color: var(--text-2); text-align: center; }
 .page-error { padding: var(--sp-6); color: var(--error-text); }
+/* A card in place of the page: no such page, a failed load or render, and what to do next */
+.page-message { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-1); color: var(--text-2); }
+.page-message > :first-child { flex-basis: 100%; margin: 0; }
+/* inside a panel (a wizard step, the catch-up grid) it is a line of that panel, not a second surface */
+:is(.card, .admin-panel) .page-message { padding: 0; background: none; }
+.page-message > .disclosure { min-width: 0; max-width: 100%; }
+.page-message > .disclosure[open] { flex-basis: 100%; }
 .link-accent { color: var(--primary-text); }
 /* An action that reads as a link ("Make it 12%", "move the deadline"): a text button in the link color, never a submit */
 .link-button { padding: 0; border: 0; background: none; color: var(--primary-text); font: inherit; text-align: left; cursor: pointer; }
@@ -914,8 +919,6 @@ summary:focus-visible {
 }
 
 /* ── Card parts: the headline card, change pairs, notes ─────────────── */
-.delta-pair { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-05); max-width: 100%; }
-.delta-pair__label { color: var(--text-3); font-size: var(--fs-sm); font-weight: 400; }
 
 /* The page's main number (Assets): the label, the value, the changes */
 /* The words above (or beside) a figure: what the number is ("Net worth, September 2026", "Came in", "Balance") */
@@ -923,7 +926,6 @@ summary:focus-visible {
 /* The page's one large figure: proportional digits, never broken across lines; a figure wider than its column scrolls
    inside itself, so the element is a focusable region (role="region", tabIndex 0, the figure as its name) */
 .hl__value { display: block; min-width: 0; max-width: 100%; overflow-x: auto; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
-.hl__deltas { display: flex; flex-wrap: wrap; gap: var(--sp-05) var(--sp-2); font-size: var(--fs-md); }
 
 
 /* KPI with a period comparison: the health card's value and its rows */
@@ -934,51 +936,18 @@ summary:focus-visible {
 /* OwnerAvatar uses the member tint when one is assigned. */
 .lane__avatar, .user-menu__avatar, .family-avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--track); color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
 .lane__avatar--tinted { background: color-mix(in srgb, var(--tag) 16%, var(--paper)); }
+/* what two people hold jointly: both initials overlapping in the place of one */
+.lane__avatar--pair { position: relative; background: none; }
+.lane__avatar--pair > .lane__avatar { position: absolute; top: 0; left: 0; width: 17px; height: 17px; font-size: var(--fs-meta); }
+.pills__item .lane__avatar--pair { width: 32px; }
+.pills__item .lane__avatar--pair > .lane__avatar { width: 20px; height: 20px; }
+.lane__avatar--pair > .lane__avatar + .lane__avatar { inset: auto 0 0 auto; }
 
 /* The twelve months' net: the figure above the bars */
 .net-card__value { display: block; max-width: 100%; margin-bottom: var(--sp-1); overflow-x: auto; color: var(--text-1); font-size: var(--fs-xl); font-weight: 400; line-height: 1.2; white-space: nowrap; }
 .net-card__value:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 
-
-/* Health: two paper sheets, with each value beside its assessment. */
-.status-grid { display:block; }
-.status-grid > * { min-width:0; }
-.status.card { background:none; border-radius:0; padding:var(--sp-2) var(--sp-3); }
-.status + .status { border-top:1px solid var(--rule); }
-.status__label { min-width:0; color:var(--text-1); font-size:var(--fs-md); font-weight:500; line-height:1.5; }
-.status__plain { display:block;color:var(--text-2);font-size:var(--fs-sm);font-weight:400; }
-.status__value { margin:0; text-align:right; color:var(--text-1); }
-.status__unit { font-size:var(--fs-sm); font-weight:400; color:var(--text-2); letter-spacing:0; white-space:nowrap; }
-.status__rating { font-size:var(--fs-help);line-height:1.5;text-align:right; }
-.status__notes { display:flex;flex-wrap:wrap;gap:var(--sp-15);align-items:center;min-width:0; }
-.status__notes > :is(.cmp__row,.status__advice,.note) { flex:1 1 100%;min-width:0; }
-.status__notes > .cmp__row:first-child { padding-top:0;border-top:0; }
-.status__advice { margin:0;color:var(--text-1);font-size:var(--fs-sm);line-height:1.55; }
-.status__link { align-self:flex-start;flex:1 1 100%;font-size:var(--fs-sm);line-height:1.5; }
-.status__scale { min-width:0;align-self:start; }
-.status .zones { grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1); }
-.status .zones__label { font-size:var(--fs-meta);line-height:1.5;margin-top:var(--sp-1); }
-.status:focus, .status > summary:focus-visible { outline:2px solid var(--primary);outline-offset:var(--sp-1);border-radius:var(--r-control); }
-.status > summary:hover .status__label { color:var(--primary-text); }
-.health-page .financial-question { margin:0 0 var(--sp-3); }
-.health-page .financial-question > .card { background:none;padding:0; }
-.health-page .financial-question details[open] { background:var(--paper);padding:var(--sp-2);border-radius:var(--r-card); }
-/* Financial health at a glance: how many metrics are in each zone */
-.health-summary { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
-.zones { padding-top: var(--sp-1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-05); }
-.zones__col { display: flex; flex-direction: column; gap: var(--sp-05); min-width: 0; }
-.zones__word { color: var(--text-2); font-size: var(--fs-meta); line-height: 1.5; margin-bottom: var(--sp-05); flex: 1; overflow-wrap: break-word; hyphens: auto; }
-.zones__seg { height: 6px; border-radius: var(--r-control); background: var(--track); }
-.zones__seg--on + .zones__label { color: var(--text-1); font-weight: 600; }
-.zones__seg--red { background: var(--error); }
-.zones__seg--amber { background: var(--warning); }
-.zones__seg--green, .zones__seg--excellent { background: var(--success); }
-.zones__label { color: var(--text-3); font-size: var(--fs-sm); overflow-wrap: anywhere; }
-.status-compact { container: financial-card / inline-size; }
-@container financial-card (width < 16rem) {
-  .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 /* Insight with an action */
 .insight { display: flex; flex-direction: column; gap: var(--sp-1); }
@@ -1003,7 +972,6 @@ summary:focus-visible {
 
 /* Spacing between blocks; at the end of the file so it overrides the block's own margin */
 .mb-2 { margin-bottom: var(--sp-2); }
-.mt-2 { margin-top: var(--sp-2); }
 
 
 /* ── Windows high contrast (forced colors): backgrounds and shadows are dropped, so what is selected or current
@@ -1019,7 +987,7 @@ summary:focus-visible {
   :root .option-picker__input:checked + .option-picker__text { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   :root .switch[aria-checked='true']::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
   :root .ln-sched tr.is-current { outline: 2px solid Highlight; outline-offset: -2px; }
-  .zones__seg, .ring { forced-color-adjust: none; }
+  .ring { forced-color-adjust: none; }
   /* a text button in a hint ("Make it 12%", "Use the formula") would otherwise be drawn as plain button text */
   :root .link-button { color: LinkText; }
 }
@@ -1035,43 +1003,18 @@ summary:focus-visible {
 
 
 
-.status-compact > summary { display:grid;grid-template-columns:minmax(0,1fr) 220px 16px;column-gap:var(--sp-3);row-gap:var(--sp-05);align-items:center; }
-.status-compact > summary > .status__label { grid-column:1;grid-row:1 / 3; }
-.status-compact > summary > .status-compact__value { grid-column:2;grid-row:1; }
-.status-compact > summary > .status__rating { grid-column:2;grid-row:2;justify-self:end; }
-.status-compact > summary > .disclosure__chevron { grid-column:3;grid-row:1 / 3;align-self:center;justify-self:end; }
-.status-compact__value { font-size:var(--fs-lg);font-weight:400; }
-.status-compact__body { display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-3); }
-@media(min-width:1200px) {
- .status-compact > summary { grid-template-columns:minmax(0,1fr) 180px 144px 16px;gap:var(--sp-3); }
- .status-compact > summary > .status__label { grid-column:1;grid-row:1; }
- .status-compact > summary > .status__rating { grid-column:3;grid-row:1;justify-self:start;font-size:var(--fs-sm); }
- .status-compact > summary > .disclosure__chevron { grid-column:4;grid-row:1; }
- .status-compact__body { grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:var(--sp-2);gap:var(--sp-3); }
-}
-@media(max-width:640px) {
- .status.card { padding:var(--sp-2); }
- .status-compact > summary { grid-template-columns:minmax(0,1fr) 132px 12px;column-gap:var(--sp-1); }
- .status__label { font-size:var(--fs-sm); }
- .status__unit { display:block;font-size:var(--fs-meta);line-height:1.5; }
- .status-compact__body { margin-top:var(--sp-2); }
-}
-
-
-
 /* Long goal statuses remain part of the heading without exceeding its card. */
 
 @media (pointer: coarse) {
   .pills__item { min-height: 44px; }
-  .status__link { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 
-/* Inline state notices: context and consequence, never a decorative card. */
-.notice--state { display: block; padding: var(--sp-15) var(--sp-2); border-radius: var(--r-control); font-size: var(--fs-help); line-height: 1.5385; }
-.notice--neutral { background: var(--primary-8); color: var(--text-1); }
-.notice--warning { background: var(--warning-16); color: var(--warning-text); }
-.notice--info { background: var(--info-16); color: var(--info-text); }
+/* Inline state notices: lines of text on the card they stand on, never a plate of their own */
+.notice--state { display: block; padding: 0; background: none; border-radius: 0; font-size: var(--fs-help); line-height: 1.5385; }
+.notice--neutral { color: var(--text-1); }
+.notice--warning { color: var(--warning-text); }
+.notice--info { color: var(--info-text); }
 .notice--state .notice__title { display: block; margin: 0 0 calc(var(--sp-05) / 2); color: inherit; font-size: inherit; }
 .notice--state .notice__text { display: block; color: inherit; font-size: inherit; }
 .tag__note { color: var(--text-2); font-size: var(--fs-meta); }
@@ -1088,7 +1031,6 @@ summary:focus-visible {
 .kpi__meta--ok { color: var(--success-text); }
 .kpi__meta--late { color: var(--warning-text); }
 .kpis--facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-15) 0; margin: var(--sp-3) 0 0; border-top: 1px solid var(--rule); }
-.kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpis--facts .kpi { padding: var(--sp-15) var(--sp-2) 0 0; border-top: 0; }
 .kpis--facts .kpi + .kpi { padding-left: var(--sp-2); border-left: 1px solid var(--rule); }
 .kpis--facts .kpi__value { white-space: nowrap; }
@@ -1101,15 +1043,10 @@ summary:focus-visible {
 }
 /* in a record's panel the row follows the panel's width, not the window's */
 @container record (max-width: 46rem) {
-  .kpis--facts:not(.kpis--three) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpis--facts:not(.kpis--three) .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
-}
-/* three figures stay in one row while a sum fits a third */
-@container record (max-width: 36rem) {
-  .kpis--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpis--three .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  .kpis--facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis--facts .kpi:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
 }
 @container record (max-width: 25rem) {
-  .kpis--facts:not(.re-eq) { gap: var(--sp-2); border: 0; }
-  .kpis--facts:not(.re-eq) .kpi, .kpis--facts:not(.re-eq) .kpi + .kpi { padding: 0; border: 0; }
+  .kpis--facts { gap: var(--sp-2); border: 0; }
+  .kpis--facts .kpi, .kpis--facts .kpi + .kpi { padding: 0; border: 0; }
 }

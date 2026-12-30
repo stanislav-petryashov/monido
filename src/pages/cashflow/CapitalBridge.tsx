@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { Fragment, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { mainRate, type PeriodChange, type Story } from '../../domain/capitalStory'
@@ -116,7 +117,7 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
     return <>
       <ul className="cc-items">{list.map(i => (
         <li key={JSON.stringify([i.kind, i.name, i.member, i.currency])}>
-          <span>{record(i)}{i.member && <span className="cf-meta">{i.member}</span>}{k === 'fx' && i.native !== undefined && <span className="cf-meta">{own(i.native, i.currency)}</span>}</span>
+          <span>{record(i)}{i.member && <span className="cf-meta">{ownerName(i.member)}</span>}{k === 'fx' && i.native !== undefined && <span className="cf-meta">{own(i.native, i.currency)}</span>}</span>
           <b className="num">{signed(i.amount, fmt)}</b>
         </li>))}</ul>
       {k === 'investments' && p.candidates.some(c => c.reason === 'no_transfer') && <p className="note">{t('capitalChange.investmentsNote')}</p>}

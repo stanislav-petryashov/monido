@@ -4,12 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { PageError } from '../components/PageError'
 import { WarningsBanner } from '../components/WarningsBanner'
 import { PageSkeleton } from '../components/ui/Skeleton'
-import { isoDate } from '../domain/dates'
-import { allocateGoals, goalsInBase, savingToMeet } from '../domain/goals'
+import { allocateGoals, extraForAll, goalsInBase } from '../domain/goals'
 import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
 import { fmtMonthRange } from '../lib/formatters'
-import { localToday } from '../lib/localToday'
 import { PHONE, useMedia } from '../lib/media'
 import { useFamilyCurrency } from '../lib/familySettings'
 import { usePrivacy } from '../lib/privacy'
@@ -17,7 +15,6 @@ import { useCan } from '../lib/rights'
 import { calculationWarnings } from '../lib/snapshotSelectors'
 import { useGoalMetrics, useSnapshot } from '../lib/useFinanceData'
 import { useClientModules } from '../modules/client'
-import { AccumulationChart } from './goals/AccumulationChart'
 import { useParam } from './goals/address'
 import { ViewOnlyNote } from '../components/ui/ViewOnlyNote'
 import { setQueryParams } from '../lib/queryAddress'
@@ -29,16 +26,16 @@ import { GoalHead } from './goals/GoalHead'
 import { GoalList } from './goals/GoalList'
 import { EmptyGoals } from './goals/EmptyGoals'
 import { NewGoalDialog } from './goals/NewGoalDialog'
-import { SharesCard } from './goals/SharesCard'
-import { AVERAGE_MONTHS } from '../domain/cashflow'
+import { PaceCard } from './goals/PaceCard'
+import { QueueCard } from './goals/QueueCard'
 import { averageMonths, defaultGoal, goalLines, knownRates, planToday, thisMonth } from './goals/view'
 import { WhatIfSaving } from './goals/WhatIfSaving'
 import { parseAmount } from './admin/amount'
 import '../styles/goals.css'
 
 /**
- * Goals: the list (the monthly saving against what the goals need, a row per goal in the plan's order) beside the chosen
- * goal — its head with the KPIs and the verdict, for independence its forecast and «Forecasts». On a phone the list and
+ * Goals: the list (the monthly saving and what is missing for every deadline, a row per goal in the plan's order) beside the
+ * chosen goal: its head, the three paces it can be saved for at, the queue, for independence «Forecasts». On a phone the list and
  * the goal are two screens (`?goal=` opens one, «← Goals» goes back). Every figure is the domain's (goals.ts), read from
  * the snapshot's plan; the page finds and words them.
  */
@@ -80,10 +77,8 @@ export function Goals() {
   const saving = whatIfPlan ? whatIfPlan.monthlySavingsBase : actualSaving
   const need = whatIfPlan?.totalRequiredBase ?? snapshot?.goals.plan.totalRequiredBase ?? 0
   const spare = (whatIfPlan ?? snapshot?.goals.plan)?.surplusBase ?? 0
-  // the smallest saving that makes a late goal's deadline: up to fifty runs of the plan, for the chosen goal only
-  const meet = useMemo(() => (snapshot && line && !line.isFire && line.alloc?.status === 'at_risk'
-    ? savingToMeet(goalsInBase(snapshot.goals.items, snapshot.baseCurrency), line.id, saving, planToday(snapshot), {}, snapshot.baseCurrency, snapshot.expectedReturn)
-    : null), [snapshot, line, saving])
+  // what to add so that every goal makes its deadline: up to fifty runs of the plan
+  const extra = useMemo(() => (snapshot ? extraForAll(snapshot, saving) : null), [snapshot, saving])
 
   if (m.isLoading || snapshotQuery.isLoading) return <PageSkeleton />
   if (m.error || !m.data || !snapshot) return <PageError onRetry={() => { void m.refetch(); void snapshotQuery.refetch() }} retrying={m.isFetching || snapshotQuery.isFetching} />
@@ -102,10 +97,8 @@ export function Goals() {
   const data = m.data
   const avg = averageMonths(snapshot)
   const range = fmtMonthRange(avg.map(r => r.month))
-  // a year's average beside its last three months, so a recent change shows
-  const months = avg.length > AVERAGE_MONTHS ? t('goalsPage.basisRecent', { months: range, recent: fmt(snapshot.cashflow.avg3m.netPerMonth) }) : range
   const basis = whatIfPlan ? t('goalsPage.whatIf.savingMeta', { months: range })
-    : t(avg.length === 1 ? 'goalsPage.list.savingMetaOne' : 'goalsPage.list.savingMeta', { months })
+    : avg.length === 1 ? t('goalsPage.list.savingMetaOne', { months: range }) : t('goalsPage.list.savingMeta', { count: avg.length })
   // another goal closes the editor, asking first when its draft has changes
   const guarded = (action: () => void) => (editorDiscard.current ? void editorDiscard.current(action) : action())
   const select = (id: string, push = phone) => guarded(() => { setEditing(null); setQueryParams({ goal: id }, push) })
@@ -113,11 +106,6 @@ export function Goals() {
   // a phone shows the list until a goal is opened from it
   const showList = !phone || goalParam === null
   const showGoal = line !== null && (!phone || goalParam !== null)
-  // under a "what if" the independence figures that follow the saving come from that plan; its other figures do not move
-  const fireLine = lines.find(l => l.isFire)
-  const fire = whatIfPlan && data.fire && fireLine
-    ? { ...data.fire, atDeadlineBase: fireLine.atDeadline, forecastMonth: fireLine.alloc?.projectedDate ?? null, series: null }
-    : data.fire
   return (
     <div className="gl-page">
       {dialog}
@@ -125,7 +113,7 @@ export function Goals() {
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (
-          <GoalList lines={lines} saving={saving} need={need} spare={spare} basis={basis}
+          <GoalList lines={lines} saving={saving} need={need} extra={extra} spare={spare} basis={basis}
             selected={phone ? null : selectedId} onSelect={select} fmt={fmt} hypothetical={whatIfPlan !== null}
             whatIf={actualSaving !== null && <WhatIfSaving actual={actualSaving} value={whatIfText} onChange={setWhatIfText} fmt={fmt} />} />
         )}
@@ -140,15 +128,13 @@ export function Goals() {
               <GoalEditor key={line.id} goal={line.item} was={line.alloc?.requiredMonthlyBase ?? null} focusSaved={edit.focusSaved} month={edit.month} context={context}
                 onClose={() => setEditing(null)} bindDiscard={d => { editorDiscard.current = d }} />
             ) : (
-              <GoalHead annualReturn={snapshot.expectedReturn} line={line} single={lines.length === 1} fire={line.isFire ? fire : null} saving={saving} meet={meet} fmt={fmt}
+              <GoalHead line={line} saving={saving} fmt={fmt}
                 actions={canEdit ? <GoalActions id={line.id} name={line.name} onUpdate={() => setEditing({ id: line.id, focusSaved: true })} onEdit={() => setEditing({ id: line.id })} /> : null}
                 onMoveDeadline={canEdit && line.alloc ? m2 => setEditing({ id: line.id, month: m2 }) : null} />
             )}
-            <AccumulationChart annualReturn={snapshot.expectedReturn} line={line} fire={line.isFire ? fire : null} month={month} today={isoDate(localToday())} currency={snapshot.baseCurrency}
-              known={saving !== null} fmt={fmt} compact={phone} />
+            <PaceCard key={`${line.id} ${snapshot.baseCurrency}`} line={line} annualReturn={snapshot.expectedReturn} month={month} fmt={fmt} />
+            <QueueCard lines={lines} fmt={fmt} />
             {line.isFire && <Forecasts data={data} snapshot={snapshot} fmt={fmt} />}
-            {lines.length > 1 && <SharesCard annualReturn={snapshot.expectedReturn} lines={lines} selected={line.id} onSelect={id => select(id, false)} saving={saving} need={need} spare={spare}
-              month={month} fmt={fmt} compact={phone} />}
           </div>
         )}
       </div>

@@ -1,31 +1,28 @@
+import { ownerName } from '../../lib/ownerName'
 import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
-import { monthEnd } from '../../domain/dates'
-import { fmtDay } from '../../lib/formatters'
 import { EntryTable } from './ui/EntryTable'
 
 interface CloseOwnerGroupProps {
   member: string
   members: string[]
-  month: string
   flows: boolean
   children: ReactNode
 }
 
-export function CloseOwnerGroup({ member, members, month, flows, children }: CloseOwnerGroupProps) {
+/** One member's accounts inside the card of Close month: the avatar and the name, then a row per account */
+export function CloseOwnerGroup({ member, members, flows, children }: CloseOwnerGroupProps) {
   const { t } = useTranslation()
   const headingId = useId()
-  const name = member || t('pages.netWorth.noMember')
+  const name = ownerName(member) || t('pages.netWorth.noMember')
   return (
-    <section className="card card--p close-owner" aria-labelledby={headingId}>
+    <section className="close-owner" aria-labelledby={headingId}>
       <div className="close-owner__head">
         <OwnerAvatar member={member} members={members} name={name} />
-        <h2 id={headingId} className="close-owner__name">{name}</h2>
-        <span aria-hidden="true" className="close-owner__column">{t('data.close.balanceAt', { date: fmtDay(monthEnd(month)) })}</span>
-        {flows && <span aria-hidden="true" className="close-owner__column">{t('data.close.operations')}</span>}
+        <h3 id={headingId} className="close-owner__name">{name}</h3>
       </div>
-      <EntryTable label={name} className="close-table close-table--owners">
+      <EntryTable label={name} className={flows ? 'close-table close-table--owners' : 'close-table close-table--owners close-table--balances'}>
         <thead><tr>
           <th>{t('data.close.account')}</th>
           <th>{t('data.field.balance')}</th>

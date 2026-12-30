@@ -79,7 +79,6 @@
       "deleteText": "Tout l’historique mensuel sera supprimé.",
       "settings": "Paramètres du compte",
       "menu": "Actions sur le compte",
-      "tags": "À propos du compte",
       "ownerFilter": "Titulaire",
       "allCount": "Tous ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -505,9 +504,7 @@
       "deleted": "Crédit supprimé",
       "deleteTitle": "Supprimer le crédit « {{name}} » ?",
       "balanceAtIssue": "Solde à l’octroi",
-      "statusClosed": "Clôturé",
       "closedShort": "clôturé",
-      "closedOn": "Clôturé le {{date}}",
       "closedMismatch": "Clôturé le {{stored}} ; selon l’échéancier, il a été remboursé le {{payoff}}.",
       "closedMismatchNoDate": "Selon l’échéancier, il a été remboursé le {{payoff}}.",
       "useCloseDate": "Utiliser le {{date}}",
@@ -543,8 +540,6 @@
       "ep": {
         "title": "Remboursements anticipés",
         "addTitle": "Remboursement anticipé",
-        "strategy": "Ce qui a été réduit",
-        "paid": "Payé",
         "newPayment": "Nouvelle mensualité",
         "credited": "Imputé au capital",
         "note": "Remarque",
@@ -555,11 +550,7 @@
         "added": "Remboursement anticipé ajouté",
         "saved": "Remboursement anticipé enregistré",
         "deleted": "Remboursement anticipé supprimé",
-        "meta_one": "{{count}} paiement, {{total}}, les plus récents d’abord",
-        "meta_many": "{{count}} paiements, {{total}}, les plus récents d’abord",
-        "meta_other": "{{count}} paiements, {{total}}, les plus récents d’abord",
         "empty": "aucun pour l’instant",
-        "actions": "Actions",
         "choose": "Que réduire, et ce que cela rapporte",
         "lastPayment": "dernière échéance {{date}}",
         "insteadTerm_one": "au lieu du {{date}}, {{count}} échéance de moins",
@@ -579,12 +570,12 @@
         "versusRepay": "À {{pct}} par an, rembourser laisse {{amount}} de plus d’ici fin {{date}}",
         "versusLevel": "À {{pct}} par an, les deux se valent à peu près d’ici fin {{date}}",
         "reduced": {
-          "reduce_term": "Durée",
-          "reduce_payment": "Mensualité"
-        }
+          "reduce_term": "durée plus courte",
+          "reduce_payment": "mensualité plus basse"
+        },
+        "editOn": "Modifier le remboursement anticipé du {{date}}"
       },
       "schedule": {
-        "nextLabel": "Prochaine échéance",
         "balanceAfter": "Solde après l’échéance",
         "title": "Échéancier",
         "payment": "Échéance",
@@ -594,16 +585,16 @@
         "closing": "Solde final",
         "empty": "Pas de données pour l’échéancier. Vérifiez le montant du crédit, le taux, la durée et la date d’octroi",
         "next": "prochaine le {{date}}",
-        "lastOn": "dernière échéance {{date}}",
-        "near_one": "Échéances à venir ({{count}} au total)",
-        "near_many": "Échéances à venir ({{count}} au total)",
-        "near_other": "Échéances à venir ({{count}} au total)",
         "recent": "Dernières échéances",
         "allRows_one": "{{count}} échéance",
         "allRows_many": "{{count}} échéances",
         "allRows_other": "{{count}} échéances",
         "all": "Échéancier complet",
-        "less": "Échéances à venir uniquement"
+        "less": "Échéances à venir uniquement",
+        "near": "Prochaines échéances",
+        "ofInterest": "dont intérêts {{amount}}",
+        "withEarly": "plus un remboursement anticipé de {{amount}}",
+        "left": "restera {{amount}}"
       },
       "input": {
         "rate": "Taux, % par an",
@@ -620,7 +611,6 @@
       "collateralHint": "Le bien affiche alors la valeur nette de la famille et la part du crédit dans sa valeur.",
       "closeTotals": "Total payé {{paid}}, dont intérêts {{interest}}.",
       "head": {
-        "tags": "Détails du crédit",
         "rate": "{{rate}} par an",
         "issued": "octroyé le {{date}}",
         "collateral": "garantie : <link/>",
@@ -629,25 +619,16 @@
         "delete": "Supprimer le crédit"
       },
       "kpi": {
-        "figures": "Chiffres du crédit",
         "balanceOn": "Solde au {{date}}",
-        "balance": "Solde",
-        "afterPayment": "après l’échéance du {{date}}",
         "payment": "Mensualité",
-        "paymentMeta": "{{date}}, intérêts {{interest}}",
-        "paymentNone": "Échéance",
-        "noneLeft": "plus aucune échéance",
         "last": "Dernière échéance",
         "left_one": "{{count}} échéance restante",
         "left_many": "{{count}} échéances restantes",
         "left_other": "{{count}} échéances restantes",
         "interest": "Intérêts restant à payer",
-        "toPay": "{{amount}} à payer au total",
         "repaidOn": "remboursé le {{date}}",
         "totalPaid": "Total payé",
-        "ofInterest": "dont intérêts {{amount}}",
-        "earlier": "Remboursé en avance de",
-        "scheduledUntil": "l’échéancier allait jusqu’au {{date}}"
+        "ofInterest": "dont intérêts {{amount}}"
       },
       "form": {
         "renames_one": "Le nouveau nom s’applique aussi au {{count}} remboursement anticipé du crédit",
@@ -656,32 +637,19 @@
       },
       "list": "Crédits",
       "listing": {
-        "until": "{{rate}}, jusqu’au {{date}}",
         "closed": "clôturé le {{date}}",
-        "payments": "Mensualités",
-        "paymentsShare": "{{payment}}, {{share}} des revenus",
-        "paymentsTrack": "La mensualité de chaque crédit dans le total mensuel",
-        "ends": "Quand ils se terminent",
-        "endsNext": "dès {{month}}, il ne reste que {{payment}} par mois",
-        "endsLabel": "Durées des crédits : de l’octroi à la dernière échéance"
+        "payment": "{{payment}} par mois",
+        "paymentShare": "{{payment}} par mois, {{share}} des revenus",
+        "then": "Dès {{month}}, ce sera {{payment}}",
+        "repaid": "{{pct}} remboursé",
+        "until": "jusqu’en {{month}}"
       },
-      "term": {
-        "title": "Durée du crédit",
-        "meta": "de l’octroi à la dernière échéance",
-        "issued": "octroyé",
-        "today": "aujourd’hui",
-        "last": "dernière échéance",
-        "repaid": "remboursé",
-        "without": "sans remboursements anticipés",
-        "passed": "Payé pendant {{span}}",
-        "left": "Il reste {{span}}",
-        "ofDebt": "{{amount}} de dette",
-        "cut": "Les remboursements anticipés ont retiré {{span}}",
-        "ofInterest": "−{{amount}} d’intérêts",
-        "early_one": "{{count}} remboursement anticipé",
-        "early_many": "{{count}} remboursements anticipés",
-        "early_other": "{{count}} remboursements anticipés",
-        "ofPrincipal": "{{amount}} sur {{principal}} de dette"
+      "summary": {
+        "of": "remboursé, {{amount}} sur {{principal}}",
+        "share": "Remboursé",
+        "cut": "Les remboursements anticipés ont retiré {{span}} et {{amount}} d’intérêts.",
+        "cutTerm": "Les remboursements anticipés ont retiré {{span}}.",
+        "cutInterest": "Les remboursements anticipés ont retiré {{amount}} d’intérêts."
       }
     },
     "close": {
@@ -706,7 +674,7 @@
         "close": "Clôturer {{months}}",
         "then": "puis {{month}}, comme d’habitude"
       },
-      "diff": "{{value}} par rapport au mois précédent",
+      "diff": "{{value}} sur le mois",
       "checkMagnitude_one": "{{times}} fois plus qu’{{month}}. Vérifiez les zéros.",
       "checkMagnitude_many": "{{times}} fois plus qu’{{month}}. Vérifiez les zéros.",
       "checkMagnitude_other": "{{times}} fois plus qu’{{month}}. Vérifiez les zéros.",
@@ -715,17 +683,11 @@
       "checkMagnitudeLess_other": "{{times}} fois moins qu’{{month}}. Vérifiez les zéros.",
       "checkSign": "Le signe diffère du solde {{month}}. Vérifiez-le.",
       "closeMonth": "Clôturer {{month}}",
-      "notStarted": "Non commencé : <names/>",
-      "progress": "Saisie pour {{month}}",
       "filledFigure": "{{filled}} sur {{count}}",
       "filledLabel_one": "compte rempli",
       "filledLabel_many": "comptes remplis",
       "filledLabel_other": "comptes remplis",
-      "segFilled": "{{account}} : rempli",
-      "segMissing": "{{account}} : non rempli",
       "missingMore": "et {{count}} de plus",
-      "showMissing": "Afficher tous les comptes manquants",
-      "missingList": "Manquants : <names>{{names}}</names>",
       "reopen": "Rouvrir {{month}}",
       "reopenTitle": "Rouvrir {{month}} ?",
       "reopenText": "Les soldes, les revenus et les dépenses de ce mois disparaîtront de la Vue d’ensemble et retourneront dans « Clôturer le mois ».",
@@ -744,8 +706,6 @@
       "account": "Compte",
       "closingNow": "clôturé ce mois-ci",
       "newAccount": "nouveau compte",
-      "noMovementFor": "Ni revenus ni dépenses : {{account}}",
-      "noMovement": "Ni revenus ni dépenses",
       "keepAccount": "Garder le compte",
       "accountClosing": "Compte clôturé ce mois-ci",
       "remove": "Retirer",
@@ -757,17 +717,11 @@
       "addSuggested": "Ajouter le compte : {{name}}",
       "obstacles": "Ce qui empêche de clôturer le mois",
       "quoted": "« {{name}} »",
-      "quotedMember": "« {{name}} » ({{member}})",
       "notNumber": "<account/>, {{field}} : ce n’est pas un nombre",
       "cannotClose": "Remplissez tous les comptes pour clôturer {{month}}",
       "cannotCloseInvalid": "Corrigez les valeurs invalides pour clôturer {{month}}",
       "rowFilled": "rempli",
       "fieldMissing": "non rempli",
-      "totalIncome": "revenus {{income}}",
-      "totalExpense": "dépenses {{expense}}",
-      "totalExpenseLoans": "dépenses {{expense}}, mensualités de crédit comprises",
-      "totals": "variation du solde {{change}}",
-      "monthSummary": "Résumé du mois",
       "totalsLabel": "Totaux du mois",
       "notSaved": "Non enregistré : {{error}}",
       "noConnection": "pas de connexion au serveur",
@@ -793,14 +747,9 @@
       "reloadTitle": "Abandonner les modifications locales ?",
       "reloadText": "Le rechargement remplace vos valeurs locales des comptes, les montants des crédits et les lignes par catégorie par le mois enregistré actuel. Copiez ce que vous voulez garder avant de continuer.",
       "reloadConfirm": "Abandonner et recharger",
-      "saveUncertain": "Vos dernières modifications ont peut-être déjà été enregistrées si la réponse s’est perdue. Réessayer utilise la même révision du brouillon ; rechargez le brouillon enregistré pour vérifier sans risque.",
       "unchanged": "Aucun changement",
       "undoUnchanged": "Annuler",
-      "enterFlows": "Saisir les montants",
       "operations": "Revenus et dépenses",
-      "activeHelp": "Argent reçu en contrepartie d’un travail, par exemple un salaire net, une prime ou des honoraires.",
-      "passiveHelp": "Revenus tirés de l’épargne ou du patrimoine, par exemple des intérêts, des dividendes ou des loyers.",
-      "expenseHelp": "Argent dépensé depuis ce compte pendant le mois. Saisissez les mensualités de crédit dans la partie des crédits.",
       "enterTitle": "Clôturer {{month}}",
       "balancesQuestion": "Combien d’argent y avait-il sur chaque compte le {{date}} ?",
       "later": "Ensuite : {{months}}",
@@ -808,8 +757,6 @@
       "unchangedHelp": "Choisissez « Aucun changement » si le solde est identique et si le compte n’a enregistré aucune opération. Les revenus et les dépenses sont fixés à zéro.",
       "unchangedHelpBalance": "Choisissez « Aucun changement » si le solde est identique et si le compte n’a enregistré aucune opération. Le solde précédent est repris.",
       "foldOperations": "Replier",
-      "introFlows": "Saisissez pour chaque compte le solde de fin de mois, les revenus et les dépenses.",
-      "introBalance": "Saisissez pour chaque compte le solde de fin de mois.",
       "entryHelp": "Qu’est-ce qui compte comme revenus ou dépenses ?",
       "entryHelpBalance": "Comment saisir les soldes",
       "viewResults": "Voir les résultats",
@@ -823,7 +770,6 @@
       "resultOverspent": "Revenus : {{income}}. Dépenses : {{expense}}. Dépassement : {{net}}",
       "obstacleLine": "<account/> : {{text}}",
       "hideBreakDown": "Masquer les catégories",
-      "noMovementChip": "aucune activité",
       "autosave": "Les modifications s’enregistrent automatiquement",
       "savedAnnouncement": "Enregistré",
       "savedAtAuto": "Enregistré à {{time}}",
@@ -871,12 +817,37 @@
       },
       "changeLink": "Ce qui a fait évoluer notre patrimoine net",
       "yearResults": "Le bilan de l’année",
-      "yearLink": "{{year}} : l’année dans Revenus et dépenses",
       "hintEntry": "Saisissez pour chaque compte le solde de fin de mois et les mouvements du mois. Le solde est obligatoire ; dès qu’un revenu ou une dépense est saisi, un champ vide compte pour zéro. Les revenus se saisissent nets, tels qu’ils sont arrivés sur le compte : les virements entre vos propres comptes, les remboursements, les crédits reçus et les ventes d’actifs ne sont pas des revenus. « Par catégorie » indique de quoi un total se compose. Ce qui reste sans catégorie s’affiche sur la page Revenus et dépenses.",
       "noFlows": "Ni revenus ni dépenses ce mois-ci",
       "overspent": "Dépassement",
       "transfersNote": "N’incluez pas les virements entre membres de la famille ni entre vos propres comptes : ce ne sont ni des revenus ni des dépenses.",
-      "statement": "Vous avez un relevé bancaire ? Ouvrez les revenus et dépenses d’un compte et choisissez « Charger un relevé bancaire », ou <ask>chargez-le via Claude</ask>."
+      "statement": "Vous avez un relevé bancaire ? Ouvrez les revenus et dépenses d’un compte et choisissez « Charger un relevé bancaire », ou <ask>chargez-le via Claude</ask>.",
+      "accountsOn": "Comptes au {{date}}",
+      "filledShare_one": "rempli, {{filled}} compte sur {{count}}",
+      "filledShare_many": "rempli, {{filled}} comptes sur {{count}}",
+      "filledShare_other": "rempli, {{filled}} comptes sur {{count}}",
+      "left": "Reste à remplir",
+      "grew": "Hausse depuis {{month}}",
+      "shrank": "Baisse depuis {{month}}",
+      "check": {
+        "title": "Est-ce que {{month}} tombe juste ?",
+        "partial_one": "pour l’instant, {{count}} compte",
+        "partial_many": "pour l’instant, {{count}} comptes",
+        "partial_other": "pour l’instant, {{count}} comptes",
+        "early": "Remboursements anticipés",
+        "expected": "Hausse attendue",
+        "actual": "Hausse sur les comptes",
+        "fits": "Le compte est bon",
+        "gap": "Écart de",
+        "gapSoFar": "Écart pour l’instant",
+        "maybeExpense": "Il manque peut-être une dépense. Vous pouvez quand même clôturer le mois.",
+        "maybeIncome": "Il manque peut-être un revenu. Vous pouvez quand même clôturer le mois.",
+        "maybeDeposit": "Il manque peut-être ce qui a été versé sur un compte d’investissement ou retiré. Vous pouvez quand même clôturer le mois."
+      },
+      "depositedLabel": "Versé (+) ou retiré (−) ce mois-ci, facultatif",
+      "activeHelp": "Argent reçu en contrepartie d’un travail, par exemple un salaire net, une prime ou des honoraires.",
+      "passiveHelp": "Revenus tirés de l’épargne ou du patrimoine, par exemple des intérêts, des dividendes ou des loyers.",
+      "expenseHelp": "Argent dépensé depuis ce compte pendant le mois. Saisissez les mensualités de crédit dans la partie des crédits."
     },
     "general": {
       "trackFlows": "Noter les revenus et dépenses chaque mois",
@@ -1161,12 +1132,6 @@
       "flows": {
         "coverage": {
           "years": "Année",
-          "earlierYears": "Années précédentes",
-          "laterYears": "Années suivantes",
-          "future": "À venir",
-          "outsideHistory": "Aucune écriture",
-          "partial": "Partiel",
-          "complete": "Réparti",
           "fill": "Remplir le mois",
           "notClosed": "Non clôturé",
           "missingTotals": "Totaux manquants",
@@ -1185,8 +1150,6 @@
           "incomeOnly": "revenus uniquement"
         },
         "categories": {
-          "showAll": "Afficher les {{count}} catégories",
-          "protected": "Système (issue des crédits)",
           "direction": "Sens",
           "incomeKind": "Type de revenus",
           "oneOff": "exceptionnel",
@@ -1194,7 +1157,16 @@
           "oneOffHint": "Une prime, un remboursement d’impôt, un gain : un revenu qui n’est pas attendu chaque mois.",
           "incomeKindHint": "Actifs : salaire, entreprise. Passifs : dividendes, intérêts, loyers, prestations.",
           "fixedHint": "Le sens et le type de revenus ne peuvent pas changer : des lignes en dépendent déjà.",
-          "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre"
+          "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre",
+          "showAll": "Tout afficher : {{count}}",
+          "list": "Liste des catégories",
+          "as": {
+            "mandatory": "obligatoire",
+            "optional": "facultative",
+            "active": "actif",
+            "passive": "passif",
+            "system": "système (depuis les crédits)"
+          }
         },
         "direction": {
           "income": "Revenus",
@@ -1206,14 +1178,9 @@
         },
         "breakdown": {
           "title": "Catégories par mois",
-          "account": "Compte",
           "income": "Revenus",
           "expenses": "Dépenses",
-          "of": "{{allocated}} sur {{total}}",
-          "ofTotal": "sur {{total}}",
-          "remaining": "{{amount}} restant",
           "unknownTotal": "Total non saisi",
-          "noActivity": "Aucune activité",
           "overTotal": "Les catégories dépassent le total. Vérifiez-les.",
           "otherSource": "Autre source",
           "orphaned": "le compte ne figure pas dans ce mois",
@@ -1229,20 +1196,26 @@
           "deleteTitle": "Supprimer les lignes de {{name}} ?",
           "deleteText": "Ces lignes appartiennent à un compte qui ne figure plus dans le mois : elles ne comptent nulle part.",
           "deleted": "Lignes supprimées",
-          "split": "réparti",
+          "split": "tout est réparti",
           "loansAuto": "répartis automatiquement",
-          "noMovement": "Aucun mouvement {{month}} : {{names}}.",
           "addSource": "Ajouter une autre source",
-          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ». Entrée enregistre, Échap annule."
+          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ». Entrée enregistre, Échap annule.",
+          "leftBoth": "revenus : reste {{income}}, dépenses : {{expense}}",
+          "leftIncome": "revenus : reste {{amount}}",
+          "leftExpense": "dépenses : reste {{amount}}",
+          "expensesSplit": "des dépenses réparties, {{month}}",
+          "incomeSplit": "des revenus répartis, {{month}}",
+          "leftExpenses": "Dépenses restantes",
+          "leftIncomes": "Revenus restants",
+          "idle": "Aucun mouvement : {{names}}.",
+          "paidLoan": "un crédit a été payé avec"
         }
       },
       "accountCategories": {
-        "title": "D’où vient l’argent et où il va",
-        "meta": "sur 12 mois, par catégorie",
         "income": "Entrées",
         "expense": "Sorties",
         "uncategorised": "Sans catégorie",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} sur l’année"
       }
     },
     "real_estate": {
@@ -1266,82 +1239,13 @@
       "deleteTitle": "Supprimer le bien « {{name}} » ?",
       "list": "Biens",
       "empty": "Aucun bien pour l’instant",
-      "valuations": "Historique de la valeur",
-      "valuationOf": "valeur pour {{year}}",
-      "changeFor": "{{change}} sur {{year}}",
       "notInSnapshot": "Un bien ne figure pas encore dans le patrimoine net : il apparaîtra dès que vous aurez clôturé un mois.",
-      "tags": "À propos du bien",
-      "bought": "acheté le {{date}}",
       "menu": "Actions sur le bien",
       "menuEdit": "Modifier le bien",
       "menuLoan": "Crédit : {{name}}",
       "menuLink": "Lier un crédit immobilier : dans le formulaire du crédit, sous Crédits",
       "menuDelete": "Supprimer le bien",
       "enter": "Saisir la valeur {{year}}",
-      "kpi": {
-        "figures": "Le bien en chiffres",
-        "value": "Valeur",
-        "atRate": "≈ {{amount}} au taux du {{date}}",
-        "since": "Depuis l’achat",
-        "ofPrice": "{{pct}} du prix {{price}}",
-        "perYear": "Moyenne par an",
-        "overYears_one": "sur {{count}} an : {{from}} → {{to}}",
-        "overYears_many": "sur {{count}} ans : {{from}} → {{to}}",
-        "overYears_other": "sur {{count}} ans : {{from}} → {{to}}",
-        "unchanged": "prix d’achat, inchangé depuis"
-      },
-      "eq": {
-        "figures": "Valeur nette et crédit",
-        "equity": "Valeur nette",
-        "equityMeta": "valeur moins le crédit au {{date}}",
-        "madeOf": "De quoi se compose la valeur {{value}}",
-        "barLabel": "La valeur : valeur nette {{equity}}, crédit {{loan}}",
-        "equityShare": "valeur nette {{pct}}",
-        "loanShare": "crédit {{pct}}",
-        "equityMeta_mortgage": "valeur moins le crédit immobilier au {{date}}",
-        "loanShare_mortgage": "crédit immobilier {{pct}}",
-        "barLabel_mortgage": "La valeur : valeur nette {{equity}}, crédit immobilier {{loan}}",
-        "debt": "Crédit",
-        "debt_mortgage": "Crédit immobilier",
-        "openLoan": "Ouvrir le crédit"
-      },
-      "chart": {
-        "title": "Valeur par année",
-        "meta": "depuis l’achat",
-        "label": "La valeur de {{name}} par année depuis l’achat",
-        "purchase": "achat {{price}}, {{date}}",
-        "purchaseShort": "achat {{price}}",
-        "noValuation": "pas encore de valeur",
-        "perYear": "par an",
-        "keyStep": "valeur, valable toute l’année",
-        "keyBuy": "prix d’achat",
-        "keyNow": "{{year}} : toujours la valeur de {{valued}}",
-        "keyBar": "variation par rapport à la valeur précédente"
-      },
-      "wf": {
-        "title": "Comment la valeur nette a augmenté",
-        "label": "Valeur nette : {{start}} à l’achat, {{end}} maintenant",
-        "start": "À l’achat ({{date}})",
-        "startNoLoan": "À l’achat (aucun crédit enregistré)",
-        "startShort": "À l’achat",
-        "borrowed": "Emprunté le {{date}}",
-        "value": "Variation de valeur : {{from}} → {{to}}",
-        "valueShort": "Variation de valeur",
-        "repaid": "Crédit remboursé : {{from}} → {{to}}",
-        "repaidShort": "Remboursé",
-        "end": "Maintenant ({{month}})",
-        "endShort": "Maintenant",
-        "repaidLoan": "Remboursé {{loan}} : {{from}} → {{to}}",
-        "repaid_mortgage": "Crédit immobilier remboursé : {{from}} → {{to}}",
-        "story": "À l’achat, la valeur nette était de {{start}}. Depuis, {{repaid}} du crédit ont été remboursés ; la valeur nette est maintenant de {{end}}.",
-        "story_mortgage": "À l’achat, la valeur nette était de {{start}}. Depuis, {{repaid}} du crédit immobilier ont été remboursés ; la valeur nette est maintenant de {{end}}."
-      },
-      "tableMeta_one": "{{count}} écriture, les plus récentes d’abord",
-      "tableMeta_many": "{{count}} écritures, les plus récentes d’abord",
-      "tableMeta_other": "{{count}} écritures, les plus récentes d’abord",
-      "vsPrevious": "par rapport à la valeur précédente",
-      "actions": "Actions",
-      "equalsPrice": "= le prix d’achat",
       "live": {
         "last": "la dernière valeur, {{year}} : {{value}}",
         "change": "par rapport à {{year}} : {{change}} {{pct}}",
@@ -1354,7 +1258,36 @@
       "enterAny": "Saisir une valeur",
       "equityOf": "valeur nette {{equity}}",
       "staleValue": "Pas encore de valeur pour {{year}}. Nous utilisons celle de {{valued}}.",
-      "menuValue": "Modifier la valeur de {{year}}"
+      "allOwn": "sans crédit",
+      "editYear": "Modifier la valeur de {{year}}",
+      "facts": {
+        "value": "Valeur de {{year}}",
+        "atRate": "≈ {{amount}} au taux du {{date}}",
+        "since": "{{change}} depuis l’achat",
+        "unchanged": "Le prix d’achat, inchangé depuis",
+        "share": "Valeur nette",
+        "debt": "Reste du crédit",
+        "debt_mortgage": "Reste du crédit immobilier",
+        "debtOn": "au {{date}}.",
+        "openLoan": "Ouvrir le crédit",
+        "price": "Prix d’achat"
+      },
+      "years": {
+        "title": "Valeur par année",
+        "price": "prix d’achat"
+      },
+      "grew": {
+        "title": "Comment la valeur nette a augmenté",
+        "start": "À l’achat, {{date}}",
+        "startNoLoan": "aucun crédit enregistré",
+        "borrowed": "Emprunté, {{date}}",
+        "up": "Le bien a pris de la valeur",
+        "down": "Le bien a perdu de la valeur",
+        "repaid": "Crédit remboursé",
+        "repaid_mortgage": "Crédit immobilier remboursé",
+        "repaidLoan": "Remboursé : {{loan}}",
+        "now": "Maintenant"
+      }
     }
   },
   "ux": {
@@ -1362,74 +1295,38 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "Le solde a augmenté pendant <b>{{count}} mois sur {{of}}</b>.",
-        "grewAll": "Le solde a augmenté tous les mois : <b>{{count}} sur {{of}}</b>.",
-        "expensePeak": "Dépenses supérieures à l’habitude <b>{{month}}</b> : {{amount}} contre une moyenne de {{average}}.",
-        "belowAverage": "Le solde est inférieur de {{amount}} à sa moyenne annuelle."
-      },
       "kpi": {
         "figures": "Le compte en chiffres",
-        "balance": "Solde, {{month}}",
+        "balance": "Solde au {{date}}",
         "atRate": "≈ {{amount}} au taux du {{date}}",
         "month": "Sur le mois",
         "year": "Sur l’année",
-        "since": "{{pct}} depuis fin {{month}} {{year}}",
         "return": "Rendement annuel",
         "returnSince": "{{gain}} gagnés depuis {{month}} {{year}}",
         "returnShort_one": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_many": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_other": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnUnknown": "saisissez dans « Clôturer le mois » ce qui a été versé ou retiré",
-        "income": "Entrées, {{month}}",
-        "expense": "Sorties, {{month}}"
+        "balanceOf": "{{name}}, solde au {{date}}"
       },
-      "range": {
-        "title": "Sur 12 mois : de <b>{{min}}</b> à <b>{{max}}</b>"
-      },
-      "yearAgo": "il y a un an",
       "balance": {
-        "title": "Solde par mois",
-        "period": "Période",
-        "window12": "12 mois",
-        "windowAll": "Depuis le début",
-        "lastYear": "l’an dernier en pointillés",
+        "lastYear": "année précédente",
         "label": "{{name}} : le solde par mois, {{from}} – {{to}}",
-        "biggest": "{{month}} : {{change}}, la plus forte variation"
-      },
-      "heat": {
-        "title": "Mois par mois",
-        "meta_one": "{{count}} mois en hausse, {{down}} en baisse",
-        "meta_many": "{{count}} mois en hausse, {{down}} en baisse",
-        "meta_other": "{{count}} mois en hausse, {{down}} en baisse",
-        "label": "La variation du solde par mois, {{from}} – {{to}}",
-        "less": "moins",
-        "more": "plus",
-        "note": "encadré : le dernier mois clôturé ; en pointillés : pas de données",
-        "biggestUp": "La plus forte hausse : {{month}}, {{change}}.",
-        "biggestDown": "La plus forte baisse : {{month}}, {{change}}.",
-        "unit": {
-          "one": "en {{currency}}",
-          "thousand": "en milliers de {{currency}}",
-          "million": "en millions de {{currency}}"
-        }
+        "thisYear": "cette année",
+        "show12": "Graphique sur 12 mois",
+        "showAll": "Graphique depuis le début"
       },
       "flows": {
-        "title": "Revenus et dépenses par mois",
-        "over12": "sur 12 mois",
-        "overAll": "depuis le début",
-        "meta": "{{over}} : revenus {{income}}, dépenses {{expense}}, reste {{left}}",
-        "label": "{{name}} : revenus et dépenses par mois, {{from}} – {{to}}",
         "income": "Revenus",
-        "expense": "Dépenses",
-        "left": "Reste"
+        "expense": "Dépenses"
       },
       "table": {
         "change": "Variation",
-        "metaAll": "les plus récents d’abord, les {{n}}",
-        "metaLast": "les plus récents d’abord, les {{n}} derniers",
+        "metaAll": "les {{n}}",
+        "metaLast": "les {{n}} derniers sur {{total}}",
         "noFlows": "Aucun revenu ni dépense n’est conservé pour ce compte : seulement le solde de fin de mois. La variation correspond à la croissance et aux versements.",
-        "amountsIn": "montants en {{currency}}"
+        "amountsIn": "montants en {{currency}}",
+        "transfers": "La variation comprend aussi les virements entre comptes."
       }
     }
   },

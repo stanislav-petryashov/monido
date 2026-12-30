@@ -15,9 +15,7 @@ import { beyondSavingsNotes, explanationFacts, growthTooEarly, type GoalMetrics 
 export function Forecasts({ data, snapshot, fmt }: { data: GoalMetrics; snapshot: FinanceSnapshot; fmt: (v: number) => string }) {
   const { t } = useTranslation()
   const coast = data.fire?.coastFire ?? null
-  const hint = data.actualCagrPct !== null && data.requiredCagrPct !== null
-    ? t('pages.goals.forecastsHint', { actual: fmtPct(data.actualCagrPct, { sign: true }), required: fmtPct(data.requiredCagrPct, { sign: true }) })
-    : undefined
+  const hint = data.actualCagrPct !== null && data.actualCagrPct > 0 ? t('pages.goals.forecastsHint', { actual: fmtPct(data.actualCagrPct) }) : undefined
   const inflation = data.inflation
   // growth beyond savings: null while income and expenses are not tracked; its note says how many months it rests on, how many it still needs,
   // or, with enough months and no annual rate, that a month lost everything and broke the chain

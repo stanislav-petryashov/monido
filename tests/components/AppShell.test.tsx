@@ -48,12 +48,17 @@ describe('AppShell', () => {
     expect(await screen.findByRole('heading', { level: 1, name: title('/goals') })).toBeInTheDocument()
   })
 
-  it('in the demo a reminders or advisor address is unknown and opens Overview', async () => {
+  it('in the demo a reminders or advisor address is unknown and says so', async () => {
     setAuth({ mode: 'demo' })
     try {
       window.history.replaceState(null, '', '/settings/reminders')
       renderApp()
-      await waitFor(() => expect(window.location.pathname).toBe('/'))
+      expect(await screen.findByRole('heading', { level: 1, name: 'No such page' })).toBeInTheDocument()
+      expect(window.location.pathname).toBe('/settings/reminders')
+      expect(document.title).toBe(`No such page | ${APP_TITLE}`)
+      expect(document.querySelector('[aria-current]')).toBeNull()
+      fireEvent.click(screen.getByRole('link', { name: 'Open Overview' }))
+      expect(await screen.findByRole('heading', { level: 1, name: title('/') })).toBeInTheDocument()
     } finally {
       resetAuth()
     }

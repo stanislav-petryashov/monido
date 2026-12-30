@@ -78,10 +78,11 @@ export function dueForAnswer(account: AccountValue, answers: readonly Availabili
  * The month's accounts with the answer in force for each, and what they hold in the snapshot's currency, split into the
  * cushion, the goals', the payments' and the free money. The totals wait (null) for an account nobody was asked about that is not a
  * bank one, for more set aside than there is, for a rate and for complete balances. What bank accounts are overdrawn by
- * comes off the free money, then off the cushion, the goals' and the payments' money.
+ * comes off the free money, then off the cushion, the goals' and the payments' money. `counted` does not wait: the same sum over the
+ * accounts already told and rated; null only while the balances themselves are not complete.
  */
 export function aggregateAvailability(month: string | null, accounts: readonly AccountValue[], assessments: readonly AvailabilityAssessment[], complete: boolean) {
-  let blocked = !complete || month === null || accounts.length === 0, overdrawn = 0
+  let blocked = !complete || month === null || accounts.length === 0, unknown = blocked, overdrawn = 0
   const totals = { reserve: 0, goals: 0, commitments: 0, free: 0 }
   const rows = accounts.map(account => {
     const answer = month === null ? null : answerFor(account, assessments, month)
@@ -91,7 +92,7 @@ export function aggregateAvailability(month: string | null, accounts: readonly A
     if (account.value < 0) {
       status = 'negative'
       if (account.class === 'bank') {
-        if (account.valueBase === null) blocked = true
+        if (account.valueBase === null) { blocked = true; unknown = true }
         else overdrawn -= account.valueBase
       }
     }
@@ -120,7 +121,7 @@ export function aggregateAvailability(month: string | null, accounts: readonly A
   }
   for (const key of ['reserve', 'goals', 'commitments', 'free'] as const) totals[key] = round2(totals[key])
   const available = round2(totals.reserve + totals.goals + totals.commitments + totals.free)
-  return { available: blocked ? null : available, reserve: blocked ? null : totals.reserve, goals: blocked ? null : totals.goals,
+  return { available: blocked ? null : available, counted: unknown ? null : available, reserve: blocked ? null : totals.reserve, goals: blocked ? null : totals.goals,
     commitments: blocked ? null : totals.commitments, free: blocked ? null : totals.free, overdrawn: round2(overdrawn), incomplete: !complete, accounts: rows }
 }
 
@@ -188,11 +189,11 @@ export function cushionView(drawn: NonNullable<ReturnType<typeof availabilityPar
   }
 }
 
-/** How many accounts there are to count (non-negative), how many are counted, and those waiting for an answer, in list order. */
+/** How many accounts there are to count (non-negative), how many are counted (told, with a rate), and those waiting for an answer, in list order. */
 export function confirmationProgress(aggregate: Aggregate): { total: number; confirmed: number; waiting: AccountValue[] } {
   const accounts = aggregate.accounts.filter(({ status }) => status !== 'negative')
   const waiting = accounts.filter(({ status }) => status !== 'confirmed' && status !== 'missingFx').map(({ account }) => account)
-  return { total: accounts.length, confirmed: accounts.length - waiting.length, waiting }
+  return { total: accounts.length, confirmed: accounts.filter(({ status }) => status === 'confirmed').length, waiting }
 }
 
 /** The accounts card's order: available at once first, then not available, then the rest (no answer, a negative balance); the given order within each group. */

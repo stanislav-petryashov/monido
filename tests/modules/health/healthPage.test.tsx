@@ -27,11 +27,34 @@ const card = (key: string) => document.getElementById(key)
 const cardIds = () => [...document.querySelectorAll('.status')].map(el => el.id)
 
 describe('Financial health page', () => {
-  it('the zone counts sit under the heading of the section they count', () => {
-    const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
-    const summary = container.querySelector('.health-summary')!
-    expect(summary.closest('section')).toHaveTextContent(/^Now/)
-    expect(summary.closest('section')).not.toHaveTextContent('Passive-income independence')
+  const summary = () => screen.getByRole('complementary', { name: 'Summary' })
+
+  it('says beside the list how many graded metrics are fine and which to start with', () => {
+    const s = makeSnapshot()
+    renderWithSnapshot(<HealthPage />, s)
+    const zones = HEALTH_KEYS.map(key => s.health!.metrics[key]!.zone)
+    const fine = zones.filter(z => z === 'green' || z === 'excellent').length
+    expect(summary()).toHaveTextContent(`${fine} of 8metrics in good shape`)
+    expect(within(summary()).getByRole('heading', { name: 'Start with this' })).toBeInTheDocument()
+    // the first row of the list, unless it is the passive income share
+    expect(summary()).toHaveTextContent(new RegExp(`Start with this${within(card(cardIds()[0])!).getByText(/./, { selector: '.status__label' }).firstChild!.textContent}`))
+    expect(within(summary()).getByRole('button', { name: /^Ask Claude/ })).toBeInTheDocument()
+  })
+
+  it('all fine: nothing to start with', () => {
+    const s = makeSnapshot()
+    const metrics = Object.fromEntries(HEALTH_KEYS.map(key => [key, { value: 1, zone: 'green' }])) as unknown as NonNullable<FinanceSnapshot['health']>['metrics']
+    renderWithSnapshot(<HealthPage />, { ...s, health: { ...s.health!, metrics } })
+    expect(summary()).toHaveTextContent('8 of 8metrics in good shape')
+    expect(screen.queryByRole('heading', { name: 'Start with this' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Needs work' })).toBeNull()
+  })
+
+  it('does not count a metric without a grade, and lists it apart', () => {
+    const s = makeSnapshot()
+    renderWithSnapshot(<HealthPage />, { ...s, health: { ...s.health!, metrics: { ...s.health!.metrics, fi_rate: { value: 0, zone: null } } } })
+    expect(summary()).toHaveTextContent(/of 7metrics/)
+    expect(screen.getByRole('heading', { name: 'Not graded' }).closest('section')).toContainElement(card('fi_rate'))
   })
 
   it('leaves out an average that only repeats the big number', () => {
@@ -103,17 +126,11 @@ describe('Financial health page', () => {
     expect(card('real_growth_yoy')).not.toHaveTextContent('needs the inflation')
   })
 
-  it('counts the metrics in each zone', () => {
-    renderWithSnapshot(<HealthPage />, makeSnapshot())
-    const summary = screen.getByRole('group', { name: 'Metrics by zone' })
-    expect(within(summary).getAllByText(/: \d/).map(c => c.textContent)).toEqual(['Critical: 1', 'Needs work: 1', 'Good: 4', 'Excellent: 1'])
-  })
-
   it('has no separate insight list: the cards carry the advice and the question', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(container.querySelectorAll('.insight')).toHaveLength(0)
     expect(container.querySelectorAll('.status__advice').length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('button', { name: /^Ask Claude/ })).toHaveLength(8)
+    expect(screen.getAllByRole('button', { name: /^Ask Claude/ })).toHaveLength(9) // a row's own and the summary's
   })
 
   it('orders the cards worst zone first, the catalog order within a zone', () => {
@@ -121,7 +138,7 @@ describe('Financial health page', () => {
     const rank = { red: 0, amber: 1, green: 2, excellent: 3 }
     const catalog = ['savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset', 'real_growth_yoy', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio']
     const metrics = makeSnapshot().health!.metrics
-    const expected = [...catalog].sort((x, y) => Number(['fi_rate'].includes(x)) - Number(['fi_rate'].includes(y)) || rank[metrics[x as HealthKey]!.zone!] - rank[metrics[y as HealthKey]!.zone!])
+    const expected = [...catalog].sort((x, y) => rank[metrics[x as HealthKey]!.zone!] - rank[metrics[y as HealthKey]!.zone!])
     expect(cardIds()).toEqual(expected)
     expect(cardIds()).not.toEqual(catalog)
   })
@@ -130,7 +147,7 @@ describe('Financial health page', () => {
     const base = makeSnapshot()
     const metrics = { ...base.health!.metrics, savings_rate: { ...base.health!.metrics.savings_rate!, value: null, zone: null } }
     renderWithSnapshot(<HealthPage />, makeSnapshot({ health: { ...base.health!, metrics } }))
-    expect(cardIds().filter(key => !['fi_rate'].includes(key)).at(-1)).toBe('savings_rate')
+    expect(cardIds().at(-1)).toBe('savings_rate')
     expect(cardIds()).toHaveLength(8)
   })
 
@@ -159,7 +176,7 @@ describe('Financial health page', () => {
   it('links a card to the page that owns its metric; the emergency fund has no other owner', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(within(card('savings_rate')!).getByRole('link', { name: 'More on the Income and expenses page' })).toHaveAttribute('href', '/cashflow')
-    expect(within(card('fi_rate')!).getByRole('link')).toHaveAttribute('href', '/cashflow#income')
+    expect(within(card('fi_rate')!).getByRole('link')).toHaveAttribute('href', '/cashflow')
     // the debts to the Loans page, plain: a hash there selects a record; the growth to History
     expect(within(card('debt_to_asset')!).getByRole('link', { name: 'More on the Loans page' })).toHaveAttribute('href', '/loans')
     expect(within(card('avg_debt_rate')!).getByRole('link')).toHaveAttribute('href', '/loans')
@@ -257,13 +274,13 @@ describe('language switch on Financial health', () => {
 
     render(<App />)
     expect(await screen.findByRole('heading', { level: 1, name: 'Financial health' })).toBeInTheDocument()
-    expect(await screen.findByRole('group', { name: 'Metrics by zone' })).toBeInTheDocument()
+    expect(await screen.findByRole('complementary', { name: 'Summary' })).toBeInTheDocument()
 
     await act(() => applyFamilyLanguage('ru-RU')) // the family language arrives from the server
     await waitFor(() => expect(currentLanguage()).toBe('ru-RU'))
 
     expect(await screen.findByRole('heading', { level: 1, name: ru('modules.health.route') })).toBeInTheDocument()
-    expect(await screen.findByRole('group', { name: ru('modules.health.byZone') })).toBeInTheDocument()
+    expect(await screen.findByRole('complementary', { name: ru('modules.health.summary') })).toBeInTheDocument()
     expect(window.location.pathname).toBe('/health')
     expect(snapshotCalls()).toBe(0)
     expect(queryClient.getQueryData(snapshotQueryKey(null))).toBeDefined()

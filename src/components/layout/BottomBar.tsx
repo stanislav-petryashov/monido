@@ -18,7 +18,8 @@ interface BottomBarProps {
 export function BottomBar({ path, routes, moreOpen, onMore }: BottomBarProps) {
   const { t } = useTranslation()
   const badges = useRouteBadges()
-  const area = routes.find(route => route.path === path)?.area
+  const current = routes.find(route => route.path === path)
+  const area = current?.area
   const places = bottomBarRoutes(routes)
   const placeShown = places.some(route => route.path === path || route.path === area)
   return (
@@ -38,7 +39,7 @@ export function BottomBar({ path, routes, moreOpen, onMore }: BottomBarProps) {
       })}
       <button
         type="button"
-        className={`bottom-bar__item${placeShown ? '' : ' bottom-bar__item--current'}`}
+        className={`bottom-bar__item${placeShown || !current ? '' : ' bottom-bar__item--current'}`}
         aria-expanded={moreOpen}
         aria-controls="app-sidebar"
         onClick={event => onMore(event.currentTarget)}

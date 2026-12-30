@@ -99,6 +99,7 @@
       "ConfirmDialog": "Подтверждение",
       ".empty": "Пустое состояние",
       ".note": "Пояснение",
+      "NotFound": "Такой страницы нет",
       "PageError": "Ошибка загрузки",
       "WarningsBanner": "Предупреждения о данных",
       ".row-list": "Список в карточке"
@@ -107,6 +108,7 @@
       "Card": "Карточка",
       "SectionLabel": "Заголовок раздела",
       "SettingsSection": "Раздел настроек",
+      "SideSplit": "Список со сводкой",
       "Dialog": "Диалог",
       "Disclosure": "Раскрываемый блок",
       "DisclosureChevron": "Индикатор раскрытия",
@@ -115,9 +117,12 @@
       "AppNavigation": "Навигация приложения"
     },
     "Данные и графики": {
+      "FactList": "Факты строками",
+      "BarList": "Суммы полосами",
       "StatRow": "Строка показателя",
+      "FigureMeter": "Крупная доля со шкалой",
+      "DoneMark": "Отметка строки",
       "ProgressTrack": "Шкала прогресса",
-      "WaterfallSvg": "Каскадная диаграмма",
       "ThemedChart": "График",
       "Ring": "Кольцевой индикатор",
       "KpiCell": "Показатель",
@@ -130,20 +135,19 @@
       ".delta": "Изменение значения",
       ".hl__value": "Главное значение",
       ".admin-table": "Таблица записей",
-      "WindowChart": "График за период",
+      "PeriodLine": "Линия по месяцам",
       "Freshness": "Актуальность данных"
     },
     "Финансовые панели": {
       "StatusCard": "Карточка финансового состояния",
       "ZoneChip": "Оценка состояния",
       "ZoneBar": "Шкала состояния",
+      "ZoneScale": "Зоны показателя",
       "CapitalHistoryPanel": "История капитала",
       "ClosedMonthResult": "Итоги месяца",
       "AvailabilityPanel": "Доступные деньги",
-      "FinancialAnswers": "Финансовые вопросы",
       "ForecastPanel": "Прогноз",
-      "QuestionPanel": "Панель вопроса",
-      "AllocationMeter": "Распределение средств"
+      "QuestionAnswer": "Ответ на вопрос"
     }
   },
   "relatedElements": "Связанные элементы",

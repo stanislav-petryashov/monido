@@ -8,7 +8,7 @@ import { renderAdmin, stubPrivacyOn, testClient } from '../../helpers/render'
 import { typeText } from '../../helpers/adminScreens'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { MonthCloseView } from '../../../src/pages/admin/MonthCloseView'
-import { account, base, noSpending, renderScreen, closable } from '../../helpers/monthClose'
+import { breakDownButton, account, base, noSpending, renderScreen, closable } from '../../helpers/monthClose'
 import { ru } from '../../helpers/i18n'
 import { applyFamilyLanguage } from '../../../src/i18n/client'
 
@@ -65,7 +65,7 @@ function stub(state: MonthCloseState, spending: SpendingRecords, answer?: (call:
   return calls
 }
 
-const breakDown = (name: string) => screen.findByRole('button', { name: `By category: ${name}` })
+const breakDown = breakDownButton
 const panel = (name: string) => screen.getByRole('group', { name: `Categories: ${name}` })
 
 afterEach(() => { act(() => resetAuth()) })
@@ -107,7 +107,7 @@ describe('Close month: Break down', () => {
     }
     await waitFor(() => expect(reads).toBe(2))
     await waitFor(() => expect(screen.getByLabelText('Balance: Quillmark Bank')).toBeEnabled())
-    if (child === 'allocation') fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
+    if (child === 'allocation') fireEvent.click(await breakDown('Quillmark Bank'))
     else fireEvent.click(screen.getByRole('button', { name: 'Add account' }))
     const input = child === 'allocation'
       ? within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
@@ -185,7 +185,7 @@ describe('Close month: Break down', () => {
     renderScreen()
     const balance = await screen.findByLabelText('Balance: Quillmark Bank')
     const loan = screen.getByLabelText('Amount: Car loan')
-    const edits = ['Income and expenses: Quillmark Bank', 'Add account', 'Add account: Extra (Robin)', 'Actions: Quillmark Bank']
+    const edits = [/Income and expenses: Quillmark Bank$/, 'Add account', 'Add account: Extra (Robin)', 'Actions: Quillmark Bank']
     expect(balance).toBeEnabled()
     expect(loan).toBeEnabled()
     if (action === 'close') fireEvent.click(screen.getByRole('button', { name: 'Close June 2031' }))
@@ -290,7 +290,7 @@ describe('Close month: Break down', () => {
     expect(await screen.findByRole('button', { name: 'Close May 2031' })).toBeInTheDocument()
     current = { ...ready, month, queue: month ? [month] : [], rows: [], draftRevision: 'revision-3' }
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'month-close'] }) })
-    if (month) expect(await screen.findByRole('heading', { level: 2, name: 'Close July' })).toBeInTheDocument()
+    if (month) expect(await screen.findByText(/on July 31, 2031\?$/)).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Close May 2031' })).toBeNull())
   })
   it('releases an acknowledged allocation hold without releasing an unsaved new account', async () => {
@@ -315,7 +315,7 @@ describe('Close month: Break down', () => {
     expect(screen.getByRole('button', { name: 'Close June 2031' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Discard changes' }))
-    expect(await screen.findByRole('heading', { level: 2, name: 'Close July' })).toBeInTheDocument()
+    expect(await screen.findByText(/on July 31, 2031\?$/)).toBeInTheDocument()
   })
   it.each([
     { month: null, text: '45', display: '45' },
@@ -412,6 +412,7 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([]))
     renderScreen()
     expect(await breakDown('Quillmark Bank')).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Deposit$/ }))
     expect(screen.queryByRole('button', { name: 'By category: Deposit' })).toBeNull()
   })
 
@@ -425,8 +426,7 @@ describe('Close month: Break down', () => {
     expect(screen.queryByRole('group', { name: 'Categories: Quillmark Bank' })).toBeNull()
   })
 
-  it('below 1200px the row menu says “Hide categories” while the panel is open, and closes it', async () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 1199px)', addEventListener: () => {}, removeEventListener: () => {} }))
+  it('the row menu says “Hide categories” while the panel is open, and closes it', async () => {
     stub(ready, withLines([]))
     renderScreen()
     await breakDown('Quillmark Bank')
@@ -461,11 +461,11 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 2, amount: 5000 }]))
     renderScreen()
     const expense = await screen.findByLabelText('Expense: Quillmark Bank')
-    await screen.findByRole('button', { name: 'By category: Quillmark Bank' })
+    await breakDown('Quillmark Bank')
     await waitFor(() => expect(closable(screen.getByRole('button', { name: 'Close June 2031' }))).toBe(true))
     fireEvent.change(expense, { target: { value: '4000' } })
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
-    expect(list).toHaveTextContent(/“Quillmark Bank”: the lines by category \(5,000\) exceed the expenses \(4,000\)/)
+    expect(list).toHaveTextContent(/Quillmark Bank: the lines by category \(5,000\) exceed the expenses \(4,000\)/)
     expect(closable(screen.getByRole('button', { name: 'Close June 2031' }))).toBe(false)
     expect(within(panel('Quillmark Bank')).getByText(/more than the total/)).toBeInTheDocument()
   })
@@ -475,10 +475,10 @@ describe('Close month: Break down', () => {
     stub(ready, withLines([{ categoryId: 2, amount: 5000 }]))
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     const expense = await screen.findByLabelText('Expense: Quillmark Bank')
-    await screen.findByRole('button', { name: 'By category: Quillmark Bank' })
+    await breakDown('Quillmark Bank')
     fireEvent.change(expense, { target: { value: '4000' } })
     const list = await screen.findByRole('list', { name: 'What prevents closing the month' })
-    expect(list).toHaveTextContent(/“Quillmark Bank”: the lines by category \(•••\) exceed the expenses \(•••\)/)
+    expect(list).toHaveTextContent(/Quillmark Bank: the lines by category \(•••\) exceed the expenses \(•••\)/)
     expect(list).not.toHaveTextContent(/5,000|4,000/)
   })
 
@@ -494,7 +494,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(screen.getByRole('button', { name: 'By category: Quillmark Bank' }))
     // the field keeps the text as typed ("12," reads "12.")
     expect(within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')).toHaveValue('12.')
-    expect(screen.getByRole('list', { name: 'What prevents closing the month' })).toHaveTextContent('“Quillmark Bank”, breakdown by category: not a number')
+    expect(screen.getByRole('list', { name: 'What prevents closing the month' })).toHaveTextContent('Quillmark Bank, breakdown by category: not a number')
   })
 
   it('leaving a panel field with a total not saved yet saves the draft once', async () => {
@@ -602,7 +602,7 @@ describe('Close month: Break down', () => {
   it('a broker account says what its flows are', async () => {
     stub({ ...ready, rows: [{ ...ready.rows[0], class: 'broker' }, ready.rows[1]] }, withLines([]))
     renderScreen()
-    const cell = (await screen.findByText('Quillmark Bank')).closest('td')!
+    const cell = (await screen.findByLabelText(/^Put in .*: Quillmark Bank$/)).closest('tr')!
     expect(within(cell).getByText(/Deposits, trades and price changes are balance only/)).toBeInTheDocument()
     expect(within(screen.getByText('Deposit', { selector: '.close-table__account' }).closest('td')!).queryByText(/balance only/)).toBeNull()
   })
@@ -693,7 +693,7 @@ it('recovers draft and categories together, retaining both when the category rea
   failSpending = false
   spending = { ...spending, accounts: spending.accounts.map(a => ({ ...a, month: '2031-07', items: [{ categoryId: 2, amount: 80 }] })) }
   await reload()
-  await screen.findByRole('heading', { level: 2, name: 'Close July' })
+  await screen.findByText(/on July 31, 2031\?$/)
   expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('999')
   fireEvent.click(await breakDown('Quillmark Bank'))
   expect(within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')).toHaveValue('80')
@@ -809,7 +809,7 @@ it('a save over lines filed elsewhere since the panel took its own is refused, n
   }))
   const client = testClient()
   renderAdmin(<DataPage screen={MonthCloseView} />, { client })
-  fireEvent.click(await screen.findByRole('button', { name: 'By category: Quillmark Bank' }))
+  fireEvent.click(await breakDown('Quillmark Bank'))
   const panel = () => screen.getByRole('group', { name: 'Categories: Quillmark Bank' })
   let amount = within(panel()).getByLabelText('Amount: Expense line 1')
   typeText(amount, '200')

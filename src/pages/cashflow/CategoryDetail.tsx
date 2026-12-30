@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { IconArrowRight } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import type { CategoryRow, categorySeries, categorySources } from '../../domain/cashflowPeriod'
@@ -25,10 +26,12 @@ interface CategoryDetailProps {
 }
 
 const H = 150, TOP = 22, BOTTOM = 22
+/** The room one bar's amount takes, in viewBox units */
+const VALUE_ROOM = 78
 const round1 = (n: number) => Math.round(n * 10) / 10
 
 /**
- * One category opened: its months since categories began as bars (the period's primary, the values in ink on top), its
+ * One category opened: its months since categories began as bars (the period's primary, the values in ink on top where they fit), its
  * usual as a dashed line, one sentence (the period's sum, the usual and the months it reads, the largest month when it
  * stands out), the accounts of the period's last month that hold it, and the way to change that month's split.
  */
@@ -40,6 +43,8 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
   const max = Math.max(1, ...series.months.map(m => m.value ?? 0), row.usual ?? 0) * 1.08
   const step = width / Math.max(1, n), bw = Math.min(56, step * 0.56)
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
+  // under this width the amounts would run into each other: only the period's last month keeps its own, the sentence names the largest
+  const named = (month: string) => step >= VALUE_ROOM || month === end
   const Y = (v: number) => H - BOTTOM - (v / max) * (H - BOTTOM - TOP)
   const top = series.top
   const sentence = [
@@ -60,7 +65,7 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
           return (
             <g key={m.month}>
               <rect className={months.includes(m.month) ? 'cfband__net cfband__net--now' : 'cfband__net'} x={round1(cx - bw / 2)} y={round1(Y(value))} width={round1(bw)} height={round1(Math.max(1, H - BOTTOM - Y(value)))} rx={3} />
-              <text className="cfband__value" x={round1(cx)} y={round1(Y(value) - 6)} textAnchor="middle">{fmt(value)}</text>
+              {named(m.month) && <text className="cfband__value" x={round1(Math.min(width - VALUE_ROOM / 2, Math.max(VALUE_ROOM / 2, cx)))} y={round1(Y(value) - 6)} textAnchor="middle">{fmt(value)}</text>}
               <text className="cfband__x" x={round1(cx)} y={H - 4} textAnchor="middle">{fmtMonthShort(m.month)}</text>
             </g>
           )
@@ -77,7 +82,7 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
             {sources.map(s => (
               <li key={`${s.other ? 's' : 'a'}|${s.bank}|${s.member}|${s.currency}`}>
                 {s.member ? <OwnerAvatar member={s.member} members={members} /> : <span className="lane__avatar" aria-hidden="true" />}
-                <span className="cf-sources__name">{s.bank}{s.member ? <span className="cf-meta">{` (${s.member})`}</span> : s.other && <span className="cf-meta">{`, ${t('cashflowPage.category.otherSource')}`}</span>}</span>
+                <span className="cf-sources__name">{s.bank}{s.member ? <span className="cf-meta">{` (${ownerName(s.member)})`}</span> : s.other && <span className="cf-meta">{`, ${t('cashflowPage.category.otherSource')}`}</span>}</span>
                 <b className="num">{s.currency ? moneyIn(s.amount, s.currency) : moneyIn(s.amount)}</b>
               </li>
             ))}

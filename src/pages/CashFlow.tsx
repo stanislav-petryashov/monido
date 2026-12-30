@@ -2,35 +2,37 @@ import type { ReactNode } from 'react'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
-import {
-  cashflowPeriodView, categoriesSince, categorySeries, categorySources, type CategoryRow,
-} from '../domain/cashflowPeriod'
+import { categoriesSince, categorySeries, categorySources, type CategoryRow } from '../domain/cashflowPeriod'
+import { unsplitTotals } from '../domain/unsplitTotals'
+import { incomeFlow } from '../domain/incomeFlow'
 import { capitalChangeView, type CapitalChangeView } from '../domain/capitalStory'
 import { periodMilestones } from '../domain/milestones'
 import { ForecastPanel } from '../components/finance/ForecastPanel'
 import { PageError } from '../components/PageError'
 import { Disclosure, DisclosureGroup } from '../components/ui/Disclosure'
 import { Link } from '../components/ui/Link'
+import { OwnerAvatar } from '../components/ui/OwnerAvatar'
+import { SegmentedPills } from '../components/ui/SegmentedPills'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { assetRecordPaths } from '../lib/assetRecords'
 import { useDashboard } from '../lib/dashboardState'
 import { PHONE, useMedia } from '../lib/media'
 import { useHashFocus } from '../lib/pageFocus'
+import { ownerName } from '../lib/ownerName'
 import { useMoney } from '../lib/privacy'
 import { signed } from '../lib/pageHelpers'
 import { useCan } from '../lib/rights'
 import { useSnapshot } from '../lib/useFinanceData'
 import { spendingQuery } from '../modules/cashflow/spendingWrites'
 import '../styles/cashflow.css'
-import { BandChart } from './cashflow/BandChart'
 import { CapitalBridge } from './cashflow/CapitalBridge'
 import { CapitalHistory } from './cashflow/CapitalHistory'
 import { CategoryDetail } from './cashflow/CategoryDetail'
 import { ExpensesCard } from './cashflow/ExpensesCard'
-import { FlowKpis } from './cashflow/FlowKpis'
-import { IncomeCard } from './cashflow/IncomeCard'
-import { IncomeFlowCard } from './cashflow/IncomeFlowCard'
-import { usePageState } from './cashflow/period'
+import { FlowCard } from './cashflow/FlowCard'
+import { MonthLines } from './cashflow/MonthLines'
+import { PeopleCard } from './cashflow/PeopleCard'
+import { pageView, usePageState } from './cashflow/period'
 import { PeriodControl } from './cashflow/PeriodControl'
 import { periodLabel } from './cashflow/text'
 import { shiftMonth } from '../domain/dates'
@@ -41,11 +43,11 @@ const sinceText = (t: (key: string, params?: Record<string, unknown>) => string,
   (ym ? t('dates.monthYear', { month: fmtMonthOf(ym), year: ym.slice(0, 4) }) : null)
 
 /**
- * Income and expenses over one period the person picks (a month by default, the last closed one): the KPIs against the
- * usual month and the band chart, where the money went by kind and category (a category opens in place, on a phone on
- * its own screen), where it came from and who, what changed in net worth as a waterfall with the records that moved,
- * and the forecast as a closed row. The finding
- * and the "Split" action are in the title row (CashflowTitle.tsx). With tracking off the page is one notice.
+ * Income and expenses over one period (a month by default, the last closed one) for the family or one of its people: where
+ * the money came from and where it went as a diagram with the period's figures beside it, the expenses by category (a
+ * category opens in place, on a phone on its own screen), income and expenses by month, who saved what, and for the family
+ * what changed in net worth and the forecast as closed rows. The finding is in the title row (CashflowTitle.tsx). With
+ * tracking off the page is one notice.
  */
 export function CashFlow() {
   const { t } = useTranslation()
@@ -65,7 +67,7 @@ export function CashFlow() {
   const bridgeInView = () => document.getElementById('capital-change')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const capital = (cv: CapitalChangeView, initiallyOpen = false) => (
     <Disclosure title={t('capitalChange.title')} anchor="capital-change" focusable initiallyOpen={initiallyOpen}
-      hint={'rows' in cv.change ? t('capitalChange.meta', { period: periodLabel(cv.months), change: signed(cv.change.end - cv.change.start, fmt) }) : undefined}>
+      hint={'rows' in cv.change ? signed(cv.change.end - cv.change.start, fmt) : undefined}>
       <CapitalBridge change={cv.change} story={cv.story} yard={cv.yard} periodName={periodLabel(cv.months)} recordPaths={assetRecordPaths()} fmt={fmt} base={snapshot.baseCurrency} milestones={periodMilestones(snapshot.milestones, cv.months)}>
         <Disclosure variant="inline" title={t('capitalChange.history.title')}>
           <CapitalHistory history={cv.history} period={cv.months} band={state.kind === 'month' || state.kind === 'quarter'}
@@ -83,10 +85,8 @@ export function CashFlow() {
       <div className="cf-page">
         {notice}
         {cv && <>
-          <section className="card card--p" aria-label={t('modules.cashflow.route')}>
-            <PeriodControl kind={state.kind} end={cv.end} months={cv.months} all={cv.all} last={cv.last}
-              onKind={kind => setState({ kind, category: null })} onMonth={m => setState({ month: m === cv.last ? null : m })} />
-          </section>
+          <PeriodControl kind={state.kind} end={cv.end} months={cv.months} all={cv.all} last={cv.last}
+            onKind={kind => setState({ kind, category: null })} onMonth={m => setState({ month: m === cv.last ? null : m })} />
           <DisclosureGroup>{capital(cv, true)}</DisclosureGroup>
         </>}
       </div>
@@ -101,18 +101,18 @@ export function CashFlow() {
     </div>,
   )
 
-  const view = cashflowPeriodView(snapshot, state.kind, state.month)
+  const { people, person, own, view } = pageView(snapshot, state)
   // tracked, but no month has flows yet (history imported as balances): the empty note, then the block by balances
   if (!view) return byBalances(<div className="card card--p"><p className="empty empty--tile">{t('pages.cashflow.empty')}</p></div>)
 
   const name = periodLabel(view.months)
-  const splitTo = canEdit ? `/cashflow/categories?month=${view.end}` : null
+  const splitTo = canEdit ? (m: string) => `/cashflow/categories?month=${m}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })
   const opened = view.expenses.rows.find(r => r.id === state.category) ?? null
   const titleOf = (r: CategoryRow) => (r.kind === 'loan_payment' ? t('modules.cashflow.spending.loanPayments') : r.name)
   const detail = (r: CategoryRow) => (
-    <CategoryDetail row={r} name={titleOf(r)} series={categorySeries(snapshot.spending.months, r.id)} months={view.months} periodName={name}
-      sources={records ? categorySources(records, r.id, view.end) : null} members={snapshot.members} editTo={splitTo} fmt={fmt} moneyIn={money} />
+    <CategoryDetail row={r} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
+      sources={records ? categorySources(records, r.id, view.end, person) : null} members={snapshot.members} editTo={splitTo?.(view.end) ?? null} fmt={fmt} moneyIn={money} />
   )
 
   // a phone opens the category on its own screen, the way back to the page above it
@@ -121,8 +121,8 @@ export function CashFlow() {
       <button type="button" className="btn btn--ghost cf-back" onClick={() => setState({ category: null })}>
         <IconArrowLeft size={16} stroke={2} aria-hidden="true" />{t('modules.cashflow.route')}
       </button>
-      <section className="card card--p cf-card" aria-labelledby="cf-category">
-        <div className="card-hd--row cf-card__head"><h2 className="card-hd" id="cf-category">{titleOf(opened)}</h2><span className="cf-meta">{name}</span></div>
+      <section className="card card--p" aria-labelledby="cf-category">
+        <div className="panel-head"><h2 className="panel-title" id="cf-category">{titleOf(opened)}</h2><span className="note">{name}</span></div>
         {detail(opened)}
       </section>
     </div>
@@ -130,30 +130,32 @@ export function CashFlow() {
 
   return (
     <div className="cf-page">
-      <section className="card card--p" aria-label={t('modules.cashflow.route')}>
+      <div className="cf-filters">
+        {people.length > 0 && <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} items={[null, ...people]} active={person}
+          onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}
           onKind={kind => setState({ kind, category: null })} onMonth={pick} />
-        {view.flows && <FlowKpis flows={view.flows} usual={view.usual} first={view.months[0]} fmt={fmt} />}
-        {view.months.length < view.calendarMonths && <p className="note">{t('cashflowPage.kpi.partialMonths', { count: view.months.length, total: view.calendarMonths })}</p>}
-        {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}
-        {/* one month makes no line: the first of the history, or the only one */}
-        {view.chart.length > 1 && <BandChart months={view.chart} period={view.months} selected={view.end} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} compact={compact} />}
-      </section>
-
-      <IncomeFlowCard rows={snapshot.cashflow.rows} extras={snapshot.flowExtras} months={view.months} members={snapshot.members}
-        periodName={name} fmt={fmt} splitTo={canEdit ? m => `/cashflow/categories?month=${m}` : null} />
-
-      <div className="cf-grid">
-        <ExpensesCard expenses={view.expenses} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(snapshot.spending.months))}
-          splitTo={splitTo} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
-        {view.flows && <IncomeCard income={view.income} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(snapshot.income.months))}
-          people={view.members} members={snapshot.members} splitTo={splitTo} fmt={fmt} />}
       </div>
 
-      <DisclosureGroup>
-        {(() => { const cv = capitalChangeView(snapshot.capitalChange, state.kind, view.end); return cv && capital(cv) })()}
-        <Disclosure title={t('financialQuestions.forecast.question')} anchor="forecast"><ForecastPanel snapshot={snapshot} /></Disclosure>
-      </DisclosureGroup>
+      <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.usual} income={view.income}
+        months={view.months} calendarMonths={view.calendarMonths} since={sinceText(t, categoriesSince(own.income.months))} left={unsplitTotals(own, view.end)}
+        splitTo={splitTo} periodName={name} fmt={fmt} />
+
+      <div className="cf-grid">
+        <ExpensesCard expenses={view.expenses} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
+          splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
+        <div className="cf-grid__col">
+          {/* one month makes no line: the first of the history, or the only one */}
+          {view.chart.length > 1 && <MonthLines months={view.chart} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} />}
+          {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}
+          {person === null && view.members.length > 1 && <PeopleCard people={view.members} members={snapshot.members} fmt={fmt} />}
+          {/* net worth is the family's: one person's page has neither its change nor the forecast */}
+          {person === null && <DisclosureGroup>
+            {(() => { const cv = capitalChangeView(snapshot.capitalChange, state.kind, view.end); return cv && capital(cv) })()}
+            <Disclosure title={t('financialQuestions.forecast.question')} anchor="forecast"><ForecastPanel snapshot={snapshot} /></Disclosure>
+          </DisclosureGroup>}
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { accountKey } from '../../domain/accounts'
 import type { FinanceSnapshot } from '../../domain/types'
@@ -21,7 +22,7 @@ export function NextPayments({ snapshot, owner }: { snapshot: FinanceSnapshot; o
   if (!loans.length) return null
   const paths = assetRecordPaths()
   return <Card className="card--p">
-    <h2 className="overview__title">{t('pages.overview.payments.title')}</h2>
+    <h2 className="panel-title">{t('pages.overview.payments.title')}</h2>
     <ul className="row-list">{loans.map(l => {
       const href = holdingHref(paths, { kind: 'loan', name: l.name, member: l.member })
       const type = snapshot.capital?.loans.find(c => c.name === l.name && c.member === l.member)?.type ?? ''
@@ -30,7 +31,7 @@ export function NextPayments({ snapshot, owner }: { snapshot: FinanceSnapshot; o
         <Avatar icon={rowIcon(type)} color="primary" size="md" />
         <div className="row-list__text">
           <strong>{href ? <Link to={href} className="link-quiet">{l.name}</Link> : l.name}</strong>
-          <span className="note"><MetaList items={[owner === null && l.member, monthPhrase(t, 'untilMonth', l.ends)]} /></span>
+          <span className="note"><MetaList items={[owner === null && ownerName(l.member), monthPhrase(t, 'untilMonth', l.ends)]} /></span>
         </div>
         {l.next && <span className="row-list__value">{money(l.next.payment, l.currency)}</span>}
       </li>

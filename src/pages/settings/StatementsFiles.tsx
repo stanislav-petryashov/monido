@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from '../../components/ui/Link'
@@ -121,7 +122,7 @@ function FileBlock({ loaded: { file, account, read, span, joined, currency }, me
               <Field label={t('data.statements.account')}>
                 <Select value={file.account} onChange={e => onChange({ account: Number(e.target.value) })}>
                   <option value={-1}>{t('data.statements.newAccount')}</option>
-                  {recorded.map((a, i) => <option key={accountKey(a.name, a.member)} value={i}>{shared(a.name) ? `${a.name} (${a.member || t('data.history.noMember')})` : a.name}</option>)}
+                  {recorded.map((a, i) => <option key={accountKey(a.name, a.member)} value={i}>{shared(a.name) ? `${a.name} (${ownerName(a.member) || t('data.history.noMember')})` : a.name}</option>)}
                 </Select>
               </Field>
             )}
@@ -132,7 +133,7 @@ function FileBlock({ loaded: { file, account, read, span, joined, currency }, me
                   <Field label={t('data.field.owner')}>
                     <Select value={file.member} onChange={e => onChange({ member: e.target.value })}>
                       {!file.member && <option value="">{t('data.accounts.memberRequired')}</option>}
-                      {members.map(m => <option key={m} value={m}>{m}</option>)}
+                      {members.map(m => <option key={m} value={m}>{ownerName(m)}</option>)}
                     </Select>
                   </Field>
                 )}

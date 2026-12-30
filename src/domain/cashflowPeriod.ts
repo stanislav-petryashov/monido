@@ -4,7 +4,7 @@
 import type { SpendingRecords } from './api'
 import { flowsByMember, monthTotals, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'
-import { round2 } from './fx'
+import { round2, roundTo } from './fx'
 import type { CategorisedMonth } from './spending'
 import type { AssetPeriod, CashflowRowBase, CategoryFlow, CategoryKind, FinanceSnapshot, MonthFlow, MonthTotals } from './types'
 
@@ -30,6 +30,8 @@ export function periodMonths(months: string[], end: string, kind: AssetPeriod): 
 export interface PeriodFlows {
   months: number
   income: number; active: number; passive: number; expense: number; net: number
+  /** The loan payments inside `expense` */
+  loans: number
   /** Savings rate of the period, %; null without income */
   rate: number | null
   /** The average month: what a longer period is compared with "usual" by */
@@ -43,10 +45,11 @@ export function periodFlows(rows: CashflowRowBase[], months: string[]): PeriodFl
   // no rateless row: every month's totals are known
   const t = trend(inPeriod) as MonthTotals[]
   const sum = (k: 'income' | 'active' | 'passive' | 'expense') => round2(t.reduce((n, m) => n + m[k], 0))
-  const income = sum('income'), expense = sum('expense'), n = t.length
+  // a person may have nothing of their own in one of the family's months: it is a month of zeros
+  const income = sum('income'), expense = sum('expense'), n = months.length
   const net = round2(income - expense)
   return {
-    months: n, income, active: sum('active'), passive: sum('passive'), expense, net, rate: savingsRate(income, expense),
+    months: n, income, active: sum('active'), passive: sum('passive'), expense, net, loans: round2(inPeriod.reduce((k, x) => k + (x.loan ? x.expenseBase! : 0), 0)), rate: savingsRate(income, expense),
     perMonth: { income: round2(income / n), expense: round2(expense / n), net: round2(net / n) },
   }
 }
@@ -63,7 +66,8 @@ export function usualMonth(rows: CashflowRowBase[], first: string): UsualMonth |
   if (!before.length) return null
   const med = (pick: (m: (typeof before)[number]) => number) => round2(median(before.map(pick))!)
   const rates = before.map(m => savingsRate(m.income, m.expense)).filter((r): r is number => r !== null)
-  return { months: before.map(m => m.month), income: med(m => m.income), expense: med(m => m.expense), net: med(m => m.net), rate: median(rates) }
+  const rate = median(rates)
+  return { months: before.map(m => m.month), income: med(m => m.income), expense: med(m => m.expense), net: med(m => m.net), rate: rate === null ? null : roundTo(rate, 1) }
 }
 
 export interface CategoryRow {
@@ -135,31 +139,28 @@ export function categoryUsual(data: CategorisedMonth[], months: string[]): Categ
   return { rows, unallocated: known(m => m.unallocatedBase), total: known(m => m.totalBase), months: have.map(m => m.month), usualMonths: prior.length }
 }
 
-const KINDS: readonly CategoryKind[] = ['mandatory', 'loan_payment', 'optional']
+/** The order of the money-flow diagram too */
+const KINDS: readonly CategoryKind[] = ['loan_payment', 'mandatory', 'optional']
 
 /** A kind of expense with its categories, or what no category holds */
 export interface ExpenseGroup {
   kind: CategoryKind | 'unallocated'
   /** null — a line of it has no rate */
   amount: number | null
-  /** Percent of the expenses; null while any amount of the card is unknown */
-  share: number | null
-  /** Largest first; `bar` — percent of the largest category of all kinds, 0 while an amount is unknown */
+  /** Largest first; `bar` — percent of the largest category of all kinds, one rule for the whole list; 0 while an amount is unknown */
   rows: (CategoryRow & { bar: number })[]
 }
 
 /** The period's expenses by kind, then the unallocated remainder when half a unit or more of it is left (or it is unknown) */
-export function expenseGroups({ rows, unallocated, total }: CategoryPeriod): ExpenseGroup[] {
-  const known = unallocated !== null && rows.every(r => r.value !== null) && total !== null && total > 0
-  const largest = Math.max(0, ...rows.map(r => r.value ?? 0))
-  const share = (v: number | null) => (known && v !== null ? (v / total) * 100 : null)
+export function expenseGroups({ rows, unallocated }: CategoryPeriod): ExpenseGroup[] {
+  const largest = rows.some(r => r.value === null) ? 0 : Math.max(0, ...rows.map(r => r.value!))
   const groups = KINDS.flatMap((kind): ExpenseGroup[] => {
     const own = rows.filter(r => r.kind === kind)
     if (!own.length) return []
     const amount = own.some(r => r.value === null) ? null : round2(own.reduce((n, r) => n + r.value!, 0))
-    return [{ kind, amount, share: share(amount), rows: own.map(r => ({ ...r, bar: known && largest > 0 ? Math.max(0, r.value! / largest) * 100 : 0 })) }]
+    return [{ kind, amount, rows: own.map(r => ({ ...r, bar: largest > 0 ? Math.max(0, r.value! / largest) * 100 : 0 })) }]
   })
-  return unallocated !== null && Math.round(unallocated) <= 0 ? groups : [...groups, { kind: 'unallocated', amount: unallocated, share: share(unallocated), rows: [] }]
+  return unallocated !== null && Math.round(unallocated) <= 0 ? groups : [...groups, { kind: 'unallocated', amount: unallocated, rows: [] }]
 }
 
 /** One category month by month since categories began (0 in a month with data but no line) and its largest month */
@@ -175,19 +176,23 @@ export function categorySeries(source: CategorisedMonth[], id: number): { months
 
 /**
  * Where a category's money of `month` came from: the accounts whose lines hold it (in the account's currency) and the
- * other sources (a card, cash) with their lines (in the line's currency), largest first
+ * other sources (a card, cash) with their lines (in the line's currency), largest first; of one person — their accounts only
  */
-export function categorySources(records: Pick<SpendingRecords, 'accounts' | 'sources'>, id: number, month: string) {
-  const accounts = records.accounts.filter(a => a.month === month).flatMap(a => a.items.filter(i => i.categoryId === id)
+export function categorySources(records: Pick<SpendingRecords, 'accounts' | 'sources'>, id: number, month: string, member: string | null = null) {
+  const accounts = records.accounts.filter(a => a.month === month && (member === null || a.member === member)).flatMap(a => a.items.filter(i => i.categoryId === id)
     .map(i => ({ bank: a.bank, member: a.member, currency: a.currency, amount: i.amount, other: false })))
-  const sources = records.sources.filter(s => s.month === month).flatMap(s => s.items.filter(i => i.categoryId === id)
+  const sources = (member === null ? records.sources : []).filter(s => s.month === month).flatMap(s => s.items.filter(i => i.categoryId === id)
     .map(i => ({ bank: s.source, member: '', currency: i.currency, amount: i.amount, other: true })))
   return [...accounts, ...sources].sort((a, b) => b.amount - a.amount)
 }
 
-/** Who brought and who spent over the period; a loan payment counts to the loan's owner; null — a row of theirs has no rate */
+/** Who brought, spent and saved over the period; a loan payment counts to the loan's owner; null — a row of theirs has no rate */
 export const periodMembers = (rows: CashflowRowBase[], months: string[]) =>
-  flowsByMember(rows.filter(r => months.includes(r.month)))
+  flowsByMember(rows.filter(r => months.includes(r.month))).map(({ member, income, expense }) => ({
+    member, income, expense,
+    net: income === null || expense === null ? null : round2(income - expense),
+    rate: income === null || expense === null ? null : savingsRate(income, expense),
+  }))
 
 /** The page's finding: a translation key and its params (amounts as numbers, formatted by the page) */
 export interface Finding { key: string; params: Record<string, string | number> }
@@ -196,14 +201,15 @@ const F = 'cashflowPage.finding'
 
 /**
  * The finding under the title: the expenses against the usual month — per month for a longer period, with the category
- * that grew most when they grew. Null — no usual month to compare with. What was saved is the page's own figures.
+ * behind most of it when they grew: the one that grew most, or `rare`, one with no usual month (a repair). Null — no usual month to compare with. What was saved is the page's own figures.
  */
-export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null): Finding | null {
+export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null, rare: CategoryRow | null = null): Finding | null {
   if (!usual) return null
   const diff = round2(flows.perMonth.expense - usual.expense)
   const each = flows.months > 1 ? 'PerMonth' : ''
   if (Math.round(diff) === 0) return { key: `${F}.expenseUsual`, params: {} }
   if (diff < 0) return { key: `${F}.expenseBelow${each}`, params: { amount: -diff } }
+  if (rare && rare.perMonth! > Math.max(0, grew?.delta ?? 0)) return { key: `${F}.expenseAbove${each}Rare`, params: { amount: diff, category: rare.name, spent: rare.perMonth! } }
   if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, category: grew.name, delta: grew.delta } }
   return { key: `${F}.expenseAbove${each}`, params: { amount: diff } }
 }
@@ -232,12 +238,30 @@ export interface CashflowPeriodView {
   finding: Finding | null
 }
 
-/** Everything the page shows for a period ending at `month` (the last closed one when it is not a month with flows); null — no flows */
-export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month: string | null): CashflowPeriodView | null {
+/** Who has income or expenses of their own, in the family's order; none when one person has all of it */
+export function flowPeople(s: Pick<FinanceSnapshot, 'members' | 'cashflow'>): string[] {
+  const found = new Set(s.cashflow.rows.map(r => r.member).filter(Boolean))
+  return found.size > 1 ? [...s.members.filter(m => found.delete(m)), ...found] : []
+}
+
+/** The snapshot whose flows and categories are one person's: the page's figures for them are computed as the family's are */
+export function flowsOf(s: FinanceSnapshot, member: string): FinanceSnapshot {
+  const rows = s.cashflow.rows.filter(r => r.member === member), own = s.memberCategories.find(m => m.member === member)
+  return {
+    ...s,
+    cashflow: { ...s.cashflow, rows, closedMonth: s.asOf.closedMonth === null ? null : monthTotals(rows, s.asOf.closedMonth) },
+    spending: { ...s.spending, months: own?.spending ?? [] }, income: { months: own?.income ?? [] },
+  }
+}
+
+/**
+ * Everything the page shows for a period ending at `month` (the last closed one when it is not a month with flows); null — no
+ * flows. `all` — the family's months, when `s` is one person's (`flowsOf`): the periods stay the same for everyone.
+ */
+export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month: string | null, all = flowMonths(s.cashflow.rows)): CashflowPeriodView | null {
   // the closed months' boundary, not the closed month's totals: a rateless row blanks its periods, not the page
   const last = s.asOf.closedMonth
   const rows = s.cashflow.rows
-  const all = flowMonths(rows)
   const firstFlow = all[0]
   if (!last || firstFlow === undefined) return null
   const end = month && all.includes(month) ? month : last
@@ -251,33 +275,15 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
   const usual = months[0] === undefined ? null : usualMonth(rows, months[0])
   const expenses = categoryUsual(s.spending.months, months)
   const grew = expenses.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
+  const rare = expenses.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
   const window = all.filter(m => m <= end).slice(-Math.min(WINDOW[kind], all.length))
+  const flowOf = new Map(trend(rows).map(m => [m.month, m]))
   return {
     last, end, months, all, calendarMonths, flows, usual, expenses, income: categoryUsual(s.income.months, months),
     members: periodMembers(rows, months),
-    chart: trend(rows.filter(r => window.includes(r.month))),
-    finding: flows ? cashflowFinding(flows, usual, grew) : null,
+    chart: window.map(m => flowOf.get(m) ?? { month: m, income: 0, active: 0, passive: 0, expense: 0, net: 0 }),
+    finding: flows ? cashflowFinding(flows, usual, grew, rare) : null,
   }
-}
-
-/**
- * What a closed month (the last one by default) leaves without a category, expenses and income; an amount is null when it
- * is unknown (a line without a rate). Null — all of it is split (or no month)
- */
-export function unsplitTotals(s: FinanceSnapshot, month = s.asOf.closedMonth): { month: string; expense: number | null; income: number | null } | null {
-  if (!month || !s.trackFlows) return null
-  const flow = month === s.asOf.closedMonth ? s.cashflow.closedMonth : monthTotals(s.cashflow.rows, month)
-  // a month with no line at all is not in the categorised months: all of it is without a category, but the loan payments
-  const loans = s.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
-  const left = (source: CategorisedMonth[], total: number | null) => {
-    const m = source.find(x => x.month === month)
-    const v = m ? m.unallocatedBase : total
-    return v === null ? null : Math.max(0, round2(v))
-  }
-  const expense = left(s.spending.months, flow ? flow.expense - loans : null), income = left(s.income.months, flow?.income ?? null)
-  // the page shows whole amounts: less than half a unit is nothing left to split
-  const open = (v: number | null) => v === null || Math.round(v) > 0
-  return open(expense) || open(income) ? { month, expense, income } : null
 }
 
 /** The first month with category lines of a direction; null — none */

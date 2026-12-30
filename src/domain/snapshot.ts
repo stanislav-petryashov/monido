@@ -11,7 +11,7 @@ import { openMonths, type AccountClosure } from './monthClose'
 import { convert, convertRounded, round2 } from './fx'
 import { categorisedMonths, mandatorySpending } from './spending'
 import {
-  allocateGoals, expectedReturn, fireReturnRange, unknownSavingsPlan, computeCagr, computeCoastFire, fireValues, isFireGoal,
+  allocateGoals, expectedReturn, unknownSavingsPlan, computeCagr, computeCoastFire, fireValues, isFireGoal,
   monthsUntil, realReturn, requiredCagr,
 } from './goals'
 import { computeHealth } from './health'
@@ -178,9 +178,7 @@ function unknownRateWarnings(history: CapitalSnapshot[], cfRows: CashflowRowBase
 /**
  * The FIRE goal's summary at today's rates; null without such a goal or without a rate for its currency (the goal already has an
  * fx_unknown_currency warning). Its forecast is the plan's own month (allocateGoals grows it at `annualReturn`, the family's
- * expected return); the strategies
- * re-run that plan, its needs still counted at the expected return, at the low and high returns of fireReturnRange (the band around the base; a different saving is the Goals
- * page's own "what if"). `monthlySavings` null — unknown: no forecast.
+ * expected return); another saving is the Goals page's own trial. `monthlySavings` null — unknown: no forecast.
  * @public (exported for the page tests' fixtures)
  */
 export function fireSummary(
@@ -196,14 +194,8 @@ export function fireSummary(
   // includes housing, which earns no return and will not be sold for the goal.
   const months = monthsUntil(fireGoal.target_date, today)
   const reached = currentBase >= targetBase
-  const run = (saving: number, rate: number) => {
-    const a = allocateGoals(goals, saving, today, todayRates, base, undefined, rate, annualReturn).allocations.find(x => x.goal.id === fireGoal.id)!
-    return { month: a.projectedDate, values: fireValues(currentBase, a.shares, rate, a.shares.length).map(round2), shares: a.shares }
-  }
-  const pace = monthlySavings === null ? null : run(monthlySavings, annualReturn)
-  const range = fireReturnRange(annualReturn)
-  const low = monthlySavings === null ? null : run(monthlySavings, range.low)
-  const high = monthlySavings === null ? null : run(monthlySavings, range.high)
+  const plan = monthlySavings === null ? null
+    : allocateGoals(goals, monthlySavings, today, todayRates, base, undefined, annualReturn).allocations.find(a => a.goal.id === fireGoal.id)!
   return {
     goalId: fireGoal.id,
     targetBase: round2(targetBase),
@@ -211,11 +203,9 @@ export function fireSummary(
     progressPct: targetBase > 0 ? round2((currentBase / targetBase) * 100) : 0,
     reached,
     // a reached goal is not in the plan's months: it is reached now, whatever is saved
-    forecastMonth: reached ? monthOf(isoDate(today)) : pace?.month ?? null,
+    forecastMonth: reached ? monthOf(isoDate(today)) : plan?.projectedDate ?? null,
     // fireValues returns months + 1 values and monthsUntil is never negative: index months is the last one
-    atDeadlineBase: pace ? round2(fireValues(currentBase, pace.shares, annualReturn, months)[months]!) : null,
-    strategies: { low: low?.month ?? null, high: high?.month ?? null },
-    series: pace && low && high ? { pace: pace.values, low: low.values, high: high.values } : null,
+    atDeadlineBase: plan ? round2(fireValues(currentBase, plan.shares, annualReturn, months)[months]!) : null,
     coastFire: computeCoastFire(currentBase, targetBase, annualReturn, months),
     actualCagr: computeCagr(history.map(toHistoryPoint), partial),
     requiredCagr: requiredCagr(currentBase, targetBase, months),
@@ -348,14 +338,18 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
 
   // the family's, and with several people each one's own: a free-source line (a card, cash) names nobody, so it is in the family's only
   const people = [...new Set(cfRows.map(r => r.member).filter(Boolean))]
-  const flowExtras = [null, ...(people.length > 1 ? people : [])].flatMap(member => {
+  const memberCategories = (people.length > 1 ? people : []).map(member => {
+    const lines = { categorySpending: [], flowLines: rows.flowLines.filter(l => l.member === member) }
+    const months = (direction: 'income' | 'expense') => categorisedMonths(lines, rows.spendingCategories, cfRows.filter(r => r.member === member), direction, rateAt, base)
+    return { member, spending: months('expense'), income: months('income') }
+  })
+  const flowExtras = [null, ...memberCategories.map(m => m.member)].flatMap(member => {
     const own = <T extends { member: string | null }>(list: T[]) => (member === null ? list : list.filter(x => x.member === member))
     const cashflow = own(cfRows), transfers = own(rows.accountTransfers)
     const has = new Set([...cashflow.map(r => r.month), ...(member === null ? [] : transfers.map(t => monthOf(t.date)))])
     return monthFlowExtras({
       member, months: [...closedSet].sort().filter(month => has.has(month)), cashflow, transfers, schedules, loans: own(rows.loans), rateAt, base,
-      spending: member === null ? spendingByMonth
-        : categorisedMonths({ categorySpending: [], flowLines: own(rows.flowLines) }, rows.spendingCategories, cashflow, 'expense', rateAt, base),
+      spending: memberCategories.find(m => m.member === member)?.spending ?? spendingByMonth,
     })
   })
 
@@ -457,7 +451,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     balanceHistory: history.map(c => ({
       month: monthOf(c.date),
       accounts: c.accounts.map(({ name, member, valueBase }) => ({ name, member, valueBase })),
-      realEstate: c.realEstate.map(({ member, valueBase }) => ({ member, valueBase })),
+      realEstate: c.realEstate.map(({ name, member, valueBase }) => ({ name, member, valueBase })),
       loans: c.loans.map(({ name, member, balanceBase }) => ({ name, member, balanceBase })),
     })),
     moneyAtHand: latestAtHand?.amount ?? null,
@@ -470,13 +464,14 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     capitalBack: latest ? { quarter: back(3), year: yearAgo, all: history[0] !== latest ? history[0] : null } : {},
     capitalChange,
     flowExtras,
+    memberCategories,
     fundHistory,
     milestones: found.milestones,
     markCrossings: found.crossings,
     growthBeyondSavings,
     cashflow: {
       closedMonth: closedTotals, rows: cfRows, avg3m, avg12m,
-      savingsRatePct: rounded(closedTotals && savingsRate(closedTotals.income, closedTotals.expense)),
+      savingsRatePct: closedTotals && savingsRate(closedTotals.income, closedTotals.expense),
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },

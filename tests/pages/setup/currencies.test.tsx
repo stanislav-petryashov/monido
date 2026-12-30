@@ -68,7 +68,7 @@ it.each(['/api/settings', '/api/admin/currencies'])('blocks completion when %s c
   let fail = true
   stubSetupApi({ answer: { [`GET ${url}`]: (_init, next) => fail ? jsonResponse({ error: { code: 'load_failed' } }, 500) : next() } })
   renderWizard({ step: 'currencies' })
-  await screen.findByText('Failed to load')
+  await screen.findByText('Could not load the data. Check the connection and try again.')
   expect(finish()).toBeDisabled()
   expect(screen.queryAllByRole('button', { name: /Remove:/ })).toEqual([])
   fail = false

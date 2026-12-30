@@ -1,9 +1,10 @@
 import { ASSET_PERIODS } from './types'
 // What the assets changed by over a period, holding by holding: the Assets page's numbers.
 import { accountKey } from './accounts'
-import { monthOf } from './dates'
+import { SHARED_MEMBER } from './names'
+import { monthOf, monthsBetween, shiftMonth } from './dates'
 import { round2 } from './fx'
-import type { AssetPeriod, CapitalSnapshot, FinanceSnapshot, MsgParams } from './types'
+import type { AssetPeriod, CapitalSnapshot, FinanceSnapshot } from './types'
 
 
 export interface HoldingChange {
@@ -21,7 +22,7 @@ export interface HoldingChange {
   /** No rate at the start only: it counts like an opened holding (start 0, the change its whole end value), not in the finding */
   startNoRate: boolean
 }
-export type GroupBy = 'type' | 'member' | 'currency'
+export type GroupBy = 'type' | 'member'
 export interface AssetChanges {
   period: AssetPeriod; startMonth: string
   /** The start capital's date, 'YYYY-MM-DD' */
@@ -32,8 +33,6 @@ export interface AssetChanges {
   holdings: HoldingChange[]
   /** `count` — holdings held at the end; largest value first */
   groups: Record<GroupBy, { key: string; valueBase: number; change: number; count: number; valueKnown: boolean; changeKnown: boolean }[]>
-  /** One sentence on the largest gain and loss of the holdings held at both ends with a rate (a transfer is no gain): a `pages.assets.*` key, `…Fx` when the loss is the rate alone */
-  finding: { key: string; params: MsgParams } | null
 }
 
 interface Holding { kind: HoldingChange['kind']; name: string; member: string; type: HoldingChange['type']; currency: string; value: number; valueBase: number | null }
@@ -66,13 +65,13 @@ export function currentHoldings(c: CapitalSnapshot, snapshot: FinanceSnapshot): 
   return rows.sort((a, b) => b.valueBase - a.valueBase)
 }
 
-/** The holdings by type, member and currency: `count` — held at the end; largest value first */
+/** The holdings by type and member: `count` — held at the end; largest value first */
 export function holdingGroups(holdings: HoldingChange[], scopeKnown: boolean, changeScopeKnown: boolean): AssetChanges['groups'] {
   const group = (by: GroupBy) => [...new Set(holdings.map(h => h[by]))].map(key => {
     const of = holdings.filter(h => h[by] === key)
     return { key, valueBase: sum(of.map(h => h.valueBase)), change: sum(of.map(h => h.change)), count: of.filter(h => !h.closed).length, valueKnown: scopeKnown && of.every(h => h.valueKnown), changeKnown: changeScopeKnown && of.every(h => h.changeKnown) }
   }).sort((a, b) => b.valueBase - a.valueBase)
-  return { type: group('type'), member: group('member'), currency: group('currency') }
+  return { type: group('type'), member: group('member') }
 }
 
 /** The periods whose start capital exists */
@@ -133,23 +132,7 @@ export function assetChanges(snapshot: FinanceSnapshot, period: AssetPeriod): As
     startTotal, endTotal: sum(holdings.map(h => h.valueBase)), change, changePct: pct(change, startTotal),
     holdings,
     groups: holdingGroups(holdings, !!coverage(endMonth), coverage(endMonth)?.assetsKnown === true && coverage(startMonth)?.assetsKnown === true),
-    finding: complete ? findingOf(holdings) : null,
   }
-}
-
-function findingOf(holdings: HoldingChange[]): AssetChanges['finding'] {
-  // holdings come sorted by change, so the first and the last kept are the largest gain and loss
-  const held = holdings.filter(h => !h.opened && !h.closed && !h.noRate && !h.startNoRate)
-  const first = held.at(0), last = held.at(-1)
-  const gainer = first && first.change > 0 ? first : null
-  const loser = last && last.change < 0 ? last : null
-  const gain = gainer && { gainer: gainer.name, gainerMember: gainer.member, gain: gainer.change }
-  const loss = loser && { loser: loser.name, loserMember: loser.member, loss: -loser.change }
-  const fx = !!loser?.currencyOnly
-  if (gain && loss) return { key: fx ? 'pages.assets.findingFx' : 'pages.assets.finding', params: { ...gain, ...loss } }
-  if (gain) return { key: 'pages.assets.findingGainOnly', params: gain }
-  if (loss) return { key: fx ? 'pages.assets.findingLossOnlyFx' : 'pages.assets.findingLossOnly', params: loss }
-  return { key: 'pages.assets.findingFlat', params: {} }
 }
 
 /** Months whose source completeness cannot support history presentation. */
@@ -158,4 +141,49 @@ export function assetHistoryView(snapshot: FinanceSnapshot): { unavailableAssets
     unavailableAssets: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage.find(c => c.month === m)?.assetsKnown !== true),
     unavailableCapital: snapshot.history.map(h => monthOf(h.date)).filter(m => snapshot.capitalCoverage.find(c => c.month === m)?.capitalKnown !== true),
   }
+}
+
+/** What the Assets page shows on its chart: everything, one owner's or one holding */
+export type AssetPick = { owner: string } | Pick<HoldingChange, 'kind' | 'name' | 'member'> | null
+
+/** The holdings owner by owner: what is held jointly first, then the members in their order, then other names and no owner */
+export function ownerHoldings(holdings: HoldingChange[], members: string[]): { owner: string; holdings: HoldingChange[] }[] {
+  const place = (m: string) => (m === SHARED_MEMBER ? -1 : m === '' ? Infinity : members.includes(m) ? members.indexOf(m) : members.length)
+  return [...new Set(holdings.map(h => h.member))].sort((a, b) => place(a) - place(b) || a.localeCompare(b)).map(owner => ({
+    owner,
+    // a closed holding goes last: it has no value any more, only its change
+    holdings: holdings.filter(h => h.member === owner).sort((a, b) => Number(a.closed) - Number(b.closed) || b.valueBase - a.valueBase),
+  }))
+}
+
+/**
+ * The month-end values of what is picked, a slot for every calendar month of the closed history; null — not known that
+ * month (a missing balance or rate, no closed month) or, for one holding, not held yet or any more.
+ */
+export function assetSeries(snapshot: FinanceSnapshot, pick: AssetPick): { month: string; value: number | null }[] {
+  const records = new Map(snapshot.balanceHistory.map(r => [r.month, r]))
+  const coverage = new Map(snapshot.capitalCoverage.map(c => [c.month, c]))
+  const family = new Map(snapshot.history.map(p => [monthOf(p.date), p.assets]))
+  // an owner whose last holding is closed has 0, one who holds nothing yet has no line
+  const firstHeld = new Map<string, string>()
+  for (const r of snapshot.balanceHistory) for (const h of [...r.accounts, ...r.realEstate]) if (r.month < (firstHeld.get(h.member) ?? '9999')) firstHeld.set(h.member, r.month)
+  const valueAt = (month: string): number | null => {
+    const known = coverage.get(month)
+    if (!known) return null
+    if (pick === null) return known.assetsKnown ? family.get(month) ?? null : null
+    const record = records.get(month)
+    if (!record) return null
+    if ('owner' in pick) {
+      if (known.missingAccounts.some(a => a.member === pick.owner)) return null
+      const values = [...record.accounts, ...record.realEstate].filter(r => r.member === pick.owner).map(r => r.valueBase)
+      if (!values.length) return month > (firstHeld.get(pick.owner) ?? month) ? 0 : null
+      return values.every(v => v !== null) ? sum(values) : null
+    }
+    const list = pick.kind === 'account' ? record.accounts : record.realEstate
+    return list.find(r => r.name === pick.name && r.member === pick.member)?.valueBase ?? null
+  }
+  const first = snapshot.history[0], last = snapshot.history.at(-1)
+  if (!first || !last) return []
+  return Array.from({ length: monthsBetween(monthOf(first.date), monthOf(last.date)) + 1 }, (_, i) => shiftMonth(monthOf(first.date), i))
+    .map(month => ({ month, value: valueAt(month) }))
 }

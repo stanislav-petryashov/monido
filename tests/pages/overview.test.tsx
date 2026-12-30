@@ -3,6 +3,7 @@ import { fireEvent, screen, within } from '@testing-library/react'
 import { resetAuth, setAuth } from '../../src/lib/authState'
 import { Overview } from '../../src/pages/Overview'
 import { CORE_ROUTES } from '../../src/routes'
+import { extraForAll } from '../../src/domain/goals'
 import type { FinanceSnapshot, GoalItem } from '../../src/domain/types'
 import { emptySnapshot, makeSnapshot } from '../helpers/snapshot'
 import { HIST, LONG_HIST, withHistory } from '../helpers/history'
@@ -248,18 +249,23 @@ describe('Goals card', () => {
   it('says how much a month the late goals lack, as the Goals page does, and nothing while every goal is on time', () => {
     const base = demo()
     const goal = goalItem('roof', 'New roof', 10000, 2500, '2033-05-31')
-    const plan = (status: 'at_risk' | 'on_track') => withGoals({ goals: { ...base.goals, items: [goal], plan: { ...base.goals.plan, surplusBase: -900, allocations: [{ ...base.goals.plan.allocations[0]!, status, requiredMonthlyBase: 500, allocBase: 150 }] } } })
-    const { unmount } = renderPage(<Overview />, plan('at_risk'))
-    expect(screen.getByText('To make it in time you need $350 more a month.')).toBeInTheDocument()
+    const saving = (monthlySavingsBase: number | null) => withGoals({ goals: { ...base.goals, items: [goal], plan: { ...base.goals.plan, monthlySavingsBase } } })
+    const extra = extraForAll(saving(10), 10)!
+    expect(extra).toBeGreaterThan(0)
+    const { unmount } = renderPage(<Overview />, saving(10))
+    expect(screen.getByText(`To make it in time you need $${extra} more a month.`)).toBeInTheDocument()
     unmount()
-    renderPage(<Overview />, plan('on_track'))
+    const enough = renderPage(<Overview />, saving(5000))
+    expect(screen.queryByText(/more a month/)).toBeNull()
+    enough.unmount()
+    renderPage(<Overview />, saving(null))
     expect(screen.queryByText(/more a month/)).toBeNull()
   })
 
   it('shows at most three goals and no chip while the savings cover the goals', () => {
     const base = demo()
     const items = ['a', 'b', 'c', 'd'].map(id => goalItem(id, `Goal ${id}`, 1000, 500, '2033-05-31'))
-    renderPage(<Overview />, withGoals({ goals: { ...base.goals, items, plan: { ...base.goals.plan, surplusBase: 10 } } }, items))
+    renderPage(<Overview />, withGoals({ goals: { ...base.goals, items, plan: { ...base.goals.plan, monthlySavingsBase: 5000 } } }, items))
     expect(screen.getAllByRole('img', { name: /^Goal [a-d]: 50%$/ })).toHaveLength(3)
     expect(screen.queryByText(/more a month/)).toBeNull()
   })

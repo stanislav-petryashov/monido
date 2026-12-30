@@ -12,7 +12,7 @@ export function CashflowSubtitle() {
   return <Suspense fallback={<Freshness />}><Finding /></Suspense>
 }
 
-/** The title row's primary (`RouteDef.primary`): "Split <amount> <month>" while the last closed month has unsplit amounts */
+/** On Close month after closing (`ClosedMonthTodo`): "Split <amount> <month>" while the last closed month has unsplit amounts */
 export function CashflowPrimary() {
   return <Suspense fallback={null}><Split /></Suspense>
 }

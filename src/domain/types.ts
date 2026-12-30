@@ -136,10 +136,6 @@ export interface FireSummary {
   forecastMonth: string | null
   /** What it holds by its deadline month on the plan; null — the savings are unknown */
   atDeadlineBase: number | null
-  /** The plan re-run at the low and high returns (fireReturnRange): the month each reaches it (null — never, or unknown) */
-  strategies: { low: string | null; high: string | null }
-  /** What it holds month by month (index 0 today) on the plan and at the low and high returns, to the month each reaches it or the horizon; null — the savings are unknown */
-  series: { pace: number[]; low: number[]; high: number[] } | null
   coastFire: CoastFire
   actualCagr: number | null
   requiredCagr: number | null
@@ -341,7 +337,7 @@ export interface FinanceSnapshot {
   balanceHistory: {
     month: string
     accounts: Pick<AccountValue, 'name' | 'member' | 'valueBase'>[]
-    realEstate: Pick<RealEstateValue, 'member' | 'valueBase'>[]
+    realEstate: Pick<RealEstateValue, 'name' | 'member' | 'valueBase'>[]
     loans: Pick<LoanBalance, 'name' | 'member' | 'balanceBase'>[]
   }[]
   /** Closed observations and canonical closures through the capital endpoint. */
@@ -358,8 +354,10 @@ export interface FinanceSnapshot {
   analysisMonths: { month: string; capital: boolean; cashflow: boolean }[]
   /** Every closed month's net-worth change by cause, oldest first (src/domain/capitalChange.ts) */
   capitalChange: (MonthChange | MonthChangeGap)[]
-  /** Every closed month with cash flow, for the family and, with several people, for each: what "Where the income went" needs beyond the flows (src/domain/flowExtras.ts) */
+  /** Every closed month with cash flow, for the family and, with several people, for each: what the money-flow diagram needs beyond the flows (src/domain/flowExtras.ts) */
   flowExtras: FlowExtra[]
+  /** The categorised months of each person's accounts, in a family where several have income or expenses; a free source (a card, cash) names nobody, so it is in the family's only */
+  memberCategories: { member: string; spending: CategorisedMonth[]; income: CategorisedMonth[] }[]
   /** The emergency fund in months of the 12-month average expense, each closed month (the health list's rule) */
   fundHistory: { month: string; months: number | null }[]
   /** The closed months' milestones and the marks markets carried, in the family currency (src/domain/milestones.ts) */

@@ -8,7 +8,7 @@ it('subtracts only the owner’s debt and leaves a month with an unconverted bal
     balanceHistory: [{
       month: '2026-02',
       accounts: [{ name: 'Cash', member: 'Ana', valueBase: 70 }, { name: 'Cash', member: 'Ben', valueBase: null }],
-      realEstate: [{ member: 'Ana', valueBase: 80 }],
+      realEstate: [{ name: 'Home', member: 'Ana', valueBase: 80 }],
       loans: [{ name: 'Loan', member: 'Ana', balanceBase: 40 }],
     }],
   })

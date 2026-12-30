@@ -1,5 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { Assets } from '../../src/pages/Assets'
+import { shiftMonth } from '../../src/domain/dates'
 import { accountKey } from '../../src/domain/accounts'
 import { DEMO_FAMILIES } from '../../src/demo/family'
 import type { FinanceSnapshot } from '../../src/domain/types'
@@ -12,6 +13,12 @@ vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 const BROKEN = /NaN|Infinity|undefined/
 /** An element coloured as an assessment: a status chip or avatar, or a signed change */
 const VERDICT = '[data-color="error"], [data-color="success"], [data-color="warning"]'
+
+/** A holding's row: a button that turns the chart to it */
+const rowOf = (name: string) => screen.getByText(name, { selector: 'li .record-row__name' }).closest('button')!
+const top = () => document.querySelector<HTMLElement>('.assets-top')!
+const panels = () => [...document.querySelectorAll<HTMLElement>('.owner-panel')]
+const [first, second] = DEMO_FAMILIES['en-US'].members
 
 beforeEach(() => { stubSnapshotFetch() })
 afterEach(() => { sessionStorage.removeItem('fc.viewCurrency') })
@@ -49,8 +56,8 @@ describe('Assets page', () => {
     expect(warnings).toHaveTextContent('2031-06-29 was used')
     expect(warnings).not.toHaveTextContent(/Unrelated flows|Unrelated goal|Colliding name|2031-07-02/)
     // a holding without a rate stays listed, its value unknown
-    expect(screen.getByRole('link', { name: 'Bank|Robin' }).closest('li')!.querySelector('.holdings__val')).toHaveTextContent(/^—$/)
-    expect(screen.getByRole('link', { name: 'Zero bank' }).closest('li')).toHaveTextContent('•••')
+    expect(rowOf('Bank|Robin').querySelector('.record-row__bal')).toHaveTextContent(/^—$/)
+    expect(rowOf('Zero bank')).toHaveTextContent('•••')
     expect(container.textContent).not.toMatch(/15,748|47,835/)
   })
 
@@ -68,7 +75,7 @@ describe('Assets page', () => {
       cashflow: { ...base.cashflow, rows: [{ month: '2031-05', bank: name, member, currency: 'XYZ', active: 10, passive: 0, expense: 1, activeBase: null, passiveBase: null, expenseBase: null }] },
       warnings: [{ code: 'fx_unknown_currency', ref, params: { currency: 'XYZ', name } }],
     }))
-    expect(screen.getByRole('link', { name }).closest('li')).toHaveTextContent('•••')
+    expect(rowOf(name)).toHaveTextContent('•••')
     expect(screen.queryByRole('status')).toBeNull()
     expect(container.textContent).not.toContain('$120')
   })
@@ -79,20 +86,100 @@ describe('Assets page', () => {
       { ...base.capital!.accounts[0], name: 'Zero bank', valueBase: 0 },
       { ...base.capital!.accounts[1], name: 'Unavailable bank', valueBase: null },
     ] } }))
-    expect(screen.getByRole('link', { name: 'Zero bank' }).closest('li')).toHaveTextContent('$0')
-    const unavailable = screen.getByRole('link', { name: 'Unavailable bank' }).closest('li')!
-    expect(unavailable.querySelector('.holdings__val')).toHaveTextContent(/^—$/)
+    expect(rowOf('Zero bank')).toHaveTextContent('$0')
+    const unavailable = rowOf('Unavailable bank')
+    expect(unavailable.querySelector('.record-row__bal')).toHaveTextContent(/^—$/)
     expect(unavailable).not.toHaveTextContent('$0')
   })
 
-  it('leads with the total assets of the month and how they changed, with no trend', () => {
-    const { container } = renderPage(<Assets />, withStarts())
-    expect(screen.getByText('Assets, June 2031')).toBeInTheDocument()
-    // the total is the holdings' sum, the one the map's shares are of
-    expect(container.querySelector('.assets-top .hl__value')).toHaveTextContent('$153,268')
-    expect(container.querySelector('.assets-top .hl__deltas')).toHaveTextContent('+$4,367over the month, +2.9%')
-    expect(screen.getByText('changes since May 31, 2031')).toBeInTheDocument()
-    expect(container.querySelector('.hl__chart, .trend')).toBeNull()
+  it('leads with the family total, its change and what it is made of', () => {
+    renderPage(<Assets />, withStarts())
+    expect(within(top()).getByRole('heading')).toHaveTextContent('Whole family')
+    expect(top().querySelector('.hl__value')).toHaveTextContent('$153,268')
+    expect(top()).toHaveTextContent('+$4,367 over the month, +2.9%')
+    expect([...top().querySelectorAll('dt')].map(e => e.textContent)).toEqual(['Real estate', 'Bank accounts'])
+    expect(within(top()).getByRole('img')).toHaveAccessibleName(/^Whole family: value by month, .* to Jun 2031$/)
+  })
+
+  it('turns every change to the picked period', () => {
+    renderPage(<Assets />, withStarts())
+    fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: 'All time' }))
+    expect(top()).toHaveTextContent('+$13,268 since Jun 2030, +9.5%')
+    expect(rowOf('City apartment')).toHaveTextContent('+$14,000')
+    expect(rowOf('Lumiora Bank')).toHaveTextContent('only')
+  })
+
+  it('shows a panel per owner: what is held jointly first, counted once and not split', () => {
+    const base = withStarts()
+    const joint = (c: NonNullable<FinanceSnapshot['capital']>) => ({ ...c, realEstate: c.realEstate.map(r => ({ ...r, member: 'Shared' })) })
+    renderPage(<Assets />, { ...base, members: [first, second], capital: joint(base.capital!) as typeof base.capital, previousCapital: joint(base.previousCapital as never) })
+    expect(panels()[0]).toHaveAccessibleName('Joint')
+    expect(panels()[0].querySelector('.lane__avatar--pair')).toHaveTextContent(`${first[0]}${second[0]}`)
+    expect(panels()[0]).toHaveTextContent('$134,000')
+    expect(top().querySelector('.hl__value')).toHaveTextContent('$153,268')
+  })
+
+  it('turns the figure and the chart to a pressed row, with a link to its record, and back', () => {
+    renderPage(<Assets />, withStarts())
+    fireEvent.click(rowOf('Lumiora Bank'))
+    expect(rowOf('Lumiora Bank')).toHaveAttribute('aria-current', 'true')
+    expect(within(top()).getByRole('heading')).toHaveTextContent('Lumiora Bank')
+    expect(within(top()).getByRole('link', { name: 'Open the account' })).toHaveAttribute('href', `/accounts#${encodeURIComponent(JSON.stringify(['Lumiora Bank', first]))}`)
+    fireEvent.click(rowOf('City apartment'))
+    expect(within(top()).getByRole('link', { name: 'Open the property' })).toHaveAttribute('href', '/real-estate#City%20apartment')
+    fireEvent.click(within(top()).getByRole('button', { name: 'Show the whole family' }))
+    expect(within(top()).getByRole('heading')).toHaveTextContent('Whole family')
+  })
+
+  it('turns to an owner pressed in the panel\'s head', () => {
+    renderPage(<Assets />, withStarts())
+    const panel = screen.getByRole('region', { name: first })
+    fireEvent.click(within(panel).getAllByRole('button')[0])
+    expect(within(top()).getByRole('heading')).toHaveTextContent(first)
+  })
+
+  it('one owner of everything needs no name and no second total', () => {
+    const base = withStarts()
+    const mine = <T extends { member: string }>(rows: T[]) => rows.map(r => ({ ...r, member: first }))
+    const own = <C extends { accounts: { member: string }[]; realEstate: { member: string }[] }>(c: C) => ({ ...c, accounts: mine(c.accounts), realEstate: mine(c.realEstate) })
+    renderPage(<Assets />, { ...base, capital: own(base.capital!), previousCapital: own(base.previousCapital!) })
+    expect(panels()).toHaveLength(1)
+    expect(panels()[0].querySelector('.owner-panel__head')).toBeNull()
+    expect(within(top()).getByRole('heading')).toHaveTextContent('Assets, June 2031')
+  })
+
+  it('covers all time when the year has no change', () => {
+    const base = withStarts()
+    const months = Array.from({ length: 20 }, (_, i) => shiftMonth('2031-06', i - 19))
+    const s = { ...base, history: months.map(m => ({ date: `${m}-28`, assets: 1, liabilities: 0, netWorth: 1 })),
+      capitalCoverage: months.map(month => ({ month, assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] })),
+      balanceHistory: months.map((month, i) => ({ month, accounts: [], loans: [], realEstate: [{ name: 'City apartment', member: '', valueBase: i < 3 ? 120000 : 134000 }] })) }
+    renderPage(<Assets />, s)
+    fireEvent.click(rowOf('City apartment'))
+    expect(top()).toHaveTextContent('There were no changes over the year, so the chart covers all time.')
+    expect(within(top()).getByRole('img')).toHaveAccessibleName('City apartment: value by month, Nov 2029 to Jun 2031')
+  })
+
+  it('without any period shows the total alone, no switch and no changes', () => {
+    renderPage(<Assets />, makeSnapshot({ capitalCoverage: [{ month: '2031-06', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }))
+    expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
+    expect(top().querySelector('.hl__value')).toHaveTextContent('$184,508')
+    expect(top().querySelector('.assets-top__change')).toBeNull()
+    expect(rowOf('City apartment').querySelector('.record-row__chg')).toBeEmptyDOMElement()
+    expect(screen.queryByText(/changes since/)).toBeNull()
+  })
+
+  it('with one closed month has no period, no chart and no history', () => {
+    renderPage(<Assets />, makeSnapshot({ history: makeSnapshot().history.slice(-1) }))
+    expect(within(top()).queryByRole('img')).toBeNull()
+    expect(screen.queryByText('History')).toBeNull()
+  })
+
+  it('falls back to the first period with a start', () => {
+    renderPage(<Assets />, withStarts({ previousCapital: null }))
+    expect(screen.queryByRole('button', { name: 'Month' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute('aria-pressed', 'true')
+    expect(top()).toHaveTextContent('over the year')
   })
 
   it('offers the periods that have a start', () => {
@@ -102,65 +189,11 @@ describe('Assets page', () => {
     expect(within(pills).getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('turns the delta and the finding to the picked period', () => {
-    const { container } = renderPage(<Assets />, withStarts())
-    const top = container.querySelector('.assets-top')!
-    expect(top).toHaveTextContent('City apartment added the most, $4,000; Lumiora Bank lost the most, $252, on the exchange rate alone.')
-    fireEvent.click(within(screen.getByRole('group', { name: 'Period of the changes' })).getByRole('button', { name: 'All time' }))
-    expect(top.querySelector('.hl__deltas')).toHaveTextContent('+$13,268since Jun 2030, +9.5%')
-    expect(top).toHaveTextContent('City apartment added the most, $14,000; Brisaluna Bank lost the most, $1,480, on the exchange rate alone.')
-  })
-
-  it('without any period shows the total alone, no switch', () => {
-    const { container } = renderPage(<Assets />, makeSnapshot({ capitalCoverage: [{ month: '2031-06', assetsKnown: true, liquidKnown: true, capitalKnown: true, missingAccounts: [] }] }))
-    expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
-    expect(container.querySelector('.hl__value')).toHaveTextContent('$184,508')
-    expect(container.querySelector('.hl__deltas, .assets-top__finding')).toBeNull()
-    expect(screen.queryByText(/changes since/)).toBeNull()
-  })
-
-  it('leaves a fall without a status colour', () => {
-    const base = withStarts()
-    const { container } = renderPage(<Assets />, { ...base, previousCapital: { ...base.previousCapital!, realEstate: [{ ...base.capital!.realEstate[0], valueBase: 140000 }] } })
-    const delta = container.querySelector('.assets-top .delta')!
-    expect(delta.textContent).toMatch(/^−/)
-    expect(delta.className).toBe('delta')
-  })
-
-  it('names the owner in the finding when two holdings share a name', () => {
-    const base = withStarts()
-    const twin = { ...base.capital!.accounts[1], name: 'Lumiora Bank' }
-    const { container } = renderPage(<Assets />, { ...base, capital: { ...base.capital!, accounts: [base.capital!.accounts[0], twin] }, previousCapital: { ...base.previousCapital!, accounts: [base.previousCapital!.accounts[0], { ...base.previousCapital!.accounts[1], name: 'Lumiora Bank' }] } })
-    expect(container.querySelector('.assets-top__finding')).toHaveTextContent(`Lumiora Bank (${DEMO_FAMILIES['en-US'].members[0]}) lost the most`)
-  })
-
-  it('with one closed month has no period, no chart and no history', () => {
-    const whole = makeSnapshot()
-    renderPage(<Assets />, makeSnapshot({ history: whole.history.slice(-1) }))
-    expect(screen.getByRole('region', { name: 'Composition' })).toBeInTheDocument()
-    expect(screen.queryByRole('group', { name: 'Period of the changes' })).toBeNull()
-    expect(screen.queryByText(/^Assets over/)).toBeNull()
-    expect(screen.queryByText('History')).toBeNull()
-  })
-
-  it('falls back to the first period with a start', () => {
-    const { container } = renderPage(<Assets />, withStarts({ previousCapital: null }))
-    expect(screen.queryByRole('button', { name: 'Month' })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute('aria-pressed', 'true')
-    expect(container.querySelector('.assets-top .hl__deltas')).toHaveTextContent('over the year')
-  })
-
-  it('links each asset row to its own record: an account by name and member, a property by name', () => {
-    renderPage(<Assets />, makeSnapshot())
-    expect(screen.getByRole('link', { name: 'Lumiora Bank' })).toHaveAttribute('href', `/accounts#${encodeURIComponent(JSON.stringify(['Lumiora Bank', DEMO_FAMILIES['en-US'].members[0]]))}`)
-    expect(screen.getByRole('link', { name: 'City apartment' })).toHaveAttribute('href', '/real-estate#City%20apartment')
-  })
 })
 
 describe('Assets: the blocks', () => {
   it('carries no verdict colour: a change is a fact, not an assessment', () => {
     const { container } = renderPage(<Assets />, withStarts())
-    expect(container.querySelector('.assets-top .delta')).not.toBeNull()
     expect(container.querySelector(VERDICT)).toBeNull()
   })
 

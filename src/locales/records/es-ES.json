@@ -79,7 +79,6 @@
       "deleteText": "Se eliminará todo el historial mensual.",
       "settings": "Ajustes de la cuenta",
       "menu": "Acciones de la cuenta",
-      "tags": "Sobre la cuenta",
       "ownerFilter": "De quién son las cuentas",
       "allCount": "Todas ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -505,9 +504,7 @@
       "deleted": "Préstamo eliminado",
       "deleteTitle": "¿Eliminar el préstamo «{{name}}»?",
       "balanceAtIssue": "Saldo al concederse",
-      "statusClosed": "Cerrado",
       "closedShort": "cerrado",
-      "closedOn": "Cerrado el {{date}}",
       "closedMismatch": "Cerrado el {{stored}}; según el cuadro se amortizó el {{payoff}}.",
       "closedMismatchNoDate": "Según el cuadro se amortizó el {{payoff}}.",
       "useCloseDate": "Usar {{date}}",
@@ -543,8 +540,6 @@
       "ep": {
         "title": "Amortizaciones anticipadas",
         "addTitle": "Amortización anticipada",
-        "strategy": "Qué redujo",
-        "paid": "Pagado",
         "newPayment": "Nueva cuota",
         "credited": "Aplicado al capital",
         "note": "Nota",
@@ -555,11 +550,7 @@
         "added": "Amortización anticipada añadida",
         "saved": "Amortización anticipada guardada",
         "deleted": "Amortización anticipada eliminada",
-        "meta_one": "{{count}} pago, {{total}}, los más recientes primero",
-        "meta_many": "{{count}} pagos, {{total}}, los más recientes primero",
-        "meta_other": "{{count}} pagos, {{total}}, los más recientes primero",
         "empty": "aún ninguna",
-        "actions": "Acciones",
         "choose": "Qué reducir y qué se consigue",
         "lastPayment": "última cuota {{date}}",
         "insteadTerm_one": "en lugar de {{date}}, {{count}} cuota menos",
@@ -579,12 +570,12 @@
         "versusRepay": "Al {{pct}} anual, amortizar deja {{amount}} más a finales de {{date}}",
         "versusLevel": "Al {{pct}} anual, las dos opciones quedan casi iguales a finales de {{date}}",
         "reduced": {
-          "reduce_term": "Plazo",
-          "reduce_payment": "Cuota"
-        }
+          "reduce_term": "plazo más corto",
+          "reduce_payment": "cuota más baja"
+        },
+        "editOn": "Editar la amortización anticipada del {{date}}"
       },
       "schedule": {
-        "nextLabel": "Próxima cuota",
         "balanceAfter": "Saldo tras la cuota",
         "title": "Cuadro de amortización",
         "payment": "Cuota",
@@ -594,16 +585,16 @@
         "closing": "Saldo final",
         "empty": "No hay datos para el cuadro. Revisa el importe del préstamo, el interés, el plazo y la fecha de concesión",
         "next": "próxima {{date}}",
-        "lastOn": "última cuota {{date}}",
-        "near_one": "Próximas cuotas ({{count}} en total)",
-        "near_many": "Próximas cuotas ({{count}} en total)",
-        "near_other": "Próximas cuotas ({{count}} en total)",
         "recent": "Últimas cuotas",
         "allRows_one": "{{count}} cuota",
         "allRows_many": "{{count}} cuotas",
         "allRows_other": "{{count}} cuotas",
         "all": "Cuadro completo",
-        "less": "Solo las próximas cuotas"
+        "less": "Solo las próximas cuotas",
+        "near": "Próximas cuotas",
+        "ofInterest": "de los cuales intereses {{amount}}",
+        "withEarly": "más amortización anticipada de {{amount}}",
+        "left": "quedarán {{amount}}"
       },
       "input": {
         "rate": "Interés, % anual",
@@ -620,7 +611,6 @@
       "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
-        "tags": "Detalles del préstamo",
         "rate": "{{rate}} anual",
         "issued": "concedido el {{date}}",
         "collateral": "garantía: <link/>",
@@ -629,25 +619,16 @@
         "delete": "Eliminar préstamo"
       },
       "kpi": {
-        "figures": "Cifras del préstamo",
         "balanceOn": "Saldo a {{date}}",
-        "balance": "Saldo",
-        "afterPayment": "tras la cuota del {{date}}",
         "payment": "Cuota mensual",
-        "paymentMeta": "{{date}}, intereses {{interest}}",
-        "paymentNone": "Cuota",
-        "noneLeft": "no quedan cuotas",
         "last": "Última cuota",
         "left_one": "Queda {{count}} cuota",
         "left_many": "Quedan {{count}} cuotas",
         "left_other": "Quedan {{count}} cuotas",
         "interest": "Intereses por pagar",
-        "toPay": "{{amount}} por pagar en total",
         "repaidOn": "amortizado el {{date}}",
         "totalPaid": "Total pagado",
-        "ofInterest": "de los cuales intereses {{amount}}",
-        "earlier": "Amortizado con antelación",
-        "scheduledUntil": "el cuadro llegaba hasta el {{date}}"
+        "ofInterest": "de los cuales intereses {{amount}}"
       },
       "form": {
         "renames_one": "El nuevo nombre se aplica también a {{count}} amortización anticipada del préstamo",
@@ -656,32 +637,19 @@
       },
       "list": "Préstamos",
       "listing": {
-        "until": "{{rate}}, hasta el {{date}}",
         "closed": "cerrado el {{date}}",
-        "payments": "Cuotas al mes",
-        "paymentsShare": "{{payment}}, {{share}} de los ingresos",
-        "paymentsTrack": "La cuota de cada préstamo en el total mensual",
-        "ends": "Cuándo terminan",
-        "endsNext": "desde {{month}} solo quedan {{payment}} al mes",
-        "endsLabel": "Plazos de los préstamos: desde la concesión hasta la última cuota"
+        "payment": "{{payment}} al mes",
+        "paymentShare": "{{payment}} al mes, {{share}} de los ingresos",
+        "then": "Desde {{month}} serán {{payment}}",
+        "repaid": "{{pct}} amortizado",
+        "until": "hasta {{month}}"
       },
-      "term": {
-        "title": "Plazo del préstamo",
-        "meta": "desde la concesión hasta la última cuota",
-        "issued": "concedido",
-        "today": "hoy",
-        "last": "última cuota",
-        "repaid": "amortizado",
-        "without": "sin amortizaciones anticipadas",
-        "passed": "Pagado durante {{span}}",
-        "left": "Quedan {{span}}",
-        "ofDebt": "{{amount}} de deuda",
-        "cut": "Las amortizaciones anticipadas han recortado {{span}}",
-        "ofInterest": "−{{amount}} de intereses",
-        "early_one": "{{count}} amortización anticipada",
-        "early_many": "{{count}} amortizaciones anticipadas",
-        "early_other": "{{count}} amortizaciones anticipadas",
-        "ofPrincipal": "{{amount}} de {{principal}} de deuda"
+      "summary": {
+        "of": "amortizado, {{amount}} de {{principal}}",
+        "share": "Amortizado",
+        "cut": "Las amortizaciones anticipadas han recortado {{span}} y {{amount}} de intereses.",
+        "cutTerm": "Las amortizaciones anticipadas han recortado {{span}}.",
+        "cutInterest": "Las amortizaciones anticipadas han recortado {{amount}} de intereses."
       }
     },
     "close": {
@@ -706,7 +674,7 @@
         "close": "Cerrar {{months}}",
         "then": "luego {{month}}, como siempre"
       },
-      "diff": "{{value}} frente al mes anterior",
+      "diff": "{{value}} en el mes",
       "checkMagnitude_one": "{{times}}× más que {{month}}. Revisa los ceros.",
       "checkMagnitude_many": "{{times}}× más que {{month}}. Revisa los ceros.",
       "checkMagnitude_other": "{{times}}× más que {{month}}. Revisa los ceros.",
@@ -715,17 +683,11 @@
       "checkMagnitudeLess_other": "{{times}}× menos que {{month}}. Revisa los ceros.",
       "checkSign": "El signo no coincide con el del saldo {{month}}. Revísalo.",
       "closeMonth": "Cerrar {{month}}",
-      "notStarted": "Sin empezar: <names/>",
-      "progress": "Rellenando {{month}}",
       "filledFigure": "{{filled}} de {{count}}",
       "filledLabel_one": "cuenta rellenada",
       "filledLabel_many": "cuentas rellenadas",
       "filledLabel_other": "cuentas rellenadas",
-      "segFilled": "{{account}}: rellenada",
-      "segMissing": "{{account}}: sin rellenar",
       "missingMore": "y {{count}} más",
-      "showMissing": "Mostrar todas las cuentas que faltan",
-      "missingList": "Faltan: <names>{{names}}</names>",
       "reopen": "Reabrir {{month}}",
       "reopenTitle": "¿Reabrir {{month}}?",
       "reopenText": "Los saldos, ingresos y gastos de este mes desaparecerán de «Resumen» y volverán a «Cerrar el mes».",
@@ -744,8 +706,6 @@
       "account": "Cuenta",
       "closingNow": "se cierra este mes",
       "newAccount": "cuenta nueva",
-      "noMovementFor": "Sin ingresos ni gastos: {{account}}",
-      "noMovement": "Sin ingresos ni gastos",
       "keepAccount": "Mantener la cuenta",
       "accountClosing": "Cuenta cerrada este mes",
       "remove": "Quitar",
@@ -757,17 +717,11 @@
       "addSuggested": "Añadir cuenta: {{name}}",
       "obstacles": "Qué impide cerrar el mes",
       "quoted": "«{{name}}»",
-      "quotedMember": "«{{name}}» ({{member}})",
       "notNumber": "<account/>, {{field}}: no es un número",
       "cannotClose": "Rellena todas las cuentas para cerrar {{month}}",
       "cannotCloseInvalid": "Corrige los valores no válidos para cerrar {{month}}",
       "rowFilled": "rellenada",
       "fieldMissing": "sin rellenar",
-      "totalIncome": "ingresos {{income}}",
-      "totalExpense": "gastos {{expense}}",
-      "totalExpenseLoans": "gastos {{expense}}, cuotas de préstamos incluidas",
-      "totals": "cambio de saldo {{change}}",
-      "monthSummary": "Resumen del mes",
       "totalsLabel": "Totales del mes",
       "notSaved": "No guardado: {{error}}",
       "noConnection": "sin conexión con el servidor",
@@ -793,14 +747,9 @@
       "reloadTitle": "¿Descartar los cambios locales?",
       "reloadText": "Al recargar, los valores locales de las cuentas, los importes de los préstamos y las líneas por categoría se sustituyen por el mes guardado actual. Copia lo que quieras conservar antes de continuar.",
       "reloadConfirm": "Descartar cambios y recargar",
-      "saveUncertain": "Puede que tus últimos cambios ya se hayan guardado si se perdió la respuesta. Reintentar usa la misma revisión del borrador; recarga el borrador guardado para comprobarlo sin riesgo.",
       "unchanged": "Sin cambios",
       "undoUnchanged": "Deshacer",
-      "enterFlows": "Introducir importes",
       "operations": "Ingresos y gastos",
-      "activeHelp": "Dinero recibido por tu trabajo, como el sueldo neto, las primas o los honorarios.",
-      "passiveHelp": "Ingresos procedentes de tus ahorros o bienes, como intereses, dividendos o alquileres.",
-      "expenseHelp": "Dinero gastado desde esta cuenta durante el mes. Registra las cuotas de préstamos en el apartado de préstamos.",
       "enterTitle": "Cerrar {{month}}",
       "balancesQuestion": "¿Cuánto dinero había en cada cuenta el {{date}}?",
       "later": "Después: {{months}}",
@@ -808,8 +757,6 @@
       "unchangedHelp": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se registrarán cero ingresos y gastos.",
       "unchangedHelpBalance": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se copiará el saldo anterior.",
       "foldOperations": "Contraer",
-      "introFlows": "Introduce el saldo a final de mes, los ingresos y los gastos de cada cuenta.",
-      "introBalance": "Introduce el saldo a final de mes de cada cuenta.",
       "entryHelp": "¿Qué cuenta como ingreso o gasto?",
       "entryHelpBalance": "Cómo introducir los saldos",
       "viewResults": "Ver resultados",
@@ -823,7 +770,6 @@
       "resultOverspent": "Ingresos: {{income}}. Gastos: {{expense}}. Gastado de más: {{net}}",
       "obstacleLine": "<account/>: {{text}}",
       "hideBreakDown": "Ocultar categorías",
-      "noMovementChip": "sin movimientos",
       "autosave": "Los cambios se guardan solos",
       "savedAnnouncement": "Guardado",
       "savedAtAuto": "Guardado a las {{time}}",
@@ -871,12 +817,37 @@
       },
       "changeLink": "Qué ha cambiado nuestro patrimonio neto",
       "yearResults": "Resultados del año",
-      "yearLink": "{{year}}: el año en Ingresos y gastos",
       "hintEntry": "Introduce el saldo a fin de mes y los ingresos y gastos del mes de cada cuenta. El saldo es obligatorio; en cuanto se introduce un ingreso o un gasto, el que quede vacío cuenta como cero. Los ingresos se introducen netos, tal como llegaron a la cuenta: las transferencias entre tus propias cuentas, las devoluciones, los préstamos recibidos y las ventas de activos no son ingresos. «Por categorías» indica de qué se compone un total. Lo que queda sin categoría se muestra en la página Ingresos y gastos.",
       "noFlows": "Sin ingresos ni gastos este mes",
       "overspent": "Gastado de más",
       "transfersNote": "No incluyas las transferencias entre miembros de la familia ni entre tus propias cuentas: no son ingresos ni gastos.",
-      "statement": "¿Tienes un extracto bancario? Abre los ingresos y gastos de una cuenta y elige «Cargar un extracto bancario», o <ask>cárgalo a través de Claude</ask>."
+      "statement": "¿Tienes un extracto bancario? Abre los ingresos y gastos de una cuenta y elige «Cargar un extracto bancario», o <ask>cárgalo a través de Claude</ask>.",
+      "accountsOn": "Cuentas a {{date}}",
+      "filledShare_one": "rellenado, {{filled}} de {{count}} cuenta",
+      "filledShare_many": "rellenado, {{filled}} de {{count}} cuentas",
+      "filledShare_other": "rellenado, {{filled}} de {{count}} cuentas",
+      "left": "Falta por rellenar",
+      "grew": "Aumento desde {{month}}",
+      "shrank": "Descenso desde {{month}}",
+      "check": {
+        "title": "¿Cuadra {{month}}?",
+        "partial_one": "de momento, {{count}} cuenta",
+        "partial_many": "de momento, {{count}} cuentas",
+        "partial_other": "de momento, {{count}} cuentas",
+        "early": "Amortizaciones anticipadas",
+        "expected": "Debería haber aumentado",
+        "actual": "Aumento en las cuentas",
+        "fits": "Cuadra",
+        "gap": "No cuadra por",
+        "gapSoFar": "Diferencia de momento",
+        "maybeExpense": "Puede que falte un gasto. Aun así, puedes cerrar el mes.",
+        "maybeIncome": "Puede que falte un ingreso. Aun así, puedes cerrar el mes.",
+        "maybeDeposit": "Puede que falte indicar lo aportado o retirado en una cuenta de inversión. Aun así, puedes cerrar el mes."
+      },
+      "depositedLabel": "Aportado (+) o retirado (−) este mes, opcional",
+      "activeHelp": "Dinero recibido por tu trabajo, como el sueldo neto, las primas o los honorarios.",
+      "passiveHelp": "Ingresos procedentes de tus ahorros o bienes, como intereses, dividendos o alquileres.",
+      "expenseHelp": "Dinero gastado desde esta cuenta durante el mes. Registra las cuotas de préstamos en el apartado de préstamos."
     },
     "general": {
       "trackFlows": "Registrar ingresos y gastos cada mes",
@@ -1161,12 +1132,6 @@
       "flows": {
         "coverage": {
           "years": "Año",
-          "earlierYears": "Años anteriores",
-          "laterYears": "Años posteriores",
-          "future": "Futuro",
-          "outsideHistory": "Sin registros",
-          "partial": "Parcial",
-          "complete": "Repartido",
           "fill": "Rellenar mes",
           "notClosed": "Sin cerrar",
           "missingTotals": "Faltan totales",
@@ -1185,8 +1150,6 @@
           "incomeOnly": "solo ingresos"
         },
         "categories": {
-          "showAll": "Mostrar las {{count}} categorías",
-          "protected": "Sistema (de préstamos)",
           "direction": "Dirección",
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",
@@ -1194,7 +1157,16 @@
           "oneOffHint": "Una paga extra, una devolución de impuestos, un premio: ingresos que no se esperan cada mes.",
           "incomeKindHint": "Activos: salario, negocio. Pasivos: dividendos, intereses, alquiler, prestaciones.",
           "fixedHint": "La dirección y el tipo de ingreso no se pueden cambiar: ya hay líneas que dependen de ellos.",
-          "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir"
+          "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir",
+          "showAll": "Mostrar todas: {{count}}",
+          "list": "Lista de categorías",
+          "as": {
+            "mandatory": "obligatorio",
+            "optional": "opcional",
+            "active": "activo",
+            "passive": "pasivo",
+            "system": "del sistema (de los préstamos)"
+          }
         },
         "direction": {
           "income": "Ingresos",
@@ -1206,14 +1178,9 @@
         },
         "breakdown": {
           "title": "Categorías por mes",
-          "account": "Cuenta",
           "income": "Ingresos",
           "expenses": "Gastos",
-          "of": "{{allocated}} de {{total}}",
-          "ofTotal": "de {{total}}",
-          "remaining": "quedan {{amount}}",
           "unknownTotal": "Total sin introducir",
-          "noActivity": "Sin movimientos",
           "overTotal": "Las categorías suman más que el total. Revísalas.",
           "otherSource": "Otro origen",
           "orphaned": "la cuenta no está en este mes",
@@ -1229,20 +1196,26 @@
           "deleteTitle": "¿Eliminar las líneas de {{name}}?",
           "deleteText": "Estas líneas pertenecen a una cuenta que ya no está en el mes, así que no cuentan en ningún sitio.",
           "deleted": "Líneas eliminadas",
-          "split": "repartido",
+          "split": "todo repartido",
           "loansAuto": "se reparten solos",
-          "noMovement": "Sin movimientos {{month}}: {{names}}.",
           "addSource": "Añadir otro origen",
-          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela."
+          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela.",
+          "leftBoth": "ingresos: quedan {{income}}, gastos: {{expense}}",
+          "leftIncome": "ingresos: quedan {{amount}}",
+          "leftExpense": "gastos: quedan {{amount}}",
+          "expensesSplit": "de los gastos de {{month}} repartido",
+          "incomeSplit": "de los ingresos de {{month}} repartido",
+          "leftExpenses": "Gastos por repartir",
+          "leftIncomes": "Ingresos por repartir",
+          "idle": "Sin movimientos: {{names}}.",
+          "paidLoan": "con ella se pagó un préstamo"
         }
       },
       "accountCategories": {
-        "title": "De dónde viene el dinero y adónde va",
-        "meta": "en 12 meses, por categorías",
         "income": "Entradas",
         "expense": "Salidas",
         "uncategorised": "Sin categoría",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} en el año"
       }
     },
     "real_estate": {
@@ -1266,82 +1239,13 @@
       "deleteTitle": "¿Eliminar el inmueble «{{name}}»?",
       "list": "Inmuebles",
       "empty": "Aún no hay inmuebles",
-      "valuations": "Historial de valor",
-      "valuationOf": "valor de {{year}}",
-      "changeFor": "{{change}} en {{year}}",
       "notInSnapshot": "Un inmueble aún no está en el patrimonio neto: aparecerá cuando cierres un mes.",
-      "tags": "Sobre el inmueble",
-      "bought": "comprado el {{date}}",
       "menu": "Acciones del inmueble",
       "menuEdit": "Editar inmueble",
       "menuLoan": "Préstamo: {{name}}",
       "menuLink": "Vincular una hipoteca: en el formulario del préstamo, en Préstamos",
       "menuDelete": "Eliminar inmueble",
       "enter": "Introducir el valor de {{year}}",
-      "kpi": {
-        "figures": "El inmueble en cifras",
-        "value": "Valor",
-        "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
-        "since": "Desde la compra",
-        "ofPrice": "{{pct}} del precio {{price}}",
-        "perYear": "Media anual",
-        "overYears_one": "en {{count}} año: {{from}} → {{to}}",
-        "overYears_many": "en {{count}} años: {{from}} → {{to}}",
-        "overYears_other": "en {{count}} años: {{from}} → {{to}}",
-        "unchanged": "precio de compra, sin cambios desde entonces"
-      },
-      "eq": {
-        "figures": "Capital propio y préstamo",
-        "equity": "Capital propio",
-        "equityMeta": "valor menos el préstamo a {{date}}",
-        "madeOf": "De qué se compone el valor {{value}}",
-        "barLabel": "El valor: capital propio {{equity}}, préstamo {{loan}}",
-        "equityShare": "capital propio {{pct}}",
-        "loanShare": "préstamo {{pct}}",
-        "equityMeta_mortgage": "valor menos la hipoteca a {{date}}",
-        "loanShare_mortgage": "hipoteca {{pct}}",
-        "barLabel_mortgage": "El valor: capital propio {{equity}}, hipoteca {{loan}}",
-        "debt": "Préstamo",
-        "debt_mortgage": "Hipoteca",
-        "openLoan": "Abrir el préstamo"
-      },
-      "chart": {
-        "title": "Valor por año",
-        "meta": "desde la compra",
-        "label": "El valor de {{name}} por año desde la compra",
-        "purchase": "compra {{price}}, {{date}}",
-        "purchaseShort": "compra {{price}}",
-        "noValuation": "sin valor todavía",
-        "perYear": "al año",
-        "keyStep": "valor, vale para todo el año",
-        "keyBuy": "precio de compra",
-        "keyNow": "{{year}}: aún con el valor de {{valued}}",
-        "keyBar": "cambio respecto al valor anterior"
-      },
-      "wf": {
-        "title": "Cómo creció el capital propio",
-        "label": "Capital propio: {{start}} al comprar, {{end}} ahora",
-        "start": "Al comprar ({{date}})",
-        "startNoLoan": "Al comprar (sin préstamo registrado)",
-        "startShort": "Al comprar",
-        "borrowed": "Préstamo del {{date}}",
-        "value": "Cambio de valor: {{from}} → {{to}}",
-        "valueShort": "Cambio de valor",
-        "repaid": "Préstamo amortizado: {{from}} → {{to}}",
-        "repaidShort": "Amortizado",
-        "end": "Ahora ({{month}})",
-        "endShort": "Ahora",
-        "repaidLoan": "Amortizado {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Hipoteca amortizada: {{from}} → {{to}}",
-        "story": "En la compra el capital propio era de {{start}}. Desde entonces se han amortizado {{repaid}} del préstamo; ahora el capital propio es de {{end}}.",
-        "story_mortgage": "En la compra el capital propio era de {{start}}. Desde entonces se han amortizado {{repaid}} de la hipoteca; ahora el capital propio es de {{end}}."
-      },
-      "tableMeta_one": "{{count}} entrada, las más recientes primero",
-      "tableMeta_many": "{{count}} entradas, las más recientes primero",
-      "tableMeta_other": "{{count}} entradas, las más recientes primero",
-      "vsPrevious": "frente al valor anterior",
-      "actions": "Acciones",
-      "equalsPrice": "= el precio de compra",
       "live": {
         "last": "el último valor, {{year}}: {{value}}",
         "change": "frente a {{year}}: {{change}} {{pct}}",
@@ -1354,7 +1258,36 @@
       "enterAny": "Introducir un valor",
       "equityOf": "capital propio {{equity}}",
       "staleValue": "Aún no hay valor de {{year}}. Usamos el de {{valued}}.",
-      "menuValue": "Editar el valor de {{year}}"
+      "allOwn": "sin préstamo",
+      "editYear": "Editar el valor de {{year}}",
+      "facts": {
+        "value": "Valor de {{year}}",
+        "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
+        "since": "{{change}} desde la compra",
+        "unchanged": "El precio de compra, sin cambios desde entonces",
+        "share": "Capital propio",
+        "debt": "Queda del préstamo",
+        "debt_mortgage": "Queda de la hipoteca",
+        "debtOn": "al {{date}}.",
+        "openLoan": "Abrir el préstamo",
+        "price": "Precio de compra"
+      },
+      "years": {
+        "title": "Valor por año",
+        "price": "precio de compra"
+      },
+      "grew": {
+        "title": "Cómo creció el capital propio",
+        "start": "En la compra, {{date}}",
+        "startNoLoan": "sin préstamo registrado",
+        "borrowed": "Tomado en préstamo, {{date}}",
+        "up": "El inmueble subió de valor",
+        "down": "El inmueble bajó de valor",
+        "repaid": "Préstamo amortizado",
+        "repaid_mortgage": "Hipoteca amortizada",
+        "repaidLoan": "Amortizado: {{loan}}",
+        "now": "Ahora"
+      }
     }
   },
   "ux": {
@@ -1362,74 +1295,38 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "El saldo creció en <b>{{count}} de {{of}}</b> meses.",
-        "grewAll": "El saldo creció en todos los meses: <b>{{count}} de {{of}}</b>.",
-        "expensePeak": "Gastos por encima de lo habitual <b>{{month}}</b>: {{amount}} frente a una media de {{average}}.",
-        "belowAverage": "El saldo está {{amount}} por debajo de su media anual."
-      },
       "kpi": {
         "figures": "La cuenta en cifras",
-        "balance": "Saldo, {{month}}",
+        "balance": "Saldo al {{date}}",
         "atRate": "≈ {{amount}} al tipo de cambio del {{date}}",
         "month": "En el mes",
         "year": "En el año",
-        "since": "{{pct}} desde finales de {{month}} de {{year}}",
         "return": "Rentabilidad anual",
         "returnSince": "ganado {{gain}} desde {{month}} de {{year}}",
         "returnShort_one": "ganado {{gain}} en {{count}} mes; la rentabilidad anual necesita 6",
         "returnShort_many": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
         "returnShort_other": "ganado {{gain}} en {{count}} meses; la rentabilidad anual necesita 6",
         "returnUnknown": "indica en «Cerrar el mes» lo que se aportó o se retiró",
-        "income": "Entradas, {{month}}",
-        "expense": "Salidas, {{month}}"
+        "balanceOf": "{{name}}, saldo al {{date}}"
       },
-      "range": {
-        "title": "En 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>"
-      },
-      "yearAgo": "hace un año",
       "balance": {
-        "title": "Saldo por mes",
-        "period": "Periodo",
-        "window12": "12 meses",
-        "windowAll": "Todo",
-        "lastYear": "año anterior discontinuo",
+        "lastYear": "año anterior",
         "label": "{{name}}: el saldo por mes, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, el mayor cambio"
-      },
-      "heat": {
-        "title": "Mes a mes",
-        "meta_one": "{{count}} mes al alza, {{down}} a la baja",
-        "meta_many": "{{count}} meses al alza, {{down}} a la baja",
-        "meta_other": "{{count}} meses al alza, {{down}} a la baja",
-        "label": "El cambio del saldo por mes, {{from}} – {{to}}",
-        "less": "menos",
-        "more": "más",
-        "note": "con contorno: el último mes cerrado; discontinuo: sin datos",
-        "biggestUp": "La mayor subida: {{month}}, {{change}}.",
-        "biggestDown": "La mayor bajada: {{month}}, {{change}}.",
-        "unit": {
-          "one": "en {{currency}}",
-          "thousand": "en miles de {{currency}}",
-          "million": "en millones de {{currency}}"
-        }
+        "thisYear": "este año",
+        "show12": "Gráfico de 12 meses",
+        "showAll": "Gráfico de todo el historial"
       },
       "flows": {
-        "title": "Ingresos y gastos por mes",
-        "over12": "en 12 meses",
-        "overAll": "en todo el periodo",
-        "meta": "{{over}}: ingresos {{income}}, gastos {{expense}}, queda {{left}}",
-        "label": "{{name}}: ingresos y gastos por mes, {{from}} – {{to}}",
         "income": "Ingresos",
-        "expense": "Gastos",
-        "left": "Queda"
+        "expense": "Gastos"
       },
       "table": {
         "change": "Cambio",
-        "metaAll": "los más recientes primero, los {{n}}",
-        "metaLast": "los más recientes primero, los últimos {{n}}",
+        "metaAll": "los {{n}}",
+        "metaLast": "los últimos {{n}} de {{total}}",
         "noFlows": "En esta cuenta no se guardan ingresos ni gastos: solo el saldo a final de mes. El cambio es crecimiento y aportaciones.",
-        "amountsIn": "importes en {{currency}}"
+        "amountsIn": "importes en {{currency}}",
+        "transfers": "El cambio incluye también las transferencias entre cuentas."
       }
     }
   },

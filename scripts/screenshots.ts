@@ -36,12 +36,12 @@ const SOCIAL = { width: 1280, height: 640, maxBytes: 1024 * 1024 }
 const GALLERY: { key: Exclude<ScreenshotKey, 'hero' | 'phone'>; route: string; from: string }[] = [
   { key: 'close', route: '/close', from: 'main .card' },
   { key: 'goals', route: '/goals', from: 'main .card' },
-  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .cf-flow' },
+  { key: 'cashflow', route: '/cashflow?p=year', from: 'main .card' },
   { key: 'assets', route: '/assets', from: 'main .card' },
-  { key: 'health', route: '/health', from: 'main h2' },
+  { key: 'health', route: '/health', from: 'main .card' },
 ]
 /** Close month is shot with this many accounts filled in from last month's figures, so the wizard is caught at work. */
-const FILLED = 4
+const FILLED = 3
 
 type Theme = 'light' | 'dark'
 interface Holding { owner: string; name: string; currency: string; value: number; debt: boolean }
@@ -164,7 +164,7 @@ li.debt { background: none; outline: 1.5px dashed var(--rule); outline-color: rg
 .flow path { stroke: var(--primary); stroke-opacity: .4; stroke-width: 1.5; }
 .flow path.debt { stroke: var(--text-1); stroke-opacity: .5; stroke-dasharray: 4 5; }
 .flow circle { fill: var(--primary); }
-.card { left: 792px; top: ${top + target - 165}px; width: 576px; }`)
+.card { left: 792px; top: ${top + target - 280}px; width: 560px; padding: 32px; }`)
 }
 
 /** A gallery image: the caption over a crop of the real screen, cut off by the bottom edge. */
@@ -206,7 +206,7 @@ ul { position: absolute; left: 64px; bottom: 48px; width: 560px; margin: 0; padd
 li { display: flex; gap: 8px; padding: 9px 12px; background: var(--paper); border-radius: 12px; font-size: 15px; }
 li.debt { background: none; outline: 1.5px dashed rgb(22 38 47 / .2); }
 .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card { left: 680px; top: 160px; width: 560px; }`)
+.card { left: 736px; top: 80px; width: 480px; padding: 28px; }`)
 }
 
 /** A signed-in browser context at the family's language, with the clock on the 25th of the open month: the data is then a
@@ -243,25 +243,28 @@ async function cropFrom(page: Page, from: string): Promise<Buffer> {
   const start = await page.locator(from).first().boundingBox()
   if (!main || !start) throw new Error(`${page.url()}: no ${from} to crop from`)
   const view = page.viewportSize()!
-  const y = Math.max(0, start.y - 24)
+  const y = Math.max(0, start.y - 12)
   return page.screenshot({ clip: { x: main.x, y, width: view.width - main.x, height: view.height - y } })
 }
 
-/** Close month with the first accounts filled from the hints of last month's figures, then shot from its progress card. */
+/** Close month with the first accounts filled from last month's balance, which stands under the account's name, then shot from its card. */
 async function shootClose(context: BrowserContext, base: string): Promise<Buffer> {
   const page = await open(context, `${base}/close`)
-  for (const input of await page.locator('main input').all()) {
-    const filled = /(\d+)\D{1,6}6\b/.exec(await page.locator('main .card').first().innerText())
-    if (filled && Number(filled[1]) >= FILLED) break
-    if (!(await input.isVisible()) || (await input.inputValue()) !== '') continue
-    // a field's own hint ("in September: 5,450"; Chinese writes a full-width colon) sits within two levels of it; a field without one (a broker's
-    // contributions) gets 0, never the account's balance from the heading further up
-    const around = await input.locator('xpath=ancestor::*[position() <= 2][contains(., ":") or contains(., "\uFF1A")][1]').innerText().catch(() => '')
-    const hint = /[:\uFF1A]\s*([\d\s\u00a0\u202f.,]*\d)/.exec(around)?.[1] ?? '0'
-    await input.fill(hint.replace(/[\s\u00a0\u202f]/g, ''))
-    await input.blur()
+  for (const row of (await page.locator('.close-table__row').all()).slice(0, FILLED)) {
+    // "October 31: $94,138": whole amounts, so the digits are the number
+    const last = Number((await row.locator('.close-table__meta').first().innerText()).split(':').pop()!.replace(/\D/g, ''))
+    // about 1% more came in: an account is filled once it has a balance and a flow, and the two agree
+    const step = 10 ** Math.max(0, String(last).length - 3), income = Math.round(last / 100 / step) * step
+    await row.locator('.close-table__balance input').first().fill(String(last + income))
+    const flows = row.locator('button[aria-controls$="-flows"]')
+    const panel = `[id="${await flows.getAttribute('aria-controls')}"]`
+    await flows.click()
+    await page.locator(`${panel} input`).first().fill(String(income))
+    await flows.click()
     await page.waitForTimeout(120)
   }
+  // no row stands lit under the pointer
+  await page.mouse.move(0, 0)
   await page.waitForTimeout(800)
   const png = await cropFrom(page, 'main .card')
   await page.close()
@@ -278,12 +281,12 @@ async function shootGoals(context: BrowserContext, base: string, fire: string): 
   return png
 }
 
-/** The left part of the Overview's net worth card: the figure, its changes and the owned-versus-loans bar. */
+/** The Overview's ring with the net worth in its middle. */
 async function shootCard(context: BrowserContext, base: string): Promise<Buffer> {
   const page = await open(context, base)
-  const box = await page.locator('.nw').first().boundingBox()
-  if (!box) throw new Error('Overview: no net worth card')
-  const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: Math.min(box.width * 0.5, 620), height: box.height } })
+  // the lines lead to a list the picture leaves out
+  await page.addStyleTag({ content: '.capital__wires { visibility: hidden }' })
+  const png = await page.locator('.capital-dial').first().screenshot()
   await page.close()
   return png
 }

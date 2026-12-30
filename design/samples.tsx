@@ -1,7 +1,7 @@
+import { DoneMark } from '../src/components/ui/DoneMark'
 import { OwnerAvatar } from '../src/components/ui/OwnerAvatar'
 import '../src/styles/accounts.css'
 import '../src/styles/finance.css'
-import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { routesFor } from '../src/routes'
 import { TitleRow } from '../src/components/layout/TitleRow'
@@ -9,12 +9,10 @@ import { Freshness } from '../src/components/layout/Freshness'
 import { CurrencySwitch } from '../src/components/layout/CurrencySwitch'
 import { Sidebar } from '../src/components/layout/Sidebar'
 import { BottomBar } from '../src/components/layout/BottomBar'
-import { WindowChart } from '../src/pages/overview/WindowChart'
 import { CloseOwnerGroup } from '../src/pages/admin/CloseOwnerGroup'
 import { AmountInput } from '../src/pages/admin/ui/AmountInput'
 import { DisclosureChevron } from '../src/components/ui/DisclosureChevron'
 import { fmtCurrency, fmtDay } from '../src/lib/formatters'
-import { useDashboard } from '../src/lib/dashboardState'
 import { onMediaChange, PHONE, useMedia } from '../src/lib/media'
 // Stateful samples for the catalog: the real components with a little local state, or behind a button when they block
 // the page (a modal). Components only (react-refresh).
@@ -37,6 +35,7 @@ export function SwitchSample({ disabled = false }: { disabled?: boolean }) {
 }
 
 const PERIODS = ['month', 'quarter', 'year', 'all'] as const
+
 export function PillsSample() {
   const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
   return <SegmentedPills items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" />
@@ -115,15 +114,15 @@ export function CloseOwnerGroupSample() {
   const panel = useId()
   const amount = (n: number) => hidden ? PRIVACY_MASK : fmtCurrency(n, 'RUB')
   const balanceLabel = t('data.close.balanceAt', { date: fmtDay('2026-10-31') })
-  return <CloseOwnerGroup member="Alex" members={['Alex']} month="2026-10" flows>
-    <tr>
-      <td><span className="close-table__account">Monido Bank</span><span className="close-table__meta">{fmtDay('2026-09-30')}: {amount(68400)}</span></td>
+  return <CloseOwnerGroup member="Alex" members={['Alex']} flows>
+    <tr className="close-table__row">
+      <td><DoneMark done={false} label="" /><span className="close-table__account">Monido Bank</span><span className="close-table__meta">{fmtDay('2026-09-30')}: {amount(68400)}</span></td>
       <td className="td-num close-table__balance" data-label={balanceLabel}><AmountInput label={balanceLabel} value={balance} onChange={setBalance} unit="RUB" signed /></td>
       <td className="close-ops">
         <button type="button" className="btn btn--quiet close-ops__toggle" aria-label={t('data.close.operations')} aria-expanded={expanded} aria-controls={panel} onClick={() => setExpanded(!expanded)}>
           <span className="close-ops__summary">
-            <span className="close-ops__income">{t('charts.income')} <b>{hidden ? PRIVACY_MASK : '+' + amount(92000)}</b></span>
-            <span className="close-ops__expense">{t('data.field.expense')} <b>{hidden ? PRIVACY_MASK : '−' + amount(65000)}</b></span>
+            <span>{t('charts.income')} <b>{hidden ? PRIVACY_MASK : '+' + amount(92000)}</b></span>
+            <span>{t('data.field.expense')} <b>{hidden ? PRIVACY_MASK : '−' + amount(65000)}</b></span>
           </span><DisclosureChevron />
         </button>
       </td>
@@ -131,17 +130,10 @@ export function CloseOwnerGroupSample() {
     </tr>
     {expanded && <tr id={panel} className="close-ops__panel"><td colSpan={4}><div className="close-ops__fields">
       {(['active', 'passive', 'expense'] as const).map((key, i) => <div key={key} className="close-ops__field">
-        <span className={'close-ops__' + (key === 'expense' ? 'expense' : 'income')}>{t('data.field.' + key)}</span> <b>{amount([92000, 0, 65000][i])}</b>
+        <span>{t('data.field.' + key)}</span> <b>{amount([92000, 0, 65000][i])}</b>
       </div>)}
     </div></td></tr>}
   </CloseOwnerGroup>
-}
-
-export function HistorySample({ window }: Pick<ComponentProps<typeof WindowChart>, 'window'>) {
-  const compact = useMedia(PHONE)
-  const { fmt, fmtCompact } = useDashboard()
-  return <WindowChart window={window} compact={compact} label="Assets history" field="assets"
-    fmtCompact={fmtCompact} value={fmt(window.points[window.index].assets)} />
 }
 
 export function NavigationSample() {

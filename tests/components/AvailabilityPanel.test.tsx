@@ -52,7 +52,9 @@ const draw = async (snapshot = snap(), { hidden = false } = {}) => {
   await waitFor(() => expect(client.isFetching()).toBe(0))
   return { ...view, client }
 }
-const hero = () => screen.getByRole('region', { name: 'Money on the accounts' })
+const hero = () => screen.getByRole('complementary', { name: 'Money on the accounts' })
+const shares = () => document.querySelector<HTMLElement>('.avail-shares')!
+const figure = () => hero().querySelector('.side-split__figure')
 const row = (name: string) => screen.getByRole('listitem', { name })
 
 beforeEach(() => { state.canEdit = true; spending = { months: 3, expensePerMonth: 2000 }; stored = confirmed(); failPut = null; writes.length = 0; serve() })
@@ -62,20 +64,20 @@ describe('the hero, confirmed', () => {
     spending = { months: 1, expensePerMonth: 6000 }
     await draw()
     const h = within(hero())
-    expect(h.getByText('Available at once, June 2031')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$15,500')
+    expect(h.getByText('Available at once')).toBeInTheDocument()
+    expect(figure()).toHaveTextContent('$15,500')
     expect(h.getByText(/not promised to goals or payments covers 2.1 mo of expenses. No money is free yet: an emergency fund of 3 mo is \$18,000/)).toBeInTheDocument()
     expect(h.getByText('A month of expenses is counted as in Financial health: $6,000.')).toBeInTheDocument()
     expect(h.queryByText(/^Free/)).toBeNull()
-    expect(h.getByText('Not set aside')).toBeInTheDocument()
-    expect(h.getByRole('img', { name: /Not set aside \$8,000/ })).toBeInTheDocument()
+    expect(within(shares()).getByText('Not set aside')).toBeInTheDocument()
+    expect(within(shares()).getByRole('img', { name: /Not set aside \$8,000/ })).toBeInTheDocument()
   })
   it('with nothing set aside says the same without the empty parts', async () => {
     stored = []
     spending = { months: 1, expensePerMonth: 6000 }
     await draw(snap([checking, savings]))
     const h = within(hero())
-    expect(h.getByText('On the accounts, June 2031')).toBeInTheDocument()
+    expect(h.getByText('On the accounts')).toBeInTheDocument()
     expect(h.getByText(/This is all you have in reserve: it covers 2.6 mo of expenses/)).toBeInTheDocument()
     expect(document.querySelector('.avail-flow')).toBeNull()
     expect(document.querySelector('.avail-mini')).toBeNull()
@@ -84,7 +86,7 @@ describe('the hero, confirmed', () => {
     stored = []
     spending = { months: 0, expensePerMonth: 0 }
     await draw(snap([checking, savings]))
-    expect(within(hero()).getByText('On the accounts, June 2031')).toBeInTheDocument()
+    expect(within(hero()).getByText('On the accounts')).toBeInTheDocument()
     expect(within(hero()).getByText(/there are no expenses for the closed months/)).toHaveClass('note')
     expect(hero()).not.toHaveTextContent(/ mo |Free|free/)
   })
@@ -92,19 +94,19 @@ describe('the hero, confirmed', () => {
   it('shows the free amount, its months of usual expenses and the two minis', async () => {
     await draw()
     const h = within(hero())
-    expect(h.getByText('Free, June 2031')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$8,000')
+    expect(h.getByText('Free')).toBeInTheDocument()
+    expect(figure()).toHaveTextContent('$8,000')
     expect(h.getByText(/committed payments: 4 mo of usual expenses/)).toBeInTheDocument()
-    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Set aside for the cushion$4,400')
-    expect(h.getByText('2.2 mo of expenses, goal 3 mo')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-mini')).toHaveTextContent('Can be taken at once and is not promised$12,400')
-    expect(h.getByText('lasts 6.2 mo, as in Financial health')).toBeInTheDocument()
+    expect(shares().querySelector('.avail-mini')).toHaveTextContent('Set aside for the cushion$4,400')
+    expect(within(shares()).getByText('2.2 mo of expenses, goal 3 mo')).toBeInTheDocument()
+    expect(shares().querySelector('.avail-mini')).toHaveTextContent('Can be taken at once and is not promised$12,400')
+    expect(within(shares()).getByText('lasts 6.2 mo, as in Financial health')).toBeInTheDocument()
   })
   it('puts the months beside the money they are counted from', async () => {
     const s = snap()
     s.health!.metrics.emergency_months!.value = 9.9
     await draw({ ...s, moneyAtHand: 12345 })
-    const mini = hero().querySelector('.avail-mini')
+    const mini = shares().querySelector('.avail-mini')
     expect(mini).toHaveTextContent('Can be taken at once and is not promised$12,345')
     expect(mini).toHaveTextContent('lasts 9.9 mo, as in Financial health')
     expect(mini).not.toHaveTextContent('$15,500')
@@ -119,7 +121,7 @@ describe('the hero, confirmed', () => {
   })
   it('draws the five parts in order, wide by amount, and a legend that sums to the total', async () => {
     await draw()
-    expect(within(hero()).getByText('$35,500 in all')).toBeInTheDocument()
+    expect(within(shares()).getByText('$35,500 in all')).toBeInTheDocument()
     const segments = [...document.querySelectorAll<HTMLElement>('.avail-flow__bar > i')]
     expect(segments.map(s => s.dataset.part)).toEqual(['unavailable', 'reserve', 'goals', 'commitments', 'free'])
     expect(segments.map(s => s.style.flexGrow)).toEqual(['20000', '4400', '1100', '2000', '8000'])
@@ -139,10 +141,12 @@ describe('the hero, confirmed', () => {
 
 describe('the hero, waiting', () => {
   beforeEach(() => { stored = confirmed().filter(a => a.name !== 'Pension') })
-  it('says how many answers it waits for and asks about the first account', async () => {
+  it('sums the accounts already counted, says how many they are and asks about the first one left', async () => {
     await draw()
     const h = within(hero())
-    expect(h.getByText('Waiting for an answer on 1 account')).toBeInTheDocument()
+    expect(figure()).toHaveTextContent('$15,500')
+    expect(h.getByText('2 of 3 accounts counted')).toBeInTheDocument()
+    expect(h.getByRole('heading', { name: 'Still to answer' })).toBeInTheDocument()
     expect(h.getByText('Pension: can you take this money at once?')).toBeInTheDocument()
     expect(h.getByRole('button', { name: 'Answer' })).toHaveClass('btn--primary')
   })
@@ -161,51 +165,53 @@ describe('the hero, waiting', () => {
 })
 
 describe('the account rows', () => {
-  const chip = (name: string) => row(name).querySelector('.chip')!
-  const caption = (name: string) => row(name).querySelector('.avail-row__caption')!.textContent
-  it('draws each account in its currency with its caption; a chip only when there is something to say', async () => {
+  const state = (name: string) => row(name).querySelector('.avail-row__value')
+  const caption = (name: string) => row(name).querySelector('.avail-row__caption')?.textContent
+  it('draws each account in the base currency with a tick, its own amount and its caption', async () => {
     await draw()
-    expect(row('Checking').querySelector('.avail-row__meta')?.textContent).toBe('Robin USD')
-    expect(row('Checking').querySelector('.lane__avatar')).toHaveTextContent('R')
+    expect(state('Checking')).toHaveTextContent(/^\$10,000Change$/)
+    expect(within(row('Checking')).getByRole('img', { name: 'counted' })).toBeInTheDocument()
+    expect(within(row('Checking')).getByText('Robin')).toBeInTheDocument()
     expect(caption('Checking')).toBe('$2,000 is not to be touched: commitments answered in June 2031, we will ask again in December 2031')
-    expect(chip('Checking')).toBeNull()
+    expect(state('Savings')).toHaveTextContent('$5,500')
     expect(within(row('Savings')).getByText('€5,000')).toBeInTheDocument()
     expect(caption('Savings')).toContain('€5,000 is not to be touched: cushion, goals')
     expect(caption('Pension')).toBe('answered in June 2031, we will ask again in December 2031')
-    expect(chip('Pension')).toHaveTextContent('Not available')
-    expect(chip('Pension')).toHaveAttribute('data-color', 'secondary')
-    expect(screen.queryByText(/^counted/)).toBeNull()
-    expect(within(row('Pension')).getByRole('button', { name: 'Change Pension' })).toHaveClass('btn--quiet')
+    expect(state('Pension')).toHaveTextContent('Not available')
+    expect(state('Pension')!.querySelector('.avail-row__waits')).toBeNull()
+    expect(screen.queryByText(/accounts counted/)).toBeNull()
+    expect(within(row('Pension')).getByRole('button', { name: 'Change Pension' })).toBeInTheDocument()
   })
   it('an overdrawn bank account comes off the free money and says so; a confirmed one without a rate blocks the totals', async () => {
     const overdraft: AccountValue = { name: 'Overdraft', member: 'Noa', class: 'bank', currency: 'USD', value: -300, valueBase: -300 }
     const view = await draw(snap([checking, savings, pension, overdraft]))
-    expect(within(hero()).getByText('$35,200 in all')).toBeInTheDocument()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$7,700')
+    expect(within(shares()).getByText('$35,200 in all')).toBeInTheDocument()
+    expect(figure()).toHaveTextContent('$7,700')
     expect(within(hero()).getByText('The debt of $300 on the bank accounts is taken off.')).toBeInTheDocument()
-    expect(chip('Overdraft')).toHaveTextContent('Negative balance')
+    expect(state('Overdraft')).toHaveTextContent('Negative balance')
     expect(caption('Overdraft')).toBe('a debt: taken off the money at hand')
     expect(within(row('Overdraft')).queryByRole('button')).toBeNull()
     view.unmount()
     await draw(snap([checking, { ...savings, valueBase: null }, pension]))
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('—')
+    expect(figure()).toHaveTextContent('$10,000')
+    expect(within(hero()).getByText('2 of 3 accounts counted')).toBeInTheDocument()
     expect(within(hero()).getByRole('status')).toHaveTextContent('The calculation needs the account currency’s exchange rate')
-    expect(chip('Savings')).toHaveTextContent('No exchange rate')
+    expect(state('Savings')).toHaveTextContent('€5,000No exchange rate')
     expect(caption('Savings')).toBe('not counted until the month\'s exchange rate is known')
     expect(document.querySelector('.avail-flow')).toBeNull()
   })
-  it('base EUR with USD accounts: the minis in EUR, the rows in each account\'s currency', async () => {
+  it('base EUR with USD accounts: the figures and the rows in EUR, each account\'s own amount under its name', async () => {
     const usd = (a: AccountValue): AccountValue => ({ ...a, valueBase: a.valueBase === null ? null : a.value * (a.currency === 'USD' ? 0.9 : 1) })
     await draw(snap([checking, { ...savings, valueBase: 5000 }, pension].map(usd), { baseCurrency: 'EUR' }))
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('€7,200')
-    expect(within(hero()).getByText('€32,000 in all')).toBeInTheDocument()
+    expect(figure()).toHaveTextContent('€7,200')
+    expect(within(shares()).getByText('€32,000 in all')).toBeInTheDocument()
+    expect(state('Checking')).toHaveTextContent('€9,000')
     expect(within(row('Checking')).getByText('$10,000')).toBeInTheDocument()
     expect(caption('Checking')).toContain('$2,000 is not to be touched: commitments')
   })
   it('an earlier answer holds, whatever the balance since, and prefills the editor', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { month: '2031-02', balance: 4800, reserve: 4000, goals: 800 })]
     await draw()
-    expect(chip('Savings')).toBeNull()
     expect(caption('Savings')).toBe('€4,800 is not to be touched: cushion, goals answered in February 2031, we will ask again in August 2031')
     expect(screen.queryByText(/Is it still so/)).toBeNull()
     fireEvent.click(within(row('Savings')).getByRole('button', { name: 'Change Savings' }))
@@ -214,31 +220,31 @@ describe('the account rows', () => {
   it('says nothing was set aside, with the goal', async () => {
     stored = confirmed().filter(a => a.name !== 'Savings')
     await draw()
-    expect(within(hero()).getByText('you have not set anything aside; goal 3 mo')).toBeInTheDocument()
+    expect(within(shares()).getByText('you have not set anything aside; goal 3 mo')).toBeInTheDocument()
   })
   it('an answer that no longer fits the balance says so in its own caption', async () => {
     stored = [...confirmed().filter(a => a.name !== 'Savings'), of(savings, { reserve: 6000 })]
     await draw()
     expect(row('Savings').querySelector('.avail-row__caption')).toHaveTextContent('more is set aside than the account holds: answer again')
-    expect(chip('Savings')).toHaveAttribute('data-color', 'warning')
-    expect(within(hero()).getByText('Waiting for an answer on 1 account')).toBeInTheDocument()
+    expect(state('Savings')!.querySelector('.avail-row__waits')).toBeInTheDocument()
+    expect(within(row('Savings')).queryByRole('img', { name: 'counted' })).toBeNull()
+    expect(within(hero()).getByText('2 of 3 accounts counted')).toBeInTheDocument()
   })
 })
 
 describe('a bank account without an answer', () => {
-  it('counts as available without a chip and offers to set part aside', async () => {
+  it('counts as available and offers to set part aside', async () => {
     stored = confirmed().filter(a => a.name === 'Pension')
     await draw()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$15,500')
-    expect(row('Savings').querySelector('.chip')).toBeNull()
-    expect(row('Savings').querySelector('.avail-row__caption')).toBeEmptyDOMElement()
+    expect(figure()).toHaveTextContent('$15,500')
+    expect(row('Savings').querySelector('.avail-row__caption')).toBeNull()
     expect(within(row('Savings')).getByRole('button', { name: 'Set part aside: Savings' })).toHaveTextContent('Set part aside')
   })
 })
 
 describe('the editor in the row', () => {
   beforeEach(() => { stored = confirmed().filter(a => a.name === 'Checking') })
-  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: new RegExp(`^(Answer:|Change|Set part aside:) ${name}$`) }))
+  const open = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: new RegExp(`^(Answer:|Change|Set part aside:) ${name}(, .*)?$`) }))
   const field = (name: string, label: string) => within(row(name)).getByRole('textbox', { name: label })
   const availableNow = (name: string) => fireEvent.click(within(row(name)).getByRole('button', { name: 'Available at once' }))
   it('hides the fields when the money is not available at once', async () => {
@@ -338,7 +344,7 @@ describe('an answer of half a year ago', () => {
 
   it('is asked about one account at a time, without hiding a figure; "Yes" says it again for this month', async () => {
     await draw()
-    expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('$13,500')
+    expect(figure()).toHaveTextContent('$13,500')
     expect(question()).toHaveTextContent('You answered in December 2030 that $2,000 on Checking is not to be touched. Is it still so?')
     expect(row('Checking').querySelector('.avail-row__caption')).toHaveTextContent(/answered in December 2030$/)
     fireEvent.click(screen.getByRole('button', { name: 'Yes, still so' }))
@@ -382,6 +388,6 @@ it('withholds household totals when capital coverage is incomplete', async () =>
   const snapshot = snap()
   snapshot.capitalCoverage![0].capitalKnown = false
   await draw(snapshot)
-  expect(hero().querySelector('.avail-hero__big')).toHaveTextContent('—')
+  expect(figure()).toHaveTextContent('—')
   expect(hero()).not.toHaveTextContent('$8,000')
 })

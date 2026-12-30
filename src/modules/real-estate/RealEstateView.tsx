@@ -9,7 +9,6 @@ import { equitySteps, latestValuation, securedByMortgage, propertyEquity, proper
 import { useDefaultCurrency } from '../../lib/familySettings'
 import { apiSend } from '../../lib/api'
 import { localToday } from '../../lib/localToday'
-import { PHONE, useMedia } from '../../lib/media'
 import { useConfirm } from '../../lib/notifyState'
 import { recordFromHash, recordHref } from '../../lib/recordLink'
 import { navigate } from '../../lib/router'
@@ -25,16 +24,13 @@ import { PageAction } from '../../pages/admin/ui/PageAction'
 import type { MenuItem } from '../../pages/admin/ui/RowMenu'
 import { useRecordPane } from '../../pages/admin/useRecordPane'
 import { useSingleFlight } from '../../pages/admin/useSingleFlight'
-import { EquityWaterfall } from './view/EquityWaterfall'
+import { EquityGrowth } from './view/EquityGrowth'
 import { NewPropertyDialog } from './view/NewPropertyDialog'
 import { PropertyForm } from './view/PropertyForm'
 import { PropertyHead } from './view/PropertyHead'
-import { PropertyKpis } from './view/PropertyKpis'
+import { PropertySummary } from './view/PropertySummary'
 import { PropertyList, type ListProperty } from './view/PropertyList'
-import { StaleNotice } from './view/StaleNotice'
-import { ValuationEditor, ValuationsTable, type TableValuation } from './view/ValuationsTable'
-import { ValueStepChart } from './view/ValueStepChart'
-import { useWithCurrency } from '../../lib/withCurrency'
+import { ValuationEditor, YearValues, type TableValuation } from './view/YearValues'
 
 interface PropertyInfo {
   name: string
@@ -70,18 +66,15 @@ const AMOUNTS = ['purchase_price', 'value']
 const toValuation = (v: ValuationRow): Valuation => ({ year: Number(v.valuation_year), value: Number(v.value), currency: v.currency })
 
 /**
- * The Real estate screen: the list of properties beside the chosen one — its head with «Enter the <year> valuation» and
- * the «···» menu, the missing-valuation notice, the KPIs and, with a linked loan, the equity row; the value by year, the
- * equity waterfall, the valuations with their editor in place; the chart and the table wait for a value to compare. On a phone (useRecordPane) the list and the property are
- * two screens. The figures are the domain's (realEstate.ts) over the rows and the snapshot's capital.
+ * The Real estate screen: the list of properties beside the chosen one: its head with «Enter the <year>
+ * valuation» and the «···» menu, the value beside the equity and the loan; how the equity grew; the value by year with
+ * its editor. On a phone (useRecordPane) the list and the property are two screens. The figures are the domain's (realEstate.ts) over the rows and the snapshot's capital.
  */
 export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const { t } = useTranslation()
-  const withCurrency = useWithCurrency()
   const confirm = useConfirm()
   const canEdit = useCan('edit')
   const pane = useRecordPane()
-  const phone = useMedia(PHONE)
   const write = useSnapshotWrite(WRITES)
   const snapshot = useSnapshot().data
   const capital = snapshot?.capital ?? null
@@ -147,11 +140,10 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
       const valuations = rows.filter(r => String(r.name) === name).map(r => ({ year: Number(r.valuation_year), value: Number(r.value), currency: String(r.currency ?? '') }))
       const first = rows.find(r => String(r.name) === name)!
       const latest = latestValuation(valuations)
-      const change = valuationChanges(valuations, { price: Number(first.purchase_price), currency: String(first.purchase_currency ?? '') })[0]
       const held = capital?.realEstate.find(r => r.name === name)
       return {
         name, member: String(first.member ?? ''), currency: latest?.currency ?? String(first.purchase_currency ?? ''),
-        value: latest?.value, year: latest?.year ?? null, change: change?.change ?? null,
+        value: latest?.value,
         valueBase: held?.valueBase ?? null, missing: !capital || !held ? 'snapshot' : held.valueBase === null || !Number.isFinite(held.valueBase) ? 'conversion' : null,
         equity: capital ? propertyEquity(capital, name) : null,
       }
@@ -267,10 +259,8 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
   const held = shownName ? capital?.realEstate.find(r => r.name === shownName) : undefined
   const equity = shownName && capital ? propertyEquity(capital, shownName) : null
   const steps = equity && purchase && held ? equitySteps(purchase, { value: held.value, currency: held.currency }, equity.loans) : null
-  /** One valuation, the price itself (or in another currency than the price): no history to draw or list yet */
-  const noHistory = vals.length === 1 && !gain?.amount
-  /** …and nothing is written beside it, which only the table shows */
-  const noTable = noHistory && !vals[0].notes
+  /** «How the equity grew» is drawn: something moved it */
+  const grew = steps !== null && steps.some(s => s.kind !== 'start' && s.kind !== 'end' && s.amount !== 0)
   /** The year a new valuation is for: the closed month's, or the next after a valuation of it or later */
   const enterYear = latest && latest.year >= currentYear ? latest.year + 1 : currentYear
   /** That year has not begun: the button names no year, and the form leaves it to be typed (a missed earlier one) */
@@ -318,8 +308,6 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
 
   const menu: MenuItem[] = canEdit && propInfo ? [
     { label: t('modules.real_estate.menuEdit'), onSelect: startEditProperty },
-    // the only valuation has no table row to edit it from
-    ...(noTable ? [{ label: t('modules.real_estate.menuValue', { year: vals[0].valuation_year }), onSelect: () => startEditValuation(tableRows[0]) }] : []),
     equity
       ? { label: t('modules.real_estate.menuLoan', { name: equity.loans[0].name }), onSelect: () => navigate(recordHref('/loans', equity.loans[0].name)) }
       : { label: t('modules.real_estate.menuLink'), onSelect: () => navigate('/loans') },
@@ -369,52 +357,35 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
                 count={vals.length} saving={saving} submitDisabled={!referencesReady} onSubmit={() => void runSave(updatePropertyInfo)} onCancel={() => void discard(cancelEditors)} />
             ) : (
               <>
-                <PropertyHead name={propInfo.name} member={propInfo.member} members={familyOrder} currency={latest?.currency ?? propInfo.purchase_currency} purchaseDate={propInfo.purchase_date}
+                <PropertyHead name={propInfo.name}
                   enter={canEdit ? { label: yearAhead ? t('modules.real_estate.enterAny') : t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
                   menu={menu} />
-                {stale && latest && <StaleNotice year={currentYear} valued={latest.year} />}
+                {stale && latest && <p className="re-stale">{t('modules.real_estate.staleValue', { year: currentYear, valued: latest.year })}</p>}
                 {latest && (
-                  <PropertyKpis latest={latest} purchase={purchase} gain={gain}
+                  <PropertySummary latest={latest} purchase={purchase} gain={gain}
                     base={capital && snapshot ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null}
-                    equity={equity} loanHref={equity ? recordHref('/loans', equity.loans[0].name) : null} />
+                    equity={equity} loanHref={equity ? recordHref('/loans', equity.loans[0].name) : null} showPurchase={!grew} />
                 )}
               </>
             )}
           </section>
 
-          {latest && !noHistory && (
-            <section className="admin-panel admin-chart" aria-labelledby="re-chart-title">
-              <div className="card-hd--row acc-card__hd">
-                <h2 className="card-hd" id="re-chart-title">{t('modules.real_estate.chart.title')}</h2>
-                <span className="acc-card__meta">{withCurrency(t('modules.real_estate.chart.meta'), latest.currency)}</span>
-              </div>
-              <ValueStepChart name={propInfo.name} purchase={purchase} currency={latest.currency} currentYear={currentYear} compact={phone}
-                valuations={valuations.filter(v => v.currency === latest.currency)} />
-              <div className="chart-key re-key">
-                <span><i className="re-key__step" />{t('modules.real_estate.chart.keyStep')}</span>
-                {purchase.currency === latest.currency && <span><i className="re-key__buy" />{t('modules.real_estate.chart.keyBuy')}</span>}
-                {!valuations.some(v => v.year >= currentYear) && <span><i className="re-key__now" />{t('modules.real_estate.chart.keyNow', { year: currentYear, valued: latest.year })}</span>}
-                <span><i className="chart-key__bar re-key__bar" />{t('modules.real_estate.chart.keyBar')}</span>
-              </div>
-            </section>
-          )}
-
-          {steps && month && <EquityWaterfall steps={steps} currency={purchase.currency} month={month} compact={phone} mortgage={!!equity && securedByMortgage(equity.loans)} />}
-
-          {(!noTable || addingValuation || editingRowid !== null) && <ValuationsTable
-            valuations={tableRows}
-            currency={latest?.currency ?? purchase.currency}
-            actions={canEdit ? { edit: startEditValuation, remove: v => void deleteValuation(v.rowid) } : null}
-            adding={canEdit && addingValuation ? (
-              <ValuationEditor data={newValuation} setData={setNewValuation} currencies={currencies} saving={saving} submitDisabled={!referencesReady}
-                compare={latest ? { ...latest, price: purchase.price, priceCurrency: purchase.currency } : null} placeholder={latest?.value}
-                saveLabel={t('data.common.addTag')} onSave={() => void runSave(addValuation)} onCancel={() => void discard(cancelEditors)} />
-            ) : null}
-            editing={canEdit && editingRowid !== null ? {
-              rowid: editingRowid,
-              editor: <ValuationEditor data={editData} setData={setEditData} currencies={currencies} saving={saving} submitDisabled={!referencesReady} compare={null}
-                saveLabel={t('data.common.save')} onSave={() => void runSave(saveEditValuation)} onCancel={() => void discard(cancelEditors)} />,
-            } : null} />}
+          <div className="record-pair">
+            {grew && steps && <EquityGrowth steps={steps} currency={purchase.currency} mortgage={!!equity && securedByMortgage(equity.loans)} />}
+            <YearValues
+              valuations={tableRows}
+              actions={canEdit ? { edit: startEditValuation, remove: v => void deleteValuation(v.rowid) } : null}
+              editor={canEdit && addingValuation ? {
+                rowid: null,
+                form: <ValuationEditor data={newValuation} setData={setNewValuation} currencies={currencies} saving={saving} submitDisabled={!referencesReady}
+                  compare={latest ? { ...latest, price: purchase.price, priceCurrency: purchase.currency } : null} placeholder={latest?.value}
+                  saveLabel={t('data.common.addTag')} onSave={() => void runSave(addValuation)} onCancel={() => void discard(cancelEditors)} />,
+              } : canEdit && editingRowid !== null ? {
+                rowid: editingRowid,
+                form: <ValuationEditor data={editData} setData={setEditData} currencies={currencies} saving={saving} submitDisabled={!referencesReady} compare={null}
+                  saveLabel={t('data.common.save')} onSave={() => void runSave(saveEditValuation)} onCancel={() => void discard(cancelEditors)} />,
+              } : null} />
+          </div>
         </div>
       ) : (
         <div className="empty record-empty">{listed.length > 0 ? t('modules.real_estate.pick') : t('modules.real_estate.addFirst')}</div>

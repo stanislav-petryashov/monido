@@ -1,27 +1,27 @@
 import { Freshness } from '../../src/components/layout/Freshness'
+import { NotFound } from '../../src/components/layout/NotFound'
 import { PageError } from '../../src/components/PageError'
 import { WarningsBanner } from '../../src/components/WarningsBanner'
 import { SetupBar } from '../../src/pages/setup/SetupBar'
 import { SetupLoadError } from '../../src/pages/setup/SetupLoadError'
-import { monthWindow } from '../../src/domain/overviewBlocks'
 // The components of src/components/cards, src/pages/admin/ui, src/components/charts and src/components/finance. Data
 // only (react-refresh); the stateful ones go through design/samples.tsx.
+import { BarList } from '../../src/components/cards/BarList'
+import { FactList } from '../../src/components/cards/FactList'
 import { KpiCell } from '../../src/components/cards/KpiCell'
 import { MetricExplainer } from '../../src/components/cards/MetricExplainer'
 import { RecordKpis } from '../../src/components/cards/RecordKpis'
 import { StatRow } from '../../src/components/cards/StatRow'
 import { StatusCard } from '../../src/components/cards/StatusCard'
 import { ZoneChip } from '../../src/components/cards/ZoneChip'
-import { ZoneBar } from '../../src/components/cards/ZoneBar'
+import { ZoneBar, ZoneScale } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
-import { WaterfallSvg } from '../../src/components/charts/WaterfallSvg'
-import { AllocationMeter } from '../../src/components/finance/AllocationMeter'
+import { PeriodLine } from '../../src/components/charts/PeriodLine'
 import { AvailabilityPanel } from '../../src/components/finance/AvailabilityPanel'
 import ClosedMonthResult from '../../src/components/finance/ClosedMonthResult'
-import { FinancialAnswers } from '../../src/components/finance/FinancialAnswers'
 import { ForecastPanel } from '../../src/components/finance/ForecastPanel'
-import { QuestionAnswer, QuestionPanel } from '../../src/components/finance/QuestionPanel'
+import { QuestionAnswer } from '../../src/components/finance/QuestionPanel'
 import { initialCapitalHistoryState } from '../../src/lib/capitalHistory'
 import { AdminReadNotice } from '../../src/pages/admin/ui/AdminReadNotice'
 import { AmountInput } from '../../src/pages/admin/ui/AmountInput'
@@ -46,7 +46,7 @@ import { TermInput } from '../../src/pages/admin/ui/TermInput'
 import { UnitSelect } from '../../src/pages/admin/ui/UnitSelect'
 import { makeSnapshot } from '../../tests/helpers/snapshot'
 import type { DesignEntry } from '../registry'
-import { Amounts, CloseOwnerGroupSample, FormDialogSample, HistorySample, NavigationSample, Stateful } from '../samples'
+import { Amounts, CloseOwnerGroupSample, FormDialogSample, NavigationSample, Stateful } from '../samples'
 
 const snapshot = makeSnapshot()
 const lastMonth = snapshot.history.at(-1)!.date.slice(0, 7)
@@ -65,6 +65,9 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'retry', render: () => <PageError onRetry={noop} /> },
     { label: 'retry in progress', render: () => <PageError onRetry={noop} retrying /> },
   ] },
+  { name: 'NotFound', use: 'The card the shell shows at an address without a page.', kind: 'component', from: 'src/components/layout/NotFound.tsx', owner: T, variants: [
+    { label: 'unknown address', render: () => <NotFound /> },
+  ] },
   { name: 'SetupLoadError', use: 'A failed wizard read with step-specific recovery text.', kind: 'component', from: 'src/pages/setup/SetupLoadError.tsx', owner: 'src/styles/setup.css', variants: [
     { label: 'step error', render: () => <SetupLoadError onRetry={noop} /> },
   ] },
@@ -79,8 +82,8 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'one warning', render: () => <WarningsBanner warnings={[{ code: 'short_history' }]} /> },
     { label: 'multiple warnings', render: () => <WarningsBanner warnings={[{ code: 'short_history' }, { code: 'missing_cashflow', params: { name: 'Savings', member: 'Alex', month: lastMonth } }]} /> },
   ] },
-  { name: 'WindowChart', use: 'The chart of a selected history window and its monthly changes, on Overview, Assets and account records.', kind: 'component', from: 'src/pages/overview/WindowChart.tsx', owner: 'src/styles/wchart.css', variants: [
-    { label: 'assets', render: () => <HistorySample window={monthWindow(snapshot.history, lastMonth, 13)} /> },
+  { name: 'PeriodLine', use: 'One value by month as a quiet line on a labelled scale, the chosen period in blue; with `before`, the year before as a pale line: on Assets and in an account.', kind: 'component', from: charts('PeriodLine.tsx'), owner: 'src/styles/wchart.css', variants: [
+    { label: 'the last month', render: () => <PeriodLine points={snapshot.history.slice(-13).map(p => ({ month: p.date.slice(0, 7), value: p.assets }))} from={snapshot.history.at(-2)!.date.slice(0, 7)} fmtCompact={v => `${Math.round(v / 1000)}K`} label="Assets by month" /> },
   ] },
   { name: 'AppNavigation', use: 'The application menu at desktop, tablet and phone widths: sidebar, drawer and bottom bar.', kind: 'pattern', from: 'src/components/layout/AppShell.tsx', owner: 'src/styles/shell.css', variants: [
     { label: 'responsive navigation', render: () => <NavigationSample /> },
@@ -93,17 +96,26 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'RecordKpis', use: 'A row of facts (dl.kpis--facts: one rule over the row, hairlines between the cells) on a record, a goal or the cash flow page; tone colours the line under a value, bad the value; a page\'s strip is KpiCell.', kind: 'component', from: cards('RecordKpis.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'three cells', render: () => <Amounts>{a => <RecordKpis label="Account figures" cells={[{ key: 'b', label: 'Balance', value: a('$12,400'), meta: 'September 2026' }, { key: 'r', label: 'Return', value: '4.1%', meta: null }, { key: 'c', label: 'Change', value: a('+$300'), meta: 'over the month' }]} />}</Amounts> },
   ] },
+  { name: 'FactList', use: 'Facts as lines in a record: the name with its note on the left, the figure on the right, a total last; not a table and not a row of KPIs (RecordKpis).', kind: 'component', from: cards('FactList.tsx'), owner: 'src/styles/record-detail.css', variants: [
+    { label: 'with a note and a total', render: () => <Amounts>{a => <FactList rows={[{ key: 'm', label: 'Over the month', value: a('+$1,720') }, { key: 'y', label: 'Over the year', note: '+9.6%', value: a('+$920') }, { key: 't', label: 'Now', value: a('$10,520'), total: true }]} />}</Amounts> },
+  ] },
+  { name: 'BarList', use: 'Amounts of one kind compared by length: the name, a bar, the figure (what comes in by category, a value by year); not progress towards a target (ProgressTrack).', kind: 'component', from: cards('BarList.tsx'), owner: 'src/styles/record-detail.css', variants: [
+    { label: 'default', render: () => <Amounts>{a => <BarList rows={[{ key: 1, name: 'Salary', pct: 77, value: a('$24,000') }, { key: 2, name: 'Rent', pct: 16, value: a('$5,000') }]} />}</Amounts> },
+  ] },
   { name: 'StatRow', use: 'A label and a value on one line inside a card; not a table.', kind: 'component', from: cards('StatRow.tsx'), owner: T, variants: [
     { label: 'default', render: () => <Amounts>{a => <StatRow label="Liquid money" value={a('$15,580')} />}</Amounts> },
   ] },
-  { name: 'StatusCard', use: 'A health indicator card: value, zone bar, advice; only on Financial health.', kind: 'component', from: cards('StatusCard.tsx'), owner: T, variants: [
+  { name: 'StatusCard', use: 'A health indicator row: the four zones, the value and its assessment, the borders and the advice when pressed; only on Financial health.', kind: 'component', from: cards('StatusCard.tsx'), owner: 'src/styles/status-card.css', variants: [
     { label: 'green', render: () => <StatusCard label="Emergency fund" value="10 mo" zone="green" thresholds={[1, 3, 6]} inverse={false} unit="mo" advice="Enough for a lost income." /> },
     { label: 'not graded yet', render: () => <StatusCard label="Financial independence" value="0%" zone={null} ungraded="Not yet" thresholds={[5, 15, 25]} inverse={false} unit="%" /> },
     { label: 'unknown', render: () => <StatusCard label="Savings rate" value="—" zone={null} thresholds={[5, 10, 20]} inverse={false} unit="%" /> },
   ] },
   { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('ZoneChip.tsx'), owner: T, variants:
     (['red', 'amber', 'green', 'excellent'] as const).map(zone => ({ label: zone, render: () => <ZoneChip zone={zone} /> })) },
-  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the current zone lit.', kind: 'component', from: cards('ZoneBar.tsx'), owner: T, variants: [
+  { name: 'ZoneScale', use: 'The four zones alone with the current one lit, in a row whose words name the zone; the borders are in ZoneBar.', kind: 'component', from: cards('ZoneBar.tsx'), owner: 'src/styles/status-card.css', variants: [
+    { label: 'good', render: () => <ZoneScale zone="green" /> },
+  ] },
+  { name: 'ZoneBar', use: 'The thresholds of a health indicator as a bar with the current zone lit.', kind: 'component', from: cards('ZoneBar.tsx'), owner: 'src/styles/status-card.css', variants: [
     { label: 'amber', render: () => <ZoneBar zone="amber" thresholds={[1, 3, 6]} inverse={false} unit="mo" /> },
   ] },
   { name: 'MetricExplainer', use: 'How a metric is calculated (its facts and notes) in the info popover of a card title (Goals forecasts).', kind: 'component', from: cards('MetricExplainer.tsx'), owner: T, variants: [
@@ -164,7 +176,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'missing', render: () => <OwnerField value="" members={['Alex', 'Robin']} submitted onChange={noop} /> },
   ] },
   { name: 'SignButton', use: 'The ± button of a signed amount on a touchscreen; NumberInput draws it itself, never by hand.', kind: 'component', from: admin('SignButton.tsx'), owner: A, variants: [
-    { label: 'default', render: () => <SignButton value="120" onToggle={noop} /> },
+    { label: 'default', render: () => <SignButton label="Balance" value="120" onToggle={noop} /> },
   ] },
   { name: 'TagList', use: 'A reference list as removable tags with an add field (currencies, members).', kind: 'component', from: admin('TagList.tsx'), owner: A, variants: [
     { label: 'with add field', render: () => <Stateful initial="">{(v, set) => <TagList label="Members" tags={[{ key: 1, text: 'Alex' }, { key: 2, text: 'Sam', fixed: true }]} onRemove={noop} value={v} onChange={set} onAdd={noop} placeholder="Name" />}</Stateful> },
@@ -191,9 +203,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'CapitalHistoryPanel', use: 'The net-worth history with its switches (Assets); the ECharts area chart inside.', kind: 'component', from: charts('CapitalHistoryPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <CapitalHistoryPanel history={snapshot.history} state={initialCapitalHistoryState()} onChange={noop} /> },
   ] },
-  { name: 'WaterfallSvg', use: 'A waterfall of changes from a start to an end total, in plain SVG.', kind: 'component', from: charts('WaterfallSvg.tsx'), owner: 'src/styles/assets.css', variants: [
-    { label: 'default', render: () => <Amounts>{a => <WaterfallSvg label="Change of assets" start={{ name: 'Start', value: 100, label: a('$100') }} steps={[{ key: 'a', name: 'Savings', from: 100, to: 130, label: a('+$30') }, { key: 'b', name: 'Broker', from: 130, to: 120, label: a('−$10') }]} end={{ name: 'End', value: 120, label: a('$120') }} />}</Amounts> },
-  ] },
+
   // finance
   { name: 'ClosedMonthResult', use: 'The summary of a month just closed (Overview with ?month=): what we did, milestones, the recap.', kind: 'component', from: finance('ClosedMonthResult.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'the last month', render: () => <ClosedMonthResult month={lastMonth} snapshot={snapshot} /> },
@@ -201,16 +211,10 @@ export const MORE_ENTRIES: DesignEntry[] = [
   { name: 'AvailabilityPanel', use: 'Available money: the family flow, the reserve, goals and each account (Assets → Available money).', kind: 'component', from: finance('AvailabilityPanel.tsx'), owner: 'src/styles/availability.css', variants: [
     { label: 'default', render: () => <AvailabilityPanel snapshot={snapshot} /> },
   ] },
-  { name: 'FinancialAnswers', use: 'The questions-and-answers block of Overview and Health.', kind: 'component', from: finance('FinancialAnswers.tsx'), owner: 'src/styles/finance.css', variants: [
-    { label: 'overview', render: () => <FinancialAnswers snapshot={snapshot} page="overview" /> },
-  ] },
   { name: 'ForecastPanel', use: 'The cash forecast what-if on Income and expenses.', kind: 'component', from: finance('ForecastPanel.tsx'), owner: 'src/styles/finance.css', variants: [
     { label: 'default', render: () => <ForecastPanel snapshot={snapshot} /> },
   ] },
-  { name: 'QuestionPanel', use: 'One question and its answer in a card; the frame of FinancialAnswers.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
-    { label: 'default', render: () => <QuestionPanel question="Can we afford a car?" answer={<QuestionAnswer>Yes, in 14 months of saving.</QuestionAnswer>} /> },
-  ] },
-  { name: 'AllocationMeter', use: 'How much of a total is split into categories: a meter with the rest.', kind: 'component', from: finance('AllocationMeter.tsx'), owner: 'src/styles/allocation.css', variants: [
-    { label: 'part allocated', render: () => <AllocationMeter label="Expenses" summary={{ total: 1000, allocated: 700, rest: 300, over: [] }} /> },
+  { name: 'QuestionAnswer', use: 'The answer of a question that a Disclosure row asks; hidden whole in privacy mode.', kind: 'component', from: finance('QuestionPanel.tsx'), owner: 'src/styles/finance.css', variants: [
+    { label: 'default', render: () => <QuestionAnswer answer="Yes, in 14 months of saving." /> },
   ] },
 ]

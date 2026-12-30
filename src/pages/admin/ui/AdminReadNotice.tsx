@@ -14,7 +14,8 @@ export function AdminReadNotice({ queries }: { queries: readonly AdminReadQuery[
   const [retrying, setRetrying] = useState(false)
   const failed = queries.filter(query => query.error)
   if (!failed.length && !retrying) return null
-  return <PageError retrying={retrying || failed.some(query => query.isFetching)} onRetry={() => {
+  // a plain button: the screen under the notice has a primary one of its own
+  return <PageError className="card card--p page-message" retrying={retrying || failed.some(query => query.isFetching)} onRetry={() => {
     setRetrying(true)
     void Promise.allSettled(failed.map(query => query.refetch())).finally(() => setRetrying(false))
   }} />

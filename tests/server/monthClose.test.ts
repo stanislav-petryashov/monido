@@ -67,6 +67,22 @@ describe('month close on SQLite', () => {
     expect((await getMonthCloseState(db, NOW)).flowHints['["Quillmark Bank","Robin"]']?.expense).toEqual({ last: 1, steady: false })
   })
 
+  it('says whether the month adds up, early payments counted, a foreign account at the month-end rate', async () => {
+    db.sqlite.exec(`
+      INSERT OR IGNORE INTO currencies (code) VALUES ('USD');
+      INSERT INTO app_settings (key, value) VALUES ('currency', 'RUB') ON CONFLICT (key) DO UPDATE SET value = 'RUB';
+      INSERT INTO fx_rates (date, currency, per_usd, source_date) VALUES ('2031-06-30', 'RUB', 80, '2031-06-30');
+      INSERT INTO loans (name, issue_date, principal, rate, term_months, monthly_payment, currency, member) VALUES ('Car', '2031-01-15', 1200, 0, 12, 100, 'RUB', 'Robin');
+      INSERT INTO loan_early_payments (loan_name, payment_date, amount, strategy) VALUES ('Car', '2031-06-20', 50, 'reduce_term');
+    `)
+    expect((await getMonthCloseState(db, NOW)).check).toBeNull()
+    const dollars = { ...account('Dollars', 10), currency: 'USD', active: 10, expense: 0, added: true }
+    const { check, loanPayments } = await saveDraft(db, '2031-06', { rows: [account('Quillmark Bank', 120), dollars] }, NOW)
+    expect(loanPayments[0].amount).toBe(100)
+    // 10 + $10 in, 5 out, 100 and 50 to the loan; the accounts gained 20 + $10
+    expect(check).toMatchObject({ currency: 'RUB', accounts: 2, income: 810, expense: 5, loans: 100, early: 50, expected: 655, actual: 820, gap: -165, material: true })
+  })
+
   it('keeps a draft across calls and reflects it in the state', async () => {
     const state = await saveDraft(db, '2031-06', { rows: [{ ...full.rows[0], balance: 120 }] }, NOW)
     expect(state.rows.find(r => r.name === 'Quillmark Bank')?.balance).toBe(120)

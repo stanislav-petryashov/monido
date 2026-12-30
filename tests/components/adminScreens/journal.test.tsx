@@ -7,7 +7,7 @@ import { LoansView } from '../../../src/pages/admin/LoansView'
 import { ru, withLanguage } from '../../helpers/i18n'
 import { applyFamilyLanguage, currentLanguage } from '../../../src/i18n/client'
 import { jsonResponse, stubApi } from '../../helpers/http'
-import { fmtMonth } from '../../../src/lib/formatters'
+import { fmtMonth, fmtMonthName } from '../../../src/lib/formatters'
 import { renderAdmin as renderPage, stubPrivacyOn } from '../../helpers/render'
 import { header } from '../../helpers/adminScreens'
 
@@ -190,7 +190,8 @@ describe('The Data section in Russian', () => {
       expect(await within(header()).findByRole('button', { name: ru('data.accounts.add') })).toBeInTheDocument()
       await screen.findByRole('button', { name: /Brisaluna Bank/ })
       expect(screen.getByRole('button', { name: ru('data.accounts.menu') })).toBeInTheDocument()
-      expect(await screen.findAllByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonth('2031-05') }) })).toHaveLength(2)
+      expect(await screen.findByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonthName('2031-05') }) })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonth('2031-05') }) })).toBeInTheDocument()
     })
   })
 
@@ -198,9 +199,8 @@ describe('The Data section in Russian', () => {
     await withLanguage('ru-RU', async () => {
       stubApi({ loans: [{ rowid: 1, name: 'Car loan', principal: 24000, rate: 7.5, term_months: 24, monthly_payment: 1079.99, issue_date: '2023-06-01', payment_day: null, currency: 'RUB', member: 'Noa', type: 'consumer', status: 'closed', closed_date: '2025-06-02' }] })
       renderPage(<DataPage screen={LoansView} />)
-      expect(await screen.findByText(ru('data.loans.closedOn', { date: '02.06.2025' }))).toBeInTheDocument()
-      expect(screen.getByText(ru('data.loans.listing.closed', { date: '02.06.2025' }))).toBeInTheDocument()
-      expect(screen.getByText(ru('data.loans.head.issued', { date: '01.06.2023' }))).toBeInTheDocument()
+      expect(await screen.findByText(ru('data.loans.listing.closed', { date: '02.06.2025' }))).toBeInTheDocument()
+      expect(screen.getByText(/2023, /)).toHaveTextContent(`${ru('data.loans.head.issued', { date: '01.06.2023' })}, ${ru('data.loans.listing.closed', { date: '02.06.2025' })}`)
     })
   })
 })

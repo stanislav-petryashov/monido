@@ -7,15 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Joint" as the owner of an account, a loan or a property the family holds together, in families of two or more. It is counted once and not split between people.
+
 ### Changed
 
 - A new look in blue on every page, in both themes: white panels without borders on a tinted ground, the logo and the app icon included. Switches, notices, bars and lists look the same everywhere.
 - "Overview" opens with "What net worth is made of": every account, property and loan with its owner, amount and change over the month, joined to its share of a ring where one tick is 1% of everything you have. It replaces "Accounts and debts" at the end of the page.
 - "Overview" names the accounts and loans behind each cause of the month's change, and "Next payments" lists the next payment of every loan.
+- "Assets" is a panel per owner under one figure and one chart. Press a person, an account or a property to see its year; the switch by type, owner and currency and the separate change and composition charts are gone.
+- "Income and expenses" opens with where the money came from and where it went, drawn as a flow, with the figures of the period beside it. When more was spent than came in, it shows what was taken from savings. Choose one person beside the period and the whole page is theirs. The chart by month starts at zero; the split of income into active and passive is no longer on this page.
+- "Categories": the months are one row with the share split, and each account says only what is left to split, with the month's share and what is left beside the list. A month still being closed is split in "Close month". Categories show two of each kind until "Show all".
+- The savings rate is rounded once, so "Financial health" and "Income and expenses" show the same figure.
+- "Accounts": the balance, its change over the month and the year and the chart are one card, with last year always drawn as a pale line; the chart of all time is in the account's "···" menu. What comes in and what goes out are two cards by category. The month-by-month table of changes, the chart of income and expenses, the range of the balance and the remarks under it are gone: the monthly history has the same figures.
+- "Loans": every loan shows how much of it is repaid, in the list and as the main figure of its card, with the time and interest the early payments cut off. Early payments are lines you press to edit; "Next payments" lists four, and "Full schedule" has every one. The charts of payments, of when loans end and of the loan term are gone, and so are the debt at the end of the last month, the total still to pay and the term without early payments.
+- "Real estate": the value, the share of it that is yours and what is left on the loan are one card; how the equity grew is an addition you can read line by line, and the value by year is a list of bars where a press edits the year. The average growth per year, the loan's share, the yearly change in money and the step chart are gone; a year's note is in its editor.
+- "Close month": the accounts are one list with a summary beside it: the share filled in, the accounts left, the change since last month and the close button, always in view.
+- "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.
+- An address without a page says "No such page" with a way to "Overview" instead of opening "Overview" silently. A failed load and a page that could not be shown look the same way and say what to do.
+- "Available money" shows the sum of the accounts already counted at once, instead of waiting for every answer, with the question still open beside the list. Accounts you have answered about are ticked.
+- "Financial health" is one list with the zone of every indicator in sight, and beside it how many are in good shape and the one to start with. Indicators that need work no longer open by themselves.
+- "Advisor" is one card: what you can ask, each question with a button that copies it, and beside it the ready-made question to copy.
+- Notes and warnings inside a card are plain lines of text without a coloured plate, "Replace or delete data" in Settings included.
+- "Goals" shows the share saved large, says how much more a month makes every deadline, and names the month each goal is reached in the list. The shares chart and table became a short queue: who gets how much, from when and by what month. The 5–11% return band, the needed amount per goal and the three-month average are gone.
 - The main button of a page stands last in the title row, after the currency switch.
 
 ### Fixed
 
+- "Overview" and "Goals" name the same amount to add a month so that every goal makes its deadline.
+- "Income and expenses" names a large one-off category when that is what raised the spending, and marks a category that has no usual amount.
+- A month with a balance between two months without one shows as a point on the charts of "Accounts" and "Assets".
+- The chart of an owner whose last account is closed goes to zero instead of stopping.
+- The savings rate is the same on "Financial health" and "Income and expenses": one of them could be 0.1% lower because it was rounded twice.
 - The figures at the top of "Loans" and "Real estate" kept their columns on a narrow screen only after "Accounts" had been opened.
 
 ## [2.4.0] - 2026-12-29

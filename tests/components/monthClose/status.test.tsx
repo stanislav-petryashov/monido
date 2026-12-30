@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react'
-import { base, renderScreen, stubState } from '../../helpers/monthClose'
+import { breakDownButton, base, renderScreen, stubState } from '../../helpers/monthClose'
 
 describe('month close persistence announcement', () => {
   it('starts with an empty polite atomic status', async () => {
@@ -79,7 +79,7 @@ it('announces allocation-only saves without draft timestamps or financial detail
   const records = { ...noSpending, categories: [{ id: 2, name: 'Housing', kind: 'mandatory', flow: 'expense', oneOff: false }], accounts: [{ month: '2031-06', bank: 'Sentinel Bank', member: 'Robin', currency: 'RUB', totals: { active: 0, passive: 0, expense: 500 }, items: [{ categoryId: 2, amount: 20 }], allocated: { active: 0, passive: 0, expense: 20 }, orphaned: false }] }
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => jsonResponse(String(input).startsWith('/api/spending') ? records : state)))
   renderScreen()
-  fireEvent.click(await screen.findByRole('button', { name: 'By category: Sentinel Bank' }))
+  fireEvent.click(await breakDownButton('Sentinel Bank'))
   const input = within(screen.getByRole('group', { name: 'Categories: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
   input.focus()
   fireEvent.change(input, { target: { value: '30' } })
@@ -259,7 +259,7 @@ it('keeps Saving while draft settles and allocation work remains in flight', asy
   fireEvent.change(balance, { target: { value: '11' } })
   fireEvent.blur(balance)
   await waitFor(() => expect(draftWrites).toBe(1))
-  fireEvent.click(screen.getByRole('button', { name: 'By category: Sentinel Bank' }))
+  fireEvent.click(await breakDownButton('Sentinel Bank'))
   const input = within(screen.getByRole('group', { name: 'Categories: Sentinel Bank' })).getByLabelText('Amount: Expense line 1')
   input.focus()
   fireEvent.change(input, { target: { value: '30' } })

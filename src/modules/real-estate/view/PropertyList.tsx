@@ -1,13 +1,10 @@
+import { ownerName } from '../../../lib/ownerName'
 import { useTranslation } from 'react-i18next'
 import { propertyTotal, type PropertyEquity } from '../../../domain/realEstate'
 import { useMoney } from '../../../lib/privacy'
 import { OwnerAvatar } from '../../../components/ui/OwnerAvatar'
-import { useSignedMoney } from './money'
-import '../../../styles/assets.css'
 import '../../../styles/accounts.css'
 import '../../../styles/real-estate.css'
-import { MetaList } from '../../../components/ui/MetaList'
-import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 /** A property as the list shows it */
 export interface ListProperty {
@@ -17,10 +14,6 @@ export interface ListProperty {
   currency: string
   /** The latest valuation in the property's currency; undefined — none */
   value: number | undefined
-  /** Its year; null — none */
-  year: number | null
-  /** The latest valuation's change against the one before (the first: against the price); null — none; 0 is not shown */
-  change: number | null
   /** Its value in the snapshot's currency there; null — not in the snapshot, or no rate */
   valueBase: number | null
   /** Why its base value is unavailable. */
@@ -44,14 +37,12 @@ interface PropertyListProps {
 
 /**
  * The Real estate list: «Properties» with their total in the snapshot's currency, a row per property — the owner's
- * avatar (while any property has an owner), the name and the latest valuation, «owner, currency», the latest valuation's
- * change when there is one and, for a property with a linked loan, its equity. Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
+ * avatar (while any property has an owner), the name and the latest valuation, under them the owner and the equity (all of
+ * the value without a linked loan). Keeps `side-list` / `side-list__item`: the record pane hides and refocuses through them.
  */
 export function PropertyList({ label, properties, members, baseCurrency, selected, onSelect, empty }: PropertyListProps) {
   const { t } = useTranslation()
-  const several = useSeveralCurrencies()
   const money = useMoney()
-  const signedMoney = useSignedMoney()
   const total = propertyTotal(properties.map(p => p.valueBase))
   const missingSnapshot = properties.some(p => p.missing === 'snapshot')
   const missingConversion = properties.some(p => p.missing === 'conversion')
@@ -59,7 +50,7 @@ export function PropertyList({ label, properties, members, baseCurrency, selecte
   return (
     <div className="side-list acc-list" role="group" aria-label={label}>
       <div className="acc-group__hd">
-        <span className="acc-group__title"><i className="asset-swatch asset-tone--re" aria-hidden="true" />{label}</span>
+        <h2 className="acc-group__title">{label}</h2>
         {properties.length > 0 && <span className="num">{total === null || !baseCurrency ? '—' : money(total, baseCurrency)}</span>}
       </div>
       {properties.map(p => (
@@ -68,11 +59,10 @@ export function PropertyList({ label, properties, members, baseCurrency, selecte
           {p.member ? <OwnerAvatar member={p.member} members={members} /> : owned && <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
           <span className="record-row__name">{p.name}</span>
           <span className="record-row__bal num">{p.value === undefined ? '' : money(p.value, p.currency)}</span>
-          <span className="record-row__meta"><MetaList items={[p.member, several && p.currency]} /></span>
-          {!!p.change && p.year !== null && <span className="record-row__chg num">{t('modules.real_estate.changeFor', { change: signedMoney(p.change, p.currency), year: p.year })}</span>}
-          {p.equity && baseCurrency && (
-            <span className="re-row__eq">{t('modules.real_estate.equityOf', { equity: p.equity.equityBase === null ? '—' : money(p.equity.equityBase, baseCurrency) })}</span>
-          )}
+          <span className="record-row__meta">{[
+            p.member && ownerName(p.member),
+            baseCurrency && (p.equity ? t('modules.real_estate.equityOf', { equity: p.equity.equityBase === null ? '—' : money(p.equity.equityBase, baseCurrency) }) : p.missing !== 'snapshot' && t('modules.real_estate.allOwn')),
+          ].filter(Boolean).join(', ')}</span>
         </button>
       ))}
       {missingSnapshot && <p>{t('modules.real_estate.notInSnapshot')}</p>}

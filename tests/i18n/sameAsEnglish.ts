@@ -60,6 +60,7 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'pages.accounts.heat.unit.one',
   ],
   'es-ES': [
+    'monthClose.loans.total',
     'app.title',
     'common.versionShort',
     'demo.pill.short',
@@ -68,7 +69,6 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'users.signIn.switch.flow.botFather',
     'users.columns.telegram',
     'ux.settingsGeneral',
-    'goalsPage.shares.total',
     'data.common.datePart.d',
     'data.common.datePart.m',
     'data.journal.human.no',
@@ -81,6 +81,7 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'modules.cashflow.spending.defaults.cashback',
   ],
   'fr-FR': [
+    'monthClose.loans.total',
     'data.journal.viaClaude',
     'data.journal.viaTelegram',
     'data.common.actions',
@@ -102,7 +103,6 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'users.signIn.switch.flow.botFather',
     'users.columns.telegram',
     'notifications.title',
-    'goalsPage.shares.total',
     'data.common.datePart.m',
     'data.field.type',
     'data.field.date',
@@ -124,6 +124,7 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'data.statement.column.date',
   ],
   'pt-BR': [
+    'monthClose.loans.total',
     'app.title',
     'common.versionShort',
     'nav.menu',
@@ -131,7 +132,6 @@ export const SAME_AS_ENGLISH: Record<string, readonly string[]> = {
     'users.signIn.switch.flow.stage0',
     'users.signIn.switch.flow.botFather',
     'users.columns.telegram',
-    'goalsPage.shares.total',
     'data.common.datePart.d',
     'data.common.datePart.m',
     'data.params.rateValue',

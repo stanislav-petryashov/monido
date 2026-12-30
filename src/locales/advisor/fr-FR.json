@@ -112,10 +112,12 @@
       },
       "manual": {
         "heading": "Interroger Claude sur l’argent de la famille",
-        "text": "Claude est un assistant IA. Relisez la question toute prête, copiez-la et collez-la dans votre conversation avec Claude. Monido lui-même n’envoie rien. La question contient les montants réels, même s’ils sont masqués à l’écran.",
-        "preview": "Prévisualiser la question"
+        "text": "Copiez la question toute prête et collez-la dans votre conversation avec Claude. Monido lui-même n’envoie rien.",
+        "preview": "Question sur le patrimoine familial",
+        "note": "La question contient les montants réels, même s’ils sont masqués à l’écran."
       },
-      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter."
+      "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter.",
+      "copyQuestion": "Copier : {{question}}"
     }
   }
 }

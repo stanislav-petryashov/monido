@@ -35,15 +35,14 @@ describe('hints in the rows', () => {
     expect(hintOf('Will available money cover')).toBeUndefined()
   })
 
-  it('Forecasts sets the growth against the pace the goal needs, and says nothing without either', () => {
+  it('Forecasts says how fast the net worth grows, and nothing when it does not', () => {
     // the Forecasts row is independence's
     window.history.replaceState(null, '', '/goals?goal=fire')
     const base = goalsSnapshot()
-    const fire = base.goals.fire!
-    const view = renderPage(<Goals />, { ...base, goals: { ...base.goals, fire: { ...fire, actualCagr: 0.128, requiredCagr: 0.176 } } })
-    expect(hintOf('Forecasts')).toMatch(/^\+[\d.]+% a year, \+17\.6% needed$/)
+    const view = renderPage(<Goals />, base)
+    expect(hintOf('Forecasts')).toMatch(/^net worth grows [\d.]+% a year$/)
     view.unmount()
-    renderPage(<Goals />, { ...base, goals: { ...base.goals, fire: { ...fire, actualCagr: 0.128, requiredCagr: null } } })
+    renderPage(<Goals />, { ...base, history: base.history.slice(-1) })
     expect(hintOf('Forecasts')).toBeUndefined()
     window.history.replaceState(null, '', '/')
   })

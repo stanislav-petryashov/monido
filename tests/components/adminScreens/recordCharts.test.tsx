@@ -1,5 +1,4 @@
-// Accounts and Real estate: the latest amount in the list, the chart above the table, the currency of the amounts (Accounts draws
-// its balance through WindowChart, Real estate its value through ValueStepChart).
+// Accounts and Real estate: the latest amount in the list, the chart, the currency of the amounts.
 import { screen, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
@@ -23,11 +22,7 @@ describe('Accounts record views', () => {
     const item = await screen.findByRole('button', { name: /Brisaluna Bank/ })
     expect(within(item).getByText('€5,800')).toBeInTheDocument()
     const chart = await screen.findByRole('img', { name: 'Brisaluna Bank: the balance by month, March 2031 – May 2031' })
-    expect(chart.querySelector('.wchart__tagText')).toHaveTextContent('€5,800')
     expect(chart.querySelectorAll('.wchart__dot')).toHaveLength(1)
-    expect(screen.getByRole('heading', { name: 'Month by month' })).toBeInTheDocument()
-    // no income or expenses kept for the account: no flows chart
-    expect(screen.queryByRole('heading', { name: 'Income and expenses by month' })).toBeNull()
     expect(screen.getByRole('columnheader', { name: 'Balance' })).toBeInTheDocument()
     expect(screen.getByText(/amounts in EUR/)).toBeInTheDocument()
   })
@@ -68,47 +63,39 @@ describe('Accounts record views', () => {
 describe('Real estate record views', () => {
   const row = (rowid: number, valuation_year: number, value: number) => ({ rowid, name: 'City apartment', valuation_year, value, currency: 'EUR', purchase_date: '2027-01-01', purchase_price: 200000, purchase_currency: 'EUR', notes: null, member: null })
   const stub = () => stubApi({ real_estate: [row(1, 2029, 230000), row(2, 2031, 260000), row(3, 2030, 240000)] })
-  const kpi = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling?.textContent
+  const years = () => [...document.querySelectorAll('.bar-list__row')].map(r => r.textContent)
 
-  it('shows the value, the change since purchase and per year, the list value, and draws no ECharts', async () => {
+  it('shows the value, the change since purchase, the list value and the purchase', async () => {
     stub()
     renderPage(<DataPage screen={RealEstateScreen} />)
     const item = await screen.findByRole('button', { name: /City apartment/ })
     expect(within(item).getByText('€260,000')).toBeInTheDocument()
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
-    expect(kpi('Value')).toBe('€260,000')
-    expect(kpi('Since purchase')).toBe('+€60,000')
-    expect(screen.getByText('+30% of the price €200,000')).toBeInTheDocument()
-    expect(kpi('Average per year')).toBe('+€15,000')
-    expect(screen.getByText('over 4 years: 2027 → 2031')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'The value of City apartment by year since purchase' })).toBeInTheDocument()
+    expect(screen.getByText('Value for 2031')).toBeInTheDocument()
+    expect(screen.getByText('+€60,000 since purchase, +30%')).toBeInTheDocument()
+    expect(screen.getByRole('definition')).toHaveTextContent('€200,000')
   })
 
   it('hides the change since purchase when the purchase and the valuation are in different currencies', async () => {
     stubApi({ real_estate: [{ ...row(1, 2031, 260000), purchase_currency: 'USD' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     await screen.findByRole('button', { name: /City apartment/ })
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value'])
+    expect(screen.queryByText(/since purchase/)).toBeNull()
   })
 
   it('shows each valuation in its currency with its change against the one before, the first against the price', async () => {
     stub()
     renderPage(<DataPage screen={RealEstateScreen} />)
     await screen.findByRole('button', { name: /City apartment/ })
-    const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1).map(r => [...r.querySelectorAll('td')].slice(0, 3).map(c => c.textContent))
-    expect(rows).toEqual([['2031', '€260,000', '+€20,000 +8%'], ['2030', '€240,000', '+€10,000 +4%'], ['2029', '€230,000', '+€30,000 +15%']])
+    expect(years()).toEqual(['2031€260,000+8%', '2030€240,000+4%', '2029€230,000+15%'])
   })
 
-  it('masks every amount in privacy mode: KPIs, list, chart labels, table', async () => {
+  it('masks every amount in privacy mode: the top card, the list, the years', async () => {
     stubPrivacyOn()
     stub()
     renderPage(<DataPage screen={RealEstateScreen} />, { dashboard: true })
     await screen.findByRole('button', { name: /City apartment/ })
     const page = document.querySelector('.admin-split') as HTMLElement
-    expect(page).not.toHaveTextContent(/260,000|240,000|230,000|200,000|60,000|15,000|\$|€/)
-    expect(kpi('Average per year')).toBe('•••')
-    const chart = screen.getByRole('img', { name: /by year since purchase/ })
-    expect(chart.querySelectorAll('.re-chart__step')).toHaveLength(1)
-    expect(chart).toHaveTextContent('•••')
+    expect(page).not.toHaveTextContent(/260,000|240,000|230,000|200,000|60,000|\$|€/)
+    expect(years()[0]).toContain('•••')
   })
 })

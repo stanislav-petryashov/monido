@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  accountsFor, balanceCheck, closingWrites, draftFromRows, suggestedAccounts, draftTotals, flowHintsFor, hintsFor, incompleteMonths, loanPaymentsFor, newDraftAccount, openMonths, parseDraft, prevFinishedMonth, problemsIn, typedLoanLines,
+  accountsFor, balanceCheck, closingWrites, draftFromRows, suggestedAccounts, draftTotals, flowHintsFor, hintsFor, incompleteMonths, loanPaymentsFor, monthCheck, newDraftAccount, openMonths, parseDraft, prevFinishedMonth, problemsIn, typedLoanLines,
   type DraftLoanPayment, type DraftRow,
 } from '../../src/domain/monthClose'
 import { computeSchedule } from '../../src/domain/loans'
@@ -250,6 +250,42 @@ describe('closingWrites', () => {
   })
   it('writes the account name exactly as it is stored, so the next month finds the same account', () => {
     expect(closingWrites('2030-06', [row({ name: 'Quillmark Bank ' })]).assets[0].name).toBe('Quillmark Bank ')
+  })
+})
+
+describe('monthCheck', () => {
+  const hint = (name = 'Quillmark Bank') => JSON.stringify([name, 'Robin']) as keyof ReturnType<typeof hintsFor>
+  const car: DraftLoanPayment = { name: 'Car', currency: 'USD', scheduled: 5, amount: 5 }
+  const check = (rows: DraftRow[], hints: Record<string, number>, loans: DraftLoanPayment[] = [], early: { amount: number; currency: string }[] = [], rates = {}) =>
+    monthCheck(rows, hints, loans, early, rates, 'USD')
+
+  it('compares what was recorded with what the accounts gained', () => {
+    // 30 in, 14 out, 5 to the loan, 1 early: 10 should be left, the balance grew by 10
+    expect(check([row()], { [hint()]: 230 }, [car], [{ amount: 1, currency: 'USD' }]))
+      .toEqual({ currency: 'USD', accounts: 1, income: 30, expense: 14, loans: 5, early: 1, expected: 10, actual: 10, gap: 0, material: false, depositsUnknown: false })
+    expect(check([row()], { [hint()]: 234 }, [car])).toMatchObject({ expected: 11, actual: 6, gap: 5, material: true })
+  })
+  it('counts only the accounts filled in', () => {
+    const rows = [row(), row({ name: 'Deposit', balance: null, active: 1000 })]
+    expect(check(rows, { [hint()]: 224 })).toMatchObject({ accounts: 1, income: 30, gap: 0 })
+    expect(check([rows[1]], {})).toBeNull()
+  })
+  it('an investment account counts its deposits and own income, never its prices', () => {
+    const broker = row({ name: 'Broker', class: 'broker', balance: 5000, active: 0, passive: 3, expense: 1, deposited: 10 })
+    const bank = row({ balance: 246 })
+    const hints = { [hint()]: 240, [hint('Broker')]: 9000 }
+    expect(check([bank, broker], hints)).toMatchObject({ expected: 18, actual: 18, gap: 0, depositsUnknown: false })
+    expect(check([bank, { ...broker, deposited: null }], hints)).toMatchObject({ gap: 10, depositsUnknown: true })
+  })
+  it('takes a foreign account at the month-end rate: a rate change is no gain; without a rate there is no check', () => {
+    const euro = row({ name: 'Euro', currency: 'EUR', balance: 110, active: 10, passive: 0, expense: 0 })
+    expect(check([euro], { [hint('Euro')]: 100 }, [], [], { EUR: 0.5 })).toMatchObject({ income: 20, actual: 20, gap: 0 })
+    expect(check([euro], { [hint('Euro')]: 100 })).toBeNull()
+  })
+  it('does not call a gap under one percent of the movements material', () => {
+    const big = row({ balance: 5, active: 1000, expense: 1000 })
+    expect(check([big], {})).toMatchObject({ gap: -5, material: false })
+    expect(check([{ ...big, balance: 25 }], {})).toMatchObject({ gap: -25, material: true })
   })
 })
 

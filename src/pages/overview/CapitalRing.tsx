@@ -10,6 +10,7 @@ import { capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capital
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtInMonth, fmtMonth } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
+import { ownerName } from '../../lib/ownerName'
 import { usePrivacy } from '../../lib/privacy'
 import { overviewComposition } from './capitalBalances'
 import { ringModel, ringTarget, TICKS, type RingRow } from './ringModel'
@@ -112,8 +113,8 @@ export function CapitalRing({ snapshot, owner, preset, net, change }: Props) {
   const figure = money(net)
   const lit = (id: string) => hot === id ? 'is-hot' : undefined
   return <Card className="card--p capital">
-    <div className="overview__head">
-      <h2 className="overview__title">{t(key('composition'))}</h2>
+    <div className="panel-head">
+      <h2 className="panel-title">{t(key('composition'))}</h2>
       <p className="note">{t(key('ringNote'))}{drawn && ` ${t(key(scale === 'debts' ? 'tickDebts' : debts ? 'tick' : 'tickNoDebts'))}`}</p>
     </div>
     <div ref={flow} className={`capital__flow${hot ? ' capital__flow--dim' : ''}`} onPointerLeave={() => setHot(null)}
@@ -125,7 +126,7 @@ export function CapitalRing({ snapshot, owner, preset, net, change }: Props) {
           const values = months.map(m => m === end ? row.value : history.get(m)?.get(row.id) ?? null)
           return <li key={row.id} data-row={row.id} className={`row-list__row capital-row${hot === row.id ? ' is-hot' : ''}`}>
             <Avatar icon={rowIcon(row.type)} color={row.kind === 'loan' ? 'debt' : 'primary'} size="md" />
-            <div className="row-list__text"><strong>{name}</strong>{owner === null && !row.rest && <span className="note">{row.member || t('pages.netWorth.noMember')}</span>}</div>
+            <div className="row-list__text"><strong>{name}</strong>{owner === null && !row.rest && <span className="note">{row.member ? ownerName(row.member) : t('pages.netWorth.noMember')}</span>}</div>
             {!hidden && !row.rest && <Sparkline values={values} months={months} tone={row.tone} />}
             <p className="row-list__value">
               {row.value === null ? t('common.noData') : row.kind === 'loan' ? signed(-row.value, fmt) : fmt(row.value)}

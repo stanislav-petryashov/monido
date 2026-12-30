@@ -1,10 +1,11 @@
 // Rules of the month-close wizard: which months wait, which accounts a month needs, when it may be
 // closed and what closing writes. Pure functions shared by the server, the screen and tests.
 import { ACCOUNT_CLASSES, accountKey, normalizeClass, tracksTransfers, type AccountClass, type AccountKey } from './accounts'
+import { MATERIAL_SHARE } from './capitalChange'
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
-import { round2 } from './fx'
+import { convert, round2 } from './fx'
 import { computeSchedule, scheduledPaymentIn, type LoanEarlyPayment, type LoanRow } from './loans'
-import type { AccountTransferInput, AssetInput, CashflowInput, LoanPaymentInput } from './types'
+import type { AccountTransferInput, AssetInput, CashflowInput, LoanPaymentInput, Rates } from './types'
 
 export interface AccountClosure { name: string; member: string; closedMonth: string }
 export interface DraftRow {
@@ -319,6 +320,8 @@ export function problemsIn(rows: DraftRow[], flows = true, loans: DraftLoanPayme
   }
   if (flows) {
     for (const e of excess) {
+      // without lines a total below zero is the negative value said above
+      if (e.lines === 0) continue
       problems.push({ key: keyOf(e), name: e.name, member: e.member, problem: { code: 'over_allocated', flow: e.flow, lines: e.lines, total: e.total } })
     }
   }
@@ -377,6 +380,57 @@ export function draftTotals(rows: DraftRow[], hints: Record<AccountKey, number>,
   }
   return [...totals.values()].sort((a, b) => compareText(a.currency, b.currency))
     .map(t => ({ ...t, income: round2(t.income), expense: round2(t.expense), balanceChange: round2(t.balanceChange) }))
+}
+
+/** Does the month add up: the recorded income and payments against what the accounts gained, in `currency` */
+export interface MonthCheck {
+  currency: string
+  /** How many accounts are filled in; only they are counted */
+  accounts: number
+  income: number
+  expense: number
+  loans: number
+  /** Early loan repayments of the month: they leave the accounts without being an expense */
+  early: number
+  expected: number
+  /** The accounts' gain at the month-end rate, so a rate change is no gain; an investment account counts its deposits and its own income, not its prices */
+  actual: number
+  /** expected − actual: above zero, money left the accounts unrecorded */
+  gap: number
+  /** The gap is worth a look: at least one unit and MATERIAL_SHARE of the recorded movements */
+  material: boolean
+  /** A filled investment account whose deposits were not entered: they may be the gap */
+  depositsUnknown: boolean
+}
+
+/** Null when nothing is filled in yet or a currency has no rate. */
+export function monthCheck(
+  rows: DraftRow[], hints: Record<AccountKey, number>, loans: DraftLoanPayment[], early: { amount: number; currency: string }[], rates: Rates, base: string,
+): MonthCheck | null {
+  const done = rows.filter(r => !missingFields(r).length)
+  if (!done.length) return null
+  let unknown = false
+  const total = <T extends { currency: string }>(list: T[], amount: (item: T) => number) => list.reduce((sum, item) => {
+    const value = convert(amount(item), item.currency, base, rates)
+    if (value === null) unknown = true
+    return sum + (value ?? 0)
+  }, 0)
+  const incomeOf = (r: DraftRow) => (r.active ?? 0) + (r.passive ?? 0)
+  const income = round2(total(done, incomeOf))
+  const expense = round2(total(done, r => r.expense ?? 0))
+  const paid = round2(total(loans, l => l.amount ?? 0))
+  const prepaid = round2(total(early, e => e.amount))
+  const actual = round2(total(done, r => (tracksTransfers(r.class)
+    ? (r.deposited ?? 0) + incomeOf(r) - (r.expense ?? 0)
+    : r.balance! - (hints[keyOf(r)] ?? 0))))
+  if (unknown) return null
+  const expected = round2(income - expense - paid - prepaid)
+  const gap = round2(expected - actual)
+  return {
+    currency: base, accounts: done.length, income, expense, loans: paid, early: prepaid, expected, actual, gap,
+    material: Math.abs(gap) >= Math.max(1, MATERIAL_SHARE * (income + expense + paid + prepaid)),
+    depositsUnknown: done.some(r => tracksTransfers(r.class) && !filled(r.deposited ?? null)),
+  }
 }
 
 /** Old months closed before the wizard where an account of the previous month has no balance or flows. */

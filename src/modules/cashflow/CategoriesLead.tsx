@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { unsplitTotals } from '../../domain/cashflowPeriod'
+import { unsplitTotals } from '../../domain/unsplitTotals'
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtMonth } from '../../lib/formatters'
 import { useSnapshot } from '../../lib/useFinanceData'

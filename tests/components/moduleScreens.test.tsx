@@ -21,9 +21,8 @@ describe('Real estate screen', () => {
     renderPage(<DataPage screen={RealEstateScreen} />)
     expect(await headerAction('Add property')).toBeInTheDocument()
     fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
     // the purchase date is written as every other date, not as the stored ISO text
-    expect(screen.getByText('bought 01/01/2025')).toBeInTheDocument()
+    expect(screen.getByText('01/01/2025')).toBeInTheDocument()
     expect(screen.queryByText('2025-01-01')).toBeNull()
     expect(screen.getByRole('button', { name: 'Actions: 2031' })).toBeInTheDocument()
   })
@@ -33,7 +32,7 @@ describe('Real estate screen', () => {
     window.history.replaceState(null, '', `/real-estate#${encodeURIComponent('City apartment')}`)
     const { unmount } = renderPage(<DataPage screen={RealEstateScreen} />)
     expect(await screen.findByRole('button', { name: /^City apartment/ })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getAllByRole('term').map(t => t.textContent)).toEqual(['Value', 'Since purchase', 'Average per year'])
+    expect(screen.getByRole('heading', { name: 'City apartment' })).toBeInTheDocument()
     unmount()
 
     stubProperty()
@@ -161,10 +160,9 @@ describe('Real estate screen', () => {
     const fetchMock = stubApi({ real_estate: [valuation(1, 2030), valuation(2, 2031)], members: [{ rowid: 1, name: 'Robin' }, { rowid: 2, name: 'Noa' }] })
     renderPage(<DataPage screen={RealEstateScreen} />)
     fireEvent.click(await screen.findByRole('button', { name: /^City apartment/ }))
-    expect(within(screen.getByRole('list', { name: 'About the property' })).queryByText(/Robin|Noa/)).toBeNull()
     await propertyMenu('Edit property')
     const owner = await screen.findByRole('radiogroup', { name: 'Owner' })
-    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin']))
+    await waitFor(() => expect(within(owner).getAllByRole('radio').map(o => o.parentElement?.textContent)).toEqual(['Noa', 'Robin', 'Joint']))
     // recorded without an owner before one was required: the form asks for it
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(owner).toHaveAccessibleDescription('Select an owner'))

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  closedMonth, convertCashflow, convertLoanPayments, flowsByMember, monthTotals, summarize, trend, windowRows,
+  closedMonth, convertCashflow, convertLoanPayments, flowsByMember, monthTotals, savingsRate, summarize, trend, windowRows,
 } from '../../src/domain/cashflow'
 import type { CashflowInput, RateLookup } from '../../src/domain/types'
 
@@ -60,7 +60,7 @@ describe('windowRows / summarize', () => {
   })
   it('averages over months that have data', () => {
     expect(summarize(converted, '2030-04', 3)).toEqual({
-      months: 2, incomePerMonth: 2334, expensePerMonth: 1290, passivePerMonth: 84, netPerMonth: 1044, ratePct: 44.73,
+      months: 2, incomePerMonth: 2334, expensePerMonth: 1290, passivePerMonth: 84, netPerMonth: 1044, ratePct: 44.7,
     })
     expect(summarize(converted, '2030-04', 1)).toMatchObject({ months: 1, ratePct: 60 })
   })
@@ -100,4 +100,8 @@ describe('convertLoanPayments', () => {
     expect(out[0]).toMatchObject({ expenseBase: null })
     expect(monthTotals(out, '2031-05')).toBeNull()
   })
+})
+
+it('the savings rate is rounded once: 35.6502 is 35.7 everywhere, not 35.65 and then 35.6', () => {
+  expect(savingsRate(472076, 303779.97)).toBe(35.7)
 })

@@ -11,12 +11,7 @@ describe('StatusCard', () => {
       <StatusCard label="Savings rate" value="12%" zone={zone} thresholds={[5, 15, 25]} inverse={false} unit="%" advice="Save more" />,
     ).container.querySelector('details')!
 
-    it.each(['red', 'amber'] as const)('a card in the %s zone is open: its advice is on the screen', zone => {
-      phone()
-      expect(card(zone).open).toBe(true)
-    })
-
-    it.each(['green', 'excellent', null] as const)('a card in the %s zone stays closed', zone => {
+    it.each(['red', 'amber', 'green', 'excellent', null] as const)('a card in the %s zone stays closed: its zone and value are on the row', zone => {
       phone()
       expect(card(zone).open).toBe(false)
     })
@@ -43,8 +38,9 @@ describe('StatusCard', () => {
     expect(screen.getByText('1.6 mo')).toBeInTheDocument()
     expect(screen.getAllByText('Needs work')[0]).toHaveAttribute('data-color', 'warning')
     expect(screen.getByText('Grow the emergency fund to 3+ months of expenses')).toBeInTheDocument()
-    expect(container.querySelectorAll('.zones__seg')).toHaveLength(4)
-    expect(container.querySelectorAll('.zones__seg--on')).toHaveLength(1)
+    expect(container.querySelectorAll('.zones .zones__seg')).toHaveLength(4)
+    expect(container.querySelectorAll('.zones .zones__seg--on')).toHaveLength(1)
+    expect(container.querySelector('.status__scale .zones__seg--on')).toHaveClass('zones__seg--amber')
   })
 
   it('«Excellent» is a shade of good', () => {

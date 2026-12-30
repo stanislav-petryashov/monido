@@ -32,7 +32,7 @@ interface EarlyPaymentEditorProps {
 }
 
 /**
- * An early payment in place, as the top row of the early-payments table (or the row being edited): date, amount with
+ * An early payment in place, over the early payments (or in place of the one being edited): date, amount with
  * its limit, note; then «What to reduce, and what it gives» — the two strategies as a radio pair, each with what it does
  * (earlyPaymentPreview: the same schedule saving gives); then the bank's figures, «New payment» only to reduce the
  * payment. Enter in a field saves, Escape cancels.
@@ -86,68 +86,64 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError
     )
   }
   return (
-    <tr className="re-edrow">
-      <td colSpan={5}>
-        <div className="re-editor ln-editor" onKeyDown={e => {
-          if (e.key === 'Escape') { e.preventDefault(); onCancel() }
-          else if (e.key === 'Enter' && !e.defaultPrevented && e.target instanceof HTMLInputElement && e.target.type !== 'radio') { e.preventDefault(); onSave() }
-        }}>
-          <fieldset className="ln-editor__fields" disabled={saving}>
-            <Field label={t('data.field.date')}>
-              <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} invalidMessage={dateError} />
-            </Field>
-            <Field label={t('data.field.amount')}>
-              <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} autoFocus errorLine invalid={!!amountError} submitted={!!amountError} invalidMessage={amountError}
-                hint={max !== null ? t('data.loans.ep.max', { max: hidden ? PRIVACY_MASK : fmtNum(max, 0) }) : undefined} />
-            </Field>
-            <div className="ln-editor__note">
-              <Field label={t('data.loans.ep.note')}>
-                <input className="admin-input" value={data['notes'] ?? ''} onChange={e => set('notes')(e.target.value)} />
-              </Field>
-            </div>
-          </fieldset>
-          <fieldset className="ln-choice" disabled={saving}>
-            <legend className="ln-choice__l">{t('data.loans.ep.choose')}</legend>
-            <div className="ln-choice__opts" aria-live="polite">
-              {STRATEGY_OPTIONS.map(([key, label]) => (
-                <label key={key} className="ln-opt">
-                  <input type="radio" className="ln-opt__radio" name={name} value={key} checked={strategy === key} onChange={() => set('strategy')(key)} />
-                  <span className="ln-opt__h">{t(label)}</span>
-                  {result(key, preview ? preview[key as 'reduce_term' | 'reduce_payment'] : null)}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          {showVersus && (
-            <Disclosure variant="inline" titleAs="span" className="ln-versus" title={t('data.loans.ep.versusTitle')}>
-              <p className="ln-versus__line">{loanRate > 0 ? t('data.loans.ep.versusCertain', { rate: pct(loanRate) }) : t('data.loans.ep.versusNoInterest')}</p>
-              {/* Enter here only recomputes: the editor saves on Enter in its other fields */}
-              <div className="ln-versus__field" onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }}>
-                <Field label={t('data.loans.ep.versusReturn')}>
-                  <NumberInput label={t('data.loans.ep.versusReturn')} unit="%" decimals={1} value={returnText} onChange={setReturnText} hint={t('data.loans.ep.versusReturnHint')} />
-                </Field>
-              </div>
-              {versus && <p className="ln-versus__line num" aria-live="polite">{versusLine()}</p>}
-            </Disclosure>
-          )}
-          <fieldset className="ln-editor__bank" disabled={saving}>
-            {strategy === 'reduce_payment' && (
-              <Field label={t('data.loans.ep.newPayment')}>
-                <AmountInput label={t('data.loans.ep.newPayment')} unit={currency} value={data['new_payment'] ?? ''} onChange={set('new_payment')}
-                  placeholder={preview?.reduce_payment && !hidden ? fmtNum(preview.reduce_payment.payment, 2) : undefined} />
-              </Field>
-            )}
-            <Field label={t('data.loans.ep.credited')}>
-              <AmountInput label={t('data.loans.ep.credited')} unit={currency} value={data['principal_credit'] ?? ''} onChange={set('principal_credit')} />
-            </Field>
-          </fieldset>
-          <div className="form-actions">
-            <span className="ln-editor__hint">{t(strategy === 'reduce_payment' ? 'data.loans.ep.fromBank' : 'data.loans.ep.fromBankCredit')}</span>
-            <button type="button" className="btn btn--ghost" disabled={saving} onClick={onCancel}>{t('common.cancel')}</button>
-            <button type="button" className="btn btn--primary" disabled={saving} onClick={onSave}>{t('data.common.save')}</button>
-          </div>
+    <div className="re-editor ln-editor" onKeyDown={e => {
+      if (e.key === 'Escape') { e.preventDefault(); onCancel() }
+      else if (e.key === 'Enter' && !e.defaultPrevented && e.target instanceof HTMLInputElement && e.target.type !== 'radio') { e.preventDefault(); onSave() }
+    }}>
+      <fieldset className="ln-editor__fields" disabled={saving}>
+        <Field label={t('data.field.date')}>
+          <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} invalidMessage={dateError} />
+        </Field>
+        <Field label={t('data.field.amount')}>
+          <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} autoFocus errorLine invalid={!!amountError} submitted={!!amountError} invalidMessage={amountError}
+            hint={max !== null ? t('data.loans.ep.max', { max: hidden ? PRIVACY_MASK : fmtNum(max, 0) }) : undefined} />
+        </Field>
+        <div className="ln-editor__note">
+          <Field label={t('data.loans.ep.note')}>
+            <input className="admin-input" value={data['notes'] ?? ''} onChange={e => set('notes')(e.target.value)} />
+          </Field>
         </div>
-      </td>
-    </tr>
+      </fieldset>
+      <fieldset className="ln-choice" disabled={saving}>
+        <legend className="ln-choice__l">{t('data.loans.ep.choose')}</legend>
+        <div className="ln-choice__opts" aria-live="polite">
+          {STRATEGY_OPTIONS.map(([key, label]) => (
+            <label key={key} className="ln-opt">
+              <input type="radio" className="ln-opt__radio" name={name} value={key} checked={strategy === key} onChange={() => set('strategy')(key)} />
+              <span className="ln-opt__h">{t(label)}</span>
+              {result(key, preview ? preview[key as 'reduce_term' | 'reduce_payment'] : null)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {showVersus && (
+        <Disclosure variant="inline" titleAs="span" className="ln-versus" title={t('data.loans.ep.versusTitle')}>
+          <p className="ln-versus__line">{loanRate > 0 ? t('data.loans.ep.versusCertain', { rate: pct(loanRate) }) : t('data.loans.ep.versusNoInterest')}</p>
+          {/* Enter here only recomputes: the editor saves on Enter in its other fields */}
+          <div className="ln-versus__field" onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }}>
+            <Field label={t('data.loans.ep.versusReturn')}>
+              <NumberInput label={t('data.loans.ep.versusReturn')} unit="%" decimals={1} value={returnText} onChange={setReturnText} hint={t('data.loans.ep.versusReturnHint')} />
+            </Field>
+          </div>
+          {versus && <p className="ln-versus__line num" aria-live="polite">{versusLine()}</p>}
+        </Disclosure>
+      )}
+      <fieldset className="ln-editor__bank" disabled={saving}>
+        {strategy === 'reduce_payment' && (
+          <Field label={t('data.loans.ep.newPayment')}>
+            <AmountInput label={t('data.loans.ep.newPayment')} unit={currency} value={data['new_payment'] ?? ''} onChange={set('new_payment')}
+              placeholder={preview?.reduce_payment && !hidden ? fmtNum(preview.reduce_payment.payment, 2) : undefined} />
+          </Field>
+        )}
+        <Field label={t('data.loans.ep.credited')}>
+          <AmountInput label={t('data.loans.ep.credited')} unit={currency} value={data['principal_credit'] ?? ''} onChange={set('principal_credit')} />
+        </Field>
+      </fieldset>
+      <div className="form-actions">
+        <span className="ln-editor__hint">{t(strategy === 'reduce_payment' ? 'data.loans.ep.fromBank' : 'data.loans.ep.fromBankCredit')}</span>
+        <button type="button" className="btn btn--ghost" disabled={saving} onClick={onCancel}>{t('common.cancel')}</button>
+        <button type="button" className="btn btn--primary" disabled={saving} onClick={onSave}>{t('data.common.save')}</button>
+      </div>
+    </div>
   )
 }

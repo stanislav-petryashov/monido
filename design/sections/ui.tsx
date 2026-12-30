@@ -9,7 +9,11 @@ import { Link } from '../../src/components/ui/Link'
 import { Loading } from '../../src/components/ui/Loading'
 import { MetaList } from '../../src/components/ui/MetaList'
 import { Notice } from '../../src/components/ui/Notice'
+import { SHARED_MEMBER } from '../../src/domain/names'
 import { OwnerAvatar } from '../../src/components/ui/OwnerAvatar'
+import { FigureMeter } from '../../src/components/ui/FigureMeter'
+import { DoneMark } from '../../src/components/ui/DoneMark'
+import { SideSplit } from '../../src/components/ui/SideSplit'
 import { ProgressTrack } from '../../src/components/ui/ProgressTrack'
 import { Ring } from '../../src/components/ui/Ring'
 import { SectionLabel } from '../../src/components/ui/SectionLabel'
@@ -41,7 +45,8 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'OwnerAvatar', use: 'A family member: the initial on the member tint; not for icons (Avatar).', kind: 'component', from: ui('OwnerAvatar.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'first member', render: () => <OwnerAvatar member="Alex" members={MEMBERS} /> },
     { label: 'second member', render: () => <OwnerAvatar member="Sam" members={MEMBERS} /> },
-    { label: 'no member', render: () => <OwnerAvatar member="" members={MEMBERS} name="Shared" /> },
+    { label: 'jointly owned', render: () => <OwnerAvatar member={SHARED_MEMBER} members={MEMBERS} /> },
+    { label: 'no member', render: () => <OwnerAvatar member="" members={MEMBERS} name="No member" /> },
   ] },
   { name: 'Link', use: 'Every in-app link (client routing); give it .link-accent in text; not for an action (a button).', kind: 'component', from: ui('Link.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'accent', render: () => <Link to="/design/" className="link-accent">What changed our net worth</Link> },
@@ -52,6 +57,19 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'Notice', use: 'A short message in the flow of a page: neutral, warning, subtle or info (a fact about how something works); not a toast.', kind: 'component', from: ui('Notice.tsx'), owner: 'src/styles/tokens.css', variants:
     (['neutral', 'warning', 'subtle', 'info'] as const).map(tone => ({ label: tone, render: () => <Notice tone={tone} title="Tracking is off">Income and expenses are not recorded.</Notice> })) },
   { name: 'ViewOnlyNote', use: 'The line that tells someone without the right that a screen is view-only; draws nothing for the owner (so nothing here).', kind: 'component', from: ui('ViewOnlyNote.tsx'), owner: 'src/styles/tokens.css', variants: [] },
+  { name: 'SideSplit', use: 'Inside a Card: a list with the summary that answers for it at its right, above it when narrow. One primary button at most, in the summary.', kind: 'component', from: ui('SideSplit.tsx'), owner: 'src/styles/side-split.css', variants: [
+    { label: 'list and summary', render: () => <Card><SideSplit label="Summary" side={<><FigureMeter value="75%" label="filled, 3 of 4 accounts" pct={75} /><button type="button" className="btn btn--primary">Close the month</button></>}>
+      <h2 className="panel-title">Accounts</h2>
+      <ul className="row-list"><li className="row-list__row"><DoneMark done label="filled in" /><div className="row-list__text"><strong>Monido Bank</strong><span className="note">Alex</span></div></li></ul>
+    </SideSplit></Card> },
+  ] },
+  { name: 'FigureMeter', use: 'The one large share of a summary with what it is a share of and a tall ProgressTrack.', kind: 'component', from: ui('FigureMeter.tsx'), owner: 'src/styles/side-split.css', variants: [
+    { label: 'share', render: () => <FigureMeter value="42%" label="saved, 42 of 100" pct={42} /> },
+  ] },
+  { name: 'DoneMark', use: 'The state at the start of a row: a tick once it is filled in or counted, an empty circle until then; not a checkbox.', kind: 'component', from: ui('DoneMark.tsx'), owner: 'src/styles/side-split.css', variants: [
+    { label: 'done', render: () => <DoneMark done label="filled in" /> },
+    { label: 'not yet', render: () => <DoneMark done={false} label="filled in" /> },
+  ] },
   { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (blue fill).', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
     { label: 'compact', render: () => <ProgressTrack pct={42} label="Emergency fund" valueText="42%" /> },
     { label: 'tall, full', render: () => <ProgressTrack pct={100} label="Car" valueText="100%" size="tall" /> },

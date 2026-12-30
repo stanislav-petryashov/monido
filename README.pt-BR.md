@@ -48,7 +48,7 @@ Os dados ficam em um volume do Docker com o nome da pasta (`monido_data`); `dock
 
 ![Para onde foi a renda: um ano de renda por fonte, fluindo para o que você economizou, os grupos de gastos e os juros dos empréstimos.][Screens/pt-BR/cashflow]
 
-![O que a família tem, e de quem é. Por tipo, titular e moeda, com o que mudou no mês.][Screens/pt-BR/assets]
+![O que a família tem, e de quem é. Um painel por titular, também para o que é comum, com o que mudou no ano.][Screens/pt-BR/assets]
 
 ![Estamos em terreno firme? Reserva de emergência, endividamento e taxa de poupança, cada um com seu limite e sua fórmula.][Screens/pt-BR/health]
 

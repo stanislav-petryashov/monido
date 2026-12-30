@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -64,7 +65,7 @@ export function CatchUpGrid({ state, typed, onType, closing, onClose, onBack }: 
                 <tr key={key}>
                   <th scope="row" className="td-name catch-up__account">
                     {row.name}
-                    <span className="note"><MetaList items={[row.member, several && row.currency, classLabel(row.class)]} /></span>
+                    <span className="note"><MetaList items={[ownerName(row.member), several && row.currency, classLabel(row.class)]} /></span>
                   </th>
                   {state.months.map((month, ci) => {
                     const value = row.cells[ci]

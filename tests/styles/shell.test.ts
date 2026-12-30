@@ -38,7 +38,7 @@ describe('chrome styles are neutral', () => {
     expect(shell).not.toContain('.sidebar__item')
   })
   it('the metric card link is its own rule, not a selector left dangling before the next one', () => {
-    const r = rule(tokens, '.status__link')
+    const r = rule(readCss('src/styles/status-card.css'), '.status__link')
     expect(r).toMatch(/align-self:\s*flex-start/)
     expect(r).toMatch(/font-size:\s*var\(--fs-sm\)/)
   })

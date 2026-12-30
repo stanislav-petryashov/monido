@@ -1,28 +1,17 @@
 import { readCss, rule } from '../helpers/css'
 
 const css = readCss('src/styles/overview.css')
-const wchart = readCss('src/styles/wchart.css')
 
 describe('the Overview stylesheet', () => {
   it('puts the paired cards one under another on a narrow page', () => {
     expect(css).toMatch(/@media \(max-width: 1000px\) \{ \.overview-pair \{ grid-template-columns: minmax\(0, 1fr\)/)
   })
 
-  it('strokes the window chart\'s last segment in the primary and tints its band', () => {
-    expect(rule(wchart, '.wchart__now')).toMatch(/stroke:\s*var\(--primary\)/)
-    expect(rule(wchart, '.wchart__band')).toMatch(/fill:\s*var\(--primary-16\)/)
-  })
-
-  it('lets the text-sized window frame determine its height without shrinking labels', () => {
-    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .re-chart, .wchart, .cfband, .cf-detail__chart, .ln-ends__chart, .acc-flows')
+  it('lets the text-sized chart frame determine its height without shrinking labels', () => {
+    const chart = rule(readCss('src/styles/record-charts.css'), '.gl-chart, .wchart, .cf-months, .cf-detail__chart')
     expect(chart).toMatch(/width:\s*100%/)
     expect(chart).toMatch(/height:\s*auto/)
     expect(chart).not.toMatch(/max-height:/)
-    expect(rule(wchart, '.wchart__tagText')).toMatch(/font-size:\s*12px/)
-    for (const label of ['.wchart__tickLabel', '.wchart__x']) {
-      const labels = [...readCss('src/styles/record-charts.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, selectors]) => selectors.split(',').map(s => s.trim()).includes(label))
-      expect(labels?.[2]).toMatch(/font-size:\s*12px/)
-    }
   })
 
   it('keeps the complete goal name readable below or beside its ring', () => {

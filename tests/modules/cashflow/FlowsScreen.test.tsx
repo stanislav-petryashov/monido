@@ -90,6 +90,17 @@ async function openOther(month = '07.2031') {
   return dialog
 }
 
+const LIST = /^Categories by month: /
+/** The shown month's rows, named by the month */
+const findMonth = () => screen.findByRole('list', { name: LIST })
+const getMonth = () => screen.getByRole('list', { name: LIST })
+/** A row's text without its buttons and the owner's initial */
+const texts = (list: HTMLElement) => within(list).getAllByRole('listitem').map(row => {
+  const copy = row.cloneNode(true) as HTMLElement
+  for (const x of copy.querySelectorAll('button, [aria-hidden=true]')) x.remove()
+  return [...copy.children].map(x => x.textContent).filter(Boolean).join(' | ')
+})
+
 async function openMonth(month: string) {
   const year = screen.queryByRole('button', { name: month.slice(0, 4) })
   if (year) fireEvent.click(year)
@@ -102,7 +113,7 @@ describe('Breakdown screen', () => {
     const zero = { month: '2031-07', bank: 'Quiet Bank', member: '', currency: 'USD', totals: { active: 0, passive: 0, expense: 0 }, items: [], allocated: { active: 0, passive: 0, expense: 0 }, orphaned: false }
     stub({ ...base, accounts: [...base.accounts, zero] })
     renderAdmin(<FlowsScreen />)
-    expect(await screen.findByRole('table', { name: 'Categories by month' })).toHaveTextContent('July 2031')
+    expect(await findMonth()).toHaveAccessibleName('Categories by month: July 2031')
   })
 
   it('keeps a linked closed month without category lines and prefills its one unallocated account', async () => {
@@ -111,11 +122,11 @@ describe('Breakdown screen', () => {
     const zero = { ...quiet, bank: 'Zero Broker', totals: { active: 0, passive: 0, expense: 0 } }
     stub({ ...base, accounts: [...base.accounts, zero, quiet] })
     renderAdmin(<FlowsScreen />)
-    expect(await screen.findByRole('table', { name: 'Categories by month' })).toHaveTextContent('July 2031')
-    expect(within(screen.getByRole('table', { name: 'Categories by month' })).getByText('Quiet Bank')).toBeInTheDocument()
-    // the account without movement is one line under the table, not a row
-    expect(within(screen.getByRole('table', { name: 'Categories by month' })).queryByText('Zero Broker')).toBeNull()
-    expect(screen.getByText('No movement in July: Zero Broker.')).toBeInTheDocument()
+    expect(await findMonth()).toHaveAccessibleName('Categories by month: July 2031')
+    expect(within(getMonth()).getByText('Quiet Bank')).toBeInTheDocument()
+    // the account without movement is one line of the summary, not a row
+    expect(within(getMonth()).queryByText('Zero Broker')).toBeNull()
+    expect(screen.getByText('No movement: Zero Broker.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Split: Quiet Bank, July 2031' }))
     expect(await screen.findByRole('form', { name: 'Split by category: Quiet Bank, July 2031' })).toBeInTheDocument()
   })
@@ -123,18 +134,17 @@ describe('Breakdown screen', () => {
   it('lists the categories with direction, kind and “, one-off”; the reserved one shows its translated title and no menu', async () => {
     stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const catalog = await screen.findByRole('region', { name: 'Categories' })
-    const expenses = within(catalog).getByRole('list', { name: 'Categories: Expenses' })
-    const income = within(catalog).getByRole('list', { name: 'Categories: Income' })
+    const catalog = await screen.findByRole('region', { name: 'Category list' })
+    const expenses = within(catalog).getByRole('list', { name: 'Category list: Expenses' })
+    const income = within(catalog).getByRole('list', { name: 'Category list: Income' })
     const rows = [...within(expenses).getAllByRole('listitem'), ...within(income).getAllByRole('listitem')]
-    expect(rows.map(row => [...row.querySelectorAll('.category-catalog__name, .category-catalog__kind')].map(c => c.textContent))).toEqual([
-      ['Loan payments', 'System (from loans)'], ['Groceries', 'Mandatory'], ['Cinema', 'Optional'],
-      ['Salary', 'Active'], ['Bonus', 'Active, one-off'], ['Dividends', 'Passive'],
+    expect(rows.map(row => [...row.querySelectorAll('strong, .note')].map(c => c.textContent))).toEqual([
+      ['Groceries', 'mandatory'], ['Cinema', 'optional'], ['Loan payments', 'system (from loans)'],
+      ['Salary', 'active'], ['Bonus', 'active, one-off'], ['Dividends', 'passive'],
     ])
-    expect(within(rows[0]!).queryByRole('button')).toBeNull()
-    expect(await screen.findByRole('table', { name: 'Categories by month' })).toHaveClass('spending-table')
-    expect(within(rows[1]!).getByText('Mandatory')).toHaveAttribute('title', 'From these the Advisor works out how much is left to live on')
-    expect(within(rows[1]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
+    expect(within(rows[2]!).queryByRole('button')).toBeNull()
+    expect(within(rows[0]!).getByText('mandatory')).toHaveAttribute('title', 'From these the Advisor works out how much is left to live on')
+    expect(within(rows[0]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
     expect(screen.queryByText('loan_payments')).toBeNull()
   })
 
@@ -246,23 +256,16 @@ describe('Breakdown screen', () => {
   it('marks an open selected month once even when it has only other sources', async () => {
     stub({ ...base, accounts: base.accounts.filter(a => a.month !== '2031-09') })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
-    expect(within(table).getByText('September 2031')).toBeInTheDocument()
+    const table = await findMonth()
+    expect(table).toHaveAccessibleName('Categories by month: September 2031')
     expect(screen.getAllByText('not closed: the dashboard does not count it')).toHaveLength(1)
     expect(within(table).queryByText(/not closed/)).toBeNull()
-  })
-
-  it('keeps category actions in grouped lists and the monthly table responsive', async () => {
-    stub()
-    renderAdmin(<FlowsScreen />); expandDisclosures()
-    expect(await screen.findByRole('list', { name: 'Categories: Expenses' })).toBeInTheDocument()
-    expect(await screen.findByRole('table', { name: 'Categories by month' })).toHaveClass('spending-table--3')
   })
 
   it('“Add standard categories” adds only the missing ones from the default list', async () => {
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: 'groceries', kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Travel', kind: 'optional', flow: 'expense', oneOff: false }, salary] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all: \d+/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(34))
     const sent = calls.map(c => (c.body as { name: string; kind?: string; flow?: string; oneOff?: boolean }))
@@ -298,7 +301,7 @@ describe('Breakdown screen', () => {
     const housing = ru('modules.cashflow.spending.defaults.housing').toLocaleUpperCase()
     const calls = stub({ ...base, categories: [loanPayments, { id: 2, name: housing, kind: 'mandatory', flow: 'expense', oneOff: false }, { id: 3, name: 'Groceries', kind: 'mandatory', flow: 'expense', oneOff: false }] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all: \d+/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
     await waitFor(() => expect(calls).toHaveLength(35))
     expect(calls.map(c => (c.body as { name: string }).name)).not.toContain('Housing')
@@ -362,40 +365,36 @@ describe('Breakdown screen', () => {
     })
   })
 
-  it('the breakdown lists each account’s allocated of total per month, marks months not closed, and the other sources with their totals per currency', async () => {
+  it('the breakdown lists what each account of a month leaves without a category, marks months not closed, and the other sources with their totals per currency', async () => {
     stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
-    const rows = within(table).getAllByRole('row').slice(1)
-    expect(rows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin USD', '$6,000 of $6,890$890 left', '$2,100 of $5,280$3,180 left'],
-      ['Wallet EUR', '€0 of €0No activity', '€0 of €300€300 left'],
-      ['Brisaluna CardOther source', '—', '€1,201, $300'],
-      ['CashOther source', '—', '€80'],
+    expect(texts(await findMonth())).toEqual([
+      'Quillmark BankRobinincome: $890 left, expenses: $3,180',
+      'Walletexpenses: €300 left',
+      'Brisaluna CardOther source | €1,201, $300',
+      'CashOther source | €80',
     ])
     await openMonth('2031-08')
-    const augustRows = within(screen.getByRole('table', { name: 'Categories by month' })).getAllByRole('row').slice(1)
-    expect(augustRows.map(r => within(r).getAllByRole('cell').slice(0, 3).map(c => c.textContent))).toEqual([
-      ['RQuillmark Bank Robin USD', '$6,500 of —Total not entered', '$0 of $5,000$5,000 left'],
-      ['Old Bank the account is not in this month', '—', '—'],
-      ['Brisaluna CardOther source', '—', '€900'],
+    expect(texts(getMonth())).toEqual([
+      'Quillmark BankRobinIncome: Total not enteredexpenses: $5,000 left',
+      'Old Bankthe account is not in this month',
+      'Brisaluna CardOther source | €900',
     ])
-    expect(within(augustRows[1]!).getByText('the account is not in this month')).toBeInTheDocument()
     // a closed month carries no mark
-    expect(within(augustRows[0]!).queryByText(/not closed/)).toBeNull()
+    expect(screen.queryByText(/not closed/)).toBeNull()
   })
 
   it('shows all accounts in a month without month or account dropdowns', async () => {
     stub()
     renderAdmin(<FlowsScreen />)
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
+    const table = await findMonth()
     expect(table).toHaveTextContent('Wallet')
     expect(table).toHaveTextContent('Quillmark')
     expect(screen.queryByRole('combobox', { name: 'Month' })).toBeNull()
     expect(screen.queryByRole('combobox', { name: 'Account' })).toBeNull()
     await openMonth('2031-08')
-    expect(screen.getAllByRole('table', { name: 'Categories by month' })).toHaveLength(1)
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('Old Bank')
+    expect(screen.getAllByRole('list', { name: LIST })).toHaveLength(1)
+    expect(getMonth()).toHaveTextContent('Old Bank')
   })
 
   it('“Break down” opens the editor in place on the account’s lines with its header; Save sends the account’s lines', async () => {
@@ -403,8 +402,8 @@ describe('Breakdown screen', () => {
     renderAdmin(<FlowsScreen />); expandDisclosures()
     fireEvent.click(await screen.findByRole('button', { name: 'Split: Quillmark Bank (Robin), September 2031' }))
     const dialog = await screen.findByRole('form', { name: 'Split by category: Quillmark Bank (Robin), September 2031' })
-    // in place: inside the month's table, under its account's row
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toContainElement(dialog)
+    // in place: inside its account's row
+    expect(getMonth()).toContainElement(dialog)
     expect(within(dialog).getByRole('group', { name: 'Income' })).toHaveTextContent('Of 6,890: 6,000 split, 890 not split')
     expect(within(dialog).getByLabelText('Amount: Income line 1')).toHaveValue('6,000')
     // the editor has the one Save; the only other filled buttons are the ones that add
@@ -434,7 +433,7 @@ describe('Breakdown screen', () => {
   it('lines of an account that is gone are listed as such and can be deleted', async () => {
     const calls = stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    await screen.findByRole('table', { name: 'Categories by month' }); await openMonth('2031-08')
+    await findMonth(); await openMonth('2031-08')
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: Old Bank, August 2031' }))
     expect(screen.queryByRole('menuitem', { name: 'Break down' })).toBeNull()
     fireEvent.click(screen.getByRole('menuitem', { name: 'Delete lines' }))
@@ -446,12 +445,11 @@ describe('Breakdown screen', () => {
     const quiet = { month: '2031-07', bank: 'Quiet Bank', member: '', currency: 'USD', totals: { active: 100, passive: 0, expense: 50 }, items: [], allocated: { active: 0, passive: 0, expense: 0 }, orphaned: false }
     stub({ ...base, accounts: [...base.accounts, quiet] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
+    const table = await findMonth()
     expect(within(table).queryByText(/Quiet Bank/)).toBeNull()
-    expect(within(table).queryByText('July 2031')).toBeNull()
     expect(screen.getByRole('button', { name: /^July 2031:/ })).toBeInTheDocument()
     await openMonth('2031-07')
-    expect(within(screen.getByRole('table', { name: 'Categories by month' })).getByText('Quiet Bank')).toBeInTheDocument()
+    expect(within(getMonth()).getByText('Quiet Bank')).toBeInTheDocument()
   })
 
 
@@ -593,9 +591,9 @@ describe('Breakdown screen', () => {
       return { ...current, categories: [...current.categories, { id: current.categories.length + 1, name, kind, flow: 'expense' as const, oneOff: false }] }
     })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    fireEvent.click(await screen.findByRole('button', { name: /^Show all \d+ categories/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Show all: \d+/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Add standard categories' }))
-    await screen.findByRole('list', { name: 'Categories: Expenses' })
+    await screen.findByRole('list', { name: 'Category list: Expenses' })
     await waitFor(() => expect(calls.map(c => (c.body as { name: string }).name)).toEqual(['Housing', 'Utilities', 'Phone and internet', 'Groceries', 'Transport']))
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
     await waitFor(() => expect(calls.reads()).toBeGreaterThanOrEqual(2))
@@ -612,13 +610,13 @@ describe('Breakdown screen', () => {
     }))
     stub({ ...base, accounts, sources: [] })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
-    expect(within(table).getAllByRole('row')).toHaveLength(2)
-    expect(within(table).queryByText('March 2031')).toBeNull()
+    const table = await findMonth()
+    expect(within(table).getAllByRole('listitem')).toHaveLength(1)
+    expect(table).toHaveAccessibleName('Categories by month: September 2031')
     await openMonth('2031-03')
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('March 2031')
-    await openMonth('2031-09')
-    expect(screen.getByRole('table', { name: 'Categories by month' })).not.toHaveTextContent('March 2031')
+    expect(getMonth()).toHaveAccessibleName('Categories by month: March 2031')
+    await openMonth('2031-08')
+    expect(getMonth()).toHaveAccessibleName('Categories by month: August 2031')
   })
 
   it('a save into an older month selects that month', async () => {
@@ -629,8 +627,7 @@ describe('Breakdown screen', () => {
     const source = { month: '2031-03', source: 'Cash', totals: [{ currency: 'EUR', amount: 80 }], items: [{ categoryId: 2, amount: 80, currency: 'EUR' }] }
     const calls = stub({ ...base, accounts, sources: [] }, (call, current) => (call.method === 'PUT' ? { ...current, sources: [source] } : current))
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    const table = await screen.findByRole('table', { name: 'Categories by month' })
-    expect(within(table).queryByText('March 2031')).toBeNull()
+    expect(await findMonth()).toHaveAccessibleName('Categories by month: September 2031')
     const dialog = await openOther('03.2031')
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Source' }), { target: { value: 'Cash' } })
     const line = within(dialog).getByRole('group', { name: 'Line 1' })
@@ -639,8 +636,8 @@ describe('Breakdown screen', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(calls).toHaveLength(1))
     // Saving makes the affected month visible.
-    expect(await within(await screen.findByRole('table', { name: 'Categories by month' })).findByText('Cash')).toBeInTheDocument()
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('March 2031')
+    await waitFor(() => expect(within(getMonth()).getByText('Cash')).toBeInTheDocument())
+    expect(getMonth()).toHaveAccessibleName('Categories by month: March 2031')
   })
 
   it('a view-only user sees the data and the view-only note, without actions', async () => {
@@ -650,7 +647,7 @@ describe('Breakdown screen', () => {
     expect(await screen.findByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(await screen.findByText('Groceries')).toBeInTheDocument()
     expect(screen.getByText('€1,201, $300')).toBeInTheDocument()
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('Quillmark Bank Robin USD')
+    expect(getMonth()).toHaveTextContent('Quillmark Bank')
     expect(screen.queryByRole('button', { name: /^Actions:/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add category' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Add other source' })).toBeNull()
@@ -667,57 +664,48 @@ describe('Breakdown screen', () => {
     stub({ ...base, accounts, sources: [] })
     setAuth({ me: { name: 'Robin', rights: { edit: false, manage: false } } })
     renderAdmin(<FlowsScreen />); expandDisclosures()
-    await screen.findByRole('table', { name: 'Categories by month' })
+    await findMonth()
     expect(document.querySelectorAll('.month-ledger__entry:not(:disabled)')).toHaveLength(7)
     await openMonth('2031-03')
-    expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('March 2031')
+    expect(getMonth()).toHaveAccessibleName('Categories by month: March 2031')
     expect(screen.queryByRole('button', { name: /^Split:/ })).toBeNull()
   })
 })
 
-it('shows allocation progress and remaining money without inventing completion for zero or unknown totals', async () => {
-  stub()
+it('an account split in full says so; an unknown total is never called split', async () => {
+  const row = base.accounts[0]!
+  stub({ ...base, sources: [], accounts: [{ ...row, allocated: { active: 6500, passive: 390, expense: 5280 } }, { ...row, bank: 'Unknown Bank', totals: null, allocated: { active: 0, passive: 0, expense: 0 } }] })
   renderAdmin(<FlowsScreen />)
-  const income = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
-  expect(Number(income.getAttribute('aria-valuenow'))).toBeCloseTo(6000 / 6890 * 100, 1)
-  expect(income).toHaveAttribute('aria-valuetext', '$6,000 of $6,890')
-  expect(screen.getByText('$890 left')).toBeInTheDocument()
-  expect(screen.queryByRole('progressbar', { name: 'Income: Wallet' })).toBeNull()
-  expect(screen.getByText('No activity')).toBeInTheDocument()
-  await openMonth('2031-08')
-  expect(screen.queryByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })).toBeNull()
-  expect(screen.getByText('Total not entered')).toBeInTheDocument()
+  const [full, unknown] = texts(await findMonth())
+  expect(full).toMatch(/all split$/)
+  expect(unknown).toMatch(/Income: Total not enteredExpenses: Total not entered$/)
 })
 
 it('flags per-flow over-allocation even if combined income remains below its total', async () => {
   stub({ ...base, sources: [], accounts: [{ ...base.accounts[0]!, allocated: { active: 6600, passive: 0, expense: 2100 } }] })
   renderAdmin(<FlowsScreen />)
-  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
-  expect(Number(meter.getAttribute('aria-valuenow'))).toBeLessThan(100)
-  expect(screen.getByText('The categories add up to more than the total. Check them.')).toBeInTheDocument()
+  expect(await screen.findByText('Income: The categories add up to more than the total. Check them.')).toHaveClass('note--error')
 })
 
-it('masks allocation details and accessible amount text without hiding relative progress', async () => {
+it('masks what an account leaves to split', async () => {
   stub()
   renderAdmin(<PrivacyContext.Provider value={{ hidden: true, toggle: vi.fn() }}><FlowsScreen /></PrivacyContext.Provider>)
-  const meter = await screen.findByRole('progressbar', { name: 'Income: Quillmark Bank (Robin)' })
-  expect(meter).toHaveAttribute('aria-valuetext', '••• of •••')
-  expect(meter.parentElement).not.toHaveTextContent('6,000')
-  expect(meter.parentElement).toHaveTextContent('••• left')
-  expect(meter.outerHTML).not.toContain('6890')
+  const list = await findMonth()
+  expect(list).toHaveTextContent('income: ••• left, expenses: •••')
+  expect(list.outerHTML).not.toMatch(/890|3,180/)
 })
 
 it('places the months first, the category catalog under them, and groups directions', async () => {
   stub()
   renderAdmin(<FlowsScreen />)
-  const catalog = await screen.findByRole('region', { name: 'Categories' })
+  const catalog = await screen.findByRole('region', { name: 'Category list' })
   const breakdown = screen.getByRole('region', { name: 'Categories by month' })
   expect(breakdown.compareDocumentPosition(catalog) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-  const expense = within(catalog).getByRole('list', { name: 'Categories: Expenses' })
-  const income = within(catalog).getByRole('list', { name: 'Categories: Income' })
+  const expense = within(catalog).getByRole('list', { name: 'Category list: Expenses' })
+  const income = within(catalog).getByRole('list', { name: 'Category list: Income' })
   expect(within(expense).getByText('Groceries')).toBeInTheDocument()
   expect(within(income).getByText('Bonus')).toBeInTheDocument()
-  expect(within(income).getByText('Active, one-off')).toBeInTheDocument()
+  expect(within(income).getByText('active, one-off')).toBeInTheDocument()
   expect(within(catalog).getByRole('button', { name: 'Add category' })).toBeInTheDocument()
 })
 
@@ -725,15 +713,15 @@ it('places the months first, the category catalog under them, and groups directi
 it('expands the counted catalog without writing data and can collapse it again', async () => {
   const calls = stub()
   renderAdmin(<FlowsScreen />)
-  const toggle = await screen.findByRole('button', { name: 'Show all 6 categories' })
+  const toggle = await screen.findByRole('button', { name: 'Show all: 6' })
   const controlled = document.getElementById(toggle.getAttribute('aria-controls')!)!
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(controlled).not.toHaveClass('category-catalog--expanded')
   // a family with five categories of its own finds the standard ones in the menu
   expect(screen.queryByRole('button', { name: 'Add standard categories' })).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Actions: Categories' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Actions: Category list' }))
   expect(screen.getByRole('menuitem', { name: 'Add standard categories' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: 'Actions: Categories' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Actions: Category list' }))
   fireEvent.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
   expect(toggle).toHaveTextContent('Show fewer')
@@ -748,24 +736,23 @@ it('expands the counted catalog without writing data and can collapse it again',
 it('previews editable categories while retaining the protected category in the full catalog', async () => {
   stub()
   renderAdmin(<FlowsScreen />)
-  const catalog = await screen.findByRole('region', { name: 'Categories' })
-  const list = within(catalog).getByRole('list', { name: 'Categories: Expenses' })
+  const catalog = await screen.findByRole('region', { name: 'Category list' })
+  const list = within(catalog).getByRole('list', { name: 'Category list: Expenses' })
   const rows = within(list).getAllByRole('listitem')
-  expect(rows[0]).not.toHaveClass('category-catalog__item--preview')
-  expect(rows[1]).toHaveClass('category-catalog__item--preview', 'category-catalog__item--first')
-  expect(within(rows[1]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: /^Show all \d+ categories/ }))
-  expect(within(rows[0]!).queryByRole('button')).toBeNull()
+  expect(rows.map(row => row.classList.contains('category-catalog__rest'))).toEqual([false, false, true])
+  expect(within(rows[0]!).getByRole('button', { name: 'Actions: Groceries' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /^Show all: \d+/ }))
+  expect(within(rows[2]!).queryByRole('button')).toBeNull()
 })
 
 
 it('shows the protected category when it is the only category instead of an empty preview', async () => {
   stub({ ...base, categories: [loanPayments] })
   renderAdmin(<FlowsScreen />)
-  const list = await screen.findByRole('list', { name: 'Categories: Expenses' })
+  const list = await screen.findByRole('list', { name: 'Category list: Expenses' })
   const row = within(list).getByRole('listitem')
-  expect(row).toHaveClass('category-catalog__item--preview', 'category-catalog__item--first')
-  expect(row).toHaveTextContent('System (from loans)')
+  expect(row).not.toHaveClass('category-catalog__rest')
+  expect(row).toHaveTextContent('system (from loans)')
   expect(within(row).queryByRole('button')).toBeNull()
 })
 
@@ -803,26 +790,26 @@ it('does not call source-only months fully allocated', () => {
   expect(monthCoverage({ ...base, accounts: [] }, closedCoverage).filter(item => item.selectable).every(item => item.status === 'sourcesOnly')).toBe(true)
 })
 
-it('keeps missing months visible in the timeline and opens zero-activity accounts inline', async () => {
+it('keeps closed months without records in the row, leaves the open ones to Close month, and opens zero-activity accounts inline', async () => {
   const zero = { ...base.accounts[0]!, month: '2031-06', items: [], totals: { active: 0, passive: 0, expense: 0 }, allocated: { active: 0, passive: 0, expense: 0 } }
+  window.history.replaceState({}, '', '/cashflow/categories?month=2031-10')
   stub({ ...base, accounts: [...base.accounts, zero] }, undefined, undefined, {
     queue: ['2031-09', '2031-10'], incomplete: [{ month: '2031-07', missing: 2 }], lastClosed: { month: '2031-08', reopenable: false },
   })
   renderAdmin(<FlowsScreen />)
-  await screen.findByRole('table', { name: 'Categories by month' })
-  const october = screen.getByRole('button', { name: /^October 2031:/ })
-  expect(october).toHaveTextContent('Not closed')
-  await openMonth('2031-10')
+  // an open month is in the row only while the address asks for it
+  expect(await screen.findByRole('button', { name: 'October 2031: Not closed' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.queryByRole('button', { name: /^September 2031:/ })).toBeNull()
   expect(screen.getByRole('link', { name: 'Close months' })).toHaveAttribute('href', '/close')
-  expect(screen.queryByRole('table', { name: 'Categories by month' })).toBeNull()
+  expect(screen.queryByRole('list', { name: LIST })).toBeNull()
   await openMonth('2031-07')
+  expect(screen.queryByRole('button', { name: /^October 2031:/ })).toBeNull()
   expect(screen.getByRole('link', { name: 'Check accounts' })).toHaveAttribute('href', '/accounts')
   await openMonth('2031-06')
   // an account without movement is named in one line, not drawn as an empty row
-  expect(screen.getByRole('table', { name: 'Categories by month' })).not.toHaveTextContent('Quillmark Bank')
-  expect(screen.getByText('No movement in June: Quillmark Bank.')).toBeInTheDocument()
+  expect(getMonth()).not.toHaveTextContent('Quillmark Bank')
+  expect(screen.getByText('No movement: Quillmark Bank.')).toBeInTheDocument()
 })
-
 
 it('exposes consecutive historical gaps, including ones absent from the migration warning', () => {
   const data = coverageData()
@@ -843,27 +830,26 @@ it('keeps older problem months visible without a separate status panel or previe
   const recent = ['2031-09', '2031-08', '2031-07', '2031-06', '2031-05', '2031-04'].map(month => ({ ...coverageData().accounts[0]!, month }))
   stub({ ...base, accounts: recent, sources: [] }, undefined, undefined, { queue: [], incomplete: [{ month: '2031-03', missing: 1 }], lastClosed: { month: '2031-09', reopenable: false } })
   renderAdmin(<FlowsScreen />)
-  const march = await screen.findByRole('button', { name: /^March 2031:/ })
-  expect(march.closest('button')).toHaveTextContent('Totals missing')
+  expect(await screen.findByRole('button', { name: 'March 2031: Totals missing' })).toHaveTextContent('Mar—')
   expect(screen.queryByRole('combobox')).toBeNull()
 })
 
 
-it('switches years without disclosure, remembers the selected month and keeps one table', async () => {
+it('switches years without disclosure, remembers the selected month and keeps one list', async () => {
   const data = coverageData()
   data.accounts = [{ ...data.accounts[0]!, month: '2031-09' }, { ...data.accounts[0]!, month: '2030-12' }, { ...data.accounts[0]!, month: '2030-05' }]
   stub(data, undefined, undefined, closedCoverage)
   renderAdmin(<FlowsScreen />)
-  await screen.findByRole('table', { name: 'Categories by month' })
+  await findMonth()
   expect(screen.queryByRole('button', { name: /^December 2030:/ })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '2030' }))
   const older = screen.getByRole('button', { name: /^December 2030:/ })
   expect(older).toBeVisible()
   fireEvent.click(older)
   expect(older).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('table', { name: 'Categories by month' })).toHaveTextContent('December 2030')
+  expect(getMonth()).toHaveAccessibleName('Categories by month: December 2030')
   fireEvent.click(older)
-  expect(screen.getAllByRole('table')).toHaveLength(1)
+  expect(screen.getAllByRole('list', { name: LIST })).toHaveLength(1)
   await openMonth('2030-05')
   await openMonth('2031-09')
   expect(screen.queryByRole('button', { name: /^December 2030:/ })).toBeNull()
@@ -872,7 +858,7 @@ it('switches years without disclosure, remembers the selected month and keeps on
   fireEvent.keyDown(screen.getByRole('button', { name: '2030' }), { key: 'ArrowRight' })
   expect(screen.getByRole('button', { name: '2031' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('button', { name: /^September 2031:/ })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('button', { name: /^December 2031:/ })).toBeDisabled()
+  expect(screen.queryByRole('button', { name: /^December 2031:/ })).toBeNull()
 })
 
 

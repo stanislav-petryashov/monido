@@ -1,3 +1,4 @@
+import { ownerName } from '../../lib/ownerName'
 import { AdminReadNotice } from './ui/AdminReadNotice'
 import { focusInvalid } from './ui/focusInvalid'
 import { IconArrowLeft } from '@tabler/icons-react'
@@ -13,12 +14,11 @@ import { useSingleFlight } from './useSingleFlight'
 import type { AccountCreateRequest, AccountMonthRequest, AccountUpdateRequest, Row } from '../../domain/api'
 import { accountKey, resolveAccountLink, listAccounts, tracksTransfers, type AccountRef } from '../../domain/accounts'
 import { accountStats } from '../../domain/accountStats'
-import { monthEnd, monthOf } from '../../domain/dates'
-import { fmtMonth } from '../../lib/formatters'
-import { PHONE, mediaMatches, useMedia } from '../../lib/media'
+import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
+import { fmtMonth, fmtMonthName } from '../../lib/formatters'
+import { mediaMatches } from '../../lib/media'
 import { navigate } from '../../lib/router'
 import { useSnapshot } from '../../lib/useFinanceData'
-import { holdingTones } from '../assets/tones'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { CLIENT_MODULES } from '../../modules/client'
 import { useCan } from '../../lib/rights'
@@ -38,15 +38,12 @@ import { FormDialog } from './ui/FormDialog'
 import { PageAction } from './ui/PageAction'
 import { Link } from '../../components/ui/Link'
 import { AccountHead } from './accounts/AccountHead'
-import { AccountKpis } from './accounts/AccountKpis'
 import { accountReturn } from '../../domain/accountReturn'
-import { BalanceCard, type AccountWindow } from './accounts/BalanceCard'
-import { FlowsChart } from './accounts/FlowsChart'
-import { MonthHeatmap } from './accounts/MonthHeatmap'
+import { AccountSummary } from './accounts/AccountSummary'
+import { BalanceChart, type AccountWindow } from './accounts/BalanceChart'
 import { MonthTable, type MonthRecord } from './accounts/MonthTable'
-import { AccountFindings, UsualRange } from './accounts/UsualRange'
 import { AccountList, OwnerChips } from './accounts/AccountList'
-import { FILTER_FROM, listOrder, listType, ownersOf, type ListAccount } from './accounts/listOrder'
+import { FILTER_FROM, listOrder, ownersOf, type ListAccount } from './accounts/listOrder'
 import { onEscape } from './ui/onEscape'
 
 type BankAccount = AccountRef
@@ -55,7 +52,7 @@ type BankAccount = AccountRef
 const WRITES = [tableQuery('assets').queryKey, tableQuery('monthly_cashflow').queryKey, tableQuery('account_transfers').queryKey, monthCloseQuery.queryKey, ['admin', 'availability']]
 
 const accKey = (a: BankAccount) => accountKey(a.bank, a.member)
-const accTitle = (a: BankAccount) => `${a.bank} (${a.member})`
+const accTitle = (a: BankAccount) => `${a.bank} (${ownerName(a.member)})`
 const isBalanceOf = (acc: BankAccount) => (r: Row) => String(r['name']) === acc.bank && String(r['member'] ?? '') === acc.member
 const isFlowOf = (acc: BankAccount) => (r: Row) => String(r['bank']) === acc.bank && String(r['member'] ?? '') === acc.member
 
@@ -141,9 +138,6 @@ export function AccountsView() {
   const filteredItems = listItems.filter(a => !needle || a.acc.bank.toLocaleLowerCase().includes(needle) || a.acc.member.toLocaleLowerCase().includes(needle))
   // the chosen owner has no account left (deleted, renamed to another owner): back to everyone
   if (who !== null && !listItems.some(a => a.acc.member === who)) setWho(null)
-  const toneOf = useMemo(() => holdingTones(listItems.map(a => (
-    { kind: 'account' as const, name: a.acc.bank, member: a.acc.member, type: listType(a.acc), valueBase: a.valueBase ?? 0 }
-  ))), [listItems])
   const namesId = useId()
   const selection = useRecordSelection(useMemo(() => listOrder(listItems).map(a => a.key), [listItems]), !assets.query.isFetching,
     key => resolveAccountLink(key, accounts.map(a => ({ name: a.bank, member: a.member }))))
@@ -330,7 +324,7 @@ export function AccountsView() {
       history.filter(r => r.deposited !== null).map(r => ({ month: r.ym, amount: r.deposited! })), lastMonth)
     : undefined
   const [chartWindow, setChartWindow] = useState<AccountWindow>('12')
-  const phone = useMedia(PHONE)
+  const moreThanYear = lastMonth !== null && series.balances.length > 1 && series.balances[0].month < shiftMonth(lastMonth, -11)
   // the snapshot's value is of its month: a different month (the wizard unknown, or one closed since) gives none
   const held = sel ? capital?.accounts.find(a => a.name === sel.bank && a.member === sel.member) : undefined
   /** An account is closed in the wizard: say so and offer to go there */
@@ -385,7 +379,7 @@ export function AccountsView() {
         members={familyOrder}
         baseCurrency={capital ? snapshot?.baseCurrency ?? null : null}
         who={filterable ? who : null}
-        selected={sel ? accKey(sel) : null}
+        selected={sel && paneVisible ? accKey(sel) : null}
         onSelect={key => { if (sel && key === accKey(sel)) { openPane(); return }; void discard(() => { cancelMonth(); cancelAccount(); selection.choose(key); openPane() }) }}
         empty={t(needle ? 'data.accounts.noResults' : firstClosePending ? 'data.accounts.firstHint' : 'data.accounts.empty')}
       />
@@ -410,35 +404,31 @@ export function AccountsView() {
               </form>
             ) : (
               <>
-                <AccountHead acc={sel} members={familyOrder}
-                  tone={toneOf({ kind: 'account', name: sel.bank, member: sel.member, type: listType(sel) })}
-                  correct={canEdit && correctRec ? { label: t('data.accounts.editMonth', { month: fmtMonth(correctRec.ym) }), onClick: () => void discard(() => startEditMonth(correctRec)) } : null}
-                  menu={canEdit ? [
-                    { label: t('data.accounts.settings'), onSelect: () => void discard(() => startEditAccount(sel)) },
-                    { label: t('data.accounts.close'), onSelect: () => void closeInWizard(sel) },
-                    { label: t('data.common.delete'), danger: true, onSelect: () => void deleteAccount(sel) },
-                  ] : []} />
+                <AccountHead name={sel.bank}
+                  correct={canEdit && correctRec ? { label: t('data.accounts.editMonth', { month: fmtMonthName(correctRec.ym) }), onClick: () => void discard(() => startEditMonth(correctRec)) } : null}
+                  menu={[
+                    ...(moreThanYear ? [{ label: t(chartWindow === '12' ? 'pages.accounts.balance.showAll' : 'pages.accounts.balance.show12'), onSelect: () => setChartWindow(w => (w === '12' ? 'all' : '12')) }] : []),
+                    ...(canEdit ? [
+                      { label: t('data.accounts.settings'), onSelect: () => void discard(() => startEditAccount(sel)) },
+                      { label: t('data.accounts.close'), onSelect: () => void closeInWizard(sel) },
+                      { label: t('data.common.delete'), danger: true, onSelect: () => void deleteAccount(sel) },
+                    ] : []),
+                  ]} />
                 {stats && lastMonth && <>
-                  <AccountKpis stats={stats} month={lastMonth} flow={stats.hasFlows ? series.flows.find(f => f.month === lastMonth) ?? null : null} currency={sel.currency} ret={accountRet}
+                  <AccountSummary stats={stats} month={lastMonth} member={sel.member} currency={sel.currency} ret={accountRet}
                     base={capital && snapshot && monthOf(capital.date) === lastMonth ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null} />
-                  {stats.range && <UsualRange range={stats.range} currency={sel.currency} />}
-                  <AccountFindings findings={stats.findings} currency={sel.currency} />
+                  <BalanceChart name={sel.bank} currency={sel.currency} balances={series.balances} lastMonth={lastMonth} window={chartWindow} />
                 </>}
               </>
             )}
           </div>
 
-          {stats && lastMonth && <>
-            <BalanceCard name={sel.bank} currency={sel.currency} balances={series.balances} lastMonth={lastMonth} window={chartWindow} onWindow={setChartWindow} compact={phone} />
-            <MonthHeatmap stats={stats} lastMonth={lastMonth} currency={sel.currency} compact={phone} />
-            {stats.hasFlows && <FlowsChart name={sel.bank} currency={sel.currency} flows={series.flows} lastMonth={lastMonth} window={chartWindow} firstMonth={series.balances[0]?.month ?? null} compact={phone} />}
-            {/* the modules' blocks (Income and expenses: the categories); each is lazy and draws nothing without data */}
-            {CLIENT_MODULES.flatMap(({ key, accountDetail: Detail }) => (Detail ? [
-              <Suspense key={key} fallback={null}><Detail account={{ name: sel.bank, member: sel.member, currency: sel.currency }} lastMonth={lastMonth} /></Suspense>,
-            ] : []))}
-          </>}
+          {/* the modules' blocks (Income and expenses: the categories); each is lazy and draws nothing without data */}
+          {stats && lastMonth && CLIENT_MODULES.flatMap(({ key, accountDetail: Detail }) => (Detail ? [
+            <Suspense key={key} fallback={null}><Detail account={{ name: sel.bank, member: sel.member, currency: sel.currency }} lastMonth={lastMonth} /></Suspense>,
+          ] : []))}
 
-          <MonthTable key={accKey(sel)} history={history} currency={sel.currency} closedThrough={closedThrough}
+          <MonthTable key={accKey(sel)} history={history} currency={sel.currency} foreign={!!familyCurrency && sel.currency !== familyCurrency} closedThrough={closedThrough}
             hasFlows={stats?.hasFlows ?? false} balanceOnly={historyReady && stats !== null && !stats.hasFlows}
             onCorrect={canEdit ? rec => void discard(() => startEditMonth(rec)) : null}
             editor={
@@ -467,7 +457,7 @@ export function AccountsView() {
               )
             } />
         </div>
-      ) : (
+      ) : accounts.length > 0 && !paneVisible ? null : (
         <div className="empty record-empty">{accounts.length > 0 ? t('data.accounts.pick') : wizard.isPending || firstClosePending ? null : t('data.accounts.addFirst')}</div>
       )}
     </>}

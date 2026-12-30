@@ -27,7 +27,7 @@ export const FOLDERS = ['src/components/ui', 'src/components/cards', 'src/pages/
 /** The shared stylesheets every block class of which must have an entry or a reason */
 export const SHARED_CSS = [
   'src/styles/controls.css', 'src/styles/unit-select.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ]
 
 /** The registry's source files, for the one-line check */
@@ -36,6 +36,11 @@ export const REGISTRY_FILES = ['design/sections/ui.tsx', 'design/sections/css.ts
 /** Exports and classes the catalog does not draw, each with the reason */
 export const NOT_SHOWN: Record<string, string> = {
   SUCCESS_MS: 'a constant: how long a success toast stays',
+  COMPACT_LEFT: 'the frame of the plain SVG charts',
+  RIGHT: 'the frame of the plain SVG charts',
+  MONTHLY_AXIS: 'the frame of the plain SVG charts',
+  labelLane: 'a helper: the lane of a chart\'s scale labels',
+  distinctTickLabels: 'a helper: the scale labels of a chart',
   memberTint: 'a helper: the tint of a member, seen in OwnerAvatar',
   toneStyle: 'a helper: the inline style of a semantic tone, seen in Avatar',
   toneTextStyle: 'a helper: the text colour of a semantic tone, seen in Chip',
@@ -73,12 +78,12 @@ export const NOT_SHOWN: Record<string, string> = {
   useChartFrame: 'a hook: a chart frame size',
   // src/components/finance
   MonthRecapTable: 'the month in figures, drawn inside ClosedMonthResult',
-  QuestionAnswer: 'the answer line of QuestionPanel, drawn there',
   AccountRow: 'an account of AvailabilityPanel, shown there',
   AssessmentEditor: 'the editor of an account of AvailabilityPanel, opened from its button (the catalog refuses its write: design/noApi.ts)',
   AskAgain: 'the question about an old answer in AvailabilityPanel, shown there once one is half a year old',
   SETTLE_MS: 'a constant: how long a question that appeared by itself takes no answer',
-  AvailabilityHero: 'the head of AvailabilityPanel, shown there',
+  AvailabilitySummary: 'the summary beside the accounts of AvailabilityPanel, shown there',
+  AvailabilityShares: 'where the money sits in AvailabilityPanel, shown there',
   FlowBar: 'the family flow bar of AvailabilityPanel, shown there',
   '.dialog': 'the surface of Dialog, shown there',
   '.card': 'the surface of Card, shown there',
@@ -93,11 +98,14 @@ export const NOT_SHOWN: Record<string, string> = {
   '.disclosure': 'the surface of Disclosure, shown there',
   '.disclosure-group': 'the frame of DisclosureGroup, shown there',
   '.gl-chart': 'the frame of a chart on Goals, shown with its chart',
-  '.ln-chart': 'the frame of a chart on Loans, shown with its chart',
-  '.re-chart': 'the frame of a chart on Real estate, shown with its chart',
-  '.wchart': 'the frame of WindowChart, shown under WindowChart',
-  '.cfband': 'the frame of the income and expenses band chart, shown with its chart',
-  '.acc-flows': 'the frame of an account flows chart, shown with its chart',
+  '.wchart': 'the frame of PeriodLine, shown there',
+  '.cf-months': 'the frame of the chart of income and expenses by month, shown with its chart',
+  '.cfband': 'the marks of the chart of a category opened on Income and expenses, shown with its chart',
+  '.fact-list': 'the class of FactList, shown there',
+  '.bar-list': 'the class of BarList, shown there',
+  '.row-press': 'the press area over a whole row, seen only through the row it opens',
+  '.record-top': 'the layout of a record: the figure beside its facts, shown with Accounts, Real estate and Loans',
+  '.record-pair': 'the layout of a record: two cards side by side, shown with Accounts, Real estate and Loans',
   '.chart-key': 'a chart legend swatch, shown with its chart',
 }
 

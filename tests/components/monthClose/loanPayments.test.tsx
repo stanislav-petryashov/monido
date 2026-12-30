@@ -20,15 +20,15 @@ describe('Month-close wizard: loan payments', () => {
     expect(within(section).getByLabelText('Amount: Car loan')).toHaveValue('1,000')
     expect(within(section).queryByText(/By schedule/)).toBeNull()
     // the loans are a card of their own
-    expect(section).toHaveClass('card', 'close-loans')
+    expect(section).toHaveClass('card')
     expect(screen.getByText('Expenses: leave out loan payments, they are entered in the block below.')).toBeInTheDocument()
   })
 
-  it('the summary leaves out zeros and says that the expenses hold loan payments', async () => {
-    stubState({ ...ready, totals: [{ currency: 'RUB', income: 0, expense: 1000, balanceChange: 0 }, { currency: 'USD', income: 0, expense: 0, balanceChange: 0 }] })
+  it('adds up several payments and, once the month is complete, says their share of the income', async () => {
+    const check = { currency: 'RUB', accounts: ready.rows.length, income: 6000, expense: 0, loans: 1500, early: 0, expected: 4500, actual: 4500, gap: 0, material: false, depositsUnknown: false }
+    stubState({ ...ready, check, loanPayments: [...ready.loanPayments, { ...ready.loanPayments[0], name: 'Home loan', amount: 500, scheduled: 500 }] })
     renderScreen()
-    const bar = await screen.findByRole('region', { name: 'Month totals' })
-    expect([...bar.querySelectorAll('.close-bar__total')].map(x => x.textContent)).toEqual(['RUBexpenses 1,000, loan payments included'])
+    expect((await screen.findByText('Total, 25% of income')).nextElementSibling).toHaveTextContent('1,500')
   })
 
   it('“Add account” stays right under the accounts table, before the loan block', async () => {

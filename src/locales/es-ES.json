@@ -17,15 +17,17 @@
     "showAmounts": "Mostrar importes",
     "loading": "Cargando…",
     "cancel": "Cancelar",
+    "sharedOwner": "En común",
     "noData": "Sin datos",
     "currency": "Moneda",
     "showIn": "Mostrar en:",
     "familyCurrencyHint": "la moneda principal de la familia",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "No se ha podido cargar",
+    "pageLoadError": "No se han podido cargar los datos. Compruebe la conexión e inténtelo de nuevo.",
     "reloadPage": "Recargar la página",
     "errorDetails": "Detalles técnicos",
-    "renderError": "No se ha podido mostrar la página",
+    "renderError": "No se ha podido mostrar la página. Los datos guardados siguen en su sitio.",
     "dismissNotification": "Descartar notificación",
     "notifications": "Notificaciones",
     "version": "Versión {{value}}",
@@ -181,7 +183,12 @@
       "askManager": "Para tener más derechos, pídeselos a un miembro de la familia que gestione usuarios."
     },
     "more": "Más",
-    "bottomBar": "Secciones principales"
+    "bottomBar": "Secciones principales",
+    "notFound": {
+      "title": "Esta página no existe",
+      "text": "Puede que la dirección haya cambiado o tenga un error.",
+      "action": "Abrir «Resumen»"
+    }
   },
   "theme": {
     "label": "Tema",
@@ -531,7 +538,9 @@
       "note": "Se rellena a partir del cuadro de amortización de cada préstamo. Cambia un importe si el banco cobró otra cosa; cero si no se pagó nada.",
       "amount": "Importe",
       "scheduled": "Según el cuadro: {{amount}}",
-      "expenseHint": "Gastos: no incluyas las cuotas de préstamos, se introducen en el bloque de abajo."
+      "expenseHint": "Gastos: no incluyas las cuotas de préstamos, se introducen en el bloque de abajo.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} de los ingresos"
     },
     "field": {
       "balance": "saldo",
@@ -797,7 +806,6 @@
         "month": "en el mes",
         "monthVs": "en el mes, {{amount}} {{inMonth}}"
       },
-      "loadError": "No se han podido cargar los datos",
       "closeCta": "Cerrar {{month}}",
       "setupPending": "La configuración de la familia aún no se ha terminado. La hará un miembro que gestione usuarios y ajustes y pueda introducir datos.",
       "setupSkipped": "Termina de configurar la aplicación",
@@ -818,10 +826,6 @@
       "cushionOf": "objetivo {{target}}",
       "netTwelve": "Queda tras los gastos (12 meses)",
       "netWorthIncomplete": "Faltan algunos saldos o tipos de cambio de este mes, así que no se muestra su patrimonio neto.",
-      "changeLane": "al mes",
-      "windowLabel_one": "{{count}} mes hasta {{month}}",
-      "windowLabel_many": "{{count}} meses hasta {{month}}",
-      "windowLabel_other": "{{count}} meses hasta {{month}}",
       "payments": {
         "title": "Próximas cuotas"
       }
@@ -850,7 +854,7 @@
     "goals": {
       "seeNetWorth": "Ver el historial",
       "forecasts": "Previsiones",
-      "forecastsHint": "{{actual}} al año, se necesita {{required}}",
+      "forecastsHint": "el patrimonio crece un {{actual}} al año",
       "coast": {
         "title": "Capital que crecerá por sí solo",
         "reached": "Alcanzado",
@@ -879,13 +883,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}.",
-      "findingGainOnly": "{{gainer}} es lo que más sumó, {{gain}}; nada bajó.",
-      "findingLossOnly": "Nada creció; {{loser}} es lo que más perdió, {{loss}}.",
-      "findingFlat": "Ninguna posición cambió en el periodo.",
-      "findingFx": "{{gainer}} es lo que más sumó, {{gain}}; {{loser}} lo que más perdió, {{loss}}, solo por el tipo de cambio.",
-      "findingLossOnlyFx": "Nada creció; {{loser}} es lo que más perdió, {{loss}}, solo por el tipo de cambio.",
-      "periodLabel": "Periodo",
       "period": {
         "month": "Mes",
         "quarter": "3 meses",
@@ -900,31 +897,7 @@
         "other": "Otros"
       },
       "since": "cambios desde {{date}}",
-      "decreasedValue": "Valor reducido",
-      "increasedValue": "Valor aumentado",
-      "waterfallTitle": "De qué se compuso el cambio",
-      "waterfallLabel": "El cambio de los activos posición a posición, de {{start}} a {{end}}",
-      "fxShort": "tipo",
-      "compositionTitle": "Composición",
-      "by": {
-        "type": "Por tipo",
-        "member": "Por titular",
-        "currency": "Por moneda"
-      },
-      "liquid": "En las cuentas bancarias hay <b>{{amount}}</b>.",
-      "historyTitle_one": "Activos en {{count}} mes",
-      "historyTitle_many": "Activos en {{count}} meses",
-      "historyTitle_other": "Activos en {{count}} meses",
-      "historyTitleYears_one": "Activos en {{count}} año",
-      "historyTitleYears_many": "Activos en {{count}} años",
-      "historyTitleYears_other": "Activos en {{count}} años",
-      "historySince": "desde {{month}} de {{year}}",
-      "historyEvent": "{{month}}: {{change}}, el mes de mayor cambio",
-      "historyMore": "Todo el historial",
       "holdingsTitle": "Cuentas e inmuebles",
-      "cols": {
-        "change": "Cambio {{period}}"
-      },
       "fxOnly": "solo el tipo de {{currency}}",
       "noChange": "sin cambios",
       "opened": "nueva en el periodo",
@@ -932,17 +905,22 @@
       "noRate": "sin tipo de cambio",
       "startNoRate": "sin tipo al inicio",
       "incomplete": "Algunos valores de activos no están disponibles para este periodo.",
-      "incompleteHistory": "Parte del historial del patrimonio no está disponible.",
       "comparisonUnavailable": "comparación no disponible",
-      "compositionHidden": "Las cuentas y los inmuebles con valor cero o negativo no se ven en las barras: {{count}}. Los totales sí los cuentan, y están en la lista de abajo.",
-      "liquidBroker": "Retirar el dinero de las cuentas de inversión lleva días.",
-      "liquidEstate": "Vender un inmueble lleva meses.",
       "one": {
         "real_estate": "Inmueble",
         "broker": "Cuenta de inversión",
         "bank": "Cuenta bancaria",
         "other": "Otro"
-      }
+      },
+      "shareOf": "{{share}} de los activos",
+      "missing": "sin saldo de este mes",
+      "flatYear": "En el último año no hubo cambios, por eso el gráfico abarca todo el periodo.",
+      "openAccount": "Abrir la cuenta",
+      "openProperty": "Abrir el inmueble",
+      "showFamily": "Mostrar toda la familia",
+      "showAll": "Mostrar todo",
+      "chartLabel": "{{name}}: valor por mes, de {{start}} a {{end}}",
+      "incompleteHistory": "Parte del historial del patrimonio no está disponible."
     },
     "accounts": {
       "noRate": "sin tipo de cambio: {{count}}"
@@ -1056,9 +1034,8 @@
     },
     "loans": {
       "title": "Préstamos",
-      "calculatedNote": "Los saldos, intereses e importes de amortización de los préstamos se calculan a partir del cuadro. Compruébalos con tu banco; los importes reales pueden diferir.",
-      "owedOn": "Pendiente a {{date}}",
-      "inCapital": "{{amount}} a finales de {{month}}"
+      "calculatedNote": "Calculado a partir del cuadro. Compruébalo con tu banco.",
+      "owedOn": "Pendiente a {{date}}"
     },
     "real_estate": {
       "title": "Inmuebles",
@@ -1078,7 +1055,6 @@
     },
     "health": {
       "route": "Salud financiera",
-      "moreOn": "Más en la página {{page}}",
       "label": {
         "savings_rate": "Tasa de ahorro",
         "emergency_months": "Fondo de emergencia",
@@ -1092,19 +1068,7 @@
       "noData": "No hay datos suficientes para una valoración",
       "noDataText": "Para calcular los indicadores se necesitan los saldos de las cuentas y los ingresos y gastos de al menos un mes. Introdúcelos en",
       "noDataLink": "Cerrar el mes",
-      "now": "Ahora",
-      "independence": "Independencia por ingresos pasivos",
       "short": "Salud",
-      "plain": {
-        "savings_rate": "Qué parte de los ingresos ahorras",
-        "emergency_months": "Cuánto duraría el dinero sin ningún ingreso",
-        "fi_rate": "Gastos cubiertos por alquileres, intereses y dividendos",
-        "debt_to_asset": "Las deudas como parte de todo lo que tienes",
-        "real_growth_yoy": "Cuánto más rápido que los precios creció el patrimonio neto",
-        "avg_debt_rate": "Lo que cobran los bancos por los préstamos en un año",
-        "consumer_debt_months": "Cuántos meses de ingresos hacen falta para pagar todos los préstamos salvo las hipotecas",
-        "debt_payment_ratio": "Qué parte de los ingresos se va en préstamos"
-      },
       "reserveNote": "Se cuenta como en «Dinero disponible»: solo lo que está disponible de inmediato y no está comprometido con objetivos ni pagos. Un objetivo «Fondo de emergencia», si lo tienes, cuenta solo lo que has anotado en él.",
       "all": "Todos los indicadores",
       "question": {
@@ -1344,17 +1308,7 @@
     "months_one": "{{count}} mes",
     "months_many": "{{count}} meses",
     "months_other": "{{count}} meses",
-    "goalsQuestion": "¿Van nuestros objetivos según lo previsto?",
-    "qualityNote": "Patrimonio neto: {{capital}}. Ingresos y gastos: {{flow}}. Los datos que faltan y los importes sin repartir por categorías no son cero.",
-    "healthNote": "Los indicadores usan pautas generales de la aplicación. El fondo de emergencia que necesitas depende de los gastos esenciales, las personas a cargo y la estabilidad de los ingresos.",
-    "goalsNote": "El progreso de los objetivos usa los importes introducidos para cada objetivo. El dinero apartado en las cuentas se muestra por separado y no se vuelve a sumar.",
-    "reserveLink": "Dinero disponible y fondo de emergencia",
-    "forecastLink": "Probar un escenario",
-    "categoriesLink": "Repartir ingresos y gastos por categorías",
-    "goalsAnswer": "Objetivos que requieren atención: {{count}}",
-    "goalsUnknown": "Registra los ingresos y gastos mensuales para valorar si los objetivos van según lo previsto.",
-    "recordedOptional": "Datos registrados de {{month}}. La clasificación por categorías es opcional.",
-    "categoriesOptional": "La clasificación por categorías es opcional."
+    "reserveLink": "Dinero disponible y fondo de emergencia"
   },
   "ux": {
     "settingsGeneral": "General",
@@ -1364,8 +1318,7 @@
     "allAuthors": "Todos los autores",
     "noMatchingChanges": "Ningún cambio coincide con estos filtros.",
     "areaNavigation": "Secciones",
-    "summary": "Resumen",
-    "calculationDetails": "Sobre estas cifras"
+    "summary": "Resumen"
   },
   "familyTelegram": {
     "bot": {

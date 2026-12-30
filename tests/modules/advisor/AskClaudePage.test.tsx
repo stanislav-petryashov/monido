@@ -373,12 +373,20 @@ it('keeps its blocks in order: a question to copy, the examples, then the rules 
   expect(screen.getByText(rules).closest('details')).not.toHaveAttribute('open')
 })
 
+it('copies an example question as it is written', async () => {
+  stub({ available: false, reason: 'auth_mode', mcpUrl: null, connected: [] })
+  renderAdmin(<AskClaudePage />, { client: snapshotClient(makeSnapshot()) })
+  const [button] = await screen.findAllByRole('button', { name: /^Copy: / })
+  fireEvent.click(button!)
+  await waitFor(() => expect(writeText).toHaveBeenCalledWith(button!.getAttribute('aria-label')!.replace('Copy: ', '')))
+})
+
 it('offers deliberate manual preview and copy with password authentication, without connector setup', async () => {
   setAuth({ mode: 'password', me: null })
   const calls = stub({ available: false, reason: 'auth_mode', mcpUrl: null, connected: [] })
   renderAdmin(<AskClaudePage />, { client: snapshotClient(makeSnapshot()) })
   expect(screen.queryByRole('dialog')).toBeNull()
-  fireEvent.click(await screen.findByRole('button', { name: /Preview question/ }))
+  fireEvent.click(await screen.findByRole('button', { name: /Question about the family’s net worth/ }))
   const dialog = screen.getByRole('dialog')
   expect(writeText).not.toHaveBeenCalled()
   fireEvent.click(within(dialog).getByRole('button', { name: 'Copy' }))

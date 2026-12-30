@@ -7,7 +7,7 @@ import { DataPage } from '../../../src/pages/admin/DataPage'
 import { MonthCloseView } from '../../../src/pages/admin/MonthCloseView'
 import { accountKey } from '../../../src/domain/accounts'
 import { deferred, jsonResponse } from '../../helpers/http'
-import { base, noSpending, renderScreen, closable } from '../../helpers/monthClose'
+import { breakDownButton, base, noSpending, renderScreen, closable } from '../../helpers/monthClose'
 import { typeText } from '../../helpers/adminScreens'
 import { renderAdmin, testClient } from '../../helpers/render'
 
@@ -86,7 +86,7 @@ it('offers explicit recovery after conflict: cancel and failed reads retain inpu
   await waitFor(() => expect(writes).toBe(2))
 })
 
-it('keeps the visible base through background refreshes and gives safe recovery wording after a lost response', async () => {
+it('keeps the visible base through background refreshes and after a lost response', async () => {
   const client = testClient()
   const bodies: DraftRequest[] = []
   let current = ready
@@ -107,7 +107,6 @@ it('keeps the visible base through background refreshes and gives safe recovery 
   expect(field).toHaveValue('12.')
   fireEvent.blur(field)
   await screen.findByText('Not saved: The server is unreachable')
-  expect(screen.getByText(/may already have been saved/)).toBeInTheDocument()
   expect(field).toHaveValue('12.')
   expect(bodies[0].expectedRevision).toBe(ready.draftRevision)
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
@@ -204,7 +203,7 @@ it.each(['invalid', 'saving'])('protects %s category lines with clean month tota
   }))
   history.replaceState(null, '', '/close')
   renderScreen()
-  fireEvent.click(await screen.findByRole('button', { name: 'By category: Quillmark Bank' }))
+  fireEvent.click(await breakDownButton('Quillmark Bank'))
   fireEvent.click(screen.getByRole('button', { name: 'Add income line' }))
   const field = screen.getByLabelText('Amount: Income line 1')
   typeText(field, state === 'invalid' ? '12,' : '50')

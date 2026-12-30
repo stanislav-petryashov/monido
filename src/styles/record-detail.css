@@ -1,0 +1,42 @@
+/* What a record's detail is made of (Accounts, Real estate, Loans): the main figure beside its facts, facts as lines, amounts as bars, two cards side by side. */
+.record-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-15); }
+.record-top > * { min-width: 0; }
+.record-top > :only-child { grid-column: 1 / -1; }
+.record-top .hl__value + p { margin-top: var(--sp-05); }
+.record-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin-bottom: var(--sp-2); }
+/* nothing under its title yet: no tall empty card */
+.record-pair > :not(:has(> :nth-child(2))) { align-self: start; }
+.record-pair:empty { display: none; }
+/* an open editor or the full schedule needs the whole width: the cards then stand one under another */
+.record-pair > :only-child, .record-pair:has(> .record-pair__wide) > * { grid-column: 1 / -1; }
+
+.fact-list { margin: 0; }
+.fact-list__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-15); padding: var(--sp-1) 0; line-height: 1.5; }
+.fact-list__row + .fact-list__row { border-top: 1px solid var(--rule); }
+.fact-list dt { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.fact-list dt > .note { display: block; margin: 0; }
+.fact-list dd { margin: 0; color: var(--text-1); text-align: end; white-space: nowrap; }
+.fact-list__row--total { font-size: var(--fs-lg); }
+.fact-list__row--total dt { color: var(--text-1); }
+
+.bar-list { margin: 0; padding: 0; list-style: none; }
+.bar-list__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1fr); grid-auto-columns: auto; grid-auto-flow: column; align-items: center; column-gap: var(--sp-15); padding: var(--sp-1) 0; }
+.bar-list__name { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.bar-list__value { color: var(--text-1); text-align: end; white-space: nowrap; }
+:is(.bar-list__name, .bar-list__value) > .note { display: block; margin: 0; }
+
+/* A row that opens its editor: the name is the button and its press area the whole row, under the row's menu */
+.row-press { color: inherit; font: inherit; text-align: start; }
+.row-press::after { position: absolute; inset: 0; content: ''; }
+li:has(.row-press) { position: relative; }
+li:has(.row-press):hover .row-press { color: var(--text-1); }
+li:has(.row-press) > :last-child { position: relative; z-index: 1; }
+li:has(.row-press) > :last-child:has([aria-expanded="true"]) { z-index: 2; }
+@media (pointer: coarse) {
+  .bar-list__row:has(.row-press) { min-height: 44px; }
+  .fact-list .link-accent { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@container record (max-width: 44rem) {
+  .record-top, .record-pair { grid-template-columns: minmax(0, 1fr); }
+}

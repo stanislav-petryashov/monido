@@ -17,15 +17,17 @@
     "showAmounts": "Mostrar valores",
     "loading": "Carregando…",
     "cancel": "Cancelar",
+    "sharedOwner": "Em comum",
     "noData": "Sem dados",
     "currency": "Moeda",
     "showIn": "Mostrar em:",
     "familyCurrencyHint": "a moeda principal da família",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Falha ao carregar",
+    "pageLoadError": "Não foi possível carregar os dados. Verifique a conexão e tente de novo.",
     "reloadPage": "Recarregar a página",
     "errorDetails": "Detalhes técnicos",
-    "renderError": "Não foi possível exibir a página",
+    "renderError": "Não foi possível exibir a página. Os dados salvos continuam aqui.",
     "dismissNotification": "Dispensar notificação",
     "notifications": "Notificações",
     "version": "Versão {{value}}",
@@ -181,7 +183,12 @@
       "askManager": "Para ter mais direitos, peça a um membro da família que gerencia usuários."
     },
     "more": "Mais",
-    "bottomBar": "Seções principais"
+    "bottomBar": "Seções principais",
+    "notFound": {
+      "title": "Esta página não existe",
+      "text": "O endereço pode ter mudado ou ter um erro de digitação.",
+      "action": "Abrir “Visão geral”"
+    }
   },
   "theme": {
     "label": "Tema",
@@ -531,7 +538,9 @@
       "note": "Preenchido pelo cronograma de cada empréstimo. Altere um valor se o banco cobrou outro; zero se nada foi pago.",
       "amount": "Valor",
       "scheduled": "Pelo cronograma: {{amount}}",
-      "expenseHint": "Despesas: não inclua as parcelas de empréstimos, elas são informadas no bloco abaixo."
+      "expenseHint": "Despesas: não inclua as parcelas de empréstimos, elas são informadas no bloco abaixo.",
+      "total": "Total",
+      "totalShare": "Total, {{share}} das receitas"
     },
     "field": {
       "balance": "saldo",
@@ -797,7 +806,6 @@
         "month": "no mês",
         "monthVs": "no mês, {{amount}} {{inMonth}}"
       },
-      "loadError": "Falha ao carregar os dados",
       "closeCta": "Fechar {{month}}",
       "setupPending": "A configuração da família ainda não foi concluída. Um membro que gerencia usuários e configurações e pode registrar dados vai fazê-la.",
       "setupSkipped": "Concluir a configuração do app",
@@ -818,10 +826,6 @@
       "cushionOf": "meta {{target}}",
       "netTwelve": "Sobra após as despesas (12 meses)",
       "netWorthIncomplete": "Faltam alguns saldos ou taxas de câmbio deste mês, então o patrimônio líquido dele não é mostrado.",
-      "changeLane": "por mês",
-      "windowLabel_one": "{{count}} mês até {{month}}",
-      "windowLabel_many": "{{count}} meses até {{month}}",
-      "windowLabel_other": "{{count}} meses até {{month}}",
       "payments": {
         "title": "Próximas parcelas"
       }
@@ -850,7 +854,7 @@
     "goals": {
       "seeNetWorth": "Ver o histórico",
       "forecasts": "Previsões",
-      "forecastsHint": "{{actual}} ao ano, {{required}} necessário",
+      "forecastsHint": "o patrimônio cresce {{actual}} ao ano",
       "coast": {
         "title": "Capital que vai crescer sozinho",
         "reached": "Alcançado",
@@ -879,13 +883,6 @@
       }
     },
     "assets": {
-      "finding": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}.",
-      "findingGainOnly": "{{gainer}} foi o que mais somou, {{gain}}; nada caiu.",
-      "findingLossOnly": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}.",
-      "findingFlat": "Nenhum item mudou no período.",
-      "findingFx": "{{gainer}} foi o que mais somou, {{gain}}; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
-      "findingLossOnlyFx": "Nada cresceu; {{loser}} foi o que mais perdeu, {{loss}}, só pelo câmbio.",
-      "periodLabel": "Período",
       "period": {
         "month": "Mês",
         "quarter": "3 meses",
@@ -900,31 +897,7 @@
         "other": "Outros"
       },
       "since": "variações desde {{date}}",
-      "decreasedValue": "Valor diminuiu",
-      "increasedValue": "Valor aumentou",
-      "waterfallTitle": "O que compôs a variação",
-      "waterfallLabel": "A variação dos ativos item por item, de {{start}} a {{end}}",
-      "fxShort": "câmbio",
-      "compositionTitle": "Composição",
-      "by": {
-        "type": "Por tipo",
-        "member": "Por titular",
-        "currency": "Por moeda"
-      },
-      "liquid": "As contas bancárias têm <b>{{amount}}</b>.",
-      "historyTitle_one": "Ativos em {{count}} mês",
-      "historyTitle_many": "Ativos em {{count}} meses",
-      "historyTitle_other": "Ativos em {{count}} meses",
-      "historyTitleYears_one": "Ativos em {{count}} ano",
-      "historyTitleYears_many": "Ativos em {{count}} anos",
-      "historyTitleYears_other": "Ativos em {{count}} anos",
-      "historySince": "desde {{month}} de {{year}}",
-      "historyEvent": "{{month}}: {{change}}, a maior variação",
-      "historyMore": "Todo o histórico",
       "holdingsTitle": "Contas e imóveis",
-      "cols": {
-        "change": "Variação {{period}}"
-      },
       "fxOnly": "só o câmbio de {{currency}}",
       "noChange": "sem variação",
       "opened": "novo no período",
@@ -932,17 +905,22 @@
       "noRate": "sem taxa de câmbio",
       "startNoRate": "sem câmbio no início",
       "incomplete": "Alguns valores de ativos não estão disponíveis para este período.",
-      "incompleteHistory": "Parte do histórico do patrimônio líquido não está disponível.",
       "comparisonUnavailable": "comparação indisponível",
-      "compositionHidden": "Contas e imóveis que valem zero ou menos não aparecem nas barras: {{count}}. Os totais contam com eles, e eles estão na lista abaixo.",
-      "liquidBroker": "Resgatar o dinheiro das contas de corretora leva dias.",
-      "liquidEstate": "Vender um imóvel leva meses.",
       "one": {
         "real_estate": "Imóvel",
         "broker": "Conta de corretora",
         "bank": "Conta bancária",
         "other": "Outro"
-      }
+      },
+      "shareOf": "{{share}} dos ativos",
+      "missing": "sem saldo neste mês",
+      "flatYear": "Não houve mudanças no último ano, por isso o gráfico mostra todo o período.",
+      "openAccount": "Abrir a conta",
+      "openProperty": "Abrir o imóvel",
+      "showFamily": "Mostrar toda a família",
+      "showAll": "Mostrar tudo",
+      "chartLabel": "{{name}}: valor por mês, de {{start}} a {{end}}",
+      "incompleteHistory": "Parte do histórico do patrimônio líquido não está disponível."
     },
     "accounts": {
       "noRate": "sem câmbio: {{count}}"
@@ -1056,9 +1034,8 @@
     },
     "loans": {
       "title": "Empréstimos",
-      "calculatedNote": "Os saldos, os juros e os valores de quitação dos empréstimos são calculados pelo cronograma. Confira com seu banco; os valores reais podem ser diferentes.",
-      "owedOn": "Saldo devedor em {{date}}",
-      "inCapital": "{{amount}} no fim de {{month}}"
+      "calculatedNote": "Calculado pelo cronograma. Confira com seu banco.",
+      "owedOn": "Saldo devedor em {{date}}"
     },
     "real_estate": {
       "title": "Imóveis",
@@ -1078,7 +1055,6 @@
     },
     "health": {
       "route": "Saúde financeira",
-      "moreOn": "Mais na página {{page}}",
       "label": {
         "savings_rate": "Taxa de poupança",
         "emergency_months": "Reserva de emergência",
@@ -1092,19 +1068,7 @@
       "noData": "Dados insuficientes para uma avaliação",
       "noDataText": "Para calcular os indicadores, são necessários os saldos das contas e as receitas e despesas de pelo menos um mês. Informe-os em",
       "noDataLink": "Fechar o mês",
-      "now": "Agora",
-      "independence": "Independência pela renda passiva",
       "short": "Saúde",
-      "plain": {
-        "savings_rate": "Quanto das receitas você guarda",
-        "emergency_months": "Quanto tempo o dinheiro duraria sem nenhuma receita",
-        "fi_rate": "Despesas cobertas por aluguéis, juros e dividendos",
-        "debt_to_asset": "As dívidas como parte de tudo o que você tem",
-        "real_growth_yoy": "Quanto o patrimônio líquido cresceu mais rápido que os preços",
-        "avg_debt_rate": "Quanto os bancos cobram pelos empréstimos em um ano",
-        "consumer_debt_months": "Quantos meses de receitas são necessários para quitar todos os empréstimos, menos os financiamentos imobiliários",
-        "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
-      },
       "reserveNote": "Calculado como em “Dinheiro disponível”: só o que está disponível de imediato e não está comprometido com metas ou pagamentos. Uma meta “Reserva de emergência”, se você tiver uma, conta só o que você registrou nela.",
       "all": "Todos os indicadores",
       "question": {
@@ -1344,17 +1308,7 @@
     "months_one": "{{count}} mês",
     "months_many": "{{count}} meses",
     "months_other": "{{count}} meses",
-    "goalsQuestion": "Nossas metas estão em dia?",
-    "qualityNote": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero.",
-    "healthNote": "Os indicadores usam referências gerais do app. O tamanho da reserva de emergência de que você precisa depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
-    "goalsNote": "O progresso das metas usa os valores informados em cada meta. O dinheiro separado nas contas aparece à parte e não é somado de novo.",
-    "reserveLink": "Dinheiro disponível e reserva de emergência",
-    "forecastLink": "Testar um cenário",
-    "categoriesLink": "Dividir receitas e despesas por categoria",
-    "goalsAnswer": "Metas que pedem atenção: {{count}}",
-    "goalsUnknown": "Registre as receitas e despesas mensais para avaliar o cronograma de aportes.",
-    "recordedOptional": "Dados registrados para {{month}}. A categorização é opcional.",
-    "categoriesOptional": "A categorização é opcional."
+    "reserveLink": "Dinheiro disponível e reserva de emergência"
   },
   "ux": {
     "settingsGeneral": "Geral",
@@ -1364,8 +1318,7 @@
     "allAuthors": "Todos os autores",
     "noMatchingChanges": "Nenhuma alteração corresponde a estes filtros.",
     "areaNavigation": "Seções",
-    "summary": "Resumo",
-    "calculationDetails": "Sobre estes números"
+    "summary": "Resumo"
   },
   "familyTelegram": {
     "bot": {

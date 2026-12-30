@@ -91,8 +91,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const title = t(key('title'), { month: period })
 
   return <section className="card card--p household-review" aria-labelledby="household-review-title">
-    <header className="overview__head">
-      <h2 className="overview__title" id="household-review-title">{title}</h2>
+    <header className="panel-head">
+      <h2 className="panel-title" id="household-review-title">{title}</h2>
       {change && hasSpending && <SegmentedPills items={views} active={selected} onSelect={setSelected} ariaLabel={title}
         label={v => v === 'capital' ? t(key('capital')) : t('charts.expenses')} />}
     </header>

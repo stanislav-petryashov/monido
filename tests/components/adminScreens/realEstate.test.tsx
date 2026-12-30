@@ -245,7 +245,7 @@ describe('atomic property changes', () => {
     expect(await screen.findByText('Could not delete')).toBeInTheDocument()
     expect(sent(fetchMock, ['POST', 'DELETE'])).toEqual([{ method: 'POST', url: '/api/real-estate/delete', body: { name: 'Home' } }])
     expect(screen.getByRole('button', { name: /Home/ })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getAllByRole('row')).toHaveLength(3)
+    expect(document.querySelectorAll('.bar-list__row')).toHaveLength(2)
   })
 
   it('deleting the only valuation asks to delete the property and deletes it whole', async () => {
@@ -267,13 +267,12 @@ it.each(['new', 'edit'])('labels every %s valuation field and keeps its actions 
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: 2024' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
   }
-  const row = screen.getByRole('textbox', { name: 'Value (USD)' }).closest('tr')!
-  expect(row).toHaveClass('re-edrow')
-  expect((within(row).getByRole('textbox', { name: 'Year' }) as HTMLInputElement).value).toMatch(mode === 'new' ? /^\d{4}$/ : /^2024$/)
-  expect(within(row).getByRole('combobox', { name: 'Currency' })).toBeInTheDocument()
-  expect(within(row).getByRole('textbox', { name: 'Note' })).toBeInTheDocument()
-  expect(within(row).getByRole('button', { name: mode === 'new' ? 'Add' : 'Save' })).toBeVisible()
-  expect(within(row).getByRole('button', { name: 'Cancel' })).toBeVisible()
+  const editor = screen.getByRole('textbox', { name: 'Value (USD)' }).closest<HTMLElement>('.re-editor')!
+  expect((within(editor).getByRole('textbox', { name: 'Year' }) as HTMLInputElement).value).toMatch(mode === 'new' ? /^\d{4}$/ : /^2024$/)
+  expect(within(editor).getByRole('combobox', { name: 'Currency' })).toBeInTheDocument()
+  expect(within(editor).getByRole('textbox', { name: 'Note' })).toBeInTheDocument()
+  expect(within(editor).getByRole('button', { name: mode === 'new' ? 'Add' : 'Save' })).toBeVisible()
+  expect(within(editor).getByRole('button', { name: 'Cancel' })).toBeVisible()
 })
 
 describe('record read recovery', () => {

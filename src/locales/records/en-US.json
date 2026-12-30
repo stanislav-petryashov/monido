@@ -78,7 +78,6 @@
       "deleteText": "The whole monthly history will be deleted.",
       "settings": "Account settings",
       "menu": "Account actions",
-      "tags": "About the account",
       "ownerFilter": "Whose accounts",
       "allCount": "All ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -489,9 +488,7 @@
       "deleted": "Loan deleted",
       "deleteTitle": "Delete loan “{{name}}”?",
       "balanceAtIssue": "Balance at issue",
-      "statusClosed": "Closed",
       "closedShort": "closed",
-      "closedOn": "Closed {{date}}",
       "closedMismatch": "Closed on {{stored}}; the schedule says it was repaid on {{payoff}}.",
       "closedMismatchNoDate": "The schedule says it was repaid on {{payoff}}.",
       "useCloseDate": "Use {{date}}",
@@ -527,8 +524,6 @@
       "ep": {
         "title": "Early payments",
         "addTitle": "Early payment",
-        "strategy": "What it reduced",
-        "paid": "Paid",
         "newPayment": "New payment",
         "credited": "Applied to principal",
         "note": "Note",
@@ -539,10 +534,7 @@
         "added": "Early payment added",
         "saved": "Early payment saved",
         "deleted": "Early payment deleted",
-        "meta_one": "{{count}} payment, {{total}}, newest first",
-        "meta_other": "{{count}} payments, {{total}}, newest first",
         "empty": "none yet",
-        "actions": "Actions",
         "choose": "What to reduce, and what it gives",
         "lastPayment": "last payment {{date}}",
         "insteadTerm_one": "instead of {{date}}, {{count}} payment fewer",
@@ -561,12 +553,12 @@
         "versusRepay": "At {{pct}} a year, repaying leaves {{amount}} more by the end of {{date}}",
         "versusLevel": "At {{pct}} a year, the two end about level by the end of {{date}}",
         "reduced": {
-          "reduce_term": "Term",
-          "reduce_payment": "Payment"
-        }
+          "reduce_term": "shorter term",
+          "reduce_payment": "lower payment"
+        },
+        "editOn": "Edit the early payment of {{date}}"
       },
       "schedule": {
-        "nextLabel": "Next payment",
         "balanceAfter": "Balance after payment",
         "title": "Payment schedule",
         "payment": "Payment",
@@ -576,14 +568,15 @@
         "closing": "Closing balance",
         "empty": "No data for the schedule. Check the loan amount, rate, term and issue date",
         "next": "next {{date}}",
-        "lastOn": "last payment {{date}}",
-        "near_one": "Coming payments ({{count}} in all)",
-        "near_other": "Coming payments ({{count}} in all)",
         "recent": "Last payments",
         "allRows_one": "{{count}} payment",
         "allRows_other": "{{count}} payments",
         "all": "Full schedule",
-        "less": "Coming payments only"
+        "less": "Coming payments only",
+        "near": "Next payments",
+        "ofInterest": "of which interest {{amount}}",
+        "withEarly": "plus an early payment of {{amount}}",
+        "left": "{{amount}} left"
       },
       "input": {
         "rate": "Rate, % a year",
@@ -600,7 +593,6 @@
       "collateralHint": "The property then shows the family’s equity and the loan’s share of its value.",
       "closeTotals": "Total paid {{paid}}, of which interest {{interest}}.",
       "head": {
-        "tags": "Loan details",
         "rate": "{{rate}} a year",
         "issued": "issued {{date}}",
         "collateral": "collateral: <link/>",
@@ -609,24 +601,15 @@
         "delete": "Delete loan"
       },
       "kpi": {
-        "figures": "Loan figures",
         "balanceOn": "Balance on {{date}}",
-        "balance": "Balance",
-        "afterPayment": "after the payment of {{date}}",
         "payment": "Monthly payment",
-        "paymentMeta": "{{date}}, interest {{interest}}",
-        "paymentNone": "Payment",
-        "noneLeft": "no payments left",
         "last": "Last payment",
         "left_one": "{{count}} payment left",
         "left_other": "{{count}} payments left",
         "interest": "Interest still to pay",
-        "toPay": "{{amount}} to pay in all",
         "repaidOn": "repaid {{date}}",
         "totalPaid": "Total paid",
-        "ofInterest": "of which interest {{amount}}",
-        "earlier": "Repaid early by",
-        "scheduledUntil": "the schedule ran to {{date}}"
+        "ofInterest": "of which interest {{amount}}"
       },
       "form": {
         "renames_one": "The new name goes to the loan’s {{count}} early payment too",
@@ -634,31 +617,19 @@
       },
       "list": "Loans",
       "listing": {
-        "until": "{{rate}}, until {{date}}",
         "closed": "closed {{date}}",
-        "payments": "Payments a month",
-        "paymentsShare": "{{payment}}, {{share}} of income",
-        "paymentsTrack": "Each loan’s payment in the monthly total",
-        "ends": "When they end",
-        "endsNext": "from {{month}} only {{payment}} a month is left",
-        "endsLabel": "Loan terms: from issue to the last payment"
+        "payment": "{{payment}} a month",
+        "paymentShare": "{{payment}} a month, {{share}} of income",
+        "then": "From {{month}} it will be {{payment}}",
+        "repaid": "{{pct}} repaid",
+        "until": "until {{month}}"
       },
-      "term": {
-        "title": "Loan term",
-        "meta": "from issue to the last payment",
-        "issued": "issued",
-        "today": "today",
-        "last": "last payment",
-        "repaid": "repaid",
-        "without": "without early payments",
-        "passed": "Paid for {{span}}",
-        "left": "{{span}} left",
-        "ofDebt": "{{amount}} of debt",
-        "cut": "Early payments cut off {{span}}",
-        "ofInterest": "−{{amount}} of interest",
-        "early_one": "{{count}} early payment",
-        "early_other": "{{count}} early payments",
-        "ofPrincipal": "{{amount}} of the {{principal}} debt"
+      "summary": {
+        "of": "repaid, {{amount}} of {{principal}}",
+        "share": "Repaid",
+        "cut": "Early payments cut off {{span}} and {{amount}} of interest.",
+        "cutTerm": "Early payments cut off {{span}}.",
+        "cutInterest": "Early payments cut off {{amount}} of interest."
       }
     },
     "close": {
@@ -687,16 +658,10 @@
       "checkMagnitudeLess_other": "{{times}}× less than {{month}}. Check the zeros.",
       "checkSign": "The sign differs from the balance {{month}}. Check it.",
       "closeMonth": "Close {{month}}",
-      "notStarted": "Not started: <names/>",
-      "progress": "Filling in {{month}}",
       "filledFigure": "{{filled}} of {{count}}",
       "filledLabel_one": "account filled",
       "filledLabel_other": "accounts filled",
-      "segFilled": "{{account}}: filled",
-      "segMissing": "{{account}}: not filled",
       "missingMore": "and {{count}} more",
-      "showMissing": "Show all missing accounts",
-      "missingList": "Missing: <names>{{names}}</names>",
       "reopen": "Reopen {{month}}",
       "reopenTitle": "Reopen {{month}}?",
       "reopenText": "This month’s balances, income and expenses will disappear from Overview and go back to Close month.",
@@ -714,8 +679,6 @@
       "account": "Account",
       "closingNow": "closes this month",
       "newAccount": "new account",
-      "noMovementFor": "No income or expenses: {{account}}",
-      "noMovement": "No income or expenses",
       "keepAccount": "Keep the account",
       "accountClosing": "Account closed this month",
       "remove": "Remove",
@@ -727,17 +690,11 @@
       "addSuggested": "Add account: {{name}}",
       "obstacles": "What prevents closing the month",
       "quoted": "“{{name}}”",
-      "quotedMember": "“{{name}}” ({{member}})",
       "notNumber": "<account/>, {{field}}: not a number",
       "cannotClose": "Fill in every account to close {{month}}",
       "cannotCloseInvalid": "Fix the invalid values to close {{month}}",
       "rowFilled": "filled",
       "fieldMissing": "not filled",
-      "totalIncome": "income {{income}}",
-      "totalExpense": "expenses {{expense}}",
-      "totalExpenseLoans": "expenses {{expense}}, loan payments included",
-      "totals": "balance change {{change}}",
-      "monthSummary": "Month summary",
       "totalsLabel": "Month totals",
       "notSaved": "Not saved: {{error}}",
       "noConnection": "no connection to the server",
@@ -762,14 +719,9 @@
       "reloadTitle": "Discard local edits?",
       "reloadText": "Reloading replaces your local account values, loan amounts and category lines with the current saved month. Copy anything you want to keep before continuing.",
       "reloadConfirm": "Discard edits and reload",
-      "saveUncertain": "Your last changes may already have been saved if the response was lost. Retry uses the same draft revision; reload the saved draft to check it safely.",
       "unchanged": "No changes",
       "undoUnchanged": "Undo",
-      "enterFlows": "Enter",
       "operations": "Income and expenses",
-      "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
-      "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
-      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section.",
       "enterTitle": "Close {{month}}",
       "balancesQuestion": "How much money was in each account on {{date}}?",
       "later": "Next: {{months}}",
@@ -777,8 +729,6 @@
       "unchangedHelp": "Choose “No changes” when the balance stayed the same and the account had no activity. This records zero income and expenses.",
       "unchangedHelpBalance": "Choose “No changes” when the balance stayed the same and the account had no activity. It carries the previous balance forward.",
       "foldOperations": "Collapse",
-      "introFlows": "Enter each account’s month-end balance, income and expenses.",
-      "introBalance": "Enter each account’s month-end balance.",
       "entryHelp": "What counts as income or expenses?",
       "entryHelpBalance": "How to enter balances",
       "viewResults": "View results",
@@ -792,7 +742,6 @@
       "resultOverspent": "Income: {{income}}. Expenses: {{expense}}. Overspent: {{net}}",
       "obstacleLine": "<account/>: {{text}}",
       "hideBreakDown": "Hide categories",
-      "noMovementChip": "no activity",
       "autosave": "Changes save on their own",
       "savedAnnouncement": "Saved",
       "savedAtAuto": "Saved at {{time}}",
@@ -838,12 +787,35 @@
       },
       "changeLink": "What changed our net worth",
       "yearResults": "The year's results",
-      "yearLink": "{{year}}: the year on Income and expenses",
       "hintEntry": "Enter the balance at the end of the month and the month’s flows for each account. The balance is required; once one income or expense is entered, an empty one counts as zero. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “By category” says what a total was made of. What is left without a category is shown on the Income and expenses page.",
       "noFlows": "No income or expenses this month",
       "overspent": "Overspent",
       "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
-      "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>."
+      "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>.",
+      "accountsOn": "Accounts on {{date}}",
+      "filledShare_one": "filled, {{filled}} of {{count}} account",
+      "filledShare_other": "filled, {{filled}} of {{count}} accounts",
+      "left": "Left to fill in",
+      "grew": "Added since {{month}}",
+      "shrank": "Down since {{month}}",
+      "check": {
+        "title": "Does {{month}} add up?",
+        "partial_one": "{{count}} account so far",
+        "partial_other": "{{count}} accounts so far",
+        "early": "Early loan payments",
+        "expected": "Should have been added",
+        "actual": "Added to the accounts",
+        "fits": "It adds up",
+        "gap": "Does not add up by",
+        "gapSoFar": "Difference so far",
+        "maybeExpense": "An expense may be missing. You can still close the month.",
+        "maybeIncome": "Some income may be missing. You can still close the month.",
+        "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month."
+      },
+      "depositedLabel": "Put in (+) or taken out (−) this month, optional",
+      "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
+      "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
+      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section."
     },
     "general": {
       "trackFlows": "Record income and expenses every month",
@@ -1115,12 +1087,6 @@
       "flows": {
         "coverage": {
           "years": "Year",
-          "earlierYears": "Earlier years",
-          "laterYears": "Later years",
-          "future": "Upcoming",
-          "outsideHistory": "No records",
-          "partial": "Partial",
-          "complete": "Split",
           "fill": "Fill month",
           "notClosed": "Not closed",
           "missingTotals": "Totals missing",
@@ -1139,8 +1105,6 @@
           "incomeOnly": "income only"
         },
         "categories": {
-          "showAll": "Show all {{count}} categories",
-          "protected": "System (from loans)",
           "direction": "Direction",
           "incomeKind": "Income kind",
           "oneOff": "one-off",
@@ -1148,7 +1112,16 @@
           "oneOffHint": "A bonus, a tax refund, a prize: income not expected every month.",
           "incomeKindHint": "Active: salary, business. Passive: dividends, interest, rent, benefits.",
           "fixedHint": "The direction and the income kind cannot change: lines already depend on them.",
-          "mandatoryHint": "From these the Advisor works out how much is left to live on"
+          "mandatoryHint": "From these the Advisor works out how much is left to live on",
+          "showAll": "Show all: {{count}}",
+          "list": "Category list",
+          "as": {
+            "mandatory": "mandatory",
+            "optional": "optional",
+            "active": "active",
+            "passive": "passive",
+            "system": "system (from loans)"
+          }
         },
         "direction": {
           "income": "Income",
@@ -1160,14 +1133,9 @@
         },
         "breakdown": {
           "title": "Categories by month",
-          "account": "Account",
           "income": "Income",
           "expenses": "Expenses",
-          "of": "{{allocated}} of {{total}}",
-          "ofTotal": "of {{total}}",
-          "remaining": "{{amount}} left",
           "unknownTotal": "Total not entered",
-          "noActivity": "No activity",
           "overTotal": "The categories add up to more than the total. Check them.",
           "otherSource": "Other source",
           "orphaned": "the account is not in this month",
@@ -1183,20 +1151,26 @@
           "deleteTitle": "Delete the lines of {{name}}?",
           "deleteText": "These lines belong to an account that is no longer in the month, so they count nowhere.",
           "deleted": "Lines deleted",
-          "split": "split",
+          "split": "all split",
           "loansAuto": "split by themselves",
-          "noMovement": "No movement {{month}}: {{names}}.",
           "addSource": "Add other source",
-          "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels."
+          "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels.",
+          "leftBoth": "income: {{income}} left, expenses: {{expense}}",
+          "leftIncome": "income: {{amount}} left",
+          "leftExpense": "expenses: {{amount}} left",
+          "expensesSplit": "of {{month}} expenses split",
+          "incomeSplit": "of {{month}} income split",
+          "leftExpenses": "Expenses left",
+          "leftIncomes": "Income left",
+          "idle": "No movement: {{names}}.",
+          "paidLoan": "a loan was paid from it"
         }
       },
       "accountCategories": {
-        "title": "Where the money comes from and goes",
-        "meta": "over 12 months, by category",
         "income": "Comes in",
         "expense": "Goes out",
         "uncategorised": "Uncategorised",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} over the year"
       }
     },
     "real_estate": {
@@ -1220,80 +1194,13 @@
       "deleteTitle": "Delete property “{{name}}”?",
       "list": "Properties",
       "empty": "No properties yet",
-      "valuations": "Value history",
-      "valuationOf": "value for {{year}}",
-      "changeFor": "{{change}} for {{year}}",
       "notInSnapshot": "A property is not in net worth yet: it appears once you close a month.",
-      "tags": "About the property",
-      "bought": "bought {{date}}",
       "menu": "Property actions",
       "menuEdit": "Edit property",
       "menuLoan": "Loan: {{name}}",
       "menuLink": "Link a mortgage: in the loan’s form on Loans",
       "menuDelete": "Delete property",
       "enter": "Enter the {{year}} value",
-      "kpi": {
-        "figures": "The property in figures",
-        "value": "Value",
-        "atRate": "≈ {{amount}} at the rate of {{date}}",
-        "since": "Since purchase",
-        "ofPrice": "{{pct}} of the price {{price}}",
-        "perYear": "Average per year",
-        "overYears_one": "over {{count}} year: {{from}} → {{to}}",
-        "overYears_other": "over {{count}} years: {{from}} → {{to}}",
-        "unchanged": "the purchase price, unchanged since"
-      },
-      "eq": {
-        "figures": "Equity and the loan",
-        "equity": "Equity",
-        "equityMeta": "value minus the loan on {{date}}",
-        "madeOf": "What the value {{value}} is made of",
-        "barLabel": "The value: equity {{equity}}, loan {{loan}}",
-        "equityShare": "equity {{pct}}",
-        "loanShare": "loan {{pct}}",
-        "equityMeta_mortgage": "value minus the mortgage on {{date}}",
-        "loanShare_mortgage": "mortgage {{pct}}",
-        "barLabel_mortgage": "The value: equity {{equity}}, mortgage {{loan}}",
-        "debt": "Loan",
-        "debt_mortgage": "Mortgage",
-        "openLoan": "Open the loan"
-      },
-      "chart": {
-        "title": "Value by year",
-        "meta": "since purchase",
-        "label": "The value of {{name}} by year since purchase",
-        "purchase": "purchase {{price}}, {{date}}",
-        "purchaseShort": "purchase {{price}}",
-        "noValuation": "no value yet",
-        "perYear": "per year",
-        "keyStep": "value, holds for the whole year",
-        "keyBuy": "purchase price",
-        "keyNow": "{{year}}: still the {{valued}} value",
-        "keyBar": "change against the previous value"
-      },
-      "wf": {
-        "title": "How the equity grew",
-        "label": "Equity: {{start}} at purchase, {{end}} now",
-        "start": "At purchase ({{date}})",
-        "startNoLoan": "At purchase (no loan recorded)",
-        "startShort": "At purchase",
-        "borrowed": "Borrowed {{date}}",
-        "value": "Value change: {{from}} → {{to}}",
-        "valueShort": "Value change",
-        "repaid": "Loan repaid: {{from}} → {{to}}",
-        "repaidShort": "Repaid",
-        "end": "Now ({{month}})",
-        "endShort": "Now",
-        "repaidLoan": "Repaid {{loan}}: {{from}} → {{to}}",
-        "repaid_mortgage": "Mortgage repaid: {{from}} → {{to}}",
-        "story": "At purchase the equity was {{start}}. {{repaid}} of the loan has been repaid since; the equity is now {{end}}.",
-        "story_mortgage": "At purchase the equity was {{start}}. {{repaid}} of the mortgage has been repaid since; the equity is now {{end}}."
-      },
-      "tableMeta_one": "{{count}} entry, newest first",
-      "tableMeta_other": "{{count}} entries, newest first",
-      "vsPrevious": "vs previous value",
-      "actions": "Actions",
-      "equalsPrice": "= the purchase price",
       "live": {
         "last": "the last value, {{year}}: {{value}}",
         "change": "vs {{year}}: {{change}} {{pct}}",
@@ -1305,7 +1212,36 @@
       "enterAny": "Enter a value",
       "equityOf": "equity {{equity}}",
       "staleValue": "No value for {{year}} yet. We use the {{valued}} one.",
-      "menuValue": "Edit the {{year}} value"
+      "allOwn": "no loan",
+      "editYear": "Edit the {{year}} value",
+      "facts": {
+        "value": "Value for {{year}}",
+        "atRate": "≈ {{amount}} at the rate of {{date}}",
+        "since": "{{change}} since purchase",
+        "unchanged": "The purchase price, unchanged since",
+        "share": "Equity",
+        "debt": "Left on the loan",
+        "debt_mortgage": "Left on the mortgage",
+        "debtOn": "on {{date}}.",
+        "openLoan": "Open the loan",
+        "price": "Purchase price"
+      },
+      "years": {
+        "title": "Value by year",
+        "price": "purchase price"
+      },
+      "grew": {
+        "title": "How the equity grew",
+        "start": "At purchase, {{date}}",
+        "startNoLoan": "no loan recorded",
+        "borrowed": "Borrowed, {{date}}",
+        "up": "The property rose in value",
+        "down": "The property fell in value",
+        "repaid": "Loan repaid",
+        "repaid_mortgage": "Mortgage repaid",
+        "repaidLoan": "Repaid: {{loan}}",
+        "now": "Now"
+      }
     }
   },
   "ux": {
@@ -1313,72 +1249,37 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "The balance grew in <b>{{count}} of {{of}}</b> months.",
-        "grewAll": "The balance grew in all <b>{{count}} of {{of}}</b> months.",
-        "expensePeak": "Expenses above usual <b>{{month}}</b>: {{amount}} against an average of {{average}}.",
-        "belowAverage": "The balance is {{amount}} below its yearly average."
-      },
       "kpi": {
         "figures": "The account in figures",
-        "balance": "Balance, {{month}}",
+        "balance": "Balance on {{date}}",
         "atRate": "≈ {{amount}} at the rate of {{date}}",
         "month": "Over the month",
         "year": "Over the year",
-        "since": "{{pct}} since the end of {{month}} {{year}}",
         "return": "Return per year",
         "returnSince": "earned {{gain}} since {{month}} {{year}}",
         "returnShort_one": "earned {{gain}} in {{count}} month; the yearly rate needs 6",
         "returnShort_other": "earned {{gain}} in {{count}} months; the yearly rate needs 6",
         "returnUnknown": "enter what was put in or taken out in Close month",
-        "income": "Came in, {{month}}",
-        "expense": "Went out, {{month}}"
+        "balanceOf": "{{name}}, balance on {{date}}"
       },
-      "range": {
-        "title": "Over 12 months: from <b>{{min}}</b> to <b>{{max}}</b>"
-      },
-      "yearAgo": "a year ago",
       "balance": {
-        "title": "Balance by month",
-        "period": "Period",
-        "window12": "12 months",
-        "windowAll": "All time",
-        "lastYear": "last year dashed",
+        "lastYear": "last year",
         "label": "{{name}}: the balance by month, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, the biggest month"
-      },
-      "heat": {
-        "title": "Month by month",
-        "meta_one": "{{count}} month up, {{down}} down",
-        "meta_other": "{{count}} months up, {{down}} down",
-        "label": "The change of the balance by month, {{from}} – {{to}}",
-        "less": "less",
-        "more": "more",
-        "note": "outlined: the last closed month; dashed: no data",
-        "biggestUp": "The biggest rise: {{month}}, {{change}}.",
-        "biggestDown": "The biggest fall: {{month}}, {{change}}.",
-        "unit": {
-          "one": "in {{currency}}",
-          "thousand": "in thousands of {{currency}}",
-          "million": "in millions of {{currency}}"
-        }
+        "thisYear": "this year",
+        "show12": "Chart for 12 months",
+        "showAll": "Chart for all time"
       },
       "flows": {
-        "title": "Income and expenses by month",
-        "over12": "over 12 months",
-        "overAll": "over all time",
-        "meta": "{{over}}: income {{income}}, expenses {{expense}}, left {{left}}",
-        "label": "{{name}}: income and expenses by month, {{from}} – {{to}}",
         "income": "Income",
-        "expense": "Expenses",
-        "left": "Left"
+        "expense": "Expenses"
       },
       "table": {
         "change": "Change",
-        "metaAll": "newest first, all {{n}}",
-        "metaLast": "newest first, the last {{n}}",
+        "metaAll": "all {{n}}",
+        "metaLast": "the last {{n}} of {{total}}",
         "noFlows": "No income or expenses are kept for this account: only the month-end balance. The change is growth and contributions.",
-        "amountsIn": "amounts in {{currency}}"
+        "amountsIn": "amounts in {{currency}}",
+        "transfers": "The change includes transfers between accounts."
       }
     }
   },

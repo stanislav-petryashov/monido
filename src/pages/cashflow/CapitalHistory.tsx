@@ -7,7 +7,7 @@ import { fitAxisLabels } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort, fmtMonthName } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
-import { COMPACT_LEFT } from '../overview/chartFrame'
+import { COMPACT_LEFT } from '../../components/charts/chartFrame'
 
 interface CapitalHistoryProps {
   history: ReturnType<typeof changeHistory>
