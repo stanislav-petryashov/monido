@@ -821,7 +821,6 @@
       "cushionOf": "meta {{target}}",
       "netTwelve": "Sobra após as despesas (12 meses)",
       "netWorthIncomplete": "Faltam alguns saldos ou taxas de câmbio deste mês, então o patrimônio líquido dele não é mostrado.",
-      "changeLane": "por mês",
       "payments": {
         "title": "Próximas parcelas"
       }

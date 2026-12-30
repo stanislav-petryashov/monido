@@ -7,7 +7,7 @@ import { LoansView } from '../../../src/pages/admin/LoansView'
 import { ru, withLanguage } from '../../helpers/i18n'
 import { applyFamilyLanguage, currentLanguage } from '../../../src/i18n/client'
 import { jsonResponse, stubApi } from '../../helpers/http'
-import { fmtMonth } from '../../../src/lib/formatters'
+import { fmtMonth, fmtMonthName } from '../../../src/lib/formatters'
 import { renderAdmin as renderPage, stubPrivacyOn } from '../../helpers/render'
 import { header } from '../../helpers/adminScreens'
 
@@ -190,7 +190,8 @@ describe('The Data section in Russian', () => {
       expect(await within(header()).findByRole('button', { name: ru('data.accounts.add') })).toBeInTheDocument()
       await screen.findByRole('button', { name: /Brisaluna Bank/ })
       expect(screen.getByRole('button', { name: ru('data.accounts.menu') })).toBeInTheDocument()
-      expect(await screen.findAllByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonth('2031-05') }) })).toHaveLength(2)
+      expect(await screen.findByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonthName('2031-05') }) })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: ru('data.accounts.editMonth', { month: fmtMonth('2031-05') }) })).toBeInTheDocument()
     })
   })
 

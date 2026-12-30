@@ -3,9 +3,10 @@ import { PageError } from '../../src/components/PageError'
 import { WarningsBanner } from '../../src/components/WarningsBanner'
 import { SetupBar } from '../../src/pages/setup/SetupBar'
 import { SetupLoadError } from '../../src/pages/setup/SetupLoadError'
-import { monthWindow } from '../../src/domain/overviewBlocks'
 // The components of src/components/cards, src/pages/admin/ui, src/components/charts and src/components/finance. Data
 // only (react-refresh); the stateful ones go through design/samples.tsx.
+import { BarList } from '../../src/components/cards/BarList'
+import { FactList } from '../../src/components/cards/FactList'
 import { KpiCell } from '../../src/components/cards/KpiCell'
 import { MetricExplainer } from '../../src/components/cards/MetricExplainer'
 import { RecordKpis } from '../../src/components/cards/RecordKpis'
@@ -47,7 +48,7 @@ import { TermInput } from '../../src/pages/admin/ui/TermInput'
 import { UnitSelect } from '../../src/pages/admin/ui/UnitSelect'
 import { makeSnapshot } from '../../tests/helpers/snapshot'
 import type { DesignEntry } from '../registry'
-import { Amounts, CloseOwnerGroupSample, FormDialogSample, HistorySample, NavigationSample, Stateful } from '../samples'
+import { Amounts, CloseOwnerGroupSample, FormDialogSample, NavigationSample, Stateful } from '../samples'
 
 const snapshot = makeSnapshot()
 const lastMonth = snapshot.history.at(-1)!.date.slice(0, 7)
@@ -80,10 +81,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'one warning', render: () => <WarningsBanner warnings={[{ code: 'short_history' }]} /> },
     { label: 'multiple warnings', render: () => <WarningsBanner warnings={[{ code: 'short_history' }, { code: 'missing_cashflow', params: { name: 'Savings', member: 'Alex', month: lastMonth } }]} /> },
   ] },
-  { name: 'WindowChart', use: 'The chart of a selected history window and its monthly changes, on Overview, Assets and account records.', kind: 'component', from: 'src/pages/overview/WindowChart.tsx', owner: 'src/styles/wchart.css', variants: [
-    { label: 'assets', render: () => <HistorySample window={monthWindow(snapshot.history, lastMonth, 13)} /> },
-  ] },
-  { name: 'PeriodLine', use: 'One value by month as a quiet line on a labelled scale, the chosen period in blue: on Assets.', kind: 'component', from: charts('PeriodLine.tsx'), owner: 'src/styles/wchart.css', variants: [
+  { name: 'PeriodLine', use: 'One value by month as a quiet line on a labelled scale, the chosen period in blue; with `before`, the year before as a pale line: on Assets and in an account.', kind: 'component', from: charts('PeriodLine.tsx'), owner: 'src/styles/wchart.css', variants: [
     { label: 'the last month', render: () => <PeriodLine points={snapshot.history.slice(-13).map(p => ({ month: p.date.slice(0, 7), value: p.assets }))} from={snapshot.history.at(-2)!.date.slice(0, 7)} fmtCompact={v => `${Math.round(v / 1000)}K`} label="Assets by month" /> },
   ] },
   { name: 'AppNavigation', use: 'The application menu at desktop, tablet and phone widths: sidebar, drawer and bottom bar.', kind: 'pattern', from: 'src/components/layout/AppShell.tsx', owner: 'src/styles/shell.css', variants: [
@@ -96,6 +94,12 @@ export const MORE_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'RecordKpis', use: 'A row of facts (dl.kpis--facts: one rule over the row, hairlines between the cells) on a record, a goal or the cash flow page; tone colours the line under a value, bad the value; a page\'s strip is KpiCell.', kind: 'component', from: cards('RecordKpis.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'three cells', render: () => <Amounts>{a => <RecordKpis label="Account figures" cells={[{ key: 'b', label: 'Balance', value: a('$12,400'), meta: 'September 2026' }, { key: 'r', label: 'Return', value: '4.1%', meta: null }, { key: 'c', label: 'Change', value: a('+$300'), meta: 'over the month' }]} />}</Amounts> },
+  ] },
+  { name: 'FactList', use: 'Facts as lines in a record: the name with its note on the left, the figure on the right, a total last; not a table and not a row of KPIs (RecordKpis).', kind: 'component', from: cards('FactList.tsx'), owner: 'src/styles/record-detail.css', variants: [
+    { label: 'with a note and a total', render: () => <Amounts>{a => <FactList rows={[{ key: 'm', label: 'Over the month', value: a('+$1,720') }, { key: 'y', label: 'Over the year', note: '+9.6%', value: a('+$920') }, { key: 't', label: 'Now', value: a('$10,520'), total: true }]} />}</Amounts> },
+  ] },
+  { name: 'BarList', use: 'Amounts of one kind compared by length: the name, a bar, the figure (what comes in by category, a value by year); not progress towards a target (ProgressTrack).', kind: 'component', from: cards('BarList.tsx'), owner: 'src/styles/record-detail.css', variants: [
+    { label: 'default', render: () => <Amounts>{a => <BarList rows={[{ key: 1, name: 'Salary', pct: 77, value: a('$24,000') }, { key: 2, name: 'Rent', pct: 16, value: a('$5,000') }]} />}</Amounts> },
   ] },
   { name: 'StatRow', use: 'A label and a value on one line inside a card; not a table.', kind: 'component', from: cards('StatRow.tsx'), owner: T, variants: [
     { label: 'default', render: () => <Amounts>{a => <StatRow label="Liquid money" value={a('$15,580')} />}</Amounts> },

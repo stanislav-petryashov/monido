@@ -79,7 +79,6 @@
       "deleteText": "Tout l’historique mensuel sera supprimé.",
       "settings": "Paramètres du compte",
       "menu": "Actions sur le compte",
-      "tags": "À propos du compte",
       "ownerFilter": "Titulaire",
       "allCount": "Tous ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -1240,12 +1239,10 @@
         }
       },
       "accountCategories": {
-        "title": "D’où vient l’argent et où il va",
-        "meta": "sur 12 mois, par catégorie",
         "income": "Entrées",
         "expense": "Sorties",
         "uncategorised": "Sans catégorie",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} sur l’année"
       }
     },
     "real_estate": {
@@ -1365,74 +1362,38 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "Le solde a augmenté pendant <b>{{count}} mois sur {{of}}</b>.",
-        "grewAll": "Le solde a augmenté tous les mois : <b>{{count}} sur {{of}}</b>.",
-        "expensePeak": "Dépenses supérieures à l’habitude <b>{{month}}</b> : {{amount}} contre une moyenne de {{average}}.",
-        "belowAverage": "Le solde est inférieur de {{amount}} à sa moyenne annuelle."
-      },
       "kpi": {
         "figures": "Le compte en chiffres",
-        "balance": "Solde, {{month}}",
+        "balance": "Solde au {{date}}",
         "atRate": "≈ {{amount}} au taux du {{date}}",
         "month": "Sur le mois",
         "year": "Sur l’année",
-        "since": "{{pct}} depuis fin {{month}} {{year}}",
         "return": "Rendement annuel",
         "returnSince": "{{gain}} gagnés depuis {{month}} {{year}}",
         "returnShort_one": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_many": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnShort_other": "{{gain}} gagnés en {{count}} mois ; le rendement annuel en demande 6",
         "returnUnknown": "saisissez dans « Clôturer le mois » ce qui a été versé ou retiré",
-        "income": "Entrées, {{month}}",
-        "expense": "Sorties, {{month}}"
+        "balanceOf": "{{name}}, solde au {{date}}"
       },
-      "range": {
-        "title": "Sur 12 mois : de <b>{{min}}</b> à <b>{{max}}</b>"
-      },
-      "yearAgo": "il y a un an",
       "balance": {
-        "title": "Solde par mois",
-        "period": "Période",
-        "window12": "12 mois",
-        "windowAll": "Depuis le début",
-        "lastYear": "l’an dernier en pointillés",
+        "lastYear": "année précédente",
         "label": "{{name}} : le solde par mois, {{from}} – {{to}}",
-        "biggest": "{{month}} : {{change}}, la plus forte variation"
-      },
-      "heat": {
-        "title": "Mois par mois",
-        "meta_one": "{{count}} mois en hausse, {{down}} en baisse",
-        "meta_many": "{{count}} mois en hausse, {{down}} en baisse",
-        "meta_other": "{{count}} mois en hausse, {{down}} en baisse",
-        "label": "La variation du solde par mois, {{from}} – {{to}}",
-        "less": "moins",
-        "more": "plus",
-        "note": "encadré : le dernier mois clôturé ; en pointillés : pas de données",
-        "biggestUp": "La plus forte hausse : {{month}}, {{change}}.",
-        "biggestDown": "La plus forte baisse : {{month}}, {{change}}.",
-        "unit": {
-          "one": "en {{currency}}",
-          "thousand": "en milliers de {{currency}}",
-          "million": "en millions de {{currency}}"
-        }
+        "thisYear": "cette année",
+        "show12": "Graphique sur 12 mois",
+        "showAll": "Graphique depuis le début"
       },
       "flows": {
-        "title": "Revenus et dépenses par mois",
-        "over12": "sur 12 mois",
-        "overAll": "depuis le début",
-        "meta": "{{over}} : revenus {{income}}, dépenses {{expense}}, reste {{left}}",
-        "label": "{{name}} : revenus et dépenses par mois, {{from}} – {{to}}",
         "income": "Revenus",
-        "expense": "Dépenses",
-        "left": "Reste"
+        "expense": "Dépenses"
       },
       "table": {
         "change": "Variation",
-        "metaAll": "les plus récents d’abord, les {{n}}",
-        "metaLast": "les plus récents d’abord, les {{n}} derniers",
+        "metaAll": "les {{n}}",
+        "metaLast": "les {{n}} derniers sur {{total}}",
         "noFlows": "Aucun revenu ni dépense n’est conservé pour ce compte : seulement le solde de fin de mois. La variation correspond à la croissance et aux versements.",
-        "amountsIn": "montants en {{currency}}"
+        "amountsIn": "montants en {{currency}}",
+        "transfers": "La variation comprend aussi les virements entre comptes."
       }
     }
   },

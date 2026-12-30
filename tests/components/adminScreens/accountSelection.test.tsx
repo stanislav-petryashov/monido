@@ -35,7 +35,7 @@ describe('Accounts screen: the selection follows the refreshed list', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Pine Bank' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Account saved'))
-    await waitFor(() => expect(document.querySelector('.acc-head__name')).toHaveTextContent('Pine Bank'))
+    await waitFor(() => expect(document.querySelector('.acc-head h2')).toHaveTextContent('Pine Bank'))
     expect(screen.queryByRole('button', { name: /Quillmark Bank/ })).toBeNull()
     expect(screen.getByRole('button', { name: /Pine Bank/ })).toHaveAttribute('aria-current', 'true')
   })

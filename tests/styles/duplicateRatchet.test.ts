@@ -8,7 +8,7 @@ import { CSS_FILES, classesIn, classesOf } from '../helpers/css'
  */
 const OWNERS = [
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ]
 const BLOCK_WORDS = new Set(['empty', 'note', 'kpi', 'table', 'delta', 'label', 'link', 'title'])
 const ELEMENT_WORDS = new Set(['note', 'delta', 'empty', 'table', 'link'])
@@ -46,7 +46,6 @@ const ALLOWED: Record<string, string> = {
   're-editor__note': 'only places a .note in the property editor grid',
   'admin-table-scroll': 'the scroll wrapper of the entry table',
   'breakdown-table': 'the categories screen layout on .admin-table',
-  'acc-heat__note': 'only places a .note in the heatmap head',
   'family-invite-link': 'the invitation address shown as text to copy',
   'financial-links': 'a row of links (layout)',
   'result__links': 'a row of links (layout)',

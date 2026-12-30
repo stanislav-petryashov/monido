@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Overview" opens with "What net worth is made of": every account, property and loan with its owner, amount and change over the month, joined to its share of a ring where one tick is 1% of everything you have. It replaces "Accounts and debts" at the end of the page.
 - "Overview" names the accounts and loans behind each cause of the month's change, and "Next payments" lists the next payment of every loan.
 - "Assets" is a panel per owner under one figure and one chart. Press a person, an account or a property to see its year; the switch by type, owner and currency and the separate change and composition charts are gone.
+- "Accounts": the balance, its change over the month and the year and the chart are one card, with last year always drawn as a pale line; the chart of all time is in the account's "···" menu. What comes in and what goes out are two cards by category. The month-by-month table of changes, the chart of income and expenses, the range of the balance and the remarks under it are gone: the monthly history has the same figures.
 - "Close month": the accounts are one list with a summary beside it: the share filled in, the accounts left, the change since last month and the close button, always in view.
 - "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.
 - The main button of a page stands last in the title row, after the currency switch.

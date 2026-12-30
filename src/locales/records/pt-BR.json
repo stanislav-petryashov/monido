@@ -79,7 +79,6 @@
       "deleteText": "Todo o histórico mensal será excluído.",
       "settings": "Configurações da conta",
       "menu": "Ações da conta",
-      "tags": "Sobre a conta",
       "ownerFilter": "De quem são as contas",
       "allCount": "Todas ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -1240,12 +1239,10 @@
         }
       },
       "accountCategories": {
-        "title": "De onde o dinheiro vem e para onde vai",
-        "meta": "em 12 meses, por categoria",
         "income": "Entra",
         "expense": "Sai",
         "uncategorised": "Sem categoria",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} no ano"
       }
     },
     "real_estate": {
@@ -1365,74 +1362,38 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "O saldo cresceu em <b>{{count}} de {{of}}</b> meses.",
-        "grewAll": "O saldo cresceu em todos os <b>{{count}} de {{of}}</b> meses.",
-        "expensePeak": "Despesas acima do normal <b>{{month}}</b>: {{amount}} frente a uma média de {{average}}.",
-        "belowAverage": "O saldo está {{amount}} abaixo da média anual dele."
-      },
       "kpi": {
         "figures": "A conta em números",
-        "balance": "Saldo, {{month}}",
+        "balance": "Saldo em {{date}}",
         "atRate": "≈ {{amount}} à taxa de {{date}}",
         "month": "No mês",
         "year": "No ano",
-        "since": "{{pct}} desde o fim de {{month}} de {{year}}",
         "return": "Rentabilidade anual",
         "returnSince": "ganhou {{gain}} desde {{month}} de {{year}}",
         "returnShort_one": "ganhou {{gain}} em {{count}} mês; a rentabilidade anual precisa de 6",
         "returnShort_many": "ganhou {{gain}} em {{count}} meses; a rentabilidade anual precisa de 6",
         "returnShort_other": "ganhou {{gain}} em {{count}} meses; a rentabilidade anual precisa de 6",
         "returnUnknown": "informe em Fechar o mês o que foi aportado ou resgatado",
-        "income": "Entradas, {{month}}",
-        "expense": "Saídas, {{month}}"
+        "balanceOf": "{{name}}, saldo em {{date}}"
       },
-      "range": {
-        "title": "Em 12 meses: de <b>{{min}}</b> a <b>{{max}}</b>"
-      },
-      "yearAgo": "há um ano",
       "balance": {
-        "title": "Saldo por mês",
-        "period": "Período",
-        "window12": "12 meses",
-        "windowAll": "Todo o período",
-        "lastYear": "ano anterior tracejado",
+        "lastYear": "ano anterior",
         "label": "{{name}}: o saldo por mês, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, a maior variação"
-      },
-      "heat": {
-        "title": "Mês a mês",
-        "meta_one": "{{count}} mês em alta, {{down}} em baixa",
-        "meta_many": "{{count}} meses em alta, {{down}} em baixa",
-        "meta_other": "{{count}} meses em alta, {{down}} em baixa",
-        "label": "A variação do saldo por mês, {{from}} – {{to}}",
-        "less": "menos",
-        "more": "mais",
-        "note": "contornado: o último mês fechado; tracejado: sem dados",
-        "biggestUp": "A maior alta: {{month}}, {{change}}.",
-        "biggestDown": "A maior queda: {{month}}, {{change}}.",
-        "unit": {
-          "one": "em {{currency}}",
-          "thousand": "em milhares de {{currency}}",
-          "million": "em milhões de {{currency}}"
-        }
+        "thisYear": "este ano",
+        "show12": "Gráfico de 12 meses",
+        "showAll": "Gráfico de todo o período"
       },
       "flows": {
-        "title": "Receitas e despesas por mês",
-        "over12": "em 12 meses",
-        "overAll": "em todo o período",
-        "meta": "{{over}}: receitas {{income}}, despesas {{expense}}, sobra {{left}}",
-        "label": "{{name}}: receitas e despesas por mês, {{from}} – {{to}}",
         "income": "Receitas",
-        "expense": "Despesas",
-        "left": "Sobra"
+        "expense": "Despesas"
       },
       "table": {
         "change": "Variação",
-        "metaAll": "os mais recentes primeiro, todos os {{n}}",
-        "metaLast": "os mais recentes primeiro, os últimos {{n}}",
+        "metaAll": "todos os {{n}}",
+        "metaLast": "os últimos {{n}} de {{total}}",
         "noFlows": "Esta conta não guarda receitas nem despesas: só o saldo de fim de mês. A variação é crescimento e aportes.",
-        "amountsIn": "valores em {{currency}}"
+        "amountsIn": "valores em {{currency}}",
+        "transfers": "A variação inclui também as transferências entre contas."
       }
     }
   },

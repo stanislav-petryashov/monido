@@ -77,7 +77,6 @@
       "deleteText": "全部月度历史将被删除。",
       "settings": "账户设置",
       "menu": "账户操作",
-      "tags": "关于账户",
       "ownerFilter": "谁的账户",
       "allCount": "全部（{{count}}）",
       "ownerCount": "{{name}}（{{count}}）",
@@ -1144,12 +1143,10 @@
         }
       },
       "accountCategories": {
-        "title": "钱从哪里来、到哪里去",
-        "meta": "12个月内，按分类",
         "income": "流入",
         "expense": "流出",
         "uncategorised": "未分类",
-        "value": "{{amount}}（{{share}}）"
+        "overYear": "近一年{{amount}}"
       }
     },
     "real_estate": {
@@ -1263,70 +1260,36 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "余额在<b>{{count}}/{{of}}</b>个月中增长。",
-        "grewAll": "余额在全部<b>{{count}}/{{of}}</b>个月中都增长了。",
-        "expensePeak": "<b>{{month}}</b>支出高于平常：{{amount}}，平均为{{average}}。",
-        "belowAverage": "余额比其年平均值低{{amount}}。"
-      },
       "kpi": {
         "figures": "账户数据",
-        "balance": "余额，{{month}}",
+        "balance": "{{date}}余额",
         "atRate": "按{{date}}汇率 ≈ {{amount}}",
         "month": "当月",
         "year": "近一年",
-        "since": "自{{year}}年{{month}}末以来{{pct}}",
         "return": "年化收益率",
         "returnSince": "自{{year}}年{{month}}以来赚了{{gain}}",
         "returnShort_other": "{{count}}个月赚了{{gain}}；年化收益率需要 6 个月",
         "returnUnknown": "请在“月度结算”中填写转入或转出的金额",
-        "income": "进账，{{month}}",
-        "expense": "出账，{{month}}"
+        "balanceOf": "{{name}}，{{date}}余额"
       },
-      "range": {
-        "title": "近 12 个月：从<b>{{min}}</b>到<b>{{max}}</b>"
-      },
-      "yearAgo": "一年前",
       "balance": {
-        "title": "按月余额",
-        "period": "期间",
-        "window12": "12个月",
-        "windowAll": "全部时间",
-        "lastYear": "去年为虚线",
+        "lastYear": "去年",
         "label": "{{name}}：按月余额，{{from}} – {{to}}",
-        "biggest": "{{month}}：{{change}}，变化最大的月份"
-      },
-      "heat": {
-        "title": "逐月",
-        "meta_other": "{{count}}个月上升，{{down}}个月下降",
-        "label": "按月余额变化，{{from}} – {{to}}",
-        "less": "较少",
-        "more": "较多",
-        "note": "描边：最近一个已结算月份；虚线：无数据",
-        "biggestUp": "最大升幅：{{month}}，{{change}}。",
-        "biggestDown": "最大降幅：{{month}}，{{change}}。",
-        "unit": {
-          "one": "以{{currency}}计",
-          "thousand": "以千{{currency}}计",
-          "million": "以百万{{currency}}计"
-        }
+        "thisYear": "今年",
+        "show12": "12个月图表",
+        "showAll": "全部时间图表"
       },
       "flows": {
-        "title": "按月收入和支出",
-        "over12": "12个月内",
-        "overAll": "全部时间",
-        "meta": "{{over}}：收入{{income}}，支出{{expense}}，结余{{left}}",
-        "label": "{{name}}：按月收入和支出，{{from}} – {{to}}",
         "income": "收入",
-        "expense": "支出",
-        "left": "结余"
+        "expense": "支出"
       },
       "table": {
         "change": "变化",
-        "metaAll": "最新的在前，全部{{n}}个",
-        "metaLast": "最新的在前，最近{{n}}个",
+        "metaAll": "全部{{n}}个",
+        "metaLast": "最近{{n}}个，共{{total}}个",
         "noFlows": "此账户不保存收入或支出：只有月末余额。变化包括增长和存入。",
-        "amountsIn": "金额以{{currency}}计"
+        "amountsIn": "金额以{{currency}}计",
+        "transfers": "变化也包括账户之间的转账。"
       }
     }
   },

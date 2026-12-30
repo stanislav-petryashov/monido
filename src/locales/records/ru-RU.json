@@ -80,7 +80,6 @@
       "deleteText": "Вся история месяцев будет удалена.",
       "settings": "Настройки счёта",
       "menu": "Действия со счётом",
-      "tags": "О счёте",
       "ownerFilter": "Чьи счета",
       "allCount": "Все ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -1288,12 +1287,10 @@
         }
       },
       "accountCategories": {
-        "title": "Откуда приходят и куда уходят деньги",
-        "meta": "за 12 месяцев, по категориям",
         "income": "Приходит",
         "expense": "Уходит",
         "uncategorised": "Без категории",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} за год"
       }
     },
     "real_estate": {
@@ -1416,19 +1413,12 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "Остаток рос в <b>{{count}} из {{of}}</b> месяцев.",
-        "grewAll": "Остаток рос во всех <b>{{count}} из {{of}}</b> месяцев.",
-        "expensePeak": "Расходы выше обычного <b>{{month}}</b>: {{amount}} при среднем {{average}}.",
-        "belowAverage": "Сейчас остаток ниже среднего за год на {{amount}}."
-      },
       "kpi": {
         "figures": "Счёт в цифрах",
-        "balance": "Остаток, {{month}}",
+        "balance": "Остаток на {{date}}",
         "atRate": "≈ {{amount}} по курсу на {{date}}",
         "month": "За месяц",
         "year": "За год",
-        "since": "{{pct}} с конца {{month}} {{year}}",
         "return": "Доходность в год",
         "returnSince": "заработано {{gain}} с {{month}} {{year}}",
         "returnShort_one": "заработано {{gain}} за {{count}} месяц; годовая доходность от 6 месяцев",
@@ -1436,56 +1426,26 @@
         "returnShort_many": "заработано {{gain}} за {{count}} месяцев; годовая доходность от 6 месяцев",
         "returnShort_other": "заработано {{gain}} за {{count}} месяца; годовая доходность от 6 месяцев",
         "returnUnknown": "укажите пополнения и выводы при закрытии месяца",
-        "income": "Пришло за {{month}}",
-        "expense": "Ушло за {{month}}"
+        "balanceOf": "{{name}}, остаток на {{date}}"
       },
-      "range": {
-        "title": "За 12 месяцев: от <b>{{min}}</b> до <b>{{max}}</b>"
-      },
-      "yearAgo": "год назад",
       "balance": {
-        "title": "Остаток по месяцам",
-        "period": "Период",
-        "window12": "12 месяцев",
-        "windowAll": "Всё время",
-        "lastYear": "прошлый год пунктиром",
+        "lastYear": "прошлый год",
         "label": "{{name}}: остаток по месяцам, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, самый большой месяц"
-      },
-      "heat": {
-        "title": "Месяц за месяцем",
-        "meta_one": "{{count}} месяц в плюс, {{down}} в минус",
-        "meta_few": "{{count}} месяца в плюс, {{down}} в минус",
-        "meta_many": "{{count}} месяцев в плюс, {{down}} в минус",
-        "meta_other": "{{count}} месяца в плюс, {{down}} в минус",
-        "label": "Изменение остатка по месяцам, {{from}} – {{to}}",
-        "less": "меньше",
-        "more": "больше",
-        "note": "рамка: последний закрытый месяц, пунктир: нет данных",
-        "biggestUp": "Самый большой рост: {{month}}, {{change}}.",
-        "biggestDown": "Самое большое падение: {{month}}, {{change}}.",
-        "unit": {
-          "one": "в {{currency}}",
-          "thousand": "в тысячах {{currency}}",
-          "million": "в миллионах {{currency}}"
-        }
+        "thisYear": "этот год",
+        "show12": "График за 12 месяцев",
+        "showAll": "График за всё время"
       },
       "flows": {
-        "title": "Доходы и расходы по месяцам",
-        "over12": "за 12 месяцев",
-        "overAll": "за всё время",
-        "meta": "{{over}}: доходы {{income}}, расходы {{expense}}, осталось {{left}}",
-        "label": "{{name}}: доходы и расходы по месяцам, {{from}} – {{to}}",
         "income": "Доходы",
-        "expense": "Расходы",
-        "left": "Осталось"
+        "expense": "Расходы"
       },
       "table": {
         "change": "Изменение",
-        "metaAll": "новые сверху, все {{n}}",
-        "metaLast": "новые сверху, последние {{n}}",
+        "metaAll": "все {{n}}",
+        "metaLast": "последние {{n}} из {{total}}",
         "noFlows": "По этому счёту доходы и расходы не ведутся: только остаток на конец месяца. Изменение складывается из роста вложений и взносов.",
-        "amountsIn": "суммы в {{currency}}"
+        "amountsIn": "суммы в {{currency}}",
+        "transfers": "В изменение входят и переводы между счетами."
       }
     }
   },

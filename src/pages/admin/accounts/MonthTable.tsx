@@ -4,11 +4,10 @@ import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../../domain/dates'
 import { round2 } from '../../../domain/fx'
-import { fmtMoney, fmtMonth, fmtMonthYear } from '../../../lib/formatters'
+import { capitalize, fmtMoney, fmtMonth } from '../../../lib/formatters'
 import { signed } from '../../../lib/pageHelpers'
 import { Notice } from '../../../components/ui/Notice'
 import { PRIVACY_MASK, usePrivacy } from '../../../lib/privacy'
-import { useSeveralCurrencies } from '../../../lib/useFinanceData'
 
 /** One month of an account: its balance row and its flow row (null rowid — none) */
 export interface MonthRecord {
@@ -27,6 +26,8 @@ interface MonthTableProps {
   /** The account's months, newest first */
   history: MonthRecord[]
   currency: string
+  /** The currency is not the family's: the heading names it */
+  foreign: boolean
   /** Months after it are marked not closed; null — unknown */
   closedThrough: string | null
   /** The income and expense columns: the account has a non-zero flow */
@@ -44,15 +45,13 @@ interface MonthTableProps {
  * income and expenses when the account has any, all in whole units, the pencil; newest first, the last 12 until «Show all N months».
  * Keyed by the account, so a new account starts folded.
  */
-export function MonthTable({ history, currency, closedThrough, hasFlows, balanceOnly, onCorrect, editor }: MonthTableProps) {
+export function MonthTable({ history, currency, foreign, closedThrough, hasFlows, balanceOnly, onCorrect, editor }: MonthTableProps) {
   const { t } = useTranslation()
-  const several = useSeveralCurrencies()
   const { hidden } = usePrivacy()
   const titleId = useId()
   const tableId = useId()
   const [all, setAll] = useState(false)
   const shown = all ? history : history.slice(0, CAP)
-  // the currency is beside the heading, when there is more than one
   const money = (v: number) => (hidden ? PRIVACY_MASK : fmtMoney(v))
   const changeOf = (i: number): number | null => {
     const rec = history[i]; const prev = history[i + 1]
@@ -61,11 +60,11 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
   }
   return (
     <section className="admin-panel" aria-labelledby={titleId}>
-      <div className="card-hd--row acc-card__hd">
-        <h2 className="card-hd" id={titleId}>{t('data.accounts.history')}</h2>
-        {history.length > 0 && <span className="acc-card__meta">{[
-          history.length > 1 && (all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP })),
-          several && t('pages.accounts.table.amountsIn', { currency }),
+      <div className="panel-head">
+        <h2 className="panel-title" id={titleId}>{t('data.accounts.history')}</h2>
+        {history.length > 0 && <span className="note">{[
+          history.length > 1 && (all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP, total: history.length })),
+          foreign && t('pages.accounts.table.amountsIn', { currency }),
         ].filter(Boolean).join(', ')}</span>}
       </div>
       {editor}
@@ -91,7 +90,7 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
                 return (
                   <tr key={rec.ym}>
                     <td className="td-name">
-                      {fmtMonthYear(rec.ym)}
+                      {capitalize(fmtMonth(rec.ym))}
                       {closedThrough && rec.ym > closedThrough && <span className="close-table__meta">{t('data.accounts.notClosed')}</span>}
                     </td>
                     <td className="td-num">{rec.balanceRowid === null ? '—' : money(rec.balance)}</td>
@@ -115,8 +114,9 @@ export function MonthTable({ history, currency, closedThrough, hasFlows, balance
       ) : (
         <div className="empty">{t('data.accounts.noMonths')}</div>
       )}
+      {hasFlows && history.length > 1 && <p className="note">{t('pages.accounts.table.transfers')}</p>}
       {history.length > CAP && (
-        <ShowAll className="acc-months__more" expanded={all} onToggle={() => setAll(!all)} controls={tableId} label={t('data.accounts.showAll', { count: history.length })} />
+        <ShowAll expanded={all} onToggle={() => setAll(!all)} controls={tableId} label={t('data.accounts.showAll', { count: history.length })} />
       )}
     </section>
   )

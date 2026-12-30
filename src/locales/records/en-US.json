@@ -78,7 +78,6 @@
       "deleteText": "The whole monthly history will be deleted.",
       "settings": "Account settings",
       "menu": "Account actions",
-      "tags": "About the account",
       "ownerFilter": "Whose accounts",
       "allCount": "All ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -1192,12 +1191,10 @@
         }
       },
       "accountCategories": {
-        "title": "Where the money comes from and goes",
-        "meta": "over 12 months, by category",
         "income": "Comes in",
         "expense": "Goes out",
         "uncategorised": "Uncategorised",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} over the year"
       }
     },
     "real_estate": {
@@ -1314,72 +1311,37 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "The balance grew in <b>{{count}} of {{of}}</b> months.",
-        "grewAll": "The balance grew in all <b>{{count}} of {{of}}</b> months.",
-        "expensePeak": "Expenses above usual <b>{{month}}</b>: {{amount}} against an average of {{average}}.",
-        "belowAverage": "The balance is {{amount}} below its yearly average."
-      },
       "kpi": {
         "figures": "The account in figures",
-        "balance": "Balance, {{month}}",
+        "balance": "Balance on {{date}}",
         "atRate": "≈ {{amount}} at the rate of {{date}}",
         "month": "Over the month",
         "year": "Over the year",
-        "since": "{{pct}} since the end of {{month}} {{year}}",
         "return": "Return per year",
         "returnSince": "earned {{gain}} since {{month}} {{year}}",
         "returnShort_one": "earned {{gain}} in {{count}} month; the yearly rate needs 6",
         "returnShort_other": "earned {{gain}} in {{count}} months; the yearly rate needs 6",
         "returnUnknown": "enter what was put in or taken out in Close month",
-        "income": "Came in, {{month}}",
-        "expense": "Went out, {{month}}"
+        "balanceOf": "{{name}}, balance on {{date}}"
       },
-      "range": {
-        "title": "Over 12 months: from <b>{{min}}</b> to <b>{{max}}</b>"
-      },
-      "yearAgo": "a year ago",
       "balance": {
-        "title": "Balance by month",
-        "period": "Period",
-        "window12": "12 months",
-        "windowAll": "All time",
-        "lastYear": "last year dashed",
+        "lastYear": "last year",
         "label": "{{name}}: the balance by month, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, the biggest month"
-      },
-      "heat": {
-        "title": "Month by month",
-        "meta_one": "{{count}} month up, {{down}} down",
-        "meta_other": "{{count}} months up, {{down}} down",
-        "label": "The change of the balance by month, {{from}} – {{to}}",
-        "less": "less",
-        "more": "more",
-        "note": "outlined: the last closed month; dashed: no data",
-        "biggestUp": "The biggest rise: {{month}}, {{change}}.",
-        "biggestDown": "The biggest fall: {{month}}, {{change}}.",
-        "unit": {
-          "one": "in {{currency}}",
-          "thousand": "in thousands of {{currency}}",
-          "million": "in millions of {{currency}}"
-        }
+        "thisYear": "this year",
+        "show12": "Chart for 12 months",
+        "showAll": "Chart for all time"
       },
       "flows": {
-        "title": "Income and expenses by month",
-        "over12": "over 12 months",
-        "overAll": "over all time",
-        "meta": "{{over}}: income {{income}}, expenses {{expense}}, left {{left}}",
-        "label": "{{name}}: income and expenses by month, {{from}} – {{to}}",
         "income": "Income",
-        "expense": "Expenses",
-        "left": "Left"
+        "expense": "Expenses"
       },
       "table": {
         "change": "Change",
-        "metaAll": "newest first, all {{n}}",
-        "metaLast": "newest first, the last {{n}}",
+        "metaAll": "all {{n}}",
+        "metaLast": "the last {{n}} of {{total}}",
         "noFlows": "No income or expenses are kept for this account: only the month-end balance. The change is growth and contributions.",
-        "amountsIn": "amounts in {{currency}}"
+        "amountsIn": "amounts in {{currency}}",
+        "transfers": "The change includes transfers between accounts."
       }
     }
   },

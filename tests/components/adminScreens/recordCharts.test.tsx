@@ -1,5 +1,4 @@
-// Accounts and Real estate: the latest amount in the list, the chart above the table, the currency of the amounts (Accounts draws
-// its balance through WindowChart, Real estate its value through ValueStepChart).
+// Accounts and Real estate: the latest amount in the list, the chart, the currency of the amounts.
 import { screen, within } from '@testing-library/react'
 import { DataPage } from '../../../src/pages/admin/DataPage'
 import { AccountsView } from '../../../src/pages/admin/AccountsView'
@@ -23,11 +22,7 @@ describe('Accounts record views', () => {
     const item = await screen.findByRole('button', { name: /Brisaluna Bank/ })
     expect(within(item).getByText('€5,800')).toBeInTheDocument()
     const chart = await screen.findByRole('img', { name: 'Brisaluna Bank: the balance by month, March 2031 – May 2031' })
-    expect(chart.querySelector('.wchart__tagText')).toHaveTextContent('€5,800')
     expect(chart.querySelectorAll('.wchart__dot')).toHaveLength(1)
-    expect(screen.getByRole('heading', { name: 'Month by month' })).toBeInTheDocument()
-    // no income or expenses kept for the account: no flows chart
-    expect(screen.queryByRole('heading', { name: 'Income and expenses by month' })).toBeNull()
     expect(screen.getByRole('columnheader', { name: 'Balance' })).toBeInTheDocument()
     expect(screen.getByText(/amounts in EUR/)).toBeInTheDocument()
   })

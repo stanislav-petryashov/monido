@@ -809,7 +809,6 @@
       "cushionOf": "goal {{target}}",
       "netTwelve": "Left after expenses (12 months)",
       "netWorthIncomplete": "Some balances or exchange rates of this month are missing, so its net worth is not shown.",
-      "changeLane": "per month",
       "payments": {
         "title": "Next payments"
       }

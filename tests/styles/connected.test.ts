@@ -6,9 +6,9 @@ import { CSS_FILES, readCss } from '../helpers/css'
  */
 const OWNERS = new Set([
   'src/styles/tokens.css', 'src/styles/controls.css', 'src/styles/ui-surfaces.css', 'src/styles/record-list.css',
-  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css',
+  'src/styles/progress-track.css', 'src/styles/disclosure.css', 'src/styles/record-charts.css', 'src/styles/record-detail.css',
 ])
-const SHARED = ['card', 'btn', 'chip', 'pills', 'pills__item', 'avatar', 'lane__avatar', 'notice', 'ring', 'alert', 'kpi', 'kpis', 'delta', 'note', 'empty', 'switch', 'floating-surface', 'progress-track', 'row-list', 'row-list__row', 'row-list__text', 'row-list__value']
+const SHARED = ['card', 'btn', 'chip', 'pills', 'pills__item', 'avatar', 'lane__avatar', 'notice', 'ring', 'alert', 'kpi', 'kpis', 'delta', 'note', 'empty', 'switch', 'floating-surface', 'progress-track', 'row-list', 'row-list__row', 'row-list__text', 'row-list__value', 'fact-list', 'bar-list']
 /** What an element looks like; its size and place are the page's */
 const LOOK = /(?:^|;)\s*(?:background(?:-color)?|color|border(?:-(?:color|radius|top|right|bottom|left))?|font-size|font-weight|box-shadow)\s*:/
 const SURFACE = /(?:^|;)\s*background(?:-color)?\s*:\s*var\(--(?:paper|raised|track|primary-16)\)/
@@ -34,12 +34,10 @@ const SURFACE_ALLOWED: Record<string, string> = {
   '.radio-menu__text': 'the button that opens a RadioMenu',
   '.input-compound': 'the frame of an amount with its currency',
   '.tag': 'a removable value of a list field',
-  '.acc-tag': 'a fact about a record beside its name: neutral, not a status Chip',
   '.month-ledger__entry': 'a month of the year strip, coloured by its status',
   '.month-ledger__arrow': 'the year strip\'s arrow',
   '.setup-progress': 'a native <progress>, which takes no shared class for its inner bar',
   '.capital-chart__tooltip': 'the chart tooltip',
-  '.acc-heat__cell': 'a cell of the heatmap',
   '.ln-opt': 'a radio card of the early-payment choice',
   '.ln-time__bar > .ln-time__dot': 'a mark on the loan\'s term bar',
   '.ln-payment-section .ln-payment-row': 'a table row turned into a card on a phone',

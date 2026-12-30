@@ -821,7 +821,6 @@
       "cushionOf": "objectif {{target}}",
       "netTwelve": "Reste après dépenses (12 mois)",
       "netWorthIncomplete": "Des soldes ou des taux de change de ce mois manquent : son patrimoine net n’est donc pas affiché.",
-      "changeLane": "par mois",
       "payments": {
         "title": "Prochaines échéances"
       }

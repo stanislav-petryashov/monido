@@ -78,7 +78,6 @@
       "deleteText": "Der gesamte Monatsverlauf wird gelöscht.",
       "settings": "Kontoeinstellungen",
       "menu": "Aktionen für das Konto",
-      "tags": "Über das Konto",
       "ownerFilter": "Wessen Konten",
       "allCount": "Alle ({{count}})",
       "ownerCount": "{{name}} ({{count}})",
@@ -1192,12 +1191,10 @@
         }
       },
       "accountCategories": {
-        "title": "Woher das Geld kommt und wohin es geht",
-        "meta": "über 12 Monate, nach Kategorie",
         "income": "Eingänge",
         "expense": "Ausgänge",
         "uncategorised": "Ohne Kategorie",
-        "value": "{{amount}} ({{share}})"
+        "overYear": "{{amount}} im Jahr"
       }
     },
     "real_estate": {
@@ -1314,72 +1311,37 @@
   },
   "pages": {
     "accounts": {
-      "finding": {
-        "grew": "Der Saldo ist in <b>{{count}} von {{of}}</b> Monaten gestiegen.",
-        "grewAll": "Der Saldo ist in allen <b>{{count}} von {{of}}</b> Monaten gestiegen.",
-        "expensePeak": "Ausgaben über dem Üblichen <b>{{month}}</b>: {{amount}} gegenüber einem Durchschnitt von {{average}}.",
-        "belowAverage": "Der Saldo liegt {{amount}} unter seinem Jahresdurchschnitt."
-      },
       "kpi": {
         "figures": "Das Konto in Zahlen",
-        "balance": "Saldo, {{month}}",
+        "balance": "Saldo am {{date}}",
         "atRate": "≈ {{amount}} zum Kurs vom {{date}}",
         "month": "Im Monat",
         "year": "Im Jahr",
-        "since": "{{pct}} seit Ende {{month}} {{year}}",
         "return": "Rendite pro Jahr",
         "returnSince": "{{gain}} verdient seit {{month}} {{year}}",
         "returnShort_one": "{{gain}} verdient in {{count}} Monat; die Jahresrendite braucht 6",
         "returnShort_other": "{{gain}} verdient in {{count}} Monaten; die Jahresrendite braucht 6",
         "returnUnknown": "Tragen Sie in „Monat abschließen“ ein, was eingezahlt oder entnommen wurde",
-        "income": "Eingegangen, {{month}}",
-        "expense": "Abgeflossen, {{month}}"
+        "balanceOf": "{{name}}, Saldo am {{date}}"
       },
-      "range": {
-        "title": "Über 12 Monate: von <b>{{min}}</b> bis <b>{{max}}</b>"
-      },
-      "yearAgo": "vor einem Jahr",
       "balance": {
-        "title": "Saldo nach Monat",
-        "period": "Zeitraum",
-        "window12": "12 Monate",
-        "windowAll": "Gesamter Zeitraum",
-        "lastYear": "Vorjahr gestrichelt",
+        "lastYear": "Vorjahr",
         "label": "{{name}}: der Saldo nach Monat, {{from}} – {{to}}",
-        "biggest": "{{month}}: {{change}}, der stärkste Monat"
-      },
-      "heat": {
-        "title": "Monat für Monat",
-        "meta_one": "{{count}} Monat gestiegen, {{down}} gesunken",
-        "meta_other": "{{count}} Monate gestiegen, {{down}} gesunken",
-        "label": "Die Änderung des Saldos nach Monat, {{from}} – {{to}}",
-        "less": "weniger",
-        "more": "mehr",
-        "note": "umrandet: der letzte abgeschlossene Monat; gestrichelt: keine Daten",
-        "biggestUp": "Der größte Anstieg: {{month}}, {{change}}.",
-        "biggestDown": "Der größte Rückgang: {{month}}, {{change}}.",
-        "unit": {
-          "one": "in {{currency}}",
-          "thousand": "in Tausend {{currency}}",
-          "million": "in Millionen {{currency}}"
-        }
+        "thisYear": "dieses Jahr",
+        "show12": "Diagramm für 12 Monate",
+        "showAll": "Diagramm für den gesamten Zeitraum"
       },
       "flows": {
-        "title": "Einnahmen und Ausgaben nach Monat",
-        "over12": "über 12 Monate",
-        "overAll": "über den gesamten Zeitraum",
-        "meta": "{{over}}: Einnahmen {{income}}, Ausgaben {{expense}}, übrig {{left}}",
-        "label": "{{name}}: Einnahmen und Ausgaben nach Monat, {{from}} – {{to}}",
         "income": "Einnahmen",
-        "expense": "Ausgaben",
-        "left": "Übrig"
+        "expense": "Ausgaben"
       },
       "table": {
         "change": "Änderung",
-        "metaAll": "neueste zuerst, alle {{n}}",
-        "metaLast": "neueste zuerst, die letzten {{n}}",
+        "metaAll": "alle {{n}}",
+        "metaLast": "die letzten {{n}} von {{total}}",
         "noFlows": "Für dieses Konto werden keine Einnahmen oder Ausgaben geführt, nur der Saldo am Monatsende. Die Änderung ist Wachstum und Einzahlungen.",
-        "amountsIn": "Beträge in {{currency}}"
+        "amountsIn": "Beträge in {{currency}}",
+        "transfers": "Die Änderung enthält auch Umbuchungen zwischen Konten."
       }
     }
   },

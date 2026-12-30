@@ -809,7 +809,6 @@
       "cushionOf": "Ziel {{target}}",
       "netTwelve": "Nach Ausgaben übrig (12 Monate)",
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
-      "changeLane": "pro Monat",
       "payments": {
         "title": "Nächste Raten"
       }
