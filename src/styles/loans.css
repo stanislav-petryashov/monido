@@ -21,7 +21,7 @@
 .ln-head { flex-wrap: nowrap; }
 
 /* the head's lines: the payoff with «Close loan», the reopening, the closing-day correction */
-.ln-payoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15); margin: var(--sp-2) 0 0; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--track); font-size: var(--fs-sm); }
+.ln-payoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15); margin: var(--sp-2) 0 0; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-15); font-size: var(--fs-sm); }
 
 /* under the KPIs: the disclaimer */
 .ln-calc { margin: var(--sp-15) 0 0; color: var(--text-3); font-size: var(--fs-meta); }
@@ -124,7 +124,7 @@
 .ln-time--near > .ln-time__label--last { top: 2.75rem; }
 .ln-time__label--end { text-align: end; }
 .ln-time__label--now { color: var(--primary-text); }
-.ln-time__bar { position: relative; display: flex; height: 20px; border-radius: var(--r-control); background: var(--track); }
+.ln-time__bar { position: relative; display: flex; height: 20px; }
 .ln-time__bar > i { display: block; }
 .ln-time__passed { background: var(--primary); border-radius: inherit; }
 .ln-time__cut { background: repeating-linear-gradient(135deg, var(--chart-6) 0 1px, var(--track) 1px 5px); border-radius: inherit; }

@@ -17,7 +17,7 @@ const TIP_MIN = 64
 
 /**
  * «When they end»: a bar per loan from issue to the last payment in its tone, the end month at its tip, today as a
- * violet line, the years under it (the first, then each decade). Viewbox units, as the other SVG charts of the records.
+ * blue line, the years under it (the first, then each decade). Viewbox units, as the other SVG charts of the records.
  */
 export function EndsTimeline({ loans, today }: EndsTimelineProps) {
   const { ref: svgRef, width } = useChartFrame(300)

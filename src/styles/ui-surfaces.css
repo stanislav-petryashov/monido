@@ -2,14 +2,13 @@
 .dialog { max-width: none; max-height: calc(100dvh - 2 * var(--sp-2)); overflow-y: auto; margin: auto; padding: 0; border: 0; border-radius: var(--r-dialog); background: var(--raised); color: var(--text-1); box-shadow: var(--shadow-float); }
 .dialog::backdrop { background: var(--backdrop); }
 
-.floating-surface { background: var(--raised); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-float); }
+/* What floats over the page: every menu, list and bar takes its look here; its own stylesheet only places it */
+.floating-surface, .warnings-list, .demo-panel, .currency-combo__list, .close-bar { background: var(--raised); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-float); }
 
 .card.card--plain { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 
 
 .notice--subtle { background: var(--track); color: var(--text-2); }
-
-.controls--square .btn { border-radius: var(--r-control); }
 
 .form-dialog__title, .prompt-dialog__title, .confirm-dialog__title { margin: 0; font-size: var(--fs-lg); font-weight: 600; line-height: 1.35; }
 .form-dialog__text, .confirm-dialog__text { margin: 0; color: var(--text-2); font-size: var(--fs-md); line-height: 1.5; }

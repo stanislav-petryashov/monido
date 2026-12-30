@@ -6,7 +6,7 @@
 @media (max-width: 480px) { .journal-filters label { flex: 1 1 120px; } }
 
 /* General: one sheet, four task groups, always aligned to the top. */
-.general-settings { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: var(--sp-3); border-radius: var(--r-card); background: var(--paper); box-sizing: border-box; }
+.general-settings { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: var(--sp-3); box-sizing: border-box; }
 .general-settings > .settings-section { grid-template-columns: minmax(180px, .78fr) minmax(0, 1.6fr); gap: var(--sp-4); padding: var(--sp-4) 0; margin: 0; border-radius: 0; }
 .general-settings > .settings-section + .settings-section { border-top: 1px solid var(--rule); }
 .general-settings .settings-section__title { font-size: var(--fs-section); line-height: 1.5; }

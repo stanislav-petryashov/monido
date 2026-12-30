@@ -86,7 +86,7 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'responsive navigation', render: () => <NavigationSample /> },
   ] },
   // cards
-  { name: 'KpiCell', use: 'A cell of a page\'s KPI strip (ul.kpis: a rule over each cell, the current one violet), given one by one by the modules; a record\'s or a section\'s row of facts is RecordKpis.', kind: 'component', from: cards('KpiCell.tsx'), owner: 'src/styles/tokens.css', variants: [
+  { name: 'KpiCell', use: 'A cell of a page\'s KPI strip (ul.kpis: a rule over each cell, the current one blue), given one by one by the modules; a record\'s or a section\'s row of facts is RecordKpis.', kind: 'component', from: cards('KpiCell.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'with delta', render: () => <Amounts>{a => <ul className="kpis"><KpiCell label="Income" value={a('$14,093')} delta={`${a('+$220')} over the month`} /></ul>}</Amounts> },
     { label: 'current', render: () => <ul className="kpis"><KpiCell label="Emergency fund" value="10 mo" current /></ul> },
   ] },

@@ -23,7 +23,7 @@
 .capital-history__legend button { display: inline-flex; gap: var(--sp-1); align-items: center; padding-inline: 0; color: var(--text-1); }
 .capital-history__legend button[aria-pressed="false"] { color: var(--text-3); text-decoration: line-through; }
 .capital-history__legend button:disabled { cursor: default; }
-.capital-history__dot, .capital-chart__values i { display: inline-block; width: var(--sp-1); height: var(--sp-1); border-radius: 50%; flex: none; }
+.capital-history__dot, .capital-chart__values i { display: inline-block; width: var(--sp-1); height: var(--sp-1); border-radius: var(--r-pill); flex: none; }
 .capital-history__reason { display: block; font-size: var(--fs-sm); color: var(--text-2); }
 .capital-chart__plot { position: relative; outline-offset: var(--sp-05); border-radius: var(--r-control); }
 .capital-chart__date { font-weight: 500; margin: 0 0 var(--sp-1); }
@@ -38,7 +38,7 @@
 .capital-chart__tooltip .note { margin-bottom: 0; }
 .capital-history__growth { border-top: 1px solid var(--rule); padding-top: var(--sp-1); }
 @media (max-width: 640px) {
-  .financial-answer > .pills { display: flex; border-radius: var(--r-tile); }
+  .financial-answer > .pills { display: flex; }
   .financial-answer > .pills .pills__item { flex: 1 1 auto; padding-inline: var(--sp-1); }
   .capital-history__legend { gap: var(--sp-15); }
   .capital-history__legend > div { max-width: 10rem; }

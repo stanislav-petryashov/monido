@@ -1,5 +1,5 @@
 /* The Income and expenses page (src/pages/CashFlow.tsx, src/pages/cashflow/*). Income and expenses have no hue: the lines
-   are ink greys, the kinds three greys and a hatch; violet only on the period, the selected points, the period's bars;
+   are ink greys, the kinds three greys and a hatch; blue only on the period, the selected points, the period's bars;
    --error only for an overspent month. */
 
 /* The period control: the pills, "‹ month ›" */
@@ -46,7 +46,7 @@
 .cf-card .note { margin: var(--sp-1) 0 0; }
 
 /* A track of parts: the kinds of expenses, active and passive income. No hue: three ink greys and a hatch */
-.cf-track { display: flex; height: 8px; border-radius: var(--r-mark); overflow: hidden; background: var(--track); }
+.cf-track { display: flex; height: 8px; overflow: hidden; }
 .cf-track--tall { height: 10px; }
 .cf-track > i { display: block; min-width: 0; }
 .cf-track > i + i { border-left: 2px solid var(--paper); }

@@ -171,7 +171,8 @@ describe('design tokens', () => {
     const offenders: string[] = []
     for (const f of files) {
       if (COLOR_EXEMPT.has(f)) continue
-      read(f).split('\n').forEach((line, i) => {
+      const source = isCss(f) ? read(f).replace(/\/\*[\s\S]*?\*\//g, c => c.replace(/[^\n]/g, ' ')) : read(f)
+      source.split('\n').forEach((line, i) => {
         const found = colorLiterals(line, isCss(f))
         if (found.length) offenders.push(`${rel(f)}:${i + 1} ${found.join(' ')}`)
       })
@@ -260,7 +261,7 @@ describe('text contrast', () => {
     expect(contrast(over(ink, raised, alphaOf('--input-border')), raised)).toBeGreaterThanOrEqual(3)
   })
 
-  it('the dark theme is a deep violet-grey, not black: ground < cards < menus, and a line stays visible on cards', () => {
+  it('the dark theme is a deep blue-grey, not black: ground < cards < menus, and a line stays visible on cards', () => {
     const t = themes.dark
     const lum = (token: string) => luminance(hex(t[token]))
     expect(lum('--bg')).toBeGreaterThan(luminance([14, 14, 14])) // visibly lifted from #000 / #111
@@ -433,7 +434,7 @@ describe('spacing, radii and shadows', () => {
   })
 
   it('a card has neither border nor shadow: the --paper step on the ground is its edge', () => {
-    const rule = tokens.match(/\n\.card, \.form-card, \.settings-section, \.admin-panel\s*\{[^}]*\}/)?.[0] ?? ''
+    const rule = tokens.match(/\n\.card, \.form-card, [^{]*\{[^}]*\}/)?.[0] ?? ''
     expect(rule).toMatch(/background:\s*var\(--paper\)/)
     expect(rule).not.toMatch(/border:/)
     expect(rule).not.toMatch(/box-shadow/)
@@ -441,7 +442,7 @@ describe('spacing, radii and shadows', () => {
     expect(tokens).not.toMatch(/\.card--flat/)
   })
 
-  it('buttons are round', () => expect(tokens).toMatch(/\.btn\s*\{[^}]*border-radius: var\(--r-pill\)/))
+  it('buttons take the control corner', () => expect(tokens).toMatch(/\.btn\s*\{[^}]*border-radius: var\(--r-control\)/))
 
   it('padding, margin and gap take tokens, not raw pixels', () => {
     const raw: string[] = []
@@ -500,8 +501,8 @@ describe('lengths', () => {
   })
 })
 
-describe('brand violet', () => {
-  it('no earlier accent is left: the retired violets and the cobalt', () => {
+describe('brand blue', () => {
+  it('no earlier accent is left: the violets and the cobalt', () => {
     const root = join(__dirname, '../..')
     const dirs = ['src', 'public', 'docs/assets']
     const hits: string[] = []
@@ -510,19 +511,19 @@ describe('brand violet', () => {
         const full = join(root, d, f)
         let text: string
         try { text = readFileSync(full, 'utf8') } catch { continue }
-        if (/6C5FEF|7367F0|4C3DEC|1D5FD6|5B8DEF/i.test(text)) hits.push(`${d}/${f}`)
+        if (/5B4BE0|4A3BC8|A897FF|6C5FEF|7367F0|4C3DEC|1D5FD6|5B8DEF/i.test(text)) hits.push(`${d}/${f}`)
       }
     }
     expect(hits).toEqual([])
   })
 
-  it('the brand is one violet: the logo square, the first chart series and the first member take --primary', () => {
+  it('the brand is one blue: the logo square, the first chart series and the first member take --primary', () => {
     const light = tokensCss.match(/:root \{([\s\S]*?)\n\}/)?.[1] ?? ''
     const value = (name: string) => light.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1]
-    expect(value('--primary')).toBe('#5B4BE0')
+    expect(value('--primary')).toBe('#2B5F7A')
     for (const token of ['--brand', '--chart-1', '--member-1']) expect(value(token), token).toBe(value('--primary'))
     const root = join(__dirname, '../..')
-    for (const f of ['public/favicon.svg', 'docs/assets/logo.svg']) expect(readFileSync(join(root, f), 'utf8'), f).toContain('fill="#5B4BE0"')
+    for (const f of ['public/favicon.svg', 'docs/assets/logo.svg']) expect(readFileSync(join(root, f), 'utf8'), f).toContain('fill="#2B5F7A"')
   })
 
   it('every copy of the logo draws the R2 mark', () => {

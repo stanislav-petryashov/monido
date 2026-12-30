@@ -6,7 +6,7 @@
 
 Track your net worth and cash flow, on your own or as a family. Self-hosted, entered by hand, no bank connections.
 
-[![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-5B4BE0)](https://demo.monido.dev)
+[![Latest release](https://img.shields.io/github/v/release/stanislav-petryashov/monido)](https://github.com/stanislav-petryashov/monido/releases/latest) [![License: MIT](https://img.shields.io/github/license/stanislav-petryashov/monido)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-2B5F7A)](https://demo.monido.dev)
 
 [Website](https://monido.dev) | [Live demo](https://demo.monido.dev) | [Help build Monido](CONTRIBUTING.md) | [Releases](https://github.com/stanislav-petryashov/monido/releases)
 

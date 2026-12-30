@@ -27,7 +27,7 @@ interface GoalListProps {
 
 /**
  * The goals list: the saving a month against what the goals need (a bullet), what the goals not on time lack and which they
- * are, then a row per goal in the plan's order — the name, the share saved with a violet progress fill, on time or not (several goals only). While the saving is unknown the head names only the need, and every status says there is no data.
+ * are, then a row per goal in the plan's order — the name, the share saved with a blue progress fill, on time or not (several goals only). While the saving is unknown the head names only the need, and every status says there is no data.
  */
 export function GoalList({ lines, saving, need, spare, basis, selected, onSelect, fmt, whatIf, hypothetical = false }: GoalListProps) {
   const { t } = useTranslation()

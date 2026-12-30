@@ -40,7 +40,7 @@
 .comp__name { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; font-size: var(--fs-sm); }
 .comp__val { font-size: var(--fs-sm); text-align: right; white-space: nowrap; }
 .comp__share { margin-left: var(--sp-1); color: var(--text-3); }
-.comp__bar { grid-column: 1 / -1; height: 10px; overflow: hidden; border-radius: var(--r-pill); background: var(--track); }
+.comp__bar { grid-column: 1 / -1; height: 10px; overflow: hidden; }
 .comp__fill { display: block; height: 100%; border-radius: var(--r-pill); background: var(--tone, var(--text-2)); }
 .comp__meta { grid-column: 1 / -1; color: var(--text-3); font-size: var(--fs-meta); }
 .comp__liquid { margin-top: var(--sp-3); padding-top: var(--sp-15); border-top: 1px solid var(--rule); color: var(--text-2); font-size: var(--fs-sm); }

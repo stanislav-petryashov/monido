@@ -50,7 +50,7 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'Notice', use: 'A short message in the flow of a page: neutral, warning, subtle or info (a fact about how something works); not a toast.', kind: 'component', from: ui('Notice.tsx'), owner: 'src/styles/tokens.css', variants:
     (['neutral', 'warning', 'subtle', 'info'] as const).map(tone => ({ label: tone, render: () => <Notice tone={tone} title="Tracking is off">Income and expenses are not recorded.</Notice> })) },
   { name: 'ViewOnlyNote', use: 'The line that tells someone without the right that a screen is view-only; draws nothing for the owner (so nothing here).', kind: 'component', from: ui('ViewOnlyNote.tsx'), owner: 'src/styles/tokens.css', variants: [] },
-  { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (violet fill).', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
+  { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (blue fill).', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
     { label: 'compact', render: () => <ProgressTrack pct={42} label="Emergency fund" valueText="42%" /> },
     { label: 'tall, full', render: () => <ProgressTrack pct={100} label="Car" valueText="100%" size="tall" /> },
   ] },

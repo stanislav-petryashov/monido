@@ -27,7 +27,7 @@ const Mark = ({ name, date, className = '', style }: { name: string; date: strin
   <span className={`ln-time__label ${className}`} style={style}>{name}<b className="num">{fmtDayNumeric(date)}</b></span>
 
 /**
- * «The loan's term»: one bar from the issue to the last payment, what has passed in violet with a dot per early payment,
+ * «The loan's term»: one bar from the issue to the last payment, what has passed in blue with a dot per early payment,
  * what is left in the track's grey and what the early payments cut off hatched; under it the same parts as rows with
  * their length, money and share of the principal. Amounts are masked in privacy mode; the bar stays.
  */

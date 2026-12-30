@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 interface SegmentedPillsProps<T extends string | null> {
-  appearance?: 'owners'
   overflow?: 'scroll'
   items: readonly T[]
   /** null selects the family option when present, otherwise clears the selection. */
@@ -13,16 +12,15 @@ interface SegmentedPillsProps<T extends string | null> {
 }
 
 /** A switch made of pills: the active one is on --paper. One look for every period and view. */
-export function SegmentedPills<T extends string | null>({ items, active, onSelect, ariaLabel, label, overflow, appearance }: SegmentedPillsProps<T>) {
-  const groupClass = appearance === 'owners' ? 'acc-who' : overflow === 'scroll' ? 'pills pills--scroll' : 'pills'
-  const itemClass = appearance === 'owners' ? 'acc-who__chip' : 'pills__item'
+export function SegmentedPills<T extends string | null>({ items, active, onSelect, ariaLabel, label, overflow }: SegmentedPillsProps<T>) {
+  const groupClass = overflow === 'scroll' ? 'pills pills--scroll' : 'pills'
   return (
     <div className={groupClass} role="group" aria-label={ariaLabel}>
       {items.map(item => (
         <button
           key={item === null ? 'family' : 'item:' + item}
           type="button"
-          className={itemClass}
+          className="pills__item"
           aria-pressed={item === active}
           onClick={() => onSelect(item)}
         >

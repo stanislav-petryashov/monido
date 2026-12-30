@@ -96,7 +96,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   for (const item of [...c.accounts, ...c.realEstate, ...c.loans]) if (item.member) owners.add(item.member)
   return <div className="overview-capital">
     <div className="overview-capital__filters">
-      <SegmentedPills appearance="owners" ariaLabel={t('data.accounts.ownerFilter')}
+      <SegmentedPills ariaLabel={t('data.accounts.ownerFilter')}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
         label={m => m === null ? t(key('family')) : <>
           <OwnerAvatar member={m} members={snapshot.members} />{m}

@@ -46,7 +46,7 @@ export function OwnerPillsSample() {
   const [owner, setOwner] = useState<string | null>(null)
   const { t } = useTranslation()
   const members = ['Alex', 'Sam']
-  return <SegmentedPills appearance="owners" items={[null, ...members]} active={owner} onSelect={setOwner}
+  return <SegmentedPills items={[null, ...members]} active={owner} onSelect={setOwner}
     ariaLabel={t('data.accounts.ownerFilter')} label={m => m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={members} />{m}</>} />
 }
 

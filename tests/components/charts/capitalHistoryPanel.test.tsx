@@ -105,14 +105,14 @@ it.each([{ end: 1000.4, expected: '<0.1%' }, { end: 999.6, expected: '>−0.1%' 
 })
 
 it('draws the past of net worth in --bar, its last segment and end dot in --chart-1, and markers only at the end', () => {
-  document.documentElement.style.setProperty('--chart-1', '#5B4BE0')
+  document.documentElement.style.setProperty('--chart-1', '#2B5F7A')
   document.documentElement.style.setProperty('--bar', 'rgb(27 26 36 / .22)')
   try {
     renderWithSnapshot(<Example />)
     const series = captured.option.series
     const past = series.find(s => s.id === 'capital')!, now = series.find(s => s.id === 'capital-now')!
     expect(past.lineStyle.color).toBe('rgba(27, 26, 36, 0.22)')
-    expect(now.lineStyle.color).toBe('#5B4BE0')
+    expect(now.lineStyle.color).toBe('#2B5F7A')
     expect(past.data.map(p => p.value)).toContain(80)
     expect(now.data.filter(p => p.value !== null).map(p => p.value)).toEqual([140, 160])
     expect(now.data.at(-1)!.symbolSize).toBeGreaterThan(0)

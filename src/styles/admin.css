@@ -1,5 +1,5 @@
 /* ── Table ── */
-.admin-table-wrap { border-radius: var(--r-card); background: var(--paper); position: relative; }
+.admin-table-wrap { position: relative; }
 /* A wide table scrolls inside the card; the row menu is drawn over the page and is not clipped */
 .admin-table-scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 /* scroll-padding: a row reached by Tab stops below the sticky header, not under it (WCAG 2.4.11) */
@@ -99,11 +99,6 @@
 .form-card__title { color: var(--text-1); font-size: var(--fs-md); font-weight: 600; margin-bottom: var(--sp-15); }
 
 /* ── Buttons: the base is in tokens.css ── */
-/* .btn.btn--danger, not .btn--danger: this sheet can load before tokens.css, whose .btn sets a transparent border at equal specificity.
-   :not(:disabled), or it would also out-rank .btn:disabled (equal specificity, later sheet) and a disabled one would look enabled.
-   The border is the full --error (>= 3:1 on --paper in both themes); the hover fill carries the state */
-.btn.btn--danger:not(:disabled) { color: var(--error-text); border-color: var(--error); background: var(--ghost-bg, var(--paper)); }
-.btn.btn--danger:hover:not(:disabled) { background: var(--error-16); border-color: var(--error); }
 /* a button is 36px tall (tokens.css); in a table row or a toolbar it and the fields are 32px, and the button is narrower */
 :is(.admin-table, .admin-toolbar) :is(.btn, .admin-input, .admin-select), .month-chips .btn { height: 32px; min-height: 32px; }
 :is(.admin-table, .admin-toolbar, .month-chips) .btn { padding: 0 var(--sp-15); }
@@ -145,7 +140,7 @@
 .admin-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
 .admin-split > * { min-width: 0; }
 
-.side-list { border-radius: var(--r-card); background: var(--paper); padding: var(--sp-1); display: flex; flex-direction: column; gap: var(--sp-05); }
+.side-list { padding: var(--sp-1); display: flex; flex-direction: column; gap: var(--sp-05); }
 .side-list__item { display: block; width: 100%; text-align: left; padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); }
 .side-list__item:hover { background: var(--hover); }
 
@@ -181,7 +176,7 @@
 .currency-combo { display: flex; flex-direction: column; }
 .currency-combo__row { display: flex; align-items: center; gap: var(--sp-1); }
 .currency-combo__field { position: relative; min-width: 0; max-width: 100%; }
-.currency-combo__list { position: absolute; left: 0; top: calc(100% + var(--sp-05)); z-index: 30; width: max-content; min-width: 100%; max-width: min(22rem, calc(100vw - 2 * var(--sp-2))); margin: 0; padding: var(--sp-05); list-style: none; border: 0; border-radius: var(--r-card); background: var(--raised); box-shadow: var(--shadow-float); }
+.currency-combo__list { position: absolute; left: 0; top: calc(100% + var(--sp-05)); z-index: 30; width: max-content; min-width: 100%; max-width: min(22rem, calc(100vw - 2 * var(--sp-2))); margin: 0; padding: var(--sp-05); list-style: none; }
 .currency-combo__option { padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); color: var(--text-1); font-size: var(--fs-sm); cursor: pointer; }
 .currency-combo__option:hover { background: var(--hover); }
 .currency-combo__option[aria-selected="true"] { background: var(--primary-16); color: var(--primary-text); }
@@ -233,7 +228,6 @@
 .close-bar {
   position: sticky; bottom: var(--sp-2); z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
   gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-15) var(--sp-2);
-  background: var(--raised); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-float);
   color: var(--text-2); font-size: var(--fs-sm);
 }
 .close-bar__fig { display: grid; gap: var(--sp-05); }
@@ -353,7 +347,7 @@
 
 /* OptionPicker: a short choice as a segmented control — radios unseen, each label a pill; the chosen one is on --paper over --track */
 /* an option never breaks mid-word: one too wide for its share goes whole to the next line */
-.option-picker { display: flex; flex-wrap: wrap; gap: var(--sp-05); padding: var(--sp-05); background: var(--track); border-radius: var(--r-control); min-width: 0; }
+.option-picker { display: flex; flex-wrap: wrap; gap: var(--sp-05); padding: var(--sp-05); min-width: 0; }
 .option-picker__option { position: relative; display: flex; flex: 1 1 0; min-width: max-content; cursor: pointer; }
 .option-picker__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .option-picker__text {

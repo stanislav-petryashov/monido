@@ -17,7 +17,7 @@
 .household-review__rest { color: var(--text-2); }
 .household-review__row span { min-width: 0; overflow-wrap: anywhere; }
 .household-review__row b { white-space: nowrap; font-weight: 400; }
-.household-review__track { position: relative; margin-top: var(--sp-05); height: 6px; border-radius: var(--r-mark); background: var(--track); }
+.household-review__track { position: relative; margin-top: var(--sp-05); height: 6px; }
 .household-review__track i { position: absolute; inset-inline-start: 0; height: 100%; min-width: 2px; background: var(--primary); border-radius: inherit; }
 .household-review__track--signed::before { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--text-3); }
 .household-review__track--signed i { left: 50%; }

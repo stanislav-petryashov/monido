@@ -46,10 +46,9 @@
 .avail-row__meta { margin-top: var(--sp-05); }
 .avail-row__caption { line-height: 1.5; font-variant-numeric: tabular-nums; }
 .avail-row__bal { display: grid; justify-items: end; gap: var(--sp-05); color: var(--text-1); font-variant-numeric: tabular-nums; }
-.avail-row__bal .chip { height: 22px; padding: 0 var(--sp-1); font-size: var(--fs-meta); font-weight: 400; }
 
-.avail-ed { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-tile); background: var(--track); }
-.avail-ed .pills { flex-wrap: wrap; justify-self: start; max-width: 100%; padding: 0; border-radius: var(--r-tile); }
+.avail-ed { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding: var(--sp-2); }
+.avail-ed .pills { flex-wrap: wrap; justify-self: start; max-width: 100%; }
 .avail-ed .pills__item { white-space: normal; text-align: left; }
 .avail-ed__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: var(--sp-15); align-items: end; }
 .avail-ed__field { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-meta); }

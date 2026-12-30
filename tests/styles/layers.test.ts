@@ -17,9 +17,9 @@ describe('settings pages do not scroll sideways', () => {
 })
 
 describe('surfaces lean on the tone step, not an edge', () => {
-  const sheets = { admin, disclosure, tokens }
+  const sheets = { disclosure, tokens }
   it.each([
-    ['admin', '.admin-table-wrap'], ['tokens', '.card, .form-card, .settings-section, .admin-panel'], ['admin', '.side-list'],
+    ['tokens', '.card, .form-card, .settings-section, .admin-panel, .admin-table-wrap, .side-list, .general-settings, .status-grid'],
     ['disclosure', '.disclosure-group'],
   ] as const)('a card-like panel (%s.css %s) is --paper with no border', (sheet, selector) => {
     const r = rule(sheets[sheet], selector)
@@ -41,7 +41,7 @@ describe('surfaces lean on the tone step, not an edge', () => {
   })
 })
 
-describe('buttons, chips and the segmented control are round', () => {
+describe('buttons, chips and the segmented control share the control corner', () => {
   it('a button is at least 36px tall', () => {
     expect(rule(tokens, '.btn')).toMatch(/min-height:\s*36px/)
   })
@@ -55,17 +55,14 @@ describe('buttons, chips and the segmented control are round', () => {
     expect(r).toMatch(/color:\s*var\(--text-2\)/)
     expect(rule(tokens, '.btn--quiet:hover:not(:disabled)')).toMatch(/background:\s*var\(--quiet-hover, var\(--paper\)\)/)
   })
-  it('the icon well is a 24px round disc', () => {
-    const r = rule(tokens, '.btn__well')
-    expect(r).toMatch(/width:\s*24px/)
-    expect(r).toMatch(/height:\s*24px/)
-    expect(r).toMatch(/border-radius:\s*var\(--r-pill\)/)
+  it('the icon in the primary button takes the label\'s colour, with no disc', () => {
+    expect(rule(tokens, '.btn__well')).not.toMatch(/background|border-radius/)
   })
-  it('chips and the segmented control use the pill radius; the selected item sits on --paper', () => {
-    expect(rule(tokens, '.chip')).toMatch(/border-radius:\s*var\(--r-pill\)/)
-    expect(rule(tokens, '.pills')).toMatch(/border-radius:\s*var\(--r-pill\)/)
+  it('chips and the segmented control are --r-control in an --r-tile track; the selected item sits on --paper', () => {
+    expect(rule(tokens, '.chip')).toMatch(/border-radius:\s*var\(--r-control\)/)
+    expect(rule(tokens, '.pills')).toMatch(/border-radius:\s*var\(--r-tile\)/)
     expect(rule(tokens, '.pills')).toMatch(/background:\s*var\(--track\)/)
-    expect(rule(tokens, '.pills__item')).toMatch(/border-radius:\s*var\(--r-pill\)/)
+    expect(rule(tokens, '.pills__item')).toMatch(/border-radius:\s*var\(--r-control\)/)
     expect(rule(tokens, '.pills__item[aria-pressed="true"],\n.pills__item[aria-checked="true"]')).toMatch(/background:\s*var\(--paper\)/)
   })
 })

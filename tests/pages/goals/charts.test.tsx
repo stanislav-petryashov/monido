@@ -30,7 +30,7 @@ describe('how a goal accumulates', () => {
     expect(svg.querySelector('.gl-chart__plan')).not.toBeNull()
     expect(svg.querySelector('.gl-chart__held')).not.toBeNull()
     expect(accumulation().querySelector('.gl-key')).toHaveTextContent('to make December 2027: $2,385 a month')
-    // violet only on today
+    // blue only on today
     expect(svg.querySelectorAll('.gl-chart__today, .gl-chart__now')).toHaveLength(2)
   })
 

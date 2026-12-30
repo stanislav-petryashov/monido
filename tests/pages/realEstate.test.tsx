@@ -1,4 +1,4 @@
-// The Real estate page in the pearl design code: list + detail, the notice, the KPIs, equity of a linked property, the
+// The Real estate page in the design code: list + detail, the notice, the KPIs, equity of a linked property, the
 // value chart, the equity waterfall, the editor in place, privacy, rights and the phone's two screens.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { DataPage } from '../../src/pages/admin/DataPage'

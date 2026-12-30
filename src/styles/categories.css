@@ -21,7 +21,7 @@
 .breakdown-account { display: inline-flex; align-items: flex-start; gap: var(--sp-1); }
 .breakdown-table__open > td { border-bottom: 0; }
 .breakdown-table__editor > td { padding: 0 0 var(--sp-2); }
-.breakdown-editor { display: grid; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-tile); background: var(--track); }
+.breakdown-editor { display: grid; gap: var(--sp-2); padding: var(--sp-2); }
 .breakdown-editor .allocation { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--sp-3); }
 .breakdown-editor .allocation > :not(.allocation__group) { grid-column: 1 / -1; }
 .breakdown-editor .allocation-line { max-width: none; }

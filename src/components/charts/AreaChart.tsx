@@ -132,7 +132,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
           series: plotted.flatMap(s => {
             const last = s.values.findLastIndex(v => v !== null), previous = s.values.findLastIndex((v, i) => v !== null && i < last)
             const hue = resolveColor(TOKENS[s.key])
-            // Net worth is the main series: its past is ink (--bar), only the last segment and the end dot are violet. That is a
+            // Net worth is the main series: its past is ink (--bar), only the last segment and the end dot are blue. That is a
             // second series over the same months, which keeps the axis tooltip and the accessible summary as they are: both
             // read the months, not the series. Assets and loans keep their hue whole, so the three lines stay apart.
             const now = s.key === 'capital'

@@ -1,5 +1,5 @@
 /* The Goals page (pages/Goals.tsx and pages/goals/): the list beside the chosen goal, the head with its KPI strip, the
-   charts and the shares table, the editors. Goals have no hue: the plan is ink, violet only on the selected row, the
+   charts and the shares table, the editors. Goals have no hue: the plan is ink, blue only on the selected row, the
    progress fills, today and the one primary; the status colours are the plan's assessment. */
 
 .gl-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
@@ -14,7 +14,7 @@
 .gl-mut { color: var(--text-3); }
 
 /* the bullet under the family's saving: a track with one fill, the saving in ink */
-.gl-track { display: block; height: 8px; margin-top: var(--sp-1); overflow: hidden; border-radius: var(--r-pill); background: var(--track); }
+.gl-track { display: block; height: 8px; margin-top: var(--sp-1); overflow: hidden; }
 .gl-track i { display: block; height: 100%; background: var(--chart-4); }
 
 /* the list: sticky beside a long goal */
@@ -49,7 +49,7 @@
 @media (min-width: 901px) { .gl-kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .gl-verdict { margin-top: var(--sp-2); color: var(--text-1); font-size: var(--fs-sm); max-width: 80ch; }
-.gl-notice { margin-top: var(--sp-2); padding: var(--sp-1) var(--sp-15); border-radius: var(--r-control); background: var(--track); color: var(--text-2); font-size: var(--fs-sm); }
+.gl-notice { margin-top: var(--sp-2); padding: var(--sp-1) var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
 .gl-calc { margin-top: var(--sp-15); color: var(--text-3); font-size: var(--fs-meta); max-width: 100ch; }
 
 @media (max-width: 900px) {
@@ -106,7 +106,7 @@
 .gl-form__keys { color: var(--text-3); font-size: var(--fs-meta); }
 .gl-form__keys { flex: 1 1 240px; }
 .gl-form .form-actions { margin-top: 0; }
-.gl-preview { display: grid; gap: var(--sp-05); padding: var(--sp-15); border-radius: var(--r-control); background: var(--track); font-size: var(--fs-sm); }
+.gl-preview { display: grid; gap: var(--sp-05); padding: var(--sp-15); font-size: var(--fs-sm); }
 .gl-preview__h { color: var(--text-2); font-size: var(--fs-meta); }
 .gl-preview__r { color: var(--text-1); }
 .gl-preview__o { margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: var(--fs-meta); }
