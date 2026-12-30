@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Money on the accounts",
-    "freeLabel": "Free, {{month}}",
+    "freeLabel": "Free",
     "freeLead": "What you can spend without touching the cushion, goals and committed payments.",
     "freeLeadMonths": "What you can spend without touching the cushion, goals and committed payments: {{months}} of usual expenses.",
     "unavailable": "Not available at once",
@@ -23,7 +23,6 @@
     "waitHow": "Bank accounts count as available by themselves. An investment or another kind of account needs one answer: is the money available at once, and how much of it is set aside. The answer holds until you change it; after half a year we ask whether it is still so.",
     "missingRate": "The calculation needs the account currency’s exchange rate for this month.",
     "accountsTitle": "Accounts for {{month}}",
-    "accountsMeta": "counted {{confirmed}} of {{total}}",
     "captionNegative": "a debt: taken off the money at hand",
     "captionMissingFx": "not counted until the month's exchange rate is known",
     "status": {
@@ -47,15 +46,13 @@
     "reserveLink": "Open Available money",
     "captionInvalid": "more is set aside than the account holds: answer again",
     "noCoverage": "How many months this money covers is not known: there are no expenses for the closed months.",
-    "waitingFor_one": "Waiting for an answer on {{count}} account",
-    "waitingFor_other": "Waiting for an answer on {{count}} accounts",
     "question": "{{name}}: can you take this money at once?",
     "howCounted": "How this is counted",
     "captionKeep": "{{amount}} is not to be touched: {{why}}",
     "answer": "Answer",
     "answerName": "Answer: {{name}}",
-    "onAccountsLabel": "On the accounts, {{month}}",
-    "atOnceLabel": "Available at once, {{month}}",
+    "onAccountsLabel": "On the accounts",
+    "atOnceLabel": "Available at once",
     "shortAll": "This is all you have in reserve: it covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
     "shortSplit": "The money that is available at once and not promised to goals or payments covers {{months}} of expenses. No money is free yet: an emergency fund of {{goalMonths}} is {{goal}}.",
     "spendingNote": "A month of expenses is counted as in Financial health: {{amount}}.",
@@ -75,7 +72,11 @@
       "same": "Yes, still so",
       "change": "Change the answer"
     },
-    "captionNegativeOther": "a debt: not counted in the money at hand"
+    "captionNegativeOther": "a debt: not counted in the money at hand",
+    "leftToAnswer": "Still to answer",
+    "counted": "counted",
+    "countedOf_one": "{{counted}} of {{count}} account counted",
+    "countedOf_other": "{{counted}} of {{count}} accounts counted"
   },
   "pages": {
     "netWorth": {

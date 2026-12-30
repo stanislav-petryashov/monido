@@ -304,7 +304,7 @@ describe('Month-close wizard: one ruled table per member', () => {
     const deposit = await screen.findByText('Deposit', { selector: '.close-table__account' })
     expect(deposit.previousElementSibling).toContainElement(within(deposit.closest('td')!).getByRole('img', { name: 'filled' }))
     const empty = screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).previousElementSibling
-    expect(empty).toHaveClass('close-table__state')
+    expect(empty).toHaveClass('done-mark')
     expect(empty).toBeEmptyDOMElement()
   })
 

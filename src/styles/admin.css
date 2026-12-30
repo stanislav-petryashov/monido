@@ -412,11 +412,8 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-intro > p { max-width: 72ch; margin: 0; text-wrap: pretty; }
 .close-intro > .disclosure[open] { flex-basis: 100%; }
 
-/* the accounts and, beside them, the month's summary that stays in view while they scroll */
-.close-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-4); }
-.close-side { min-width: 0; padding-inline-start: var(--sp-4); border-inline-start: 1px solid var(--rule); }
-.close-side__body { position: sticky; top: var(--sp-3); display: grid; gap: var(--sp-3); }
-.close-side__title { margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 600; }
+/* the month's summary beside the accounts (.side-split) stays in view while they scroll */
+.close-side > .side-split__body { gap: var(--sp-3); }
 .close-side__left { margin: 0; padding: 0; list-style: none; color: var(--text-2); overflow-wrap: anywhere; }
 .close-side__left > li { padding-top: var(--sp-15); }
 .close-side__change { margin: 0; }
@@ -424,11 +421,7 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-side__change dd { margin: 0; color: var(--text-1); font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
 .close-side__change dd + dt { margin-top: var(--sp-1); }
 .close-status__check { color: var(--warning-text); }
-.close-side__body > .btn { justify-content: center; }
-.close-side__body > .close-status { margin-top: calc(var(--sp-2) * -1); text-align: center; }
-.close-meter { display: grid; margin-top: var(--sp-1); }
-.close-meter__value { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.75); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
-.close-meter__label { margin-bottom: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
+.close-side .close-status { margin-top: calc(var(--sp-2) * -1); text-align: center; }
 .close-add { margin-top: var(--sp-2); }
 
 /* the month's sum and the loan payments side by side; alone, a card takes the row */
@@ -462,11 +455,7 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-owner .close-table--owners tbody > tr > td { min-width: 0; width: auto; max-width: none; height: auto; padding: var(--sp-15) 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
 .close-owner .close-table--owners .close-table__deposit > td { padding-top: 0; }
 .close-table--owners :is(.close-table__row, .close-table__deposit) > td:first-child { position: relative; padding-inline-start: calc(var(--sp-3) + var(--sp-05) + var(--sp-15)); }
-.close-table__state {
-  position: absolute; inset-inline-start: 0; top: calc(50% - 14px); display: inline-grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px;
-  border: 2px solid var(--text-3); border-radius: var(--r-pill);
-}
-.close-table__state--filled { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.close-table--owners .done-mark { position: absolute; inset-inline-start: 0; top: calc(50% - 14px); }
 .close-table--owners .close-table__account { font-size: var(--fs-md); }
 .close-table--owners .admin-input { width: 100%; min-width: 0; min-height: 40px; text-align: end; }
 /* Tab brings a field out from behind the floating bar */
@@ -496,7 +485,6 @@ html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
   .close-table--owners .close-ops__toggle:has(.close-ops__summary) { padding-inline: 0; }
   .close-ops__summary + .disclosure__chevron { display: none; }
   .close-table--owners .admin-input { min-height: 44px; }
-  .close-meter__value { font-size: calc(var(--fs-2xl) * 1.25); }
   .close-ops__fields { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
   .close-ops__toggle, .close-ops__tools button, .close-table__unchanged { min-height: 44px; }
   .close-table__row .td-actions .btn { min-width: 44px; min-height: 44px; }

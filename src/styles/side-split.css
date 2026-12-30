@@ -1,0 +1,27 @@
+/* A list and, past a hairline, the summary that answers for it (SideSplit; Close month draws the same). Narrower, the summary stands
+   above the list. With it: the share with its bar (FigureMeter) and the mark of a finished row (DoneMark). */
+.side-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-4); }
+.side-split__main { min-width: 0; grid-area: 1 / 1; }
+.side-split__main > .panel-title { margin-bottom: var(--sp-15); }
+.side-split__side { min-width: 0; grid-area: 1 / 2; padding-inline-start: var(--sp-4); border-inline-start: 1px solid var(--rule); }
+.side-split__body { position: sticky; top: var(--sp-3); display: grid; gap: var(--sp-2); color: var(--text-2); }
+.side-split__title { margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 600; }
+.side-split__figure { margin: 0; color: var(--text-1); font-size: var(--fs-2xl); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.side-split__body p { margin: 0; text-wrap: pretty; }
+.side-split__body .btn { justify-content: center; }
+.side-split__block { display: grid; gap: var(--sp-1); }
+
+.figure-meter { display: grid; margin-top: var(--sp-1); }
+.figure-meter__value { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.75); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.figure-meter__label { margin-bottom: var(--sp-15); color: var(--text-2); font-size: var(--fs-sm); }
+
+.done-mark { display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--text-3); border-radius: var(--r-pill); }
+.done-mark--on { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+
+@media (max-width: 1000px) {
+  .side-split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .side-split__side { grid-area: 1 / 1; padding: 0 0 var(--sp-3); border: 0; border-bottom: 1px solid var(--rule); }
+  .side-split__main { grid-area: 2 / 1; }
+  .side-split__body { position: static; }
+}
+@media (max-width: 640px) { .figure-meter__value { font-size: calc(var(--fs-2xl) * 1.25); } }

@@ -153,7 +153,7 @@ try {
       }
       if (id === 'UC-03') {
         await shot('/available-money','unconfirmed')
-        await check('Nothing set aside: the bank account counts as free',async()=>assert.match(await page.locator('.avail-hero__big').innerText(),/900,000/))
+        await check('Nothing set aside: the bank account counts as free',async()=>assert.match(await page.locator('.side-split__figure').innerText(),/900,000/))
         result.assessment = {month:last,name:'Family account',member:'Shared',currency:'RUB',balance:900000,available:true,reserve:900000,goals:0,commitments:0}
         await page.getByRole('button',{name:'Set part aside: Family account',exact:true}).click()
         await page.getByRole('button',{name:'Available at once',exact:true}).click()

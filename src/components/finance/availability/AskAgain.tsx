@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccountValue } from '../../../domain/types'
 import { accountParts, type AvailabilityAssessment } from '../../../domain/availability'
-import { Notice } from '../../ui/Notice'
 import { SETTLE_MS } from './settle'
 
 interface AskAgainProps {
@@ -27,12 +26,12 @@ export function AskAgain({ account, answer, chained, pending, error, money, onSa
   }, [])
   const setAside = accountParts(account, answer)?.setAside ?? 0
   const said = !answer.available ? 'unavailable' : setAside > 0 ? 'keep' : 'available'
-  return <Notice tone="info">
-    {t(`availability.askAgain.${said}`, { month: answer.month, name: account.name, amount: money(setAside, account.currency) })}
+  return <div className="side-split__block">
+    <p>{t(`availability.askAgain.${said}`, { month: answer.month, name: account.name, amount: money(setAside, account.currency) })}</p>
     <span className="avail-ask">
       <button type="button" className="btn btn--ghost" disabled={pending} onClick={() => { if (settled.current) onSame() }}>{t('availability.askAgain.same')}</button>
       <button type="button" className="btn btn--quiet" disabled={pending} onClick={onChange}>{t('availability.askAgain.change')}</button>
     </span>
-    {error && <span role="alert" className="avail-ask">{error.message}</span>}
-  </Notice>
+    {error && <span role="alert">{error.message}</span>}
+  </div>
 }

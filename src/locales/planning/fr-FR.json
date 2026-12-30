@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Argent sur les comptes",
-    "freeLabel": "Libre, {{month}}",
+    "freeLabel": "Libre",
     "freeLead": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés.",
     "freeLeadMonths": "Ce que vous pouvez dépenser sans toucher au matelas de sécurité, aux objectifs ni aux paiements engagés : {{months}} de dépenses habituelles.",
     "unavailable": "Non disponible immédiatement",
@@ -23,7 +23,6 @@
     "waitHow": "Les comptes bancaires comptent d’eux-mêmes comme disponibles. Un placement ou un autre type de compte demande une seule réponse : l’argent est-il disponible tout de suite, et quelle part est mise de côté. La réponse vaut tant que vous ne la modifiez pas ; au bout de six mois, nous demandons si c’est toujours le cas.",
     "missingRate": "Le calcul a besoin du taux de change de la devise du compte pour ce mois.",
     "accountsTitle": "Comptes pour {{month}}",
-    "accountsMeta": "{{confirmed}} comptés sur {{total}}",
     "captionNegative": "une dette : déduite de l’argent disponible immédiatement",
     "captionMissingFx": "non compté tant que le taux de change du mois n’est pas connu",
     "status": {
@@ -47,16 +46,13 @@
     "reserveLink": "Ouvrir « Argent disponible »",
     "captionInvalid": "plus d’argent mis de côté que le compte n’en contient : répondez à nouveau",
     "noCoverage": "On ne sait pas combien de mois cet argent couvre : il n’y a pas de dépenses pour les mois clôturés.",
-    "waitingFor_one": "En attente d’une réponse pour {{count}} compte",
-    "waitingFor_many": "En attente d’une réponse pour {{count}} comptes",
-    "waitingFor_other": "En attente d’une réponse pour {{count}} comptes",
     "question": "{{name}} : pouvez-vous prendre cet argent tout de suite ?",
     "howCounted": "Comment c’est calculé",
     "captionKeep": "{{amount}} à ne pas toucher : {{why}}",
     "answer": "Répondre",
     "answerName": "Répondre : {{name}}",
-    "onAccountsLabel": "Sur les comptes, {{month}}",
-    "atOnceLabel": "Disponible immédiatement, {{month}}",
+    "onAccountsLabel": "Sur les comptes",
+    "atOnceLabel": "Disponible immédiatement",
     "shortAll": "C’est toute votre réserve : elle couvre {{months}} de dépenses. Il n’y a pas encore d’argent libre : une épargne de précaution de {{goalMonths}} représente {{goal}}.",
     "shortSplit": "L’argent disponible immédiatement et non promis aux objectifs ni aux paiements couvre {{months}} de dépenses. Il n’y a pas encore d’argent libre : une épargne de précaution de {{goalMonths}} représente {{goal}}.",
     "spendingNote": "Un mois de dépenses est calculé comme dans « Santé financière » : {{amount}}.",
@@ -76,7 +72,12 @@
       "same": "Oui, toujours",
       "change": "Modifier la réponse"
     },
-    "captionNegativeOther": "une dette : non comptée dans l’argent disponible immédiatement"
+    "captionNegativeOther": "une dette : non comptée dans l’argent disponible immédiatement",
+    "leftToAnswer": "Reste à répondre",
+    "counted": "compté",
+    "countedOf_one": "{{counted}} compte sur {{count}} compté",
+    "countedOf_many": "{{counted}} comptes sur {{count}} comptés",
+    "countedOf_other": "{{counted}} comptes sur {{count}} comptés"
   },
   "pages": {
     "netWorth": {

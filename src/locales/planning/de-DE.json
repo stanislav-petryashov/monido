@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Geld auf den Konten",
-    "freeLabel": "Frei, {{month}}",
+    "freeLabel": "Frei",
     "freeLead": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten.",
     "freeLeadMonths": "Was Sie ausgeben können, ohne das Polster, die Ziele und feste Zahlungen anzutasten: {{months}} üblicher Ausgaben.",
     "unavailable": "Nicht sofort verfügbar",
@@ -23,7 +23,6 @@
     "waitHow": "Bankkonten zählen von selbst als verfügbar. Eine Anlage oder eine andere Kontoart braucht einmal eine Antwort: Ist das Geld sofort verfügbar, und wie viel davon ist zurückgelegt? Die Antwort gilt, bis Sie sie ändern; nach einem halben Jahr fragen wir, ob sie noch stimmt.",
     "missingRate": "Die Berechnung braucht den Wechselkurs der Kontowährung für diesen Monat.",
     "accountsTitle": "Konten für {{month}}",
-    "accountsMeta": "{{confirmed}} von {{total}} gezählt",
     "captionNegative": "eine Schuld: wird vom sofort verfügbaren Geld abgezogen",
     "captionMissingFx": "zählt nicht, bis der Wechselkurs des Monats bekannt ist",
     "status": {
@@ -47,15 +46,13 @@
     "reserveLink": "„Verfügbares Geld“ öffnen",
     "captionInvalid": "mehr zurückgelegt, als auf dem Konto ist: erneut antworten",
     "noCoverage": "Für wie viele Monate dieses Geld reicht, ist nicht bekannt: Für die abgeschlossenen Monate gibt es keine Ausgaben.",
-    "waitingFor_one": "Warten auf eine Antwort zu {{count}} Konto",
-    "waitingFor_other": "Warten auf eine Antwort zu {{count}} Konten",
     "question": "{{name}}: Können Sie dieses Geld sofort nehmen?",
     "howCounted": "So wird gezählt",
     "captionKeep": "{{amount}} dürfen nicht angetastet werden: {{why}}",
     "answer": "Antworten",
     "answerName": "Antworten: {{name}}",
-    "onAccountsLabel": "Auf den Konten, {{month}}",
-    "atOnceLabel": "Sofort verfügbar, {{month}}",
+    "onAccountsLabel": "Auf den Konten",
+    "atOnceLabel": "Sofort verfügbar",
     "shortAll": "Das ist Ihre gesamte Rücklage: Sie reicht für {{months}} Ausgaben. Freies Geld gibt es noch nicht: Ein Notgroschen für {{goalMonths}} sind {{goal}}.",
     "shortSplit": "Das Geld, das sofort verfügbar und nicht für Ziele oder Zahlungen vorgesehen ist, reicht für {{months}} Ausgaben. Freies Geld gibt es noch nicht: Ein Notgroschen für {{goalMonths}} sind {{goal}}.",
     "spendingNote": "Ein Monat Ausgaben wird wie in „Finanzielle Gesundheit“ gerechnet: {{amount}}.",
@@ -75,7 +72,11 @@
       "same": "Ja, stimmt noch",
       "change": "Antwort ändern"
     },
-    "captionNegativeOther": "eine Schuld: zählt nicht zum sofort verfügbaren Geld"
+    "captionNegativeOther": "eine Schuld: zählt nicht zum sofort verfügbaren Geld",
+    "leftToAnswer": "Noch zu beantworten",
+    "counted": "gezählt",
+    "countedOf_one": "{{counted}} von {{count}} Konto gezählt",
+    "countedOf_other": "{{counted}} von {{count}} Konten gezählt"
   },
   "pages": {
     "netWorth": {

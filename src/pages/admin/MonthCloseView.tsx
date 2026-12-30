@@ -30,6 +30,7 @@ import { NumberInput } from './ui/NumberInput'
 import { draftAccountOrError, loanFieldId, useMonthClose } from './useMonthClose'
 import { DisclosureChevron } from '../../components/ui/DisclosureChevron'
 import { Disclosure } from '../../components/ui/Disclosure'
+import { DoneMark } from '../../components/ui/DoneMark'
 import { CloseCheck } from './CloseCheck'
 import { CloseOwnerGroup } from './CloseOwnerGroup'
 import { CloseProgress } from './CloseProgress'
@@ -427,9 +428,7 @@ export function MonthCloseView() {
       <Fragment key={JSON.stringify([month, key])}>
       <tr className="close-table__row">
         <td>
-          {doneOf(r)
-            ? <span className="close-table__state close-table__state--filled"><IconCheck size={18} stroke={2.2} role="img" aria-label={t('data.close.rowFilled')} /></span>
-            : <span className="close-table__state" aria-hidden="true" />}
+          <DoneMark done={doneOf(r)} label={t('data.close.rowFilled')} />
           <span className="close-table__account">{r.name}</span>
           <span className="close-table__meta">
             <MetaList items={[
@@ -680,8 +679,8 @@ export function MonthCloseView() {
             <section className="card card--p" aria-labelledby={accountsId}>
               <h2 id={accountsId} className="panel-title">{t('data.close.accountsOn', { date: fmtDay(monthEnd(month)) })}</h2>
               {narrow && <CloseMeter filled={summary.filled} total={summary.total} />}
-              <div className={narrow ? undefined : 'close-split'}>
-                <div>
+              <div className={narrow ? undefined : 'side-split'}>
+                <div className="side-split__main">
                   {owners.map(member => (
                     <CloseOwnerGroup key={member} member={member} members={order} flows={m.flows}>
                       {rows.map((r, index) => r.member === member && accountRow(r, index))}

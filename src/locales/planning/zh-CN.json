@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "账户中的资金",
-    "freeLabel": "可自由支配，{{month}}",
+    "freeLabel": "可自由支配",
     "freeLead": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱。",
     "freeLeadMonths": "在不动用安全垫、目标和已承诺付款的前提下可以花的钱：相当于{{months}}的平常支出。",
     "unavailable": "无法立即动用",
@@ -23,7 +23,6 @@
     "waitHow": "银行账户自动计为可用。投资或其他类型的账户只需回答一次：这笔钱能否马上取用，其中预留了多少。回答在你修改之前一直有效；半年后我们会问是否仍然如此。",
     "missingRate": "计算需要该账户货币本月的汇率。",
     "accountsTitle": "{{month}}的账户",
-    "accountsMeta": "已计入{{confirmed}}/{{total}}",
     "captionNegative": "欠款：从可立即动用的钱中扣除",
     "captionMissingFx": "在当月汇率确定之前不计入",
     "status": {
@@ -47,14 +46,13 @@
     "reserveLink": "打开“可用资金”",
     "captionInvalid": "预留金额超过账户余额：请重新回答",
     "noCoverage": "这笔钱够用几个月还不清楚：已结算的月份没有支出数据。",
-    "waitingFor_other": "有{{count}}个账户等待回答",
     "question": "{{name}}：这笔钱能马上取用吗？",
     "howCounted": "这是怎么计算的",
     "captionKeep": "{{amount}}不能动用：{{why}}",
     "answer": "回答",
     "answerName": "回答：{{name}}",
-    "onAccountsLabel": "账户中，{{month}}",
-    "atOnceLabel": "可立即动用，{{month}}",
+    "onAccountsLabel": "账户中",
+    "atOnceLabel": "可立即动用",
     "shortAll": "这是你的全部储备：够{{months}}的支出。目前还没有可自由支配的钱：{{goalMonths}}的应急资金是{{goal}}。",
     "shortSplit": "可立即动用、且未分配给目标或付款的钱，够{{months}}的支出。目前还没有可自由支配的钱：{{goalMonths}}的应急资金是{{goal}}。",
     "spendingNote": "一个月的支出按“财务健康”中的方式计算：{{amount}}。",
@@ -74,7 +72,10 @@
       "same": "是的，还是这样",
       "change": "修改回答"
     },
-    "captionNegativeOther": "欠款：不计入可立即动用的钱"
+    "captionNegativeOther": "欠款：不计入可立即动用的钱",
+    "leftToAnswer": "待回答",
+    "counted": "已计入",
+    "countedOf_other": "已计入{{counted}}/{{count}}个账户"
   },
   "pages": {
     "netWorth": {

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ProgressTrack } from '../../components/ui/ProgressTrack'
+import { FigureMeter } from '../../components/ui/FigureMeter'
 import type { AccountKey } from '../../domain/accounts'
 import type { MonthCloseState } from '../../domain/api'
 import { fmtNum, fmtPct } from '../../lib/formatters'
@@ -16,13 +16,7 @@ export function CloseMeter({ filled, total }: { filled: number; total: number })
   const label = t('data.close.filledShare', { filled: fmtNum(filled, 0), count: total })
   // rounded down, but not to zero: 100% only once every account is in
   const pct = Math.max(filled > 0 ? 1 : 0, Math.floor(filled / total * 100))
-  return (
-    <div className="close-meter">
-      <span className="close-meter__value">{fmtPct(pct, { digits: 0 })}</span>
-      <span className="close-meter__label">{label}</span>
-      <ProgressTrack pct={pct} label={label} size="tall" />
-    </div>
-  )
+  return <FigureMeter value={fmtPct(pct, { digits: 0 })} label={label} pct={pct} />
 }
 
 interface CloseSummaryProps {
@@ -57,11 +51,11 @@ export function CloseSide(props: CloseSummaryProps) {
   const { items, more } = useLeft(props, NAMED)
   const changes = since === null ? [] : totals.filter(x => x.balanceChange !== 0)
   return (
-    <aside className="close-side" aria-label={t('data.close.totalsLabel')}>
-      <div className="close-side__body">
+    <aside className="side-split__side close-side" aria-label={t('data.close.totalsLabel')}>
+      <div className="side-split__body">
         <CloseMeter filled={filled} total={total} />
         {items.length > 0 && <div>
-          <h3 className="close-side__title">{t('data.close.left')}</h3>
+          <h3 className="side-split__title">{t('data.close.left')}</h3>
           <ul className="close-side__left">
             {items.map(({ key, node }) => <li key={key}>{node}</li>)}
             {more && <li>{more}</li>}

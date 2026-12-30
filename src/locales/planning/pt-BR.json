@@ -1,7 +1,7 @@
 {
   "availability": {
     "heroLabel": "Dinheiro nas contas",
-    "freeLabel": "Livre, {{month}}",
+    "freeLabel": "Livre",
     "freeLead": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos.",
     "freeLeadMonths": "O que você pode gastar sem mexer no colchão, nas metas e nos pagamentos comprometidos: {{months}} de despesas habituais.",
     "unavailable": "Não disponível de imediato",
@@ -23,7 +23,6 @@
     "waitHow": "As contas bancárias contam como disponíveis por padrão. Um investimento ou outro tipo de conta precisa de uma única resposta: o dinheiro está disponível na hora, e quanto dele está separado. A resposta vale até você mudá-la; depois de seis meses, perguntamos se continua assim.",
     "missingRate": "O cálculo precisa da taxa de câmbio da moeda da conta para este mês.",
     "accountsTitle": "Contas de {{month}}",
-    "accountsMeta": "contadas {{confirmed}} de {{total}}",
     "captionNegative": "uma dívida: descontada do dinheiro disponível de imediato",
     "captionMissingFx": "não entra na conta até a taxa de câmbio do mês ser conhecida",
     "status": {
@@ -47,16 +46,13 @@
     "reserveLink": "Abrir “Dinheiro disponível”",
     "captionInvalid": "há mais separado do que a conta tem: responda de novo",
     "noCoverage": "Não se sabe quantos meses esse dinheiro cobre: não há despesas dos meses fechados.",
-    "waitingFor_one": "Aguardando resposta sobre {{count}} conta",
-    "waitingFor_many": "Aguardando resposta sobre {{count}} contas",
-    "waitingFor_other": "Aguardando resposta sobre {{count}} contas",
     "question": "{{name}}: dá para pegar esse dinheiro na hora?",
     "howCounted": "Como isto é calculado",
     "captionKeep": "{{amount}} não pode ser mexido: {{why}}",
     "answer": "Responder",
     "answerName": "Responder: {{name}}",
-    "onAccountsLabel": "Nas contas, {{month}}",
-    "atOnceLabel": "Disponível de imediato, {{month}}",
+    "onAccountsLabel": "Nas contas",
+    "atOnceLabel": "Disponível de imediato",
     "shortAll": "Esta é toda a sua reserva: ela cobre {{months}} de despesas. Ainda não há dinheiro livre: uma reserva de emergência de {{goalMonths}} são {{goal}}.",
     "shortSplit": "O dinheiro disponível de imediato e não comprometido com metas ou pagamentos cobre {{months}} de despesas. Ainda não há dinheiro livre: uma reserva de emergência de {{goalMonths}} são {{goal}}.",
     "spendingNote": "Um mês de despesas é calculado como em “Saúde financeira”: {{amount}}.",
@@ -76,7 +72,12 @@
       "same": "Sim, continua assim",
       "change": "Alterar a resposta"
     },
-    "captionNegativeOther": "uma dívida: não entra no dinheiro disponível de imediato"
+    "captionNegativeOther": "uma dívida: não entra no dinheiro disponível de imediato",
+    "leftToAnswer": "Falta responder",
+    "counted": "contada",
+    "countedOf_one": "{{counted}} de {{count}} conta contada",
+    "countedOf_many": "{{counted}} de {{count}} contas contadas",
+    "countedOf_other": "{{counted}} de {{count}} contas contadas"
   },
   "pages": {
     "netWorth": {
