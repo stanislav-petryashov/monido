@@ -739,7 +739,6 @@
         "family": "Ganze Familie",
         "familyCapital": "Familienvermögen",
         "personalCapital": "Persönliches Nettovermögen",
-        "meaning": "alles, was Sie haben, minus Schulden",
         "assets": "Alles, was Sie haben (Vermögenswerte)",
         "cash": "Konten und Bargeld",
         "investments": "Anlagen",
@@ -761,38 +760,30 @@
         "chartAfter": "Das Diagramm erscheint nach {{month}}",
         "chartNeeds": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann ab {{day}} abgeschlossen werden.",
         "chartNeedsOpen": "Für eine Linie braucht es zwei abgeschlossene Monate. {{month}} kann jetzt abgeschlossen werden.",
-        "chartImport": "Haben Sie Kontoauszüge oder Salden in einer Tabelle? <import>Importieren Sie Ihren Verlauf</import>, und das Diagramm ist sofort da."
+        "chartImport": "Haben Sie Kontoauszüge oder Salden in einer Tabelle? <import>Importieren Sie Ihren Verlauf</import>, und das Diagramm ist sofort da.",
+        "composition": "Woraus das Nettovermögen besteht",
+        "ringNote": "Nettovermögen: alles, was Sie haben, minus Schulden.",
+        "tick": "Ein Strich steht für 1 % von allem, was Sie haben; rote Striche sind Schulden.",
+        "tickNoDebts": "Ein Strich steht für 1 % von allem, was Sie haben.",
+        "tickDebts": "Die Schulden übersteigen alles, was Sie haben. Ein Strich steht für 1 % der Schulden; rote Striche sind Schulden.",
+        "rest": "Übrige ({{total}})",
+        "restLoans": "Übrige Kredite ({{total}})",
+        "showAll": "Alle anzeigen ({{total}})"
       },
       "ledger": {
-        "title": "Konten und Schulden",
-        "name": "Bezeichnung",
-        "balanceMonth": "Saldo, Änderung im {{month}}",
-        "shortHistory": "Zu wenige Daten",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Keine Konten",
-        "noLoans": "Keine Kredite",
-        "unchanged": "Unverändert",
-        "over": {
-          "3m": "Über 3 Monate",
-          "6m": "Über 6 Monate",
-          "12m": "Über das Jahr",
-          "all": "Über den Gesamtzeitraum"
-        },
-        "nextPayment": "Nächste Rate",
-        "nextOn": "{{day}}, {{name}}",
-        "ends": "Letzte Rate"
+        "unchanged": "Unverändert"
       },
       "household": {
         "title": "{{month}} im Familienbudget",
         "capital": "Vermögensänderung",
-        "change": "Veränderung im Monat",
-        "spent": "Ausgaben im Monat",
-        "drivers": "Was das Nettovermögen verändert hat",
-        "categories": "Ausgaben nach Kategorie",
         "all": "Alle Kategorien ({{total}})",
         "less": "Weniger anzeigen",
         "incomplete": "Für die Monatssumme werden die Ausgaben aller Konten und die Wechselkurse des Monats benötigt.",
-        "split": "Nicht aufgeteilt, <split>Nach Kategorie aufteilen</split>"
+        "split": "Nicht aufgeteilt, <split>Nach Kategorie aufteilen</split>",
+        "month": "in diesem Monat",
+        "monthVs": "in diesem Monat, {{inMonth}} {{amount}}"
       },
       "loadError": "Daten konnten nicht geladen werden",
       "closeCta": "{{month}} abschließen",
@@ -817,7 +808,10 @@
       "netWorthIncomplete": "Einige Salden oder Wechselkurse dieses Monats fehlen, daher wird sein Nettovermögen nicht angezeigt.",
       "changeLane": "pro Monat",
       "windowLabel_one": "{{count}} Monat bis {{month}}",
-      "windowLabel_other": "{{count}} Monate bis {{month}}"
+      "windowLabel_other": "{{count}} Monate bis {{month}}",
+      "payments": {
+        "title": "Nächste Raten"
+      }
     },
     "netWorth": {
       "empty": "Geben Sie Kontosalden unter Monat abschließen ein",

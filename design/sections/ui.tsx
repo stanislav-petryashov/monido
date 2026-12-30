@@ -33,6 +33,8 @@ export const UI_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'Avatar', use: 'An icon on a tinted square tile; for a person use OwnerAvatar.', kind: 'component', from: ui('Avatar.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'sm', render: () => <Avatar icon={IconHome} color="info" size="sm" /> },
+    { label: 'md, a list row', render: () => <Avatar icon={IconHome} color="primary" size="md" /> },
+    { label: 'md, a debt', render: () => <Avatar icon={IconHome} color="debt" size="md" /> },
     { label: 'lg, success', render: () => <Avatar icon={IconCheck} color="success" size="lg" /> },
     { label: 'sm, warning', render: () => <Avatar icon={IconAlertTriangle} color="warning" size="sm" /> },
   ] },

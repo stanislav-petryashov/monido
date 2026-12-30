@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A new look in blue on every page, in both themes: white panels without borders on a tinted ground, the logo and the app icon included. Switches, notices, bars and lists look the same everywhere.
+- "Overview" opens with "What net worth is made of": every account, property and loan with its owner, amount and change over the month, joined to its share of a ring where one tick is 1% of everything you have. It replaces "Accounts and debts" at the end of the page.
+- "Overview" names the accounts and loans behind each cause of the month's change, and "Next payments" lists the next payment of every loan.
+- The main button of a page stands last in the title row, after the currency switch.
+
+### Fixed
+
+- The figures at the top of "Loans" and "Real estate" kept their columns on a narrow screen only after "Accounts" had been opened.
+
 ## [2.4.0] - 2026-12-29
 
 ### Changed

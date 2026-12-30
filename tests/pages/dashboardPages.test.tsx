@@ -14,7 +14,7 @@ vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsS
 vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
 const PAGES: [string, ReactElement, string[]][] = [
-  ['Overview', <Overview />, ['Accounts and debts', 'Financial health']],
+  ['Overview', <Overview />, ['What net worth is made of', 'Financial health']],
   ['Assets', <Assets />, ['Assets, June 2031', 'Accounts and property']],
   ['CashFlow', <CashFlow />, ['Came in', 'Overspent', 'Savings rate', 'Where the money went', 'Where it came from']],
   ['Goals', <Goals />, ['You save a month', 'Saved', 'Needed a month', 'Saved for it now']],

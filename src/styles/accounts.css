@@ -102,7 +102,6 @@
 .acc-split .acc-tag, .re-split .acc-tag { background: none; padding: 0; min-height: 24px; }
 .acc-split .acc-head__tags, .re-split .acc-head__tags { column-gap: var(--sp-15); }
 .acc-split .kpis--facts { margin-top: var(--sp-2); }
-.acc-split .record-detail > .admin-panel, .re-split .record-detail > .admin-panel { margin: 0 0 var(--sp-2); }
 .acc-split .acc-card__meta, .re-split .acc-card__meta { line-height: 1.5; }
 @container record (max-width: 25rem) {
 .acc-split .acc-range { margin-top: var(--sp-2); }

@@ -33,13 +33,13 @@ it('a question takes the worst zone of its metrics', () => {
     debt_payment_ratio: { value: 20, zone: 'excellent' }, debt_to_asset: { value: 30, zone: 'green' }, avg_debt_rate: { value: 14, zone: 'amber' }, consumer_debt_months: { value: 1, zone: 'green' },
     savings_rate: { value: -5, zone: 'red' }, real_growth_yoy: { value: -2, zone: 'red' },
   } } }))
-  expect(question('Do debts weigh on you?')).toHaveTextContent('Needs workLoan payments take 20% of income. Debts are 30% of all you own. Banks charge 14% a year.')
-  expect(question('Is the money growing?')).toHaveTextContent('CriticalYou spend more than you earn. Over the year net worth fell 2% behind prices.')
+  expect(question('Do debts weigh on you?')).toHaveTextContent('Loan payments take 20% of income. Debts are 30% of all you own. Banks charge 14% a year.Needs work')
+  expect(question('Is the money growing?')).toHaveTextContent('You spend more than you earn. Over the year net worth fell 2% behind prices.Critical')
 })
 
 it('says there are no debts instead of zeros', () => {
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_payment_ratio: { value: 0, zone: 'excellent' }, debt_to_asset: { value: 0, zone: 'excellent' } } } }))
-  expect(question('Do debts weigh on you?')).toHaveTextContent('ExcellentNo debts.')
+  expect(question('Do debts weigh on you?')).toHaveTextContent('No debts.Excellent')
 })
 
 it('does not announce unavailable stability metrics when only independence metrics are null', () => {

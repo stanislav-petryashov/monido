@@ -9,7 +9,7 @@ const show = (s = snapshot) => renderWithSnapshot(<HouseholdReview snapshot={s} 
 it('compares the latest closed month and expands its spending categories', () => {
   show()
   expect(screen.getByRole('heading', { name: 'September for the family' })).toBeVisible()
-  expect(screen.getByText('August 2026')).toBeVisible()
+  expect(screen.getByText(/^this month, .+ in August$/)).toBeVisible()
   fireEvent.click(screen.getByRole('button', { name: 'Expenses' }))
   const expand = screen.getByRole('button', { name: /All categories/ })
   // four categories and what none of them explains, last and without a bar

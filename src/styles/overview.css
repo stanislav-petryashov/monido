@@ -6,72 +6,35 @@
 
 .family-overview {
   display: grid;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
 .overview__title {
   margin: 0;
   color: var(--text-1);
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: var(--fs-lg);
   font-weight: 600;
   letter-spacing: -.025em;
   line-height: 1.28;
 }
-.overview-family-cards .overview__title { margin-bottom: var(--sp-2); }
-.overview-family-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 1fr));
-  gap: var(--sp-2);
-  align-items: start;
-}
-.overview-family-cards > .card { min-width: 0; padding: clamp(var(--sp-2), 2vw, var(--sp-3)); }
-.overview-family-cards .rings__meta { color: var(--text-2); line-height: 1.4; }
-.overview-deadline {
-  margin: var(--sp-2) 0 0;
-  color: var(--text-1);
-  font-size: var(--fs-sm);
-}
-@media (min-width: 641px) {
-  .overview-family-cards .rings:not(.rings--beside) .rings__item {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    justify-items: center;
-    align-items: start;
-  }
-}
+/* a card's head: the title, and at the right a note, a switch or a link */
+.overview__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-05) var(--sp-2); margin-bottom: var(--sp-15); }
+.overview__head > .note { margin: 0; }
+.overview__head:has(> .pills) { align-items: center; }
+/* the month's review beside the column of short lists; alone, the lists stand side by side */
+.overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.overview-pair__side { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-2); min-width: 0; }
+.overview-pair__side:only-child { grid-column: 1 / -1; grid-template: auto / repeat(auto-fit, minmax(min(100%, 355px), 1fr)); }
+.overview-pair__side:empty { display: none; }
+@media (max-width: 1000px) { .overview-pair { grid-template-columns: minmax(0, 1fr); } }
+.overview-deadline { margin: var(--sp-2) 0 0; color: var(--text-2); font-size: var(--fs-sm); }
 
-/* The goals' rings: three across, the name and the amounts under each */
-.rings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: var(--sp-2); }
-.rings__item { display: flex; flex-direction: column; align-items: center; gap: var(--sp-05); min-width: 0; text-align: center; }
+/* The goals' rings: three across, the name and the amounts beside each */
+.rings { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--sp-2); }
+.rings__item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-2); min-width: 0; }
+.rings__item .ring { grid-row: 1 / 3; }
 /* Keep complete goal names readable at every width. */
-.rings__name { display: block; max-width: 100%; overflow-wrap: anywhere; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
-.rings__meta { color: var(--text-3); font-size: var(--fs-meta); }
-
-/* one or two goals: the ring first, the words beside it */
-.rings--beside { grid-template-columns: minmax(0, 1fr); }
-.rings--beside .rings__item { display: grid; grid-template-columns: auto minmax(0, 1fr); text-align: start; justify-items: start; column-gap: var(--sp-1); }
-.rings--beside .ring { grid-row: 1 / 3; }
-.rings--beside .rings__name { align-self: end; font-size: var(--fs-md); }
-.rings--beside .rings__meta { align-self: start; }
-
-/* Financial health as three questions: side by side where the card is wide enough, else one under another */
-.stability { container-type: inline-size; }
-.stability__questions { display: grid; gap: var(--sp-15); }
-.stability__question { padding: var(--sp-15); border-radius: var(--r-control); background: var(--hover); }
-.stability__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-05) var(--sp-1); }
-.stability__head h3 { margin: 0; color: var(--text-1); font-size: var(--fs-sm); font-weight: 600; }
-.stability__question p { margin: var(--sp-1) 0 0; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.45; }
-.stability__months { display: block; color: var(--text-1); font-size: var(--fs-xl); font-weight: 400; line-height: 1.25; }
-.stability__all { display: inline-block; margin-top: var(--sp-15); font-size: var(--fs-sm); }
-@media (pointer: coarse) { .stability__all { display: inline-flex; align-items: center; min-height: 44px; } }
-@container (min-width: 34rem) { .stability__questions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-/* Phone: in a list the note moves under the label — the name is not broken up */
-@media (max-width: 640px) {
-  .rings { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
-  .rings__item { display: grid; grid-template-columns: 64px minmax(0, 1fr); text-align: left; column-gap: var(--sp-2); }
-  .rings__item .ring { grid-column: 1; grid-row: 1 / 3; width: 64px; height: 64px; }
-  .rings__name, .rings__meta { grid-column: 2; }
-}
+.rings__name { align-self: end; overflow-wrap: anywhere; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; }
+.rings__meta { align-self: start; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.4; }
+@media (max-width: 640px) { .rings__item .ring { width: 72px; height: 72px; } }

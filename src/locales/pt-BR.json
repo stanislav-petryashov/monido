@@ -750,7 +750,6 @@
         "family": "Toda a família",
         "familyCapital": "Patrimônio líquido da família",
         "personalCapital": "Patrimônio líquido pessoal",
-        "meaning": "tudo o que você tem, menos as dívidas",
         "assets": "Tudo o que você tem (ativos)",
         "cash": "Contas e dinheiro",
         "investments": "Investimentos",
@@ -773,38 +772,30 @@
         "chartAfter": "O gráfico aparece depois de {{month}}",
         "chartNeeds": "Para traçar uma linha são necessários dois meses fechados. Você poderá fechar {{month}} a partir de {{day}}.",
         "chartNeedsOpen": "Para traçar uma linha são necessários dois meses fechados. Você já pode fechar {{month}}.",
-        "chartImport": "Tem extratos bancários ou anotava os saldos em uma planilha? <import>Importe seu histórico</import> e o gráfico aparece na hora."
+        "chartImport": "Tem extratos bancários ou anotava os saldos em uma planilha? <import>Importe seu histórico</import> e o gráfico aparece na hora.",
+        "composition": "Do que é feito o patrimônio líquido",
+        "ringNote": "Patrimônio líquido: tudo o que você tem, menos as dívidas.",
+        "tick": "Cada traço é 1% de tudo o que você tem; os vermelhos são dívidas.",
+        "tickNoDebts": "Cada traço é 1% de tudo o que você tem.",
+        "tickDebts": "As dívidas superam tudo o que você tem. Cada traço é 1% das dívidas; os vermelhos são dívidas.",
+        "rest": "O restante ({{total}})",
+        "restLoans": "Outros empréstimos ({{total}})",
+        "showAll": "Mostrar tudo ({{total}})"
       },
       "ledger": {
-        "title": "Contas e dívidas",
-        "name": "Nome",
-        "balanceMonth": "Saldo, variação de {{month}}",
-        "shortHistory": "Histórico curto",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Nenhuma conta",
-        "noLoans": "Nenhum empréstimo",
-        "unchanged": "Sem alteração",
-        "over": {
-          "3m": "Em 3 meses",
-          "6m": "Em 6 meses",
-          "12m": "No ano",
-          "all": "Em todo o período"
-        },
-        "nextPayment": "Próxima parcela",
-        "nextOn": "{{day}}, {{name}}",
-        "ends": "Última parcela"
+        "unchanged": "Sem alteração"
       },
       "household": {
         "title": "{{month}} em família",
         "capital": "Variação do patrimônio líquido",
-        "change": "Variação no mês",
-        "spent": "Gasto no mês",
-        "drivers": "O que mudou o patrimônio líquido",
-        "categories": "Despesas por categoria",
         "all": "Todas as categorias ({{total}})",
         "less": "Mostrar menos",
         "incomplete": "O total do mês exige as despesas de todas as contas e as taxas de câmbio do mês.",
-        "split": "Não divididas, <split>Dividir por categoria</split>"
+        "split": "Não divididas, <split>Dividir por categoria</split>",
+        "month": "no mês",
+        "monthVs": "no mês, {{amount}} {{inMonth}}"
       },
       "loadError": "Falha ao carregar os dados",
       "closeCta": "Fechar {{month}}",
@@ -830,7 +821,10 @@
       "changeLane": "por mês",
       "windowLabel_one": "{{count}} mês até {{month}}",
       "windowLabel_many": "{{count}} meses até {{month}}",
-      "windowLabel_other": "{{count}} meses até {{month}}"
+      "windowLabel_other": "{{count}} meses até {{month}}",
+      "payments": {
+        "title": "Próximas parcelas"
+      }
     },
     "netWorth": {
       "empty": "Informe os saldos das contas em Fechar o mês",

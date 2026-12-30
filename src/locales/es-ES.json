@@ -750,7 +750,6 @@
         "family": "Toda la familia",
         "familyCapital": "Patrimonio familiar",
         "personalCapital": "Patrimonio personal",
-        "meaning": "todo lo que tienes, menos las deudas",
         "assets": "Todo lo que tienes (activos)",
         "cash": "Cuentas y efectivo",
         "investments": "Inversiones",
@@ -773,38 +772,30 @@
         "chartAfter": "El gráfico aparecerá después de {{month}}",
         "chartNeeds": "Para trazar una línea hacen falta dos meses cerrados. Podrás cerrar {{month}} a partir del {{day}}.",
         "chartNeedsOpen": "Para trazar una línea hacen falta dos meses cerrados. Ya puedes cerrar {{month}}.",
-        "chartImport": "¿Tienes extractos bancarios o llevabas los saldos en una hoja de cálculo? <import>Importa tu historial</import> y el gráfico aparecerá al instante."
+        "chartImport": "¿Tienes extractos bancarios o llevabas los saldos en una hoja de cálculo? <import>Importa tu historial</import> y el gráfico aparecerá al instante.",
+        "composition": "De qué se compone el patrimonio",
+        "ringNote": "Patrimonio: todo lo que tienes, menos las deudas.",
+        "tick": "Cada raya es el 1 % de todo lo que tienes; las rojas son deudas.",
+        "tickNoDebts": "Cada raya es el 1 % de todo lo que tienes.",
+        "tickDebts": "Las deudas superan todo lo que tienes. Cada raya es el 1 % de las deudas; las rojas son deudas.",
+        "rest": "El resto ({{total}})",
+        "restLoans": "Otros préstamos ({{total}})",
+        "showAll": "Ver todo ({{total}})"
       },
       "ledger": {
-        "title": "Cuentas y deudas",
-        "name": "Nombre",
-        "balanceMonth": "Saldo, cambio en {{month}}",
-        "shortHistory": "Pocos datos",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "Sin cuentas",
-        "noLoans": "Sin préstamos",
-        "unchanged": "Sin cambios",
-        "over": {
-          "3m": "En 3 meses",
-          "6m": "En 6 meses",
-          "12m": "En un año",
-          "all": "Desde el principio"
-        },
-        "nextPayment": "Próxima cuota",
-        "nextOn": "{{day}}, {{name}}",
-        "ends": "Última cuota"
+        "unchanged": "Sin cambios"
       },
       "household": {
         "title": "{{month}} en familia",
         "capital": "Cambio del patrimonio",
-        "change": "Cambio del mes",
-        "spent": "Gasto del mes",
-        "drivers": "Qué cambió el patrimonio",
-        "categories": "Gastos por categoría",
         "all": "Todas las categorías ({{total}})",
         "less": "Ver menos",
         "incomplete": "Para calcular el gasto del mes se necesitan los gastos de todas las cuentas y los tipos de cambio del mes.",
-        "split": "Sin repartir, <split>Repartir por categorías</split>"
+        "split": "Sin repartir, <split>Repartir por categorías</split>",
+        "month": "en el mes",
+        "monthVs": "en el mes, {{amount}} {{inMonth}}"
       },
       "loadError": "No se han podido cargar los datos",
       "closeCta": "Cerrar {{month}}",
@@ -830,7 +821,10 @@
       "changeLane": "al mes",
       "windowLabel_one": "{{count}} mes hasta {{month}}",
       "windowLabel_many": "{{count}} meses hasta {{month}}",
-      "windowLabel_other": "{{count}} meses hasta {{month}}"
+      "windowLabel_other": "{{count}} meses hasta {{month}}",
+      "payments": {
+        "title": "Próximas cuotas"
+      }
     },
     "netWorth": {
       "empty": "Introduce los saldos de las cuentas en «Cerrar el mes»",

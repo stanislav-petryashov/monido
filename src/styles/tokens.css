@@ -23,7 +23,7 @@
 
   /* Tints: -16 is the chip and avatar background (toneStyle), -8 the selected row, -24 a stronger tint */
   --primary-8:    rgb(var(--primary-ch) / .08);
-  --primary-16:   rgb(var(--primary-ch) / .14);  /* a touch lighter on the light ground; the dark block keeps .16 */
+  --primary-16:   rgb(70 160 200 / .16);  /* a clearer blue than --primary itself, which turns grey when thinned */
   --secondary-16: rgb(var(--secondary-ch) / .16);
   --success-16:   rgb(var(--success-ch) / .16);
   --error-16:     rgb(var(--error-ch) / .16);
@@ -54,6 +54,12 @@
   --chart-5: #5C6A73;
   --chart-6: #7F8D96;
   --chart-7: #4688A6;  /* a lighter blue: the Assets page's bank accounts */
+  --chart-8: #5F98B0;  /* a paler blue: the last segments of the Overview ring */
+
+  /* What is owed, where a chart sets it against what is owned: a muted rose, not the --error assessment */
+  --debt:      #C0606D;
+  --debt-16:   #FAE6E9;
+  --debt-text: #97313F;
 
   /* Asset types on the Assets page, each a family of tones by rank (the largest holding takes the base tone): real
      estate a teal, brokerage an amber, bank a blue. Not --primary: it would read as "selected". */
@@ -170,6 +176,10 @@
   --chart-5: #9DADB6;
   --chart-6: #73828B;
   --chart-7: #4F93B0;
+  --chart-8: #4B8199;
+  --debt:      #DC7F8B;
+  --debt-16:   #40262C;
+  --debt-text: #F5A9B3;
   /* the asset tones turn round on the dark ground: the base tones are the light ones, the ranks go darker */
   --asset-re:   #3FA9BC;
   --asset-re-2: #2C7C8B;
@@ -299,6 +309,19 @@ h2 { text-wrap: balance; }
   white-space: normal;
   max-width: 100%;
 }
+
+/* A list inside a card: an icon tile or a date, the name over its note, the figure or a status at the end; hairlines between */
+.row-list { list-style: none; margin: 0; padding: 0; }
+.row-list__row { display: flex; align-items: center; gap: var(--sp-15); min-height: 60px; padding-block: var(--sp-1); }
+.row-list__row + .row-list__row { border-top: 1px solid var(--rule); }
+.row-list__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row-list__text > :is(strong, h3) { display: block; margin: 0; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; line-height: 1.35; hyphens: auto; hyphenate-limit-chars: 12 5 4; }
+.row-list__text .note { display: block; margin: 0; line-height: 1.4; }
+.row-list__text .note > strong { color: var(--text-1); font-weight: 500; }
+.row-list__date { flex: none; width: 5.5rem; color: var(--text-1); font-size: var(--fs-sm); font-weight: 500; }
+@media (max-width: 1300px) { .row-list__date { width: 4rem; } }
+.row-list__value { flex: none; margin: 0; color: var(--text-1); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row-list__value .note { display: block; margin: 0; }
 
 /* The well: a sunken block inside a card (an editor, a remark, a preview, a choice), one look for all */
 .avail-ed, .re-editor, .breakdown-editor, .gl-notice, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {
@@ -598,7 +621,7 @@ summary:focus-visible {
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
 :root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .ln-total__v, .avail-hero__big, .close-bar__value,
-  .overview-capital__total, .overview-capital__facts strong, .household-review__total, .stability__months, .ledger-next strong) { font-variant-numeric: normal; }
+  .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */
 .login { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-2); background: var(--bg); }
@@ -1037,8 +1060,6 @@ summary:focus-visible {
 
 
 /* Long goal statuses remain part of the heading without exceeding its card. */
-.rings-card > .card-hd--row { flex-wrap: wrap; align-items: flex-start; }
-.rings-card > .card-hd--row > .chip { max-width: 100%; height: auto; min-height: 24px; white-space: normal; line-height: 1.4; padding-block: var(--sp-05); }
 
 @media (pointer: coarse) {
   .pills__item { min-height: 44px; }

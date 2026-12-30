@@ -366,6 +366,8 @@
 
 
 .record-detail { min-width: 0; container: record / inline-size; }
+/* the panels of a record stand one gap apart, whatever the page */
+.admin-split .record-detail > .admin-panel { margin: 0 0 var(--sp-2); }
 .record-detail__back { display: none; }
 @media (max-width: 900px) {
   .admin-split { grid-template-columns: minmax(0, 1fr); }

@@ -739,7 +739,6 @@
         "family": "Whole family",
         "familyCapital": "Family net worth",
         "personalCapital": "Personal net worth",
-        "meaning": "everything you have, minus debts",
         "assets": "Everything you have (assets)",
         "cash": "Accounts and cash",
         "investments": "Investments",
@@ -761,38 +760,30 @@
         "chartAfter": "The chart appears after {{month}}",
         "chartNeeds": "A line needs two closed months. {{month}} can be closed from {{day}}.",
         "chartNeedsOpen": "A line needs two closed months. {{month}} can be closed now.",
-        "chartImport": "Have bank statements or kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once."
+        "chartImport": "Have bank statements or kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once.",
+        "composition": "What net worth is made of",
+        "ringNote": "Net worth: everything you have, minus debts.",
+        "tick": "One tick is 1% of everything you have; the red ones are debts.",
+        "tickNoDebts": "One tick is 1% of everything you have.",
+        "tickDebts": "Debts are larger than everything you have. One tick is 1% of the debts; the red ones are debts.",
+        "rest": "The rest ({{total}})",
+        "restLoans": "Other loans ({{total}})",
+        "showAll": "Show all ({{total}})"
       },
       "ledger": {
-        "title": "Accounts and debts",
-        "name": "Name",
-        "balanceMonth": "Balance, {{month}} change",
-        "shortHistory": "Limited history",
         "trendRange": "{{from}}: {{start}}, {{to}}: {{end}}",
         "noAccounts": "No accounts",
-        "noLoans": "No loans",
-        "unchanged": "Unchanged",
-        "over": {
-          "3m": "Over 3 months",
-          "6m": "Over 6 months",
-          "12m": "Over the year",
-          "all": "Over all time"
-        },
-        "nextPayment": "Next payment",
-        "nextOn": "{{day}}, {{name}}",
-        "ends": "Last payment"
+        "unchanged": "Unchanged"
       },
       "household": {
         "title": "{{month}} for the family",
         "capital": "Net worth change",
-        "change": "Change this month",
-        "spent": "Spent this month",
-        "drivers": "What changed net worth",
-        "categories": "Spending by category",
         "all": "All categories ({{total}})",
         "less": "Show fewer",
         "incomplete": "The monthly total needs expenses for every account and the exchange rates for that month.",
-        "split": "Not split, <split>Split by category</split>"
+        "split": "Not split, <split>Split by category</split>",
+        "month": "this month",
+        "monthVs": "this month, {{amount}} {{inMonth}}"
       },
       "loadError": "Failed to load data",
       "closeCta": "Close {{month}}",
@@ -817,7 +808,10 @@
       "netWorthIncomplete": "Some balances or exchange rates of this month are missing, so its net worth is not shown.",
       "changeLane": "per month",
       "windowLabel_one": "{{count}} month to {{month}}",
-      "windowLabel_other": "{{count}} months to {{month}}"
+      "windowLabel_other": "{{count}} months to {{month}}",
+      "payments": {
+        "title": "Next payments"
+      }
     },
     "netWorth": {
       "empty": "Enter account balances in Close month",
