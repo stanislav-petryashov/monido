@@ -87,7 +87,7 @@
 .acc-heat--half { grid-template-columns: 4ch repeat(6, minmax(0, 1fr)); }
 .acc-heat--half .acc-heat__cell { min-height: 2em; aspect-ratio: auto; }
 
-@media (pointer: coarse) { @container workspace (width < 20rem) {
+@container workspace (width < 20rem) {
   .acc-group__hd { flex-wrap: wrap; }
   .acc-group__hd > .num { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
@@ -96,7 +96,7 @@
 
 /* Approved Accounts layout; real estate shares the primitives above. */
 .acc-split, .re-split { gap: var(--sp-2); }
-.acc-split .acc-split .acc-search { font-size: var(--fs-sm); color: var(--text-2); }
+.acc-split .acc-search { font-size: var(--fs-sm); color: var(--text-2); }
 .acc-split .acc-group + .acc-group { margin-top: var(--sp-1); }
 .acc-split .acc-head__name, .re-split .acc-head__name { font-size: var(--fs-lg); line-height: 1.4; }
 .acc-split .acc-tag, .re-split .acc-tag { background: none; padding: 0; min-height: 24px; }

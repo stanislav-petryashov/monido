@@ -71,6 +71,11 @@ describe('ringModel', () => {
     expect(model(values, debts, true).rows).toHaveLength(25)
   })
 
+  it('keeps the scale when a folded overdraft is opened', () => {
+    const values = [100, 90, 80, 70, 60, 50, 40, 10, -10]
+    expect([model(values, [495]).scale, model(values, [495], true).scale]).toEqual(['assets', 'assets'])
+  })
+
   it('never gives two neighbours one colour', () => {
     const outer = model(Array.from({ length: 12 }, (_, i) => 50 - i), [], true).rows
     outer.forEach((r, i) => expect(r.tone).not.toBe(outer[(i + 1) % outer.length]!.tone))

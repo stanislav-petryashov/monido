@@ -16,7 +16,7 @@ const ROUNDED = /(?:^|;)\s*border-radius\s*:/
 
 interface Rule { file: string; selector: string; body: string }
 const rulesOf = (file: string, css: string): Rule[] =>
-  [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(m => m[1].split(/,(?![^(]*\))/).map(s => ({ file, selector: s.trim().replace(/\s+/g, ' '), body: m[2] })))
+  [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(m => m[1].split(/,(?![^(]*\))/).map(s => ({ file, selector: s.trim().replace(/\s+/g, ' '), body: m[2] })))
 const pageRules = CSS_FILES.filter(f => !OWNERS.has(f)).flatMap(f => rulesOf(f, readCss(f)))
 
 /** The compound the rule paints: the last one of the selector */
@@ -70,6 +70,11 @@ describe('the design system is connected', () => {
 
   it('no page draws its own card, well, track or float: join the group in tokens.css or ui-surfaces.css', () => {
     expect([...new Set(pageRules.filter(ownSurface).map(r => r.selector))].sort()).toEqual(Object.keys(SURFACE_ALLOWED).sort())
+  })
+
+  it('every block is closed: an open one swallows the rules after it', () => {
+    const open = CSS_FILES.filter(f => { const css = readCss(f).replace(/\/\*[\s\S]*?\*\//g, ''); return css.split('{').length !== css.split('}').length })
+    expect(open).toEqual([])
   })
 
   it('corners and shadows are tokens', () => {

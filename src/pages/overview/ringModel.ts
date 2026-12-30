@@ -20,6 +20,8 @@ export interface RingRow {
   delta: number | null
   /** How many records a row of small ones stands for */
   rest: number
+  /** What the segment is drawn from: the positive balances only, an overdrawn account has no segment */
+  weight: number
   ticks: number
   /** Where the segment starts, degrees clockwise from the right */
   from: number
@@ -44,7 +46,7 @@ const largest = (a: Item, b: Item) => (b.value ?? 0) - (a.value ?? 0)
 function fold(items: Item[], max: number): Item[] {
   if (items.length <= max) return items
   const small = items.slice(max - 1)
-  return [...items.slice(0, max - 1), { id: 'rest-' + small[0].kind, kind: small[0].kind, type: 'rest', name: '', member: '', value: sum(small.map(i => i.value)), delta: sum(small.map(i => i.delta)), rest: small.length }]
+  return [...items.slice(0, max - 1), { id: 'rest-' + small[0].kind, kind: small[0].kind, type: 'rest', name: '', member: '', value: sum(small.map(i => i.value)), delta: sum(small.map(i => i.delta)), weight: small.reduce((a, i) => a + i.weight, 0), rest: small.length }]
 }
 
 /** Whole ticks by the largest remainder, `total` of them in all */
@@ -81,10 +83,10 @@ export function ringModel(s: FinanceSnapshot, owner: string | null, expanded: bo
     id: h.kind + accountKey(h.name, h.member), kind: 'asset' as const, type: h.type, name: h.name, member: h.member,
     value: h.valueKnown ? h.valueBase : null,
     // a home is valued once a year: no word about the months between
-    delta: h.changeKnown && !(h.kind === 'realEstate' && h.change === 0) ? h.change : null, rest: 0,
+    delta: h.changeKnown && !(h.kind === 'realEstate' && h.change === 0) ? h.change : null, weight: h.valueKnown ? Math.max(0, h.valueBase) : 0, rest: 0,
   })).sort(largest)
   const owed: Item[] = c.loans.filter(l => mine(l) && l.balanceBase !== 0).map(l => ({
-    id: 'loan' + accountKey(l.name, l.member), kind: 'loan' as const, type: l.type, name: l.name, member: l.member, value: l.balanceBase, delta: null, rest: 0,
+    id: 'loan' + accountKey(l.name, l.member), kind: 'loan' as const, type: l.type, name: l.name, member: l.member, value: l.balanceBase, delta: null, weight: Math.max(0, l.balanceBase ?? 0), rest: 0,
   })).sort(largest)
   const assets = expanded ? holdings : fold(holdings, ASSETS_MAX)
   const loans = expanded ? owed : fold(owed, LOANS_MAX)
@@ -92,12 +94,11 @@ export function ringModel(s: FinanceSnapshot, owner: string | null, expanded: bo
   loans.reverse()
 
   const known = [...assets, ...loans].every(r => r.value !== null)
-  // an overdrawn account is a row with no segment
-  const positive = (list: Item[]) => list.map(r => Math.max(0, r.value ?? 0))
-  const own = positive(assets).reduce((a, v) => a + v, 0), debt = positive(loans).reduce((a, v) => a + v, 0)
+  const weights = (list: Item[]) => list.map(r => r.weight)
+  const own = weights(assets).reduce((a, v) => a + v, 0), debt = weights(loans).reduce((a, v) => a + v, 0)
   const scale = !known || own + debt <= 0 ? null : debt > own ? 'debts' : 'assets'
   const base = Math.max(own, debt)
-  const ticksOf = (list: Item[], total: number) => scale ? shareTicks(positive(list), Math.round(total / base * TICKS)) : list.map(() => 0)
+  const ticksOf = (list: Item[], total: number) => scale ? shareTicks(weights(list), Math.round(total / base * TICKS)) : list.map(() => 0)
   const assetTicks = ticksOf(assets, own), loanTicks = ticksOf(loans, debt)
 
   // the segments between the first row's and the last one's are centred on the left, towards the list
