@@ -98,7 +98,7 @@
       "later": "El gráfico por meses aparecerá cuando cierres {{month}}.",
       "title": "Por meses",
       "overspent": "{{month}} se gastaron {{amount}} más de lo que entró.",
-      "overspentMost": "{{month}} los gastos superaron más que nunca a los ingresos: en {{amount}}."
+      "overspentMost": "{{month}} fue cuando los gastos más superaron a los ingresos: en {{amount}}."
     },
     "expenses": {
       "title": "Gastos por categoría",

@@ -5,7 +5,7 @@ import type { AuthMode, InviteLink, UserView, UsersView } from '../../domain/api
 import type { FamilyTelegramUser, TelegramPreferences } from '../../domain/familyTelegram'
 import { apiSend } from '../../lib/api'
 import { copyText } from '../../lib/clipboard'
-import { fmtDayTime } from '../../lib/formatters'
+import { capitalize, fmtDayTime } from '../../lib/formatters'
 import { useCan, RIGHTS } from '../../lib/rights'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { Disclosure } from '../../components/ui/Disclosure'
@@ -18,7 +18,6 @@ import { useSingleFlight } from '../admin/useSingleFlight'
 import { familyTelegramQuery } from './familyTelegramQuery'
 
 /** The rights are worded for the middle of a sentence (the account menu); as a switch's caption one starts a line */
-const capital = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1)
 
 const WRITES = [...AUTH_WRITES, ...PARAMETER_WRITES, familyTelegramQuery.queryKey, ['admin']]
 /** `provider`: the identity provider's host while sign-in through it is set up; `mode`: the family's sign-in mode */
@@ -111,7 +110,7 @@ export function FamilyMember({ member, user, preferences, bot, provider = null, 
       {user && <>
         {canManage && preferences && <div className="family-subgroup"><h3>{t('family.personalMessages')}</h3>{preference('conversation')}<p className="note note--help">{t('family.conversationHint')}</p><a className="link-accent" href="/settings/reminders">{t('notifications.title')}</a></div>}
         <div className="family-subgroup"><h3>{t('family.access')}</h3>{canManage && preferences && mode !== 'oidc' && preference('signIn')}
-          {RIGHTS.map(right => <div className="family-toggle" key={right}><span>{capital(t(`rights.${right}`))}</span><Switch checked={user.rights[right]} label={t('users.rightLabel', { right: t(`rights.${right}`), member: member.name })} disabled={!canManage || pending} onChange={next => void run(() => write(() => apiSend(`/api/users/${user.id}`, 'PUT', { rights: { [right]: next } }), null, t('data.common.saveFailed')))} /></div>)}
+          {RIGHTS.map(right => <div className="family-toggle" key={right}><span>{capitalize(t(`rights.${right}`))}</span><Switch checked={user.rights[right]} label={t('users.rightLabel', { right: t(`rights.${right}`), member: member.name })} disabled={!canManage || pending} onChange={next => void run(() => write(() => apiSend(`/api/users/${user.id}`, 'PUT', { rights: { [right]: next } }), null, t('data.common.saveFailed')))} /></div>)}
         </div>
       </>}
       <div className="family-actions">

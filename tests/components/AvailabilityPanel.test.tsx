@@ -134,8 +134,9 @@ describe('the hero, confirmed', () => {
     await draw(undefined, { hidden: true })
     expect(screen.queryByText('$8,000')).toBeNull()
     expect(screen.queryByText(/\$|%| mo /)).toBeNull()
-    expect(document.querySelector('.avail-flow__bar > i')).toBeNull()
-    expect(screen.getAllByText('•••').length).toBeGreaterThan(5)
+    // the card itself tells whether the money covers the goal
+    expect(shares()).toBeNull()
+    expect(screen.getAllByText('•••').length).toBeGreaterThan(3)
   })
 })
 

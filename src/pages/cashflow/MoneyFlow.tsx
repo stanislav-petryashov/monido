@@ -3,6 +3,7 @@ import type { IncomeFlow } from '../../domain/incomeFlow'
 import { wrapChartText } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { FactList } from '../../components/cards/FactList'
+import { round1 } from '../../components/charts/chartFrame'
 import { fmtPct } from '../../lib/formatters'
 
 type Flow = Exclude<IncomeFlow, { problem: string }>
@@ -15,7 +16,6 @@ const BAR = 10, GAP = 12, LINE = 17
 const CAPTION = 24
 /** The room of the names on each side; narrower than HALF there is none on the left */
 const LEFT = 178, RIGHT = 190, HALF = 560
-const round1 = (n: number) => Math.round(n * 10) / 10
 
 /** Each bar in the middle of a slot that holds its name, the slots spread over the height */
 function spread(sides: Side[], total: number, height: number) {

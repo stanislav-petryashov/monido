@@ -271,6 +271,14 @@ async function shootClose(context: BrowserContext, base: string): Promise<Buffer
   return png
 }
 
+/** Assets over the year, as the caption says; the page opens on the month. */
+async function shootAssets(context: BrowserContext, base: string): Promise<Buffer> {
+  const page = await open(context, `${base}/assets`)
+  await page.locator('.assets-period .pills__item').nth(2).click()
+  await page.mouse.move(0, 0)
+  return cropFrom(page, 'main .card')
+}
+
 /** Goals with the independence goal selected: its forecast band is the page's richest chart. */
 async function shootGoals(context: BrowserContext, base: string, fire: string): Promise<Buffer> {
   const page = await open(context, `${base}/goals`)
@@ -380,7 +388,8 @@ async function shootLanguage(browser: Browser, lang: Language): Promise<void> {
     for (const shot of GALLERY) {
       const screen = shot.key === 'close' ? await shootClose(desktop, base)
         : shot.key === 'goals' ? await shootGoals(desktop, base, strings.goals.fire)
-          : await cropFrom(await open(desktop, base + shot.route), shot.from)
+          : shot.key === 'assets' ? await shootAssets(desktop, base)
+            : await cropFrom(await open(desktop, base + shot.route), shot.from)
       save(out(shot.key), await render(browser, galleryHtml(lang, captions[shot.key], screen), PAGE, SCALE, 'webp'), MAX_BYTES)
     }
     await desktop.close()

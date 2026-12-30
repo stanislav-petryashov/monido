@@ -2,7 +2,9 @@
 // screen, and a revert runs the modules' checks as a rows-API write would.
 import { afterEach, describe, expect, it } from 'vitest'
 import { insertRow, revertChange, updateRow } from '../../src/server/rows'
-import { updateLoan } from '../../src/modules/loans/operations'
+import { deleteLoan, updateLoan } from '../../src/modules/loans/operations'
+import { saveAccountLines } from '../../src/modules/cashflow/spending'
+import { renameMember } from '../../src/server/memberRename'
 import { updateAccount } from '../../src/server/accountOperations'
 import { createTestDb, type TestDb } from '../helpers/db'
 import type { Actor } from '../../src/server/http'
@@ -79,6 +81,38 @@ describe('revert runs the modules\' checks', () => {
     db.sqlite.exec("INSERT INTO spending_categories (name, kind) VALUES ('Food', 'mandatory'); INSERT INTO flow_lines (date, bank, member, category_id, amount) SELECT '2025-01-01', 'Bank', 'Robin', id, 400 FROM spending_categories WHERE name = 'Food'")
     expect(await refusal(lastId("table_name = 'monthly_cashflow' AND op = 'update'"))).toBe('lines_exceed_total')
     expect(all('SELECT expense FROM monthly_cashflow')).toEqual([{ expense: 500 }])
+  })
+})
+
+describe('revert of a deletion', () => {
+  it('a category line does not go back over the account\'s total; it does once there is room', async () => {
+    const { db, all, lastId, refusal } = setup()
+    db.sqlite.exec("INSERT INTO spending_categories (id, name, kind) VALUES (101, 'Food', 'mandatory'), (102, 'Fun', 'optional'); INSERT INTO closed_months (month, closed_at, closed_by) VALUES ('2026-01', 't', 'x')")
+    await insertRow(db, 'monthly_cashflow', { date: '2026-01-01', bank: 'Bank', member: 'Robin', active_income: 0, passive_income: 0, expense: 100, currency: 'USD' }, actor)
+    const save = (items: { categoryId: number; amount: number }[]) => saveAccountLines(db, actor, '2026-01', { bank: 'Bank', member: 'Robin' }, { items }, new Date('2026-02-10T00:00:00Z'))
+    await save([{ categoryId: 101, amount: 100 }])
+    await save([{ categoryId: 102, amount: 100 }])
+    const id = lastId("table_name = 'flow_lines' AND op = 'delete'")
+    expect(await refusal(id)).toBe('lines_exceed_total')
+    expect(all('SELECT category_id FROM flow_lines')).toEqual([{ category_id: 102 }])
+    await save([])
+    expect(await refusal(id)).toBe('reverted')
+    expect(all('SELECT category_id FROM flow_lines')).toEqual([{ category_id: 101 }])
+  })
+
+  it('a loan of a member renamed since is refused; of the family itself it goes back', async () => {
+    const { db, all, lastId, refusal } = setup()
+    for (const [name, member] of [['Car', 'Robin'], ['Boat', 'Shared']]) {
+      await insertRow(db, 'loans', { ...loan, name, member }, actor)
+      const { rowid } = db.sqlite.prepare('SELECT rowid FROM loans WHERE name = ?').get(name) as { rowid: number }
+      await deleteLoan(db, actor, rowid)
+    }
+    const { rowid } = db.sqlite.prepare("SELECT rowid FROM members WHERE name = 'Robin'").get() as { rowid: number }
+    await renameMember(db, rowid, { name: 'Rob' }, actor)
+    const deleted = (name: string) => lastId(`table_name = 'loans' AND op = 'delete' AND before_json LIKE '%${name}%'`)
+    expect(await refusal(deleted('Car'))).toBe('unknown_member')
+    expect(await refusal(deleted('Boat'))).toBe('reverted')
+    expect(all('SELECT name, member FROM loans')).toEqual([{ name: 'Boat', member: 'Shared' }])
   })
 })
 

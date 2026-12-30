@@ -17,5 +17,8 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
   }
 }
 
+// jsdom 31.3 answers media queries for its 1024px window: tests see the wide layout unless they stub matchMedia themselves
+if (typeof window !== 'undefined') Reflect.deleteProperty(window, 'matchMedia')
+
 // the default signed-in person has every right (the family password); a test of rights sets `me` with setAuth
 beforeEach(() => { setAuth({ mode: 'password', me: null }) })

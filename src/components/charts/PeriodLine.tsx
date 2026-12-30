@@ -1,7 +1,7 @@
 import { fmtDate, fmtMonthShort } from '../../lib/formatters'
 import { niceTicks } from '../../lib/niceTicks'
 import '../../styles/wchart.css'
-import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT } from './chartFrame'
+import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT, round1 } from './chartFrame'
 import { useChartFrame } from './useChartFrame'
 
 const H = 210
@@ -21,7 +21,6 @@ interface PeriodLineProps {
   label: string
 }
 
-const round1 = (n: number) => Math.round(n * 10) / 10
 
 /** A value by month as one line on a labelled scale: quiet, the chosen period in the primary colour up to a dot on the last value; the year before, when given, pale beside it. */
 export function PeriodLine({ points, from, before, fmtCompact, label }: PeriodLineProps) {
@@ -67,7 +66,7 @@ export function PeriodLine({ points, from, before, fmtCompact, label }: PeriodLi
       {pastEnd && <circle className="wchart__dot wchart__dot--before" cx={round1(x(pastEnd.i))} cy={round1(y(pastEnd.value))} r={4} />}
       <g className="wchart__past">{runs(known).map(mark)}</g>
       {from !== null && <g className="wchart__now">{runs(known.filter(p => p.month >= from)).map(mark)}</g>}
-      <circle className="wchart__dot" cx={round1(x(end.i))} cy={round1(y(end.value))} r={5} />
+      <circle className={from !== null && end.month < from ? 'wchart__dot wchart__dot--before' : 'wchart__dot'} cx={round1(x(end.i))} cy={round1(y(end.value))} r={5} />
       {points.map((p, i) => ((last - i) % every === 0 ? (
         <text key={p.month} className="period-line__t" x={round1(x(i))} y={H - 6} textAnchor={i === last && last > 0 ? 'end' : i === 0 && last > 0 ? 'start' : 'middle'}>{(before ? fmtMonthShort : fmtDate)(p.month)}</text>
       ) : null))}

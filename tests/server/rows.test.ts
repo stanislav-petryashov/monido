@@ -216,6 +216,7 @@ describe('reverting a row of a closed month', () => {
 
   it('still undoes an insert into a month that is not closed, an edit of a value, and a deletion', async () => {
     const db = createTestDb()
+    db.sqlite.prepare('INSERT INTO members (name) VALUES (?)').run(balance.member)
     await insertRow(db, 'assets', balance, actor)
     await revertChange(db, 1, actor)
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM assets').get()).toEqual({ n: 0 })

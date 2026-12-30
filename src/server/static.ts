@@ -3,7 +3,7 @@ import type { Env, Hono, MiddlewareHandler } from 'hono'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { existsSync } from 'node:fs'
 import { logEvent } from './log'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { isApiPath } from './http'
 
 const IMMUTABLE = 'public, max-age=31536000, immutable'
@@ -35,7 +35,8 @@ function hasDotSegment(path: string): boolean {
 export function mountStatic<E extends Env>(app: Hono<E>, root: string): void {
   if (!existsSync(root)) logEvent('WARN', 'monido.server.client_missing', 'CLIENT_DIR is missing. Build the client or check CLIENT_DIR.')
   // Resolve the root per request so a later build is served and the adapter does not print the raw directory at startup.
-  const files = withCache(serveStatic({ rewriteRequestPath: path => join(root, path) }), path => (path.startsWith('/assets/') ? IMMUTABLE : 'no-cache'))
+  // without `root` the adapter (2.2.0 on) reads the rewritten path as relative to the working directory
+  const files = withCache(serveStatic({ root: '/', rewriteRequestPath: path => join(resolve(root), path) }), path => (path.startsWith('/assets/') ? IMMUTABLE : 'no-cache'))
   const fallback = withCache(serveStatic({ path: join(root, 'index.html') }), () => 'no-cache')
   // a dot segment is a 404 from the app, neither the file nor the SPA page
   app.use('*', (c, next) => (hasDotSegment(c.req.path) ? next() : files(c, next)))

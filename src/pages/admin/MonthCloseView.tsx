@@ -7,7 +7,7 @@ import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
 import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
-import { classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum, fmtPct } from '../../lib/formatters'
+import { capitalize, classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum, fmtPct } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
@@ -51,7 +51,6 @@ const BESIDE = '(max-width: 1359px)'
 
 /** A flow above zero: there is something to break down by category */
 const hasFlow = (r: DraftRow) => [r.active, r.passive, r.expense].some(v => (v ?? 0) > 0)
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** Puts the cursor in a field and brings it to the middle of the screen, clear of the floating bar */
 function jumpTo(id: string) {
@@ -330,7 +329,7 @@ export function MonthCloseView() {
         id: `${p.key}|${text}`,
         line: p.name
           ? <Trans i18nKey="data.close.obstacleLine" values={{ text }} components={{ account: accountLink(p.name, p.member) }} />
-          : capital(text),
+          : capitalize(text),
       }
     }),
   ]
@@ -338,7 +337,7 @@ export function MonthCloseView() {
   async function close() {
     if (accountDirty && !(await confirmDiscard())) return
     const closed = await m.close(alloc.flush)
-    if (closed) { setAdding(false); toast.success(t('data.close.closedToast', { month: capital(fmtMonth(closed)) })) }
+    if (closed) { setAdding(false); toast.success(t('data.close.closedToast', { month: capitalize(fmtMonth(closed)) })) }
   }
 
   async function reopen(target: string) {
@@ -351,7 +350,7 @@ export function MonthCloseView() {
     if (await alloc.discardAfterTransition(async () => (await m.reopen(target)) ?? false)) {
       setAdding(false)
       setOpen(null)
-      toast.success(t('data.close.reopenedToast', { month: capital(title) }))
+      toast.success(t('data.close.reopenedToast', { month: capitalize(title) }))
     }
   }
 
@@ -625,7 +624,7 @@ export function MonthCloseView() {
       {(m.closedResult || (!month && state.nextOpensOn)) && (
         <section className="card card--p close-done" aria-labelledby={doneId}>
           <h2 id={doneId} className="close-done__title">
-            {m.closedResult ? t('data.close.closedToast', { month: capital(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
+            {m.closedResult ? t('data.close.closedToast', { month: capitalize(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
           </h2>
           {m.closedResult && draftTotals(m.closedResult.rows, {}, m.closedResult.flows, m.closedResult.loans).map(({ currency, income, expense, balanceChange: balance }) => {
             const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrency(n, currency)
@@ -640,7 +639,7 @@ export function MonthCloseView() {
             ]} />
           })}
           {!month && state.nextOpensOn && <p className="note note--help">
-            {t('data.close.nextOne', { month: capital(fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1))), day: fmtDay(state.nextOpensOn) })}
+            {t('data.close.nextOne', { month: capitalize(fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1))), day: fmtDay(state.nextOpensOn) })}
           </p>}
           {(m.closedResult || (!month && reopenButton)) && <div className="close-done__actions">
             {m.closedResult && <Link to={`/?month=${m.closedResult.month}`} className="btn btn--primary">{t('data.close.viewResults')}</Link>}

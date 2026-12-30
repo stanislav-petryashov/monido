@@ -39,6 +39,7 @@ export const NOT_SHOWN: Record<string, string> = {
   COMPACT_LEFT: 'the frame of the plain SVG charts',
   RIGHT: 'the frame of the plain SVG charts',
   MONTHLY_AXIS: 'the frame of the plain SVG charts',
+  round1: 'a helper: an SVG coordinate to a tenth',
   labelLane: 'a helper: the lane of a chart\'s scale labels',
   distinctTickLabels: 'a helper: the scale labels of a chart',
   memberTint: 'a helper: the tint of a member, seen in OwnerAvatar',

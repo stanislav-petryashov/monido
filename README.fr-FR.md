@@ -83,11 +83,11 @@ Fonctionnalités des concurrents en novembre 2026, issues de leurs propres sites
 
 ## Fonctionnalités
 
-- **Patrimoine net, revenus et dépenses :** historique mensuel, répartition par titulaire, par devise et par type d’actif, catégories de revenus et de dépenses, taux d’épargne ; les soldes seuls suffisent pour commencer.
+- **Patrimoine net, revenus et dépenses :** historique mensuel, répartition par titulaire et par type d’actif, catégories de revenus et de dépenses, taux d’épargne ; les soldes seuls suffisent pour commencer.
 - **Crédits et immobilier :** tableaux d’amortissement, comparaison des remboursements anticipés et estimations des biens.
 - **Objectifs et indépendance financière :** progression, prévisions, alternatives et le calcul derrière chaque date.
 - **Santé financière :** des indicateurs avec leurs seuils et leurs données d’entrée ; les données manquantes sont signalées, jamais comptées comme zéro.
-- **Pour la famille :** écritures partagées, connexion avec le mot de passe familial ou individuellement via Telegram, droits par membre, rappels dans Telegram.
+- **Pour la famille :** écritures partagées, connexion avec le mot de passe familial ou individuellement via Telegram ou votre propre fournisseur d’identité (OpenID Connect), droits par membre, rappels dans Telegram.
 - **Auto-hébergement :** sauvegarde et restauration, export de toutes les données en CSV, historique des modifications avec annulation, plusieurs devises, sept langues, thèmes clair et sombre.
 
 ## Confidentialité et IA

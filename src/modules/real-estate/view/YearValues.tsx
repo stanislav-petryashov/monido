@@ -100,7 +100,7 @@ export function YearValues({ valuations, editor, actions }: YearValuesProps) {
     name: <>{actions ? <button type="button" className="row-press" aria-label={t('modules.real_estate.editYear', { year: v.year })} onClick={() => actions.edit(v)}>{v.year}</button> : v.year}{v.notes && <span className="note">{v.notes}</span>}</>,
     pct: v.value / largest(v.currency) * 100,
     value: money(v.value, v.currency),
-    note: v.againstPurchase && v.change === 0 ? t('modules.real_estate.years.price') : v.pct !== null && fmtPct(v.pct, { sign: true, digits: 0 }),
+    note: v.againstPurchase && v.change === 0 ? t('modules.real_estate.years.price') : v.pct !== null && fmtPct(v.pct, { sign: true, digits: 0, preserveNonzero: true }),
     action: actions && <RowMenu label={String(v.year)} items={[
       { label: t('data.common.edit'), onSelect: () => actions.edit(v) },
       { label: t('data.common.delete'), danger: true, onSelect: () => actions.remove(v) },

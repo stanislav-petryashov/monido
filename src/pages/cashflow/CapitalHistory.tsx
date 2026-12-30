@@ -7,7 +7,7 @@ import { fitAxisLabels } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { fmtDate, fmtDayNumeric, fmtMonth, fmtMonthShort, fmtMonthName } from '../../lib/formatters'
 import { signed } from '../../lib/pageHelpers'
-import { COMPACT_LEFT } from '../../components/charts/chartFrame'
+import { COMPACT_LEFT, round1 } from '../../components/charts/chartFrame'
 
 interface CapitalHistoryProps {
   history: ReturnType<typeof changeHistory>
@@ -25,7 +25,6 @@ interface CapitalHistoryProps {
 
 /** Each chart's name with its total on the line under it, the heights of the two plots and the room between them */
 const NAME = 16, TOTAL = 36, TOP = 48, UPPER = 120, LOWER = 80, BETWEEN = 80
-const round1 = (n: number) => Math.round(n * 10) / 10
 type Both = ChangePoint & { netWorth: number; added: number }
 const both = (p: ChangePoint | undefined): p is Both => !!p && p.netWorth !== null && p.added !== null
 
