@@ -201,7 +201,7 @@ src/modules/rowChecks.ts ← the modules' own checks of a rows-API write to thei
 src/modules/advisor/ ← the advisor module (`tables` lists the unread tables of the removed family voting, so a wipe empties them; OAuth tables of migrations 0020/0021 are credentials outside `tables`; `notInDemo`)
   meta.ts         advisorMeta: its tables, notInDemo
   client.tsx      advisorClient: icon, lazy routes /advisor (`AskClaudePage`, loads the `advisor` and `records` locale chunks; the old /advisor/ask redirects here), /settings/claude (`ClaudeSettingsPage`, a page of Settings) and /advisor/connect (`ConnectPage`, `menu: false`; inside the normal sign-in); `signInSwitchNotice`: the lazy SwitchNotice (`advisor` chunk)
-  AskClaudePage.tsx the Advisor page: primary question preview, example questions and the folded rules (what Claude can do, English guide)
+  AskClaudePage.tsx the Advisor page: example questions with the question to copy beside them (`SideSplit`), and the folded rules (what Claude can do, English guide)
   examples.ts     examplePrices, exampleMonth: round example amounts in the family's currency at today's rate and the month to close; never the family's own figures
   ClaudeSettingsPage.tsx Settings → Connect Claude: ClaudeConnection in a settings section
   ClaudeConnection.tsx inline two-step setup using the shared wizard controls, own-profile access status, five-minute active waiting, retry and confirmed disconnect; an existing grant skips setup (the family's shared one keeps the steps folded, for another app)

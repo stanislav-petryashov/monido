@@ -28,19 +28,8 @@ ol.advisor-list { list-style: decimal; }
 
 .advisor-guide__text, .advisor-list, .consent__text { max-width: 72ch; line-height: 1.55; text-wrap: pretty; }
 
-/* Ask Claude: connection flow and grouped help. */
-.ask-page .settings-section{grid-template-columns:240px minmax(0,1fr);gap:var(--sp-4)}
-.ask-page .settings-section__panel>p,.ask-page .settings-section__panel>.reminder-state,.ask-page .settings-section__panel>.advisor-state{line-height:1.6;color:var(--text-2)}
-.ask-page .settings-section__panel>.btn{align-self:flex-start;min-height:44px}
-.ask-page .field__hint{line-height:1.6}
-.ask-page > .card{margin-block:var(--sp-2)}
-.ask-examples{margin:0;padding:0;list-style:none;font-size:var(--fs-md);line-height:1.5}
-.ask-examples li{padding-block:var(--sp-15);overflow-wrap:anywhere}
-.ask-examples li:last-child{padding-bottom:0}
-.ask-examples li+li{border-top:1px solid var(--rule)}
+/* Advisor: the grouped help */
 .ask-guide-section+.ask-guide-section{border-top:1px solid var(--rule);padding-top:var(--sp-2);margin-top:var(--sp-3)}
 .ask-guide-section .advisor-subhead{margin:0 0 var(--sp-15)}
 .ask-guide-section .advisor-list{margin:0;max-width:none;line-height:1.6}
 .ask-guide-section .advisor-list li+li{margin-top:var(--sp-1)}
-@media(max-width:1100px){.ask-page .settings-section{grid-template-columns:1fr;gap:var(--sp-2)}}
-@media(max-width:640px){.ask-page .settings-section{padding:var(--sp-2)}}

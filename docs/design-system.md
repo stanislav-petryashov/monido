@@ -353,7 +353,7 @@ One card (`SideSplit`): the metrics in two groups, "Needs work" and "In good sha
 
 ### Ask Claude
 
-The Ask Claude screen uses settings sections with a 240px label column on desktop and stacked content below 1100px. Connection steps use quiet numerals and short headings; the address belongs to its step. Connected members and disconnect share a ruled row. The question preview is the single primary action. Help sections use internal rules without nested cards.
+Advisor is one card (`SideSplit`): what one can ask at the left, the question to copy at the right, and the rules folded under it. Connection steps (Settings, Connect Claude) use quiet numerals and short headings; the address belongs to its step. Connected members and disconnect share a ruled row. The question preview is the single primary action. Help sections use internal rules without nested cards.
 
 ## Shared presentation ownership
 

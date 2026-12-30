@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Close month" checks the month for you: "Does June add up?" compares income less spending with what the accounts gained and says by how much they differ.
 - "Available money" shows the sum of the accounts already counted at once, instead of waiting for every answer, with the question still open beside the list. Accounts you have answered about are ticked.
 - "Financial health" is one list with the zone of every indicator in sight, and beside it how many are in good shape and the one to start with. Indicators that need work no longer open by themselves.
+- "Advisor" is one card: what you can ask, and beside it the ready-made question to copy.
 - The main button of a page stands last in the title row, after the currency switch.
 
 ### Fixed

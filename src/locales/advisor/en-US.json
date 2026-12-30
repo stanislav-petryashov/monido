@@ -111,8 +111,9 @@
       },
       "manual": {
         "heading": "Ask Claude about the family’s money",
-        "text": "Claude is an AI assistant. Look over the ready-made question, copy it and paste it into your chat with Claude. Monido itself sends nothing. The question holds the real amounts, even when they are hidden on screen.",
-        "preview": "Preview question"
+        "text": "Copy the ready-made question and paste it into your chat with Claude. Monido itself sends nothing.",
+        "preview": "Preview question",
+        "note": "The question holds the real amounts, even when they are hidden on screen."
       },
       "switchNotice": "Switching the sign-in disconnects Claude for everyone: each person connects it again."
     }
