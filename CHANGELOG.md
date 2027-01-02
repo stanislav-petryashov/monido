@@ -15,7 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Errors: trying again takes the old message away; lines over an account's total say so once in the panel and once beside "Close". A growth just below prices reads ">−0.1%", not "0%".
+- On a phone "Goals" takes the place of "Assets" in the bottom bar ("Assets" is under "More"), and the menu of an area's pages is a button; on "Income and expenses" it shares a row with the page's other menus, so the figures start higher.
+- "Close month": once a month is closed, its card also leads to splitting what has no category.
+- "Overview": "Unexplained" names the accounts to check first. Growth that is written as 0% is "level with prices" and "Needs work", not "Critical".
+- Errors: trying again takes the old message away; lines over an account's total say so once in the panel and once beside "Close".
 - Fewer captions on every page: what a bar, a mark or an icon shows is no longer repeated in words, and a word that stood in every row is a column heading or gone. Screen readers still get the full phrases.
 - "Close month": "None" beside "Income and expenses" says in one press that there were none; entering a field selects its whole number; on a phone the bar at the bottom is one row with the progress along its edge, and "1 of 4" opens the accounts left. "Reopen" is now "Fix".
 - "Assets", "History": two lines, all you have and the debts, with net worth as the fill between them, named at their ends. "In today's money" turns the chart and the growth together. The change in percent is gone from the chart: the growth a year stands under it.

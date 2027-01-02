@@ -98,27 +98,6 @@
     },
     "familyPassword": "Contraseña familiar"
   },
-  "bot": {
-    "link": {
-      "done": "{{name}}, esta cuenta de Telegram ya está vinculada a Monido. Si habías iniciado sesión en la web, vuelve a iniciarla y reconecta Claude si lo usabas.",
-      "invalid": "Este enlace de invitación no funciona: ya se usó, ha caducado o se ha sustituido por uno nuevo. Pide un enlace nuevo al administrador de la familia.",
-      "linkedElsewhere": "Esta cuenta de Telegram ya está vinculada a {{member}}, así que no se ha usado la invitación. Para vincularla aquí, un miembro de la familia que gestione usuarios debe eliminar antes al usuario {{member}}; o abre la invitación desde otra cuenta de Telegram."
-    },
-    "login": {
-      "ask": "¿Iniciar sesión en Monido? Si no has pulsado tú «Iniciar sesión» hace un momento, no lo confirmes.",
-      "confirm": "Confirmar",
-      "done": "Sesión iniciada.",
-      "expired": "Esta solicitud de inicio de sesión ha caducado o ya se usó. Vuelve a pulsar «Iniciar sesión» en la web.",
-      "notInvited": "Esta cuenta de Telegram no está invitada a Monido. Pide un enlace de invitación al administrador de la familia."
-    },
-    "rights": {
-      "can": "Puedes: {{list}}.",
-      "cannot": "No puedes: {{list}}.",
-      "view": "ver",
-      "edit": "introducir datos",
-      "manage": "gestionar usuarios y ajustes"
-    }
-  },
   "rights": {
     "view": "ver",
     "edit": "introducir datos",
@@ -802,7 +781,8 @@
         "incomplete": "Para calcular el gasto del mes se necesitan los gastos de todas las cuentas y los tipos de cambio del mes.",
         "split": "Sin repartir, <split>Repartir por categorías</split>",
         "month": "en el mes",
-        "monthVs": "en el mes, {{amount}} {{inMonth}}"
+        "monthVs": "en el mes, {{amount}} {{inMonth}}",
+        "check": "comprueba: {{names}}"
       },
       "closeCta": "Cerrar {{month}}",
       "setupPending": "La configuración de la familia aún no se ha terminado. La hará un miembro que gestione usuarios y ajustes y pueda introducir datos.",
@@ -1081,6 +1061,7 @@
         "overspent": "Gastas más de lo que ganas.",
         "aheadOfPrices": "En un año, el patrimonio neto creció un {{value}} más que los precios.",
         "behindPrices": "En un año, el patrimonio neto quedó un {{value}} por detrás de los precios.",
+        "levelPrices": "En un año, el patrimonio neto creció a la par de los precios.",
         "lasts": "Sin ingresos, el dinero dura {{value}}."
       },
       "todo": {
@@ -1100,6 +1081,7 @@
         "aYear": "{{value}} al año",
         "overPrices": "{{value}} sobre los precios",
         "underPrices": "{{value}} frente a los precios",
+        "levelPrices": "a la par de los precios",
         "none": "ninguna"
       }
     },

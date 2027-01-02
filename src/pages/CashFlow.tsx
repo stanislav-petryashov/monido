@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -17,6 +17,7 @@ import { PillsOrMenu } from '../components/ui/PillsOrMenu'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { assetRecordPaths } from '../lib/assetRecords'
 import { useDashboard } from '../lib/dashboardState'
+import { AreaMenuSlot } from '../lib/filterRow'
 import { PHONE, useMedia } from '../lib/media'
 import { useHashFocus } from '../lib/pageFocus'
 import { ownerName } from '../lib/ownerName'
@@ -58,6 +59,7 @@ export function CashFlow() {
   const money = useMoney()
   const canEdit = useCan('edit')
   const compact = useMedia(PHONE)
+  const areaMenu = useContext(AreaMenuSlot)
   const [state, setState] = usePageState()
   const snapshotQuery = useSnapshot()
   const snapshot = snapshotQuery.data
@@ -138,6 +140,7 @@ export function CashFlow() {
   return (
     <div className="cf-page">
       <div className="filter-row">
+        {compact && <div ref={areaMenu} className="filter-row__area" />}
         {people.length > 0 && <PillsOrMenu overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} text={m => (m === null ? t('pages.overview.balances.family') : ownerName(m))} items={[null, ...people]} active={person}
           onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}

@@ -17,7 +17,8 @@ const ZONES: Record<HealthKey, { thresholds: [number, number, number]; inverse?:
   savings_rate:           { thresholds: [5, 15, 25] },
   fi_rate:                { thresholds: [3, 10, 25] },
   debt_to_asset:          { thresholds: [20, 40, 60], inverse: true },
-  real_growth_yoy:        { thresholds: [0, 3, 7] },
+  // 0 with a margin: growth written as 0% is level with prices, no loss yet
+  real_growth_yoy:        { thresholds: [-0.05, 3, 7] },
   avg_debt_rate:          { thresholds: [10, 15, 20], inverse: true },
   consumer_debt_months:   { thresholds: [6, 12, 24], inverse: true },
   debt_payment_ratio:     { thresholds: [10, 30, 50], inverse: true },
@@ -40,6 +41,9 @@ export function isInverse(key: HealthKey): boolean {
 
 /** The zone the report gives a value: no passive income yet is a stage, not a failure, so it has none until the first of it. */
 const gradeOf = (key: HealthKey, value: number): Zone | null => (isIndependenceMetric(key) && value <= 0 ? null : zoneOf(key, value))
+
+/** Growth that rounds to 0.0%: net worth stood level with prices */
+export const levelWithPrices = (growth: number): boolean => Math.abs(growth) < 0.05
 
 export function zoneOf(key: HealthKey, value: number): Zone {
   const { thresholds: [a, b, c], inverse } = ZONES[key]

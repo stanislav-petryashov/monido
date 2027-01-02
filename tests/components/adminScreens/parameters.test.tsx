@@ -34,8 +34,8 @@ describe('Parameters screen', () => {
 
   it('keeps only the general forms on this tab: copies and maintenance are on Data', async () => {
     stubApi({ currencies: [{ rowid: 1, code: 'EUR' }] })
-    // the area links under the title are drawn on a phone only; wider, the menu's second floor lists them
-    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener() {}, removeEventListener() {} })))
+    // the area links under the title are drawn below the drawer's width only; wider, the menu's second floor lists them
+    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: query.includes('1023'), addEventListener() {}, removeEventListener() {} })))
     window.history.replaceState(null, '', '/settings/general')
     renderPage(<ParametersArea />)
     await screen.findByRole('combobox', { name: 'Language' })

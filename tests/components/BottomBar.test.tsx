@@ -13,26 +13,26 @@ const links = () => within(screen.getByRole('navigation', { name: 'Main sections
 
 describe('bottomBarRoutes', () => {
   it('keeps the four most used places, in the demo too', () => {
-    for (const demo of [false, true]) expect(bottomBarRoutes(routesFor({ demo })).map(r => r.path)).toEqual(['/', '/close', '/assets', '/cashflow'])
+    for (const demo of [false, true]) expect(bottomBarRoutes(routesFor({ demo })).map(r => r.path)).toEqual(['/', '/close', '/goals', '/cashflow'])
   })
 })
 
 describe('BottomBar', () => {
   it('shows the places and More', () => {
     render('/')
-    expect(links().map(a => a.getAttribute('href'))).toEqual(['/', '/close', '/assets', '/cashflow'])
+    expect(links().map(a => a.getAttribute('href'))).toEqual(['/', '/close', '/goals', '/cashflow'])
     expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('aria-controls', 'app-sidebar')
   })
 
   it('uses the short name of a place where the full one does not fit', () => {
     render('/')
-    expect(links().map(a => a.textContent)).toEqual(['Overview', 'Month', 'Assets', 'Income'])
+    expect(links().map(a => a.textContent)).toEqual(['Overview', 'Month', 'Goals', 'Income'])
     expect(t(matchRoute('/health', routesFor({ demo: false }))!.bottomBarTitle!)).toBe('Health')
   })
 
   it('marks the current place, a tab of a place included', () => {
-    render('/accounts')
-    expect(links().filter(a => a.hasAttribute('aria-current')).map(a => a.getAttribute('href'))).toEqual(['/assets'])
+    render('/cashflow/categories')
+    expect(links().filter(a => a.hasAttribute('aria-current')).map(a => a.getAttribute('href'))).toEqual(['/cashflow'])
   })
 
   it('marks More on a page that has no place of its own', () => {

@@ -150,8 +150,8 @@ The avalanche method: repay the loan with the highest rate first
 
 | `real_growth_yoy`, % | Zone | Interpretation |
 |----------|--------|--------------|
-| ≤ 0 | 🔴 Critical | Net worth is not growing in real terms, or is melting. A change of strategy is needed |
-| 0 < x ≤ 3 | 🟠 Needs work | Barely beats inflation |
+| ≤ -0.05 | 🔴 Critical | Net worth is melting in real terms. A change of strategy is needed |
+| -0.05 < x ≤ 3 | 🟠 Needs work | Level with prices (what is written as 0%), or barely beats inflation |
 | 3 < x ≤ 7 | 🟢 Good | The standard of long-term portfolios |
 | > 7 | 🟢 Excellent | Beats most indices |
 

@@ -19,7 +19,7 @@ export const goalsClient: ClientModule = {
   },
   routes: [
     {
-      section: 'dashboard', path: '/goals', group: 'planning', bottomBar: 60, title: 'modules.goals.title', icon: IconTarget, order: 40,
+      section: 'dashboard', path: '/goals', group: 'planning', bottomBar: 30, title: 'modules.goals.title', icon: IconTarget, order: 40,
       subtitle: GoalsSubtitle, primary: GoalsPrimary,
       page: lazyWithChunks(() => import('../../pages/Goals').then(m => ({ default: m.Goals })), 'planning', 'records'),
     },

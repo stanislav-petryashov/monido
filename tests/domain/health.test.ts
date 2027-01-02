@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, moneyToGreen, zoneOf, isInverse, zoneThresholds } from '../../src/domain/health'
+import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, moneyToGreen, zoneOf, isInverse, levelWithPrices, zoneThresholds } from '../../src/domain/health'
 import type { CapitalSnapshot, HealthKey, MonthTotals, Zone } from '../../src/domain/types'
 
 /** The fund counted in the month's own expenses unless the test names another */
@@ -165,7 +165,7 @@ describe('zoneOf at every border', () => {
     ['emergency_months', [1, 3, 6], 'more is better'],
     ['savings_rate', [5, 15, 25], 'more is better'],
     ['fi_rate', [3, 10, 25], 'more is better'],
-    ['real_growth_yoy', [0, 3, 7], 'more is better'],
+    ['real_growth_yoy', [-0.05, 3, 7], 'more is better'],
     ['debt_to_asset', [20, 40, 60], 'less is better'],
     ['avg_debt_rate', [10, 15, 20], 'less is better'],
     ['consumer_debt_months', [6, 12, 24], 'less is better'],
@@ -189,6 +189,12 @@ describe('zoneOf at every border', () => {
     expect(zoneOf(key, border - EPS)).toBe(below)
     expect(zoneOf(key, border)).toBe(on)
     expect(zoneOf(key, border + EPS)).toBe(above)
+  })
+
+  it('growth that is written as 0% is level with prices: needs work, not critical', () => {
+    for (const v of [-0.049, 0, 0.049]) { expect(levelWithPrices(v)).toBe(true); expect(zoneOf('real_growth_yoy', v)).toBe('amber') }
+    expect(zoneOf('real_growth_yoy', -0.05)).toBe('red')
+    expect(levelWithPrices(-0.05)).toBe(false)
   })
 
   it.each([...HEALTH_KEYS])('%s: zoneThresholds are the values zoneOf changes zone at, isInverse its direction', key => {

@@ -495,6 +495,12 @@ describe('the month just closed', () => {
     expect(within(card).getByRole('link', { name: 'View results' })).toBeInTheDocument()
   })
 
+  it('leads on to splitting what has no category, quietly beside the results', async () => {
+    const split = { ...closedSnapshot, spending: { ...closedSnapshot.spending, months: [] }, income: { ...closedSnapshot.income, months: [] } }
+    const card = await closeJune({ snapshot: () => jsonResponse(split) })
+    expect(await within(card).findByRole('link', { name: /^Split .+ of June$/ })).toHaveClass('btn--ghost')
+  })
+
   it('a month that adds up offers the undo', async () => {
     const card = await closeJune()
     expect(within(card).getByRole('button', { name: 'Fix June' })).toBeInTheDocument()

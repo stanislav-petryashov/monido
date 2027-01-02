@@ -37,6 +37,11 @@ it('a question takes the worst zone of its metrics', () => {
   expect(question('Is the money growing?')).toHaveTextContent('You spend more than you earn. Over the year net worth fell 2% behind prices.−5% of incomeCritical')
 })
 
+it('growth of about nothing is level with prices', () => {
+  renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 50, metrics: { real_growth_yoy: { value: -0.03, zone: 'amber' } } } }))
+  expect(question('Is the money growing?')).toHaveTextContent('Over the year net worth kept level with prices.level with pricesNeeds work')
+})
+
 it('says there are no debts instead of zeros', () => {
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_payment_ratio: { value: 0, zone: 'excellent' }, debt_to_asset: { value: 0, zone: 'excellent' } } } }))
   expect(question('Do debts weigh on you?')).toHaveTextContent('No debts.noneExcellent')

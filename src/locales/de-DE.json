@@ -98,27 +98,6 @@
     },
     "familyPassword": "Familienpasswort"
   },
-  "bot": {
-    "link": {
-      "done": "{{name}}, dieses Telegram-Konto ist jetzt mit Monido verknüpft. Wenn Sie vorher auf der Website angemeldet waren, melden Sie sich erneut an, und verbinden Sie Claude erneut, falls Sie es genutzt haben.",
-      "invalid": "Dieser Einladungslink funktioniert nicht: Er wurde bereits verwendet, ist abgelaufen oder wurde durch einen neuen ersetzt. Bitten Sie die Person, die die Familie verwaltet, um einen neuen Link.",
-      "linkedElsewhere": "Dieses Telegram-Konto ist bereits mit {{member}} verknüpft, daher wurde die Einladung nicht verwendet. Um es stattdessen hier zu verknüpfen, muss ein Familienmitglied, das Benutzer verwaltet, zuerst den Benutzer {{member}} löschen; oder öffnen Sie die Einladung von einem anderen Telegram-Konto aus."
-    },
-    "login": {
-      "ask": "Bei Monido anmelden? Wenn Sie nicht gerade selbst auf „Anmelden“ getippt haben, bestätigen Sie nicht.",
-      "confirm": "Bestätigen",
-      "done": "Angemeldet.",
-      "expired": "Diese Anmeldeanfrage ist abgelaufen oder wurde bereits verwendet. Tippen Sie auf der Website erneut auf „Anmelden“.",
-      "notInvited": "Dieses Telegram-Konto ist nicht zu Monido eingeladen. Bitten Sie die Person, die die Familie verwaltet, um einen Einladungslink."
-    },
-    "rights": {
-      "can": "Sie können: {{list}}.",
-      "cannot": "Sie können nicht: {{list}}.",
-      "view": "ansehen",
-      "edit": "Daten eingeben",
-      "manage": "Benutzer und Einstellungen verwalten"
-    }
-  },
   "rights": {
     "view": "ansehen",
     "edit": "Daten eingeben",
@@ -790,7 +769,8 @@
         "incomplete": "Für die Monatssumme werden die Ausgaben aller Konten und die Wechselkurse des Monats benötigt.",
         "split": "Nicht aufgeteilt, <split>Nach Kategorie aufteilen</split>",
         "month": "in diesem Monat",
-        "monthVs": "in diesem Monat, {{inMonth}} {{amount}}"
+        "monthVs": "in diesem Monat, {{inMonth}} {{amount}}",
+        "check": "prüfen Sie: {{names}}"
       },
       "closeCta": "{{month}} abschließen",
       "setupPending": "Die Einrichtung der Familie ist noch nicht abgeschlossen. Das erledigt ein Mitglied, das Benutzer und Einstellungen verwaltet und Daten eingeben darf.",
@@ -1065,6 +1045,7 @@
         "overspent": "Sie geben mehr aus, als Sie einnehmen.",
         "aheadOfPrices": "Über das Jahr wuchs das Nettovermögen um {{value}} schneller als die Preise.",
         "behindPrices": "Über das Jahr blieb das Nettovermögen um {{value}} hinter den Preisen zurück.",
+        "levelPrices": "Über das Jahr hielt das Nettovermögen mit den Preisen Schritt.",
         "lasts": "Ohne Einnahmen reicht das Geld für {{value}}."
       },
       "todo": {
@@ -1084,6 +1065,7 @@
         "aYear": "{{value}} im Jahr",
         "overPrices": "{{value}} über den Preisen",
         "underPrices": "{{value}} gegenüber den Preisen",
+        "levelPrices": "auf Höhe der Preise",
         "none": "keine"
       }
     },

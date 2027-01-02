@@ -65,7 +65,7 @@ const SetupPage  = lazy(() => import('./pages/setup/SetupPage').then(m => ({ def
 /** The core routes; module routes come from src/modules/<key>/client.tsx. */
 export const CORE_ROUTES: RouteDef[] = [
   { section: 'dashboard', path: '/', group: 'main', bottomBar: 10, bottomBarTitle: 'routes.overviewShort', title: 'routes.overview', icon: IconLayoutDashboard, order: 10, page: Overview, primary: CloseMonthAction },
-  { section: 'dashboard', path: '/assets', group: 'money', bottomBar: 30, title: 'routes.assets', icon: IconBuildingBank,    order: 20, page: Assets },
+  { section: 'dashboard', path: '/assets', group: 'money', bottomBar: 60, title: 'routes.assets', icon: IconBuildingBank,    order: 20, page: Assets },
   { section: 'dashboard', path: '/available-money', area: '/assets', menu: false, title: 'routes.availableMoney', icon: IconCoins, order: 45, page: AvailableMoney, subtitle: null },
   { section: 'data', path: '/close', group: 'main', bottomBar: 20, bottomBarTitle: 'routes.closeShort', title: 'routes.close',    icon: IconCalendarCheck, order: 10, page: MonthClose, badge: 'openMonths', actionInTitle: true },
   { section: 'data', path: '/accounts', area: '/assets', menu: false, title: 'routes.accounts', icon: IconWallet,        order: 20, page: Accounts, subtitle: null, actionInTitle: true },
