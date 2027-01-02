@@ -11,7 +11,7 @@ const show = (search = '') => {
   window.history.replaceState({}, '', `/cashflow${search}`)
   renderWithSnapshot(<CashFlow />, snapshot)
 }
-const trigger = () => screen.getByRole('button', { name: /^Compare:/ })
+const trigger = () => screen.getByRole('button', { name: /^Compare with/ })
 const summary = () => screen.getByRole('region', { name: 'Where the money came from and where it went' })
 const expenses = () => screen.getByRole('region', { name: 'Expenses by category' })
 const bar = (name: string) => within(summary()).getByRole('progressbar', { name })
@@ -60,7 +60,7 @@ it('a base the period does not have falls back to the usual', () => {
 
 it('all time has nothing to compare with and no choice', () => {
   show('?p=all&vs=prev')
-  expect(screen.queryByRole('button', { name: /^Compare:/ })).toBeNull()
+  expect(screen.queryByRole('button', { name: /^Compare with/ })).toBeNull()
   expect(spoken('Went out')).toMatch(/^\$[\d,]+ a month$/)
   expect(bar('Went out').parentElement!.querySelector('.bar-tick')).toBeNull()
 })
@@ -76,4 +76,11 @@ it('categories compared with fewer months than the rest say how many', () => {
   const short = { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month >= '2026-07') } }
   renderWithSnapshot(<CashFlow />, short)
   expect(expenses()).toHaveTextContent('difference from the usual: 2 mo before September')
+})
+
+it('categories that start inside the base name the months they are compared with', () => {
+  window.history.replaceState({}, '', '/cashflow?p=quarter&vs=prev')
+  renderWithSnapshot(<CashFlow />, { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month >= '2026-06') } })
+  expect(expenses()).toHaveTextContent('compared with June 2026, per month')
+  expect(spoken('Went out')).toMatch(/April–June 2026/)
 })

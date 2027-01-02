@@ -45,6 +45,12 @@ describe('buildMetricPrompt', () => {
     expect(buildMetricPrompt(snapshot, 'net_worth', usd)).toContain(`$${extra}/mo short of goal contributions`)
   })
 
+  it('calls the independence goal by its name', () => {
+    const s = makeSnapshot()
+    s.goals.items = [{ id: 'fire', name: 'Freedom', target: 100, current: 41, target_date: '2040-01-31', emoji: null, currency: 'USD', targetBase: 100, currentBase: 41 }]
+    expect(buildMetricPrompt(s, 'net_worth', usd)).toContain('- Goals: Freedom 40.9%')
+  })
+
   it('adds a short picture of the whole family finances', () => {
     expect(prompt).toContain('## Overall picture (closed month: June 2031)')
     expect(prompt).toContain('- Net worth: $136673 ($-820 over the month); assets $184508, loans $47835')

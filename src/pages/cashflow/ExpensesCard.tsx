@@ -45,7 +45,7 @@ export function ExpensesCard({ expenses, against, usualMonths, flows, months, si
   const known = expenses.unallocated !== null && expenses.rows.every(r => r.value !== null)
   const compare = expenses.rows.some(r => r.usual !== null)
   // the categories may have a shorter history than the figures above, whose usual month the compare menu names
-  const short = expenses.usualMonths < usualMonths
+  const short = expenses.priorMonths.length < usualMonths
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
 
   function onKeyDown(e: KeyboardEvent) {
@@ -63,7 +63,7 @@ export function ExpensesCard({ expenses, against, usualMonths, flows, months, si
         <h2 className="panel-title" id="cf-expenses">{t('cashflowPage.expenses.title')}</h2>
         {compare && against && <span className="note">{t(months.length > 1 ? 'cashflowPage.expenses.comparedPerMonth' : 'cashflowPage.expenses.compared', { period: against })}</span>}
         {compare && !against && <span className="note" title={t('cashflowPage.expenses.usualHint')}>{short
-          ? t(months.length > 1 ? 'cashflowPage.expenses.againstUsualShortPerMonth' : 'cashflowPage.expenses.againstUsualShort', { count: expenses.usualMonths, month: fmtMonthOf(months[0]) })
+          ? t(months.length > 1 ? 'cashflowPage.expenses.againstUsualShortPerMonth' : 'cashflowPage.expenses.againstUsualShort', { count: expenses.priorMonths.length, month: fmtMonthOf(months[0]) })
           : t(months.length > 1 ? 'cashflowPage.expenses.againstUsualPerMonth' : 'cashflowPage.expenses.againstUsual')}</span>}
       </div>
       {expenses.months.length === 0 ? (

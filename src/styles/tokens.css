@@ -291,7 +291,7 @@ h2 { text-wrap: balance; }
 }
 
 /* MetaList: facts side by side, a gap between them in place of a middle dot */
-.meta-list { display: inline-flex; flex-wrap: wrap; column-gap: var(--sp-15); }
+.meta-list { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-15); }
 
 .chip {
   display: inline-flex;
@@ -324,6 +324,12 @@ h2 { text-wrap: balance; }
 @media (max-width: 1300px) { .row-list__date { width: 4rem; } }
 .row-list__value { flex: none; margin: 0; color: var(--text-1); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .row-list__value .note { display: block; margin: 0; }
+/* very large text on a phone: the amount goes under the name instead of squeezing it to a letter a line */
+@container workspace (width < 17rem) {
+  .row-list__row { flex-wrap: wrap; }
+  .row-list__text { flex-basis: 6rem; }
+  .row-list__value { margin-inline-start: auto; }
+}
 
 /* The well: a sunken block inside a card (an editor, a remark, a preview, a choice), one look for all */
 .avail-ed, .re-editor, .gl-preview, .ln-payoff, .option-picker, .data-restore-result, .journal-payload {

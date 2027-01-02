@@ -54,6 +54,8 @@
 
 /* on a phone each payment of the schedule is a record: the day and the payment, then its breakdown */
 @media (max-width: 640px) {
+  /* four columns do not fit: the interest is in the full schedule */
+  .ln-near :is(th, td):nth-child(3) { display: none; }
   .ln-sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ln-sched tbody { display: grid; }
   .ln-sched tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-05) var(--sp-15); position: relative; padding: var(--sp-15) var(--sp-1); border-top: 1px solid var(--rule); }

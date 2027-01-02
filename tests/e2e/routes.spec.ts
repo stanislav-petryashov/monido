@@ -35,9 +35,9 @@ test('Income and expenses for a year shows where the money went, for the family 
 test('the period is compared with the one before it, and the address keeps the choice', async ({ page }) => {
   await page.goto('/cashflow')
   await expectPageShown(page)
-  await page.getByRole('button', { name: /^Compare:/ }).click()
+  await page.getByRole('button', { name: /^Compare with/ }).click()
   await page.getByRole('menuitemradio', { name: /^vs previous/ }).click()
   await expect(page).toHaveURL(/vs=prev/)
   await page.reload()
-  await expect(page.getByRole('button', { name: /^Compare:/ })).toHaveText('Compare with the previous')
+  await expect(page.getByRole('button', { name: /^Compare with/ })).toHaveText('Compare with the previous')
 })

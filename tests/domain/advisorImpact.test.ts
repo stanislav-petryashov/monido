@@ -19,6 +19,7 @@ function ctxOf(over: Partial<AdvisorContext> = {}): AdvisorContext {
     liquid: 12000, goalMoney: 0,
     earners: [{ member: 'Robin', activePerMonth: 3500 }, { member: 'Noa', activePerMonth: 1500 }],
     sharedActivePerMonth: 0,
+    recentOneOffPerMonth: 0,
     incomeCurrencies: ['USD'],
     // 6000 left over 30 months (2031-07 → 2034-01) needs 200 a month: on track with savings of 1500, reached at the deadline
     goals: [{ id: 'trip', name: 'Trip', target: 8000, current: 2000, target_date: '2034-01-31', emoji: null, currency: 'USD' }],
@@ -882,6 +883,12 @@ describe('the year as the baseline, the last three months as the recent trend', 
     expect(drop(4000)).toBeUndefined()
     // no year longer than the recent months: nothing to compare
     expect(contextGaps(ctxOf({ months: 3, recent: { months: 3, incomePerMonth: 5000, expensePerMonth: 4900 } })).map(g => g.code)).not.toContain('recent_drop')
+  })
+
+  it('recent_drop: a bonus in the last three months does not hide the fall', () => {
+    const recent = { months: 3, incomePerMonth: 6000, expensePerMonth: 4100 }
+    expect(contextGaps(ctxOf({ ...year, recent, recentOneOffPerMonth: 1000 })).find(g => g.code === 'recent_drop')?.params).toEqual({ recentPerMonth: 900, yearPerMonth: 1500 })
+    expect(contextGaps(ctxOf({ ...year, recent })).map(g => g.code)).not.toContain('recent_drop')
   })
 
   it('no_earner is judged on the recent months the earners come from: no recent month is not a missing salary', () => {

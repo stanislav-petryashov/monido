@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark where the family usually spends to, and a week of it.
+- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 
 ### Changed
@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Close month": the sum pasted over the same sum keeps every digit; an amount of a trillion or more is refused instead of being saved as 1e+21; when a month does not add up, the new account or the balance with its zeros off is named.
 - "Loans": an early payment without a date is refused at the field, and deleting one asks first; the name field keeps the focus after its error is gone.
 - After a form is saved or a row goes, the keyboard goes to the same row, to what came of the action or to the page's title instead of being lost.
+- On a phone: the next payments of a loan fit the card (the interest is in the full schedule), what the period is compared with stays beside the month at 360 px, the month's bars on "Overview" no longer touch the lines between rows, and in French the change of net worth no longer runs into the ring.
+- Very large text on a phone: an amount goes under its name instead of squeezing the name to a letter a line.
+- "Loans": when a loan's form closes, the keyboard goes to the loan's name.
+- The Advisor notices a fall in savings that a bonus in the last three months used to hide.
+- "Income and expenses": a family whose only income of the year was one-off is told there was no regular income, not that there was none; categories that start inside the compared period name the months they are compared with.
 - Errors name a field as its form does and leave with the page they happened on.
 - What changed net worth: a month with spending above the income is worded so, not as negative savings; what is left of rounding is no longer "Unexplained"; loan payments of a month without categories are a row of their own.
 - "Goals": a goal saved past its target shows 100%; with nothing to put aside the page no longer blames other goals.

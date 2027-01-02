@@ -10,6 +10,9 @@ import { LOAN_TYPE_OPTIONS } from '../loanForm'
 /** Loan type → locale key of its caption */
 const LOAN_TYPE_LABEL: Record<string, string> = Object.fromEntries(LOAN_TYPE_OPTIONS)
 
+/** The loan's name: it takes the keyboard when one of the loan's forms closes */
+export const LOAN_HEAD = 'loan-head'
+
 interface LoanHeadProps {
   loan: LoanRow
   /** Whether the collateral is a property the records hold: only then a link */
@@ -35,7 +38,7 @@ export function LoanHead({ loan, collateral, early, menu, children }: LoanHeadPr
   return (
     <>
       <div className="acc-head">
-        <h2 className="panel-title">{loan.name}</h2>
+        <h2 className="panel-title" id={LOAN_HEAD} tabIndex={-1}>{loan.name}</h2>
         {(early || menu.length > 0) && (
           <div className="acc-head__actions">
             {early && <button type="button" className={early.quiet ? 'btn btn--ghost' : 'btn btn--primary'} onClick={early.onClick}>{t('data.loans.ep.addTitle')}</button>}

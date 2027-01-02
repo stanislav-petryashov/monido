@@ -111,12 +111,14 @@ export function CashFlow() {
 
   const name = periodLabel(view.months)
   const against = view.compare.vs === 'usual' ? null : periodLabel(view.compare.base?.months ?? [])
+  // the categories may start inside the base: they are compared with its months that have them
+  const splitAgainst = against && periodLabel(view.expenses.priorMonths.length ? view.expenses.priorMonths : view.compare.base?.months ?? [])
   const splitTo = canEdit ? (m: string) => `/cashflow/categories?month=${m}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })
   const opened = view.expenses.rows.find(r => r.id === state.category) ?? null
   const titleOf = (r: CategoryRow) => categoryTitle(t, r)
   const detail = (r: CategoryRow) => (
-    <CategoryDetail row={r} against={against} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
+    <CategoryDetail row={r} against={splitAgainst} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
       sources={records ? categorySources(records, r.id, view.end, person) : null} members={snapshot.members} editTo={splitTo?.(view.end) ?? null} fmt={fmt} moneyIn={money} />
   )
 
@@ -149,11 +151,11 @@ export function CashFlow() {
         splitTo={splitTo} periodName={name} fmt={fmt} />
 
       <div className="cf-grid">
-        <ExpensesCard expenses={view.expenses} against={against} usualMonths={view.usual?.months.length ?? 0} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
+        {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
+        {person === null && room && <SpendingRoomCard room={room} period={view.flows && state.kind !== 'all' ? { months: view.months, flows: view.flows } : null} fmt={fmt} />}
+        <ExpensesCard expenses={view.expenses} against={splitAgainst} usualMonths={view.usual?.months.length ?? 0} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
           splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id }, compact)} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
-          {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
-          {person === null && room && <SpendingRoomCard room={room} period={view.flows && state.kind !== 'all' ? { months: view.months, flows: view.flows } : null} fmt={fmt} />}
           {/* one month makes no line: the first of the history, or the only one */}
           {view.chart.length > 1 && <MonthLines months={view.chart} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} />}
           {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}
