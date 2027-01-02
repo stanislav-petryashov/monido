@@ -382,7 +382,6 @@ html { scroll-padding-top: var(--sp-2); }
   /* after the base .title-row rules (equal specificity: source order decides): the action cluster drops under the data line */
   .title-row__end { order: 5; flex-basis: 100%; justify-content: flex-start; }
   .title-row { column-gap: var(--sp-1); }
-  .title-row__tools { gap: 0; }
   .currency-switch .control-caption { display: none; }
 }
 

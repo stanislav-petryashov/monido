@@ -19,3 +19,26 @@ for (const path of ['/', '/close', '/assets', '/cashflow', '/goals', '/loans']) 
     expect(low).toEqual([])
   })
 }
+
+test('the net-worth tooltip stands clear of its point, in a narrow window too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await expectPageShown(page)
+    const plot = page.locator('.capital-chart__plot')
+    await plot.scrollIntoViewIfNeeded()
+    const box = (await plot.boundingBox())!
+    for (const share of [.3, .45, .5, .55, .6, .9]) {
+      const x = box.x + box.width * share
+      await page.mouse.move(x, box.y + box.height / 2)
+      // the chart answers the pointer a frame later
+      await expect(async () => {
+        const tip = (await page.locator('.capital-chart__tooltip').boundingBox())!
+        expect(x < tip.x || x > tip.x + tip.width, `${share} at ${width}: ${x} in ${tip.x}..${tip.x + tip.width}`).toBe(true)
+        expect(tip.x, `${share} at ${width}`).toBeGreaterThanOrEqual(box.x)
+        expect(tip.x + tip.width, `${share} at ${width}`).toBeLessThanOrEqual(box.x + box.width + 1)
+      }).toPass({ timeout: 3000 })
+    }
+  }
+})

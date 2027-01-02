@@ -104,9 +104,9 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
   const details = <>{date}{selected?.point ? values : <p className="note">{t(key('missingMonth'))}</p>}{baseNote}</>
   // the tooltip stands beside the point, on the side with room; 28px and 96px: the plot's right margin and the widest axis labels
   const at = model.selected.length > 1 ? index / (model.selected.length - 1) : 0
-  const beside = at > .5
-    ? { right: `min(calc(100% - ${at} * (100% - 28px) + 16px), 100% - 260px)` }
-    : { left: `min(calc(112px + ${at} * (100% - 124px)), 100% - 260px)` }
+  const edge = at > .5 ? 'right' : 'left'
+  const offset = edge === 'right' ? `100% - ${at} * (100% - 28px) + var(--sp-2)` : `96px + ${at} * (100% - 124px) + var(--sp-2)`
+  const beside = { [edge]: `calc(${offset})`, maxWidth: `calc(100% - (${offset}))` }
   const describe = !selected ? t(key('empty')) : !selected.point ? `${fmtMonth(selected.month)}; ${t(key('missingMonth'))}` : [fmtMonth(selected.month), ...rows.map(s => `${t(key(s.key))}: ${s.amount}${model.unit === 'percent' ? ` (${s.percent})` : ''}`)].join('; ')
   const active = interaction?.revision === revision && interaction.month === selectedMonth
   const hide = () => setInteraction(old => old?.shown ? { ...old, shown: false } : old)

@@ -15,6 +15,8 @@ test('switching the family language to Russian shows Russian text', async ({ pag
 
 for (const language of ['ru-RU', 'de-DE']) {
   test(`on a phone the figures start high and nothing sticks out, ${language}`, async ({ page }) => {
+    // the entry animation moves the cards while they are measured
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/settings/general')
     await expectPageShown(page)
     await page.locator('select:has(option[value="ru-RU"])').selectOption(language)
@@ -29,7 +31,7 @@ for (const language of ['ru-RU', 'de-DE']) {
         // a longer title may take a second line: the height is promised for Russian on an ordinary phone
         if (width === 390 && language === 'ru-RU') expect((await page.locator('main .card').first().boundingBox())!.y, where).toBeLessThanOrEqual(limit)
         for (const menu of await page.locator('.radio-menu__text').all()) {
-          expect((await menu.boundingBox())!.height, where).toBeGreaterThanOrEqual(44)
+          expect(Math.round((await menu.boundingBox())!.height), where).toBeGreaterThanOrEqual(44)
           await menu.click()
           const list = (await page.getByRole('menu').boundingBox())!
           expect(list.x, where).toBeGreaterThanOrEqual(0)

@@ -23,3 +23,15 @@ test('on a phone the sign-in button and its message are in view without scrollin
   // the browser logs the refused request itself
   errors.splice(0, errors.length, ...errors.filter(e => !e.includes('status of 429')))
 })
+
+test("on a phone the demo's clock and the currency menu stand apart", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  const currency = page.locator('.title-row__tools .currency-switch')
+  await expect(currency).toBeVisible()
+  const tools = await page.locator('.title-row__tools > *').evaluateAll(els => els.map(el => el.getBoundingClientRect()).filter(r => r.width).map(r => [r.left, r.right]))
+  const at = tools.findIndex(([left]) => left > tools[0][0])
+  expect(tools[at][0] - tools[at - 1][1]).toBeGreaterThanOrEqual(8)
+})

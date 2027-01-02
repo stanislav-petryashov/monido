@@ -33,7 +33,7 @@ function nextIndex(key: string, current: number, count: number): number | null {
   return null
 }
 
-/** Menu of mutually exclusive options (a radio group in a popover): language, and the page's switches on a phone (`PillsOrMenu`). */
+/** Menu of mutually exclusive options (a radio group in a popover): language, currency, and the page's switches on a phone (`PillsOrMenu`). */
 export function RadioMenu<T extends string | null>({
   value, options, onChange, label, triggerIcon, triggerText, focusOnMount = false,
 }: RadioMenuProps<T>) {

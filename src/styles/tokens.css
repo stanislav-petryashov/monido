@@ -687,10 +687,11 @@ summary:focus-visible {
 }
 .login__note svg { flex: none; color: var(--primary-text); }
 .login__submit { width: 100%; justify-content: center; }
-.login__foot { display: grid; justify-items: start; gap: var(--sp-15); }
+.login__foot { display: grid; gap: var(--sp-15); margin-top: var(--sp-3); }
+.login__foot > .btn { justify-self: end; }
 /* the families take the whole first screen of a phone: the button waits at its foot */
 @media (max-width: 640px) {
-  .login--demo .login__foot { position: sticky; bottom: 0; padding-block: var(--sp-15) calc(var(--sp-15) + env(safe-area-inset-bottom)); background: var(--paper); }
+  .login--demo .login__foot { position: sticky; bottom: 0; margin-top: 0; padding-block: var(--sp-15) calc(var(--sp-15) + env(safe-area-inset-bottom)); background: var(--paper); }
 }
 /* The password with the eye inside the field's right end */
 .password-field { position: relative; display: block; }

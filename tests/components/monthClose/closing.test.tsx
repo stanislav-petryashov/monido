@@ -463,7 +463,8 @@ describe('the month just closed', () => {
     ['an incomplete net worth', () => jsonResponse({ ...closedSnapshot, capitalCoverage: closedSnapshot.capitalCoverage.map(c => ({ ...c, capitalKnown: false, assetsKnown: false })) })],
     ['a failed load', () => jsonResponse({ error: 'x' }, 500)],
   ])('%s is not named', async (_, snapshot) => {
-    const card = await closeJune({ snapshot })
+    // the cache holds the figure of an earlier close: a failed load must not bring it back
+    const card = await closeJune({ snapshot, cached: closedSnapshot })
     await waitFor(() => expect(card.querySelector('.skeleton')).toBeNull(), { timeout: 4000 })
     expect(card).not.toHaveTextContent('136,673')
     expect(within(card).getByRole('link', { name: 'View results' })).toBeInTheDocument()
