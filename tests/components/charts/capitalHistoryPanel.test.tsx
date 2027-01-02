@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { CapitalHistoryPanel } from '../../../src/components/charts/CapitalHistoryPanel'
 import { initialCapitalHistoryState, type CapitalHistoryState, type RealLine } from '../../../src/lib/capitalHistory'
@@ -7,7 +7,7 @@ import type { HistoryPoint } from '../../../src/domain/types'
 import { renderWithSnapshot, stubSnapshotFetch } from '../../helpers/render'
 
 vi.mock('../../../src/components/charts/echarts', () => import('../../helpers/echartsStub'))
-interface Captured { option: { series: { id: string; lineStyle: { color: string }; data: { value: number | null; symbolSize: number }[] }[] } }
+interface Captured { option: { series: { id: string; data: { value: number | null }[] }[] } }
 let captured: Captured
 vi.mock('echarts-for-react/lib/core', () => ({ default: (props: Captured) => { captured = props; return null } }))
 const history: HistoryPoint[] = [
@@ -22,20 +22,13 @@ function Example({ data = history, initialState = initialCapitalHistoryState(), 
 }
 beforeEach(stubSnapshotFetch)
 
-it('keeps top presets and percentage bases without duplicate month controls', () => {
-  // three months before May is February, a month with no balances
-  renderWithSnapshot(<Example data={[...history, { date: '2031-05-31', assets: 160, liabilities: 0, netWorth: 160 }]} />)
-  expect(screen.queryByLabelText('From month')).toBeNull()
-  expect(screen.queryByRole('slider')).toBeNull()
-  expect(screen.getByRole('group', { name: 'Selected month' })).toHaveClass('sr-only')
+it('the period stands over the chart; nothing repeats it, and no legend or units are left to choose', () => {
+  renderWithSnapshot(<Example />)
   fireEvent.click(screen.getByRole('button', { name: '3 months' }))
   expect(screen.getByRole('button', { name: '3 months' })).toHaveAttribute('aria-pressed', 'true')
-  fireEvent.click(screen.getByRole('button', { name: 'Change, %' }))
-  expect(screen.getAllByText(/No value in the base month/).length).toBeGreaterThan(0)
-  fireEvent.click(screen.getByRole('button', { name: 'All' }))
-  expect(screen.getByRole('button', { name: '3 months' })).toHaveAttribute('aria-pressed', 'false')
-  const details = screen.getByRole('group', { name: 'Selected month' })
-  expect(within(details).getByText('+100%')).toBeInTheDocument()
+  expect(screen.getAllByRole('button').map(b => b.textContent)).toEqual(['Privacy', '3 months', '6 months', '12 months', 'All'])
+  expect(screen.getByRole('group', { name: 'Selected month' })).toHaveClass('sr-only')
+  expect(screen.getAllByText(/January 2031/)).toHaveLength(1)
 })
 
 it('selects missing months with the keyboard without duplicate range controls', () => {
@@ -49,26 +42,13 @@ it('selects missing months with the keyboard without duplicate range controls', 
   expect(screen.queryByLabelText('Range end')).toBeNull()
 })
 
-it('retains at least one selected series and offers recovery when its percent is unavailable', () => {
-  renderWithSnapshot(<Example data={[history[2]]} />)
-  const legend = screen.getByRole('group', { name: 'Chart series' })
-  fireEvent.click(within(legend).getByRole('button', { name: 'Net worth' }))
-  fireEvent.click(within(legend).getByRole('button', { name: 'Assets' }))
-  expect(within(legend).getByRole('button', { name: 'Loans' })).toBeDisabled()
-  fireEvent.click(screen.getByRole('button', { name: 'Change, %' }))
-  expect(screen.getByRole('button', { name: 'Show amounts' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: 'Show amounts' }))
-  expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent('$0')
-})
-
-it('masks already selected money immediately while preserving relative percentages', () => {
+it('masks already selected money immediately', () => {
   const { container } = renderWithSnapshot(<Example />)
-  fireEvent.click(screen.getByRole('button', { name: 'Change, %' }))
   expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent('$160')
   fireEvent.click(screen.getByRole('button', { name: 'Privacy' }))
   expect(container.textContent).not.toContain('$160')
   expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent('•••')
-  expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent('+100%')
+  expect(container.querySelector('.capital-chart__ends')).toHaveTextContent('net worth•••')
 })
 
 it.each([{ data: [] }, { data: [history[0]] }])('does not invent a large navigator for $data', ({ data }) => {
@@ -83,14 +63,13 @@ it('explains invalid observations rather than silently printing a dash', () => {
   expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent('Value unavailable')
 })
 
-it('clears keyboard announcements across control changes, even when returning to the old mode', () => {
+it('clears keyboard announcements across control changes, even when returning to the old period', () => {
   const { container } = renderWithSnapshot(<Example />)
   fireEvent.keyDown(screen.getByRole('group', { name: 'Net worth history' }), { key: 'ArrowLeft' })
   expect(container.querySelector('[aria-live]')).toHaveTextContent('March 2031')
-  fireEvent.click(screen.getByRole('button', { name: 'Change, %' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Amounts' }))
+  fireEvent.click(screen.getByRole('button', { name: '3 months' }))
+  fireEvent.click(screen.getByRole('button', { name: '12 months' }))
   expect(container.querySelector('[aria-live]')).toBeEmptyDOMElement()
-  expect(container.querySelector('.capital-chart__tooltip')).toBeNull()
 })
 
 it.each([{ end: 1000.4, expected: '<0.1%' }, { end: 999.6, expected: '>−0.1%' }, { end: 1000, expected: '0%' }])('preserves small changes and CAGR without inventing zero: $end', ({ end, expected }) => {
@@ -100,45 +79,27 @@ it.each([{ end: 1000.4, expected: '<0.1%' }, { end: 999.6, expected: '>−0.1%' 
   ]} />)
   fireEvent.click(screen.getByRole('button', { name: 'All' }))
   expect(container.querySelector('.capital-history__growth')).toHaveTextContent(expected)
-  fireEvent.click(screen.getByRole('button', { name: 'Change, %' }))
-  expect(screen.getByRole('group', { name: 'Selected month' })).toHaveTextContent(expected)
 })
 
-it('draws the past of net worth in --bar, its last segment and end dot in --chart-1, and markers only at the end', () => {
-  document.documentElement.style.setProperty('--chart-1', '#2B5F7A')
-  document.documentElement.style.setProperty('--bar', 'rgb(27 26 36 / .22)')
-  try {
-    renderWithSnapshot(<Example />)
-    const series = captured.option.series
-    const past = series.find(s => s.id === 'capital')!, now = series.find(s => s.id === 'capital-now')!
-    expect(past.lineStyle.color).toBe('rgba(27, 26, 36, 0.22)')
-    expect(now.lineStyle.color).toBe('#2B5F7A')
-    expect(past.data.map(p => p.value)).toContain(80)
-    expect(now.data.filter(p => p.value !== null).map(p => p.value)).toEqual([140, 160])
-    expect(now.data.at(-1)!.symbolSize).toBeGreaterThan(0)
-    expect(now.data.slice(0, -1).every(p => p.symbolSize === 0)).toBe(true)
-    expect(past.data.every(p => p.symbolSize === 0)).toBe(true)
-  } finally {
-    document.documentElement.style.removeProperty('--chart-1')
-    document.documentElement.style.removeProperty('--bar')
-  }
-})
-
-it('offers net worth in today\'s money as a fourth series, off at first, dashed and muted, with its one rate said', () => {
-  renderWithSnapshot(<Example real={{ ratePct: 4 }} />)
-  const button = screen.getByRole('button', { name: 'In today’s money' })
-  expect(button).toHaveAttribute('aria-pressed', 'false')
-  expect(screen.queryByText(/one inflation rate of 4% a year/)).toBeNull()
+it('in today\'s money the chart and the growth change together; the rate is said only then', () => {
+  const year = [{ date: '2031-01-31', assets: 1000, liabilities: 0, netWorth: 1000 }, { date: '2032-01-31', assets: 1200, liabilities: 0, netWorth: 1200 }]
+  const { container } = renderWithSnapshot(<Example data={year} real={{ ratePct: 10 }} />)
+  const growth = container.querySelector('.capital-history__growth')!
+  const button = screen.getByRole('switch', { name: 'In today’s money' })
+  expect(button).toHaveAttribute('aria-checked', 'false')
+  expect(growth).toHaveTextContent('$200')
+  expect(screen.queryByText(/one inflation rate/)).toBeNull()
   fireEvent.click(button)
-  expect(button).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByText(/one inflation rate of 4% a year/)).toBeInTheDocument()
-  const line = captured.option.series.find(s => s.id === 'capitalReal') as unknown as { lineStyle: { type: string } }
-  expect(line.lineStyle.type).toBe('dashed')
+  expect(button).toHaveAttribute('aria-checked', 'true')
+  expect(growth).toHaveTextContent('$100')
+  expect(growth).toHaveTextContent('+9.1%')
+  expect(screen.getByText(/one inflation rate of 10% a year/)).toBeInTheDocument()
+  expect(captured.option.series.find(s => s.id === 'assets')!.data[0].value).toBeCloseTo(1100)
 })
 
-it('says why there is no line in today\'s money: no inflation, or the dashboard in another currency', () => {
+it('says why there is no today\'s money: no inflation, or the dashboard in another currency', () => {
   const { unmount } = renderWithSnapshot(<Example real={{ unavailable: 'no-inflation' }} />)
-  expect(screen.getByRole('button', { name: 'In today’s money' })).toBeDisabled()
+  expect(screen.getByRole('switch', { name: 'In today’s money' })).toHaveAttribute('aria-disabled', 'true')
   expect(screen.getByText(/Set the yearly inflation in Settings → General/)).toBeInTheDocument()
   unmount()
   renderWithSnapshot(<Example real={{ unavailable: 'other-currency', currency: 'RUB' }} />)

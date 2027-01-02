@@ -306,7 +306,7 @@ describe('what was put aside and the savings', () => {
 describe('Stability card', () => {
   it('answers three questions, each with its zone, and leads to every metric', () => {
     renderPage(<Overview />, demo())
-    expect(['Is there a reserve?', 'Do debts weigh on you?', 'Is the money growing?'].map(name => screen.getByRole('heading', { name }).closest('section')!.querySelectorAll('.chip').length)).toEqual([1, 1, 1])
+    for (const name of ['Is there a reserve?', 'Do debts weigh on you?', 'Is the money growing?']) expect(screen.getByRole('heading', { name }).closest('section')!.querySelector('.row-list__value')).toHaveTextContent(/\d.*(Excellent|Good|Needs work|Critical)$/)
     expect(screen.getByRole('link', { name: 'All metrics' })).toHaveAttribute('href', expect.stringContaining('/health'))
   })
 

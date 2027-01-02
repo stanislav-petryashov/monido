@@ -54,7 +54,7 @@ describe('Goals v2', () => {
     const { container } = renderPage(<Goals />, goalsSnapshot({ goals: [late, ...DEMO_GOALS] }))
     const facts = [...container.querySelectorAll('.gl-facts li')].map(k => k.textContent)
     expect(facts[0]).toBe('Deadlinedeadline passedJune 2026')
-    expect(facts[1]).toBe('Forecast7 mo after the deadlineJanuary 2027')
+    expect(facts[1]).toBe('ForecastJanuary 2027')
     expect(pageText(container)).not.toContain('$0 a month')
   })
 

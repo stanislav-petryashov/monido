@@ -13,7 +13,7 @@ import { monthOf, monthsBetween, shiftMonth } from '../../domain/dates'
 import { round2 } from '../../domain/fx'
 import { selectedDeltas } from '../../domain/overviewBlocks'
 import type { FinanceSnapshot } from '../../domain/types'
-import { buildCapitalHistory, capitalPresetRange, type CapitalHistoryPreset } from '../../lib/capitalHistory'
+import { buildCapitalHistory, type CapitalHistoryPreset } from '../../lib/capitalHistory'
 import { useAuth } from '../../lib/authState'
 import { useDashboard } from '../../lib/dashboardState'
 import { capitalize, fmtDay, fmtInMonth, fmtMonthName, fmtMonthOf, fmtPct } from '../../lib/formatters'
@@ -55,7 +55,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   const { fmt, fmtCompact } = useDashboard()
   const [selected, setSelected] = useState<string | null>(null)
   const { history, partial } = useMemo(() => overviewHistory(snapshot, owner), [snapshot, owner])
-  const model = useMemo(() => buildCapitalHistory(history, capitalPresetRange(history, preset), 'amount', [...partial]), [history, partial, preset])
+  const model = useMemo(() => buildCapitalHistory(history, preset, [...partial]), [history, partial, preset])
   const c = snapshot.capital
   const composition = overviewComposition(snapshot, owner)
   if (!c || !composition) return <Card><p className="empty">{t('pages.netWorth.empty')}</p></Card>
@@ -109,7 +109,7 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
           {growth && <p className="note">{growth}</p>}
         </div>
         {first ? <FirstMonth month={monthOf(first.date)} openMonths={snapshot.asOf.openMonths} /> : model.selected.some(m => m.point)
-          ? <Suspense fallback={<div className="capital-chart" aria-busy="true" />}><AreaChart overview model={model} visibleSeries={['capital']} selectedMonth={activeMonth} onSelectMonth={setSelected} height="100%" /></Suspense>
+          ? <Suspense fallback={<div className="capital-chart" aria-busy="true" />}><AreaChart overview model={model} selectedMonth={activeMonth} onSelectMonth={setSelected} height="100%" /></Suspense>
           : <p className="note">{t('pages.netWorth.historyPanel.missingMonth')}</p>}
       </div>
       <div className="overview-capital__facts">

@@ -26,7 +26,7 @@ describe('charts follow the app theme', () => {
   it('a chart opened in the dark theme gets the dark ECharts theme', () => {
     render(
       <ThemeContext.Provider value="dark">
-        <AreaChart model={buildCapitalHistory(rows, null, 'amount')} visibleSeries={['capital']} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
+        <AreaChart model={buildCapitalHistory(rows, 'all')} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
       </ThemeContext.Provider>
     )
     expect(screen.getByTestId('chart')).toHaveAttribute('data-theme', 'vuexy-dark')
@@ -35,13 +35,13 @@ describe('charts follow the app theme', () => {
   it('switching the theme re-renders the chart with the new palette', () => {
     const { rerender } = render(
       <ThemeContext.Provider value="light">
-        <AreaChart model={buildCapitalHistory(rows, null, 'amount')} visibleSeries={['capital']} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
+        <AreaChart model={buildCapitalHistory(rows, 'all')} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
       </ThemeContext.Provider>
     )
     expect(screen.getByTestId('chart')).toHaveAttribute('data-theme', 'vuexy-light')
     rerender(
       <ThemeContext.Provider value="dark">
-        <AreaChart model={buildCapitalHistory(rows, null, 'amount')} visibleSeries={['capital']} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
+        <AreaChart model={buildCapitalHistory(rows, 'all')} selectedMonth="2031-09" onSelectMonth={() => {}} height={180} />
       </ThemeContext.Provider>
     )
     expect(screen.getByTestId('chart')).toHaveAttribute('data-theme', 'vuexy-dark')
