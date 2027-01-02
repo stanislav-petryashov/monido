@@ -568,6 +568,27 @@ describe('Close month: Break down', () => {
     expect(screen.queryByText(/Saved at/)).toBeNull()
   })
 
+  it('back online both the totals and the lines that waited for them are saved', async () => {
+    let offline = true
+    const calls = stub(ready, withLines([]), () => (offline ? jsonResponse({ error: 'offline' }, 500) : undefined))
+    renderScreen()
+    const field = await screen.findByLabelText('Balance: Quillmark Bank')
+    fireEvent.change(field, { target: { value: '700' } })
+    fireEvent.click(await breakDown('Quillmark Bank'))
+    fireEvent.click(within(panel('Quillmark Bank')).getByRole('button', { name: 'Add expense line' }))
+    const amount = within(panel('Quillmark Bank')).getByLabelText('Amount: Expense line 1')
+    fireEvent.change(amount, { target: { value: '100' } })
+    fireEvent.blur(amount, { relatedTarget: document.body })
+    await screen.findByText('Not saved: offline')
+    // past the pause after which the lines try by themselves
+    await act(() => new Promise(resolve => { setTimeout(resolve, 1200) }))
+    // the lines wait for the totals: they were not sent and have no error of their own
+    expect(calls.some(c => c.url.includes('/account'))).toBe(false)
+    offline = false
+    act(() => { window.dispatchEvent(new Event('online')) })
+    await waitFor(() => expect(calls.at(-1)).toMatchObject({ url: '/api/spending/months/2031-06/account', body: { items: [{ amount: 100 }] } }))
+  })
+
   it('lines changed elsewhere meanwhile: the save is refused, the panel drops its edit and shows the stored lines', async () => {
     const calls = stub(ready, withLines([{ categoryId: 2, amount: 300 }]), call => (call.url.includes('/account') ? jsonResponse({ error: { code: 'row_changed' } }, 409) : undefined))
     renderScreen()

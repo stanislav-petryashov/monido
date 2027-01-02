@@ -289,7 +289,7 @@ export function MonthCloseView() {
   const saveAgain = useEffectEvent(() => {
     if (m.conflict) return
     if (m.saveError && m.dirty) void m.save()
-    if (alloc.failure && alloc.pending) void alloc.flush()
+    if (alloc.pending) void alloc.flush()
   })
   useEffect(() => {
     const again = () => saveAgain()
