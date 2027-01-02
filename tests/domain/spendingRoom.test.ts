@@ -97,6 +97,11 @@ describe('what each person usually spends', () => {
     expect(mixed.people.reduce((n, p) => n + p.living, 0)).toBeCloseTo(mixed.living, 1)
   })
 
+  it('expenses that were all loan payments leave nobody\'s own spending', () => {
+    const r = figures({ ...snapshot, cashflow: { ...snapshot.cashflow, loansInExpenses: 1e9 } })
+    expect([r.living, r.people]).toEqual([0, []])
+  })
+
   it('joint and nobody\'s spending is one line, the last', () => {
     const months = [...new Set(snapshot.cashflow.rows.map(r => r.month))].sort()
     const all = people(r => (r.member === first && !r.loan ? { member: r.month === months.at(-1) ? '' : SHARED_MEMBER } : {}))

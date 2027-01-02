@@ -416,6 +416,7 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     warn(unknownCurrency(inflation.currency, inflation.currency, 'inflation', 'inflation'))
   }
   for (const w of unknownRateWarnings(history, cfRows, rows, rateAt, base)) warn(w)
+  for (const l of ratelessLoans(openLoans)) warn(unknownCurrency(l.currency, l.name, `loan:${l.name}`))
 
   // Goals, FIRE and `rates` use today's rate; it is looked up only when needed, so a USD snapshot
   // whose goals are all in USD does not warn about a fallback rate for today.
