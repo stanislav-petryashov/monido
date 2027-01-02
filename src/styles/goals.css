@@ -30,7 +30,8 @@
 .gl-row__pct { color: var(--text-1); text-align: right; }
 .gl-row__progress { grid-column: 1 / -1; margin: var(--sp-05) 0; }
 .gl-row__st { grid-column: 1 / -1; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.5; }
-.gl-row__st.gl-late { color: var(--warning-text); }
+.gl-status { display: inline-flex; align-items: center; gap: var(--sp-05); }
+.gl-status > svg { flex: none; }
 
 /* the chosen goal: the share saved beside the deadline, the forecast and the contribution */
 .gl-head { padding: var(--card-pad); }

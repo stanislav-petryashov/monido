@@ -179,7 +179,6 @@
       }
     },
     "head": {
-      "overdue": "échéance dépassée",
       "update": "Mettre à jour le montant épargné",
       "menu": "Actions sur l’objectif",
       "edit": "Modifier l’objectif",
@@ -292,7 +291,6 @@
     },
     "queue": {
       "title": "La file des objectifs",
-      "late": "après l’échéance",
       "need": "nécessite {{amount}} par mois"
     }
   }

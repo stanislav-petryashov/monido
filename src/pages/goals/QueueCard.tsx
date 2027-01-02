@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
-import { missesDeadline } from '../../domain/goals'
-import { fmtMonth } from '../../lib/formatters'
+import { GoalStatus } from './GoalStatus'
 import { stagesText } from './text'
 import type { GoalLine } from './view'
 
@@ -20,21 +19,16 @@ export function QueueCard({ lines, fmt }: { lines: GoalLine[]; fmt: (v: number) 
         <h2 className="panel-title" id={titleId}>{t('goalsPage.queue.title')}</h2>
       </div>
       <ol className="row-list">
-        {queued.map(({ id, name, order, alloc, stages }) => {
-          const done = alloc.status === 'done'
+        {queued.map(line => {
+          const { id, name, order, alloc, stages } = line
           return (
             <li key={id} className="row-list__row">
               <span className="gl-queue__n" aria-hidden="true">{order}</span>
               <span className="row-list__text">
                 <strong>{name}</strong>
-                {!done && <span className="note">{stages ? stagesText(t, stages, fmt) : t('goalsPage.queue.need', { amount: fmt(alloc.requiredMonthlyBase) })}</span>}
+                {alloc.status !== 'done' && <span className="note">{stages ? stagesText(t, stages, fmt) : t('goalsPage.queue.need', { amount: fmt(alloc.requiredMonthlyBase) })}</span>}
               </span>
-              {alloc.status !== null && (
-                <span className="row-list__value">
-                  {done ? t('goalsPage.status.done') : alloc.projectedDate === null ? t('goalsPage.pace.never') : fmtMonth(alloc.projectedDate)}
-                  {alloc.projectedDate !== null && <span className={missesDeadline(alloc) ? 'note gl-late' : 'note'}>{t(missesDeadline(alloc) ? 'goalsPage.queue.late' : 'goalsPage.when.onTime')}</span>}
-                </span>
-              )}
+              {alloc.status !== null && <span className="row-list__value"><GoalStatus line={line} /></span>}
             </li>
           )
         })}

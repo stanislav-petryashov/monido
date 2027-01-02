@@ -179,7 +179,6 @@
       }
     },
     "head": {
-      "overdue": "prazo vencido",
       "update": "Atualizar valor poupado",
       "menu": "Ações da meta",
       "edit": "Editar meta",
@@ -292,7 +291,6 @@
     },
     "queue": {
       "title": "A fila de metas",
-      "late": "depois do prazo",
       "need": "precisa de {{amount}} por mês"
     }
   }

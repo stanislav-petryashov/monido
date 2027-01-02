@@ -166,8 +166,8 @@
       "done": "reached",
       "unknown": "on time or not: no data",
       "noRate": "no {{currency}} rate, not in the plan",
-      "makes": "on time: planned for {{month, month}}",
-      "misses": "late: planned for {{month, month}}",
+      "makes": "on time:",
+      "misses": "late:",
       "never": "will not be reached",
       "unreachableWhy": {
         "no_savings": "not reached: nothing was saved in the last closed months",
@@ -176,7 +176,6 @@
       }
     },
     "head": {
-      "overdue": "deadline passed",
       "update": "Update saved",
       "menu": "Goal actions",
       "edit": "Edit goal",
@@ -187,7 +186,7 @@
     "kpi": {
       "figures": "The goal's figures",
       "saved": "saved for this goal",
-      "savedOf": "saved for this goal, {{saved}} of {{target}}",
+      "savedOf": "{{saved}} of {{target}}",
       "atDeadline": "It will hold {{amount}} by the deadline, {{pct}} of the goal.",
       "move": "Move the deadline to {{month, month}}",
       "deadline": "Deadline",
@@ -196,7 +195,8 @@
       "perMonth": "a month",
       "getsNone": "nothing: other goals take the savings",
       "noSavings": "nothing: there is nothing to put aside",
-      "need": "Needed a month"
+      "need": "Needed a month",
+      "tick": "by the deadline {{pct}}"
     },
     "notice": "Income and expenses are not tracked, so how much you save is unknown and when a goal is reached cannot be computed. <settings>Settings → General</settings>",
     "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in Close month to see it.",
@@ -251,7 +251,7 @@
     "askAdvisor": "Ask the Advisor",
     "whatIf": {
       "label": "A month for all goals",
-      "hint": "A trial for all goals at once, nothing is saved.",
+      "hint": "Nothing is saved.",
       "reset": "Back to {{amount}}, what you save",
       "saving": "If we saved a month",
       "savingMeta": "A trial: you save the average of {{months}}."
@@ -291,8 +291,11 @@
     },
     "queue": {
       "title": "The goals’ queue",
-      "late": "late",
       "need": "needs {{amount}} a month"
+    },
+    "due": {
+      "thisMonth": "this month",
+      "passed": "deadline passed"
     }
   }
 }

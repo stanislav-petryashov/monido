@@ -81,7 +81,7 @@ describe('the summary', () => {
     // both bars on one scale, the larger of the four amounts its end
     expect(parseFloat(wentOut.querySelector('i')!.style.width)).toBeCloseTo(10509 / 14093 * 100, 1)
     expect(parseFloat(wentOut.parentElement!.querySelector<HTMLElement>('.bar-tick')!.style.left)).toBeCloseTo(11328 / 14093 * 100, 1)
-    expect(screen.queryByText(/usual/i)).toBeNull()
+    expect(card.queryByText(/usual/i)).toBeNull()
     expect(card.getByRole('link', { name: 'Split expenses, $1,144' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
   })
 

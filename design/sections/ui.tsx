@@ -65,6 +65,7 @@ export const UI_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'FigureMeter', use: 'The one large share of a summary with what it is a share of and a tall ProgressTrack.', kind: 'component', from: ui('FigureMeter.tsx'), owner: 'src/styles/side-split.css', variants: [
     { label: 'share', render: () => <FigureMeter value="42%" label="saved, 42 of 100" pct={42} /> },
+    { label: 'with a labelled mark', render: () => <FigureMeter value="8.5%" label="saved for the goal" pct={8.5} tick={83} tickLabel="by the deadline 83%" valueText="8.5%, by the deadline 83%" /> },
   ] },
   { name: 'DoneMark', use: 'The state at the start of a row: a tick once it is filled in or counted, an empty circle until then; not a checkbox.', kind: 'component', from: ui('DoneMark.tsx'), owner: 'src/styles/side-split.css', variants: [
     { label: 'done', render: () => <DoneMark done label="filled in" /> },

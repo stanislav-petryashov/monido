@@ -94,8 +94,8 @@ describe('a goal at three paces', () => {
 it('the queue: the nearest deadline first, what each gets and from when, green nowhere', () => {
   renderWithSnapshot(<Goals />, goalsSnapshot())
   expect(rows(card('The goals’ queue'))).toEqual([
-    '1Trip to Japan$933 a monthMay 2027on time',
-    '2Emergency fund (6 months)$1,207, $2,141 from June 2027May 2028late',
-    '3Financial independence by 55$2,141 from June 2028May 2046late',
+    '1Trip to Japan$933 a monthon time: May 2027',
+    '2Emergency fund (6 months)$1,207, $2,141 from June 2027late: May 2028',
+    '3Financial independence by 55$2,141 from June 2028late: May 2046',
   ])
 })

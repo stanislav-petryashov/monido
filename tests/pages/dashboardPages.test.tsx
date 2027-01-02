@@ -179,7 +179,7 @@ describe('module-dependent blocks', () => {
 
   it('Goals without tracked income and expenses keep the progress and say the plan has no data', () => {
     renderPage(<Goals />, goalsSnapshot({ track: false }))
-    expect(screen.getByText('saved for this goal, $3,400 of $9,000')).toBeInTheDocument()
+    expect(screen.getByText('$3,400 of $9,000')).toBeInTheDocument()
     expect(screen.queryByText('You save a month')).toBeNull()
     expect(screen.getByRole('link', { name: 'Settings → General' })).toHaveAttribute('href', '/settings/general')
   })

@@ -179,7 +179,6 @@
       }
     },
     "head": {
-      "overdue": "plazo vencido",
       "update": "Actualizar lo ahorrado",
       "menu": "Acciones del objetivo",
       "edit": "Editar objetivo",
@@ -292,7 +291,6 @@
     },
     "queue": {
       "title": "La cola de objetivos",
-      "late": "después del plazo",
       "need": "necesita {{amount}} al mes"
     }
   }

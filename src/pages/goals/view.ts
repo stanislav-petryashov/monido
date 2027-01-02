@@ -20,6 +20,8 @@ export interface GoalLine {
   stages: ShareStage[] | null
   /** What it holds by its deadline month on the plan (independence: with its return); null — unknown */
   atDeadline: number | null
+  /** The deadline of a goal not reached yet has come: it is this month, or has passed; null — ahead, reached, or not in the plan */
+  due: 'thisMonth' | 'passed' | null
 }
 
 /** The share of the target saved, % (at most all of it); without a rate, from the goal's own amounts */
@@ -44,7 +46,9 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
     const item = s.goals.items.find(g => g.id === a.goal.id) ?? { ...a.goal, targetBase: null, currentBase: null }
     const isFire = fire?.goalId === a.goal.id
     const current = item.currentBase ?? 0
+    const deadline = monthOf(a.goal.target_date)
     return {
+      due: a.status === 'done' || deadline > month ? null : deadline === month ? 'thisMonth' : 'passed',
       id: a.goal.id, name: a.goal.name, item, alloc: a, isFire, order: i + 1,
       stages: known ? shareStages(a.shares, month) : null,
       atDeadline: !known ? null
@@ -53,7 +57,7 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
     }
   })
   const outside = s.goals.items.filter(g => !inPlan.some(l => l.id === g.id))
-    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, stages: null, atDeadline: null }))
+    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, stages: null, atDeadline: null, due: null }))
   return [...inPlan, ...outside]
 }
 

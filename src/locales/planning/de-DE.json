@@ -176,7 +176,6 @@
       }
     },
     "head": {
-      "overdue": "Frist abgelaufen",
       "update": "Gespartes aktualisieren",
       "menu": "Aktionen für das Ziel",
       "edit": "Ziel bearbeiten",
@@ -289,7 +288,6 @@
     },
     "queue": {
       "title": "Reihenfolge der Ziele",
-      "late": "nach der Frist",
       "need": "braucht {{amount}} pro Monat"
     }
   }
