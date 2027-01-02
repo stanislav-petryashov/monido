@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
-import { newDraftAccount, problemsIn, typedLoanLines, type AccountInfo, type AllocationExcess, type DraftLoanPayment, type DraftRow, type MonthDraft, type NewAccountProblem } from '../../domain/monthClose'
+import { newDraftAccount, problemsIn, typedLoanLines, type AccountInfo, type AllocationExcess, type DraftLoanPayment, type MonthCheck, type DraftRow, type MonthDraft, type NewAccountProblem } from '../../domain/monthClose'
 import { t } from '../../i18n/client'
 import { errorText, useConfirm, useToast } from '../../lib/notifyState'
 import type { DraftRequest, DraftRevisionRequest, MonthCloseState } from '../../domain/api'
@@ -84,7 +84,7 @@ export function useMonthClose() {
   const queryClient = useQueryClient()
   const query = useQuery(monthCloseQuery)
   useLoadFailedToast(query)
-  const [closedResult, setClosedResult] = useState<{ month: string; rows: DraftRow[]; loans: DraftLoanPayment[]; flows: boolean } | null>(null)
+  const [closedResult, setClosedResult] = useState<{ month: string; check: MonthCheck | null } | null>(null)
   const [base, setBase] = useState<MonthCloseState | null>(null)
   const state = base ?? query.data ?? null
   /** The month's rows as edited here since the server's state was last adopted; null — the server's rows */
@@ -318,7 +318,7 @@ export function useMonthClose() {
     if (!saved || saved.month !== month) return
     try {
       await decide.mutateAsync({ month, action: 'close', expectedRevision: saved.draftRevision! })
-      setClosedResult({ month, rows: saved.rows, loans: saved.loanPayments, flows: saved.flows })
+      setClosedResult({ month, check: saved.check })
       return month
     } catch (e) {
       toast.error(t('data.close.closeFailed'), e)

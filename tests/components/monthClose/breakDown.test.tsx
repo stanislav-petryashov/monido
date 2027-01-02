@@ -4,6 +4,7 @@ import type { SpendingCategory } from '../../../src/domain/types'
 import { resetAuth } from '../../../src/lib/authState'
 import { useAllocations } from '../../../src/modules/cashflow/useAllocations'
 import { deferred, jsonResponse } from '../../helpers/http'
+import { makeSnapshot } from '../../helpers/snapshot'
 import { renderAdmin, stubPrivacyOn, testClient } from '../../helpers/render'
 import { typeText } from '../../helpers/adminScreens'
 import { DataPage } from '../../../src/pages/admin/DataPage'
@@ -48,6 +49,7 @@ function stub(state: MonthCloseState, spending: SpendingRecords, answer?: (call:
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
+    if (url.startsWith('/api/snapshot')) return jsonResponse(makeSnapshot())
     if (method === 'GET') return jsonResponse(url === '/api/spending' ? records : current)
     const call: Call = { url, method, ...(init?.body ? { body: JSON.parse(String(init.body)) } : {}) }
     calls.push(call)
@@ -795,6 +797,7 @@ it('a save over lines filed elsewhere since the panel took its own is refused, n
   const puts: { base: { categoryId: number; amount: number }[]; items: unknown }[] = []
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input); const method = init?.method ?? 'GET'
+    if (url.startsWith('/api/snapshot')) return jsonResponse(makeSnapshot())
     if (method === 'GET') return jsonResponse(url === '/api/spending' ? records : current)
     const body = JSON.parse(String(init!.body))
     if (url.startsWith('/api/spending/months/')) {
