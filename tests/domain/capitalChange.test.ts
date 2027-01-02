@@ -17,7 +17,6 @@ const acc = (date: string, name: string, value: number, o: Partial<AccountValue>
 const home = (name: string, value: number): RealEstateValue => ({ name, member: '', currency: 'RUB', value, valueBase: value })
 const debt = (date: string, name: string, balance: number, currency = 'RUB'): LoanBalance => ({
   name, member: 'Oleg', type: 'mortgage', currency, rate: 10, balance, balanceBase: round2(balance * rub(currency, date)),
-  payment: 0, paymentBase: 0,
 })
 const cap = (date: string, accounts: AccountValue[], realEstate: RealEstateValue[] = [], loans: LoanBalance[] = []): CapitalSnapshot => {
   const sum = (xs: (number | null)[]) => round2(xs.reduce<number>((a, b) => a + (b ?? 0), 0))

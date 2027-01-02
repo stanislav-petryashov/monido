@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { HEALTH_KEYS, HEALTH_WEIGHTS, computeHealth as health, consumerDebtBase, type HealthInputs, moneyToGreen, zoneOf, isInverse, levelWithPrices, zoneThresholds } from '../../src/domain/health'
-import type { CapitalSnapshot, HealthKey, MonthTotals, Zone } from '../../src/domain/types'
+import type { CapitalSnapshot, HealthKey, MonthTotals, OpenLoan, Zone } from '../../src/domain/types'
 
-/** The fund counted in the month's own expenses unless the test names another */
-const computeHealth = (i: Omit<HealthInputs, 'fundExpense' | 'moneyAtHand'> & Partial<Pick<HealthInputs, 'fundExpense' | 'moneyAtHand'>>) => health({ fundExpense: i.month?.expense ?? null, moneyAtHand: i.capital.liquid, ...i })
+/** A running loan with its next payment in the base currency; undefined — nothing to pay */
+const open = (paymentBase?: number | null): OpenLoan => ({ name: 'Loan', member: 'Robin', currency: 'USD', ends: '2033-08-10', next: paymentBase === undefined ? null : { date: '2030-09-10', payment: 800, paymentBase } })
+/** The fund counted in the month's own expenses, one loan of 800 a month, unless the test names another */
+const computeHealth = (i: Omit<HealthInputs, 'fundExpense' | 'moneyAtHand' | 'openLoans'> & Partial<Pick<HealthInputs, 'fundExpense' | 'moneyAtHand' | 'openLoans'>>) => health({ openLoans: [open(800)], fundExpense: i.month?.expense ?? null, moneyAtHand: i.capital.liquid, ...i })
 
 const capital: CapitalSnapshot = {
   date: '2030-08-31', assets: 120000, liabilities: 24000, netWorth: 96000, liquid: 10800,
   byClass: [], accounts: [], realEstate: [], securedLoans: [],
-  loans: [{ name: 'Loan', member: 'Robin', type: 'consumer', currency: 'USD', rate: 16.5, balance: 24000, balanceBase: 24000, payment: 800, paymentBase: 800 }],
+  loans: [{ name: 'Loan', member: 'Robin', type: 'consumer', currency: 'USD', rate: 16.5, balance: 24000, balanceBase: 24000 }],
 }
 const month: MonthTotals = { month: '2030-08', income: 6400, active: 5700, passive: 700, expense: 3600, net: 2800 }
 /** Net worth 91,500 a year ago → 96,000 now, beyond 4.5% inflation; the snapshot computes it in the inflation currency */
@@ -113,8 +115,8 @@ describe('moneyToGreen', () => {
 
 describe('the debt metrics without exchange rates', () => {
   it('are unknown, not «excellent», when a loan does not convert to the base currency', () => {
-    const loans = [...capital.loans, { ...capital.loans[0], name: 'Other', balanceBase: null, paymentBase: null }]
-    const h = computeHealth({ capital: { ...capital, loans }, month, realGrowthYoy, coverage: { capitalKnown: false } })
+    const loans = [...capital.loans, { ...capital.loans[0], name: 'Other', balanceBase: null }]
+    const h = computeHealth({ capital: { ...capital, loans }, openLoans: [open(800), open(null)], month, realGrowthYoy, coverage: { capitalKnown: false } })
     for (const key of ['debt_to_asset', 'avg_debt_rate', 'consumer_debt_months', 'debt_payment_ratio'] as const) expect(h.metrics[key], key).toEqual({ value: null, zone: null })
     expect(h.metrics.emergency_months?.value).toBe(3)
   })
@@ -127,15 +129,14 @@ describe('the debt metrics without exchange rates', () => {
   })
 
   it('each debt metric checks only the loans it reads', () => {
-    const mortgage = { ...capital.loans[0], name: 'Home', type: 'mortgage', balanceBase: null, paymentBase: null }
-    const h = computeHealth({ capital: { ...capital, loans: [...capital.loans, mortgage] }, month, realGrowthYoy, coverage: KNOWN })
+    const mortgage = { ...capital.loans[0], name: 'Home', type: 'mortgage', balanceBase: null }
+    const h = computeHealth({ capital: { ...capital, loans: [...capital.loans, mortgage] }, openLoans: [open(800), open(null)], month, realGrowthYoy, coverage: KNOWN })
     // a rateless mortgage: the consumer debt is still known, the rate and the payment share are not
     expect(h.metrics.consumer_debt_months?.value).toBe(3.75)
     expect(h.metrics.avg_debt_rate).toEqual({ value: null, zone: null })
     expect(h.metrics.debt_payment_ratio).toEqual({ value: null, zone: null })
-    // a rateless loan with nothing to pay this month leaves the payment share known
-    const quiet = { ...mortgage, payment: 0 }
-    const q = computeHealth({ capital: { ...capital, loans: [...capital.loans, quiet] }, month, realGrowthYoy, coverage: KNOWN })
+    // a rateless loan with nothing left to pay leaves the payment share known
+    const q = computeHealth({ capital: { ...capital, loans: [...capital.loans, mortgage] }, openLoans: [open(800), open()], month, realGrowthYoy, coverage: KNOWN })
     expect(q.metrics.debt_payment_ratio?.value).toBe(12.5)
   })
 })
@@ -204,20 +205,18 @@ describe('zoneOf at every border', () => {
 })
 
 describe('debt_payment_ratio', () => {
-  const loanOf = (paymentBase: number | null) => ({ ...capital.loans[0], paymentBase })
-
   it('is the payments’ share of the closed month’s income', () => {
-    const h = computeHealth({ capital: { ...capital, loans: [loanOf(300), loanOf(200)] }, month: { ...month, income: 2000 }, realGrowthYoy, coverage: KNOWN })
+    const h = computeHealth({ capital, openLoans: [open(300), open(200)], month: { ...month, income: 2000 }, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics.debt_payment_ratio).toEqual({ value: 25, zone: 'green' })
   })
 
   it('is unknown when a payment has no base amount, not that payment short', () => {
-    const h = computeHealth({ capital: { ...capital, loans: [loanOf(300), loanOf(null)] }, month: { ...month, income: 2000 }, realGrowthYoy, coverage: KNOWN })
+    const h = computeHealth({ capital, openLoans: [open(300), open(null)], month: { ...month, income: 2000 }, realGrowthYoy, coverage: KNOWN })
     expect(h.metrics.debt_payment_ratio).toEqual({ value: null, zone: null })
   })
 
   it('no loans → 0; no income → null', () => {
-    expect(computeHealth({ capital: { ...capital, loans: [] }, month, realGrowthYoy, coverage: KNOWN }).metrics.debt_payment_ratio).toEqual({ value: 0, zone: 'excellent' })
+    expect(computeHealth({ capital: { ...capital, loans: [] }, openLoans: [], month, realGrowthYoy, coverage: KNOWN }).metrics.debt_payment_ratio).toEqual({ value: 0, zone: 'excellent' })
     expect(computeHealth({ capital, month: null, realGrowthYoy, coverage: KNOWN }).metrics.debt_payment_ratio).toEqual({ value: null, zone: null })
   })
 })
@@ -229,7 +228,7 @@ describe('the composite', () => {
 
   it('weights add up to 1: all-excellent metrics give 100', () => {
     const h = computeHealth({
-      capital: { ...capital, liquid: 100000, liabilities: 0, loans: [] },
+      capital: { ...capital, liquid: 100000, liabilities: 0, loans: [] }, openLoans: [],
       month: { ...month, income: 10000, active: 5000, passive: 5000, expense: 1000, net: 9000 },
       realGrowthYoy: 20,
       coverage: KNOWN,

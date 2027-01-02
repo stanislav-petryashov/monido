@@ -1,10 +1,9 @@
 // The advisor's input: the scenario a family member asks about, and the family's numbers it is weighed against.
 import { NAME_MAX } from './names'
-import { AVERAGE_MONTHS, averagedRows, fundExpense, oneOffIncome, planYear } from './cashflow'
+import { AVERAGE_MONTHS, averagedRows, fundExpense, loanPaymentsBase, oneOffIncome, planYear, ratelessLoans } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
 import { goalsInBase } from './goals'
-import { loanPaymentsBase } from './health'
 import { MAX_TERM_MONTHS } from './loans'
 import type { MandatorySpending } from './spending'
 import type { FinanceSnapshot, GoalRow } from './types'
@@ -110,7 +109,7 @@ export interface AdvisorContext {
   month: string | null
   /** Closed months with flows in the 12-month window (`avg12m`) */
   months: number
-  /** The planning baseline: 12-month averages (`avg12m`), as the Goals page plans with, one-off income left out (`planYear`); expenses include loan payments */
+  /** The planning baseline: 12-month averages (`avg12m`), as the Goals page plans with, one-off income left out and with the payments of the loans running now (`planYear`) */
   incomePerMonth: number; expensePerMonth: number
   /** The recent trend: the 3-month averages (`avg3m`), what the stress test weighs (a job loss must show at once) */
   recent: { months: number; incomePerMonth: number; expensePerMonth: number }
@@ -127,7 +126,7 @@ export interface AdvisorContext {
    * them, as Financial health counts it. Null — no month with flows
    */
   fundExpense: number | null
-  /** Σ capital.loans[].paymentBase — the current scheduled payments (a loan without a rate left out) */
+  /** The next payments of the loans running now, those issued since the closed month too (a loan without a rate left out) */
   loanPaymentsPerMonth: number
   mandatory: MandatorySpending | null
   /** 3-month average of the optional categories (the recent trend's window): what the stress test may take off the expenses */
@@ -146,7 +145,7 @@ export interface AdvisorContext {
   incomeCurrencies: string[]
   /** The snapshot's goals in the base currency (target/current = …Base); a goal without a rate is left out */
   goals: GoalRow[]
-  /** What could not be converted to the base currency and is left out above: loans with a payment this month, goals */
+  /** What could not be converted to the base currency and is left out above: loans running now, goals */
   rateless: { loans: { name: string; currency: string }[]; goals: { id: string; name: string; currency: string }[] }
   /** The family tracks income and expenses; false — the monthly figures are unknown, not short (gap `flows_not_tracked`) */
   trackFlows: boolean
@@ -156,6 +155,7 @@ export interface AdvisorContext {
 export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext {
   const month = s.asOf.closedMonth
   const avg = s.cashflow.avg3m
+  const plan = planYear(s)
   const year = s.cashflow.avg12m
   const start = month ? shiftMonth(month, 1 - AVERAGE_MONTHS) : null
   const inWindow = (m: string) => month !== null && start !== null && m >= start && m <= month
@@ -185,13 +185,13 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     annualReturn: s.expectedReturn,
     month,
     months: year.months,
-    incomePerMonth: planYear(s).income,
-    expensePerMonth: year.expensePerMonth,
+    incomePerMonth: plan.income,
+    expensePerMonth: plan.expense,
     recent: { months: avg.months, incomePerMonth: avg.incomePerMonth, expensePerMonth: avg.expensePerMonth },
     recentOneOffPerMonth: round2(s.income.months.filter(m => averagedMonths.has(m.month)).reduce((sum, m) => sum + oneOffIncome(m), 0) / divisor),
     closed: s.cashflow.closedMonth && { income: s.cashflow.closedMonth.income, expense: s.cashflow.closedMonth.expense },
     fundExpense: fundExpense(year),
-    loanPaymentsPerMonth: round2(loanPaymentsBase(s.capital?.loans ?? [])),
+    loanPaymentsPerMonth: loanPaymentsBase(s.openLoans),
     mandatory: s.spending.mandatory,
     optionalPerMonth: round2(optional / divisor),
     coverage: s.spending.months.filter(m => inWindow(m.month)).map(m => m.coveragePct),
@@ -203,7 +203,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     incomeCurrencies: [...new Set(rows.filter(r => r.active > 0).map(r => r.currency))].sort(),
     goals: goalsInBase(s.goals.items, s.baseCurrency),
     rateless: {
-      loans: (s.capital?.loans ?? []).filter(l => l.paymentBase === null && l.payment > 0).map(l => ({ name: l.name, currency: l.currency })),
+      loans: ratelessLoans(s.openLoans).map(l => ({ name: l.name, currency: l.currency })),
       goals: s.goals.items.filter(g => g.targetBase === null || g.currentBase === null).map(g => ({ id: g.id, name: g.name, currency: g.currency })),
     },
     trackFlows: s.trackFlows,

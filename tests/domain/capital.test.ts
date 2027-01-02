@@ -121,25 +121,8 @@ describe('capitalAt', () => {
   })
 })
 
-describe('the scheduled payment of a loan', () => {
-  it('a loan’s payment is the schedule’s for the month, not loans.monthly_payment, after a reduce_payment early payment', () => {
-    const ep = earlyPaymentRow({ loan_name: 'Loan', payment_date: '2031-04-24', amount: 30000, strategy: 'reduce_payment', new_payment: 6000 })
-    const l = loan({ monthly_payment: 8400 })
-    const schedule = computeSchedule(l, [ep])
-    const expected = schedule.find(r => r.date.startsWith('2031-06'))!.scheduledPayment
-    expect(expected).toBe(6000)
-    const c = capitalAt({ ...empty, loans: [l], earlyPayments: [ep] }, '2031-06', rateAt, 'USD')
-    expect(c.loans[0].payment).toBeCloseTo(expected, 2)
-    expect(c.loans[0].paymentBase).toBeCloseTo(expected / 75, 2)
-  })
-
-  it('has no base amount for a currency without a rate', () => {
-    const c = capitalAt({ ...empty, loans: [loan({ currency: 'GBP' })] }, '2031-06', rateAt, 'USD')
-    expect(c.loans[0].payment).toBeGreaterThan(0)
-    expect(c.loans[0].paymentBase).toBeNull()
-  })
-
-  it('a finished loan is not listed, so it has no payment', () => {
+describe('a finished loan', () => {
+  it('is not listed', () => {
     const done = loan({ status: 'closed', closed_date: '2031-04-18' })
     expect(capitalAt({ ...empty, loans: [done] }, '2031-06', rateAt, 'USD').loans).toEqual([])
   })

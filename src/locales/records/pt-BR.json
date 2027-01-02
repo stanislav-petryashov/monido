@@ -497,6 +497,7 @@
       "saved": "Empréstimo salvo",
       "deleted": "Empréstimo excluído",
       "deleteTitle": "Excluir o empréstimo “{{name}}”?",
+      "deleteText": "A dívida também sumirá de todos os meses fechados, e o patrimônio líquido deles mudará. Um empréstimo já quitado é melhor encerrar do que excluir.",
       "balanceAtIssue": "Saldo na contratação",
       "closedShort": "quitado",
       "closedMismatch": "Quitado em {{stored}}; pelo cronograma, foi quitado em {{payoff}}.",
@@ -839,6 +840,8 @@
         "maybeExpense": "Talvez falte uma despesa. Mesmo assim, você pode fechar o mês.",
         "maybeIncome": "Talvez falte uma receita. Mesmo assim, você pode fechar o mês.",
         "maybeDeposit": "Talvez falte informar o que foi aportado ou resgatado em uma conta de investimento. Mesmo assim, você pode fechar o mês.",
+        "maybeBorrowed": "Talvez o dinheiro do novo empréstimo não tenha entrado nestas contas. Mesmo assim, você pode fechar o mês.",
+        "maybeBought": "Talvez a compra não tenha sido paga com estas contas. Mesmo assim, você pode fechar o mês.",
         "maybeNew": "Provavelmente é a conta nova “{{name}}”: o dinheiro dela já existia antes. Mesmo assim, você pode fechar o mês.",
         "maybeZeros": "Provavelmente é “{{name}}”: confira os zeros do saldo. Mesmo assim, você pode fechar o mês."
       },

@@ -795,7 +795,7 @@ export function MonthCloseView() {
                           <Amount
                             id={loanInputId(l.name)} label={`${t('monthClose.loans.amount')}: ${l.name}`} value={l.amount}
                             wrong={l.amount === null || l.amount < 0} signed={false} currency={l.currency} problemsId={problemsId}
-                            scheduled={l.scheduled} onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
+                            scheduled={l.deleted ? undefined : l.scheduled} onChange={(v, invalid) => m.setLoanPayment(l.name, v, invalid)}
                           />
                         ) : l.amount === null ? '—' : hidden ? PRIVACY_MASK : fmtCurrency(l.amount, l.currency)}
                       </div>

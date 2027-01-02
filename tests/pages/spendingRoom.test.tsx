@@ -39,7 +39,7 @@ it('is one bar: the loans, the goals and what is left of the income, with the mo
   expect(width('over')).toBeCloseTo(-r.spare / whole * 100, 1)
   expect(ticks()).toHaveLength(2)
   expect(ticks()[1]).toBeCloseTo(100, 1)
-  expect(card().getByText(`On average you spend ${usd(r.living)}, ${usd(-r.spare)} more.`)).toBeVisible()
+  expect(card().getByText(`Over 12 months you spent ${usd(r.living)} a month on average, ${usd(-r.spare)} more.`)).toBeVisible()
   expect(card().getByText('November')).toBeInTheDocument()
   expect(card().getByText('average')).toBeInTheDocument()
   expect(spoken()).toBe(`Of the average income of ${usd(r.income)}, loans take ${usd(r.loans)} and goals ${usd(r.goals)}; ${usd(r.room)} can be spent. November: ${card().getByText('November').querySelector('strong')!.textContent}.`)
@@ -49,11 +49,11 @@ it('a family within the amount has no tail', () => {
   const r = show(withGoal(1000, 0, '2027-12-31'))
   expect(document.querySelector('.room-bar__over')).toBeNull()
   expect(width('room') + width('goals') + width('loans')).toBeCloseTo(100, 1)
-  expect(card().getByText(`On average you spend ${usd(r.living)}, ${usd(r.spare)} to spare.`)).toBeVisible()
+  expect(card().getByText(`Over 12 months you spent ${usd(r.living)} a month on average, ${usd(r.spare)} to spare.`)).toBeVisible()
 })
 
 it('has no part for goals or loans there are none of', () => {
-  show({ ...noGoals, cashflow: { ...noGoals.cashflow, rows: noGoals.cashflow.rows.filter(r => !r.loan) } })
+  show({ ...noGoals, cashflow: { ...noGoals.cashflow, rows: noGoals.cashflow.rows.filter(r => !r.loan) }, openLoans: [] })
   expect(document.querySelector('.room-bar__loans, .room-bar__goals')).toBeNull()
   expect(card().queryByText(/^(loans|goals)$/)).toBeNull()
 })

@@ -481,6 +481,7 @@
       "saved": "Loan saved",
       "deleted": "Loan deleted",
       "deleteTitle": "Delete loan “{{name}}”?",
+      "deleteText": "The debt will also disappear from every closed month, and their net worth will change. A loan you have repaid is better closed than deleted.",
       "balanceAtIssue": "Balance at issue",
       "closedShort": "closed",
       "closedMismatch": "Closed on {{stored}}; the schedule says it was repaid on {{payoff}}.",
@@ -807,6 +808,8 @@
         "maybeExpense": "An expense may be missing. You can still close the month.",
         "maybeIncome": "Some income may be missing. You can still close the month.",
         "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month.",
+        "maybeBorrowed": "Perhaps the new loan’s money never came to these accounts. You can still close the month.",
+        "maybeBought": "Perhaps the purchase was not paid from these accounts. You can still close the month.",
         "maybeNew": "Most likely the new account “{{name}}”: its money was there before. You can still close the month.",
         "maybeZeros": "Most likely “{{name}}”: check the zeros in its balance. You can still close the month."
       },

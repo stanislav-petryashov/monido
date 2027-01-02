@@ -166,8 +166,8 @@
       "personTitle": "{{name}} peut dépenser par mois",
       "noIncome": "Il n’y a pas eu de revenus réguliers.",
       "describe": "Sur les revenus moyens de {{income}}, les crédits prennent {{loans}} et les objectifs {{goals}} ; {{room}} peuvent être dépensés.",
-      "usuallyOver": "En moyenne, vous dépensez {{spent}}, soit {{amount}} de plus.",
-      "usuallyWithin": "En moyenne, vous dépensez {{spent}}, il reste {{amount}}.",
+      "usuallyOver": "Sur {{months}}, vous avez dépensé en moyenne {{spent}} par mois, soit {{amount}} de plus.",
+      "usuallyWithin": "Sur {{months}}, vous avez dépensé en moyenne {{spent}} par mois, il reste {{amount}}.",
       "without_one": "Sans l’objectif dont l’échéance est arrivée : {{names}}.",
       "without_many": "Sans les objectifs dont l’échéance est arrivée : {{names}}.",
       "without_other": "Sans les objectifs dont l’échéance est arrivée : {{names}}."

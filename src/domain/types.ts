@@ -147,8 +147,6 @@ export interface RealEstateValue { name: string; member: string; currency: strin
 export interface LoanBalance {
   name: string; member: string; type: string; currency: string; rate: number
   balance: number; balanceBase: number | null
-  /** The scheduled payment of the snapshot month (the schedule's, early payments included; 0 when none falls in it); `paymentBase` is converted at the month-end rate, null — no rate */
-  payment: number; paymentBase: number | null
 }
 /**
  * A loan secured by a property of the snapshot (`loans.secured_by`), issued by the snapshot date: its balance there from
@@ -196,7 +194,7 @@ export type FlowExtra =
   | { month: string; member: string | null; noRate: true }
 
 /** A loan not repaid by the snapshot's day: its next payment in its own currency and the day of the last one */
-export interface OpenLoan { name: string; member: string; currency: string; next: { date: string; payment: number } | null; ends: string }
+export interface OpenLoan { name: string; member: string; currency: string; next: { date: string; payment: number; paymentBase: number | null } | null; ends: string }
 /** A cause of a month's net-worth change (src/domain/capitalChange.ts) */
 export type ChangeRowKey = 'saved' | 'accounts' | 'debtPaid' | 'earlyInterest' | 'investments' | 'fx' | 'property' | 'moves' | 'unexplained'
 /** One holding's part of a row, in the base currency; `native` — the own-currency amount the part is computed from */
@@ -371,6 +369,8 @@ export interface FinanceSnapshot {
     rows: CashflowRowBase[]
     avg3m: SavingsSummary
     avg12m: SavingsSummary
+    /** The part of `avg12m`'s expenses that is loan payments not recorded apart (the schedule asked for one, the month has no line of that loan), a month */
+    loansInExpenses: number
     /** Closed month: savings rate, % — a cash-flow number, present without a health report too */
     savingsRatePct: number | null
   }

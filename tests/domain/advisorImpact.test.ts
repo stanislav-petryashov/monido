@@ -346,7 +346,7 @@ describe('evaluateScenario: data gaps', () => {
   it('a loan or a goal without a rate is a gap, and goals that all lack a rate are not "no goals"', () => {
     const i = evaluateScenario(ctxOf({ goals: [], rateless: { loans: [{ name: 'Car loan', currency: 'XYZ' }], goals: [{ id: 'boat', name: 'Boat', currency: 'XYZ' }] } }), CREDIT, {})
     expect(i.gaps).toEqual([
-      { code: 'loan_no_rate', params: { currency: 'XYZ', name: 'Car loan' }, affects: ['debtPaymentPct', 'leftForLiving', 'stress'] },
+      { code: 'loan_no_rate', params: { currency: 'XYZ', name: 'Car loan' }, affects: ['savingsPerMonth', 'debtPaymentPct', 'leftForLiving', 'goals', 'stress'] },
       { code: 'goal_no_rate', params: { currency: 'XYZ', name: 'Boat', goalId: 'boat' }, affects: ['goals'] },
     ])
   })

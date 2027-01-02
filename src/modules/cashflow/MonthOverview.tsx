@@ -68,7 +68,7 @@ export function MonthOverview({ items, selected, onSelect, share, title, titleId
         {months.map(({ month, status }) => {
           const part = status === 'notClosed' ? { expense: null, income: null } : share(month)
           const broken = status === 'over' || status === 'orphaned'
-          const text = part.expense !== null ? t(`${P}.expensesPct`, { pct: fmtPct(part.expense) }) : part.income !== null ? t(`${P}.incomeOnly`) : null
+          const text = part.expense !== null ? t(`${P}.expensesPct`, { pct: fmtPct(wholeShare(part.expense), { digits: 0 }) }) : part.income !== null ? t(`${P}.incomeOnly`) : null
           const shown = part.expense ?? part.income
           return (
             <button type="button" className="month-ledger__entry" data-status={status} key={month} aria-pressed={month === selected} aria-controls={controls}

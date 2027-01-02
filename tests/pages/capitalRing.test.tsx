@@ -10,7 +10,7 @@ const snapshot = makeSnapshot()
 const capital = snapshot.capital!
 const members = snapshot.members
 const [bank] = capital.accounts
-const loan = { name: 'Mortgage', member: members[0]!, type: 'mortgage', currency: 'USD', rate: 5, balance: 200, balanceBase: 200, payment: 1, paymentBase: 1 }
+const loan = { name: 'Mortgage', member: members[0]!, type: 'mortgage', currency: 'USD', rate: 5, balance: 200, balanceBase: 200 }
 /** A family with these accounts and debts only */
 const family = (values: (number | null)[], debts: number[] = [], over: Partial<FinanceSnapshot> = {}): FinanceSnapshot => ({
   ...snapshot, previousCapital: null, capitalCoverage: [], ...over,
@@ -135,8 +135,8 @@ describe('CapitalRing', () => {
 
 describe('NextPayments', () => {
   const openLoans = [
-    { name: 'Car loan', member: members[1]!, currency: 'EUR', next: { date: '2031-07-20', payment: 300 }, ends: '2032-03-20' },
-    { name: 'Mortgage', member: members[0]!, currency: 'USD', next: { date: '2031-07-15', payment: 1200.4 }, ends: '2040-05-15' },
+    { name: 'Car loan', member: members[1]!, currency: 'EUR', next: { date: '2031-07-20', payment: 300, paymentBase: 360 }, ends: '2032-03-20' },
+    { name: 'Mortgage', member: members[0]!, currency: 'USD', next: { date: '2031-07-15', payment: 1200.4, paymentBase: 1200.4 }, ends: '2040-05-15' },
   ]
   const rows = (owner: string | null, list = openLoans) => {
     const s = { ...snapshot, openLoans: list }

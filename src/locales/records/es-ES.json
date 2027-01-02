@@ -497,6 +497,7 @@
       "saved": "Préstamo guardado",
       "deleted": "Préstamo eliminado",
       "deleteTitle": "¿Eliminar el préstamo «{{name}}»?",
+      "deleteText": "La deuda desaparecerá también de todos los meses cerrados y su patrimonio neto cambiará. Un préstamo ya pagado es mejor cerrarlo que eliminarlo.",
       "balanceAtIssue": "Saldo al concederse",
       "closedShort": "cerrado",
       "closedMismatch": "Cerrado el {{stored}}; según el cuadro se amortizó el {{payoff}}.",
@@ -839,6 +840,8 @@
         "maybeExpense": "Puede que falte un gasto. Aun así, puedes cerrar el mes.",
         "maybeIncome": "Puede que falte un ingreso. Aun así, puedes cerrar el mes.",
         "maybeDeposit": "Puede que falte indicar lo aportado o retirado en una cuenta de inversión. Aun así, puedes cerrar el mes.",
+        "maybeBorrowed": "Puede que el dinero del préstamo nuevo no haya llegado a estas cuentas. Aun así, puedes cerrar el mes.",
+        "maybeBought": "Puede que la compra no se pagara desde estas cuentas. Aun así, puedes cerrar el mes.",
         "maybeNew": "Lo más probable es la cuenta nueva «{{name}}»: su dinero ya estaba antes. Aun así, puedes cerrar el mes.",
         "maybeZeros": "Lo más probable es «{{name}}»: revisa los ceros de su saldo. Aun así, puedes cerrar el mes."
       },

@@ -107,12 +107,31 @@ describe('the period', () => {
     expect([...document.querySelectorAll('.cf-months__t')][0]).toHaveTextContent('$0')
   })
 
+  it('under the chart are the sums of the month under the pointer or in focus, else of the last one', () => {
+    const { container } = renderWithSnapshot(<CashFlow />, snapshot)
+    const key = () => container.querySelector('.chart-key')!.textContent
+    const last = key()
+    expect(last).toMatch(/^September 2026income \$[\d,]+expenses \$[\d,]+$/)
+    fireEvent.pointerEnter(hit('July 2026'))
+    expect(key()).toMatch(/^July 2026income \$/)
+    fireEvent.pointerLeave(hit('July 2026'))
+    expect(key()).toBe(last)
+    fireEvent.focus(hit('August 2026'))
+    expect(key()).toMatch(/^August 2026income \$/)
+    fireEvent.pointerEnter(hit('July 2026'))
+    fireEvent.pointerLeave(hit('July 2026'))
+    expect(key()).toMatch(/^August 2026income \$/)
+    fireEvent.blur(hit('August 2026'))
+    expect(key()).toBe(last)
+  })
+
   it('privacy masks the chart labels and the column titles', () => {
     stubPrivacyOn()
     const { container } = renderWithSnapshot(<CashFlow />, snapshot)
     const chart = within(container.querySelector<HTMLElement>('.cf-months')!)
     expect(container.querySelector('.cf-months')!.textContent).not.toMatch(/\d[\d,.]*\s?\$|\$\s?\d/)
-    expect(hit('September 2026').querySelector('title')!.textContent).toBe('September 2026: income •••, expenses •••, saved •••')
+    expect(hit('September 2026')).toHaveAttribute('aria-label', 'September 2026: income •••, expenses •••, saved •••')
+    expect(container.querySelector('.chart-key')).toHaveTextContent(/^September 2026income •••expenses •••$/)
     expect(chart.getAllByText('•••').length).toBeGreaterThan(0)
   })
 })

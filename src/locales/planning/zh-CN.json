@@ -138,6 +138,7 @@
       "saving": "你每月储蓄",
       "savingMeta_other": "{{count}} 个月的平均值。",
       "savingMetaOne": "{{months}}的数据。",
+      "savingLoans": "贷款按目前的还款额计算。",
       "extra": "要全部按期完成，还需{{amount}}",
       "enough": "足以按期完成全部目标，还剩{{amount}}",
       "needOff": "每月需要",

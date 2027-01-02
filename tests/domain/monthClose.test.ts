@@ -472,7 +472,7 @@ describe('loan payments', () => {
       { date: '2030-06-01', loan_name: 'B', amount: 55.5, currency: 'USD' }, { date: '2030-06-01', loan_name: 'A', amount: 0, currency: 'RUB' },
       { date: '2030-05-01', loan_name: 'A', amount: 9, currency: 'RUB' },
     ]
-    expect(draftFromRows('2030-06', [], [], new Set(), new Set(), payments).loans).toEqual([{ name: 'B', amount: 55.5 }, { name: 'A', amount: 0 }])
+    expect(draftFromRows('2030-06', [], [], new Set(), new Set(), payments).loans).toEqual([{ name: 'B', amount: 55.5, currency: 'USD' }, { name: 'A', amount: 0, currency: 'RUB' }])
     expect(draftFromRows('2030-06', [], [], new Set(), new Set()).loans).toBeUndefined()
   })
 

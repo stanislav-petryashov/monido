@@ -48,8 +48,9 @@ export function useMaskedInput(value: string, onChange: (canonical: string) => v
     const inserted = raw.slice(start, raw.length - end)
     const after = toCanonical(display.slice(display.length - end), locale)
     const pasted = isPaste(inputType, inserted)
-    // a letter against a digit ("1e5", "1.5k", "12abc") is not an amount: the paste is refused rather than read as another number
-    if (pasted && /\p{L}\d|\d\p{L}/u.test(inserted)) {
+    // a letter against a digit ("1e5", "1.5k", "12abc") or a sign between digits ("500+1", "500-00", a range) is not an amount: the
+    // paste is refused rather than read as another number
+    if (pasted && /\p{L}\d|\d\p{L}|\d\s*[-−–—+*/=×÷]\s*\d/u.test(inserted)) {
       commit(value, significantBefore(before, before.length))
       return
     }

@@ -6,6 +6,7 @@ import { capitalHistory } from '../../src/domain/capital'
 import { computeGrowthBeyondSavings } from '../../src/domain/returns'
 import { isoDate, monthEnd, monthOf, shiftMonth } from '../../src/domain/dates'
 import { ANNUAL_RETURN, allocateGoals, computeCoastFire, fireValues, monthsUntil, requiredCagr } from '../../src/domain/goals'
+import { planYear } from '../../src/domain/cashflow'
 import { emergencyFundMonths, HEALTH_KEYS } from '../../src/domain/health'
 import type { AssetInput, CashflowInput, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, RateLookup, Rates } from '../../src/domain/types'
 import { loanRow } from '../helpers/rows'
@@ -540,7 +541,17 @@ describe('the open loans', () => {
   const car = loanRow({ name: 'Car', principal: 1200, rate: 0, term_months: 12, monthly_payment: 100, issue_date: '2031-01-10', payment_day: 10, currency: 'EUR', member: 'Robin' })
 
   it('names the next payment after today and the last one', () => {
-    expect(build(rows({ loans: [car] })).openLoans).toEqual([{ name: 'Car', member: 'Robin', currency: 'EUR', next: { date: '2031-06-10', payment: 100 }, ends: '2032-01-10' }])
+    expect(build(rows({ loans: [car] })).openLoans).toEqual([{ name: 'Car', member: 'Robin', currency: 'EUR', next: { date: '2031-06-10', payment: 100, paymentBase: 120 }, ends: '2032-01-10' }])
+  })
+
+  it('a payment without a rate has no base amount; a loan not issued yet pays nothing', () => {
+    expect(build(rows({ loans: [{ ...car, currency: 'GBP' }] })).openLoans[0]?.next).toMatchObject({ payment: 100, paymentBase: null })
+    expect(build(rows({ loans: [{ ...car, issue_date: '2031-05-20' }] })).openLoans).toEqual([])
+  })
+
+  it('the payment is the schedule’s, not loans.monthly_payment, after an early payment that lowers it', () => {
+    const early = { rowid: 1, id: 1, loan_name: 'Car', payment_date: '2031-05-12', amount: 400, strategy: 'reduce_payment', new_payment: 50, principal_credit: null, notes: null }
+    expect(build(rows({ loans: [car], earlyPayments: [early] })).openLoans[0]?.next).toEqual({ date: '2031-06-10', payment: 50, paymentBase: 60 })
   })
 
   it('leaves out a loan an early payment has already repaid', () => {
@@ -551,6 +562,43 @@ describe('the open loans', () => {
   it('leaves out a closed loan and one whose schedule is over', () => {
     const closed = { ...car, status: 'closed', closed_date: '2031-03-01' }, over = { ...car, name: 'Old', issue_date: '2029-01-10' }
     expect(build(rows({ loans: [closed, over] })).openLoans).toEqual([])
+  })
+})
+
+describe('the plan counts the payments of the loans running now', () => {
+  const car = loanRow({ name: 'Car', principal: 1200, rate: 0, term_months: 12, monthly_payment: 100, issue_date: '2031-01-10', payment_day: 10, currency: 'USD', member: 'Robin' })
+  const phone = { ...car, name: 'Phone', principal: 600, monthly_payment: 50, issue_date: '2031-04-20' }
+  const months = ['2031-02', '2031-03', '2031-04']
+  const pay = (month: string, loan_name: string, amount: number): LoanPaymentInput => ({ date: `${month}-01`, loan_name, amount, currency: 'USD' })
+  const base = {
+    assets: months.map(m => bank(monthEnd(m), 'A', 1000)),
+    cashflow: months.map(m => flow(`${m}-01`, 'A', 3000, 1000)),
+    loanPayments: months.map(m => pay(m, 'Car', 100)),
+  }
+  const plan = (o: Partial<FinanceRows>) => {
+    const s = build(rows({ ...base, ...o }))
+    return { saving: s.goals.plan.monthlySavingsBase, share: s.health?.metrics.debt_payment_ratio?.value, loans: planYear(s).loans, living: planYear(s).living, average: s.cashflow.avg12m.expensePerMonth }
+  }
+
+  it('the same loans all year: the average itself', () => {
+    expect(plan({ loans: [car] })).toEqual({ saving: 1900, share: 3.33, loans: 100, living: 1000, average: 1100 })
+  })
+
+  it('a loan issued at the end of the closed month counts whole at once, in the plan and in the payment share', () => {
+    expect(plan({ loans: [car, phone] })).toEqual({ saving: 1850, share: 5, loans: 150, living: 1000, average: 1100 })
+  })
+
+  it('a loan repaid or deleted stops counting at once; what was paid stays in the average', () => {
+    expect(plan({ loans: [{ ...car, status: 'closed', closed_date: '2031-04-28' }] })).toEqual({ saving: 2000, share: 0, loans: 0, living: 1000, average: 1100 })
+    expect(plan({ loans: [] })).toMatchObject({ saving: 2000, loans: 0, living: 1000 })
+  })
+
+  it('a payment scheduled in a month but not recorded apart is in the accounts’ expenses already, not added twice', () => {
+    expect(plan({ loans: [car], loanPayments: [] })).toEqual({ saving: 2000, share: 3.33, loans: 100, living: 900, average: 1000 })
+  })
+
+  it('a loan without a rate leaves the saving unknown, not that payment better', () => {
+    expect(plan({ loans: [car, { ...phone, currency: 'GBP' }] })).toMatchObject({ saving: null, share: null })
   })
 })
 

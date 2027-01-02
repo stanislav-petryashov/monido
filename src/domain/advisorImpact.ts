@@ -189,7 +189,7 @@ export function contextGaps(ctx: AdvisorContext): Gap[] {
   const low = ctx.coverage.filter((c): c is number => c !== null && c < COVERAGE_MIN_PCT)
   if (low.length) gaps.push({ code: 'low_coverage', params: { pct: Math.min(...low) }, affects: MANDATORY })
   for (const l of ctx.rateless.loans) {
-    gaps.push({ code: 'loan_no_rate', params: { currency: l.currency, name: l.name }, affects: ['debtPaymentPct', 'leftForLiving', 'stress'] })
+    gaps.push({ code: 'loan_no_rate', params: { currency: l.currency, name: l.name }, affects: ['savingsPerMonth', 'debtPaymentPct', 'leftForLiving', 'goals', 'stress'] })
   }
   // the closed month has flows but a row without a rate: its totals, which the payment share and the fund are graded on, are unknown
   if (ctx.months > 0 && ctx.month !== null && ctx.closed === null) gaps.push({ code: 'month_no_rate', params: { month: ctx.month }, affects: ['debtPaymentPct'] })

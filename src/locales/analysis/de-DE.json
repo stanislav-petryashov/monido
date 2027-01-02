@@ -164,8 +164,8 @@
       "personTitle": "{{name}} kann pro Monat ausgeben",
       "noIncome": "Es gab keine regelmäßigen Einnahmen.",
       "describe": "Von den durchschnittlichen Einnahmen von {{income}} gehen {{loans}} an Kredite und {{goals}} an Ziele; {{room}} können ausgegeben werden.",
-      "usuallyOver": "Im Schnitt geben Sie {{spent}} aus, {{amount}} mehr.",
-      "usuallyWithin": "Im Schnitt geben Sie {{spent}} aus, {{amount}} bleiben übrig.",
+      "usuallyOver": "Über {{months}} gaben Sie im Schnitt {{spent}} pro Monat aus, {{amount}} mehr.",
+      "usuallyWithin": "Über {{months}} gaben Sie im Schnitt {{spent}} pro Monat aus, {{amount}} bleiben übrig.",
       "without_one": "Ohne das Ziel, dessen Frist erreicht ist: {{names}}.",
       "without_other": "Ohne die Ziele, deren Frist erreicht ist: {{names}}."
     },

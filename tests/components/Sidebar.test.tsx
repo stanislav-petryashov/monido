@@ -45,7 +45,7 @@ describe('Sidebar', () => {
 
   it('keeps settings in the footer and collapse beside the product name', () => {
     render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />)
-    expect(screen.getByRole('navigation', { name: 'Settings' }).closest('.sidebar__foot')).not.toBeNull()
+    expect(screen.getByRole('link', { name: 'Settings' }).closest('.sidebar__foot')).not.toBeNull()
     expect(screen.getByRole('button', { name: 'Compact menu' }).closest('.sidebar__logo')).not.toBeNull()
   })
   it.each([['0.10.0', 'v0.10.0'], ['0.10.0-3-gabc1234', 'v0.10.0'], ['dev', 'dev'], ['1a2b3c4', '1a2b3c4']])('shows version %s at the bottom, shortened to %s, with the full label as its title', async (version, shown) => {
@@ -57,6 +57,11 @@ describe('Sidebar', () => {
     const label = await screen.findByText(shown)
     expect(label).toHaveClass('sidebar__version')
     expect(label).toHaveAttribute('title', `Version ${version}`)
+  })
+
+  it('on a settings page one landmark is named Settings: the list of its pages', () => {
+    render(<Sidebar routes={routes} path="/settings/data" open={false} onClose={() => {}} />)
+    expect(screen.getAllByRole('navigation', { name: 'Settings' })).toHaveLength(1)
   })
 
   it('draws every menu route as a tile, in one grid, in the group-then-order sequence', () => {
@@ -157,7 +162,7 @@ describe('Sidebar', () => {
     const { unmount } = render(<Sidebar routes={routes} path="/accounts" open={false} onClose={() => {}} />)
     const section = screen.getByRole('navigation', { name: 'Assets' })
     expect(section.previousElementSibling).toBe(screen.getByRole('link', { name: 'Assets' }))
-    expect(section.compareDocumentPosition(screen.getByRole('navigation', { name: 'Settings' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(section.compareDocumentPosition(screen.getByRole('link', { name: 'Settings' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     unmount()
     render(<Sidebar routes={routes} path="/" open={false} onClose={() => {}} />, withOpen(['2031-07']))
     expect(screen.getByRole('navigation', { name: 'To do' }).previousElementSibling).toBe(screen.getByRole('navigation', { name: 'Places' }))

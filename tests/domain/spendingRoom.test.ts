@@ -90,6 +90,13 @@ describe('what each person usually spends', () => {
     expect(r.people.reduce((n, p) => n + p.living, 0)).toBeCloseTo(r.living, 1)
   })
 
+  it('payments that only sit in the accounts\' expenses are taken from everyone, so the people still add up', () => {
+    const mixed = figures(build({ ...rows, loanPayments: [], loans: rows.loans.map(l => ({ ...l, member: first })) }))
+    expect(mixed.living).toBeLessThan(figures(snapshot).living - 100_000)
+    expect(mixed.people).toHaveLength(2)
+    expect(mixed.people.reduce((n, p) => n + p.living, 0)).toBeCloseTo(mixed.living, 1)
+  })
+
   it('joint and nobody\'s spending is one line, the last', () => {
     const months = [...new Set(snapshot.cashflow.rows.map(r => r.month))].sort()
     const all = people(r => (r.member === first && !r.loan ? { member: r.month === months.at(-1) ? '' : SHARED_MEMBER } : {}))

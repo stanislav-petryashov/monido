@@ -12,7 +12,7 @@ import '../../styles/progress-track.css'
 
 const R = 'cashflowPage.room'
 /** A figure's character and the space after a label, in text-sized units: what a label takes on the bar */
-const CHAR = 7.2, GAP = 12
+const CHAR = 8.4, GAP = 12
 
 /**
  * "How much the family can spend a month" as one bar: the average income cut into the loans, the goals and the rest, which is the
@@ -96,7 +96,7 @@ export function SpendingRoomCard({ snapshot, owner }: { snapshot: FinanceSnapsho
             {label(usualAt, t(`${R}.usually`), fmt(living), true)}
           </div>}
         </div>
-        <p className="note">{t(living > room ? `${R}.usuallyOver` : `${R}.usuallyWithin`, { spent: fmt(living), amount: fmt(Math.abs(room - living)) })}</p>
+        <p className="note">{t(living > room ? `${R}.usuallyOver` : `${R}.usuallyWithin`, { months: t('financialQuestions.months', { count: r.months }), spent: fmt(living), amount: fmt(Math.abs(room - living)) })}</p>
         {shares.length > 1 && <ul className="row-list" aria-label={t('cashflowPage.people.title')}>{r.people.map((p, i) => (
           <li key={p.member} className="row-list__row">
             <OwnerAvatar member={p.member} members={snapshot.members} />

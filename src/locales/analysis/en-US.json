@@ -164,8 +164,8 @@
       "personTitle": "{{name}} can spend a month",
       "noIncome": "There was no regular income.",
       "describe": "Of the average income of {{income}}, loans take {{loans}} and goals {{goals}}; {{room}} can be spent.",
-      "usuallyOver": "On average you spend {{spent}}, {{amount}} more.",
-      "usuallyWithin": "On average you spend {{spent}}, {{amount}} to spare.",
+      "usuallyOver": "Over {{months}} you spent {{spent}} a month on average, {{amount}} more.",
+      "usuallyWithin": "Over {{months}} you spent {{spent}} a month on average, {{amount}} to spare.",
       "without_one": "Without the goal whose deadline has come: {{names}}.",
       "without_other": "Without the goals whose deadlines have come: {{names}}."
     },

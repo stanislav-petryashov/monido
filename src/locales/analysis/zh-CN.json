@@ -162,8 +162,8 @@
       "personTitle": "{{name}}每月可以花",
       "noIncome": "没有固定收入。",
       "describe": "平均收入{{income}}中，贷款占{{loans}}，目标占{{goals}}；可以花{{room}}。",
-      "usuallyOver": "你平均花{{spent}}，多出{{amount}}。",
-      "usuallyWithin": "你平均花{{spent}}，还剩{{amount}}。",
+      "usuallyOver": "{{months}}里你平均每月花{{spent}}，多出{{amount}}。",
+      "usuallyWithin": "{{months}}里你平均每月花{{spent}}，还剩{{amount}}。",
       "without_other": "不含期限已到的目标：{{names}}。"
     },
     "compare": {

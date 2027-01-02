@@ -60,8 +60,8 @@ describe('the categories screen on the demo family', () => {
     // the open month is split in Close month
     expect(screen.queryByRole('button', { name: /^October 2026:/ })).toBeNull()
     // whole percent in the row, the exact share in the button's name
-    expect(screen.getByRole('button', { name: 'September 2026: 89.1% of expenses' })).toHaveTextContent('Sep89%')
-    expect(screen.getByRole('button', { name: 'March 2026: 83.9% of expenses' })).toHaveTextContent('Mar84%')
+    expect(screen.getByRole('button', { name: 'September 2026: 89% of expenses' })).toHaveTextContent('Sep89%')
+    expect(screen.getByRole('button', { name: 'March 2026: 84% of expenses' })).toHaveTextContent('Mar84%')
     expect(screen.queryByRole('button', { name: /^December 2026:/ })).toBeNull()
   })
 

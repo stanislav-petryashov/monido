@@ -144,6 +144,7 @@
       "savingMeta_many": "em média em {{count}} meses.",
       "savingMeta_other": "em média em {{count}} meses.",
       "savingMetaOne": "em {{months}}.",
+      "savingLoans": "Os empréstimos contam com as parcelas de hoje.",
       "extra": "Para cumprir todos os prazos, faltam {{amount}}",
       "enough": "É suficiente para todos os prazos e sobram {{amount}}",
       "needOff": "Necessário por mês",

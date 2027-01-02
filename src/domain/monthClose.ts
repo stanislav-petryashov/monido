@@ -26,11 +26,13 @@ export interface DraftLoanPayment {
   scheduled: number
   /** null — the field is cleared; zero is a value */
   amount: number | null
+  /** The payment a closed month held for a loan deleted since: the month reopened, it was still paid */
+  deleted?: true
 }
 export interface MonthDraft {
   rows: DraftRow[]
-  /** Only what was typed: a loan with no entry is prefilled from its schedule */
-  loans?: { name: string; amount: number | null }[]
+  /** Only what was typed: a loan with no entry is prefilled from its schedule. With a currency it was stored in the closed month and outlives its loan */
+  loans?: { name: string; amount: number | null; currency?: string }[]
 }
 /** How a month was closed: before the wizard, by the wizard, or by a history import (src/domain/historyImport.ts) */
 export interface ClosedMonth { month: string; source: 'migration' | 'wizard' | 'import'; closedAt?: string }
@@ -147,10 +149,10 @@ export function newDraftAccount(values: AccountInfo, rows: DraftRow[]): { row: D
  * The loan lines a draft keeps: only the typed ones, which is every line that differs from its schedule, plus those named in
  * `edited` (typed on the screen, even back to the schedule's amount). The rest are prefilled from the schedule on reading.
  */
-export function typedLoanLines(lines: DraftLoanPayment[], edited: Record<string, unknown> | null = null): { name: string; amount: number | null }[] {
+export function typedLoanLines(lines: DraftLoanPayment[], edited: Record<string, unknown> | null = null): NonNullable<MonthDraft['loans']> {
   return lines
     .filter(l => (edited !== null && l.name in edited) || l.amount !== l.scheduled)
-    .map(({ name, amount }) => ({ name, amount }))
+    .map(({ name, amount, currency, deleted }) => ({ name, amount, ...(deleted && { currency }) }))
 }
 
 /**
@@ -190,15 +192,18 @@ const byName = (a: { name: string }, b: { name: string }) => compareText(a.name,
  * The month's loan lines: every loan the schedule (with its own early payments) asks a payment for in the month,
  * plus the ones the draft typed an entry for. The amount is the typed entry if there is one, else the schedule's.
  * A loan closed before the month asks for nothing; a closed loan without a close date asks while its schedule does.
+ * A payment the closed month held stays when its loan is gone.
  */
 export function loanPaymentsFor(month: string, loans: LoanRow[], earlyPayments: LoanEarlyPayment[], draft: MonthDraft | null): DraftLoanPayment[] {
   const typed = new Map((draft?.loans ?? []).map(l => [l.name, l.amount]))
-  return loans.flatMap(loan => {
+  const names = new Set(loans.map(l => l.name))
+  const deleted = (draft?.loans ?? []).flatMap(l => (l.currency && !names.has(l.name) ? [{ name: l.name, currency: l.currency, scheduled: 0, amount: l.amount, deleted: true as const }] : []))
+  return [...deleted, ...loans.flatMap((loan): DraftLoanPayment[] => {
     const closed = loan.status === 'closed' && !!loan.closed_date && monthOf(String(loan.closed_date)) < month
     const scheduled = closed ? 0 : round2(scheduledPaymentIn(computeSchedule(loan, earlyPayments.filter(e => e.loan_name === loan.name)), month))
     if (!(scheduled > 0) && !typed.has(loan.name)) return []
     return [{ name: loan.name, currency: loan.currency, scheduled, amount: typed.has(loan.name) ? typed.get(loan.name) ?? null : scheduled }]
-  }).sort(byName)
+  })].sort(byName)
 }
 
 /**
@@ -231,7 +236,7 @@ export function draftFromRows(
     const row = monthOf(t.date) === month ? rows.get(accountKey(t.name, t.member)) : undefined
     if (row) row.deposited = t.amount
   }
-  const loans = payments.filter(p => monthOf(p.date) === month).map(p => ({ name: p.loan_name, amount: p.amount }))
+  const loans = payments.filter(p => monthOf(p.date) === month).map(p => ({ name: p.loan_name, amount: p.amount, currency: p.currency }))
   return loans.length ? { rows: [...rows.values()], loans } : { rows: [...rows.values()] }
 }
 
@@ -487,7 +492,8 @@ export function parseDraft(body: unknown): MonthDraft {
         const l = (raw ?? {}) as Record<string, unknown>
         if (!isText(l.name, 1000)) throw new Error(`Invalid name in loan ${i + 1}`)
         if (!isValue(l.amount)) throw new Error(`Invalid amount in loan ${i + 1}`)
-        return { name: l.name, amount: l.amount }
+        if (l.currency !== undefined && !isText(l.currency)) throw new Error(`Invalid currency in loan ${i + 1}`)
+        return { name: l.name, amount: l.amount, ...(l.currency && { currency: l.currency }) }
       }),
     }),
     rows: rows.map((raw, i) => {

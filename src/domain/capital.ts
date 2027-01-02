@@ -2,7 +2,7 @@ import { latestPerAccount, normalizeClass, type AccountClass } from './accounts'
 import { groupBy } from './cashflow'
 import { monthEnd, monthOf } from './dates'
 import { convertRounded, round2 } from './fx'
-import { balanceFromSchedule, computeSchedule, scheduledPaymentIn, type LoanEarlyPayment, type LoanRow, type ScheduleRow } from './loans'
+import { balanceFromSchedule, computeSchedule, type LoanEarlyPayment, type LoanRow, type ScheduleRow } from './loans'
 import type {
   AccountValue, AssetInput, CapitalSnapshot, HistoryPoint, LoanBalance,
   RateLookup, RealEstateInput, RealEstateValue, SecuredLoan,
@@ -88,13 +88,11 @@ export function capitalAt(
       })
     }
     if (balance === null) continue
-    const payment = round2(scheduledPaymentIn(schedule, ym))
     loans.push({
       name: loan.name, member: loan.member, type: loan.type || 'consumer', currency: loan.currency,
       rate: Number(loan.rate), balance: round2(balance),
       // 0 owed is 0 in any currency, as for a secured loan above
       balanceBase: balance === 0 ? 0 : toBase(balance, loan.currency),
-      payment, paymentBase: toBase(payment, loan.currency),
     })
   }
 

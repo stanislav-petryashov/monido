@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { advisorContext, parseScenario, ScenarioError } from '../../src/domain/advisor'
-import type { CashflowRowBase, GoalItem } from '../../src/domain/types'
+import type { CashflowRowBase, GoalItem, OpenLoan } from '../../src/domain/types'
 import { makeSnapshot, SHARED } from '../helpers/snapshot'
 
 const TODAY = new Date('2031-07-03T09:00:00Z')
@@ -102,12 +102,12 @@ describe('advisorContext', () => {
     const noRate: GoalItem = { ...goal, id: 'boat', currency: 'XYZ', targetBase: null, currentBase: null }
     const optional = { categoryId: 3, name: 'Cafés', kind: 'optional' as const, flow: 'expense' as const, oneOff: false }
     const s = makeSnapshot()
-    const [mortgage, car] = s.capital!.loans
+    const [mortgage, car] = s.openLoans as [OpenLoan, OpenLoan]
     const bonus = (month: string, amountBase: number) => ({ month, categories: [{ ...optional, categoryId: 9, flow: 'active' as const, oneOff: true, amountBase }], allocatedBase: amountBase, totalBase: amountBase, unallocatedBase: 0, coveragePct: 100 })
     const ctx = advisorContext(makeSnapshot({
       income: { months: [bonus('2031-03', 9000), bonus('2031-05', 900)] },
-      capital: { ...s.capital!, loans: [mortgage, { ...car, currency: 'XYZ', balanceBase: null, paymentBase: null }, { ...car, name: 'Done', currency: 'XYZ', payment: 0, paymentBase: null }] },
-      cashflow: { ...s.cashflow, rows, avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
+      openLoans: [mortgage, { ...car, currency: 'XYZ', next: { ...car.next!, paymentBase: null } }, { ...car, name: 'Done', currency: 'XYZ', next: null }],
+      cashflow: { ...s.cashflow, rows, loansInExpenses: 0, avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
       spending: {
         months: [
           { month: '2031-02', categories: [{ ...optional, amountBase: 9000 }], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 10 },
@@ -126,12 +126,13 @@ describe('advisorContext', () => {
     // the year's income is without its one-off 9 900 over the 4 months
     expect(ctx.incomePerMonth).toBe(3825)
     expect(ctx.recentOneOffPerMonth).toBe(300)
-    expect(ctx.expensePerMonth).toBe(3125)
+    // 600 in three of the four months gives way to the 538 the running loans ask for
+    expect(ctx.expensePerMonth).toBe(3125 - 450 + 538)
     expect(ctx.recent).toEqual({ months: 3, incomePerMonth: 5400, expensePerMonth: 3500 })
     expect(ctx.fundExpense).toBe(3125)
     expect(ctx.closed).toEqual({ income: s.cashflow.closedMonth!.income, expense: s.cashflow.closedMonth!.expense })
     expect(ctx.loanPaymentsPerMonth).toBe(538)
-    // a loan without a rate is left out of the payments but named; one with no payment this month changes nothing
+    // a loan without a rate is left out of the payments but named; one with nothing left to pay changes nothing
     expect(ctx.rateless).toEqual({ loans: [{ name: 'Car loan', currency: 'XYZ' }], goals: [{ id: 'boat', name: 'Car', currency: 'XYZ' }] })
     expect(ctx.mandatory).toEqual({ perMonthBase: 1800, months: 2 })
     // 600 + 300 over the three averaged months; an amount without a rate is not taken off the expenses
@@ -153,6 +154,7 @@ describe('advisorContext', () => {
     const ctx = advisorContext(makeSnapshot({
       asOf: { capitalDate: null, closedMonth: null, openMonths: [], today: '2031-07-03' },
       capital: null,
+      openLoans: [],
       cashflow: { ...s.cashflow, closedMonth: null, rows: [], avg3m: { months: 0, incomePerMonth: 0, expensePerMonth: 0, passivePerMonth: 0, netPerMonth: 0, ratePct: null }, avg12m: { months: 0, incomePerMonth: 0, expensePerMonth: 0, passivePerMonth: 0, netPerMonth: 0, ratePct: null } },
     }), TODAY)
     expect(ctx).toMatchObject({ month: null, months: 0, incomePerMonth: 0, expensePerMonth: 0, recent: { months: 0, incomePerMonth: 0, expensePerMonth: 0 }, fundExpense: null, loanPaymentsPerMonth: 0, liquid: null, closed: null, earners: [], sharedActivePerMonth: 0, incomeCurrencies: [], coverage: [], rateless: { loans: [], goals: [] } })

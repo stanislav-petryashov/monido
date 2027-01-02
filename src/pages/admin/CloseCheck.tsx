@@ -12,6 +12,10 @@ export function CloseCheck({ id, check, month, total }: { id: string; check: Mon
   const fits = Math.abs(check.gap) < 1
   // an unfinished month is not judged: the accounts still empty may hold the difference
   const wrong = check.material && !partial
+  // a loan paid straight to the seller, or a purchase paid past the accounts: half the gap or more, and it moves it that way
+  const moved = check.gap > 0 ? check.borrowed : check.bought
+  const hint = moved >= Math.abs(check.gap) / 2 ? (check.gap > 0 ? 'maybeBorrowed' : 'maybeBought')
+    : check.depositsUnknown ? 'maybeDeposit' : check.gap > 0 ? 'maybeExpense' : 'maybeIncome'
   return (
     <section className="card card--p" aria-labelledby={id}>
       <div className="panel-head">
@@ -32,7 +36,7 @@ export function CloseCheck({ id, check, month, total }: { id: string; check: Mon
           <dd>{!fits && amount(Math.abs(check.gap))}</dd>
         </div>
       </dl>
-      {wrong && <p className="note">{check.suspect ? t(check.suspect.why === 'zeros' ? 'data.close.check.maybeZeros' : 'data.close.check.maybeNew', { name: check.suspect.name }) : t(check.depositsUnknown ? 'data.close.check.maybeDeposit' : check.gap > 0 ? 'data.close.check.maybeExpense' : 'data.close.check.maybeIncome')}</p>}
+      {wrong && <p className="note">{check.suspect ? t(check.suspect.why === 'zeros' ? 'data.close.check.maybeZeros' : 'data.close.check.maybeNew', { name: check.suspect.name }) : t(`data.close.check.${hint}`)}</p>}
     </section>
   )
 }

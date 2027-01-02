@@ -141,6 +141,7 @@
       "savingMeta_one": "on average over {{count}} month.",
       "savingMeta_other": "on average over {{count}} months.",
       "savingMetaOne": "for {{months}}.",
+      "savingLoans": "Loans are counted at today’s payments.",
       "extra": "To make every deadline, {{amount}} more is needed",
       "enough": "That covers every deadline, with {{amount}} to spare",
       "needOff": "Needed a month",

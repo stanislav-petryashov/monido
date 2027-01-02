@@ -719,12 +719,6 @@
     "accounts": "Cuentas",
     "history": "Historial de cambios",
     "setup": "Configuración paso a paso",
-    "group": {
-      "main": "Principal",
-      "money": "Dinero",
-      "planning": "Planificación",
-      "settings": "Ajustes"
-    },
     "assets": "Activos",
     "availableMoney": "Dinero disponible",
     "settings": "Ajustes",

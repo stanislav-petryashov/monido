@@ -1,4 +1,4 @@
-import { useId, type KeyboardEvent } from 'react'
+import { useId, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MonthFlow, MonthTotals } from '../../domain/types'
 import { COMPACT_LEFT, distinctTickLabels, labelLane, RIGHT, round1 } from '../../components/charts/chartFrame'
@@ -24,13 +24,15 @@ const known = (m: MonthFlow | undefined): m is MonthTotals => !!m && m.net !== n
 
 /**
  * "By month": income in the primary colour and expenses in grey as two lines on a scale from zero, a dot on the period's
- * last month. The month that overspent most is named at its peak. Each month's column is a button with its three figures as its name
- * and title. A month whose totals are unknown breaks the lines; its figures read "—".
+ * last month. The month that overspent most is named at its peak. Each month's column is a button with its three figures as its
+ * name; the sums of the month under the pointer or in focus, else of the last one, stand in the key. A month whose totals are unknown breaks the lines; its figures read "—".
  */
 export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps) {
   const { t } = useTranslation()
   const titleId = useId()
   const { ref, width: W } = useChartFrame(520)
+  const [over, setOver] = useState<string | null>(null)
+  const [focused, setFocused] = useState<string | null>(null)
   const values = months.filter(known).flatMap(m => [m.income, m.expense])
   const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values))
   const labels = distinctTickLabels(ticks, fmtCompact)
@@ -39,7 +41,7 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
   const x = (i: number) => round1(left + i * step)
   const y = (v: number) => round1(TOP + (1 - (v - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * (H - TOP - BOTTOM))
   const line = (pick: (m: MonthTotals) => number) => months.map((m, i) => (known(m) ? `${known(months[i - 1]) ? 'L' : 'M'}${x(i)} ${y(pick(m))}` : '')).join(' ')
-  const end = months[last]
+  const end = months[last], read = months.find(m => m.month === (over ?? focused)) ?? end
   const every = Math.max(1, Math.ceil(LABEL_ROOM / step))
   const overspent = months.filter(known).filter(m => Math.round(m.net) < 0)
   const worst = overspent.length > 0 ? overspent.reduce((a, b) => (b.net < a.net ? b : a)) : null
@@ -71,14 +73,14 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
           : []))).map(l => <text key={l.month} className="cf-months__t" x={l.x} y={H - 6} textAnchor={l.anchor}>{l.text}</text>)}
         {months.map((m, i) => (
           <rect key={`hit-${m.month}`} className="cf-months__hit" role="button" tabIndex={0} aria-label={columnName(m)} aria-pressed={i === last}
-            x={round1(x(i) - step / 2)} y={0} width={round1(step)} height={H} onClick={() => onPick(m.month)} onKeyDown={onKey(m.month)}>
-            <title>{columnName(m)}</title>
-          </rect>
+            x={round1(x(i) - step / 2)} y={0} width={round1(step)} height={H} onClick={() => onPick(m.month)} onKeyDown={onKey(m.month)}
+            onPointerEnter={() => setOver(m.month)} onPointerLeave={() => setOver(null)} onFocus={() => setFocused(m.month)} onBlur={() => setFocused(null)} />
         ))}
       </svg>
       <div className="chart-key" aria-hidden="true">
-        <span className="cf-key--income"><i />{t('cashflowPage.chart.income')}</span>
-        <span className="cf-key--expense"><i />{t('cashflowPage.chart.expenses')}</span>
+        <span>{fmtMonth(read.month)}</span>
+        <span className="cf-key--income"><i />{t('cashflowPage.chart.income')} {money(read.income)}</span>
+        <span className="cf-key--expense"><i />{t('cashflowPage.chart.expenses')} {money(read.expense)}</span>
       </div>
       {worst && <p className="sr-only">{t(overspent.length > 1 ? 'cashflowPage.chart.overspentMost' : 'cashflowPage.chart.overspent', { month: capitalize(worst.month.slice(0, 4) === end.month.slice(0, 4) ? fmtInMonth(worst.month) : monthPhrase(t, 'inMonthYear', worst.month)), amount: fmt(-worst.net) })}</p>}
     </section>
