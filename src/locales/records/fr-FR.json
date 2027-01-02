@@ -1123,7 +1123,7 @@
         "custom": "Vos propres catégories s’ajoutent dans <records>Catégories</records>.",
         "saved": "Catégories enregistrées",
         "notSaved": "Non enregistré : {{error}}",
-        "addUsual": "Ajouter les lignes habituelles : {{lines}}"
+        "asIn": "Comme {{inMonth}}"
       },
       "flows": {
         "coverage": {
@@ -1151,7 +1151,6 @@
           "oneOff": "exceptionnel",
           "oneOffLabel": "Revenu exceptionnel",
           "oneOffHint": "Une prime, un remboursement d’impôt, un gain. Les plans n’en tiennent pas compte ; un 13e mois versé chaque année n’est pas exceptionnel.",
-          "incomeKindHint": "Actifs : salaire, entreprise. Passifs : dividendes, intérêts, loyers, prestations.",
           "fixedHint": "Le sens et le type de revenus ne peuvent pas changer : des lignes en dépendent déjà.",
           "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre",
           "showAll": "Tout afficher : {{count}}",
@@ -1159,18 +1158,12 @@
           "as": {
             "mandatory": "obligatoire",
             "optional": "facultative",
-            "active": "actif",
-            "passive": "passif",
             "system": "système (depuis les crédits)"
           }
         },
         "direction": {
           "income": "Revenus",
           "expense": "Dépenses"
-        },
-        "kind": {
-          "active": "Actifs",
-          "passive": "Passifs"
         },
         "breakdown": {
           "title": "Catégories par mois",

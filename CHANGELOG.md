@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 
+- Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with last month's in grey.
+
 ### Changed
 
 - Fewer captions on every page: what a bar, a mark or an icon shows is no longer repeated in words, and a word that stood in every row is a column heading or gone. Screen readers still get the full phrases.

@@ -10,10 +10,11 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { accountKey } from '../../domain/accounts'
 import { monthTotals } from '../../domain/cashflow'
+import { shiftMonth } from '../../domain/dates'
 import { unsplitTotals } from '../../domain/unsplitTotals'
 import type { SpendingRecords } from '../../domain/api'
 import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
-import { allocationSummary } from '../../domain/spending'
+import { allocationSummary, lastLines, type LastLine } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
 import { setQueryParams } from '../../lib/queryAddress'
@@ -168,7 +169,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                     ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
                     : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
                 </>}
-                {open && <InlineEditor account={a} categories={categories} onCancel={() => { const back = holdFocus(); setEditing(null); back() }}
+                {open && <InlineEditor account={a} last={lastLines(data.accounts, a.month, a.bank, a.member)} categories={categories} onCancel={() => { const back = holdFocus(); setEditing(null); back() }}
                   onSave={async (items, base) => { const back = holdFocus(); const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) { setEditing(null); back() } return done }} />}
               </li>
             )
@@ -247,8 +248,9 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
  * remainders updating as one types, the lines replaced as a whole on Save. Enter saves, Escape cancels (asking first
  * when something was typed); a refused save (409 row_changed) keeps it open with what was typed.
  */
-function InlineEditor({ account, categories, onSave, onCancel }: {
+function InlineEditor({ account, last, categories, onSave, onCancel }: {
   account: Account
+  last: LastLine[]
   categories: SpendingCategory[]
   /** `base` — the lines as they were when the editor opened: lines saved meanwhile elsewhere make the server refuse (409) */
   onSave: (items: AllocationItem[], base: AllocationItem[]) => Promise<boolean>
@@ -284,7 +286,7 @@ function InlineEditor({ account, categories, onSave, onCancel }: {
   return (
     <form className="breakdown-editor" onSubmit={e => void submit(e)} onKeyDown={onKeyDown} aria-label={t(`${P}.breakDownTitle`, { name: accountName(account), month: fmtMonth(account.month) })}>
       <AllocationEditor account={accountName(account)} categories={categories} totals={account.totals} items={base} allocated={allocated}
-        mode="explicit" onChange={(items, invalid) => { setDirty(true); setEdit({ items, invalid }) }} />
+        previous={{ month: shiftMonth(account.month, -1), lines: last }} mode="explicit" onChange={(items, invalid) => { setDirty(true); setEdit({ items, invalid }) }} />
       <div className="breakdown-editor__foot">
         <p className="note">{t(`${P}.editorNote`)}</p>
         <button type="button" className="btn btn--quiet" onClick={() => void cancel()}>{t('common.cancel')}</button>

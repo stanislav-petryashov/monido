@@ -259,6 +259,9 @@
 /* a line: the category (the rest of the width), the amount, the remove button */
 .allocation-line { display: grid; grid-template-columns: minmax(0, 1fr) 9rem auto; gap: var(--sp-1); align-items: start; max-width: 560px; }
 .allocation-line__amount { min-width: 0; }
+/* inside the month's table, whose dropdowns are as wide and as high as its text */
+.close-table .allocation-line .select { display: block; }
+.close-table .allocation-line .admin-select { width: 100%; height: auto; min-height: 40px; }
 .allocation-line > .icon-btn { color: var(--text-3); }
 /* the panel row under an account spans the table */
 .close-table__panel > td { padding: var(--sp-15) var(--sp-2) var(--sp-2); }
@@ -430,7 +433,7 @@ html:has(.close-bar) { scroll-padding-block: 4rem 7rem; }
 .close-ops { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-05) var(--sp-1); }
 .close-ops__none { flex: none; min-height: 32px; height: 32px; font-size: var(--fs-sm); }
 .close-ops__summary { display: grid; gap: var(--sp-05); flex: 1; color: var(--text-2); font-weight: 400; text-align: start; }
-.close-ops__summary > span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--sp-1); }
+.close-ops__summary > span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--sp-05); }
 .close-ops__summary b { color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { grid-column: 1 / -1; }
 .close-owner .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { padding: 0 0 var(--sp-2); padding-inline-start: calc(var(--sp-3) + var(--sp-05) + var(--sp-15)); }

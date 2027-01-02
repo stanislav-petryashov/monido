@@ -1033,7 +1033,7 @@
         "custom": "你自己的分类在<records>分类</records>中添加。",
         "saved": "分类已保存",
         "notSaved": "未保存：{{error}}",
-        "addUsual": "添加常用条目：{{lines}}"
+        "asIn": "与{{inMonth}}相同"
       },
       "flows": {
         "coverage": {
@@ -1061,7 +1061,6 @@
           "oneOff": "一次性",
           "oneOffLabel": "一次性收入",
           "oneOffHint": "奖金、退税、奖品。计划不把它算在内；每年都发的十三薪不算一次性。",
-          "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、补贴。",
           "fixedHint": "方向和收入类型无法更改：已有明细行依赖它们。",
           "mandatoryHint": "顾问据此算出还剩多少钱用于生活",
           "showAll": "显示全部：{{count}}",
@@ -1069,18 +1068,12 @@
           "as": {
             "mandatory": "必要",
             "optional": "可选",
-            "active": "主动",
-            "passive": "被动",
             "system": "系统（来自贷款）"
           }
         },
         "direction": {
           "income": "收入",
           "expense": "支出"
-        },
-        "kind": {
-          "active": "主动",
-          "passive": "被动"
         },
         "breakdown": {
           "title": "按月分类",

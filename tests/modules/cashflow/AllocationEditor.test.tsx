@@ -60,14 +60,14 @@ describe('AllocationEditor', () => {
 
   it('with one income total filled in and the other not, the header says each flow’s own state instead of “Of —”', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [], allocated: { active: 0, passive: 0, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0 of 5,000 split; Passive: total not filled in')
+    expect(text(group('Income'))).toContain('Salary and earnings: 0 of 5,000 split; Interest, rent, dividends: total not filled in')
     expect(text(group('Income'))).not.toContain('Of —')
-    expect(within(group('Income')).getByText(/^Active:/)).not.toHaveClass('allocation__summary--over')
+    expect(within(group('Income')).getByText(/^Salary and earnings:/)).not.toHaveClass('allocation__summary--over')
   })
 
   it('a flow whose total is not filled in still says how much is already allocated to it', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [{ categoryId: 12, amount: 200 }], allocated: { active: 0, passive: 200, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0 of 5,000 split; Passive: 200 split, total not filled in')
+    expect(text(group('Income'))).toContain('Salary and earnings: 0 of 5,000 split; Interest, rent, dividends: 200 split, total not filled in')
   })
 
   it('lines over the one total filled in say so, though the other total is not filled in yet', () => {

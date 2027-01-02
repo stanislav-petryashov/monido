@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allocatedByFlow, allocationExcess, allocationSummary, categorisedMonths, mandatorySpending, steadyLines, totalsOfLines } from '../../src/domain/spending'
+import { allocatedByFlow, allocationExcess, allocationSummary, categorisedMonths, mandatorySpending, lastLines, totalsOfLines } from '../../src/domain/spending'
 import type { CashflowRowBase, CategorySpendingInput, FlowLineInput, RateLookup, SpendingCategory, Warning } from '../../src/domain/types'
 
 const rateAt: RateLookup = () => ({ RUB: 75, EUR: 0.9 })
@@ -269,16 +269,16 @@ describe('allocatedByFlow and allocationSummary (the allocation editor\'s header
   })
 })
 
-describe('steadyLines', () => {
+describe('lastLines', () => {
   const acc = (month: string, items: { categoryId: number; amount: number }[], bank = 'Quillmark Bank') => ({ month, bank, member: 'Robin', items })
-  const of = (accounts: ReturnType<typeof acc>[]) => steadyLines(accounts, '2030-06', 'Quillmark Bank', 'Robin')
+  const of = (accounts: ReturnType<typeof acc>[]) => lastLines(accounts, '2030-06', 'Quillmark Bank', 'Robin')
 
-  it('offers last month’s lines that repeat exactly in one of the two months before', () => {
+  it('offers last month’s lines and marks the ones that repeat exactly in one of the two months before', () => {
     expect(of([
       acc('2030-05', [{ categoryId: 1, amount: 1200 }, { categoryId: 2, amount: 31 }, { categoryId: 3, amount: 400 }]),
       acc('2030-04', [{ categoryId: 1, amount: 1200 }, { categoryId: 2, amount: 30 }]),
       acc('2030-03', [{ categoryId: 2, amount: 31 }]),
-    ])).toEqual([{ categoryId: 1, amount: 1200 }, { categoryId: 2, amount: 31 }])
+    ])).toEqual([{ categoryId: 1, amount: 1200, steady: true }, { categoryId: 2, amount: 31, steady: true }, { categoryId: 3, amount: 400, steady: false }])
   })
 
   it('ignores other accounts, the month itself and months older than three', () => {
@@ -287,7 +287,7 @@ describe('steadyLines', () => {
       acc('2030-05', [{ categoryId: 1, amount: 1200 }]),
       acc('2030-04', [{ categoryId: 1, amount: 1200 }], 'Orb Card'),
       acc('2030-02', [{ categoryId: 1, amount: 1200 }]),
-    ])).toEqual([])
+    ])).toEqual([{ categoryId: 1, amount: 1200, steady: false }])
     expect(of([])).toEqual([])
   })
 })

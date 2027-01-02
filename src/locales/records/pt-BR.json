@@ -1123,7 +1123,7 @@
         "custom": "Suas próprias categorias são adicionadas em <records>Categorias</records>.",
         "saved": "Categorias salvas",
         "notSaved": "Não salvo: {{error}}",
-        "addUsual": "Adicionar as linhas habituais: {{lines}}"
+        "asIn": "Como {{inMonth}}"
       },
       "flows": {
         "coverage": {
@@ -1151,7 +1151,6 @@
           "oneOff": "pontual",
           "oneOffLabel": "Receita pontual",
           "oneOffHint": "Um bônus, uma restituição de imposto, um prêmio. Os planos não contam com isso; o 13º salário, que vem todo ano, não é pontual.",
-          "incomeKindHint": "Ativa: salário, negócio. Passiva: dividendos, juros, aluguel, benefícios.",
           "fixedHint": "A direção e o tipo de receita não podem mudar: já há linhas que dependem deles.",
           "mandatoryHint": "Com elas, o Consultor calcula quanto sobra para viver",
           "showAll": "Mostrar todas: {{count}}",
@@ -1159,18 +1158,12 @@
           "as": {
             "mandatory": "obrigatória",
             "optional": "opcional",
-            "active": "ativa",
-            "passive": "passiva",
             "system": "do sistema (dos empréstimos)"
           }
         },
         "direction": {
           "income": "Receitas",
           "expense": "Despesas"
-        },
-        "kind": {
-          "active": "Ativa",
-          "passive": "Passiva"
         },
         "breakdown": {
           "title": "Categorias por mês",

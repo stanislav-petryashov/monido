@@ -158,7 +158,7 @@ function readChange(e: ChangeEntry, mask: boolean): { names: string[]; category:
     if ((key === 'date' || key.endsWith('_date')) && typeof value === 'string') return fmtDayNumeric(value)
     if (key === 'month' && typeof value === 'string') return fmtMonthYear(value)
     if (key === 'kind' && ['mandatory', 'optional', 'loan_payment'].includes(String(value))) return t(`modules.cashflow.spending.kind.${value}`)
-    if (key === 'flow' && ['expense', 'active', 'passive'].includes(String(value))) return t(value === 'expense' ? 'modules.cashflow.flows.direction.expense' : `modules.cashflow.flows.kind.${value}`)
+    if (key === 'flow' && ['expense', 'active', 'passive'].includes(String(value))) return t(value === 'expense' ? 'modules.cashflow.flows.direction.expense' : `data.field.${value}`)
     if (key === 'category_id') return typeof source.category_name === 'string' && source.category_name ? source.category_name : t('data.journal.human.categoryUnavailable', { id: show(value) })
     if (['available', 'enabled', 'one_off'].includes(key)) return t(value ? 'data.journal.human.yes' : 'data.journal.human.no')
     return show(value)
