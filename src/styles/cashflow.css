@@ -48,13 +48,13 @@
 .cf-months { margin-top: var(--sp-15); }
 .cf-months__grid { stroke: var(--rule); }
 .cf-months__income, .cf-months__expense { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.cf-months__expense { stroke: var(--chart-6); }
+.cf-months__expense { stroke: var(--chart-6); stroke-dasharray: 5 4; }
 .cf-months__dot { fill: var(--primary); }
 .cf-months__dot--expense { fill: var(--chart-6); }
 .cf-months__hit { fill: transparent; cursor: pointer; }
 .cf-months__hit:focus-visible { outline: none; stroke: var(--primary); stroke-width: 2; }
 .cf-key--income > i { border-color: var(--primary); }
-.cf-key--expense > i { border-color: var(--chart-6); }
+.cf-key--expense > i { border-color: var(--chart-6); border-style: dashed; }
 
 /* A kind of expense with its sum over its category rows: the name, a bar against the largest category, the amount, the difference from the usual */
 .cf-list { display: flex; flex-direction: column; }

@@ -127,7 +127,7 @@ describe('Month-close wizard', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     fireEvent.click(screen.getByRole('button', { name: 'No income or expenses this month' }))
-    for (const col of ['Active income', 'Passive income', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
+    for (const col of ['Salary and earnings', 'Interest, rent, dividends', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
   })
 

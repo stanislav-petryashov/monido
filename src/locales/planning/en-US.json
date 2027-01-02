@@ -130,16 +130,6 @@
         "emergency_months": "You are {{amount}} short of a reserve for {{goal}}."
       },
       "notYet": "Not yet",
-      "plain": {
-        "savings_rate": "How much of the income you put aside",
-        "emergency_months": "How long the money lasts without income",
-        "fi_rate": "Rent, interest and dividends",
-        "debt_to_asset": "Debts as a part of everything you have",
-        "real_growth_yoy": "How much faster net worth grew than prices",
-        "avg_debt_rate": "What banks charge for the loans in a year",
-        "consumer_debt_months": "All loans except the mortgage",
-        "debt_payment_ratio": "How much of the income goes to loans"
-      },
       "moreOn": "More on the {{page}} page",
       "fine": "In good shape",
       "ungraded": "Not graded",

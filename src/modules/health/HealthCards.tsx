@@ -12,7 +12,7 @@ import { AboutMetrics } from './AboutMetrics'
 import { useDashboard } from '../../lib/dashboardState'
 import { fmtMonths, fmtNum, fmtPct } from '../../lib/formatters'
 import { healthCardView } from '../../lib/healthCard'
-import { unitSuffix } from '../../lib/metricText'
+import { metricTitle, unitSuffix } from '../../lib/metricText'
 import { calculationWarnings } from '../../lib/snapshotSelectors'
 import { useCan } from '../../lib/rights'
 import { useHealthScore, useSnapshot } from '../../lib/useFinanceData'
@@ -88,7 +88,7 @@ export function HealthCards({ extras }: { extras: CardExtras }) {
                 <StatusCard
                   key={key}
                   label={t(`modules.health.label.${key}`)}
-                  plain={t(`modules.health.plain.${key}`)}
+                  term={metricTitle(key)}
                   value={healthCardView(key, metric).formattedValue}
                   zone={metric.zone}
                   ungraded={metric.zone === null && metric.value !== null ? t('modules.health.notYet') : undefined}

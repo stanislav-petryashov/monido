@@ -152,6 +152,7 @@ describe('deposits and withdrawals of an investment account', () => {
     expect(parseDraft({ rows: [{ ...broker(), deposited: 5 }] }).rows[0].deposited).toBe(5)
     expect(parseDraft({ rows: [broker()] }).rows[0]).not.toHaveProperty('deposited')
     expect(() => parseDraft({ rows: [{ ...broker(), deposited: 'x' }] })).toThrow(/deposited/)
+    expect(() => parseDraft({ rows: [{ ...broker(), balance: 1e21 }] })).toThrow(/balance/)
     const prev = [bal('2030-05-31', 'Orb Broker', 800, 'Robin', 'USD', 'broker'), bal('2030-05-31', 'Quillmark Bank', 1)]
     const rows = accountsFor('2030-05', prev, [], [], { rows: [broker({ deposited: 5 }), row({ deposited: 9 })] })
     expect(rows.find(r => r.name === 'Orb Broker')?.deposited).toBe(5)

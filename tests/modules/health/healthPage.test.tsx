@@ -194,9 +194,11 @@ describe('Financial health page', () => {
     expect(card('debt_to_asset')!.querySelector('.cmp__row')).toBeNull()
   })
 
-  it('the loan payment card says it is a share of income', () => {
+  it('a row says one plain line; the term is inside', () => {
     renderWithSnapshot(<HealthPage />, makeSnapshot())
-    expect(within(card('debt_payment_ratio')!).getByText('Loan payments to income')).toBeInTheDocument()
+    const row = card('debt_payment_ratio')!
+    expect(row.querySelector('.status__label')!.textContent).toBe('Income that goes to loans')
+    expect(row.querySelector('.status__body')).toHaveTextContent('Loan payments to income')
   })
 
   it('puts incomplete balance and cash-flow warnings beside the metrics without unrelated goal warnings', () => {

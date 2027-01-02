@@ -542,6 +542,12 @@ describe('AmountInput', () => {
     expect(raw()).toBe('7')
   })
 
+  it('pasting the same number over the whole field keeps every digit', () => {
+    render(<Harness initial="65000" />)
+    fireEvent.input(screen.getByLabelText('Sum'), { target: { value: '65000' }, inputType: 'insertFromPaste' })
+    expect(raw()).toBe('65000')
+  })
+
   it('a paste still reads "12,345" as a thousand', () => {
     render(<Harness />)
     fireEvent.input(screen.getByLabelText('Sum'), { target: { value: '12,345' }, inputType: 'insertFromPaste' })

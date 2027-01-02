@@ -149,7 +149,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
               id, name: t(key(s.key)), type: 'line', smooth: false, connectNulls, showSymbol: true, symbol: 'emptyCircle', lineStyle: { width: 2, color, type: s.key === 'capitalReal' ? 'dashed' : 'solid' }, itemStyle: { color },
               data: data.map((value, i) => ({ value, symbolSize: marker && value !== null && i === last ? 7 : 0 })),
             })
-            if (!now || overview) return [{ ...line(s.key, hue, s.values, false, true), ...(overview && { areaStyle: { color: resolveColor('--primary-16'), origin: 'start' } }) }]
+            if (!now || overview) return [line(s.key, hue, s.values, false, true)]
             // the last segment: the end point and the one before it (a missing month between them is bridged)
             const ends = s.values.map((v, i) => (i === last || i === previous ? v : null))
             return [line(s.key, resolveColor('--bar'), s.values, false, false), line(`${s.key}-now`, hue, ends, true, true)]

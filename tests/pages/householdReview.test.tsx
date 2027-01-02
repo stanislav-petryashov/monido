@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react'
 import { HouseholdReview } from '../../src/pages/overview/HouseholdReview'
+import type { MonthChange } from '../../src/domain/types'
 import { demoFamilyData } from '../helpers/demoFamily'
 import { renderWithSnapshot, stubPrivacyOn } from '../helpers/render'
 
@@ -27,6 +28,12 @@ it('shows missing months and partial amounts without substituting a previous mon
   expect(screen.getByRole('heading', { name: 'October for the family' })).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Expenses' })).toBeNull()
   expect(screen.queryByRole('list')).toBeNull()
+})
+
+it('a month that adds up has no row for what is left of rounding', () => {
+  const last = snapshot.capitalChange.at(-1)!
+  show({ ...snapshot, capitalChange: [...snapshot.capitalChange.slice(0, -1), { ...last, rows: { ...(last as MonthChange).rows, unexplained: 0.3 } } as MonthChange] })
+  expect(screen.queryByText('Unexplained')).toBeNull()
 })
 
 it('masks amounts and omits proportional bars in privacy mode', () => {

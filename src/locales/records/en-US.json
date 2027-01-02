@@ -41,8 +41,8 @@
       "date": "Date",
       "amount": "Amount",
       "balance": "Balance",
-      "active": "Active income",
-      "passive": "Passive income",
+      "active": "Salary and earnings",
+      "passive": "Interest, rent, dividends",
       "expense": "Expense",
       "inCurrency": "{{label}}, {{currency}}"
     },

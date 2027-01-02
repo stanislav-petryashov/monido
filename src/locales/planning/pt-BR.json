@@ -131,16 +131,6 @@
         "emergency_months": "Faltam {{amount}} para ter uma reserva de {{goal}}."
       },
       "notYet": "Ainda não",
-      "plain": {
-        "savings_rate": "Quanto das receitas você guarda",
-        "emergency_months": "Quanto tempo o dinheiro dura sem receita",
-        "fi_rate": "Aluguéis, juros e dividendos",
-        "debt_to_asset": "As dívidas como parte de tudo o que você tem",
-        "real_growth_yoy": "Quanto o patrimônio líquido cresceu mais rápido que os preços",
-        "avg_debt_rate": "Quanto os bancos cobram pelos empréstimos em um ano",
-        "consumer_debt_months": "Todos os empréstimos, menos o financiamento imobiliário",
-        "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
-      },
       "moreOn": "Mais na página {{page}}",
       "fine": "Em ordem",
       "ungraded": "Sem avaliação",

@@ -62,7 +62,7 @@ export function useMaskedInput(value: string, onChange: (canonical: string) => v
       return
     }
     const next = mask(before + inserted + after)
-    if (inserted === '' && raw.length < display.length && next === value) {
+    if (!inputType.startsWith('insert') && inserted === '' && raw.length < display.length && next === value) {
       // a deleted group separator would come straight back: the digit beyond it goes instead
       const forward = inputType === 'deleteContentForward'
       const kept = forward ? before : dropDigit(before, 'last')

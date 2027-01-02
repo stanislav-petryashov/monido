@@ -150,3 +150,8 @@ it.each([['2031-03', 2, 'right'], ['2031-01', 0, 'left']] as const)('on a wide s
   expect([style.left, style.right].map(v => v !== '')).toEqual(edge === 'left' ? [true, false] : [false, true])
   expect(container.querySelector('.capital-chart__readout')).toBeNull()
 })
+
+it('Overview draws net worth as a line without a fill: the axis does not start at zero', () => {
+  render(<AreaChart {...props} overview />)
+  expect(captured.option.series[0].areaStyle).toBeUndefined()
+})

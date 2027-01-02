@@ -11,6 +11,11 @@ describe('parseAmount', () => {
     expect(parseAmount('9'.repeat(309))).toEqual({ value: null, invalid: true })
   })
 
+  it('refuses an amount past a trillion: a key held down, not money', () => {
+    expect(parseAmount('999999999999')).toEqual({ value: 999999999999, invalid: false })
+    expect(parseAmount('999999999999999999999')).toEqual({ value: null, invalid: true })
+  })
+
   it('treats an empty field as not filled, not as an error', () => {
     expect(parseAmount('')).toEqual({ value: null, invalid: false })
     expect(parseAmount('   ')).toEqual({ value: null, invalid: false })

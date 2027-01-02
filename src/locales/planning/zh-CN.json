@@ -129,16 +129,6 @@
         "emergency_months": "距离够用{{goal}}的储备还差{{amount}}。"
       },
       "notYet": "暂无",
-      "plain": {
-        "savings_rate": "收入中存下了多少",
-        "emergency_months": "没有收入时钱能用多久",
-        "fi_rate": "租金、利息和股息",
-        "debt_to_asset": "负债占你所拥有一切的比例",
-        "real_growth_yoy": "净资产增长比物价快多少",
-        "avg_debt_rate": "银行每年对贷款收取多少",
-        "consumer_debt_months": "除房贷外的所有贷款",
-        "debt_payment_ratio": "收入中有多少用于还贷"
-      },
       "moreOn": "更多内容见{{page}}页面",
       "fine": "状况良好",
       "ungraded": "未评估",

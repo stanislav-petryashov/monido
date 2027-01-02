@@ -594,11 +594,11 @@ describe('Accounts screen after a failed atomic write', () => {
     renderPage(<DataPage screen={AccountsView} />)
     fireEvent.click(await correctButton('May 2031'))
     fireEvent.change(screen.getByLabelText('Balance'), { target: { value: '222' } })
-    fireEvent.change(screen.getByLabelText('Active income'), { target: { value: '50' } })
+    fireEvent.change(screen.getByLabelText('Salary and earnings'), { target: { value: '50' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('boom')
     expect(screen.getByLabelText('Balance')).toHaveValue('222')
-    expect(screen.getByLabelText('Active income')).toHaveValue('50')
+    expect(screen.getByLabelText('Salary and earnings')).toHaveValue('50')
     expect(sent(fetchMock, WRITES)).toEqual([{ method: 'POST', url: '/api/accounts/month', body: { account: { name: 'Bank', member: 'Robin' }, month: '2031-05', balance: 222, active: 50, passive: null, expense: null,
       // the month as the form opened it: a balance, no flow row
       expected: { balance: 100, active: null, passive: null, expense: null } } }])
@@ -733,7 +733,7 @@ describe('Accounts month editor', () => {
     fireEvent.click(await correctButton('May 2031'))
     expect(screen.getByLabelText('Balance')).toHaveValue('100')
     await waitFor(() => expect(screen.queryByLabelText('Expense')).toBeNull())
-    expect(screen.queryByLabelText('Active income')).toBeNull()
+    expect(screen.queryByLabelText('Salary and earnings')).toBeNull()
   })
 
   it('a flow-only month opens with an empty balance: correcting its expense sends no balance, not a typed-for-you zero', async () => {

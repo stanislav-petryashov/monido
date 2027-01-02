@@ -523,7 +523,7 @@
       "missing": "not filled in: {{fields}}",
       "negative": "negative value: {{fields}}",
       "loan_payment": "Loan payment “{{name}}”: enter an amount (zero if nothing was paid)",
-      "over_allocated": "the lines by category ({{lines, amount}}) exceed the {{flow}} ({{total, amount}}): lower a line or raise the total"
+      "over_allocated": "the lines by category ({{lines, amount}}) exceed {{flow}} ({{total, amount}}): lower a line or raise the total"
     },
     "loans": {
       "title": "Loan payments",
@@ -536,8 +536,8 @@
     },
     "field": {
       "balance": "balance",
-      "active": "active income",
-      "passive": "passive income",
+      "active": "“Salary and earnings”",
+      "passive": "“Interest, rent, dividends”",
       "expense": "expenses"
     },
     "problemAccount": "“{{name}}”: {{problem}}",
@@ -1040,14 +1040,14 @@
     "health": {
       "route": "Financial health",
       "label": {
-        "savings_rate": "Savings rate",
-        "emergency_months": "Emergency fund",
-        "fi_rate": "Covered by passive income",
-        "debt_to_asset": "Debt to assets",
-        "real_growth_yoy": "Real growth over the year",
-        "avg_debt_rate": "Debt interest rate",
-        "consumer_debt_months": "Consumer debt",
-        "debt_payment_ratio": "Loan payments to income"
+        "savings_rate": "Income you put aside",
+        "emergency_months": "How long the money lasts without income",
+        "fi_rate": "Rent, interest and dividends cover expenses",
+        "debt_to_asset": "Debts out of everything you have",
+        "real_growth_yoy": "Net worth grew faster than prices over the year",
+        "avg_debt_rate": "What banks charge for loans in a year",
+        "consumer_debt_months": "Loans except the mortgage",
+        "debt_payment_ratio": "Income that goes to loans"
       },
       "noData": "Not enough data for an assessment",
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",

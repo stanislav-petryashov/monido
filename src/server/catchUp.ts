@@ -13,10 +13,8 @@ import type { CatchUpState, MonthCloseState } from '../domain/api'
 import { accountKey } from '../domain/accounts'
 import { catchUpMonths, catchUpProblems, catchUpRows, catchUpWrites, draftHasData, type CatchUpRow } from '../domain/catchUp'
 import { monthOf } from '../domain/dates'
-import { accountsFor, hintsFor, openMonths, type MonthDraft } from '../domain/monthClose'
+import { accountsFor, hintsFor, MAX_AMOUNT, openMonths, type MonthDraft } from '../domain/monthClose'
 import { moduleHasEntries } from '../modules/monthEntries'
-
-const MAX_BALANCE = 1e12
 
 /** The months' wizard drafts; `pending`: a draft being saved in the same plan, read instead of the stored one */
 async function draftsOf(db: Database, months: readonly string[], pending: Readonly<Record<string, MonthDraft>>): Promise<Record<string, MonthDraft | null>> {
@@ -80,7 +78,7 @@ export async function getCatchUpState(db: Database, now = new Date()): Promise<C
 }
 
 const isBalance = (v: unknown): v is number | null =>
-  v === null || (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < MAX_BALANCE && Math.round(v * 100) / 100 === v)
+  v === null || (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < MAX_AMOUNT && Math.round(v * 100) / 100 === v)
 
 /** The typed cells, in the grid's own rows: the body must name exactly the grid's accounts, in order, with a cell per month. */
 function typedRows(body: unknown, state: CatchUpState): CatchUpRow[] {

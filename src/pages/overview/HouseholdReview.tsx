@@ -66,7 +66,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       total = change.end - change.start
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
       for (const [id, amount] of Object.entries(change.rows)) {
-        if (amount) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey, t) })
+        // under half a unit is rounding, not a cause
+        if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey, t) })
       }
     } else {
       note = capitalize(t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) }))

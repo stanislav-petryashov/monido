@@ -19,10 +19,10 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     stubState(withHints, () => withHints)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    const active = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' })
+    const active = screen.getByRole('textbox', { name: 'Salary and earnings: Quillmark Bank' })
     const cell = active.closest<HTMLElement>('.close-ops__field')!
     expect(within(cell).getByText('in May: 5,000')).toBeInTheDocument()
-    expect(within(cell).getByRole('button', { name: 'Use 5,000 for Active income: Quillmark Bank' })).toBeInTheDocument()
+    expect(within(cell).getByRole('button', { name: 'Use 5,000 for Salary and earnings: Quillmark Bank' })).toBeInTheDocument()
     const expense = screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }).closest<HTMLElement>('.close-ops__field')!
     expect(within(expense).getByText('in May: 3,100')).toBeInTheDocument()
     expect(within(expense).queryByRole('button', { name: /^Use/ })).toBeNull()
@@ -32,11 +32,11 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     stubState(withHints, () => withHints)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    const active = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' })
+    const active = screen.getByRole('textbox', { name: 'Salary and earnings: Quillmark Bank' })
     expect(active).toHaveValue('')
-    fireEvent.click(screen.getByRole('button', { name: 'Use 5,000 for Active income: Quillmark Bank' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Use 5,000 for Salary and earnings: Quillmark Bank' }))
     expect(active).toHaveValue('5,000')
-    expect(screen.queryByRole('button', { name: 'Use 5,000 for Active income: Quillmark Bank' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Use 5,000 for Salary and earnings: Quillmark Bank' })).toBeNull()
   })
 
   it('the row menu fills only the empty steady fields, never the balance or a figure that changed', async () => {
@@ -45,8 +45,8 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Actions: Quillmark Bank' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Fill steady figures (2)' }))
     fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveValue('5,000')
-    expect(screen.getByLabelText('Passive income: Quillmark Bank')).toHaveValue('0')
+    expect(screen.getByLabelText('Salary and earnings: Quillmark Bank')).toHaveValue('5,000')
+    expect(screen.getByLabelText('Interest, rent, dividends: Quillmark Bank')).toHaveValue('0')
     expect(screen.getByLabelText('Expense: Quillmark Bank')).toHaveValue('')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
   })
@@ -56,7 +56,7 @@ describe('Month-close wizard: last month’s flows and steady figures', () => {
     stubState(withHints, () => withHints)
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    const cell = screen.getByRole('textbox', { name: 'Active income: Quillmark Bank' }).closest<HTMLElement>('.close-ops__field')!
+    const cell = screen.getByRole('textbox', { name: 'Salary and earnings: Quillmark Bank' }).closest<HTMLElement>('.close-ops__field')!
     expect(within(cell).queryByText(/5,000/)).toBeNull()
     expect(within(cell).getByRole('button', { name: /^Use/ })).toBeInTheDocument()
   })

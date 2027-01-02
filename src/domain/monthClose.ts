@@ -450,7 +450,9 @@ export function incompleteMonths(months: ClosedMonth[], assets: AssetInput[], ca
 }
 
 const isText = (v: unknown, limit = MAX_TEXT): v is string => typeof v === 'string' && v.length <= limit
-const isValue = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v))
+/** An amount this large is a key held down, not money: refused wherever one is typed or saved */
+export const MAX_AMOUNT = 1e12
+const isValue = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Math.abs(v) < MAX_AMOUNT)
 
 /** A draft from a request body: extra keys are dropped, a wrong shape is an error naming the field. */
 export function parseDraft(body: unknown): MonthDraft {

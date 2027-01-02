@@ -198,6 +198,18 @@ describe('Loans screen', () => {
     expect(screen.getAllByRole('menuitem').map(m => m.textContent)).toEqual(['Edit loan', 'Delete loan'])
   })
 
+  it('the name field keeps its place once its error is gone: the rest of the name is typed into it', async () => {
+    stubLoans()
+    renderPage(<DataPage screen={LoansView} />)
+    fireEvent.click(await headerAction('Add loan'))
+    const dialog = screen.getByRole('dialog', { name: 'New loan' })
+    const name = within(dialog).getByLabelText('Name')
+    fireEvent.submit(name.closest('form')!)
+    expect(await within(dialog).findByText("Enter the loan's name")).toBeInTheDocument()
+    fireEvent.change(name, { target: { value: 'F' } })
+    expect(within(dialog).getByLabelText('Name')).toBe(name)
+  })
+
   it('labels every field of the new-loan form', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)

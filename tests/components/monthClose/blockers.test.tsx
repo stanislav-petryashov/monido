@@ -34,7 +34,7 @@ describe('Month-close wizard', () => {
     const [link] = within(list).getAllByRole('link', { name: 'Quillmark Bank' })
     expect(link).toHaveAttribute('href', `#${field.id}`)
     fireEvent.click(link)
-    expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
+    expect(screen.getByLabelText('Salary and earnings: Quillmark Bank')).toHaveFocus()
   })
 
   it('accounts not started yet are counted by the bar, not listed as an obstacle', async () => {
@@ -60,7 +60,7 @@ describe('Month-close wizard', () => {
     fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('close-table__unfilled')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAccessibleDescription('RUB not filled')
-    for (const label of ['Active income: Quillmark Bank', 'Passive income: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
+    for (const label of ['Salary and earnings: Quillmark Bank', 'Interest, rent, dividends: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
     // the name cell no longer lists what is missing
     expect(within(screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('td')!).queryByText(/not filled/i)).toBeNull()
     expect(within(screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!).queryByText('not filled')).toBeNull()
@@ -99,7 +99,7 @@ describe('Month-close wizard', () => {
     const jump = within(screen.getByRole('complementary')).getByRole('button', { name: 'Quillmark Bank' })
     for (let press = 0; press < 2; press++) {
       fireEvent.click(jump)
-      expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
+      expect(screen.getByLabelText('Salary and earnings: Quillmark Bank')).toHaveFocus()
       screen.getByLabelText('Balance: Deposit').focus()
     }
   })
