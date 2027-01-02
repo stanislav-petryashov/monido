@@ -49,6 +49,13 @@ describe('a month that does not add up', () => {
     expect(screen.getByRole('link', { name: 'Unexplained, +$5,000. Fix September' })).toHaveAttribute('href', '/close?fix=1')
   })
 
+  it('names the accounts to check, the one that moved most first', () => {
+    const last = snapshot.capitalChange.at(-1) as MonthChange
+    const of = (name: string, change: number) => ({ name, member: '', reason: 'no_record' as const, change })
+    show({ ...snapshot, capitalChange: [...snapshot.capitalChange.slice(0, -1), { ...last, rows: { ...last.rows, unexplained: 5000 }, candidates: [of('Orb Card', 300), of('Quillmark Bank', -4700), of('Cash', 10)] }] })
+    expect(screen.getByText('check Quillmark Bank, Orb Card, +1')).toBeVisible()
+  })
+
   it('a small difference, a viewer and an earlier month get a plain row', () => {
     const { unmount } = show(off(2))
     expect(screen.getByText('Unexplained')).toBeVisible()

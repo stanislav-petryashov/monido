@@ -262,8 +262,10 @@ html { scroll-padding-top: var(--sp-2); }
   .radio-menu__text svg { flex: none; }
   .radio-menu__item { min-height: 44px; }
   /* menus side by side, a long name cut short; the lists open under the row's start, inside the screen */
-  /* the third column takes the width of a longer row under the menus, so it does not spread them */
-  .filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)) minmax(0, 1fr); gap: var(--sp-1); }
+  /* the last column takes the width of a longer row under the menus, so it does not spread them */
+  .filter-row { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)) minmax(0, 1fr); gap: var(--sp-1); }
+  .filter-row__area { min-width: 0; }
+  .filter-row .general-navigation { margin: 0; }
   .filter-row .radio-menu { position: static; min-width: 0; }
   .filter-row .radio-menu__list { left: 0; right: auto; top: 50px; }
 }

@@ -802,7 +802,8 @@
         "incomplete": "Le calcul des dépenses du mois nécessite les dépenses de chaque compte et les taux de change du mois.",
         "split": "Non réparti, <split>Répartir par catégorie</split>",
         "month": "sur le mois",
-        "monthVs": "sur le mois, {{amount}} {{inMonth}}"
+        "monthVs": "sur le mois, {{amount}} {{inMonth}}",
+        "check": "vérifiez : {{names}}"
       },
       "closeCta": "Clôturer {{month}}",
       "setupPending": "La configuration de la famille n’est pas encore terminée. Un membre qui gère les utilisateurs et les paramètres et peut saisir des données s’en chargera.",
@@ -1081,6 +1082,7 @@
         "overspent": "Vous dépensez plus que vous ne gagnez.",
         "aheadOfPrices": "Sur un an, le patrimoine net a augmenté de {{value}} de plus que les prix.",
         "behindPrices": "Sur un an, le patrimoine net a pris {{value}} de retard sur les prix.",
+        "levelPrices": "Sur un an, le patrimoine net a évolué au même rythme que les prix.",
         "lasts": "Sans revenus, l’argent tient {{value}}."
       },
       "todo": {
@@ -1100,6 +1102,7 @@
         "aYear": "{{value}} par an",
         "overPrices": "{{value}} au-dessus des prix",
         "underPrices": "{{value}} par rapport aux prix",
+        "levelPrices": "au rythme des prix",
         "none": "aucune"
       }
     },

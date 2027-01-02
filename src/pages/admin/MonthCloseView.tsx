@@ -674,7 +674,7 @@ export function MonthCloseView() {
           {(m.closedResult || (!month && reopenButton)) && <div className="close-done__actions">
             {m.closedResult && <Link to={`/?month=${m.closedResult.month}`} className="btn btn--primary">{t('data.close.viewResults')}</Link>}
             {/* what the finished month still leaves to do comes first: the undo alone would read as advice to press it */}
-            {!m.closedResult && modules.map(({ key, ClosedMonthTodo }) => ClosedMonthTodo && <ClosedMonthTodo key={key} />)}
+            {modules.map(({ key, ClosedMonthTodo }) => ClosedMonthTodo && <ClosedMonthTodo key={key} justClosed={m.closedResult?.month} />)}
             {!month && reopenButton}
           </div>}
         </section>

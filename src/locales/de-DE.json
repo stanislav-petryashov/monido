@@ -790,7 +790,8 @@
         "incomplete": "Für die Monatssumme werden die Ausgaben aller Konten und die Wechselkurse des Monats benötigt.",
         "split": "Nicht aufgeteilt, <split>Nach Kategorie aufteilen</split>",
         "month": "in diesem Monat",
-        "monthVs": "in diesem Monat, {{inMonth}} {{amount}}"
+        "monthVs": "in diesem Monat, {{inMonth}} {{amount}}",
+        "check": "prüfen Sie: {{names}}"
       },
       "closeCta": "{{month}} abschließen",
       "setupPending": "Die Einrichtung der Familie ist noch nicht abgeschlossen. Das erledigt ein Mitglied, das Benutzer und Einstellungen verwaltet und Daten eingeben darf.",
@@ -1065,6 +1066,7 @@
         "overspent": "Sie geben mehr aus, als Sie einnehmen.",
         "aheadOfPrices": "Über das Jahr wuchs das Nettovermögen um {{value}} schneller als die Preise.",
         "behindPrices": "Über das Jahr blieb das Nettovermögen um {{value}} hinter den Preisen zurück.",
+        "levelPrices": "Über das Jahr hielt das Nettovermögen mit den Preisen Schritt.",
         "lasts": "Ohne Einnahmen reicht das Geld für {{value}}."
       },
       "todo": {
@@ -1084,6 +1086,7 @@
         "aYear": "{{value}} im Jahr",
         "overPrices": "{{value}} über den Preisen",
         "underPrices": "{{value}} gegenüber den Preisen",
+        "levelPrices": "auf Höhe der Preise",
         "none": "keine"
       }
     },

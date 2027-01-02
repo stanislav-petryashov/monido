@@ -790,7 +790,8 @@
         "incomplete": "The monthly total needs expenses for every account and the exchange rates for that month.",
         "split": "Not split, <split>Split by category</split>",
         "month": "this month",
-        "monthVs": "this month, {{amount}} {{inMonth}}"
+        "monthVs": "this month, {{amount}} {{inMonth}}",
+        "check": "check {{names}}"
       },
       "closeCta": "Close {{month}}",
       "setupPending": "The family's setup has not been finished yet. A member who manages users and settings and can enter data will do it.",
@@ -1065,6 +1066,7 @@
         "overspent": "You spend more than you earn.",
         "aheadOfPrices": "Over the year net worth grew {{value}} faster than prices.",
         "behindPrices": "Over the year net worth fell {{value}} behind prices.",
+        "levelPrices": "Over the year net worth kept level with prices.",
         "lasts": "Without income the money lasts {{value}}."
       },
       "todo": {
@@ -1084,6 +1086,7 @@
         "aYear": "{{value}} a year",
         "overPrices": "{{value}} over prices",
         "underPrices": "{{value}} vs prices",
+        "levelPrices": "level with prices",
         "none": "none"
       }
     },

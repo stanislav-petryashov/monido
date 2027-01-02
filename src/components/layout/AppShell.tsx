@@ -1,4 +1,5 @@
 import { Suspense, createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import '../../styles/shell.css'
 import { ErrorBoundary } from '../ErrorBoundary'
@@ -8,6 +9,7 @@ import { navigate, useRoute } from '../../lib/router'
 import { matchRoute, redirectFor, routesFor } from '../../routes'
 import { useAuth } from '../../lib/authState'
 import { requestPageFocus } from '../../lib/pageFocus'
+import { AreaMenuSlot } from '../../lib/filterRow'
 import { PageTitle } from '../../lib/pageTitle'
 import { PHONE, onMediaChange, useMedia } from '../../lib/media'
 import { bannerWarnings } from '../../lib/snapshotSelectors'
@@ -42,6 +44,7 @@ export function AppShell() {
   const redirect = redirectFor(path + window.location.search + window.location.hash, routes)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [ownTitle, setOwnTitle] = useState<string | null>(null)
+  const [areaMenuSlot, setAreaMenuSlot] = useState<HTMLElement | null>(null)
   const [recordActionSlot, setRecordActionSlot] = useState<HTMLDivElement | null>(null)
   /** Who opened the menu and from which page: closing it hands the focus back, unless a link in it led to another page */
   const drawerOpener = useRef<{ button: HTMLButtonElement; path: string } | null>(null)
@@ -119,10 +122,10 @@ export function AppShell() {
           <ErrorBoundary key={path}>
             {route.section === 'dashboard' ? (
               <>
-                {areaNavigation}
+                {areaMenuSlot ? createPortal(areaNavigation, areaMenuSlot) : areaNavigation}
                 <DistortingWarnings />
                 <Suspense fallback={<Loading />}>
-                  <div className="page-enter">{createElement(route.page)}</div>
+                  <AreaMenuSlot.Provider value={setAreaMenuSlot}><div className="page-enter">{createElement(route.page)}</div></AreaMenuSlot.Provider>
                 </Suspense>
               </>
             ) : (

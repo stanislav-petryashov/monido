@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Avatar } from '../../components/ui/Avatar'
 import { Card } from '../../components/ui/Card'
 import { Link } from '../../components/ui/Link'
+import { levelWithPrices } from '../../domain/health'
 import type { HealthKey, HealthReport, Zone } from '../../domain/types'
 import { fmtMonths, fmtNum, fmtPct } from '../../lib/formatters'
 import { ZONE_COLOR, zoneTitle } from '../../lib/metricText'
@@ -46,14 +47,14 @@ export function StabilityCard() {
   const figure = ({ key, value }: Found): string => {
     if (key === 'emergency_months') return reserve(value)
     if (key === 'consumer_debt_months') return fmtNum(value) + t('units.health.monthsOfIncome')
-    if (key === 'real_growth_yoy') return t(value < 0 ? `${F}.underPrices` : `${F}.overPrices`, { value: fmtPct(value, { sign: true, preserveNonzero: true }) })
+    if (key === 'real_growth_yoy') return levelWithPrices(value) ? t(`${F}.levelPrices`) : t(value < 0 ? `${F}.underPrices` : `${F}.overPrices`, { value: fmtPct(value, { sign: true }) })
     return t(`${F}.${key === 'debt_to_asset' ? 'debts' : key === 'avg_debt_rate' ? 'aYear' : 'ofIncome'}`, { value: fmtPct(value, { preserveNonzero: true }) })
   }
   const reserve = (value: number) => (value > 0 && value < 0.05 ? t('units.months', { count: 0, value: `<${fmtNum(0.1)}` }) : fmtMonths(value))
   const sentence = ({ key, zone, value }: Found, decides: boolean): string | null => {
     if (key === 'emergency_months') return t(`${Q}.lasts`, { value: reserve(value) })
     if (key === 'savings_rate') return value < 0 ? t(`${Q}.overspent`) : t(`${Q}.saving`, { value: fmtPct(value) })
-    if (key === 'real_growth_yoy') return t(value < 0 ? `${Q}.behindPrices` : `${Q}.aheadOfPrices`, { value: fmtPct(Math.abs(value)) })
+    if (key === 'real_growth_yoy') return levelWithPrices(value) ? t(`${Q}.levelPrices`) : t(value < 0 ? `${Q}.behindPrices` : `${Q}.aheadOfPrices`, { value: fmtPct(Math.abs(value)) })
     // told only when it decides the answer or drags it down: the other three already say how heavy the debts are
     if (key === 'consumer_debt_months') return decides || zone === 'red' || zone === 'amber' ? t(`${Q}.consumer`, { value: fmtMonths(value) }) : null
     return t(`${Q}.${key}`, { value: fmtPct(value, { preserveNonzero: true }) })

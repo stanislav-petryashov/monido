@@ -78,7 +78,7 @@ export interface ClientModule {
    * On Close a month with every month closed: the primary button to what the last one still leaves to do in this module,
    * before the undo. Lazy; draws nothing when there is nothing left
    */
-  ClosedMonthTodo?: ComponentType
+  ClosedMonthTodo?: ComponentType<{ justClosed?: string }>
 }
 
 /** In MODULE_KEYS order (a module with no client part is absent): the order of the blocks on Overview. */

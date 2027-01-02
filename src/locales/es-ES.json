@@ -802,7 +802,8 @@
         "incomplete": "Para calcular el gasto del mes se necesitan los gastos de todas las cuentas y los tipos de cambio del mes.",
         "split": "Sin repartir, <split>Repartir por categorías</split>",
         "month": "en el mes",
-        "monthVs": "en el mes, {{amount}} {{inMonth}}"
+        "monthVs": "en el mes, {{amount}} {{inMonth}}",
+        "check": "comprueba: {{names}}"
       },
       "closeCta": "Cerrar {{month}}",
       "setupPending": "La configuración de la familia aún no se ha terminado. La hará un miembro que gestione usuarios y ajustes y pueda introducir datos.",
@@ -1081,6 +1082,7 @@
         "overspent": "Gastas más de lo que ganas.",
         "aheadOfPrices": "En un año, el patrimonio neto creció un {{value}} más que los precios.",
         "behindPrices": "En un año, el patrimonio neto quedó un {{value}} por detrás de los precios.",
+        "levelPrices": "En un año, el patrimonio neto creció a la par de los precios.",
         "lasts": "Sin ingresos, el dinero dura {{value}}."
       },
       "todo": {
@@ -1100,6 +1102,7 @@
         "aYear": "{{value}} al año",
         "overPrices": "{{value}} sobre los precios",
         "underPrices": "{{value}} frente a los precios",
+        "levelPrices": "a la par de los precios",
         "none": "ninguna"
       }
     },

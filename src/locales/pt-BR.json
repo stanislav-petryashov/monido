@@ -802,7 +802,8 @@
         "incomplete": "O total do mês exige as despesas de todas as contas e as taxas de câmbio do mês.",
         "split": "Não divididas, <split>Dividir por categoria</split>",
         "month": "no mês",
-        "monthVs": "no mês, {{amount}} {{inMonth}}"
+        "monthVs": "no mês, {{amount}} {{inMonth}}",
+        "check": "verifique: {{names}}"
       },
       "closeCta": "Fechar {{month}}",
       "setupPending": "A configuração da família ainda não foi concluída. Um membro que gerencia usuários e configurações e pode registrar dados vai fazê-la.",
@@ -1081,6 +1082,7 @@
         "overspent": "Você gasta mais do que ganha.",
         "aheadOfPrices": "No ano, o patrimônio líquido cresceu {{value}} mais rápido que os preços.",
         "behindPrices": "No ano, o patrimônio líquido ficou {{value}} atrás dos preços.",
+        "levelPrices": "No ano, o patrimônio líquido acompanhou os preços.",
         "lasts": "Sem receitas, o dinheiro dura {{value}}."
       },
       "todo": {
@@ -1100,6 +1102,7 @@
         "aYear": "{{value}} ao ano",
         "overPrices": "{{value}} acima dos preços",
         "underPrices": "{{value}} frente aos preços",
+        "levelPrices": "no ritmo dos preços",
         "none": "nenhuma"
       }
     },

@@ -27,6 +27,9 @@ const ICONS: Record<ChangeRowKey, TablerIcon> = {
 function about(change: MonthChange, id: ChangeRowKey): string | undefined {
   if (!(id in change.items)) return undefined
   const items = [...(change.items[id as keyof MonthChange['items']] ?? [])].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
+  return twoNames(items)
+}
+function twoNames(items: readonly { name: string }[]): string | undefined {
   const names = [...new Set(items.map(i => i.name))]
   return names.slice(0, 2).join(', ') + (names.length > 2 ? `, +${names.length - 2}` : '') || undefined
 }
@@ -56,6 +59,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const flow = hasSpending ? monthFlow(snapshot, month) : null
   const categories = snapshot.spending.months.find(s => s.month === month)
   const rows: { id: string; name: string; amount: number; icon?: TablerIcon; about?: string }[] = []
+  /** The accounts that may explain the unexplained, the one that moved most first */
+  const suspects = change && isMonthChange(change) ? twoNames([...change.candidates].sort((a, b) => Math.abs(b.change) - Math.abs(a.change))) : undefined
   let total: number | null = null
   let previous: number | null = null
   /** What no category explains yet: said last, outside the bars' scale */
@@ -67,7 +72,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
       for (const [id, amount] of Object.entries(change.rows)) {
         // under half a unit is rounding, not a cause
-        if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey) })
+        if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: id === 'unexplained' ? suspects && t(key('check'), { names: suspects }) : about(change, id as ChangeRowKey) })
       }
     } else {
       note = capitalize(t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) }))
