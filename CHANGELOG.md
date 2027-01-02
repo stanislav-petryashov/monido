@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Without a connection a change says at once that it is not saved instead of waiting with the button off; "Close month" saves by itself once the connection is back.
 - Leaving a form with unsaved changes: the button that stays is "Keep editing", not a second "Cancel".
 - "Categories": what an account has left starts with "not split".
+- Splitting a month by category on a computer: long category names and last month's amounts are no longer cut off; on screens narrower than 1640 px income stands above expenses.
 - "Categories": saving added lines without an amount no longer says "Categories saved"; the empty fields are marked.
 - "Loans": a new loan without its amount, rate, term or issue date names the empty fields instead of a general error.
 - "Income and expenses": a year or a quarter compared with another says that the difference is a month's; categories are not compared with a period split in fewer than half of its months, such as one December for a whole year.
