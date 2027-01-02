@@ -19,6 +19,8 @@ interface RadioMenuProps<T extends string | null> {
   triggerIcon?: TablerIcon
   /** Text of the button instead of an icon (a short code, e.g. a currency); the button's name then carries it too */
   triggerText?: string
+  /** The button's whole name, when the text already says what the label does */
+  triggerName?: string
   /** Focus the button right after mounting: the owner is remounted by the choice itself */
   focusOnMount?: boolean
 }
@@ -35,7 +37,7 @@ function nextIndex(key: string, current: number, count: number): number | null {
 
 /** Menu of mutually exclusive options (a radio group in a popover): language, currency, and the page's switches on a phone (`PillsOrMenu`). */
 export function RadioMenu<T extends string | null>({
-  value, options, onChange, label, triggerIcon, triggerText, focusOnMount = false,
+  value, options, onChange, label, triggerIcon, triggerText, triggerName, focusOnMount = false,
 }: RadioMenuProps<T>) {
   const { t } = useTranslation()
   const { open, setOpen, rootRef, triggerRef } = useDisclosure()
@@ -77,7 +79,7 @@ export function RadioMenu<T extends string | null>({
         ref={triggerRef}
         type="button"
         className={triggerText ? 'radio-menu__text' : 'icon-btn'}
-        aria-label={triggerText ? t('common.labelValue', { label, value: triggerText }) : label}
+        aria-label={triggerName ?? (triggerText ? t('common.labelValue', { label, value: triggerText }) : label)}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={toggle}

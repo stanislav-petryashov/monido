@@ -28,7 +28,7 @@ import { Schedule } from './loans/view/Schedule'
 import { EarlyPaymentEditor } from './loans/view/EarlyPaymentEditor'
 import { focusInvalid } from './ui/focusInvalid'
 import { LoanForm } from './loans/view/LoanForm'
-import { LoanHead } from './loans/view/LoanHead'
+import { LOAN_HEAD, LoanHead } from './loans/view/LoanHead'
 import { LoanList, type ListLoan } from './loans/view/LoanList'
 import { LoanSummary } from './loans/view/LoanSummary'
 import { NewLoanDialog } from './loans/view/NewLoanDialog'
@@ -98,7 +98,8 @@ export function LoansView() {
   const newDefaults = (data: Fields): Fields => ({ currency: defaultCurrency, member: members.length === 1 ? members[0] : '', type: 'consumer', ...data })
   const formRisk = saving || savingEP || creating || (addingLoan && changed(newDefaults(newLoan), newDefaults(newBaseline))) || (editingLoan && changed(editLoanData, loanBaseline)) || (epForm !== null && changed(epData, epBaseline))
   const { discard, confirmDiscard } = useDiscardGuard(formRisk, savePending, epPending, newPending)
-  function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null); holdFocus()() }
+  /** `focus`: the element that takes the keyboard from the form that closed */
+  function cancelEditors(focus?: string) { setEditingLoan(false); setEpForm(null); setLoanTarget(null); holdFocus()(focus) }
 
   /**
    * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner or its term is over
@@ -141,7 +142,7 @@ export function LoansView() {
     setEditingLoan(false)
     setLoanTarget(null)
     selection.pick(newName)
-    holdFocus()()
+    holdFocus()(LOAN_HEAD)
   }
 
   /** Sets the stored closing day to the schedule's payoff day (a plain loan edit: journalled, revertible from Change history) */
@@ -211,7 +212,7 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
-    holdFocus()()
+    holdFocus()(LOAN_HEAD)
     return true
   }
 
@@ -227,7 +228,7 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
-    holdFocus()()
+    holdFocus()(LOAN_HEAD)
     return true
   }
 
@@ -357,7 +358,7 @@ export function LoansView() {
           <section className="admin-panel">
             {canEdit && editingLoan ? (
               <LoanForm data={editLoanData} setData={setEditLoanData} currencies={currencies} members={members} defaultCurrency={defaultCurrency} propertyNames={propertyNames}
-                payments={selectedEPs.length} saving={saving} submitDisabled={!referencesReady || !scheduleReady} termInvalid={termTooLong(withoutUnchangedTerm(editLoanData, selectedLoan.term_months))} onSubmit={() => void runSave(updateLoan)} onCancel={() => void discard(cancelEditors)} />
+                payments={selectedEPs.length} saving={saving} submitDisabled={!referencesReady || !scheduleReady} termInvalid={termTooLong(withoutUnchangedTerm(editLoanData, selectedLoan.term_months))} onSubmit={() => void runSave(updateLoan)} onCancel={() => void discard(() => cancelEditors(LOAN_HEAD))} />
             ) : (
               <>
                 <LoanHead loan={selectedLoan} collateral={!!selectedLoan.secured_by && propertyNames.includes(selectedLoan.secured_by)}
@@ -398,12 +399,12 @@ export function LoansView() {
             actions={canEdit ? { edit: ep => void discard(() => openEarlyPaymentEdit(ep)), remove: id => void deleteEarlyPayment(id) } : null}
             adding={canEdit && epForm?.id === null ? (
               <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs} data={epData} setData={setEpData} dateError={epError('payment_date')} amountError={epError('amount')} max={limitOn(epData['payment_date'] ?? '')} today={today}
-                saving={savingEP} onSave={() => void runEP(addEarlyPayment)} onCancel={() => void discard(cancelEditors)} />
+                saving={savingEP} onSave={() => void runEP(addEarlyPayment)} onCancel={() => void discard(() => cancelEditors(LOAN_HEAD))} />
             ) : null}
             editing={canEdit && epForm && epForm.id !== null ? {
               rowid: epForm.id,
               editor: <EarlyPaymentEditor loan={selectedLoan} others={selectedEPs.filter(ep => ep.rowid !== epForm.id)} data={epData} setData={setEpData} dateError={epError('payment_date')} amountError={epError('amount')} max={null} today={today}
-                saving={savingEP} onSave={() => void runEP(() => updateEarlyPayment(epForm.id!))} onCancel={() => void discard(cancelEditors)} />,
+                saving={savingEP} onSave={() => void runEP(() => updateEarlyPayment(epForm.id!))} onCancel={() => void discard(() => cancelEditors(LOAN_HEAD))} />,
             } : null}
           />
 

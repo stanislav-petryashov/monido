@@ -1,6 +1,6 @@
 // The advisor's input: the scenario a family member asks about, and the family's numbers it is weighed against.
 import { NAME_MAX } from './names'
-import { AVERAGE_MONTHS, averagedRows, fundExpense, planYear } from './cashflow'
+import { AVERAGE_MONTHS, averagedRows, fundExpense, oneOffIncome, planYear } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
 import { goalsInBase } from './goals'
@@ -114,6 +114,8 @@ export interface AdvisorContext {
   incomePerMonth: number; expensePerMonth: number
   /** The recent trend: the 3-month averages (`avg3m`), what the stress test weighs (a job loss must show at once) */
   recent: { months: number; incomePerMonth: number; expensePerMonth: number }
+  /** The one-off income inside `recent`: the year above is without its own, so a comparison of the two leaves it out */
+  recentOneOffPerMonth: number
   /**
    * The closed month's income and expenses (loan payments included): the debt payment share is graded on its income, as
    * Financial health grades it, so the advisor and the dashboard show one figure. Null — no closed month with
@@ -186,6 +188,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     incomePerMonth: planYear(s).income,
     expensePerMonth: year.expensePerMonth,
     recent: { months: avg.months, incomePerMonth: avg.incomePerMonth, expensePerMonth: avg.expensePerMonth },
+    recentOneOffPerMonth: round2(s.income.months.filter(m => averagedMonths.has(m.month)).reduce((sum, m) => sum + oneOffIncome(m), 0) / divisor),
     closed: s.cashflow.closedMonth && { income: s.cashflow.closedMonth.income, expense: s.cashflow.closedMonth.expense },
     fundExpense: fundExpense(year),
     loanPaymentsPerMonth: round2(loanPaymentsBase(s.capital?.loans ?? [])),

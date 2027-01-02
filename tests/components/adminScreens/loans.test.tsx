@@ -477,6 +477,15 @@ describe('Loans screen', () => {
     ])
   })
 
+  it('a cancelled edit gives the keyboard to the loan’s name', async () => {
+    stubLoans()
+    renderPage(<DataPage screen={LoansView} />)
+    await editLoan()
+    screen.getByLabelText('Name').focus()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Car loan' })).toHaveFocus())
+  })
+
   it('a failed atomic edit retains entered fields and the prior status', async () => {
     stubLoans({}, { 'PUT *': () => jsonResponse({ error: 'boom' }, 500) })
     renderPage(<DataPage screen={LoansView} />)

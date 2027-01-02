@@ -123,8 +123,8 @@ export interface CategoryPeriod {
   total: number | null
   /** The period's months that have category data, and how many months the period has */
   months: string[]
-  /** How many months before the period with category data the usual reads (0 — no comparison) */
-  usualMonths: number
+  /** The months with category data the comparison reads, before the period or of the base (none — no comparison) */
+  priorMonths: string[]
 }
 
 /**
@@ -168,7 +168,7 @@ export function categoryUsual(data: CategorisedMonth[], months: string[], base?:
     }
   }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
   const known = (pick: (m: CategorisedMonth) => number | null) => have.some(m => pick(m) === null) ? null : round2(have.reduce((n, m) => n + pick(m)!, 0))
-  return { rows, unallocated: known(m => m.unallocatedBase), total: known(m => m.totalBase), months: have.map(m => m.month), usualMonths: prior.length }
+  return { rows, unallocated: known(m => m.unallocatedBase), total: known(m => m.totalBase), months: have.map(m => m.month), priorMonths: prior.map(m => m.month) }
 }
 
 /** The order of the money-flow diagram too */

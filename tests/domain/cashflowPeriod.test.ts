@@ -90,7 +90,7 @@ describe('categoryUsual', () => {
   it('a year has categories in all 12 months and nothing before them to compare', () => {
     const e = categoryUsual(snapshot.spending.months, periodMonths(months, '2026-09', 'year'))
     expect(e.months).toHaveLength(12)
-    expect(e.usualMonths).toBe(0)
+    expect(e.priorMonths).toEqual([])
     expect(e.rows.every(r => r.usual === null && r.delta === null)).toBe(true)
   })
 

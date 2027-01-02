@@ -103,7 +103,9 @@ describe('advisorContext', () => {
     const optional = { categoryId: 3, name: 'Cafés', kind: 'optional' as const, flow: 'expense' as const, oneOff: false }
     const s = makeSnapshot()
     const [mortgage, car] = s.capital!.loans
+    const bonus = (month: string, amountBase: number) => ({ month, categories: [{ ...optional, categoryId: 9, flow: 'active' as const, oneOff: true, amountBase }], allocatedBase: amountBase, totalBase: amountBase, unallocatedBase: 0, coveragePct: 100 })
     const ctx = advisorContext(makeSnapshot({
+      income: { months: [bonus('2031-03', 9000), bonus('2031-05', 900)] },
       capital: { ...s.capital!, loans: [mortgage, { ...car, currency: 'XYZ', balanceBase: null, paymentBase: null }, { ...car, name: 'Done', currency: 'XYZ', payment: 0, paymentBase: null }] },
       cashflow: { ...s.cashflow, rows, avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
       spending: {
@@ -121,7 +123,9 @@ describe('advisorContext', () => {
     expect(ctx.today).toBe(TODAY)
     expect(ctx.month).toBe('2031-06')
     expect(ctx.months).toBe(4)
-    expect(ctx.incomePerMonth).toBe(6300)
+    // the year's income is without its one-off 9 900 over the 4 months
+    expect(ctx.incomePerMonth).toBe(3825)
+    expect(ctx.recentOneOffPerMonth).toBe(300)
     expect(ctx.expensePerMonth).toBe(3125)
     expect(ctx.recent).toEqual({ months: 3, incomePerMonth: 5400, expensePerMonth: 3500 })
     expect(ctx.fundExpense).toBe(3125)
