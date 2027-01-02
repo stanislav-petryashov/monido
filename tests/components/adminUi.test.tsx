@@ -1153,3 +1153,29 @@ describe('FormDialog', () => {
     expect(onCancel).not.toHaveBeenCalled()
   })
 })
+
+describe('NumberInput that selects its number on entry', () => {
+  /** A mouse press: the browser focuses the field between the press and the click and puts the cursor at `at` */
+  const press = (el: HTMLInputElement, at: number) => {
+    fireEvent.pointerDown(el)
+    act(() => el.focus())
+    el.setSelectionRange(at, at)
+    fireEvent.click(el)
+    return [el.selectionStart, el.selectionEnd]
+  }
+  const field = () => {
+    render(<NumberInput label="Balance" value="987" onChange={() => {}} decimals={2} selectOnFocus />)
+    return screen.getByRole<HTMLInputElement>('textbox')
+  }
+  it('the press that brings the focus selects all of it, the next one puts the cursor', () => {
+    const input = field()
+    expect(press(input, 2)).toEqual([0, 3])
+    expect(press(input, 2)).toEqual([2, 2])
+  })
+  it('a press in a field entered by keyboard puts the cursor', () => {
+    const input = field()
+    act(() => input.focus())
+    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 3])
+    expect(press(input, 1)).toEqual([1, 1])
+  })
+})

@@ -50,12 +50,12 @@ export function StabilityCard() {
     return t(`${F}.${key === 'debt_to_asset' ? 'debts' : key === 'avg_debt_rate' ? 'aYear' : 'ofIncome'}`, { value: fmtPct(value, { preserveNonzero: true }) })
   }
   const reserve = (value: number) => (value > 0 && value < 0.05 ? t('units.months', { count: 0, value: `<${fmtNum(0.1)}` }) : fmtMonths(value))
-  const sentence = ({ key, zone, value }: Found): string | null => {
+  const sentence = ({ key, zone, value }: Found, decides: boolean): string | null => {
     if (key === 'emergency_months') return t(`${Q}.lasts`, { value: reserve(value) })
     if (key === 'savings_rate') return value < 0 ? t(`${Q}.overspent`) : t(`${Q}.saving`, { value: fmtPct(value) })
     if (key === 'real_growth_yoy') return t(value < 0 ? `${Q}.behindPrices` : `${Q}.aheadOfPrices`, { value: fmtPct(Math.abs(value)) })
-    // told only when it is what drags the answer down: the other three already say how heavy the debts are
-    if (key === 'consumer_debt_months') return zone === 'red' || zone === 'amber' ? t(`${Q}.consumer`, { value: fmtMonths(value) }) : null
+    // told only when it decides the answer or drags it down: the other three already say how heavy the debts are
+    if (key === 'consumer_debt_months') return decides || zone === 'red' || zone === 'amber' ? t(`${Q}.consumer`, { value: fmtMonths(value) }) : null
     return t(`${Q}.${key}`, { value: fmtPct(value, { preserveNonzero: true }) })
   }
   return (
@@ -72,7 +72,7 @@ export function StabilityCard() {
               <Avatar icon={icon} color={zone === 'red' ? 'error' : zone === 'amber' ? 'warning' : 'primary'} size="md" />
               <div className="row-list__text">
                 <h3>{t(`${Q}.${key}`)}</h3>
-                <p className="sr-only">{noDebts ? t(`${Q}.noDebts`) : found.map(sentence).filter(Boolean).join(' ')}</p>
+                <p className="sr-only">{noDebts ? t(`${Q}.noDebts`) : found.map(m => sentence(m, m === deciding)).filter(Boolean).join(' ')}</p>
               </div>
               <p className="row-list__value">
                 {deciding && <span aria-hidden="true">{noDebts ? t(`${F}.none`) : figure(deciding)}</span>}

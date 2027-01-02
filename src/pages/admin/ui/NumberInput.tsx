@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useMedia } from '../../../lib/media'
 import { useFieldError } from './useFieldError'
@@ -78,7 +78,8 @@ export function NumberInput({ id, label, value, onChange, decimals, signed = fal
   // the press that brings the focus drops the selection made on focus: it is made again after it, unless a part was dragged over
   const entered = useRef(false)
   const selection = selectOnFocus ? {
-    onFocus: (e: FocusEvent<HTMLInputElement>) => { entered.current = true; e.currentTarget.select() },
+    onPointerDown: (e: PointerEvent<HTMLInputElement>) => { entered.current = document.activeElement !== e.currentTarget },
+    onFocus: (e: FocusEvent<HTMLInputElement>) => e.currentTarget.select(),
     onClick: (e: MouseEvent<HTMLInputElement>) => {
       const el = e.currentTarget
       if (entered.current && el.selectionStart === el.selectionEnd) el.select()

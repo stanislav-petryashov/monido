@@ -56,3 +56,8 @@ it.each([[0, '0', '0'], [0.01, '<0.1', '<0.1'], [13.59, '13.6', '13.6']] as cons
   expect(screen.getByText(`${months} mo`)).toBeVisible()
   expect(screen.getByText(`${display}% of income`)).toBeVisible()
 })
+
+it('a light consumer debt that decides the answer is said to a screen reader too', () => {
+  renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_to_asset: { value: 3, zone: 'excellent' }, consumer_debt_months: { value: 1.9, zone: 'green' } } } }))
+  expect(question('Do debts weigh on you?')).toHaveTextContent(/1\.9 mo.*1\.9 mo of income/)
+})

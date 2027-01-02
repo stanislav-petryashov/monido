@@ -176,7 +176,7 @@ export function AreaChart({ model, selectedMonth, onSelectMonth, height, overvie
               axisPointer: { show: !atEnd, snap: false, lineStyle: pointer, label: { show: true, formatter: ({ value }: { value: string }) => fmtDate(value), color: resolveColor('--text-1'), backgroundColor: resolveColor('--raised') } } },
             yAxis: { type: 'value', min: axis.min, max: axis.max, interval: axis.step, axisLabel: { formatter: (v: number) => hidden ? PRIVACY_MASK : fmtNum(v / unit, 2) } },
             series: [
-              fill('fill-base', debts), fill('fill', gap.map(v => v === null ? null : Math.max(0, v)), '--primary-8'), fill('fill-under', gap.map(v => v === null ? null : Math.min(0, v)), '--error-16'),
+              fill('fill-base', debts), fill('fill', gap.map(v => v === null ? null : Math.max(0, v)), '--primary-8'), fill('fill-under', gap.map(v => v === null ? null : Math.min(0, v)), '--bar-soft'),
               line('assets', assets, '--text-2'), ...(owes ? [line('debts', debts, '--chart-3')] : []),
             ],
           }
