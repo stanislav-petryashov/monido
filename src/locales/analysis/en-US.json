@@ -161,6 +161,20 @@
       "saved": "saved",
       "savedRate": "saved, {{rate}}",
       "overspent": "overspent"
+    },
+    "room": {
+      "title": "How much you can spend a month",
+      "average_one": "average over {{count}} month",
+      "average_other": "average over {{count}} months",
+      "week": "about {{amount}} a week",
+      "income": "Average income",
+      "loans": "Loan payments",
+      "goals": "For goals",
+      "goalsNote": "so that every goal is on time",
+      "within": "You spend {{spent}} on average: within it, {{spare}} to spare",
+      "over": "You spend {{spent}} on average: <over>{{amount}} more</over>",
+      "none": "Loans and goals take the whole income. See <goals>Goals</goals>.",
+      "overdue": "Update the goals' deadlines first: one has already passed. See <goals>Goals</goals>."
     }
   },
   "capitalChange": {

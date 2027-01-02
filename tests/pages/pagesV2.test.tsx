@@ -138,7 +138,7 @@ describe('the month result', () => {
   }
   it('does not call it overspending when the difference rounds to nothing', () => {
     renderPage(<CashFlow />, withNet(-0.3))
-    expect(document.querySelector('.cf-over')).toBeNull()
+    expect(document.querySelector('[aria-labelledby="income"] .cf-over')).toBeNull()
   })
 
   it('names the share saved when income covers the expenses', () => {

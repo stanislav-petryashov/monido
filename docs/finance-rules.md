@@ -210,6 +210,18 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 - **One person**: the flows of their accounts, their loans' payments and principal, their deposits and the categories of their accounts. Spending recorded without an account (a card, cash) names nobody, so in a person's picture it has no category, and the people's groups can add up to less than the family's.
 **No picture:** a missing rate anywhere in the period, or a month whose categories add up to more than its amounts (expenses − loan payments − non-loan categories below −0.01, and half a cent more for each line; the same for income): the card names that month with the way to fix its split.
 
+## How much the family can spend a month (`spendingRoom`)
+
+**What it answers:** what is left of an average month for everything but loans and goals, and whether the family's spending fits in it.
+
+- **Base:** the last 12 closed months with flows (`avg12m`, fewer at the start of history), the months the goals plan reads; the page's period does not change it.
+- **Loan payments** = the average of the same months' payments, not the current schedule: otherwise the spare part would differ from the Goals page.
+- **For goals** = the monthly saving with which every goal makes its deadline: the savings + "needed" (`extraForAll`), or the savings − what the plan leaves over (`surplusBase`) when all are on time. Not `totalRequiredBase`: it adds up needs the plan meets one after another.
+- **Can spend** = average income − loan payments − for goals. A week is the month × 12 / 52, to two significant digits.
+- **Spare** = can spend − (average expenses − loan payments); for non-negative savings it is the surplus of the goals plan, or minus what it lacks.
+
+**No amount:** the loans and goals take the whole income, or a goal cannot make its deadline whatever is saved (it has passed). **No card:** flows are not tracked, no month has them, or a goal's currency has no rate.
+
 ## Milestones (`milestones`)
 
 A milestone is a rare event of a closed month that the family caused. They are derived from the closed months every time the snapshot is built, never stored, so reopening a month, a re-import, a newly fetched rate, a change of the family currency or turning flow tracking off can change them. They are counted in the family currency whatever currency the dashboard is viewed in (`src/domain/milestones.ts`, `src/server/snapshot.ts`).

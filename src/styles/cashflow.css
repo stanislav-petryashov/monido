@@ -32,6 +32,9 @@
 .cf-flow__band--notSplit { fill: var(--chart-6); }
 .cf-over { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
 .cf-over > strong { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.15); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+.cf-room { display: grid; gap: var(--sp-15); }
+.cf-room > :is(p, .panel-head) { margin: 0; }
+.cf-room__over { color: var(--warning-text); }
 
 /* The expenses by category beside the months, the people and the rows that open */
 .cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
