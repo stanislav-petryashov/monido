@@ -1105,7 +1105,7 @@
           "incomeKind": "Art der Einnahmen",
           "oneOff": "einmalig",
           "oneOffLabel": "Einmalige Einnahmen",
-          "oneOffHint": "Ein Bonus, eine Steuererstattung, ein Gewinn: Einnahmen, die nicht jeden Monat zu erwarten sind.",
+          "oneOffHint": "Ein Bonus, eine Steuererstattung, ein Gewinn. Pläne rechnen nicht damit; das Weihnachtsgeld, das jedes Jahr kommt, ist nicht einmalig.",
           "incomeKindHint": "Aktiv: Gehalt, Geschäft. Passiv: Dividenden, Zinsen, Miete, Sozialleistungen.",
           "fixedHint": "Richtung und Art der Einnahmen lassen sich nicht ändern: Es hängen bereits Zeilen davon ab.",
           "mandatoryHint": "Daraus berechnet der Berater, wie viel zum Leben bleibt",

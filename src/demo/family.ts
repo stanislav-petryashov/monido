@@ -83,7 +83,7 @@ export interface FamilyProfile {
   foreign: string
   rates: { currency: string; perUsdByMonth: Readonly<Record<string, number>> }
   inflationRate: number
-  checking: { salary: [number, number, number]; bonus: number; expense: { base: number; swing: number; december: number }; balance: { start: number; slope: number; swing: number; december: number } }
+  checking: { salary: [number, number, number]; bonus: number; /** the December pay comes every year (a 13th salary), so plans count on it */ bonusYearly?: true; expense: { base: number; swing: number; december: number }; balance: { start: number; slope: number; swing: number; december: number } }
   savings: { salary: [number, number, number]; interest: number; trip: number; expense: { base: number; swing: number; december: number }; balance: { start: number; slope: number; swing: number } }
   broker: { start: number; monthly: number; swing: number }
   foreignAccount: { balance: { start: number; slope: number; swing: number }; upkeep: { base: number; swing: number; extraMonth: number; extra: number } | null }
@@ -269,7 +269,7 @@ export function buildFamily({ today = isoDate(new Date()), family = 'en-US' }: {
   const loanPayments: LoanPaymentInput[] = []
   const spendingCategories: SpendingCategoryRow[] = [
     ...SPENDING_PLAN.map((c, i) => ({ id: LOAN_CATEGORY_ID + 1 + i, name: s.categories[c.key], kind: c.kind, flow: 'expense' as const, one_off: 0 as const })),
-    ...INCOME_PLAN.map((c, i) => ({ id: LOAN_CATEGORY_ID + 1 + SPENDING_PLAN.length + i, name: s.categories[c.key], kind: 'optional' as const, flow: c.flow, one_off: c.oneOff ? 1 as const : 0 as const })),
+    ...INCOME_PLAN.map((c, i) => ({ id: LOAN_CATEGORY_ID + 1 + SPENDING_PLAN.length + i, name: s.categories[c.key], kind: 'optional' as const, flow: c.flow, one_off: c.oneOff && !p.checking.bonusYearly ? 1 as const : 0 as const })),
     // the repair's own category, last, so the ids before it stay
     { id: REPAIR_ID, name: s.categories.repair, kind: 'optional' as const, flow: 'expense' as const, one_off: 0 as const },
   ]

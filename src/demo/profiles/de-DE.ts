@@ -18,7 +18,7 @@ export const DE_DE: FamilyProfile = {
   rates: { currency: 'EUR', perUsdByMonth: EUR_PER_USD_BY_MONTH },
   inflationRate: 2.5,
   checking: {
-    salary: [3900, 4050, 4200], bonus: 4000,
+    salary: [3900, 4050, 4200], bonus: 4000, bonusYearly: true,
     expense: { base: 2300, swing: 220, december: 600 },
     balance: { start: 5200, slope: 25, swing: 500, december: 700 },
   },

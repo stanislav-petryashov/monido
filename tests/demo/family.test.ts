@@ -204,6 +204,9 @@ const STRINGS: Record<DemoFamilyKey, DemoStrings> = { 'en-US': en, 'ru-RU': ru, 
 const RATED: Record<DemoFamilyKey, string> = { 'en-US': 'EUR', 'ru-RU': 'RUB', 'de-DE': 'EUR', 'es-ES': 'EUR', 'fr-FR': 'EUR', 'pt-BR': 'BRL', 'zh-CN': 'CNY' }
 const noFetch = (() => { throw new Error('no rate request expected') }) as unknown as typeof fetch
 
+/** The families whose December pay is a 13th salary */
+const YEARLY_BONUS = new Set<string>(['de-DE', 'es-ES', 'fr-FR', 'pt-BR'])
+
 describe.each(LANGUAGES)('flow lines of the %s family', key => {
   const family = buildFamily({ today: TODAY, family: key })
   const byId = new Map(family.spendingCategories.map(c => [c.id, c]))
@@ -228,9 +231,10 @@ describe.each(LANGUAGES)('flow lines of the %s family', key => {
   it('income is broken down for the last twelve months, with a one-off month and a month with a remainder', () => {
     const income = family.flowLines.filter(l => byId.get(l.category_id)!.flow !== 'expense')
     expect([...new Set(income.map(l => l.date.slice(0, 7)))].sort()).toEqual(family.closedMonths.map(m => m.month).slice(-12))
-    expect(income.some(l => byId.get(l.category_id)!.one_off === 1)).toBe(true)
+    // a 13th salary comes every year: no one-off income
+    expect(income.some(l => byId.get(l.category_id)!.one_off === 1)).toBe(!YEARLY_BONUS.has(key))
     const salaryId = family.spendingCategories.find(c => c.flow === 'active' && c.one_off === 0)!.id
-    const short = family.flowLines.filter(l => l.category_id === salaryId).filter(l => l.amount < rowOf(l).active_income && !family.flowLines.some(o => o !== l && o.date === l.date && o.bank === l.bank && o.category_id !== salaryId && byId.get(o.category_id)!.one_off === 1))
+    const short = family.flowLines.filter(l => l.category_id === salaryId).filter(l => l.amount < rowOf(l).active_income && !family.flowLines.some(o => o !== l && o.date === l.date && o.bank === l.bank && o.category_id !== salaryId && byId.get(o.category_id)!.flow === 'active'))
     expect(short).toHaveLength(1)
   })
 
@@ -276,7 +280,7 @@ describe.each(LANGUAGES)('flow lines of the %s family', key => {
     expect(snapshot.warnings).toEqual([])
     const months = snapshot.income.months
     expect(months).toHaveLength(12)
-    expect(months.some(m => m.categories.some(c => c.oneOff && c.amountBase! > 0))).toBe(true)
+    expect(months.some(m => m.categories.some(c => c.oneOff && c.amountBase! > 0))).toBe(!YEARLY_BONUS.has(key))
     expect(months.at(-1)!.unallocatedBase).toBeGreaterThan(0)
     expect(months.slice(0, -1).every(m => m.unallocatedBase === 0 || m.unallocatedBase === null)).toBe(true)
     expect(snapshot.spending.months).toHaveLength(12)

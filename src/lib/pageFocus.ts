@@ -42,13 +42,16 @@ export function requestPageFocus(): void {
  */
 export function holdFocus(): (id?: string) => void {
   const row = document.activeElement?.closest('li')
-  return id => requestAnimationFrame(() => {
+  // the element named may be drawn some frames after the action
+  const put = (id: string | undefined, frames: number): number => requestAnimationFrame(() => {
     if (document.activeElement !== document.body && document.activeElement?.isConnected) return
     const back = row?.isConnected ? row.querySelector<HTMLElement>('button:not(:disabled)') : null
     const result = id ? document.getElementById(id) : null
     if (!back && result) return result.focus()
+    if (!back && id && frames > 0) { put(id, frames - 1); return }
     ;(back ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
   })
+  return id => { put(id, 30) }
 }
 
 /** Called by TitleRow on mount: takes the deferred focus request. */

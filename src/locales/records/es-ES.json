@@ -1150,7 +1150,7 @@
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",
           "oneOffLabel": "Ingreso puntual",
-          "oneOffHint": "Una paga extra, una devolución de impuestos, un premio: ingresos que no se esperan cada mes.",
+          "oneOffHint": "Un bonus, una devolución de impuestos, un premio. Los planes no cuentan con ello; la paga extra que llega cada año no es puntual.",
           "incomeKindHint": "Activos: salario, negocio. Pasivos: dividendos, intereses, alquiler, prestaciones.",
           "fixedHint": "La dirección y el tipo de ingreso no se pueden cambiar: ya hay líneas que dependen de ellos.",
           "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir",

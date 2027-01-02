@@ -144,7 +144,7 @@
       "fromSavings": "Pris sur l’épargne",
       "incomeNotSplit": "Revenus sans catégorie",
       "describe": "Provenance : {{sources}}. Destination : {{uses}}.",
-      "oneOff": "ponctuel"
+      "oneOff": "exceptionnel"
     },
     "people": {
       "title": "Par membre de la famille",

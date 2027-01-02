@@ -1105,7 +1105,7 @@
           "incomeKind": "Income kind",
           "oneOff": "one-off",
           "oneOffLabel": "One-off income",
-          "oneOffHint": "A bonus, a tax refund, a prize: income not expected every month.",
+          "oneOffHint": "A bonus, a tax refund, a prize. Plans do not count on it; a 13th salary that comes every year is not one-off.",
           "incomeKindHint": "Active: salary, business. Passive: dividends, interest, rent, benefits.",
           "fixedHint": "The direction and the income kind cannot change: lines already depend on them.",
           "mandatoryHint": "From these the Advisor works out how much is left to live on",

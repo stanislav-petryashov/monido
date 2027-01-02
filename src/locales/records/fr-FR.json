@@ -1150,7 +1150,7 @@
           "incomeKind": "Type de revenus",
           "oneOff": "exceptionnel",
           "oneOffLabel": "Revenu exceptionnel",
-          "oneOffHint": "Une prime, un remboursement d’impôt, un gain : un revenu qui n’est pas attendu chaque mois.",
+          "oneOffHint": "Une prime, un remboursement d’impôt, un gain. Les plans n’en tiennent pas compte ; un 13e mois versé chaque année n’est pas exceptionnel.",
           "incomeKindHint": "Actifs : salaire, entreprise. Passifs : dividendes, intérêts, loyers, prestations.",
           "fixedHint": "Le sens et le type de revenus ne peuvent pas changer : des lignes en dépendent déjà.",
           "mandatoryHint": "À partir de celles-ci, le Conseiller calcule ce qu’il reste pour vivre",

@@ -1060,7 +1060,7 @@
           "incomeKind": "收入类型",
           "oneOff": "一次性",
           "oneOffLabel": "一次性收入",
-          "oneOffHint": "奖金、退税、奖品：不是每月都有的收入。",
+          "oneOffHint": "奖金、退税、奖品。计划不把它算在内；每年都发的十三薪不算一次性。",
           "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、补贴。",
           "fixedHint": "方向和收入类型无法更改：已有明细行依赖它们。",
           "mandatoryHint": "顾问据此算出还剩多少钱用于生活",

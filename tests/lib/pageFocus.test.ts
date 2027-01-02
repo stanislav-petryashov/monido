@@ -94,3 +94,17 @@ describe('holdFocus', () => {
     expect(document.activeElement).toBe(document.querySelector('li button'))
   })
 })
+
+it('holdFocus waits for a card that is drawn some frames after the action', async () => {
+  const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
+  document.body.innerHTML = '<h1 id="page-title" tabindex="-1">Close June</h1><button>Close</button>'
+  const button = document.querySelector('button')!
+  button.focus()
+  const back = holdFocus()
+  button.remove()
+  back('done')
+  await frame()
+  await frame()
+  document.body.insertAdjacentHTML('beforeend', '<h2 id="done" tabindex="-1">June closed</h2>')
+  await vi.waitFor(() => expect(document.activeElement?.id).toBe('done'))
+})
