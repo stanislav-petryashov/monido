@@ -270,8 +270,8 @@ describe('allocatedByFlow and allocationSummary (the allocation editor\'s header
 })
 
 describe('lastLines', () => {
-  const acc = (month: string, items: { categoryId: number; amount: number }[], bank = 'Quillmark Bank') => ({ month, bank, member: 'Robin', items })
-  const of = (accounts: ReturnType<typeof acc>[]) => lastLines(accounts, '2030-06', 'Quillmark Bank', 'Robin')
+  const acc = (month: string, items: { categoryId: number; amount: number }[], bank = 'Quillmark Bank', currency = 'USD') => ({ month, bank, member: 'Robin', currency, items })
+  const of = (accounts: ReturnType<typeof acc>[]) => lastLines(accounts, '2030-06', { bank: 'Quillmark Bank', member: 'Robin', currency: 'USD' })
 
   it('offers last month’s lines and marks the ones that repeat exactly in one of the two months before', () => {
     expect(of([
@@ -289,5 +289,10 @@ describe('lastLines', () => {
       acc('2030-02', [{ categoryId: 1, amount: 1200 }]),
     ])).toEqual([{ categoryId: 1, amount: 1200, steady: false }])
     expect(of([])).toEqual([])
+  })
+
+  it('offers nothing from a month when the account was kept in another currency', () => {
+    expect(of([acc('2030-05', [{ categoryId: 1, amount: 100 }], 'Quillmark Bank', 'EUR'), acc('2030-04', [{ categoryId: 1, amount: 100 }], 'Quillmark Bank', 'EUR')])).toEqual([])
+    expect(of([acc('2030-05', [{ categoryId: 1, amount: 100 }]), acc('2030-04', [{ categoryId: 1, amount: 100 }], 'Quillmark Bank', 'EUR')])).toEqual([{ categoryId: 1, amount: 100, steady: false }])
   })
 })

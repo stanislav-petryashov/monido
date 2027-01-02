@@ -209,7 +209,7 @@ export function useAllocations({ month, enabled, beforeSave, onPendingChange }: 
       return edit?.invalid ? edit.typed : null
     },
     /** What the account was split into last month; the panel offers it */
-    lastOf: (name: string, member: string): LastLine[] => (records && month ? lastLines(records.accounts, month, name, member) : []),
+    lastOf: (bank: string, member: string, currency: string): LastLine[] => (records && month ? lastLines(records.accounts, month, { bank, member, currency }) : []),
     /** The account has lines (stored or typed) */
     hasLines: (name: string, member: string) => linesOf(name, member).length > 0,
     /** The accounts whose lines exceed a total of the row, for the wizard's list of what blocks closing */

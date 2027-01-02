@@ -51,6 +51,14 @@ describe('AllocationEditor', () => {
     expect(within(expense).getAllByRole('option').map(o => o.textContent)).toEqual(['Housing'])
   })
 
+  it('another category under a line added from last month drops that line’s old amount', () => {
+    draw(props({ items: [], allocated: { active: 0, passive: 0, expense: 0 }, previous: { month: '2031-05', lines: [{ categoryId: 10, amount: 6500, steady: false }] } }))
+    fireEvent.click(screen.getByRole('button', { name: 'Income: As in May' }))
+    expect(screen.getByLabelText('Amount: Income line 1')).toHaveAttribute('placeholder', '6,500')
+    fireEvent.change(within(group('Income line 1')).getByRole('combobox'), { target: { value: within(group('Income line 1')).getByRole<HTMLOptionElement>('option', { name: 'Dividends' }).value } })
+    expect(screen.getByLabelText('Amount: Income line 1')).not.toHaveAttribute('placeholder', '6,500')
+  })
+
   it('a total not filled in reads “Of —”; lines over a total mark the header', () => {
     draw(props({ totals: { active: null, passive: null, expense: 5000 } }))
     expect(text(group('Income'))).toContain('Of —: 6,500 split')

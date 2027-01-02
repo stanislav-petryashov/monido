@@ -166,7 +166,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             </div>
             {mine.map((line, i) => (
               <div key={line.id} className="allocation-line" role="group" aria-label={lineName(i + 1)}>
-                <Select autoFocus={added?.field === 'category' && line.id === added.id} aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value) })}>
+                <Select autoFocus={added?.field === 'category' && line.id === added.id} aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value), was: undefined })}>
                   {own.filter(c => c.id === line.category || !mine.some(l => l.category === c.id)).map(c => <option key={c.id} value={c.id}>{title(c)}</option>)}
                 </Select>
                 <div className="allocation-line__amount"><AmountInput label={`${t(`${P}.amount`)}: ${lineName(i + 1)}`} value={line.amount} onChange={amount => patch(line.id, { amount })}

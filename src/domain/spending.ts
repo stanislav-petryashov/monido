@@ -242,12 +242,12 @@ export function mandatorySpending(months: CategorisedMonth[], closedMonth: strin
 /** A line of the month before; `steady`: its category held the same amount in one of the two months before that too */
 export interface LastLine { categoryId: number; amount: number; steady: boolean }
 
-/** What an account was split into the month before `month`. The editors offer it in one press, nothing adds it by itself. */
+/** What an account was split into the month before `month`, in the same currency. The editors offer it in one press, nothing adds it by itself. */
 export function lastLines(
-  accounts: readonly { month: string; bank: string; member: string; items: readonly { categoryId: number; amount: number }[] }[],
-  month: string, bank: string, member: string,
+  accounts: readonly { month: string; bank: string; member: string; currency: string | null; items: readonly { categoryId: number; amount: number }[] }[],
+  month: string, { bank, member, currency }: { bank: string; member: string; currency: string | null },
 ): LastLine[] {
-  const itemsIn = (m: string) => accounts.find(a => a.month === m && a.bank === bank && a.member === member)?.items ?? []
+  const itemsIn = (m: string) => accounts.find(a => a.month === m && a.bank === bank && a.member === member && a.currency === currency)?.items ?? []
   const before = [shiftMonth(month, -2), shiftMonth(month, -3)].map(itemsIn)
   return itemsIn(shiftMonth(month, -1)).map(l => ({
     categoryId: l.categoryId, amount: l.amount,

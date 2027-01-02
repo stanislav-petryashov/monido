@@ -169,7 +169,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                     ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
                     : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
                 </>}
-                {open && <InlineEditor account={a} last={lastLines(data.accounts, a.month, a.bank, a.member)} categories={categories} onCancel={() => { const back = holdFocus(); setEditing(null); back() }}
+                {open && <InlineEditor account={a} last={lastLines(data.accounts, a.month, a)} categories={categories} onCancel={() => { const back = holdFocus(); setEditing(null); back() }}
                   onSave={async (items, base) => { const back = holdFocus(); const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) { setEditing(null); back() } return done }} />}
               </li>
             )
