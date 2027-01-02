@@ -233,9 +233,15 @@ describe('Login in the demo', () => {
     expect(code.closest('p')).toHaveTextContent('The demo password is demo-family. It is already filled in: just press Sign in.')
     expect(screen.queryByRole('status')).toBeNull()
     await withLanguage('ru-RU', () => {
-      const line = ru('demo.login.passwordNote', { password: 'demo-family' }).replace(/<\/?code>/g, '')
+      const line = `${ru('demo.login.passwordNote', { password: 'demo-family' }).replace(/<\/?code>/g, '')} ${ru('demo.login.passwordFilled')}`
       return waitFor(() => expect(screen.getByText('demo-family').closest('p')?.textContent).toBe(line))
     })
+  })
+
+  it('stops saying the password is filled in once it was changed, and still names it', () => {
+    render(<Login />)
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } })
+    expect(screen.getByText('demo-family').closest('p')?.textContent).toBe('The demo password is demo-family.')
   })
 
   it('the pitch: the headline and three facts; the third counts the launches from the first one', () => {

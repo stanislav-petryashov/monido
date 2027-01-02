@@ -14,7 +14,7 @@ export interface HealthCardView {
 /** A health value as the row of Financial health writes it, without the unit's words («25 mo», «12%»). */
 export function healthValueText(key: HealthKey, value: number): string {
   const h = METRICS[key].health
-  return h.unit === 'months' ? fmtMonths(value) : fmtPct(value, { sign: h.signed })
+  return h.unit === 'months' ? fmtMonths(value) : fmtPct(value, { sign: h.signed, preserveNonzero: h.signed })
 }
 
 function formatValue(key: HealthKey, h: HealthDef, v: number): ReactNode {

@@ -614,8 +614,8 @@ export function MonthCloseView() {
           : t('data.close.autosave')}
       </p>
     )}
-    {/* why the close is off: the accounts left are named beside it, so that reason is only read out */}
-    {canEdit && blocked && month && <p id={whyId} className={notFilled > 0 ? 'sr-only' : 'close-status close-status--why'}>
+    {/* why the close is off: the accounts left are named beside it, so that reason is only read out; a failed save is the reason itself */}
+    {canEdit && blocked && month && <p id={whyId} className={notFilled > 0 || failed ? 'sr-only' : 'close-status close-status--why'}>
       {t(notFilled > 0 ? 'data.close.cannotClose' : 'data.close.cannotCloseInvalid', { month: fmtMonth(month) })}
     </p>}
   </>

@@ -252,7 +252,7 @@ export function Login() {
         {demo && (
           <p className="login__note">
             <IconInfoCircle size={18} stroke={1.75} aria-hidden="true" />
-            <span><Trans i18nKey="demo.login.passwordNote" values={{ password: demo.hint }} components={{ code: <code className="login__password" /> }} /></span>
+            <span><Trans i18nKey="demo.login.passwordNote" values={{ password: demo.hint }} components={{ code: <code className="login__password" /> }} />{password === demo.hint && <> {t('demo.login.passwordFilled')}</>}</span>
           </p>
         )}
         {!demo && <ProviderReturn {...returned} provider={provider} />}

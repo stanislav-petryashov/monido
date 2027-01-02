@@ -147,6 +147,12 @@ describe('AllocationEditor', () => {
     first.unmount()
     draw(props({ error: 'boom' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Not saved: boom')
+    expect(screen.getByRole('alert')).not.toHaveClass('sr-only')
+  })
+
+  it('over the total the group’s header already says why it is not saved: the error is only read out', () => {
+    draw(props({ totals: { active: null, passive: null, expense: 5000 }, error: 'boom' }))
+    expect(screen.getByRole('alert')).toHaveClass('sr-only')
   })
 
   it('privacy mode masks the header, not the fields', () => {

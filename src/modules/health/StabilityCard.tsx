@@ -46,7 +46,7 @@ export function StabilityCard() {
   const figure = ({ key, value }: Found): string => {
     if (key === 'emergency_months') return reserve(value)
     if (key === 'consumer_debt_months') return fmtNum(value) + t('units.health.monthsOfIncome')
-    if (key === 'real_growth_yoy') return t(value < 0 ? `${F}.underPrices` : `${F}.overPrices`, { value: fmtPct(value, { sign: true }) })
+    if (key === 'real_growth_yoy') return t(value < 0 ? `${F}.underPrices` : `${F}.overPrices`, { value: fmtPct(value, { sign: true, preserveNonzero: true }) })
     return t(`${F}.${key === 'debt_to_asset' ? 'debts' : key === 'avg_debt_rate' ? 'aYear' : 'ofIncome'}`, { value: fmtPct(value, { preserveNonzero: true }) })
   }
   const reserve = (value: number) => (value > 0 && value < 0.05 ? t('units.months', { count: 0, value: `<${fmtNum(0.1)}` }) : fmtMonths(value))

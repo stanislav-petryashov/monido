@@ -131,6 +131,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
     )
   }
 
+  const over = DIRECTIONS.some(d => allocationSummary(sums, totals, d).over.length > 0)
   return (
     <div id={id} className="allocation" role="group" aria-label={t(`${P}.label`, { account })} onBlur={onBlur}>
       {DIRECTIONS.map(direction => {
@@ -195,7 +196,8 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
         )
       })}
       {status === 'saving' && <p className="note">{t('data.common.saving')}</p>}
-      {error && <p className="allocation__error" role="alert">{t(`${P}.notSaved`, { error })}</p>}
+      {/* over a total the group's red header already says why */}
+      {error && <p className={over ? 'sr-only' : 'allocation__error'} role="alert">{t(`${P}.notSaved`, { error })}</p>}
     </div>
   )
 }

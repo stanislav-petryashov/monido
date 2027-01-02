@@ -148,7 +148,8 @@
       "title": "Prueba la demo",
       "pick": "Elige una familia. Todo lo que cambies se mantendrá en tu copia y se eliminará después.",
       "families": "Familia",
-      "passwordNote": "La contraseña de la demo es <code>{{password}}</code>. Ya está rellenada: solo tienes que pulsar «Iniciar sesión»."
+      "passwordNote": "La contraseña de la demo es <code>{{password}}</code>.",
+      "passwordFilled": "Ya está rellenada: solo tienes que pulsar «Iniciar sesión»."
     }
   },
   "nav": {

@@ -10,8 +10,8 @@ export interface ToastLink {
 export interface ToastApi {
   /** `links` are shown under the text; following one closes the toast */
   success(title: string, text?: string, links?: readonly ToastLink[]): void
-  /** The explanation is errorText(error) */
-  error(title: string, error?: unknown): void
+  /** The explanation is errorText(error). The returned function takes the notification away: the action was tried again */
+  error(title: string, error?: unknown): () => void
 }
 
 export const ToastContext = createContext<ToastApi | null>(null)
