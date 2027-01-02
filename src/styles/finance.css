@@ -45,6 +45,8 @@
   .capital-chart__values { grid-template-columns: 1fr; gap: var(--sp-1); }
   .capital-chart__values > div { display: flex; justify-content: space-between; gap: var(--sp-2); }
   .capital-chart__values dd { margin: 0; text-align: right; }
+  .capital-chart__readout { margin-bottom: var(--sp-1); }
+  .capital-chart__readout .note { margin-bottom: 0; }
 }
 @media (forced-colors: active) {
   .capital-history__legend button[aria-pressed="true"] { outline: 1px solid Highlight; }

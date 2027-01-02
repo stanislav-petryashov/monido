@@ -5,6 +5,7 @@ import type { CapitalHistoryModel, CapitalSeriesKey } from '../../lib/capitalHis
 import { fmtDate, fmtMonth, fmtPct } from '../../lib/formatters'
 import { useDashboard } from '../../lib/dashboardState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
+import { PHONE, useMedia } from '../../lib/media'
 import { resolveColor } from '../../lib/chartColors'
 import { ThemedChart } from './ThemedChart'
 
@@ -26,6 +27,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
   const { t } = useTranslation()
   const { fmt, fmtCompact } = useDashboard()
   const { hidden } = usePrivacy()
+  const phone = useMedia(PHONE)
   const id = useId()
   const [interaction, setInteraction] = useState<{ month: string; source: 'pointer' | 'keyboard'; shown: boolean; revision: string } | null>(null)
   const revision = JSON.stringify([model, visibleSeries])
@@ -93,18 +95,24 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
     return { ...s, amount: amount == null || !Number.isFinite(amount) ? t(key('unavailableValue')) : hidden ? PRIVACY_MASK : fmt(amount),
       percent: s.unavailableReason ? t(key(s.unavailableReason)) : value == null ? t(key('unavailableValue')) : fmtPct(value, { sign: true, preserveNonzero: true }) }
   })
-  const details = <>
-    <p className="capital-chart__date">{selected ? fmtMonth(selected.month) : t(key('empty'))}</p>
-    {!selected?.point ? <p className="note">{t(key('missingMonth'))}</p> : <dl className="capital-chart__values">{rows.map(s => <div key={s.key}>
+  const date = <p className="capital-chart__date">{selected ? fmtMonth(selected.month) : t(key('empty'))}</p>
+  const values = <dl className="capital-chart__values">{rows.map(s => <div key={s.key}>
       <dt><i aria-hidden="true" style={{ background: `var(${TOKENS[s.key]})` }} />{t(key(s.key))}</dt>
       <dd>{s.amount}{model.unit === 'percent' && <span>{s.percent}</span>}</dd>
-    </div>)}</dl>}
-    {model.baseMonth && <p className="note">{t(key('base'), { month: fmtMonth(model.baseMonth) })}</p>}
-  </>
+    </div>)}</dl>
+  const baseNote = model.baseMonth && <p className="note">{t(key('base'), { month: fmtMonth(model.baseMonth) })}</p>
+  const details = <>{date}{selected?.point ? values : <p className="note">{t(key('missingMonth'))}</p>}{baseNote}</>
+  // the tooltip stands beside the point, on the side with room; 28px and 96px: the plot's right margin and the widest axis labels
+  const at = model.selected.length > 1 ? index / (model.selected.length - 1) : 0
+  const beside = at > .5
+    ? { right: `min(calc(100% - ${at} * (100% - 28px) + 16px), 100% - 260px)` }
+    : { left: `min(calc(112px + ${at} * (100% - 124px)), 100% - 260px)` }
   const describe = !selected ? t(key('empty')) : !selected.point ? `${fmtMonth(selected.month)}; ${t(key('missingMonth'))}` : [fmtMonth(selected.month), ...rows.map(s => `${t(key(s.key))}: ${s.amount}${model.unit === 'percent' ? ` (${s.percent})` : ''}`)].join('; ')
   const active = interaction?.revision === revision && interaction.month === selectedMonth
   const hide = () => setInteraction(old => old?.shown ? { ...old, shown: false } : old)
   return <div className="capital-chart">
+    {/* under a finger the tooltip would cover the line: on a phone the month is read above it, its rows always there so the chart does not jump */}
+    {phone && <div className="capital-chart__readout" aria-hidden="true">{date}{values}{baseNote}</div>}
     <div className="capital-chart__plot" role="group" aria-label={t(key('graph'))} aria-describedby={`${id}-help ${id}-details`} tabIndex={0} onPointerLeave={e => { if (e.pointerType !== 'touch') hide() }} onBlur={hide}
       onKeyDown={e => {
         if (e.key === 'Escape') { hide(); return }
@@ -148,7 +156,7 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
           }),
         }
       }} />
-      {active && interaction?.shown && <div className="capital-chart__tooltip" aria-hidden="true" style={{ left: `clamp(0px, ${model.selected.length > 1 ? index / (model.selected.length - 1) * 70 : 0}%, max(0px, 100% - 260px))` }}>{details}</div>}
+      {!phone && active && interaction?.shown && <div className="capital-chart__tooltip" aria-hidden="true" style={beside}>{details}</div>}
     </div>
     <div id={`${id}-details`} className="sr-only" role="group" aria-label={t(key('selected'))}>{details}</div>
     <div className="sr-only" aria-live="polite" aria-atomic="true">{active && interaction?.source === 'keyboard' ? describe : ''}</div>
