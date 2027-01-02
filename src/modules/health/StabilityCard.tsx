@@ -32,7 +32,8 @@ export function StabilityCard() {
   const { t } = useTranslation()
   const health = useHealthScore().data
   const title = t('modules.health.route')
-  const Q = 'modules.health.question', F = 'modules.health.figure'
+  const Q = 'modules.health.question'
+  const F = 'modules.health.figure'
   if (!health || QUESTIONS.every(q => !known(health, q.metrics).length)) {
     return (
       <Card className="card--p">
@@ -44,7 +45,7 @@ export function StabilityCard() {
   // what decided the answer, as one figure
   const figure = ({ key, value }: Found): string => {
     if (key === 'emergency_months') return reserve(value)
-    if (key === 'consumer_debt_months') return t(`${F}.ofIncome`, { value: fmtMonths(value) })
+    if (key === 'consumer_debt_months') return fmtNum(value) + t('units.health.monthsOfIncome')
     if (key === 'real_growth_yoy') return t(value < 0 ? `${F}.underPrices` : `${F}.overPrices`, { value: fmtPct(value, { sign: true }) })
     return t(`${F}.${key === 'debt_to_asset' ? 'debts' : key === 'avg_debt_rate' ? 'aYear' : 'ofIncome'}`, { value: fmtPct(value, { preserveNonzero: true }) })
   }

@@ -99,7 +99,12 @@
         "capitalReal": "按今天的币值",
         "no-inflation": "在“设置 → 常规”中填写年通货膨胀率即可查看。",
         "other-currency": "仪表盘使用通货膨胀率的货币{{currency}}时显示。",
-        "realCaption": "按今天的币值：每个月都按每年{{rate}}的单一通货膨胀率折算到最后一个月的价格。"
+        "realCaption": "图表和增长按最后一个月的价格计算，统一采用每年{{rate}}的通货膨胀率。",
+        "end": {
+          "assets": "拥有的一切",
+          "capital": "净资产",
+          "debts": "负债"
+        }
       },
       "noDoubling": "增长为零或为负时，净资产没有有限的翻倍时间。"
     }
@@ -143,8 +148,8 @@
       "done": "已达成",
       "unknown": "能否按期：无数据",
       "noRate": "无{{currency}}汇率，未纳入计划",
-      "makes": "按期，{{month, month}}",
-      "misses": "逾期，{{month, month}}",
+      "makes": "按期：",
+      "misses": "逾期：",
       "never": "无法达成",
       "unreachableWhy": {
         "no_savings": "无法达成：最近已结算的月份没有储蓄",
@@ -163,7 +168,7 @@
     "kpi": {
       "figures": "目标数据",
       "saved": "已为此目标储蓄",
-      "savedOf": "已为此目标储蓄{{saved}}，目标{{target}}",
+      "savedOf": "{{saved}}，目标{{target}}",
       "atDeadline": "到截止日期将有{{amount}}，为目标的{{pct}}。",
       "move": "将截止日期改为{{month, month}}",
       "deadline": "截止日期",
@@ -171,7 +176,9 @@
       "now": "目前存入",
       "perMonth": "每月",
       "getsNone": "无：其他目标占用了储蓄",
-      "need": "每月需要"
+      "noSavings": "无：没有可存的钱",
+      "need": "每月需要",
+      "tick": "到截止日期{{pct}}"
     },
     "notice": "未跟踪收入和支出，因此你的储蓄未知，无法计算目标何时达成。<settings>设置 → 常规</settings>",
     "noticeNoMonths": "还没有结算任何含收入和支出的月份，因此不知道你存多少，也无法计算目标何时达成。请在“月度结算”中结算一个月份后查看。",
@@ -211,6 +218,7 @@
       "getsLater": "现在分得{{now}}，从{{month, month}}起分得{{later}}。",
       "getsFrom": "从{{month, month}}开始分得资金：每月{{later}}。",
       "getsNone": "其他目标占用了储蓄：它分不到钱。",
+      "noSavings": "没有可存的钱：它分不到钱。",
       "onTrack": "可在{{month, month}}前按期达成。",
       "late": "{{month, month}}达成，晚于截止日期。",
       "never": "以目前的储蓄无法达成。",
@@ -225,7 +233,7 @@
     "askAdvisor": "询问顾问",
     "whatIf": {
       "label": "每月用于全部目标",
-      "hint": "对全部目标一次试算，不会保存任何内容。",
+      "hint": "不会保存任何内容。",
       "reset": "恢复为{{amount}}（你实际的储蓄）",
       "saving": "如果每月存",
       "savingMeta": "这是试算：你实际存的是{{months}}的平均值。"
@@ -266,6 +274,10 @@
     "queue": {
       "title": "目标队列",
       "need": "每月需要{{amount}}"
+    },
+    "due": {
+      "thisMonth": "本月",
+      "passed": "已过期"
     }
   }
 }

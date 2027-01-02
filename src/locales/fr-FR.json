@@ -95,7 +95,8 @@
     },
     "oidcInvite": {
       "provider": "le fournisseur d’identité"
-    }
+    },
+    "familyPassword": "Mot de passe familial"
   },
   "bot": {
     "link": {
@@ -183,7 +184,9 @@
       "title": "Cette page n’existe pas",
       "text": "L’adresse a peut-être changé ou contient une faute de frappe.",
       "action": "Ouvrir « Vue d’ensemble »"
-    }
+    },
+    "open": "{{open}} n’est pas encore clôturé",
+    "openRange": "{{open}} ne sont pas encore clôturés"
   },
   "theme": {
     "label": "Thème",
@@ -526,11 +529,11 @@
       "missing": "non rempli : {{fields}}",
       "negative": "valeur négative : {{fields}}",
       "loan_payment": "Mensualité « {{name}} » : saisissez un montant (zéro si rien n’a été payé)",
-      "over_allocated": "les lignes par catégorie ({{lines, amount}}) dépassent les {{flow}} ({{total, amount}}) : réduisez une ligne ou augmentez le total"
+      "over_allocated": "les lignes par catégorie ({{lines, amount}}) dépassent le total de {{flow}} ({{total, amount}}) : réduisez une ligne ou augmentez le total"
     },
     "loans": {
       "title": "Mensualités de crédit",
-      "note": "Rempli d’après l’échéancier de chaque crédit. Modifiez un montant si la banque a prélevé autre chose ; zéro si rien n’a été payé.",
+      "note": "D’après l’échéancier. Corrigez si la banque a prélevé autre chose.",
       "amount": "Montant",
       "scheduled": "Selon l’échéancier : {{amount}}",
       "expenseHint": "Dépenses : n’incluez pas les mensualités de crédit, elles se saisissent dans le bloc ci-dessous.",
@@ -539,8 +542,8 @@
     },
     "field": {
       "balance": "solde",
-      "active": "revenus actifs",
-      "passive": "revenus passifs",
+      "active": "« Salaire et gains »",
+      "passive": "« Intérêts, loyers, dividendes »",
       "expense": "dépenses"
     },
     "problemAccount": "« {{name}} » : {{problem}}",
@@ -778,7 +781,7 @@
         "chartNeedsOpen": "Il faut deux mois clôturés pour tracer une courbe. Vous pouvez déjà clôturer {{month}}.",
         "chartImport": "Vous avez des relevés bancaires ou suiviez vos soldes dans un tableur ? <import>Importez votre historique</import> et le graphique s’affiche aussitôt.",
         "composition": "De quoi se compose le patrimoine net",
-        "tick": "Un trait représente 1 % de tout ce que vous avez ; les traits rouges sont les dettes.",
+        "tick": "Un trait : 1 %",
         "tickDebts": "Les dettes dépassent tout ce que vous avez. Un trait représente 1 % des dettes ; les traits rouges sont les dettes.",
         "rest": "Le reste ({{total}})",
         "restLoans": "Autres crédits ({{total}})",
@@ -961,7 +964,7 @@
           "source": "Source",
           "newTitle": "Nouvelle source",
           "editTitle": "Modifier la source",
-          "newText": "Une carte ou des espèces qui ne sont pas un compte, pour un mois. Deux lignes de même catégorie et de même devise ne sont pas autorisées.",
+          "newText": "Une carte ou des espèces hors des comptes, pour un mois.",
           "replaceNote": "Cette source a déjà des lignes pour le mois ; elles sont chargées ci-dessous. L’enregistrement les remplace par ce qui figure ici.",
           "category": "Catégorie",
           "lineN": "Ligne {{n}}",
@@ -973,7 +976,8 @@
           "saved": "Autre source enregistrée",
           "deleted": "Autre source supprimée",
           "deleteTitle": "Supprimer la source « {{name}} » ?",
-          "deleteText": "Toutes les lignes de cette source pour le mois seront supprimées."
+          "deleteText": "Toutes les lignes de cette source pour le mois seront supprimées.",
+          "repeated": "Cette catégorie figure déjà sur une autre ligne"
         },
         "manual": {
           "amount": "Montant"
@@ -1047,14 +1051,14 @@
     "health": {
       "route": "Santé financière",
       "label": {
-        "savings_rate": "Taux d’épargne",
-        "emergency_months": "Épargne de précaution",
-        "fi_rate": "Couvert par les revenus passifs",
-        "debt_to_asset": "Dettes sur actifs",
-        "real_growth_yoy": "Croissance réelle sur l’année",
-        "avg_debt_rate": "Taux d’intérêt des dettes",
-        "consumer_debt_months": "Crédits à la consommation",
-        "debt_payment_ratio": "Mensualités de crédit sur revenus"
+        "savings_rate": "Revenus que vous mettez de côté",
+        "emergency_months": "Combien de temps l’argent tient sans revenus",
+        "fi_rate": "Loyers, intérêts et dividendes couvrent les dépenses",
+        "debt_to_asset": "Dettes sur tout ce que vous avez",
+        "real_growth_yoy": "Le patrimoine net a augmenté plus vite que les prix sur un an",
+        "avg_debt_rate": "Ce que les banques prennent pour les crédits par an",
+        "consumer_debt_months": "Crédits hors crédit immobilier",
+        "debt_payment_ratio": "Revenus qui partent dans les crédits"
       },
       "noData": "Pas assez de données pour une évaluation",
       "noDataText": "Pour calculer les indicateurs, il faut les soldes des comptes ainsi que les revenus et dépenses d’au moins un mois. Saisissez-les dans",
@@ -1074,7 +1078,8 @@
         "saving": "Vous mettez de côté {{value}} des revenus.",
         "overspent": "Vous dépensez plus que vous ne gagnez.",
         "aheadOfPrices": "Sur un an, le patrimoine net a augmenté de {{value}} de plus que les prix.",
-        "behindPrices": "Sur un an, le patrimoine net a pris {{value}} de retard sur les prix."
+        "behindPrices": "Sur un an, le patrimoine net a pris {{value}} de retard sur les prix.",
+        "lasts": "Sans revenus, l’argent tient {{value}}."
       },
       "todo": {
         "savings_rate": "Vous mettez de côté {{value}} des revenus : {{zone}}",
@@ -1086,7 +1091,15 @@
         "consumer_debt_months": "Les dettes hors crédit immobilier représentent {{value}} de revenus : {{zone}}",
         "debt_payment_ratio": "Les mensualités de crédit prennent {{value}} des revenus : {{zone}}"
       },
-      "answersDue": "Vos réponses sur les comptes datent de six mois ou plus : vérifiez-les."
+      "answersDue": "Vos réponses sur les comptes datent de six mois ou plus : vérifiez-les.",
+      "figure": {
+        "ofIncome": "{{value}} des revenus",
+        "debts": "dettes {{value}}",
+        "aYear": "{{value}} par an",
+        "overPrices": "{{value}} au-dessus des prix",
+        "underPrices": "{{value}} par rapport aux prix",
+        "none": "aucune"
+      }
     },
     "claude_prompts": {
       "hint": "Question pour Claude",
@@ -1217,7 +1230,7 @@
       },
       "bot": {
         "title": "Bot Telegram",
-        "none": "Non connecté. Le bot envoie les rappels et permet de se connecter avec Telegram.",
+        "none": "Non connecté",
         "token": "Jeton du bot",
         "tokenHint": "Dans Telegram, ouvrez @BotFather, envoyez /newbot et copiez le jeton qu’il vous donne. Il est stocké sur le serveur et ne sera plus jamais affiché.",
         "check": "Vérifier et enregistrer",
@@ -1230,7 +1243,8 @@
         "envNote": "Le jeton est défini par <code>TELEGRAM_BOT_TOKEN</code> dans le fichier <code>.env</code> du serveur. Supprimez cette ligne et redémarrez le serveur pour le gérer ici.",
         "saved": "Bot connecté : {{username}}",
         "replacedNote": "Après le remplacement du bot, chaque membre ouvre le nouveau bot dans Telegram et appuie sur Démarrer, sinon il ne peut pas lui écrire.",
-        "disconnected": "Bot déconnecté"
+        "disconnected": "Bot déconnecté",
+        "use": "Rappels et connexion avec Telegram"
       },
       "switch": {
         "title": "Passer à la connexion via Telegram",

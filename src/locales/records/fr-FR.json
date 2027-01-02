@@ -42,8 +42,8 @@
       "date": "Date",
       "amount": "Montant",
       "balance": "Solde",
-      "active": "Revenus actifs",
-      "passive": "Revenus passifs",
+      "active": "Salaire et gains",
+      "passive": "Intérêts, loyers, dividendes",
       "expense": "Dépense",
       "inCurrency": "{{label}}, {{currency}}"
     },
@@ -93,7 +93,7 @@
       "olderBalance_other": "non comptés : {{count}} avec un solde plus ancien"
     },
     "journal": {
-      "emptyText": "Chaque modification de vos données apparaît ici : ce qui a changé, qui l’a fait et quand. La plupart des modifications peuvent être annulées avec « Annuler » ; une restauration depuis un fichier et la suppression de toutes les données ne le peuvent pas.",
+      "emptyText": "Aucune modification pour l’instant. Une modification peut être annulée ; une restauration depuis un fichier et la suppression de toutes les données ne le peuvent pas.",
       "who": "Qui",
       "viaClaude": "{{actor}} via Claude",
       "viaTelegram": "{{actor}} via Telegram",
@@ -379,12 +379,12 @@
       "rateRule": "S’applique à partir de cette date jusqu’au taux manuel suivant pour cette devise.",
       "backupTitle": "Sauvegarde de la base de données",
       "csvTitle": "Tableaux CSV",
-      "csvNote": "Pour consulter et analyser dans un tableur. Ne permet pas de restaurer les données.",
+      "csvNote": "Ne permet pas de restaurer les données.",
       "filesPrivacy": "Ces fichiers contiennent des données personnelles. Gardez-les en lieu sûr.",
       "restoreWarning": "Les données seront remplacées. Nous conserverons d’abord une copie de la base de données actuelle. Les identifiants de connexion restent les mêmes.",
       "dateFormat": "Format de date",
       "currencySearchShort": "Code ou nom",
-      "returnMeaning": "Sert à la prévision de l’objectif « Indépendance financière ». Sans chiffre de votre part, nous prenons {{rate}} %.",
+      "returnMeaning": "Pour la prévision de l’objectif « Indépendance financière ».",
       "returnInput": "Croissance de l’épargne, % par an",
       "returnShown": "Croissance de l’épargne : {{rate}} % par an",
       "returnInvalid": "De 0 à {{max}} %",
@@ -429,7 +429,7 @@
       },
       "members": {
         "title": "Qui fait partie de la famille ?",
-        "text": "Ajoutez toutes les personnes qui ont des comptes. Elles n’ont pas besoin de se connecter ni de tenir les écritures.",
+        "text": "Ajoutez toutes les personnes qui ont des comptes.",
         "needOne": "Ajoutez au moins une personne",
         "name": "Nom"
       },
@@ -544,7 +544,7 @@
         "saved": "Remboursement anticipé enregistré",
         "deleted": "Remboursement anticipé supprimé",
         "empty": "aucun pour l’instant",
-        "choose": "Que réduire, et ce que cela rapporte",
+        "choose": "Que réduire",
         "lastPayment": "dernière échéance {{date}}",
         "insteadTerm_one": "au lieu du {{date}}, {{count}} échéance de moins",
         "insteadTerm_many": "au lieu du {{date}}, {{count}} échéances de moins",
@@ -566,7 +566,9 @@
           "reduce_term": "durée plus courte",
           "reduce_payment": "mensualité plus basse"
         },
-        "editOn": "Modifier le remboursement anticipé du {{date}}"
+        "editOn": "Modifier le remboursement anticipé du {{date}}",
+        "dateRequired": "Saisissez la date du paiement",
+        "deleteTitle": "Supprimer le remboursement anticipé du {{date}} ?"
       },
       "schedule": {
         "balanceAfter": "Solde après l’échéance",
@@ -586,7 +588,7 @@
         "less": "Échéances à venir uniquement",
         "near": "Prochaines échéances",
         "withEarly": "plus un remboursement anticipé de {{amount}}",
-        "left": "restera {{amount}}"
+        "left": "Reste dû"
       },
       "input": {
         "rate": "Taux, % par an",
@@ -632,7 +634,7 @@
         "payment": "{{payment}} par mois",
         "paymentShare": "{{payment}} par mois, {{share}} des revenus",
         "then": "Dès {{month}}, ce sera {{payment}}",
-        "repaid": "{{pct}} remboursé",
+        "repaid": "remboursé",
         "until": "jusqu’en {{month}}"
       },
       "summary": {
@@ -679,10 +681,10 @@
       "filledLabel_many": "comptes remplis",
       "filledLabel_other": "comptes remplis",
       "missingMore": "et {{count}} de plus",
-      "reopen": "Rouvrir {{month}}",
-      "reopenTitle": "Rouvrir {{month}} ?",
-      "reopenText": "Les soldes, les revenus et les dépenses de ce mois disparaîtront de la Vue d’ensemble et retourneront dans « Clôturer le mois ».",
-      "reopenConfirm": "Rouvrir le mois",
+      "reopen": "Corriger {{month}}",
+      "reopenTitle": "Corriger {{month}} ?",
+      "reopenText": "Ce que vous avez saisi reste dans les champs.",
+      "reopenConfirm": "Ouvrir le mois",
       "closedToast": "{{month}} clôturé",
       "reopenedToast": "{{month}} rouvert",
       "allClosed": "Tous les mois sont clôturés",
@@ -726,7 +728,7 @@
       "listChanged": "La liste des comptes a changé",
       "listChangedText": "Vérifiez le tableau et clôturez à nouveau le mois",
       "closeFailed": "Impossible de clôturer le mois",
-      "reopenFailed": "Impossible de rouvrir le mois",
+      "reopenFailed": "Impossible d’ouvrir le mois",
       "breakDown": "Par catégorie",
       "breakDownFor": "Par catégorie : {{account}}",
       "breakDownNotNumber": "<account/>, répartition par catégorie : ce n’est pas un nombre",
@@ -809,7 +811,7 @@
       },
       "changeLink": "Ce qui a fait évoluer notre patrimoine net",
       "yearResults": "Le bilan de l’année",
-      "hintEntry": "Saisissez pour chaque compte le solde de fin de mois et les mouvements du mois. Le solde est obligatoire ; dès qu’un revenu ou une dépense est saisi, un champ vide compte pour zéro. Les revenus se saisissent nets, tels qu’ils sont arrivés sur le compte : les virements entre vos propres comptes, les remboursements, les crédits reçus et les ventes d’actifs ne sont pas des revenus. « Par catégorie » indique de quoi un total se compose. Ce qui reste sans catégorie s’affiche sur la page Revenus et dépenses.",
+      "hintEntry": "Le solde est obligatoire ; dès qu’un revenu ou une dépense est saisi, un champ vide compte pour zéro.",
       "transfersNote": "N’incluez pas les virements entre membres de la famille ni entre vos propres comptes : ce ne sont ni des revenus ni des dépenses.",
       "statement": "Vous avez un relevé bancaire ? Ouvrez les revenus et dépenses d’un compte et choisissez « Charger un relevé bancaire », ou <ask>chargez-le via Claude</ask>.",
       "accountsOn": "Comptes au {{date}}",
@@ -832,12 +834,15 @@
         "gapSoFar": "Écart pour l’instant",
         "maybeExpense": "Il manque peut-être une dépense. Vous pouvez quand même clôturer le mois.",
         "maybeIncome": "Il manque peut-être un revenu. Vous pouvez quand même clôturer le mois.",
-        "maybeDeposit": "Il manque peut-être ce qui a été versé sur un compte d’investissement ou retiré. Vous pouvez quand même clôturer le mois."
+        "maybeDeposit": "Il manque peut-être ce qui a été versé sur un compte d’investissement ou retiré. Vous pouvez quand même clôturer le mois.",
+        "maybeNew": "Sans doute le nouveau compte « {{name}} » : son argent était déjà là avant. Vous pouvez quand même clôturer le mois.",
+        "maybeZeros": "Sans doute « {{name}} » : vérifiez les zéros de son solde. Vous pouvez quand même clôturer le mois."
       },
       "depositedLabel": "Versé (+) ou retiré (−) ce mois-ci, facultatif",
       "activeHelp": "Argent reçu en contrepartie d’un travail, par exemple un salaire net, une prime ou des honoraires.",
       "passiveHelp": "Revenus tirés de l’épargne ou du patrimoine, par exemple des intérêts, des dividendes ou des loyers.",
-      "expenseHelp": "Argent dépensé depuis ce compte pendant le mois. Saisissez les mensualités de crédit dans la partie des crédits."
+      "expenseHelp": "Argent dépensé depuis ce compte pendant le mois. Saisissez les mensualités de crédit dans la partie des crédits.",
+      "none": "Aucun"
     },
     "general": {
       "trackFlows": "Noter les revenus et dépenses chaque mois",
@@ -859,7 +864,7 @@
     },
     "history": {
       "title": "Importer l’historique",
-      "lead": "Ajoutez les mois passés à partir de votre propre tableau. Téléchargez le modèle et remplissez-le.",
+      "lead": "Les mois passés à partir de votre propre tableau.",
       "formatTitle": "À quoi le tableau doit ressembler",
       "format": "Une ligne par mois et une colonne par compte, avec le solde de fin de mois. Ou une ligne par solde : mois, compte, solde, devise. Tous les mois intermédiaires sont nécessaires. Les revenus et dépenses ne sont pas importés.",
       "endsAt": "Dernier mois du tableau : {{month}}. Les mois suivants sont déjà saisis.",
@@ -948,7 +953,7 @@
       "minusIncome": "Sans moins",
       "allIncome": "Aucun : tous sont des revenus",
       "allExpense": "Tous",
-      "check": "Ouvrez un groupe pour voir ses opérations. N’incluez pas les virements entre membres de la famille ni entre vos propres comptes : ce ne sont ni des revenus ni des dépenses.",
+      "check": "N’incluez pas les virements entre membres de la famille ni entre vos propres comptes : ce ne sont ni des revenus ni des dépenses.",
       "groupCategory": "Catégorie dans Monido",
       "noCategory": "Sans catégorie",
       "skip": "Ne pas compter",
@@ -988,7 +993,7 @@
     },
     "statements": {
       "title": "Charger des relevés bancaires",
-      "lead": "Les mois passés avec revenus, dépenses et soldes, à partir des fichiers de vos banques.",
+      "lead": "Les mois passés à partir des fichiers de vos banques.",
       "filesText": "Choisissez un relevé CSV pour chaque compte, sur six mois ou plus. Les fichiers sont lus sur cet appareil ; seuls les totaux par mois et vos réponses sont enregistrés.",
       "loansFirst": "Si vous avez des crédits, <loans>ajoutez-les</loans> d’abord : leurs mensualités restent alors séparées des dépenses.",
       "chooseFiles": "Choisir des relevés",
@@ -1089,7 +1094,8 @@
         "salary": "salaires, paie, paye, salaire net, salaires et traitements",
         "cashback": "cash back, récompenses, recompenses, remises",
         "interest": "intérêts perçus, interets percus, intérêts créditeurs, interets crediteurs, intérêts reçus"
-      }
+      },
+      "section": "Relevés bancaires"
     }
   },
   "modules": {
@@ -1189,7 +1195,7 @@
           "split": "tout est réparti",
           "loansAuto": "répartis automatiquement",
           "addSource": "Ajouter une autre source",
-          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ». Entrée enregistre, Échap annule.",
+          "editorNote": "Les totaux des comptes ne changent pas ici : ils viennent de « Clôturer le mois ».",
           "leftBoth": "revenus : reste {{income}}, dépenses : {{expense}}",
           "leftIncome": "revenus : reste {{amount}}",
           "leftExpense": "dépenses : reste {{amount}}",
@@ -1243,7 +1249,7 @@
       "changesAll_one": "Modifie l’unique valeur annuelle du bien",
       "changesAll_many": "Modifie d’un coup les {{count}} valeurs annuelles du bien",
       "changesAll_other": "Modifie d’un coup les {{count}} valeurs annuelles du bien",
-      "firstValuation": "Première valeur : à partir d’elle, le bien entre dans les actifs. Elle est dans la devise d’achat.",
+      "firstValuation": "Première valeur, dans la devise d’achat",
       "enterAny": "Saisir une valeur",
       "equityOf": "valeur nette {{equity}}",
       "allOwn": "sans crédit",
@@ -1318,7 +1324,7 @@
     }
   },
   "family": {
-    "membersHint": "Les titulaires des comptes et leurs paramètres personnels. L’accès au site est facultatif.",
+    "membersHint": "L’accès au site est facultatif.",
     "pending": "Invitation créée",
     "disableAccess": "Supprimer l’accès personnel",
     "deleteTitle": "Supprimer le membre « {{name}} » ?",

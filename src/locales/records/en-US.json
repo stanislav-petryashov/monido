@@ -660,7 +660,7 @@
       "reopenText": "What you entered stays in the fields.",
       "reopenConfirm": "Open the month",
       "closedToast": "{{month}} closed",
-      "reopenedToast": "{{month}} reopened",
+      "reopenedToast": "{{month}} is open again",
       "allClosed": "All months are closed",
       "nextOne": "{{month}} can be closed from {{day}}.",
       "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",

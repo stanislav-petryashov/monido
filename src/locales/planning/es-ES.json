@@ -101,7 +101,12 @@
         "capitalReal": "En dinero de hoy",
         "no-inflation": "Indica la inflación anual en Ajustes → General para verla.",
         "other-currency": "Se muestra cuando el panel está en {{currency}}, la moneda de la inflación.",
-        "realCaption": "En dinero de hoy: cada mes llevado a los precios del último mes con una única tasa de inflación del {{rate}} anual."
+        "realCaption": "El gráfico y el crecimiento están en precios del último mes, con una única tasa de inflación del {{rate}} anual.",
+        "end": {
+          "assets": "lo que tienes",
+          "capital": "patrimonio neto",
+          "debts": "deudas"
+        }
       },
       "noDoubling": "Con un crecimiento nulo o negativo, el patrimonio neto no tiene un tiempo de duplicación finito."
     }
@@ -149,8 +154,8 @@
       "done": "alcanzado",
       "unknown": "a tiempo o no: sin datos",
       "noRate": "sin tipo de cambio de {{currency}}, fuera del plan",
-      "makes": "a tiempo, {{month, month}}",
-      "misses": "con retraso, {{month, month}}",
+      "makes": "a tiempo:",
+      "misses": "con retraso:",
       "never": "no se alcanzará",
       "unreachableWhy": {
         "no_savings": "no se alcanza: no se ahorró nada en los últimos meses cerrados",
@@ -169,7 +174,7 @@
     "kpi": {
       "figures": "Las cifras del objetivo",
       "saved": "ahorrado para este objetivo",
-      "savedOf": "ahorrado para este objetivo, {{saved}} de {{target}}",
+      "savedOf": "{{saved}} de {{target}}",
       "atDeadline": "Al final del plazo habrá {{amount}}, el {{pct}} del objetivo.",
       "move": "Mover el plazo a {{month, month}}",
       "deadline": "Plazo",
@@ -177,7 +182,9 @@
       "now": "Se le destina ahora",
       "perMonth": "al mes",
       "getsNone": "nada: otros objetivos se llevan el ahorro",
-      "need": "Necesario al mes"
+      "noSavings": "nada: no hay nada que ahorrar",
+      "need": "Necesario al mes",
+      "tick": "al final del plazo {{pct}}"
     },
     "notice": "No se registran ingresos y gastos, así que no se sabe cuánto ahorras ni se puede calcular cuándo se alcanza un objetivo. <settings>Ajustes → General</settings>",
     "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en «Cerrar el mes» para verlo.",
@@ -217,6 +224,7 @@
       "getsLater": "Recibe {{now}} ahora y {{later}} desde {{month, month}}.",
       "getsFrom": "Empieza a recibir dinero en {{month, month}}: {{later}} al mes.",
       "getsNone": "Otros objetivos se llevan el ahorro: no recibe nada.",
+      "noSavings": "No hay nada que ahorrar: no recibe nada.",
       "onTrack": "A tiempo para {{month, month}}.",
       "late": "Se alcanza en {{month, month}}, después del plazo.",
       "never": "No se alcanza con el ahorro actual.",
@@ -231,7 +239,7 @@
     "askAdvisor": "Preguntar al Asesor",
     "whatIf": {
       "label": "Al mes para todos los objetivos",
-      "hint": "Una prueba para todos los objetivos a la vez, no se guarda nada.",
+      "hint": "No se guarda nada.",
       "reset": "Volver a {{amount}}, lo que ahorras",
       "saving": "Si ahorráramos al mes",
       "savingMeta": "Es una prueba: ahorras la media de {{months}}."
@@ -272,6 +280,10 @@
     "queue": {
       "title": "La cola de objetivos",
       "need": "necesita {{amount}} al mes"
+    },
+    "due": {
+      "thisMonth": "este mes",
+      "passed": "plazo vencido"
     }
   }
 }

@@ -101,7 +101,12 @@
         "capitalReal": "En argent d’aujourd’hui",
         "no-inflation": "Indiquez l’inflation annuelle dans Paramètres → Général pour la voir.",
         "other-currency": "Affichée quand le tableau de bord est en {{currency}}, la devise de l’inflation.",
-        "realCaption": "En argent d’aujourd’hui : chaque mois ramené aux prix du dernier mois avec un seul taux d’inflation de {{rate}} par an."
+        "realCaption": "Le graphique et la croissance sont aux prix du dernier mois, avec un seul taux d’inflation de {{rate}} par an.",
+        "end": {
+          "assets": "vos avoirs",
+          "capital": "patrimoine net",
+          "debts": "dettes"
+        }
       },
       "noDoubling": "Avec une croissance nulle ou négative, le patrimoine net n’a pas de durée de doublement finie."
     }
@@ -149,8 +154,8 @@
       "done": "atteint",
       "unknown": "dans les temps ou non : pas de données",
       "noRate": "pas de taux {{currency}}, hors du plan",
-      "makes": "dans les temps, {{month, month}}",
-      "misses": "en retard, {{month, month}}",
+      "makes": "dans les temps :",
+      "misses": "en retard :",
       "never": "ne sera pas atteint",
       "unreachableWhy": {
         "no_savings": "non atteint : rien n’a été épargné les derniers mois clôturés",
@@ -169,7 +174,7 @@
     "kpi": {
       "figures": "Les chiffres de l’objectif",
       "saved": "épargné pour cet objectif",
-      "savedOf": "épargné pour cet objectif, {{saved}} sur {{target}}",
+      "savedOf": "{{saved}} sur {{target}}",
       "atDeadline": "À l’échéance, il y aura {{amount}}, soit {{pct}} de l’objectif.",
       "move": "Reporter l’échéance à {{month, month}}",
       "deadline": "Échéance",
@@ -177,7 +182,9 @@
       "now": "Versé actuellement",
       "perMonth": "par mois",
       "getsNone": "rien : d’autres objectifs prennent l’épargne",
-      "need": "Nécessaire par mois"
+      "noSavings": "rien : il n’y a rien à mettre de côté",
+      "need": "Nécessaire par mois",
+      "tick": "à l’échéance {{pct}}"
     },
     "notice": "Les revenus et dépenses ne sont pas suivis : le montant épargné est inconnu et la date d’atteinte d’un objectif ne peut pas être calculée. <settings>Paramètres → Général</settings>",
     "noticeNoMonths": "Aucun mois avec des revenus et des dépenses n’est encore clôturé : on ne sait donc pas combien vous épargnez, et la date à laquelle un objectif sera atteint ne peut pas être calculée. Clôturez un mois dans « Clôturer le mois » pour la voir.",
@@ -217,6 +224,7 @@
       "getsLater": "Reçoit {{now}} maintenant et {{later}} dès {{month, month}}.",
       "getsFrom": "Commence à recevoir de l’argent en {{month, month}} : {{later}} par mois.",
       "getsNone": "D’autres objectifs prennent l’épargne : il ne reçoit rien.",
+      "noSavings": "Il n’y a rien à mettre de côté : il ne reçoit rien.",
       "onTrack": "Dans les temps pour {{month, month}}.",
       "late": "Atteint en {{month, month}}, après l’échéance.",
       "never": "Non atteint avec l’épargne actuelle.",
@@ -231,7 +239,7 @@
     "askAdvisor": "Demander au Conseiller",
     "whatIf": {
       "label": "Par mois pour tous les objectifs",
-      "hint": "Un essai pour tous les objectifs à la fois, rien n’est enregistré.",
+      "hint": "Rien n’est enregistré.",
       "reset": "Revenir à {{amount}}, ce que vous épargnez",
       "saving": "Si nous épargnions par mois",
       "savingMeta": "C’est un essai : vous épargnez la moyenne de {{months}}."
@@ -272,6 +280,10 @@
     "queue": {
       "title": "La file des objectifs",
       "need": "nécessite {{amount}} par mois"
+    },
+    "due": {
+      "thisMonth": "ce mois-ci",
+      "passed": "échéance passée"
     }
   }
 }

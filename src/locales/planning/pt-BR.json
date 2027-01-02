@@ -101,7 +101,12 @@
         "capitalReal": "Em dinheiro de hoje",
         "no-inflation": "Informe a inflação anual em Configurações → Geral para vê-la.",
         "other-currency": "Aparece quando o painel está em {{currency}}, a moeda da inflação.",
-        "realCaption": "Em dinheiro de hoje: cada mês levado aos preços do último mês por uma única taxa de inflação de {{rate}} ao ano."
+        "realCaption": "O gráfico e o crescimento estão em preços do último mês, a uma única taxa de inflação de {{rate}} ao ano.",
+        "end": {
+          "assets": "o que você tem",
+          "capital": "patrimônio líquido",
+          "debts": "dívidas"
+        }
       },
       "noDoubling": "Com crescimento zero ou negativo, o patrimônio líquido não tem um tempo de duplicação finito."
     }
@@ -149,8 +154,8 @@
       "done": "alcançada",
       "unknown": "no prazo ou não: sem dados",
       "noRate": "sem taxa de {{currency}}, fora do plano",
-      "makes": "no prazo, {{month, month}}",
-      "misses": "atrasada, {{month, month}}",
+      "makes": "no prazo:",
+      "misses": "atrasada:",
       "never": "não será alcançada",
       "unreachableWhy": {
         "no_savings": "não alcançada: nada foi poupado nos últimos meses fechados",
@@ -169,7 +174,7 @@
     "kpi": {
       "figures": "Os números da meta",
       "saved": "poupado para esta meta",
-      "savedOf": "poupado para esta meta, {{saved}} de {{target}}",
+      "savedOf": "{{saved}} de {{target}}",
       "atDeadline": "Até o prazo haverá {{amount}}, {{pct}} da meta.",
       "move": "Mudar o prazo para {{month, month}}",
       "deadline": "Prazo",
@@ -177,7 +182,9 @@
       "now": "Poupado para ela agora",
       "perMonth": "por mês",
       "getsNone": "nada: outras metas ficam com o valor poupado",
-      "need": "Necessário por mês"
+      "noSavings": "nada: não há o que guardar",
+      "need": "Necessário por mês",
+      "tick": "até o prazo {{pct}}"
     },
     "notice": "Receitas e despesas não são acompanhadas, então não se sabe quanto você poupa e não dá para calcular quando uma meta será alcançada. <settings>Configurações → Geral</settings>",
     "noticeNoMonths": "Ainda não foi fechado nenhum mês com receitas e despesas, então não se sabe quanto você poupa e não dá para calcular quando uma meta será alcançada. Feche um mês em “Fechar o mês” para ver isso.",
@@ -217,6 +224,7 @@
       "getsLater": "Recebe {{now}} agora e {{later}} a partir de {{month, month}}.",
       "getsFrom": "Começa a receber dinheiro em {{month, month}}: {{later}} por mês.",
       "getsNone": "Outras metas ficam com o valor poupado: ela não recebe nada.",
+      "noSavings": "Não há o que guardar: ela não recebe nada.",
       "onTrack": "No prazo para {{month, month}}.",
       "late": "Alcançada em {{month, month}}, depois do prazo.",
       "never": "Não alcançada com o valor poupado atual.",
@@ -231,7 +239,7 @@
     "askAdvisor": "Perguntar ao Consultor",
     "whatIf": {
       "label": "Por mês para todas as metas",
-      "hint": "Um teste para todas as metas de uma vez, nada é salvo.",
+      "hint": "Nada é salvo.",
       "reset": "Voltar a {{amount}}, o que você poupa",
       "saving": "Se poupássemos por mês",
       "savingMeta": "É um teste: você poupa a média de {{months}}."
@@ -272,6 +280,10 @@
     "queue": {
       "title": "A fila de metas",
       "need": "precisa de {{amount}} por mês"
+    },
+    "due": {
+      "thisMonth": "este mês",
+      "passed": "prazo vencido"
     }
   }
 }

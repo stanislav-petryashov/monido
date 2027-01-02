@@ -100,7 +100,12 @@
         "capitalReal": "In heutigem Geld",
         "no-inflation": "Legen Sie die jährliche Inflation unter Einstellungen → Allgemein fest, um sie zu sehen.",
         "other-currency": "Wird gezeigt, wenn das Dashboard in {{currency}} ist, der Währung der Inflation.",
-        "realCaption": "In heutigem Geld: jeder Monat mit einer einzigen Inflationsrate von {{rate}} pro Jahr auf die Preise des letzten Monats hochgerechnet."
+        "realCaption": "Diagramm und Wachstum in Preisen des letzten Monats, mit einer einzigen Inflationsrate von {{rate}} pro Jahr.",
+        "end": {
+          "assets": "Ihr Besitz",
+          "capital": "Nettovermögen",
+          "debts": "Schulden"
+        }
       },
       "noDoubling": "Bei null oder negativem Wachstum hat das Nettovermögen keine endliche Verdopplungszeit."
     }
@@ -146,8 +151,8 @@
       "done": "erreicht",
       "unknown": "rechtzeitig oder nicht: keine Daten",
       "noRate": "kein Wechselkurs für {{currency}}, nicht im Plan",
-      "makes": "rechtzeitig, {{month, month}}",
-      "misses": "zu spät, {{month, month}}",
+      "makes": "rechtzeitig:",
+      "misses": "zu spät:",
       "never": "wird nicht erreicht",
       "unreachableWhy": {
         "no_savings": "nicht erreichbar: in den letzten abgeschlossenen Monaten wurde nichts gespart",
@@ -166,7 +171,7 @@
     "kpi": {
       "figures": "Die Zahlen des Ziels",
       "saved": "für dieses Ziel gespart",
-      "savedOf": "für dieses Ziel gespart, {{saved}} von {{target}}",
+      "savedOf": "{{saved}} von {{target}}",
       "atDeadline": "Bis zur Frist sind es {{amount}}, das sind {{pct}} des Ziels.",
       "move": "Frist auf {{month, month}} verschieben",
       "deadline": "Frist",
@@ -174,7 +179,9 @@
       "now": "Fließt jetzt hinein",
       "perMonth": "pro Monat",
       "getsNone": "nichts: andere Ziele nehmen die Ersparnisse",
-      "need": "Nötig pro Monat"
+      "noSavings": "nichts: es gibt nichts zurückzulegen",
+      "need": "Nötig pro Monat",
+      "tick": "bis zur Frist {{pct}}"
     },
     "notice": "Einnahmen und Ausgaben werden nicht erfasst, daher ist unbekannt, wie viel Sie sparen, und wann ein Ziel erreicht wird, lässt sich nicht berechnen. <settings>Einstellungen → Allgemein</settings>",
     "noticeNoMonths": "Da noch kein Monat mit Einnahmen und Ausgaben abgeschlossen ist, ist nicht bekannt, wie viel Sie sparen, und es lässt sich nicht berechnen, wann ein Ziel erreicht ist. Schließen Sie einen Monat unter „Monat abschließen“ ab, um dies zu sehen.",
@@ -214,6 +221,7 @@
       "getsLater": "Bekommt jetzt {{now}} und ab {{month, month}} {{later}}.",
       "getsFrom": "Bekommt ab {{month, month}} Geld: {{later}} pro Monat.",
       "getsNone": "Andere Ziele nehmen die Ersparnisse: Es bekommt nichts.",
+      "noSavings": "Es gibt nichts zurückzulegen: Es bekommt nichts.",
       "onTrack": "Rechtzeitig bis {{month, month}}.",
       "late": "Erreicht im {{month, month}}, nach der Frist.",
       "never": "Mit den aktuellen Ersparnissen nicht erreichbar.",
@@ -228,7 +236,7 @@
     "askAdvisor": "Den Berater fragen",
     "whatIf": {
       "label": "Pro Monat für alle Ziele",
-      "hint": "Ein Test für alle Ziele zugleich, nichts wird gespeichert.",
+      "hint": "Nichts wird gespeichert.",
       "reset": "Zurück zu {{amount}}, was Sie sparen",
       "saving": "Wenn wir monatlich sparen",
       "savingMeta": "Ein Test: Sie sparen den Durchschnitt von {{months}}."
@@ -269,6 +277,10 @@
     "queue": {
       "title": "Reihenfolge der Ziele",
       "need": "braucht {{amount}} pro Monat"
+    },
+    "due": {
+      "thisMonth": "diesen Monat",
+      "passed": "Frist abgelaufen"
     }
   }
 }

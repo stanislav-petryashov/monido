@@ -56,7 +56,7 @@
       "partialMonths": "已记录{{total}}个月中{{count}}个月的收支",
       "income": "收入",
       "expense": "支出",
-      "average": "平均每月{{avg}}",
+      "average": "每月{{avg}}",
       "savedShare": "的收入存了下来",
       "spentMore": "支出超过收入",
       "fromSavings": "取自储蓄",
@@ -69,7 +69,9 @@
       "fromAccounts": "其中 {{amount}} 取自账户",
       "splitExpense": "拆分支出，{{amount}}",
       "splitIncome": "拆分收入，{{amount}}",
-      "fromAccountsAll": "取自账户"
+      "fromAccountsAll": "取自账户",
+      "spokenUsual": "{{value}}，通常{{base}}",
+      "spokenAgainst": "{{value}}，{{period}}：{{base}}"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -101,7 +103,9 @@
       "comparedPerMonth": "与{{period}}相比（每月）",
       "noBase": "无可对比",
       "same": "持平",
-      "noCompareBase": "{{period}}没有可对比的分类。"
+      "noCompareBase": "{{period}}没有可对比的分类。",
+      "againstUsualShort": "与平常的差额：{{month}}前{{count}}个月",
+      "againstUsualShortPerMonth": "与平常的差额（每月）：{{month}}前{{count}}个月"
     },
     "category": {
       "summary": "{{name}}：{{period}}共{{amount}}。",
@@ -135,7 +139,8 @@
       "saved": "储蓄",
       "fromSavings": "取自储蓄",
       "incomeNotSplit": "未分类收入",
-      "describe": "来源：{{sources}}。去向：{{uses}}。"
+      "describe": "来源：{{sources}}。去向：{{uses}}。",
+      "oneOff": "一次性"
     },
     "people": {
       "title": "按家庭成员",
@@ -148,8 +153,14 @@
     "room": {
       "title": "每月可以花多少",
       "week": "每周约{{amount}}",
-      "loans": "贷款还款",
-      "goals": "用于目标"
+      "loans": "贷款",
+      "goals": "目标",
+      "usually": "通常",
+      "noIncome": "没有收入。",
+      "describe": "平均收入{{income}}中，贷款占{{loans}}，目标占{{goals}}；可以花{{room}}。",
+      "usuallyOver": "你通常花{{spent}}，多出{{amount}}。",
+      "usuallyWithin": "你通常花{{spent}}，还剩{{amount}}。",
+      "without_other": "不含期限已到的目标：{{names}}。"
     },
     "compare": {
       "label": "对比",
@@ -175,6 +186,7 @@
       "downFxPer": "在{{period}}，净资产下降了{{change}}。主要原因是汇率变动：1 {{base}}从{{from}}变为{{to}} {{currency}}，即{{amount}}。",
       "downFxPlain": "在{{period}}，净资产下降了{{change}}。主要原因是汇率变动：{{amount}}。",
       "downSaved": "在{{period}}，净资产下降了{{change}}。主要原因是你们从收入中存下的钱：{{amount}}。",
+      "downOverspent": "在{{period}}，净资产下降了{{change}}。主要原因：你们的支出比收入多{{amount}}。",
       "downDebtPaid": "在{{period}}，净资产下降了{{change}}。主要原因是偿还债务：{{amount}}。",
       "downEarlyInterest": "在{{period}}，净资产下降了{{change}}。主要原因是提前还款产生的利息：{{amount}}。",
       "downInvestments": "在{{period}}，净资产下降了{{change}}。主要原因是投资：{{amount}}。",

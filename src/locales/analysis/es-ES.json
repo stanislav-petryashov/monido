@@ -58,7 +58,7 @@
       "partialMonths": "Ingresos y gastos registrados durante {{count}} de {{total}} meses",
       "income": "Entradas",
       "expense": "Salidas",
-      "average": "{{avg}} al mes de media",
+      "average": "{{avg}} al mes",
       "savedShare": "de los ingresos ahorrado",
       "spentMore": "Se gastó más de lo que entró",
       "fromSavings": "salió de los ahorros",
@@ -71,7 +71,9 @@
       "fromAccounts": "de ello, {{amount}} de las cuentas",
       "splitExpense": "Repartir gastos, {{amount}}",
       "splitIncome": "Repartir ingresos, {{amount}}",
-      "fromAccountsAll": "de las cuentas"
+      "fromAccountsAll": "de las cuentas",
+      "spokenUsual": "{{value}}, normalmente {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Ingresos y gastos por mes: {{from}} – {{to}}",
@@ -103,7 +105,9 @@
       "comparedPerMonth": "comparado con {{period}}, al mes",
       "noBase": "sin comparar",
       "same": "igual",
-      "noCompareBase": "No hay categorías en {{period}} con las que comparar."
+      "noCompareBase": "No hay categorías en {{period}} con las que comparar.",
+      "againstUsualShort": "diferencia con lo habitual: {{count}} m. antes de {{month}}",
+      "againstUsualShortPerMonth": "diferencia con lo habitual, al mes: {{count}} m. antes de {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} en {{period}}.",
@@ -139,7 +143,8 @@
       "saved": "Ahorrado",
       "fromSavings": "De los ahorros",
       "incomeNotSplit": "Ingresos sin categoría",
-      "describe": "De dónde: {{sources}}. Adónde: {{uses}}."
+      "describe": "De dónde: {{sources}}. Adónde: {{uses}}.",
+      "oneOff": "puntual"
     },
     "people": {
       "title": "Por miembro de la familia",
@@ -152,8 +157,16 @@
     "room": {
       "title": "Cuánto puedes gastar al mes",
       "week": "unos {{amount}} a la semana",
-      "loans": "Cuotas de préstamos",
-      "goals": "Para objetivos"
+      "loans": "préstamos",
+      "goals": "objetivos",
+      "usually": "normalmente",
+      "noIncome": "No hubo ingresos.",
+      "describe": "De los ingresos medios de {{income}}, los préstamos se llevan {{loans}} y los objetivos {{goals}}; se pueden gastar {{room}}.",
+      "usuallyOver": "Normalmente gastas {{spent}}, {{amount}} más.",
+      "usuallyWithin": "Normalmente gastas {{spent}}, sobran {{amount}}.",
+      "without_one": "Sin el objetivo cuyo plazo ya ha llegado: {{names}}.",
+      "without_many": "Sin los objetivos cuyo plazo ya ha llegado: {{names}}.",
+      "without_other": "Sin los objetivos cuyo plazo ya ha llegado: {{names}}."
     },
     "compare": {
       "label": "Comparar",
@@ -179,6 +192,7 @@
       "downFxPer": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los tipos de cambio: un {{base}} pasó de {{from}} a {{to}} {{currency}}, es decir, {{amount}}.",
       "downFxPlain": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los tipos de cambio: {{amount}}.",
       "downSaved": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es lo que ahorraste de tus ingresos: {{amount}}.",
+      "downOverspent": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal: gastaste {{amount}} más de lo que ganaste.",
       "downDebtPaid": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal es la amortización de la deuda: {{amount}}.",
       "downEarlyInterest": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son los intereses de las amortizaciones anticipadas: {{amount}}.",
       "downInvestments": "En {{period}}, el patrimonio neto se redujo en {{change}}. La causa principal son las inversiones: {{amount}}.",

@@ -58,7 +58,7 @@
       "partialMonths": "Revenus et dépenses enregistrés pour {{count}} sur {{total}} mois",
       "income": "Entrées",
       "expense": "Sorties",
-      "average": "{{avg}} par mois en moyenne",
+      "average": "{{avg}} par mois",
       "savedShare": "des revenus épargnés",
       "spentMore": "Dépensé plus que ce qui est entré",
       "fromSavings": "pris sur l’épargne",
@@ -71,7 +71,9 @@
       "fromAccounts": "dont {{amount}} pris sur les comptes",
       "splitExpense": "Répartir les dépenses, {{amount}}",
       "splitIncome": "Répartir les revenus, {{amount}}",
-      "fromAccountsAll": "pris sur les comptes"
+      "fromAccountsAll": "pris sur les comptes",
+      "spokenUsual": "{{value}}, d’habitude {{base}}",
+      "spokenAgainst": "{{value}}, {{period}} : {{base}}"
     },
     "chart": {
       "label": "Revenus et dépenses par mois : {{from}} – {{to}}",
@@ -103,7 +105,9 @@
       "comparedPerMonth": "écart avec {{period}}, par mois",
       "noBase": "sans repère",
       "same": "identique",
-      "noCompareBase": "{{period}} : aucune catégorie à comparer."
+      "noCompareBase": "{{period}} : aucune catégorie à comparer.",
+      "againstUsualShort": "écart avec l’habituel : {{count}} mois avant {{month}}",
+      "againstUsualShortPerMonth": "écart avec l’habituel, par mois : {{count}} mois avant {{month}}"
     },
     "category": {
       "summary": "{{name}} : {{amount}} pour {{period}}.",
@@ -139,7 +143,8 @@
       "saved": "Épargné",
       "fromSavings": "Pris sur l’épargne",
       "incomeNotSplit": "Revenus sans catégorie",
-      "describe": "Provenance : {{sources}}. Destination : {{uses}}."
+      "describe": "Provenance : {{sources}}. Destination : {{uses}}.",
+      "oneOff": "ponctuel"
     },
     "people": {
       "title": "Par membre de la famille",
@@ -152,8 +157,16 @@
     "room": {
       "title": "Combien vous pouvez dépenser par mois",
       "week": "environ {{amount}} par semaine",
-      "loans": "Mensualités de crédit",
-      "goals": "Pour les objectifs"
+      "loans": "crédits",
+      "goals": "objectifs",
+      "usually": "d’habitude",
+      "noIncome": "Il n’y a pas eu de revenus.",
+      "describe": "Sur les revenus moyens de {{income}}, les crédits prennent {{loans}} et les objectifs {{goals}} ; {{room}} peuvent être dépensés.",
+      "usuallyOver": "D’habitude, vous dépensez {{spent}}, soit {{amount}} de plus.",
+      "usuallyWithin": "D’habitude, vous dépensez {{spent}}, il reste {{amount}}.",
+      "without_one": "Sans l’objectif dont l’échéance est arrivée : {{names}}.",
+      "without_many": "Sans les objectifs dont l’échéance est arrivée : {{names}}.",
+      "without_other": "Sans les objectifs dont l’échéance est arrivée : {{names}}."
     },
     "compare": {
       "label": "Comparer",
@@ -179,6 +192,7 @@
       "downFxPer": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les taux de change : un {{base}} est passé de {{from}} à {{to}} {{currency}}, soit {{amount}}.",
       "downFxPlain": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les taux de change : {{amount}}.",
       "downSaved": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans ce que vous avez épargné sur vos revenus : {{amount}}.",
+      "downOverspent": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale : vous avez dépensé {{amount}} de plus que vous n’avez gagné.",
       "downDebtPaid": "{{period}} : le patrimoine net a baissé de {{change}}. La principale cause est le remboursement de la dette : {{amount}}.",
       "downEarlyInterest": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les intérêts liés aux remboursements anticipés : {{amount}}.",
       "downInvestments": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les placements : {{amount}}.",

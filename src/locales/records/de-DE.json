@@ -41,8 +41,8 @@
       "date": "Datum",
       "amount": "Betrag",
       "balance": "Saldo",
-      "active": "Aktive Einnahmen",
-      "passive": "Passives Einkommen",
+      "active": "Gehalt und Verdienst",
+      "passive": "Zinsen, Miete, Dividenden",
       "expense": "Ausgabe",
       "inCurrency": "{{label}}, {{currency}}"
     },
@@ -91,7 +91,7 @@
       "olderBalance_other": "nicht gezählt: {{count}} mit älterem Saldo"
     },
     "journal": {
-      "emptyText": "Jede Änderung Ihrer Daten erscheint hier: was sich geändert hat, wer es getan hat und wann. Die meisten Änderungen lassen sich mit „Rückgängig“ zurücknehmen; eine Wiederherstellung aus einer Datei und das Löschen aller Daten nicht.",
+      "emptyText": "Noch keine Änderungen. Eine Änderung lässt sich rückgängig machen; eine Wiederherstellung aus einer Datei und das Löschen aller Daten nicht.",
       "who": "Wer",
       "viaClaude": "{{actor}} über Claude",
       "viaTelegram": "{{actor}} über Telegram",
@@ -363,12 +363,12 @@
       "rateRule": "Gilt ab diesem Datum bis zum nächsten manuellen Kurs dieser Währung.",
       "backupTitle": "Datenbanksicherung",
       "csvTitle": "CSV-Tabellen",
-      "csvNote": "Zum Ansehen und Auswerten in Tabellenkalkulationen. Nicht zum Wiederherstellen von Daten geeignet.",
+      "csvNote": "Nicht zum Wiederherstellen von Daten geeignet.",
       "filesPrivacy": "Diese Dateien enthalten persönliche Daten. Bewahren Sie sie an einem sicheren Ort auf.",
       "restoreWarning": "Die Daten werden ersetzt. Zuerst bewahren wir eine Kopie der aktuellen Datenbank auf. Die Anmeldedaten bleiben gleich.",
       "dateFormat": "Datumsformat",
       "currencySearchShort": "Code oder Name",
-      "returnMeaning": "Wird für die Prognose des Ziels „Finanzielle Unabhängigkeit“ verwendet. Ohne eigenen Wert rechnen wir mit {{rate}} %.",
+      "returnMeaning": "Für die Prognose des Ziels „Finanzielle Unabhängigkeit“.",
       "returnInput": "Wachstum der Ersparnisse, % pro Jahr",
       "returnShown": "Wachstum der Ersparnisse: {{rate}} % pro Jahr",
       "returnInvalid": "Von 0 bis {{max}} %",
@@ -413,7 +413,7 @@
       },
       "members": {
         "title": "Wer gehört zur Familie?",
-        "text": "Fügen Sie alle hinzu, die Konten haben. Sie müssen sich weder anmelden noch die Einträge pflegen.",
+        "text": "Fügen Sie alle hinzu, die Konten haben.",
         "needOne": "Fügen Sie mindestens eine Person hinzu",
         "name": "Name"
       },
@@ -528,7 +528,7 @@
         "saved": "Sondertilgung gespeichert",
         "deleted": "Sondertilgung gelöscht",
         "empty": "noch keine",
-        "choose": "Was verringert wird und was es bringt",
+        "choose": "Was verringert wird",
         "lastPayment": "letzte Rate am {{date}}",
         "insteadTerm_one": "statt {{date}}, {{count}} Rate weniger",
         "insteadTerm_other": "statt {{date}}, {{count}} Raten weniger",
@@ -549,7 +549,9 @@
           "reduce_term": "kürzere Laufzeit",
           "reduce_payment": "niedrigere Rate"
         },
-        "editOn": "Sondertilgung vom {{date}} bearbeiten"
+        "editOn": "Sondertilgung vom {{date}} bearbeiten",
+        "dateRequired": "Geben Sie das Zahlungsdatum ein",
+        "deleteTitle": "Sondertilgung vom {{date}} löschen?"
       },
       "schedule": {
         "balanceAfter": "Saldo nach der Rate",
@@ -568,7 +570,7 @@
         "less": "Nur kommende Raten",
         "near": "Nächste Raten",
         "withEarly": "zuzüglich Sondertilgung {{amount}}",
-        "left": "danach {{amount}}"
+        "left": "Restschuld"
       },
       "input": {
         "rate": "Zinssatz, % pro Jahr",
@@ -612,7 +614,7 @@
         "payment": "{{payment}} pro Monat",
         "paymentShare": "{{payment}} pro Monat, {{share}} der Einnahmen",
         "then": "Ab {{month}} sind es {{payment}}",
-        "repaid": "{{pct}} getilgt",
+        "repaid": "getilgt",
         "until": "bis {{month}}"
       },
       "summary": {
@@ -653,10 +655,10 @@
       "filledLabel_one": "Konto ausgefüllt",
       "filledLabel_other": "Konten ausgefüllt",
       "missingMore": "und {{count}} weitere",
-      "reopen": "{{month}} wieder öffnen",
-      "reopenTitle": "{{month}} wieder öffnen?",
-      "reopenText": "Die Salden sowie Einnahmen und Ausgaben dieses Monats verschwinden aus der Übersicht und gehen zurück zu „Monat abschließen“.",
-      "reopenConfirm": "Monat wieder öffnen",
+      "reopen": "{{month}} korrigieren",
+      "reopenTitle": "{{month}} korrigieren?",
+      "reopenText": "Ihre Eingaben bleiben in den Feldern.",
+      "reopenConfirm": "Monat öffnen",
       "closedToast": "{{month}} abgeschlossen",
       "reopenedToast": "{{month}} wieder geöffnet",
       "allClosed": "Alle Monate sind abgeschlossen",
@@ -698,7 +700,7 @@
       "listChanged": "Die Liste der Konten hat sich geändert",
       "listChangedText": "Prüfen Sie die Tabelle und schließen Sie den Monat erneut ab",
       "closeFailed": "Der Monat konnte nicht abgeschlossen werden",
-      "reopenFailed": "Der Monat konnte nicht wieder geöffnet werden",
+      "reopenFailed": "Der Monat konnte nicht geöffnet werden",
       "breakDown": "Nach Kategorie",
       "breakDownFor": "Nach Kategorie: {{account}}",
       "breakDownNotNumber": "<account/>, Aufschlüsselung nach Kategorie: keine Zahl",
@@ -779,7 +781,7 @@
       },
       "changeLink": "Was unser Nettovermögen verändert hat",
       "yearResults": "Das Jahr im Überblick",
-      "hintEntry": "Geben Sie für jedes Konto den Saldo zum Monatsende und die Einnahmen und Ausgaben des Monats ein. Der Saldo ist Pflicht; sobald eine Einnahme oder Ausgabe eingegeben ist, zählt ein leeres Feld als null. Einnahmen werden netto eingegeben, so wie sie auf dem Konto eingegangen sind: Überweisungen zwischen eigenen Konten, Erstattungen, erhaltene Kredite und Verkäufe von Vermögenswerten sind keine Einnahmen. „Nach Kategorie“ zeigt, woraus sich eine Summe zusammensetzt. Was ohne Kategorie bleibt, steht auf der Seite Einnahmen und Ausgaben.",
+      "hintEntry": "Der Saldo ist Pflicht; sobald eine Einnahme oder Ausgabe eingegeben ist, zählt ein leeres Feld als null.",
       "transfersNote": "Lassen Sie Überweisungen zwischen Familienmitgliedern und zwischen eigenen Konten weg: Sie sind weder Einnahmen noch Ausgaben.",
       "statement": "Haben Sie einen Kontoauszug? Öffnen Sie die Einnahmen und Ausgaben eines Kontos und wählen Sie „Kontoauszug laden“, oder <ask>laden Sie ihn über Claude</ask>.",
       "accountsOn": "Konten am {{date}}",
@@ -800,12 +802,15 @@
         "gapSoFar": "Differenz bisher",
         "maybeExpense": "Vielleicht fehlt eine Ausgabe. Den Monat können Sie trotzdem abschließen.",
         "maybeIncome": "Vielleicht fehlt eine Einnahme. Den Monat können Sie trotzdem abschließen.",
-        "maybeDeposit": "Vielleicht fehlt bei einem Anlagekonto, was eingezahlt oder entnommen wurde. Den Monat können Sie trotzdem abschließen."
+        "maybeDeposit": "Vielleicht fehlt bei einem Anlagekonto, was eingezahlt oder entnommen wurde. Den Monat können Sie trotzdem abschließen.",
+        "maybeNew": "Wahrscheinlich das neue Konto „{{name}}“: Das Geld darauf war schon vorher da. Den Monat können Sie trotzdem abschließen.",
+        "maybeZeros": "Wahrscheinlich „{{name}}“: Prüfen Sie die Nullen im Saldo. Den Monat können Sie trotzdem abschließen."
       },
       "depositedLabel": "Eingezahlt (+) oder entnommen (−) in diesem Monat, optional",
       "activeHelp": "Einnahmen aus Arbeit, etwa Nettogehalt, Prämien oder Honorare.",
       "passiveHelp": "Erträge aus Ersparnissen oder Vermögen, etwa Zinsen, Dividenden oder Mieteinnahmen.",
-      "expenseHelp": "Geld, das in diesem Monat von diesem Konto ausgegeben wurde. Erfassen Sie Kreditraten im Abschnitt für Kredite."
+      "expenseHelp": "Geld, das in diesem Monat von diesem Konto ausgegeben wurde. Erfassen Sie Kreditraten im Abschnitt für Kredite.",
+      "none": "Keine"
     },
     "general": {
       "trackFlows": "Einnahmen und Ausgaben jeden Monat erfassen",
@@ -827,7 +832,7 @@
     },
     "history": {
       "title": "Verlauf importieren",
-      "lead": "Fügen Sie vergangene Monate aus Ihrer eigenen Tabelle hinzu. Laden Sie die Vorlage herunter und füllen Sie sie aus.",
+      "lead": "Vergangene Monate aus Ihrer eigenen Tabelle.",
       "formatTitle": "Wie die Tabelle aussehen soll",
       "format": "Eine Zeile pro Monat und eine Spalte pro Konto, mit dem Saldo zum Monatsende. Oder eine Zeile pro Saldo: Monat, Konto, Saldo, Währung. Jeder Monat dazwischen wird gebraucht. Einnahmen und Ausgaben werden nicht importiert.",
       "endsAt": "Der letzte Monat in der Tabelle: {{month}}. Die Monate danach sind bereits erfasst.",
@@ -916,7 +921,7 @@
       "minusIncome": "Ohne Minus",
       "allIncome": "Keine: alles sind Einnahmen",
       "allExpense": "Alle",
-      "check": "Öffnen Sie eine Gruppe, um ihre Buchungen zu sehen. Lassen Sie Überweisungen zwischen Familienmitgliedern und zwischen eigenen Konten weg: Sie sind weder Einnahmen noch Ausgaben.",
+      "check": "Lassen Sie Überweisungen zwischen Familienmitgliedern und zwischen eigenen Konten weg: Sie sind weder Einnahmen noch Ausgaben.",
       "groupCategory": "Kategorie in Monido",
       "noCategory": "Ohne Kategorie",
       "skip": "Nicht zählen",
@@ -950,7 +955,7 @@
     },
     "statements": {
       "title": "Kontoauszüge laden",
-      "lead": "Vergangene Monate mit Einnahmen, Ausgaben und Salden aus den Dateien Ihrer Banken.",
+      "lead": "Vergangene Monate aus den Dateien Ihrer Banken.",
       "filesText": "Wählen Sie für jedes Konto einen CSV-Kontoauszug über ein halbes Jahr oder länger. Die Dateien werden auf diesem Gerät gelesen; gespeichert werden nur die Monatssummen und Ihre Antworten.",
       "loansFirst": "Wenn Sie Kredite haben, <loans>fügen Sie sie zuerst hinzu</loans>: Die Raten werden dann getrennt von den Ausgaben geführt.",
       "chooseFiles": "Kontoauszüge wählen",
@@ -1044,7 +1049,8 @@
         "salary": "lohn, lohn/gehalt, lohn & gehalt, gehalt & lohn, bezüge, gehaltseingang",
         "cashback": "cash back, prämien, bonusprogramm, rückvergütung",
         "interest": "zinsertrag, zinserträge, habenzinsen, guthabenzinsen, zinsgutschrift"
-      }
+      },
+      "section": "Kontoauszüge"
     }
   },
   "modules": {
@@ -1144,7 +1150,7 @@
           "split": "alles aufgeteilt",
           "loansAuto": "werden automatisch aufgeteilt",
           "addSource": "Andere Quelle hinzufügen",
-          "editorNote": "Kontosummen ändern sich hier nicht: Sie stammen aus „Monat abschließen“. Enter speichert, Esc bricht ab.",
+          "editorNote": "Kontosummen ändern sich hier nicht: Sie stammen aus „Monat abschließen“.",
           "leftBoth": "Einnahmen: noch {{income}}, Ausgaben: {{expense}}",
           "leftIncome": "Einnahmen: noch {{amount}}",
           "leftExpense": "Ausgaben: noch {{amount}}",
@@ -1197,7 +1203,7 @@
       },
       "changesAll_one": "Ändert den {{count}} jährlichen Werteintrag der Immobilie",
       "changesAll_other": "Ändert alle {{count}} jährlichen Werteinträge der Immobilie auf einmal",
-      "firstValuation": "Erster Wert: Ab ihm zählt die Immobilie zu den Vermögenswerten. Er ist in der Kaufwährung.",
+      "firstValuation": "Erster Wert, in der Kaufwährung",
       "enterAny": "Wert eingeben",
       "equityOf": "Eigenkapital {{equity}}",
       "allOwn": "ohne Kredit",
@@ -1271,7 +1277,7 @@
     }
   },
   "family": {
-    "membersHint": "Kontoinhaber und ihre persönlichen Einstellungen. Der Zugang zur Website ist optional.",
+    "membersHint": "Der Zugang zur Website ist optional.",
     "pending": "Einladung erstellt",
     "disableAccess": "Persönlichen Zugang löschen",
     "deleteTitle": "Mitglied „{{name}}“ löschen?",
