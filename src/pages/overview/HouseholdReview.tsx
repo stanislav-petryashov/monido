@@ -8,6 +8,7 @@ import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { isMonthChange } from '../../domain/capitalChange'
 import { shiftMonth } from '../../domain/dates'
 import { monthFlow } from '../../domain/financialAnalysis'
+import { round2 } from '../../domain/fx'
 import type { ChangeRowKey, FinanceSnapshot, MonthChange } from '../../domain/types'
 import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
@@ -80,7 +81,10 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       for (const c of categories?.categories ?? []) {
         if (c.amountBase) rows.push({ id: String(c.categoryId), name: categoryTitle(t, c), amount: c.amountBase })
       }
-      rest = categories?.unallocatedBase ?? flow.expense
+      // a month with no line at all is not in the categorised months: its loan payments still have their category
+      const loans = categories ? 0 : snapshot.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
+      if (loans) rows.push({ id: 'loans', name: categoryTitle(t, { kind: 'loan_payment', name: '' }), amount: loans })
+      rest = categories?.unallocatedBase ?? round2(flow.expense - loans)
     }
   }
   rows.sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))

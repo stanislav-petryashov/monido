@@ -20,6 +20,11 @@ describe('the closed-month result', () => {
     expect(screen.getByText(/^You (added|took out) .+\. Prices and rates (added|took) /)).toBeInTheDocument()
   })
 
+  it('is a padded card like the others on the page', () => {
+    show(last)
+    expect(screen.getByRole('region', { name: /^Results for/ })).toHaveClass('card', 'card--p')
+  })
+
   it('says the month\'s change beside its net worth', () => {
     show(last)
     expect(screen.getByText(/^Net worth: \$[\d,]+, [+−]\$[\d,]+ for the month\.$/)).toBeInTheDocument()

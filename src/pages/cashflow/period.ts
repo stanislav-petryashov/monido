@@ -26,13 +26,13 @@ function readState(search: string): PageState {
   return { kind, month: MONTH_RE.test(month) ? month : null, who: q.get('who') || null, vs: COMPARE_WITH.find(v => v === q.get('vs')) ?? 'usual', category: Number.isSafeInteger(category) && category > 0 ? category : null }
 }
 
-/** The page state and its setter (a change replaces the address: the period is not a history step) */
-export function usePageState(): [PageState, (change: Partial<PageState>) => void] {
+/** The page state and its setter: a change replaces the address (the period is not a history step) unless `push`, for a category that opens as its own screen */
+export function usePageState(): [PageState, (change: Partial<PageState>, push?: boolean) => void] {
   const search = useQuerySearch()
   const state = readState(search)
-  const set = (change: Partial<PageState>) => {
+  const set = (change: Partial<PageState>, push = false) => {
     const next = { ...readState(window.location.search), ...change }
-    setQueryParams({ p: next.kind === 'month' ? null : next.kind, m: next.month, who: next.who, vs: next.vs === 'usual' ? null : next.vs, category: next.category === null ? null : String(next.category) })
+    setQueryParams({ p: next.kind === 'month' ? null : next.kind, m: next.month, who: next.who, vs: next.vs === 'usual' ? null : next.vs, category: next.category === null ? null : String(next.category) }, push)
   }
   return [state, set]
 }

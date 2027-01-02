@@ -196,6 +196,7 @@ export function LoansView() {
 
   async function addEarlyPayment(): Promise<boolean> {
     if (!selectedName) return false
+    if (!epData['payment_date']) return refuseEp('payment_date', t('data.loans.ep.dateRequired'))
     if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs)) return false
     const amount = epAmount(epData['amount']) ?? 0
     const maxAllowed = limitOn(epData['payment_date'] ?? '')
@@ -212,6 +213,7 @@ export function LoansView() {
   }
 
   async function updateEarlyPayment(id: number): Promise<boolean> {
+    if (!epData['payment_date']) return refuseEp('payment_date', t('data.loans.ep.dateRequired'))
     if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs.filter(ep => (ep.rowid ?? ep.id) !== id), selectedEPs.find(ep => (ep.rowid ?? ep.id) === id))) return false
     const amount = epAmount(epData['amount']) ?? 0
     if (selectedLoan && amount > Number(selectedLoan.principal)) return refuseEp('amount', t('data.loans.overPrincipal', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(Number(selectedLoan.principal), 0) }))
@@ -263,6 +265,8 @@ export function LoansView() {
   }
 
   async function deleteEarlyPayment(id: number) {
+    const payment = selectedEPs.find(ep => (ep.rowid ?? ep.id) === id)
+    if (!payment || !(await confirm({ title: t('data.loans.ep.deleteTitle', { date: fmtDayNumeric(String(payment.payment_date)) }), confirmLabel: t('data.common.delete'), tone: 'danger' }))) return
     await optimisticRows(paymentRows.rows, paymentRows.setRows, eps => eps.filter(ep => (ep.rowid ?? ep.id) !== id),
       () => write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'DELETE'), t('data.loans.ep.deleted'), t('data.common.deleteFailed')))
   }

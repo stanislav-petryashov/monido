@@ -150,7 +150,7 @@ export function CashFlow() {
 
       <div className="cf-grid">
         <ExpensesCard expenses={view.expenses} against={against} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
-          splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
+          splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id }, compact)} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
           {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
           {person === null && room && <SpendingRoomCard room={room} fmt={fmt} />}

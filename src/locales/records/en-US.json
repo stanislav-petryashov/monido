@@ -556,7 +556,9 @@
           "reduce_term": "shorter term",
           "reduce_payment": "lower payment"
         },
-        "editOn": "Edit the early payment of {{date}}"
+        "editOn": "Edit the early payment of {{date}}",
+        "dateRequired": "Enter the payment date",
+        "deleteTitle": "Delete the early payment of {{date}}?"
       },
       "schedule": {
         "balanceAfter": "Balance after payment",

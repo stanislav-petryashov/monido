@@ -37,6 +37,20 @@ it('masks amounts and omits proportional bars in privacy mode', () => {
   expect(container.querySelector('.household-review__track')).toBeNull()
 })
 
+it('a month with no category yet: the loan payments are a row of their own, not part of what is left to split', () => {
+  const month = snapshot.asOf.closedMonth!
+  show({ ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month !== month) } })
+  fireEvent.click(screen.getByRole('button', { name: 'Expenses' }))
+  const rows = screen.getAllByRole('listitem').map(r => r.textContent)
+  expect(rows).toHaveLength(2)
+  expect(rows[0]).toMatch(/^Loan payments/)
+  const amount = (text: string | null) => Number(/\$([\d,]+)$/.exec(text ?? '')![1]!.replace(/,/g, ''))
+  const loans = snapshot.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + r.expenseBase!, 0)
+  const all = snapshot.cashflow.rows.filter(r => r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
+  expect(amount(rows[0]!)).toBe(Math.round(loans))
+  expect(amount(rows[1]!)).toBe(Math.round(all - loans))
+})
+
 describe('the first month, with nothing before it to compare', () => {
   const first = () => {
     const last = snapshot.capitalChange!.at(-1)!

@@ -849,6 +849,35 @@ describe('Loans screen', () => {
     await waitFor(() => expect(document.querySelector('.ln-editor')).toBeNull())
   })
 
+  it('an early payment without a date is refused at the date, which the form starts with', async () => {
+    const fetchMock = stubLoans()
+    renderPage(<DataPage screen={LoansView} />)
+    await openEarly()
+    const date = within(editor()).getByLabelText('Date')
+    expect(date).toHaveFocus()
+    fireEvent.change(within(editor()).getByLabelText(/^Amount \(/), { target: { value: '1000' } })
+    fireEvent.click(within(editor()).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(date).toHaveAttribute('aria-invalid', 'true'))
+    expect(within(editor()).getByText('Enter the payment date')).toBeInTheDocument()
+    await waitFor(() => expect(date).toHaveFocus())
+    expect(sent(fetchMock, 'POST')).toEqual([])
+  })
+
+  it('asks before deleting an early payment', async () => {
+    const fetchMock = stubLoans()
+    renderPage(<DataPage screen={LoansView} />)
+    const remove = async () => {
+      fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029/ }))
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
+      return screen.findByRole('dialog', { name: 'Delete the early payment of 09/15/2029?' })
+    }
+    fireEvent.click(within(await remove()).getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(sent(fetchMock, 'DELETE')).toEqual([])
+    fireEvent.click(within(await remove()).getByRole('button', { name: 'Delete' }))
+    await waitFor(() => expect(sent(fetchMock, 'DELETE').map(r => r.url)).toEqual(['/api/admin/loan_early_payments/5']))
+  })
+
   it('reaches early-payment actions through a menu named by the payment date', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
@@ -1060,6 +1089,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     renderPage(<DataPage screen={LoansView} />)
     fireEvent.click(await screen.findByRole('button', { name: /^Actions: 09\/15\/2029/ }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Delete' }))
     await screen.findByText('none yet')
     expect(puts).toHaveLength(0)
     expect(screen.getByText('closed 01/01/2030')).toBeInTheDocument()

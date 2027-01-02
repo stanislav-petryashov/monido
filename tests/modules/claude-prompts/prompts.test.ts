@@ -3,6 +3,8 @@ import { buildMetricPrompt, buildMetricPromptBlocks, promptText, type PromptForm
 import { missingBalanceWarning, missingCashflowWarning } from '../../../src/domain/snapshot'
 import { emptySnapshot, makeSnapshot } from '../../helpers/snapshot'
 import { DEMO_FAMILIES } from '../../../src/demo/family'
+import { extraForAll } from '../../../src/domain/goals'
+import { demoFamilyData } from '../../helpers/demoFamily'
 import { ru, withLanguage } from '../../helpers/i18n'
 
 const usd: PromptFormat = { money: v => `$${Math.round(v)}`, currencyName: 'US dollars', converted: false }
@@ -35,11 +37,19 @@ describe('buildMetricPrompt', () => {
     expect(prompt).toContain('- Average expenses over 3 mo: $10010')
   })
 
+  it('says the shortfall for the goals as Goals and Overview do: what to add so that every goal makes its deadline', async () => {
+    const { snapshot } = await demoFamilyData()
+    const extra = extraForAll(snapshot, snapshot.goals.plan.monthlySavingsBase)!
+    expect(extra).toBeGreaterThan(0)
+    expect(extra).not.toBe(-snapshot.goals.plan.surplusBase!)
+    expect(buildMetricPrompt(snapshot, 'net_worth', usd)).toContain(`$${extra}/mo short of goal contributions`)
+  })
+
   it('adds a short picture of the whole family finances', () => {
     expect(prompt).toContain('## Overall picture (closed month: June 2031)')
     expect(prompt).toContain('- Net worth: $136673 ($-820 over the month); assets $184508, loans $47835')
     expect(prompt).toContain('- Loans: City apartment mortgage $43963 at 10.4%; Car loan $3872 at 11.2%')
-    expect(prompt).toContain('- Goals: FIRE 40.9%; $7240/mo short of goal contributions')
+    expect(prompt).toContain('- Goals: FIRE 40.9%')
     // the emergency fund is not repeated in the summary when it is the metric itself
     expect(prompt).not.toContain('- Emergency fund:')
     expect(buildMetricPrompt(makeSnapshot(), 'net_worth', usd)).toContain('- Emergency fund: 1.8 mo of expenses')

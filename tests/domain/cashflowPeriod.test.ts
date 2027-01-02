@@ -339,6 +339,12 @@ describe('categoryUsual against a base period', () => {
 })
 
 describe('cashflowPeriodView compared', () => {
+  it('names no category as the reason when none was recorded before the period: there is nothing to tell them apart by', () => {
+    const view = cashflowPeriodView(snapshot, 'year', null)!
+    const only = { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => view.months.includes(m.month)) } }
+    expect(cashflowPeriodView(only, 'year', null)!.finding?.category).toBeUndefined()
+  })
+
   it('offers the usual and every base there is; the finding stays against the usual', () => {
     const usual = cashflowPeriodView(snapshot, 'month', null)!, prev = cashflowPeriodView(snapshot, 'month', null, undefined, 'prev')!
     expect(usual.compare).toEqual({ vs: 'usual', options: [{ vs: 'usual', months: usual.usual!.months }, { vs: 'prev', months: ['2026-08'] }, { vs: 'year', months: ['2025-09'] }], base: usual.usual })

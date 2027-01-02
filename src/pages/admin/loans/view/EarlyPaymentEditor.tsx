@@ -92,10 +92,10 @@ export function EarlyPaymentEditor({ loan, others, data, setData, max, dateError
     }}>
       <fieldset className="ln-editor__fields" disabled={saving}>
         <Field label={t('data.field.date')}>
-          <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} invalidMessage={dateError} />
+          <DateInput label={t('data.field.date')} value={data['payment_date'] ?? ''} onChange={set('payment_date')} invalidMessage={dateError} autoFocus />
         </Field>
         <Field label={t('data.field.amount')}>
-          <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} autoFocus errorLine invalid={!!amountError} submitted={!!amountError} invalidMessage={amountError}
+          <AmountInput label={t('data.field.amount')} unit={currency} value={data['amount'] ?? ''} onChange={set('amount')} errorLine invalid={!!amountError} submitted={!!amountError} invalidMessage={amountError}
             hint={max !== null ? t('data.loans.ep.max', { max: hidden ? PRIVACY_MASK : fmtNum(max, 0) }) : undefined} />
         </Field>
         <div className="ln-editor__note">

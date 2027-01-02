@@ -99,6 +99,16 @@ describe('a category opened', () => {
     expect(travel).toHaveFocus()
   })
 
+  it('at 390 the browser\'s Back returns from the category to the page, not past it', async () => {
+    phone(true)
+    renderPage('?p=quarter')
+    fireEvent.click(expenses().getByRole('button', { name: /^Travel/ }))
+    expect(screen.getByRole('heading', { name: 'Travel' })).toBeInTheDocument()
+    window.history.back()
+    expect(await screen.findByRole('region', { name: 'Expenses by category' })).toBeInTheDocument()
+    expect(window.location.search).toBe('?p=quarter')
+  })
+
   it('at 390 it is a screen of its own with the way back', () => {
     phone(true)
     renderPage('?category=11')

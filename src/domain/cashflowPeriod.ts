@@ -314,7 +314,8 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
   const chosen = options.find(o => o.vs === vs && vs !== 'usual')
   const byUsual = categoryUsual(s.spending.months, months)
   const grew = byUsual.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
-  const rare = byUsual.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
+  // with no split month before the period every category lacks a usual one: none of them stands out
+  const rare = byUsual.usualMonths === 0 ? null : byUsual.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
   const window = all.filter(m => m <= end).slice(-Math.min(WINDOW[kind], all.length))
   const flowOf = new Map(trend(rows).map(m => [m.month, m]))
   return {
