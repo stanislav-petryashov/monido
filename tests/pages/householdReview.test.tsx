@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react'
 import { HouseholdReview } from '../../src/pages/overview/HouseholdReview'
+import { resetAuth, setAuth } from '../../src/lib/authState'
 import type { MonthChange } from '../../src/domain/types'
 import { demoFamilyData } from '../helpers/demoFamily'
 import { renderWithSnapshot, stubPrivacyOn } from '../helpers/render'
@@ -34,6 +35,29 @@ it('a month that adds up has no row for what is left of rounding', () => {
   const last = snapshot.capitalChange.at(-1)!
   show({ ...snapshot, capitalChange: [...snapshot.capitalChange.slice(0, -1), { ...last, rows: { ...(last as MonthChange).rows, unexplained: 0.3 } } as MonthChange] })
   expect(screen.queryByText('Unexplained')).toBeNull()
+})
+
+describe('a month that does not add up', () => {
+  afterEach(() => { resetAuth() })
+  const off = (unexplained: number) => {
+    const last = snapshot.capitalChange.at(-1) as MonthChange
+    return { ...snapshot, capitalChange: [...snapshot.capitalChange.slice(0, -1), { ...last, rows: { ...last.rows, unexplained } }] }
+  }
+
+  it('leads from the row to reopening it', () => {
+    show(off(5000))
+    expect(screen.getByRole('link', { name: 'Unexplained, +$5,000. Fix September' })).toHaveAttribute('href', '/close?fix=1')
+  })
+
+  it('a small difference, a viewer and an earlier month get a plain row', () => {
+    const { unmount } = show(off(2))
+    expect(screen.getByText('Unexplained')).toBeVisible()
+    expect(screen.queryByRole('link', { name: /^Unexplained/ })).toBeNull()
+    unmount()
+    setAuth({ mode: 'password', authenticated: true, me: { name: 'Noa', rights: { edit: false, manage: false } } })
+    show(off(5000))
+    expect(screen.queryByRole('link', { name: /^Unexplained/ })).toBeNull()
+  })
 })
 
 it('masks amounts and omits proportional bars in privacy mode', () => {

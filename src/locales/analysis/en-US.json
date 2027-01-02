@@ -142,11 +142,7 @@
     },
     "categories": {
       "lead": "Split your income and expenses by category.",
-      "unknown": "{{month}}: a line has no exchange rate, so what is left to split cannot be counted.",
-      "left": "{{month}}: {{expense}} of expenses and {{income}} of income left to split.",
-      "leftExpense": "{{month}}: {{expense}} of expenses left to split.",
-      "leftIncome": "{{month}}: {{income}} of income left to split.",
-      "done": "{{month}}: everything is split."
+      "unknown": "{{month}}: a line has no exchange rate, so what is left to split cannot be counted."
     },
     "flow": {
       "title": "Where the money came from and where it went",
@@ -156,7 +152,6 @@
       "linesExceed": "For {{month}} the categories add up to more than the month's amounts, so the picture would not balance.",
       "linesExceedFix": "Fix the categories of {{month}}",
       "empty": "Nothing came in during {{period}}.",
-      "shares": "percentages of income",
       "cameIn": "Came in {{amount}}",
       "wentOut": "Went out {{amount}}",
       "saved": "Saved",
@@ -246,7 +241,6 @@
     },
     "rows": {
       "saved": "Saved from income",
-      "savedSub": "income minus expenses",
       "overspent": "Spent beyond income",
       "debtPaid": "Paid down debt",
       "debtPaidSub": "scheduled payments without interest",

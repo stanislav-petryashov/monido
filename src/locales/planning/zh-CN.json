@@ -214,7 +214,6 @@
       "monthWas": "原为{{month}}",
       "fire": "财务自由目标",
       "fireTaken": "已设定财务自由目标：“{{name}}”",
-      "keys": "Enter 保存，Esc 取消",
       "create": "添加",
       "needName": "请为目标命名",
       "needAmount": "请输入目标金额",
@@ -252,7 +251,6 @@
       "saving": "如果每月存",
       "savingMeta": "这是试算：你实际存的是{{months}}的平均值。"
     },
-    "onTime_other": "{{count}}个目标中有{{onTime}}个可按期完成。",
     "onTimeOff": "无法得知目标能否按期完成：未跟踪收入和支出。",
     "onTimeNoMonths": "结算一个含收入和支出的月份后，就能看到目标能否按期完成。",
     "when": {
@@ -288,7 +286,6 @@
     },
     "queue": {
       "title": "目标队列",
-      "meta": "截止日期最近的优先",
       "late": "晚于截止日期",
       "need": "每月需要{{amount}}"
     }

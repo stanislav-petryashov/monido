@@ -90,7 +90,6 @@ function Editor({ goal: shown, was, focusSaved = false, month = null, context, o
       </fieldset>
       <WhatHappens preview={preview} currency={data.currency} was={was} fmt={context.fmt} />
       <div className="form-actions">
-        <span className="gl-form__keys">{t('goalsPage.form.keys')}</span>
         <button type="button" className="btn btn--ghost" disabled={saving} onClick={() => void discard(onClose)}>{t('common.cancel')}</button>
         <button type="submit" className="btn btn--primary" disabled={saving || !opened}>{t('data.common.save')}</button>
       </div>

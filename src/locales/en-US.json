@@ -20,7 +20,6 @@
     "sharedOwner": "Joint",
     "noData": "No data",
     "currency": "Currency",
-    "showIn": "Show in:",
     "familyCurrencyHint": "the family’s main currency",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Failed to load",
@@ -49,7 +48,6 @@
   },
   "auth": {
     "serverDown": "The server is unavailable. Please refresh the page later.",
-    "subtitle": "Enter your family password.",
     "password": "Password",
     "forgot": "Forgot the password? Ask the family member who manages the settings; the server's owner can reset it with one command.",
     "bootstrap": {
@@ -97,7 +95,8 @@
     },
     "oidcInvite": {
       "provider": "the identity provider"
-    }
+    },
+    "familyPassword": "Family password"
   },
   "bot": {
     "link": {
@@ -159,9 +158,6 @@
     "logout": "Sign out",
     "logoutFailed": "Could not sign out: the server did not answer. You are still signed in; try again",
     "noData": "No data yet",
-    "dataFor": "<lead>Data for </lead><month/>",
-    "dataForOpen": "Data for {{month}}. <close>{{open}} is not closed yet</close>",
-    "dataForOpenRange": "Data for {{month}}. <close>{{open}} are not closed yet</close>",
     "rate": "1 USD = {{rate}} {{code}} on {{date}}",
     "todoTitle": "To do",
     "openMonthSub": "{{month}}",
@@ -185,7 +181,9 @@
       "title": "No such page",
       "text": "The address may have changed or has a typo.",
       "action": "Open Overview"
-    }
+    },
+    "open": "{{open}} is not closed yet",
+    "openRange": "{{open}} are not closed yet"
   },
   "theme": {
     "label": "Theme",
@@ -527,7 +525,7 @@
     },
     "loans": {
       "title": "Loan payments",
-      "note": "Filled in from each loan’s schedule. Change an amount if the bank charged something else; zero if nothing was paid.",
+      "note": "From the schedule. Correct it if the bank charged something else.",
       "amount": "Amount",
       "scheduled": "By schedule: {{amount}}",
       "expenseHint": "Expenses: leave out loan payments, they are entered in the block below.",
@@ -881,7 +879,6 @@
         "bank": "Bank accounts",
         "other": "Other"
       },
-      "since": "changes since {{date}}",
       "holdingsTitle": "Accounts and property",
       "fxOnly": "the {{currency}} rate only",
       "noChange": "no change",
@@ -953,8 +950,7 @@
           "source": "Source",
           "newTitle": "New source",
           "editTitle": "Edit source",
-          "newText": "A card or cash that is not an account, for one month. Lines of the same category and currency are not allowed twice.",
-          "sourceHint": "A card or cash, as you want to see it in the list",
+          "newText": "A card or cash outside the accounts, for one month.",
           "replaceNote": "This source already has lines for the month; they are loaded below. Saving replaces them with what is here.",
           "category": "Category",
           "lineN": "Line {{n}}",
@@ -966,7 +962,8 @@
           "saved": "Other source saved",
           "deleted": "Other source deleted",
           "deleteTitle": "Delete source “{{name}}”?",
-          "deleteText": "All lines of this source for the month will be removed."
+          "deleteText": "All lines of this source for the month will be removed.",
+          "repeated": "This category is already in another line"
         },
         "manual": {
           "amount": "Amount"
@@ -1210,7 +1207,7 @@
       },
       "bot": {
         "title": "Telegram bot",
-        "none": "Not connected. The bot sends reminders and signs people in with Telegram.",
+        "none": "Not connected",
         "token": "Bot token",
         "tokenHint": "In Telegram open @BotFather, send /newbot and copy the token it gives you. It is stored on the server and never shown again.",
         "check": "Check and save",
@@ -1223,7 +1220,8 @@
         "envNote": "The token is set by <code>TELEGRAM_BOT_TOKEN</code> in the server's <code>.env</code>. Remove that line and restart the server to manage it here.",
         "saved": "Bot connected: {{username}}",
         "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them.",
-        "disconnected": "Bot disconnected"
+        "disconnected": "Bot disconnected",
+        "use": "Reminders and sign-in with Telegram"
       },
       "switch": {
         "title": "Switch to Telegram sign-in",
@@ -1316,7 +1314,6 @@
     "recipients": "Recipients",
     "recipientsHint": "Who receives reminders in Telegram.",
     "schedule": "Schedule",
-    "scheduleHint": "For all recipients.",
     "remind": "Remind about unclosed months",
     "test": "Check delivery",
     "testHint": "Only the selected recipient receives the test message.",

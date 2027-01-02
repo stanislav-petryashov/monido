@@ -220,7 +220,6 @@
       "monthWas": "era {{month}}",
       "fire": "Objetivo de independencia financiera",
       "fireTaken": "El objetivo de independencia financiera ya está fijado: «{{name}}»",
-      "keys": "Intro guarda, Esc cancela",
       "create": "Añadir",
       "needName": "Ponle nombre al objetivo",
       "needAmount": "Introduce el importe del objetivo",
@@ -258,9 +257,6 @@
       "saving": "Si ahorráramos al mes",
       "savingMeta": "Es una prueba: ahorras la media de {{months}}."
     },
-    "onTime_one": "{{onTime}} de {{count}} objetivo llega a tiempo.",
-    "onTime_many": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
-    "onTime_other": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
     "onTimeOff": "No se sabe si los objetivos llegan a tiempo: no se registran ingresos y gastos.",
     "onTimeNoMonths": "Se verá si los objetivos llegan a tiempo cuando se cierre un mes con ingresos y gastos.",
     "when": {
@@ -296,7 +292,6 @@
     },
     "queue": {
       "title": "La cola de objetivos",
-      "meta": "primero el plazo más cercano",
       "late": "después del plazo",
       "need": "necesita {{amount}} al mes"
     }

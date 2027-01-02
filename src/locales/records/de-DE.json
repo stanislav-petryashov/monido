@@ -55,7 +55,6 @@
       "list": "Konten",
       "empty": "Noch keine Konten",
       "newTitle": "Neues Konto",
-      "nameHint": "Zum Beispiel Gehaltskonto oder Tagesgeld",
       "create": "Hinzufügen",
       "editTitle": "Konto bearbeiten",
       "history": "Monatsverlauf",
@@ -92,7 +91,6 @@
       "olderBalance_other": "nicht gezählt: {{count}} mit älterem Saldo"
     },
     "journal": {
-      "empty": "Der Änderungsverlauf ist leer",
       "emptyText": "Jede Änderung Ihrer Daten erscheint hier: was sich geändert hat, wer es getan hat und wann. Die meisten Änderungen lassen sich mit „Rückgängig“ zurücknehmen; eine Wiederherstellung aus einer Datei und das Löschen aller Daten nicht.",
       "who": "Wer",
       "viaClaude": "{{actor}} über Claude",
@@ -339,7 +337,6 @@
       "csvExport": "CSV exportieren",
       "csvSaved": "CSV-Dateien gespeichert",
       "csvFailed": "CSV-Export fehlgeschlagen",
-      "restoreNote": "Verwenden Sie eine aus dieser App heruntergeladene Sicherung.",
       "restoreFromFile": "Sicherung wählen",
       "restoreTitle": "Alle Daten durch eine Sicherung ersetzen?",
       "restoreText": "Dies ersetzt alle Finanzdaten und Einstellungen durch die gewählte Datei. Die Anmeldedaten bleiben unverändert. Eine Kopie der aktuellen Datenbank wird automatisch aufbewahrt.",
@@ -379,7 +376,6 @@
       "backupPreparing": "Kopie wird vorbereitet…"
     },
     "setup": {
-      "intro": "Wählen Sie eine Sprache, fügen Sie Ihre Familie und Währungen hinzu.",
       "introAgain": "Prüfen Sie Ihre aktuellen Einstellungen bei jedem Schritt.",
       "steps": "Schritte der Einrichtung",
       "stepOf": "Schritt {{n}} von {{count}}: {{title}}",
@@ -424,16 +420,13 @@
       "skipped": "Einrichtung übersprungen. Sie finden sie unter Einstellungen → Daten.",
       "currencies": {
         "title": "Welche Währungen verwenden Sie?",
-        "ratesHint": "Kurse werden automatisch heruntergeladen. Einen fehlenden Kurs fügen Sie unter Einstellungen → Allgemein → Manuelle Kurse hinzu.",
         "base": "Hauptwährung",
         "baseHint": "Summen werden in der Hauptwährung angezeigt. Die Kontowährungen bleiben unverändert.",
         "accounts": "Kontowährungen",
-        "add": "Währung hinzufügen",
-        "ratesTitle": "So funktioniert die Umrechnung"
+        "add": "Währung hinzufügen"
       },
       "block": {
         "title": "Einrichtung Schritt für Schritt",
-        "text": "Sprache, Familienmitglieder und Währungen.",
         "run": "Einrichtung öffnen",
         "note": "Ihre Einträge bleiben erhalten, sofern Sie nicht die Beispielfamilie wählen."
       },
@@ -590,7 +583,6 @@
       "reopenAction": "Kredit wieder öffnen",
       "reopenTitle": "Kredit „{{name}}“ wieder öffnen?",
       "collateralNone": "Keine",
-      "collateralHint": "Die Immobilie zeigt dann das Eigenkapital der Familie und den Anteil des Kredits an ihrem Wert.",
       "closeTotals": "Insgesamt gezahlt {{paid}}, davon Zinsen {{interest}}.",
       "head": {
         "rate": "{{rate}} pro Jahr",
@@ -723,7 +715,6 @@
       "undoUnchanged": "Rückgängig",
       "operations": "Einnahmen und Ausgaben",
       "enterTitle": "{{month}} abschließen",
-      "balancesQuestion": "Wie viel Geld war am {{date}} auf jedem Konto?",
       "later": "Danach: {{months}}",
       "balanceAt": "Stand am {{date}}",
       "unchangedHelp": "Wählen Sie „Unverändert“, wenn der Kontostand gleich geblieben ist und es keine Kontobewegungen gab. Einnahmen und Ausgaben werden auf null gesetzt.",
@@ -1212,7 +1203,6 @@
       "firstValuation": "Erster Wert: Ab ihm zählt die Immobilie zu den Vermögenswerten. Er ist in der Kaufwährung.",
       "enterAny": "Wert eingeben",
       "equityOf": "Eigenkapital {{equity}}",
-      "staleValue": "Für {{year}} gibt es noch keinen Wert. Wir verwenden den von {{valued}}.",
       "allOwn": "ohne Kredit",
       "editYear": "Wert für {{year}} bearbeiten",
       "facts": {
@@ -1277,7 +1267,6 @@
       "table": {
         "change": "Änderung",
         "metaAll": "alle {{n}}",
-        "metaLast": "die letzten {{n}} von {{total}}",
         "noFlows": "Für dieses Konto werden keine Einnahmen oder Ausgaben geführt, nur der Saldo am Monatsende. Die Änderung ist Wachstum und Einzahlungen.",
         "amountsIn": "Beträge in {{currency}}",
         "transfers": "Die Änderung enthält auch Umbuchungen zwischen Konten."

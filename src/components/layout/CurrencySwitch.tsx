@@ -33,10 +33,8 @@ export function CurrencySwitch() {
     ? <SegmentedPills ariaLabel={label} items={items} active={shown} onSelect={choose}
         label={code => code === family ? <span title={t('common.familyCurrencyHint')}>{code}</span> : code} />
     : <RadioMenu value={shown} options={items.map(c => ({ value: c, label: c === family ? `${c}, ${t('common.familyCurrencyHint')}` : c }))} onChange={choose} label={label} triggerText={shown} />
-  // the control keeps its own accessible name, so the caption is not announced twice
   return (
     <div className="currency-switch">
-      <span className="control-caption" aria-hidden="true">{t('common.showIn')}</span>
       {control}
     </div>
   )

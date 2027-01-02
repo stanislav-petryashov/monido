@@ -405,6 +405,9 @@ export interface MonthCheck {
   depositsUnknown: boolean
 }
 
+/** A gap worth a look: at least one unit and MATERIAL_SHARE of the month's recorded movements */
+export const isMaterialGap = (gap: number, moved: number): boolean => Math.abs(gap) >= Math.max(1, MATERIAL_SHARE * moved)
+
 /** Null when nothing is filled in yet or a currency has no rate. */
 export function monthCheck(
   rows: DraftRow[], hints: Record<AccountKey, number>, loans: DraftLoanPayment[], early: { amount: number; currency: string }[], rates: Rates, base: string,
@@ -428,7 +431,7 @@ export function monthCheck(
   if (unknown) return null
   const expected = round2(income - expense - paid - prepaid)
   const gap = round2(expected - actual)
-  const material = Math.abs(gap) >= Math.max(1, MATERIAL_SHARE * (income + expense + paid + prepaid))
+  const material = isMaterialGap(gap, income + expense + paid + prepaid)
   // only an account that moves the gap the way it went explains it
   const suspects = !material ? [] : done.filter(r => !tracksTransfers(r.class)).flatMap(r => {
     const before = hints[keyOf(r)]

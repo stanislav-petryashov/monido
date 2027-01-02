@@ -17,7 +17,7 @@ type Props = Partial<ComponentProps<typeof TitleRow>>
 
 /** The row as AppShell draws it: the data line as the subtitle; no snapshot in the cache is the loading state */
 const renderRow = (snapshot?: FinanceSnapshot, props: Props = {}) =>
-  renderWithSnapshot(<TitleRow title="Overview" subtitle={<Freshness />} {...props} />, snapshot)
+  renderWithSnapshot(<TitleRow title="Overview" subtitle={<Freshness overview />} {...props} />, snapshot)
 const subtitle = () => document.querySelector('.title-row__subtitle')
 
 beforeEach(() => {
@@ -97,8 +97,8 @@ describe('TitleRow', () => {
   })
 
   it.each([
-    [['2031-07'], 'Data for June 2031. July is not closed yet', 'July is not closed yet'],
-    [['2031-07', '2031-08', '2031-09'], 'Data for June 2031. July–September 2031 are not closed yet', 'July–September 2031 are not closed yet'],
+    [['2031-07'], 'June 2031 July is not closed yet', 'July is not closed yet'],
+    [['2031-07', '2031-08', '2031-09'], 'June 2031 July–September 2031 are not closed yet', 'July–September 2031 are not closed yet'],
   ])('says in the subtitle which months wait (%s) and links them to data entry', (openMonths, line, name) => {
     const base = makeSnapshot()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, openMonths } }))
@@ -106,52 +106,60 @@ describe('TitleRow', () => {
     expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/close')
   })
 
-  it('builds the freshness line from one key in Russian', async () => {
+  it('names the month in Russian', async () => {
     await withLanguage('ru-RU', () => {
       const base = makeSnapshot()
       renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
-      const line = ru('nav.dataFor').replace('<month/>', monthTitle(ru, '2031-10')).replace(/<\/?lead>/g, '')
-      expect(subtitle()?.textContent).toBe(line)
+      expect(subtitle()?.textContent).toBe(monthTitle(ru, '2031-10'))
     })
   })
 
   it('does not nag when last month is closed', () => {
     const base = makeSnapshot()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
-    expect(subtitle()).toHaveTextContent('Data for October 2031')
+    expect(subtitle()).toHaveTextContent('October 2031')
     expect(screen.queryByRole('link', { name: /October 2031/ })).toBeNull()
   })
 
   it('names the month of the balances when no month has flows (Cash flow off)', () => {
     const base = makeSnapshot()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: null, capitalDate: '2031-10-31' } }))
-    expect(subtitle()).toHaveTextContent('Data for October 2031')
+    expect(subtitle()).toHaveTextContent('October 2031')
     expect(screen.queryByText('No data yet')).toBeNull()
   })
 
+  it('away from Overview the month stands alone: the menu names the open one; Assets adds the rate', () => {
+    const open = makeSnapshot({ asOf: { ...makeSnapshot().asOf, openMonths: ['2031-07'] }, baseCurrency: 'RUB', capitalRate: { date: '2031-06-30', perUsd: 80 } })
+    const { unmount } = renderRow(open, { subtitle: <Freshness /> })
+    expect(subtitle()?.textContent).toBe('June 2031')
+    unmount()
+    renderRow(open, { subtitle: <Freshness rate /> })
+    expect(subtitle()?.textContent).toBe('June 2031 1 USD = 80 RUB on 06/30/2031')
+  })
+
   it('invites to enter data when there is none', () => {
-    renderRow(emptySnapshot())
+    renderRow(emptySnapshot(), { subtitle: <Freshness /> })
     expect(screen.getByRole('link', { name: 'No data yet' })).toHaveAttribute('href', '/close')
   })
 
   it('says nothing on an empty Overview, whose card already asks to add accounts', () => {
-    renderRow(emptySnapshot(), { subtitle: <Freshness dataOnly /> })
+    renderRow(emptySnapshot(), { subtitle: <Freshness overview /> })
     expect(screen.queryByRole('link', { name: 'No data yet' })).toBeNull()
   })
 
   it("shows the base currency's rate to the dollar after the month, and nothing for dollars", () => {
     const base = makeSnapshot()
     const { unmount } = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'RUB', rates: { date: '2031-11-12', perUsd: 90 }, capitalRate: { date: '2031-10-31', perUsd: 83.99 } }))
-    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 83.99 RUB on 10/31/2031')
+    expect(subtitle()?.textContent).toBe('October 2031 1 USD = 83.99 RUB on 10/31/2031')
     unmount()
     const euro = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'EUR', capitalRate: { date: '2031-10-31', perUsd: 0.9153 } }))
-    expect(subtitle()?.textContent).toBe('Data for October 2031 1 USD = 0.915 EUR on 10/31/2031')
+    expect(subtitle()?.textContent).toBe('October 2031 1 USD = 0.915 EUR on 10/31/2031')
     euro.unmount()
     const small = renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' }, baseCurrency: 'BTC', capitalRate: { date: '2031-10-31', perUsd: 0.0004 } }))
     expect(subtitle()?.textContent).toContain('1 USD = 0.0004 BTC')
     small.unmount()
     renderRow(makeSnapshot({ asOf: { ...base.asOf, closedMonth: '2031-10' } }))
-    expect(subtitle()?.textContent).toBe('Data for October 2031')
+    expect(subtitle()?.textContent).toBe('October 2031')
   })
 
   it('names the rate only while a second currency takes part in the figures', () => {

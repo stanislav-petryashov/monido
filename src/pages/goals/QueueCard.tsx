@@ -18,7 +18,6 @@ export function QueueCard({ lines, fmt }: { lines: GoalLine[]; fmt: (v: number) 
     <section className="card gl-card" aria-labelledby={titleId}>
       <div className="card-hd--row gl-card__hd">
         <h2 className="panel-title" id={titleId}>{t('goalsPage.queue.title')}</h2>
-        <span className="note">{t('goalsPage.queue.meta')}</span>
       </div>
       <ol className="row-list">
         {queued.map(({ id, name, order, alloc, stages }) => {

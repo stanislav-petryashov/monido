@@ -54,4 +54,3 @@ label.field--inset { position: relative; }
 .admin-select.admin-select--navigation { min-height: 44px; background: var(--paper); padding-right: calc(var(--sp-4) + var(--sp-15)); }
 
 /* ── The word before a control ("Show in:", "Period"): aria-hidden, the control carries its own accessible name ── */
-.control-caption { color: var(--text-2); font-size: var(--fs-sm); white-space: nowrap; }

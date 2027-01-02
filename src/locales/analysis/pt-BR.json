@@ -145,11 +145,7 @@
     },
     "categories": {
       "lead": "Divida suas receitas e despesas por categoria.",
-      "unknown": "{{month}}: uma linha não tem taxa de câmbio, então não dá para calcular o que falta dividir.",
-      "left": "{{month}}: falta dividir {{expense}} de despesas e {{income}} de receitas.",
-      "leftExpense": "{{month}}: falta dividir {{expense}} de despesas.",
-      "leftIncome": "{{month}}: falta dividir {{income}} de receitas.",
-      "done": "{{month}}: tudo está dividido."
+      "unknown": "{{month}}: uma linha não tem taxa de câmbio, então não dá para calcular o que falta dividir."
     },
     "flow": {
       "title": "De onde veio o dinheiro e para onde foi",
@@ -159,7 +155,6 @@
       "linesExceed": "Em {{month}}, as categorias somam mais do que os valores do mês, então o gráfico não fecharia.",
       "linesExceedFix": "Corrigir as categorias de {{month}}",
       "empty": "Nada foi recebido durante {{period}}.",
-      "shares": "porcentagens da receita",
       "cameIn": "Entrou {{amount}}",
       "wentOut": "Saiu {{amount}}",
       "saved": "Poupado",
@@ -251,7 +246,6 @@
     },
     "rows": {
       "saved": "Poupado das receitas",
-      "savedSub": "receitas menos despesas",
       "overspent": "Gasto acima das receitas",
       "debtPaid": "Dívida amortizada",
       "debtPaidSub": "parcelas programadas sem os juros",

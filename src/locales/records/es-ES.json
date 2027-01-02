@@ -56,7 +56,6 @@
       "list": "Cuentas",
       "empty": "Aún no hay cuentas",
       "newTitle": "Nueva cuenta",
-      "nameHint": "Por ejemplo, Cuenta nómina o Depósito",
       "create": "Añadir",
       "editTitle": "Editar cuenta",
       "history": "Historial mensual",
@@ -94,7 +93,6 @@
       "olderBalance_other": "no se cuentan: {{count}} con un saldo más antiguo"
     },
     "journal": {
-      "empty": "El historial de cambios está vacío",
       "emptyText": "Aquí aparece cada edición de tus datos: qué cambió, quién lo hizo y cuándo. La mayoría de las ediciones se pueden deshacer con «Deshacer»; una restauración desde un archivo y la eliminación de todos los datos no.",
       "who": "Quién",
       "viaClaude": "{{actor}} a través de Claude",
@@ -355,7 +353,6 @@
       "csvExport": "Exportar CSV",
       "csvSaved": "Archivos CSV guardados",
       "csvFailed": "No se ha podido exportar a CSV",
-      "restoreNote": "Usa una copia de seguridad descargada de esta aplicación.",
       "restoreFromFile": "Elegir copia de seguridad",
       "restoreTitle": "¿Sustituir todos los datos por una copia de seguridad?",
       "restoreText": "Esto sustituye todos los datos financieros y ajustes por el archivo seleccionado. Las credenciales de inicio de sesión no cambian. Se guardará automáticamente una copia de la base de datos actual.",
@@ -395,7 +392,6 @@
       "backupPreparing": "Preparando la copia…"
     },
     "setup": {
-      "intro": "Elige un idioma y añade a tu familia y las monedas.",
       "introAgain": "Revisa tus ajustes actuales en cada paso.",
       "steps": "Pasos de la configuración",
       "stepOf": "Paso {{n}} de {{count}}: {{title}}",
@@ -440,16 +436,13 @@
       "skipped": "Configuración omitida. La encontrarás de nuevo en Ajustes → Datos.",
       "currencies": {
         "title": "¿Qué monedas usas?",
-        "ratesHint": "Los tipos de cambio se descargan automáticamente. Añade un tipo que falte en Ajustes → General → Tipos manuales.",
         "base": "Moneda principal",
         "baseHint": "Los totales se muestran en la moneda principal. Las monedas de las cuentas no cambian.",
         "accounts": "Monedas de las cuentas",
-        "add": "Añadir una moneda",
-        "ratesTitle": "Cómo funciona la conversión"
+        "add": "Añadir una moneda"
       },
       "block": {
         "title": "Configuración paso a paso",
-        "text": "Idioma, miembros de la familia y monedas.",
         "run": "Abrir la configuración",
         "note": "Tus registros se conservan salvo que elijas la familia de ejemplo."
       },
@@ -608,7 +601,6 @@
       "reopenAction": "Reabrir préstamo",
       "reopenTitle": "¿Reabrir el préstamo «{{name}}»?",
       "collateralNone": "Ninguno",
-      "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
         "rate": "{{rate}} anual",
@@ -751,7 +743,6 @@
       "undoUnchanged": "Deshacer",
       "operations": "Ingresos y gastos",
       "enterTitle": "Cerrar {{month}}",
-      "balancesQuestion": "¿Cuánto dinero había en cada cuenta el {{date}}?",
       "later": "Después: {{months}}",
       "balanceAt": "Saldo a {{date}}",
       "unchangedHelp": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se registrarán cero ingresos y gastos.",
@@ -1258,7 +1249,6 @@
       "firstValuation": "Primer valor: a partir de él el inmueble entra en los activos. Está en la moneda de compra.",
       "enterAny": "Introducir un valor",
       "equityOf": "capital propio {{equity}}",
-      "staleValue": "Aún no hay valor de {{year}}. Usamos el de {{valued}}.",
       "allOwn": "sin préstamo",
       "editYear": "Editar el valor de {{year}}",
       "facts": {
@@ -1324,7 +1314,6 @@
       "table": {
         "change": "Cambio",
         "metaAll": "los {{n}}",
-        "metaLast": "los últimos {{n}} de {{total}}",
         "noFlows": "En esta cuenta no se guardan ingresos ni gastos: solo el saldo a final de mes. El cambio es crecimiento y aportaciones.",
         "amountsIn": "importes en {{currency}}",
         "transfers": "El cambio incluye también las transferencias entre cuentas."

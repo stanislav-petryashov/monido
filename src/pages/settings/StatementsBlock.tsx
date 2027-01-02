@@ -13,7 +13,7 @@ export function StatementsBlock({ onOpen }: { onOpen: () => void }) {
   const flows = useQuery({ ...monthCloseQuery, enabled: available && canEdit }).data?.flows
   if (!available || !canEdit || !flows) return null
   return (
-    <SettingsSection title={t('data.statements.title')} description={t('data.statements.lead')}>
+    <SettingsSection title={t('data.statements.section')} description={t('data.statements.lead')}>
       <div className="form-actions form-actions--start"><button type="button" className="btn btn--ghost" onClick={onOpen}>{t('data.statements.title')}</button></div>
     </SettingsSection>
   )

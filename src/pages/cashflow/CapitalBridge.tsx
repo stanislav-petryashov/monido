@@ -95,7 +95,7 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
   const rate = mainRate(p)
   const fxSub = rate ? t(rate.inverse ? 'capitalChange.rows.fxSubPer' : 'capitalChange.rows.fxSub', { currency: rate.currency, from: fmtNum(rate.from, 2), to: fmtNum(rate.to, 2), base }) : ''
   const sub = (k: ChangeRowKey): string => ({
-    saved: value('saved') < 0 ? '' : t('capitalChange.rows.savedSub'), debtPaid: t('capitalChange.rows.debtPaidSub'),
+    debtPaid: t('capitalChange.rows.debtPaidSub'),
     investments: t('capitalChange.rows.investmentsSub'), fx: fxSub,
     moves: t('capitalChange.rows.movesSub'),
     unexplained: p.candidates.length ? t('capitalChange.unexplained.count', { count: p.candidates.length }) : '',

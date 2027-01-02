@@ -382,12 +382,9 @@ html { scroll-padding-top: var(--sp-2); }
   /* after the base .title-row rules (equal specificity: source order decides): the action cluster drops under the data line */
   .title-row__end { order: 5; flex-basis: 100%; justify-content: flex-start; }
   .title-row { column-gap: var(--sp-1); }
-  .currency-switch .control-caption { display: none; }
 }
 
-/* the dashboard's currency quick view: a caption before the pills or the menu */
 .currency-switch { display: flex; align-items: center; gap: var(--sp-1); }
-
 
 .shell__content { container: workspace / inline-size; }
 

@@ -3,7 +3,6 @@
 @media (min-width: 901px) { .admin-split.re-split { grid-template-columns: 320px minmax(0, 1fr); } }
 
 /* the missing valuation is an assessment: the warning colour, in the line of the page's text */
-.re-stale { margin: var(--sp-1) 0 0; color: var(--warning-text); font-size: var(--fs-md); }
 .re-share { display: grid; gap: var(--sp-05); padding-block: var(--sp-05) var(--sp-15); }
 .re-share:not(:last-child) { border-bottom: 1px solid var(--rule); }
 

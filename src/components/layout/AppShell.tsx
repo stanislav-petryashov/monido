@@ -112,7 +112,7 @@ export function AppShell() {
           {/* outside the route branch, the Suspense and the boundary: the title is there while a page loads or fails */}
           <TitleRow
             title={title}
-            subtitle={(path === '/close' || settingsArea || route.noAmounts || route.subtitle === null) ? undefined : route.subtitle ? createElement(route.subtitle) : <Freshness dataOnly={path === '/'} />}
+            subtitle={(path === '/close' || settingsArea || route.noAmounts || route.subtitle === null) ? undefined : route.subtitle ? createElement(route.subtitle) : <Freshness overview={path === '/'} rate={path === '/' || path === '/assets'} />}
             primary={actionInTitle ? <div ref={setRecordActionSlot} className="page-action-slot" /> : route.primary ? createElement(route.primary) : null}
             actions={route.section === 'dashboard' && !route.noAmounts ? <CurrencySwitch /> : null}
           />

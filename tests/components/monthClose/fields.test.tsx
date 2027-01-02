@@ -42,7 +42,7 @@ describe('Month-close wizard', () => {
     expect(screen.getByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
-    expect(screen.queryByRole('button', { name: /Reopen/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Fix / })).toBeNull()
     expect(screen.queryByRole('button', { name: /draft/i })).toBeNull()
     expect(barFigure()).toBe('filled, 0 of 2 accounts')
     expect(document.querySelectorAll('button.close-seg')).toHaveLength(0)

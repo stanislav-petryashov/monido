@@ -56,7 +56,6 @@
       "list": "Comptes",
       "empty": "Aucun compte pour l’instant",
       "newTitle": "Nouveau compte",
-      "nameHint": "Par exemple Compte courant ou Livret",
       "create": "Ajouter",
       "editTitle": "Modifier le compte",
       "history": "Historique mensuel",
@@ -94,7 +93,6 @@
       "olderBalance_other": "non comptés : {{count}} avec un solde plus ancien"
     },
     "journal": {
-      "empty": "L’historique des modifications est vide",
       "emptyText": "Chaque modification de vos données apparaît ici : ce qui a changé, qui l’a fait et quand. La plupart des modifications peuvent être annulées avec « Annuler » ; une restauration depuis un fichier et la suppression de toutes les données ne le peuvent pas.",
       "who": "Qui",
       "viaClaude": "{{actor}} via Claude",
@@ -355,7 +353,6 @@
       "csvExport": "Exporter en CSV",
       "csvSaved": "Fichiers CSV enregistrés",
       "csvFailed": "Impossible d’exporter en CSV",
-      "restoreNote": "Utilisez une sauvegarde téléchargée depuis cette application.",
       "restoreFromFile": "Choisir une sauvegarde",
       "restoreTitle": "Remplacer toutes les données par une sauvegarde ?",
       "restoreText": "Toutes les données financières et tous les paramètres seront remplacés par le fichier sélectionné. Les identifiants de connexion restent inchangés. Une copie de la base de données actuelle sera conservée automatiquement.",
@@ -395,7 +392,6 @@
       "backupPreparing": "Préparation de la copie…"
     },
     "setup": {
-      "intro": "Choisissez une langue, ajoutez votre famille et vos devises.",
       "introAgain": "Vérifiez vos paramètres actuels à chaque étape.",
       "steps": "Étapes de configuration",
       "stepOf": "Étape {{n}} sur {{count}} : {{title}}",
@@ -440,16 +436,13 @@
       "skipped": "Configuration ignorée. Vous la retrouverez dans Paramètres → Données.",
       "currencies": {
         "title": "Quelles devises utilisez-vous ?",
-        "ratesHint": "Les taux se téléchargent automatiquement. Ajoutez un taux manquant dans Paramètres → Général → Taux manuels.",
         "base": "Devise principale",
         "baseHint": "Les totaux s’affichent dans la devise principale. Les devises des comptes restent inchangées.",
         "accounts": "Devises des comptes",
-        "add": "Ajouter une devise",
-        "ratesTitle": "Fonctionnement de la conversion"
+        "add": "Ajouter une devise"
       },
       "block": {
         "title": "Configuration pas à pas",
-        "text": "Langue, membres de la famille et devises.",
         "run": "Ouvrir la configuration",
         "note": "Vos écritures sont conservées, sauf si vous choisissez la famille d’exemple."
       },
@@ -608,7 +601,6 @@
       "reopenAction": "Rouvrir le crédit",
       "reopenTitle": "Rouvrir le crédit « {{name}} » ?",
       "collateralNone": "Aucun",
-      "collateralHint": "Le bien affiche alors la valeur nette de la famille et la part du crédit dans sa valeur.",
       "closeTotals": "Total payé {{paid}}, dont intérêts {{interest}}.",
       "head": {
         "rate": "{{rate}} par an",
@@ -751,7 +743,6 @@
       "undoUnchanged": "Annuler",
       "operations": "Revenus et dépenses",
       "enterTitle": "Clôturer {{month}}",
-      "balancesQuestion": "Combien d’argent y avait-il sur chaque compte le {{date}} ?",
       "later": "Ensuite : {{months}}",
       "balanceAt": "Solde au {{date}}",
       "unchangedHelp": "Choisissez « Aucun changement » si le solde est identique et si le compte n’a enregistré aucune opération. Les revenus et les dépenses sont fixés à zéro.",
@@ -1258,7 +1249,6 @@
       "firstValuation": "Première valeur : à partir d’elle, le bien entre dans les actifs. Elle est dans la devise d’achat.",
       "enterAny": "Saisir une valeur",
       "equityOf": "valeur nette {{equity}}",
-      "staleValue": "Pas encore de valeur pour {{year}}. Nous utilisons celle de {{valued}}.",
       "allOwn": "sans crédit",
       "editYear": "Modifier la valeur de {{year}}",
       "facts": {
@@ -1324,7 +1314,6 @@
       "table": {
         "change": "Variation",
         "metaAll": "les {{n}}",
-        "metaLast": "les {{n}} derniers sur {{total}}",
         "noFlows": "Aucun revenu ni dépense n’est conservé pour ce compte : seulement le solde de fin de mois. La variation correspond à la croissance et aux versements.",
         "amountsIn": "montants en {{currency}}",
         "transfers": "La variation comprend aussi les virements entre comptes."

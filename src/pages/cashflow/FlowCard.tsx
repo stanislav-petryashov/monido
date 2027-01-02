@@ -55,7 +55,6 @@ export function FlowCard({ flow, flows, usual, against: period = null, income, m
   const main = <>
     <div className="panel-head">
       <h2 className="panel-title" id={ID} tabIndex={-1}>{t(`${P}.title`)}</h2>
-      {drawn && flow.uses.some(u => u.share !== null) && <span className="note">{t(`${P}.shares`)}</span>}
     </div>
     {drawn ? <MoneyFlow flow={flow} fmt={fmt} /> : problem()}
     {income.months.length > 0 && income.months.length < months.length && since && <p className="note">{t('cashflowPage.income.coverage', { start: since, count: income.months.length, of: months.length })}</p>}

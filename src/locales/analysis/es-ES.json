@@ -145,11 +145,7 @@
     },
     "categories": {
       "lead": "Reparte tus ingresos y gastos por categorías.",
-      "unknown": "{{month}}: una línea no tiene tipo de cambio, así que no se puede calcular lo que queda por repartir.",
-      "left": "{{month}}: quedan por repartir {{expense}} de gastos y {{income}} de ingresos.",
-      "leftExpense": "{{month}}: quedan por repartir {{expense}} de gastos.",
-      "leftIncome": "{{month}}: quedan por repartir {{income}} de ingresos.",
-      "done": "{{month}}: todo está repartido."
+      "unknown": "{{month}}: una línea no tiene tipo de cambio, así que no se puede calcular lo que queda por repartir."
     },
     "flow": {
       "title": "De dónde vino el dinero y adónde fue",
@@ -159,7 +155,6 @@
       "linesExceed": "En {{month}} la suma de las categorías supera los importes del mes, por lo que el gráfico no cuadraría.",
       "linesExceedFix": "Corregir las categorías de {{month}}",
       "empty": "No se recibió nada durante {{period}}.",
-      "shares": "porcentajes de los ingresos",
       "cameIn": "Entró {{amount}}",
       "wentOut": "Salió {{amount}}",
       "saved": "Ahorrado",
@@ -251,7 +246,6 @@
     },
     "rows": {
       "saved": "Ahorrado de los ingresos",
-      "savedSub": "ingresos menos gastos",
       "overspent": "Gastado por encima de los ingresos",
       "debtPaid": "Deuda amortizada",
       "debtPaidSub": "cuotas programadas, sin intereses",

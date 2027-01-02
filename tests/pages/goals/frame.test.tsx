@@ -4,7 +4,6 @@ import { act, fireEvent, screen, within } from '@testing-library/react'
 import { Goals } from '../../../src/pages/Goals'
 import { GoalsFinding } from '../../../src/pages/goals/TitleParts'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
-import { ru, withLanguage } from '../../helpers/i18n'
 import { DEMO_GOALS, goalsSnapshot, GOALS_TODAY } from '../../helpers/goals'
 import { pageText, renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../helpers/render'
 
@@ -28,9 +27,9 @@ const list = () => document.querySelector<HTMLElement>('.gl-list')!
 const facts = () => [...head().querySelectorAll('.gl-facts li')].map(k => k.textContent)
 
 describe('the finding and the list', () => {
-  it('says how many goals make their deadlines', () => {
-    renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
-    expect(document.body).toHaveTextContent('1 of 3 goals are on time.')
+  it('has no line under the title while the plan has its forecast', () => {
+    const { container } = renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('with nothing saved the only goal is not told that other goals take the savings', () => {
@@ -62,14 +61,6 @@ describe('the finding and the list', () => {
     const s = goalsSnapshot()
     renderWithSnapshot(<Goals />, { ...s, cashflow: { ...s.cashflow, rows: s.cashflow.rows.filter(r => r.month === '2026-09') } })
     expect(list()).toHaveTextContent('$2,141for September 2026.')
-  })
-
-  it('in Russian, as the mock-up', async () => {
-    const plain = (text: string) => text.replace(/\s/g, ' ')
-    await withLanguage('ru-RU', () => {
-      renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
-      expect(plain(document.body.textContent ?? '')).toContain(plain(ru('goalsPage.onTime', { onTime: 1, count: 3 })))
-    })
   })
 
   it('heads the list with the saving and what every deadline still lacks, then a row per goal in the plan\'s order', () => {

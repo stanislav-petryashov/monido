@@ -54,7 +54,6 @@
       "list": "账户",
       "empty": "还没有账户",
       "newTitle": "新账户",
-      "nameHint": "例如工资卡或定期存款",
       "create": "添加",
       "editTitle": "编辑账户",
       "history": "月度历史",
@@ -90,7 +89,6 @@
       "olderBalance_other": "未计入：{{count}}个账户的余额较旧"
     },
     "journal": {
-      "empty": "变更历史为空",
       "emptyText": "对数据的每次修改都会显示在这里：改了什么、谁改的、何时改的。大多数修改可以用“撤销”还原；从文件恢复和删除所有数据则不能。",
       "who": "操作人",
       "viaClaude": "{{actor}}通过 Claude",
@@ -323,7 +321,6 @@
       "csvExport": "导出 CSV",
       "csvSaved": "CSV 文件已保存",
       "csvFailed": "无法导出为 CSV",
-      "restoreNote": "使用从本应用下载的备份。",
       "restoreFromFile": "选择备份",
       "restoreTitle": "用备份替换所有数据？",
       "restoreText": "这将用所选文件替换所有财务数据和设置。登录凭据保持不变。当前数据库的副本会自动保留。",
@@ -363,7 +360,6 @@
       "backupPreparing": "正在准备副本…"
     },
     "setup": {
-      "intro": "选择语言，添加家庭成员和货币。",
       "introAgain": "在每一步检查你当前的设置。",
       "steps": "设置步骤",
       "stepOf": "第{{n}}步，共{{count}}步：{{title}}",
@@ -408,16 +404,13 @@
       "skipped": "已跳过设置。可在“设置 → 数据”中重新找到。",
       "currencies": {
         "title": "你使用哪些货币？",
-        "ratesHint": "汇率会自动下载。缺少的汇率可在“设置 → 常规 → 手动汇率”中添加。",
         "base": "主要货币",
         "baseHint": "合计以主要货币显示。账户货币保持不变。",
         "accounts": "账户货币",
-        "add": "添加货币",
-        "ratesTitle": "换算方式"
+        "add": "添加货币"
       },
       "block": {
         "title": "分步设置",
-        "text": "语言、家庭成员和货币。",
         "run": "打开分步设置",
         "note": "除非选择示例家庭，否则你的记录会保留。"
       },
@@ -572,7 +565,6 @@
       "reopenAction": "重新开启贷款",
       "reopenTitle": "重新开启贷款“{{name}}”？",
       "collateralNone": "无",
-      "collateralHint": "房产会显示家庭的房产净值以及贷款占其价值的比例。",
       "closeTotals": "共还款{{paid}}，其中利息{{interest}}。",
       "head": {
         "rate": "年利率{{rate}}",
@@ -695,7 +687,6 @@
       "undoUnchanged": "撤销",
       "operations": "收入和支出",
       "enterTitle": "结算{{month}}",
-      "balancesQuestion": "{{date}}每个账户里有多少钱？",
       "later": "接下来：{{months}}",
       "balanceAt": "截至{{date}}的余额",
       "unchangedHelp": "如果余额与上月相同且本月账户没有任何交易，请选择“无变动”。收入和支出将记为零。",
@@ -1166,7 +1157,6 @@
       "firstValuation": "首次价值：从此该房产计入资产。以购买货币计。",
       "enterAny": "录入价值",
       "equityOf": "房产净值{{equity}}",
-      "staleValue": "还没有{{year}}年的价值。按{{valued}}年的计算。",
       "allOwn": "无贷款",
       "editYear": "编辑{{year}}年的价值",
       "facts": {
@@ -1230,7 +1220,6 @@
       "table": {
         "change": "变化",
         "metaAll": "全部{{n}}个",
-        "metaLast": "最近{{n}}个，共{{total}}个",
         "noFlows": "此账户不保存收入或支出：只有月末余额。变化包括增长和存入。",
         "amountsIn": "金额以{{currency}}计",
         "transfers": "变化也包括账户之间的转账。"

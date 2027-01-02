@@ -218,7 +218,6 @@
       "monthWas": "was {{month}}",
       "fire": "Financial independence goal",
       "fireTaken": "The financial independence goal is already set: “{{name}}”",
-      "keys": "Enter saves, Esc cancels",
       "create": "Add",
       "needName": "Name the goal",
       "needAmount": "Enter the goal's amount",
@@ -257,8 +256,6 @@
       "saving": "If we saved a month",
       "savingMeta": "A trial: you save the average of {{months}}."
     },
-    "onTime_one": "{{onTime}} of {{count}} goal is on time.",
-    "onTime_other": "{{onTime}} of {{count}} goals are on time.",
     "onTimeOff": "Whether the goals are on time is unknown: income and expenses are not tracked.",
     "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed.",
     "when": {
@@ -294,7 +291,6 @@
     },
     "queue": {
       "title": "The goals’ queue",
-      "meta": "the nearest deadline first",
       "late": "late",
       "need": "needs {{amount}} a month"
     }

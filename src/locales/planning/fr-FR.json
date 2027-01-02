@@ -220,7 +220,6 @@
       "monthWas": "avant : {{month}}",
       "fire": "Objectif d’indépendance financière",
       "fireTaken": "L’objectif d’indépendance financière est déjà défini : « {{name}} »",
-      "keys": "Entrée enregistre, Échap annule",
       "create": "Ajouter",
       "needName": "Nommez l’objectif",
       "needAmount": "Saisissez le montant de l’objectif",
@@ -258,9 +257,6 @@
       "saving": "Si nous épargnions par mois",
       "savingMeta": "C’est un essai : vous épargnez la moyenne de {{months}}."
     },
-    "onTime_one": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
-    "onTime_many": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
-    "onTime_other": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTimeOff": "On ne sait pas si les objectifs sont dans les temps : les revenus et dépenses ne sont pas suivis.",
     "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé.",
     "when": {
@@ -296,7 +292,6 @@
     },
     "queue": {
       "title": "La file des objectifs",
-      "meta": "l’échéance la plus proche d’abord",
       "late": "après l’échéance",
       "need": "nécessite {{amount}} par mois"
     }

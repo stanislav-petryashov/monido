@@ -246,7 +246,7 @@ describe('users', () => {
       authView({ mode: 'password', bot: { source: null, username: null, problem: null } }),
       jsonResponse({ error: { code: 'telegram.bad_token' } }, 409))
     renderAdmin(<BotSettings users={view()} />)
-    expect(await screen.findByText(/Not connected\. The bot sends reminders/)).toBeInTheDocument()
+    expect(await screen.findByText('Not connected')).toBeInTheDocument()
     const field = screen.getByLabelText('Bot token')
     expect(field).toHaveValue('')
     expect(field).toHaveAttribute('type', 'password')

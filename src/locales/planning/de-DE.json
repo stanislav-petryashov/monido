@@ -217,7 +217,6 @@
       "monthWas": "vorher {{month}}",
       "fire": "Ziel der finanziellen Unabhängigkeit",
       "fireTaken": "Das Ziel der finanziellen Unabhängigkeit ist bereits festgelegt: „{{name}}“",
-      "keys": "Enter speichert, Esc bricht ab",
       "create": "Hinzufügen",
       "needName": "Geben Sie dem Ziel einen Namen",
       "needAmount": "Geben Sie den Betrag des Ziels ein",
@@ -255,8 +254,6 @@
       "saving": "Wenn wir monatlich sparen",
       "savingMeta": "Ein Test: Sie sparen den Durchschnitt von {{months}}."
     },
-    "onTime_one": "{{onTime}} von {{count}} Ziel ist rechtzeitig.",
-    "onTime_other": "{{onTime}} von {{count}} Zielen sind rechtzeitig.",
     "onTimeOff": "Ob die Ziele rechtzeitig sind, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
     "when": {
@@ -292,7 +289,6 @@
     },
     "queue": {
       "title": "Reihenfolge der Ziele",
-      "meta": "die nächste Frist zuerst",
       "late": "nach der Frist",
       "need": "braucht {{amount}} pro Monat"
     }

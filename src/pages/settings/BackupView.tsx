@@ -150,7 +150,7 @@ export function BackupView() {
         {demo && <a className="link-button" href={RESTORE_DOCS_URL} target="_blank" rel="noopener noreferrer">{t('data.params.backupRestore')}</a>}
       </SettingsSection>
       {!demo && (
-        <SettingsSection title={t('data.params.restoreSection')} description={canManage ? t('data.params.restoreNote') : undefined}>
+        <SettingsSection title={t('data.params.restoreSection')}>
           {!canManage && <ViewOnlyNote right="manage" />}
           {canManage && <>
             <div className="form-actions form-actions--start">

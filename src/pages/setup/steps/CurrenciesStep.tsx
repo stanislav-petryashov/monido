@@ -2,7 +2,6 @@ import type { FormEvent } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Loading } from '../../../components/ui/Loading'
-import { Disclosure } from '../../../components/ui/Disclosure'
 import { useFamilyCurrency, useFamilySettings, useSaveFamilySetting } from '../../../lib/familySettings'
 import { currencyName } from '../../../lib/currencyNames'
 import { CurrenciesBlock } from '../../admin/CurrenciesBlock'
@@ -14,7 +13,6 @@ import { Field } from '../../admin/ui/Field'
 import { Select } from '../../admin/ui/Select'
 import { SetupBar, type StepProps } from '../SetupBar'
 import { keepAddFieldEnter } from '../addFieldEnter'
-import { Notice } from '../../../components/ui/Notice'
 import { Switch } from '../../../components/ui/Switch'
 
 /** Every currency edit saves immediately; the last action only finishes setup. */
@@ -63,9 +61,6 @@ export function CurrenciesStep({ wizard }: StepProps) {
             </label>
             <p className="note note--help">{t('data.setup.flowsHint')}</p>
           </div>
-          <Disclosure variant="inline" className="setup-rates" title={t('data.setup.currencies.ratesTitle')}>
-            <Notice as="p" tone="info">{t('data.setup.currencies.ratesHint')}</Notice>
-          </Disclosure>
         </fieldset>
       ) : !failed ? <Loading className="reminder-state" /> : null}
       <SetupBar onBack={wizard.back} primary={t('data.setup.complete')} disabled={!ready || failed || writes > 0} busy={finishing} />

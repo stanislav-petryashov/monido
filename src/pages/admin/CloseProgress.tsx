@@ -18,13 +18,13 @@ interface CloseProgressProps {
   later: string[]
 }
 
-/** Under the page's title: the question of the month, the months that wait, the help. */
+/** Under the page's title: what to enter on the first close, the help, the months that wait. */
 export function CloseProgress({ month, empty, flows, loans, first, statementsPath, later }: CloseProgressProps) {
   const { t } = useTranslation()
   const start = first && empty
   return (
     <header className="close-intro">
-      <p>{t(start ? 'data.close.firstTime' : first ? 'data.close.hintStart' : 'data.close.balancesQuestion', { date: fmtDayYear(monthEnd(month)) })}</p>
+      {first && <p>{t(start ? 'data.close.firstTime' : 'data.close.hintStart', { date: fmtDayYear(monthEnd(month)) })}</p>}
       {!start && <Disclosure variant="inline" className="close-entry-help" title={t(flows ? 'data.close.entryHelp' : 'data.close.entryHelpBalance')}>
         <p>{t(flows ? 'data.close.hintEntry' : 'data.close.hintBalance')}</p>
         <p>{t(flows ? 'data.close.unchangedHelp' : 'data.close.unchangedHelpBalance')}</p>

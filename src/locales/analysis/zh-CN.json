@@ -139,11 +139,7 @@
     },
     "categories": {
       "lead": "按分类拆分你的收入和支出。",
-      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。",
-      "left": "{{month}}：还有{{expense}}支出和{{income}}收入待拆分。",
-      "leftExpense": "{{month}}：还有{{expense}}支出待拆分。",
-      "leftIncome": "{{month}}：还有{{income}}收入待拆分。",
-      "done": "{{month}}：已全部拆分。"
+      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。"
     },
     "flow": {
       "title": "钱从哪里来，花到哪里去",
@@ -153,7 +149,6 @@
       "linesExceed": "{{month}}各分类的总和超过了当月的金额，因此图表无法平衡。",
       "linesExceedFix": "修正{{month}}的分类",
       "empty": "{{period}}没有进账。",
-      "shares": "占收入的百分比",
       "cameIn": "收入 {{amount}}",
       "wentOut": "支出 {{amount}}",
       "saved": "储蓄",
@@ -239,7 +234,6 @@
     },
     "rows": {
       "saved": "从收入中存下",
-      "savedSub": "收入减去支出",
       "overspent": "支出超过收入",
       "debtPaid": "已偿还债务",
       "debtPaidSub": "按计划还款，不含利息",

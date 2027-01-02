@@ -56,7 +56,6 @@
       "list": "Contas",
       "empty": "Ainda não há contas",
       "newTitle": "Nova conta",
-      "nameHint": "Por exemplo, Conta salário ou Poupança",
       "create": "Adicionar",
       "editTitle": "Editar conta",
       "history": "Histórico mensal",
@@ -94,7 +93,6 @@
       "olderBalance_other": "não consideradas: {{count}} com saldo mais antigo"
     },
     "journal": {
-      "empty": "O histórico de alterações está vazio",
       "emptyText": "Toda edição dos seus dados aparece aqui: o que mudou, quem fez e quando. A maioria das edições pode ser desfeita com “Desfazer”; uma restauração a partir de arquivo e a exclusão de todos os dados não podem.",
       "who": "Quem",
       "viaClaude": "{{actor}} pelo Claude",
@@ -355,7 +353,6 @@
       "csvExport": "Exportar CSV",
       "csvSaved": "Arquivos CSV salvos",
       "csvFailed": "Não foi possível exportar para CSV",
-      "restoreNote": "Use um backup baixado deste app.",
       "restoreFromFile": "Escolher backup",
       "restoreTitle": "Substituir todos os dados por um backup?",
       "restoreText": "Isto substitui todos os dados financeiros e configurações pelo arquivo selecionado. As credenciais de login não mudam. Uma cópia do banco de dados atual será guardada automaticamente.",
@@ -395,7 +392,6 @@
       "backupPreparing": "Preparando a cópia…"
     },
     "setup": {
-      "intro": "Escolha um idioma, adicione sua família e as moedas.",
       "introAgain": "Revise suas configurações atuais em cada passo.",
       "steps": "Passos da configuração",
       "stepOf": "Passo {{n}} de {{count}}: {{title}}",
@@ -440,16 +436,13 @@
       "skipped": "Configuração pulada. Você a encontra de novo em Configurações → Dados.",
       "currencies": {
         "title": "Quais moedas você usa?",
-        "ratesHint": "As taxas são baixadas automaticamente. Adicione uma taxa que falte em Configurações → Geral → Taxas manuais.",
         "base": "Moeda principal",
         "baseHint": "Os totais são mostrados na moeda principal. As moedas das contas não mudam.",
         "accounts": "Moedas das contas",
-        "add": "Adicionar uma moeda",
-        "ratesTitle": "Como funciona a conversão"
+        "add": "Adicionar uma moeda"
       },
       "block": {
         "title": "Configuração passo a passo",
-        "text": "Idioma, membros da família e moedas.",
         "run": "Abrir a configuração",
         "note": "Seus registros ficam, a menos que você escolha a família de exemplo."
       },
@@ -608,7 +601,6 @@
       "reopenAction": "Reabrir empréstimo",
       "reopenTitle": "Reabrir o empréstimo “{{name}}”?",
       "collateralNone": "Nenhum",
-      "collateralHint": "O imóvel passa a mostrar o valor líquido da família e a parte do empréstimo no valor dele.",
       "closeTotals": "Total pago {{paid}}, dos quais juros {{interest}}.",
       "head": {
         "rate": "{{rate}} ao ano",
@@ -751,7 +743,6 @@
       "undoUnchanged": "Desfazer",
       "operations": "Receitas e despesas",
       "enterTitle": "Fechar {{month}}",
-      "balancesQuestion": "Quanto dinheiro havia em cada conta em {{date}}?",
       "later": "Em seguida: {{months}}",
       "balanceAt": "Saldo em {{date}}",
       "unchangedHelp": "Selecione “Sem alterações” se o saldo permaneceu igual e não houve movimentações na conta. As receitas e despesas serão registradas como zero.",
@@ -1258,7 +1249,6 @@
       "firstValuation": "Primeiro valor: a partir dele, o imóvel entra nos ativos. Ele fica na moeda da compra.",
       "enterAny": "Informar um valor",
       "equityOf": "valor líquido {{equity}}",
-      "staleValue": "Ainda não há valor de {{year}}. Usamos o de {{valued}}.",
       "allOwn": "sem empréstimo",
       "editYear": "Editar o valor de {{year}}",
       "facts": {
@@ -1324,7 +1314,6 @@
       "table": {
         "change": "Variação",
         "metaAll": "todos os {{n}}",
-        "metaLast": "os últimos {{n}} de {{total}}",
         "noFlows": "Esta conta não guarda receitas nem despesas: só o saldo de fim de mês. A variação é crescimento e aportes.",
         "amountsIn": "valores em {{currency}}",
         "transfers": "A variação inclui também as transferências entre contas."

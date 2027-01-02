@@ -51,7 +51,7 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
   if (readOnly || !editing) return (
     <div>
       <p>{t('data.params.returnShown', { rate: fmtNum(stored ? stored.value : DEFAULT_PCT, 1) })}</p>
-      <p className="note note--help">{t('data.params.returnMeaning', { rate: fmtNum(DEFAULT_PCT, 0) })}</p>
+      <p className="note note--help">{t('data.params.returnMeaning')}</p>
       {!readOnly && <button type="button" className="link-button" aria-label={`${t('data.general.ownFigure')}: ${t('data.params.returnInput')}`} onClick={() => setEditing(true)}>{t('data.general.ownFigure')}</button>}
     </div>
   )
@@ -64,7 +64,7 @@ export function ExpectedReturnSettings({ parameters, readOnly }: { parameters: P
               onChange={setDraft} decimals={1} invalid={invalid} invalidMessage={t('data.params.returnInvalid', { max: MAX_EXPECTED_RETURN_PCT })} />
           </Field>
         </div>
-        <p className="note note--help">{t('data.params.returnMeaning', { rate: fmtNum(DEFAULT_PCT, 0) })}</p>
+        <p className="note note--help">{t('data.params.returnMeaning')}</p>
         <div className="general-actions">
           <button type="button" className="btn btn--ghost" onClick={close}>{t('common.cancel')}</button>
           <button type="submit" className="btn btn--primary" disabled={!valid || !changed}>{t('data.common.save')}</button>

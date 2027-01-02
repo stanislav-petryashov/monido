@@ -75,6 +75,6 @@ export function NotificationsPage() {
           })}>{t('notifications.sendTest')}</button></div>
       </div>}
     </SettingsSection>}
-    <SettingsSection title={t('notifications.schedule')} description={t('notifications.scheduleHint')}><RemindersBlock /></SettingsSection>
+    <SettingsSection title={t('notifications.schedule')}><RemindersBlock /></SettingsSection>
   </div>
 }

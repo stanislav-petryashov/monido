@@ -75,15 +75,15 @@ describe('the categories screen on the demo family', () => {
     expect(card).toHaveTextContent('Income left$280')
   })
 
-  it('what is left to split is said once, under the title, for the month shown', async () => {
+  it('what is left to split is counted in the card alone: no line under the title', async () => {
     stub()
     const client = testClient()
     client.setQueryData(snapshotQueryKey(null), snapshot)
     renderAdmin(<><p data-testid="lead"><CategoriesLead /></p><FlowsScreen /></>, { client })
     await table()
-    expect(screen.getByTestId('lead')).toHaveTextContent('September 2026: $1,144 of expenses and $280 of income left to split.')
+    expect(screen.getByTestId('lead')).toBeEmptyDOMElement()
     fireEvent.click(screen.getByRole('button', { name: /^July 2026:/ }))
-    expect(screen.getByTestId('lead')).toHaveTextContent(/^July 2026: /)
+    expect(screen.getByTestId('lead')).toBeEmptyDOMElement()
     expect(window.location.search).toBe('?month=2026-07')
   })
 

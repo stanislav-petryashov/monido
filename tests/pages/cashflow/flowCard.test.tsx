@@ -41,14 +41,12 @@ describe('the picture of the period', () => {
     const card = page()
     const picture = card.getByRole('img', { name: /^Came from: Salary \$[\d,]+; .*\. Went to: Saved \$3,584, 25\.4%; Loans \$3,065, 21\.7%; Mandatory \$4,190, 29\.7%; By choice \$2,110, 15%; Expenses without a category \$1,144, 8\.1%\.$/ })
     expect(within(picture as HTMLElement).getByText('Came in $14,093')).toBeInTheDocument()
-    expect(card.getByText('percentages of income')).toBeInTheDocument()
   })
 
   it('an overspent month: the difference comes from savings, there are no shares, the summary says it in words', () => {
     const card = page('?m=2026-07')
     expect(card.getByRole('img', { name: /^Came from: Taken from savings \$528; / })).toHaveAccessibleName(expect.not.stringContaining('%'))
     expect(card.getByText(/^Went out \$/)).toBeInTheDocument()
-    expect(card.queryByText('percentages of income')).toBeNull()
     expect(document.querySelector('.cf-over')).toHaveTextContent('Spent more than came in$528taken from savings')
     expect(document.querySelector('.figure-meter')).toBeNull()
   })

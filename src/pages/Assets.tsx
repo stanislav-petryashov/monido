@@ -15,7 +15,7 @@ import { monthOf, monthsBetween } from '../domain/dates'
 import { lazyWithChunks } from '../i18n/lazyWithChunks'
 import { initialCapitalHistoryState } from '../lib/capitalHistory'
 import { useDashboard } from '../lib/dashboardState'
-import { fmtDayYear, fmtMonthYear, fmtPct } from '../lib/formatters'
+import { fmtMonthYear, fmtPct } from '../lib/formatters'
 import { useHashFocus } from '../lib/pageFocus'
 import { ownerName } from '../lib/ownerName'
 import { periodSuffix, signed } from '../lib/pageHelpers'
@@ -104,12 +104,7 @@ export function Assets() {
     <div>
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital'])} />
       {/* a period without balances at its start has nothing to compare with: it is not offered */}
-      {changes ? (
-        <div className="assets-period">
-          {periods.length > 1 && <SegmentedPills overflow="scroll" ariaLabel={t('pages.assets.periodGroup')} items={periods} active={period} onSelect={setPeriod} label={p => t(`pages.assets.period.${p}`)} />}
-          <span className="note">{t('pages.assets.since', { date: fmtDayYear(changes.startDate) })}</span>
-        </div>
-      ) : null}
+      {changes && periods.length > 1 && <div className="assets-period"><SegmentedPills overflow="scroll" ariaLabel={t('pages.assets.periodGroup')} items={periods} active={period} onSelect={setPeriod} label={p => t(`pages.assets.period.${p}`)} /></div>}
       <section ref={top} className={line.length > 1 ? 'card card--p assets-top assets-top--chart' : 'card card--p assets-top'} aria-labelledby="assets-shown">
         <div aria-live="polite">
           <h2 className="panel-title" id="assets-shown">{shown.name}</h2>

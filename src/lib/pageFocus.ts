@@ -37,14 +37,15 @@ export function requestPageFocus(): void {
 
 /**
  * Keep the keyboard's place over an action that removes the focused control (a saved form closes, a button goes): call it
- * before the action and the returned function after it. The focus goes to the first button of the same list row, else to the title.
+ * before the action and the returned function after it. The focus goes to the first button of the same list row, else to the
+ * element named by `id` (the card that says what came of it), else to the page title.
  */
-export function holdFocus(): () => void {
+export function holdFocus(): (id?: string) => void {
   const row = document.activeElement?.closest('li')
-  return () => requestAnimationFrame(() => {
+  return id => requestAnimationFrame(() => {
     if (document.activeElement !== document.body && document.activeElement?.isConnected) return
     const back = row?.isConnected ? row.querySelector<HTMLElement>('button:not(:disabled)') : null
-    ;(back ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
+    ;(back ?? (id ? document.getElementById(id) : null) ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
   })
 }
 

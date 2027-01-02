@@ -220,7 +220,6 @@
       "monthWas": "era {{month}}",
       "fire": "Meta de independência financeira",
       "fireTaken": "A meta de independência financeira já está definida: “{{name}}”",
-      "keys": "Enter salva, Esc cancela",
       "create": "Adicionar",
       "needName": "Dê um nome à meta",
       "needAmount": "Informe o valor da meta",
@@ -258,9 +257,6 @@
       "saving": "Se poupássemos por mês",
       "savingMeta": "É um teste: você poupa a média de {{months}}."
     },
-    "onTime_one": "{{onTime}} de {{count}} meta está no prazo.",
-    "onTime_many": "{{onTime}} de {{count}} metas estão no prazo.",
-    "onTime_other": "{{onTime}} de {{count}} metas estão no prazo.",
     "onTimeOff": "Não se sabe se as metas estão no prazo: as receitas e despesas não são registradas.",
     "onTimeNoMonths": "Dá para ver se as metas estão no prazo quando um mês com receitas e despesas for fechado.",
     "when": {
@@ -296,7 +292,6 @@
     },
     "queue": {
       "title": "A fila de metas",
-      "meta": "o prazo mais próximo primeiro",
       "late": "depois do prazo",
       "need": "precisa de {{amount}} por mês"
     }

@@ -48,10 +48,10 @@ describe('Month-close wizard', () => {
     expect(await screen.findByText(/This month already has 2 entries made elsewhere/)).toBeInTheDocument()
   })
 
-  it('puts “Reopen” beside the month’s title, above the accounts, and names the waiting months', async () => {
+  it('puts “Fix” beside the month’s title, above the accounts, and names the waiting months', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } })
     renderScreen()
-    const undo = await screen.findByRole('button', { name: 'Reopen May' })
+    const undo = await screen.findByRole('button', { name: 'Fix May' })
     expect(undo.parentElement).toHaveClass('page-action-slot')
     expect(undo.compareDocumentPosition(screen.getAllByRole('table')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByText('Next: July 2031')).toBeInTheDocument()
@@ -86,11 +86,24 @@ describe('Month-close wizard', () => {
     stubState(ready, url => { calls.push(url); return url.endsWith('/close') ? next : ready })
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-    await waitFor(() => expect(screen.getAllByRole('status').some(node => node.textContent?.includes('June 2031 closed'))).toBe(true))
+    await screen.findByRole('heading', { name: 'June 2031 closed' })
     expect(calls).toEqual(['/api/month-close/2031-06/draft', '/api/month-close/2031-06/close'])
     expect(await screen.findByRole('button', { name: 'Close July 2031' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Reopen June' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fix June' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View results' })).toHaveAttribute('href', '/?month=2031-06')
+    // the card says it: no message on top of it, and the card's title takes the focus
+    expect(screen.getAllByText('June 2031 closed')).toHaveLength(1)
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'June 2031 closed' })).toHaveFocus())
+  })
+
+  it('?fix=1, the link of the unexplained row on Overview, asks at once to open the last closed month', async () => {
+    window.history.replaceState({}, '', '/close?fix=1')
+    stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } }, () => base)
+    renderScreen()
+    const dialog = await screen.findByRole('dialog', { name: 'Fix May 2031?' })
+    expect(window.location.search).toBe('')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   it('a double click on “Close” closes the month once: one save, one close, no failure notice', async () => {
@@ -102,7 +115,7 @@ describe('Month-close wizard', () => {
     const close = await screen.findByRole('button', { name: 'Close June 2031' })
     fireEvent.click(close)
     fireEvent.click(close)
-    await waitFor(() => expect(screen.getAllByRole('status').some(node => node.textContent?.includes('June 2031 closed'))).toBe(true))
+    await screen.findByRole('heading', { name: 'June 2031 closed' })
     expect(calls).toEqual(['/api/month-close/2031-06/draft', '/api/month-close/2031-06/close'])
     expect(screen.queryByRole('alert')).toBeNull()
   })
@@ -191,7 +204,7 @@ describe('Month-close wizard', () => {
     const calls: string[] = []
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } }, url => { calls.push(url); return base })
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Fix May' }))
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
     expect(calls).toEqual([])
   })
@@ -215,10 +228,10 @@ describe('Month-close wizard', () => {
     const main = await screen.findByRole('link', { name: /^Split .+ of June$/ })
     expect(main).toHaveClass('btn--primary')
     expect(main).toHaveAttribute('href', '/cashflow/categories?month=2031-06')
-    expect(screen.getByRole('button', { name: 'Reopen June' })).toHaveClass('btn--quiet')
+    expect(screen.getByRole('button', { name: 'Fix June' })).toHaveClass('btn--quiet')
     unmount()
     renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: freshClient(nothing) })
-    expect(await screen.findByRole('button', { name: 'Reopen June' })).toHaveClass('btn--quiet')
+    expect(await screen.findByRole('button', { name: 'Fix June' })).toHaveClass('btn--quiet')
     expect(document.querySelectorAll('.close-done .btn')).toHaveLength(1)
   })
 
@@ -362,7 +375,7 @@ describe('Month-close action bar', () => {
     renderScreen()
     const input = await screen.findByLabelText('Balance: Quillmark Bank')
     typeText(input, value)
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fix May' }))
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveTextContent('Unsaved changes may be lost')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
@@ -372,9 +385,9 @@ describe('Month-close action bar', () => {
   it('reopens with a neutral confirmation, not a deletion one', async () => {
     stubState({ ...base, lastClosed: { month: '2031-05', reopenable: true } }, () => base)
     renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: 'Reopen May' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Fix May' }))
     const dialog = screen.getByRole('dialog')
-    expect(within(dialog).getByRole('button', { name: 'Reopen month' })).toHaveClass('btn--primary')
+    expect(within(dialog).getByRole('button', { name: 'Open the month' })).toHaveClass('btn--primary')
     expect(dialog.querySelector('.tabler-icon-trash')).toBeNull()
   })
 })
@@ -478,7 +491,7 @@ describe('the month just closed', () => {
 
   it('a month that adds up offers the undo', async () => {
     const card = await closeJune()
-    expect(within(card).getByRole('button', { name: 'Reopen June' })).toBeInTheDocument()
+    expect(within(card).getByRole('button', { name: 'Fix June' })).toBeInTheDocument()
     expect(within(card).queryByRole('button', { name: 'Fix' })).toBeNull()
   })
 
@@ -489,9 +502,9 @@ describe('the month just closed', () => {
     const calls: string[] = []
     const card = await closeJune({ ready: { ...filled, check }, next, calls })
     expect(card).toHaveTextContent('Does not add up by $50')
-    expect(screen.queryByRole('button', { name: 'Reopen June' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Fix June' })).toBeNull()
     fireEvent.click(within(card).getByRole('button', { name: 'Fix' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Open the month' }))
     await waitFor(() => expect(calls.at(-1)).toBe('/api/month-close/2031-06/reopen'))
   })
 

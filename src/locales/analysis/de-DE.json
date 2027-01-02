@@ -142,11 +142,7 @@
     },
     "categories": {
       "lead": "Teilen Sie Ihre Einnahmen und Ausgaben nach Kategorie auf.",
-      "unknown": "{{month}}: Eine Zeile hat keinen Wechselkurs, daher lässt sich nicht berechnen, was noch aufzuteilen ist.",
-      "left": "{{month}}: noch {{expense}} Ausgaben und {{income}} Einnahmen aufzuteilen.",
-      "leftExpense": "{{month}}: noch {{expense}} Ausgaben aufzuteilen.",
-      "leftIncome": "{{month}}: noch {{income}} Einnahmen aufzuteilen.",
-      "done": "{{month}}: alles ist aufgeteilt."
+      "unknown": "{{month}}: Eine Zeile hat keinen Wechselkurs, daher lässt sich nicht berechnen, was noch aufzuteilen ist."
     },
     "flow": {
       "title": "Woher das Geld kam und wohin es ging",
@@ -156,7 +152,6 @@
       "linesExceed": "Für {{month}} ergeben die Kategorien zusammen mehr als die Beträge des Monats, deshalb ginge das Diagramm nicht auf.",
       "linesExceedFix": "Kategorien von {{month}} korrigieren",
       "empty": "In {{period}} ist nichts eingegangen.",
-      "shares": "Prozent der Einnahmen",
       "cameIn": "Eingenommen {{amount}}",
       "wentOut": "Ausgegeben {{amount}}",
       "saved": "Gespart",
@@ -245,7 +240,6 @@
     },
     "rows": {
       "saved": "Von den Einnahmen gespart",
-      "savedSub": "Einnahmen minus Ausgaben",
       "overspent": "Mehr ausgegeben als eingenommen",
       "debtPaid": "Getilgte Schulden",
       "debtPaidSub": "planmäßige Raten ohne Zinsen",

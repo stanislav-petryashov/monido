@@ -41,10 +41,16 @@ function ModeLine({ mode, fallback = null, stored = 'password' }: { mode: UsersV
   )
 }
 
+/** No bot: the state as a chip and what a bot is for */
+function BotAbsent() {
+  const { t } = useTranslation()
+  return <p className="note note--help users-fallback"><Chip>{t('users.signIn.bot.none')}</Chip> {t('users.signIn.bot.use')}</p>
+}
+
 /** The bot as anyone signed in sees it: not connected, a problem in words, or its name. */
 function BotLine({ bot }: { bot: UsersView['bot'] }) {
   const { t } = useTranslation()
-  if (!bot.configured) return <p className="note note--help">{t('users.signIn.bot.none')}</p>
+  if (!bot.configured) return <BotAbsent />
   if (bot.problem) return <p className="note note--help note--error" role="alert">{errorMessage(bot.problem, undefined, bot.problem)}</p>
   return <p className="note note--help">{bot.username ? t('users.signIn.bot.ready', { username: `@${bot.username}` }) : t('users.signIn.bot.readyNoName')}</p>
 }
@@ -130,7 +136,7 @@ function BotCard({ view, write }: { view: AuthSettingsView; write: AdminWrite })
     <Card plain className="mb-2">
       {bot.source === null ? (
         <form className="form-stack" onSubmit={e => void connect(e)}>
-          <p className="note note--help">{t('users.signIn.bot.none')}</p>
+          <BotAbsent />
           <TokenField value={token} onChange={setToken} />
           <div className="form-actions form-actions--start">
             <button type="submit" className="btn btn--primary" disabled={checking}>{t('users.signIn.bot.check')}</button>

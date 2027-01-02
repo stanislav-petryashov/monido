@@ -1,6 +1,6 @@
 import { ownerName } from '../../lib/ownerName'
 import { holdFocus } from '../../lib/pageFocus'
-import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useEffectEvent, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
@@ -10,11 +10,12 @@ import { balanceCheck, type DraftRow } from '../../domain/monthClose'
 import { partialCapitalMonths } from '../../domain/overviewBlocks'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
-import { capitalize, classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum, fmtPct } from '../../lib/formatters'
+import { capitalize, classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtNum, fmtPct } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
 import { signed } from '../../lib/pageHelpers'
 import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
+import { setQueryParams } from '../../lib/queryAddress'
 import { usePageTitle } from '../../lib/pageTitle'
 import { useCan } from '../../lib/rights'
 import { PHONE, useMedia } from '../../lib/media'
@@ -266,6 +267,14 @@ export function MonthCloseView() {
 
   usePageTitle(m.loaded && m.state?.month ? t('data.close.enterTitle', { month: fmtMonthName(m.state.month) }) : null)
 
+  // ?fix=1 is the unexplained row of Overview: it asks at once whether to open the last closed month
+  const askToFix = useEffectEvent(() => {
+    if (new URLSearchParams(window.location.search).get('fix') !== '1') return
+    setQueryParams({ fix: null })
+    if (canEdit && m.state?.lastClosed?.reopenable) void reopen(m.state.lastClosed.month)
+  })
+  useEffect(() => { if (m.loaded) askToFix() }, [m.loaded])
+
   if (!m.loaded || !m.state) return <LoadingScreen action={t('routes.close')} />
   const { state, rows } = m
   if (catchingUp && catchUp.state !== null) {
@@ -361,7 +370,7 @@ export function MonthCloseView() {
     if (accountDirty && !(await confirmDiscard())) return
     const back = holdFocus()
     const closed = await m.close(alloc.flush)
-    if (closed) { back(); setAdding(false); toast.success(t('data.close.closedToast', { month: capitalize(fmtMonth(closed)) })) }
+    if (closed) { setAdding(false); back(doneId) }
   }
 
   async function reopen(target: string) {
@@ -403,7 +412,7 @@ export function MonthCloseView() {
   const fixable = gap && reopenable === m.closedResult?.month ? reopenable : null
   const reopenButton = reopenable && !fixable && (
     <button className="btn btn--quiet" disabled={reopenDisabled} onClick={() => reopen(reopenable)}>
-      {t('data.close.reopen', { month: fmtMonthOf(reopenable) })}
+      {t('data.close.reopen', { month: fmtMonthName(reopenable) })}
     </button>
   )
 
@@ -652,7 +661,7 @@ export function MonthCloseView() {
       {/* the month just closed, or nothing left to close: one card with its net worth, what comes next and the undo */}
       {(m.closedResult || (!month && state.nextOpensOn)) && (
         <section className="card card--p close-done" aria-labelledby={doneId}>
-          <h2 id={doneId} className="close-done__title">
+          <h2 id={doneId} tabIndex={-1} className="close-done__title">
             {m.closedResult ? t('data.close.closedToast', { month: capitalize(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
           </h2>
           {m.closedResult && <ClosedNetWorth month={m.closedResult.month} />}

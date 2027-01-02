@@ -360,7 +360,6 @@ export function RealEstateView({ rows, setRows }: RealEstateViewProps) {
                 <PropertyHead name={propInfo.name}
                   enter={canEdit ? { label: yearAhead ? t('modules.real_estate.enterAny') : t('modules.real_estate.enter', { year: enterYear }), quiet: editorOpen || !stale, onClick: startNewValuation } : null}
                   menu={menu} />
-                {stale && latest && <p className="re-stale">{t('modules.real_estate.staleValue', { year: currentYear, valued: latest.year })}</p>}
                 {latest && (
                   <PropertySummary latest={latest} purchase={purchase} gain={gain}
                     base={capital && snapshot ? { valueBase: held?.valueBase ?? null, currency: snapshot.baseCurrency, date: capital.date } : null}

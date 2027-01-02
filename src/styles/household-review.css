@@ -12,3 +12,5 @@
 .household-review > .btn { align-self: flex-start; margin-top: var(--sp-1); }
 /* one width for the amounts: the bars beside them share a zero */
 .household-review .row-list__value { min-width: 6.5rem; }
+/* in the card's own padding, so the amounts keep their edge; the press falls through to the row's link */
+.household-review .household-review__go { position: absolute; inset-inline-end: -16px; pointer-events: none; color: var(--text-2); }

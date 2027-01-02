@@ -63,7 +63,7 @@ export function MonthTable({ history, currency, foreign, closedThrough, hasFlows
       <div className="panel-head">
         <h2 className="panel-title" id={titleId}>{t('data.accounts.history')}</h2>
         {history.length > 0 && <span className="note">{[
-          history.length > 1 && (all || history.length <= CAP ? t('pages.accounts.table.metaAll', { n: history.length }) : t('pages.accounts.table.metaLast', { n: CAP, total: history.length })),
+          history.length > 1 && (all || history.length <= CAP) && t('pages.accounts.table.metaAll', { n: history.length }),
           foreign && t('pages.accounts.table.amountsIn', { currency }),
         ].filter(Boolean).join(', ')}</span>}
       </div>

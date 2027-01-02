@@ -24,14 +24,8 @@ it('later closes: no starting hint', () => {
   expect(screen.queryByText(START)).toBeNull()
 })
 
-it('asks about the actual last day', () => {
-  renderHeader()
-  expect(screen.getByText('How much money was in each account on February 29, 2032?')).toBeVisible()
-})
-
 it('explains balances only when the household does not track cash flow', () => {
   renderHeader({ flows: false })
-  expect(screen.getByText('How much money was in each account on February 29, 2032?')).toBeVisible()
   expect(screen.getByText('How to enter balances')).toBeVisible()
   expect(screen.queryByText('What counts as income or expenses?')).toBeNull()
 })
