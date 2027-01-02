@@ -369,8 +369,8 @@ export interface FinanceSnapshot {
     rows: CashflowRowBase[]
     avg3m: SavingsSummary
     avg12m: SavingsSummary
-    /** The part of `avg12m`'s expenses that is loan payments not recorded apart (the schedule asked for one, the month has no line of that loan): a month, by the loan's member */
-    loansInExpenses: { member: string; perMonth: number }[]
+    /** The part of `avg12m`'s expenses that is loan payments not recorded apart (the schedule asked for one, the month has no line of that loan), a month */
+    loansInExpenses: number
     /** Closed month: savings rate, % — a cash-flow number, present without a health report too */
     savingsRatePct: number | null
   }

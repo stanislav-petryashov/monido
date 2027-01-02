@@ -107,7 +107,7 @@ describe('advisorContext', () => {
     const ctx = advisorContext(makeSnapshot({
       income: { months: [bonus('2031-03', 9000), bonus('2031-05', 900)] },
       openLoans: [mortgage, { ...car, currency: 'XYZ', next: { ...car.next!, paymentBase: null } }, { ...car, name: 'Done', currency: 'XYZ', next: null }],
-      cashflow: { ...s.cashflow, rows, loansInExpenses: [], avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
+      cashflow: { ...s.cashflow, rows, loansInExpenses: 0, avg3m: { months: 3, incomePerMonth: 5400, expensePerMonth: 3500, passivePerMonth: 100, netPerMonth: 1900, ratePct: 35.19 }, avg12m: { months: 4, incomePerMonth: 6300, expensePerMonth: 3125, passivePerMonth: 75, netPerMonth: 3175, ratePct: 50.4 } },
       spending: {
         months: [
           { month: '2031-02', categories: [{ ...optional, amountBase: 9000 }], allocatedBase: 0, totalBase: 1, unallocatedBase: null, coveragePct: 10 },

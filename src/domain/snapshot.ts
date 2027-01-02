@@ -367,10 +367,10 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   // the year's payments the accounts' expenses hold: a month closed before loan payments had lines of their own, or before the loan was entered
   const recorded = new Set(cfRows.filter(r => r.loan).map(r => `${r.month}|${r.bank}`))
   const unsplit = [...new Set(averagedRows(cfRows, closed, PLAN_MONTHS).map(r => r.month))].flatMap(month =>
-    loanPaymentsFor(month, rows.loans, rows.earlyPayments, null).filter(l => !recorded.has(`${month}|${l.name}`)).map(l => ({
-      member: rows.loans.find(x => x.name === l.name)?.member ?? '', amount: convert(l.scheduled, l.currency, base, rateAt(`${month}-01`)) ?? 0,
-    })))
-  const loansInExpenses = [...groupBy(unsplit, l => l.member)].map(([member, list]) => ({ member, perMonth: round2(list.reduce((sum, l) => sum + l.amount, 0) / avg12m.months) }))
+    loanPaymentsFor(month, rows.loans, rows.earlyPayments, null).filter(l => !recorded.has(`${month}|${l.name}`))
+      // without a rate the payment stays among the expenses it is part of
+      .map(l => convert(l.scheduled, l.currency, base, rateAt(`${month}-01`)) ?? 0))
+  const loansInExpenses = round2(unsplit.reduce((sum, amount) => sum + amount, 0) / Math.max(1, avg12m.months))
 
   // null — the month has no balances, or an account that counts is missing or without a rate
   const atHand = (month: string) => {

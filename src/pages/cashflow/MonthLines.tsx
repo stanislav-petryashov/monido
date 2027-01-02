@@ -31,7 +31,8 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
   const { t } = useTranslation()
   const titleId = useId()
   const { ref, width: W } = useChartFrame(520)
-  const [hot, setHot] = useState<string | null>(null)
+  const [over, setOver] = useState<string | null>(null)
+  const [focused, setFocused] = useState<string | null>(null)
   const values = months.filter(known).flatMap(m => [m.income, m.expense])
   const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values))
   const labels = distinctTickLabels(ticks, fmtCompact)
@@ -40,7 +41,7 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
   const x = (i: number) => round1(left + i * step)
   const y = (v: number) => round1(TOP + (1 - (v - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * (H - TOP - BOTTOM))
   const line = (pick: (m: MonthTotals) => number) => months.map((m, i) => (known(m) ? `${known(months[i - 1]) ? 'L' : 'M'}${x(i)} ${y(pick(m))}` : '')).join(' ')
-  const end = months[last], read = months.find(m => m.month === hot) ?? end
+  const end = months[last], read = months.find(m => m.month === (over ?? focused)) ?? end
   const every = Math.max(1, Math.ceil(LABEL_ROOM / step))
   const overspent = months.filter(known).filter(m => Math.round(m.net) < 0)
   const worst = overspent.length > 0 ? overspent.reduce((a, b) => (b.net < a.net ? b : a)) : null
@@ -73,7 +74,7 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
         {months.map((m, i) => (
           <rect key={`hit-${m.month}`} className="cf-months__hit" role="button" tabIndex={0} aria-label={columnName(m)} aria-pressed={i === last}
             x={round1(x(i) - step / 2)} y={0} width={round1(step)} height={H} onClick={() => onPick(m.month)} onKeyDown={onKey(m.month)}
-            onPointerEnter={() => setHot(m.month)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(m.month)} onBlur={() => setHot(null)} />
+            onPointerEnter={() => setOver(m.month)} onPointerLeave={() => setOver(null)} onFocus={() => setFocused(m.month)} onBlur={() => setFocused(null)} />
         ))}
       </svg>
       <div className="chart-key" aria-hidden="true">

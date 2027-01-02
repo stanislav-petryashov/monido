@@ -47,7 +47,9 @@ export function spendingRoom(s: FinanceSnapshot): SpendingRoom | null {
     if (r.member === '' || r.member === SHARED_MEMBER) joint += r.expenseBase!
     else spent.set(r.member, (spent.get(r.member) ?? 0) + r.expenseBase!)
   }
-  const people = [...spent, [SHARED_MEMBER, joint] as const].map(([member, sum]) => ({ member, living: round2(sum / months - s.cashflow.loansInExpenses.reduce((n, l) => n + ((l.member || SHARED_MEMBER) === member ? l.perMonth : 0), 0)) })).filter(p => p.living > 0)
+  // whose account paid a loan that has no line of its own is not known: it is taken from everyone in proportion
+  const own = living > 0 ? living / (living + s.cashflow.loansInExpenses) : 1
+  const people = [...spent, [SHARED_MEMBER, joint] as const].map(([member, sum]) => ({ member, living: round2(sum / months * own) })).filter(p => p.living > 0)
   return {
     months, income, loans, goals, room, perWeek: Number((room * 12 / 52).toPrecision(2)), living, spare: round2(room - living),
     overdue: s.goals.items.filter(g => late.has(g.id)).map(g => g.name),

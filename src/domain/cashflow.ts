@@ -134,7 +134,7 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
 
 interface PlanSource {
   asOf: { closedMonth: string | null }
-  cashflow: { rows: CashflowRowBase[]; avg12m: SavingsSummary; loansInExpenses: { member: string; perMonth: number }[] }
+  cashflow: { rows: CashflowRowBase[]; avg12m: SavingsSummary; loansInExpenses: number }
   income: { months: CategorisedMonth[] }
   openLoans: OpenLoan[]
 }
@@ -156,7 +156,7 @@ export function planYear({ asOf, cashflow: { rows, avg12m, loansInExpenses }, in
   const averaged = new Set(window.map(r => r.month)), divisor = Math.max(1, avg12m.months)
   const oneOff = income.months.filter(m => averaged.has(m.month)).reduce((sum, m) => sum + oneOffIncome(m), 0)
   const regular = round2(Math.max(0, avg12m.incomePerMonth - oneOff / divisor))
-  const paid = window.reduce((sum, r) => sum + (r.loan ? r.expenseBase! : 0), 0) / divisor + loansInExpenses.reduce((sum, l) => sum + l.perMonth, 0)
+  const paid = window.reduce((sum, r) => sum + (r.loan ? r.expenseBase! : 0), 0) / divisor + loansInExpenses
   const living = round2(Math.max(0, avg12m.expensePerMonth - paid)), loans = avg12m.months > 0 ? loanPaymentsBase(openLoans) : 0
   const expense = round2(living + loans)
   return { months: avg12m.months, income: regular, loans, living, expense, net: round2(regular - expense) }

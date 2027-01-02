@@ -23,7 +23,7 @@ it('income less the loans and the goals is the amount; the average spending and 
       trackFlows: true,
       openLoans: [{ ...base.openLoans[0]!, next: { date: '2031-07-15', payment: loan, paymentBase: loan } }],
       cashflow: {
-        ...base.cashflow, loansInExpenses: [], avg12m: { months: 1, incomePerMonth: income, expensePerMonth: expense, passivePerMonth: 0, netPerMonth: income - expense, ratePct: null },
+        ...base.cashflow, loansInExpenses: 0, avg12m: { months: 1, incomePerMonth: income, expensePerMonth: expense, passivePerMonth: 0, netPerMonth: income - expense, ratePct: null },
         rows: [{ ...row, bank: 'Bank', active: income, activeBase: income, expense: living, expenseBase: living }, { ...row, bank: 'Loan', loan: true, active: 0, activeBase: 0, expense: loan, expenseBase: loan }],
       },
       goals: { items: gs.map(g => ({ ...g, targetBase: g.target, currentBase: g.current })), plan: allocateGoals(gs, saving, new Date(`${base.asOf.today}T12:00:00Z`), {}, 'USD', undefined, base.expectedReturn), fire: null },
