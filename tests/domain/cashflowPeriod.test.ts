@@ -348,6 +348,12 @@ describe('cashflowPeriodView compared', () => {
     expect(prev.usual).toEqual(usual.usual)
     expect(prev.expenses.rows.find(r => r.id === TRAVEL)!.usual).not.toBe(usual.expenses.rows.find(r => r.id === TRAVEL)!.usual)
   })
+  it('a longer period is compared by the average month of its base, not its sum', () => {
+    const q2 = periodFlows(rows, ['2026-04', '2026-05', '2026-06'])!
+    const { base } = cashflowPeriodView(snapshot, 'quarter', null, undefined, 'prev')!.compare
+    expect(base).toMatchObject({ income: q2.perMonth.income, expense: q2.perMonth.expense })
+    expect(base!.income).toBeLessThan(q2.income / 2)
+  })
   it('a base there is none for is the usual', () => {
     expect(cashflowPeriodView(snapshot, 'all', null, undefined, 'year')!.compare).toMatchObject({ vs: 'usual', options: [{ vs: 'usual' }], base: null })
   })

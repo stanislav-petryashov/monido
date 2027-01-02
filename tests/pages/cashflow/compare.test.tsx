@@ -52,11 +52,15 @@ it('says when the base has no categories to compare with', () => {
   expect(expenses()).toHaveTextContent(/No categories in .+ to compare with\./)
 })
 
-it('a base there is none for falls back to the usual; all time has no choice at all', () => {
+it('a base the period does not have falls back to the usual', () => {
   show('?p=year&vs=year')
-  expect(screen.queryByText('Compare with a year ago')).toBeNull()
+  expect(rowNote('Went out')).toMatch(/a month on average(, usually \$[\d,]+)?$/)
+})
+
+it('all time has nothing to compare with and no choice', () => {
   show('?p=all&vs=prev')
-  expect(screen.getAllByRole('region', { name: 'Expenses by category' })).toHaveLength(2)
+  expect(screen.queryByRole('button', { name: /^Compare:/ })).toBeNull()
+  expect(rowNote('Went out')).toMatch(/^\$[\d,]+ a month on average$/)
 })
 
 it('one person is compared with themselves', () => {
