@@ -63,6 +63,16 @@ describe('the finding and the list', () => {
     expect(list()).toHaveTextContent('$2,141for September 2026.')
   })
 
+  it('a saving that is not the plain average says why: the loans count as they are paid now', () => {
+    const s = goalsSnapshot()
+    const note = 'Loans are counted at today’s payments.'
+    const view = renderWithSnapshot(<Goals />, s)
+    expect(list()).not.toHaveTextContent(note)
+    view.unmount()
+    renderWithSnapshot(<Goals />, { ...s, openLoans: [] })
+    expect(list()).toHaveTextContent(`on average over 3 months. ${note}`)
+  })
+
   it('heads the list with the saving and what every deadline still lacks, then a row per goal in the plan\'s order', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(list()).toHaveTextContent('You save a month$2,141on average over 3 months. To make every deadline, $2,700 more is needed')

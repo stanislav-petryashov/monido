@@ -147,6 +147,7 @@
       "savingMeta_many": "в среднем за {{count}} месяцев.",
       "savingMeta_other": "в среднем за {{count}} месяца.",
       "savingMetaOne": "за {{months}}.",
+      "savingLoans": "Кредиты учтены по сегодняшним платежам.",
       "extra": "Чтобы успеть ко всем срокам, нужно ещё {{amount}}",
       "enough": "На все сроки хватает, остаётся {{amount}}",
       "needOff": "Нужно в месяц",

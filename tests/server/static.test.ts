@@ -76,10 +76,19 @@ describe('static files', () => {
     expect((await app.request('/api/unknown')).status).toBe(404)
   })
 
+  it('an unknown page under /assets is the app’s own, never cached: it says what is not found', async () => {
+    for (const path of ['/assets/accounts', '/assets/']) {
+      const res = await site().request(path)
+      expect(res.status, path).toBe(200)
+      expect(await res.text()).toContain('id="root"')
+      expect(res.headers.get('Cache-Control')).toBe('no-cache')
+    }
+  })
+
   it('answers 404 for a missing asset and for bare /api instead of the SPA page', async () => {
     const app = site()
     app.notFound(c => c.text('Not found', 404))
-    for (const path of ['/assets/app-old999.js', '/assets/', '/api']) {
+    for (const path of ['/assets/app-old999.js', '/assets/old/app.css', '/api']) {
       const res = await app.request(path)
       expect(res.status).toBe(404)
       expect(await res.text()).not.toContain('id="root"')

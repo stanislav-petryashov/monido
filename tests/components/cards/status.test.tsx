@@ -101,6 +101,11 @@ describe('ZoneBar', () => {
     expect(container).toHaveTextContent('from 25%')
   })
 
+  it('a threshold with a margin under zero reads as zero', () => {
+    const { container } = render(<ZoneBar zone="red" thresholds={[-0.05, 3, 7]} inverse={false} unit="%" />)
+    expect([...container.querySelectorAll('.zones__label')].map(l => l.textContent)).toEqual(['up to 0%', '0–3%', '3–7%', 'from 7%'])
+  })
+
   it('runs from bad to excellent and lights the current zone', () => {
     const { container, rerender } = render(<ZoneBar zone="red" thresholds={[5, 15, 25]} inverse={false} unit="%" />)
     expect(on(container)).toBe(0)

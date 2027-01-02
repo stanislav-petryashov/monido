@@ -85,8 +85,8 @@ export function familyOverview(s: FinanceSnapshot, today: Date): FamilyOverview 
       loanPaymentsPerMonth: ctx.loanPaymentsPerMonth,
     },
     mandatory: ctx.mandatory,
-    loans: (s.capital?.loans ?? []).map(l => ({
-      name: l.name, member: l.member, type: l.type, currency: l.currency, balance: l.balance, balanceBase: l.balanceBase, ratePct: l.rate, payment: l.payment, paymentBase: l.paymentBase,
+    loans: (s.capital?.loans ?? []).map(l => ({ l, next: s.openLoans.find(o => o.name === l.name)?.next })).map(({ l, next }) => ({
+      name: l.name, member: l.member, type: l.type, currency: l.currency, balance: l.balance, balanceBase: l.balanceBase, ratePct: l.rate, payment: next?.payment ?? 0, paymentBase: next ? next.paymentBase : 0,
     })),
     goals: s.goals.items.map(g => {
       const weighed = savingsKnown ? plan.get(g.id) : undefined

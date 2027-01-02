@@ -1,4 +1,5 @@
 import { updateAccount } from '../../src/server/accountOperations'
+import { typedLoanLines } from '../../src/domain/monthClose'
 import { updateLoan } from '../../src/modules/loans/operations'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { closeMonth as closeDraft, getMonthCloseState, reopenMonth, saveDraft as writeDraft } from '../../src/server/monthClose'
@@ -377,6 +378,26 @@ describe('month close on SQLite', () => {
       expect(state.loanPayments).toEqual([{ name: 'Car loan', currency: 'RUB', scheduled: 1000, amount: 1234.5 }])
       expect(all(db, 'SELECT COUNT(*) AS n FROM loan_payments')).toEqual([{ n: 0 }])
       expect(all(db, "SELECT op FROM change_log WHERE table_name = 'loan_payments' ORDER BY id")).toEqual([{ op: 'insert' }, { op: 'delete' }])
+    })
+
+    it('the payment of a loan deleted since stays in the reopened month, through a save and the next close', async () => {
+      await saveDraft(db, '2031-06', withLoan, NOW)
+      await closeMonth(db, '2031-06', actor, NOW)
+      db.sqlite.exec("DELETE FROM loans WHERE name = 'Car loan'")
+      const line = { name: 'Car loan', currency: 'RUB', scheduled: 0, amount: 1234.5, deleted: true }
+      const reopened = await reopenMonth(db, '2031-06', actor, NOW)
+      expect(reopened.loanPayments).toEqual([line])
+      expect(reopened.totals.find(t => t.currency === 'RUB')?.expense).toBe(10 + 1234.5)
+      const saved = await saveDraft(db, '2031-06', { rows: reopened.rows, loans: typedLoanLines(reopened.loanPayments) }, NOW)
+      expect(saved.loanPayments).toEqual([line])
+      await closeMonth(db, '2031-06', actor, NOW)
+      expect(all(db, 'SELECT loan_name, amount, currency FROM loan_payments')).toEqual([{ loan_name: 'Car loan', amount: 1234.5, currency: 'RUB' }])
+    })
+
+    it('an amount typed for a loan deleted before the month is closed goes with it', async () => {
+      await saveDraft(db, '2031-06', withLoan, NOW)
+      db.sqlite.exec("DELETE FROM loans WHERE name = 'Car loan'")
+      expect((await getMonthCloseState(db, NOW)).loanPayments).toEqual([])
     })
 
     it('closing replaces loan payment rows of the month entered past the wizard', async () => {

@@ -1,6 +1,6 @@
-import { emergencyMonths, savingsRate } from './cashflow'
+import { emergencyMonths, loanPaymentsBase, ratelessLoans, savingsRate } from './cashflow'
 import { round2, roundTo } from './fx'
-import type { CapitalSnapshot, FinanceSnapshot, HealthKey, HealthReport, LoanBalance, MonthTotals, Zone } from './types'
+import type { CapitalSnapshot, FinanceSnapshot, HealthKey, HealthReport, LoanBalance, MonthTotals, OpenLoan, Zone } from './types'
 
 export const HEALTH_KEYS: readonly HealthKey[] = [
   'savings_rate', 'emergency_months', 'fi_rate', 'debt_to_asset',
@@ -87,11 +87,6 @@ function score(key: HealthKey, v: number): number {
   return s.top ? s.top(v) : 100
 }
 
-/** Scheduled payments of the snapshot month in the base currency; a loan without a rate is left out. */
-export function loanPaymentsBase(loans: LoanBalance[]): number {
-  return loans.reduce((s, l) => s + (l.paymentBase ?? 0), 0)
-}
-
 const isConsumer = (l: LoanBalance) => l.type !== 'mortgage'
 
 /** Balance of consumer loans (every loan but a mortgage: a car loan too) in the base currency; a loan without a rate is left out. */
@@ -120,6 +115,8 @@ export function moneyToGreen(s: Pick<FinanceSnapshot, 'health' | 'moneyAtHand' |
 export interface HealthInputs {
   capital: CapitalSnapshot
   month: MonthTotals | null      // the closed month
+  /** The loans running now: their payments are the ones weighed against the closed month's income */
+  openLoans: OpenLoan[]
   /** The expenses the emergency fund is counted in months of: the year's average (`avg12m`); null — none */
   fundExpense: number | null
   /** The emergency fund's money (`moneyAtHand` of availability.ts); null — unknown */
@@ -130,7 +127,7 @@ export interface HealthInputs {
   realGrowthYoy: number | null
 }
 
-export function computeHealth({ capital, month, fundExpense, moneyAtHand, coverage, realGrowthYoy }: HealthInputs): HealthReport {
+export function computeHealth({ capital, month, openLoans, fundExpense, moneyAtHand, coverage, realGrowthYoy }: HealthInputs): HealthReport {
   const income = month?.income ?? 0
   const expense = month?.expense ?? 0
   const passive = month?.passive ?? 0
@@ -151,7 +148,7 @@ export function computeHealth({ capital, month, fundExpense, moneyAtHand, covera
     // no debt is a zero rate
     avg_debt_rate: ifKnown(known(capital.loans, l => l.balanceBase), debt > 0 ? weightedRate / debt : 0),
     consumer_debt_months: ifKnown(known(capital.loans.filter(isConsumer), l => l.balanceBase), income > 0 ? consumer / income : null),
-    debt_payment_ratio: ifKnown(known(capital.loans.filter(l => l.payment > 0), l => l.paymentBase), income > 0 ? (loanPaymentsBase(capital.loans) / income) * 100 : null),
+    debt_payment_ratio: ifKnown(!ratelessLoans(openLoans).length, income > 0 ? (loanPaymentsBase(openLoans) / income) * 100 : null),
   }
 
   let weighted = 0

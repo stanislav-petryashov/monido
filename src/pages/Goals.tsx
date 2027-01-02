@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { PageError } from '../components/PageError'
 import { WarningsBanner } from '../components/WarningsBanner'
 import { PageSkeleton } from '../components/ui/Skeleton'
+import { planYear } from '../domain/cashflow'
 import { allocateGoals, extraForAll, goalsInBase } from '../domain/goals'
 import { liquidKnown } from '../domain/overviewBlocks'
 import { useDashboard } from '../lib/dashboardState'
@@ -99,6 +100,8 @@ export function Goals() {
   const range = fmtMonthRange(avg.map(r => r.month))
   const basis = whatIfPlan ? t('goalsPage.whatIf.savingMeta', { months: range })
     : avg.length === 1 ? t('goalsPage.list.savingMetaOne', { months: range }) : t('goalsPage.list.savingMeta', { count: avg.length })
+  // the saving is not the plain average of those months when the loans paid now differ from the ones paid then
+  const loansDiffer = !whatIfPlan && saving !== null && Math.abs(planYear(snapshot).expense - snapshot.cashflow.avg12m.expensePerMonth) >= 1
   // another goal closes the editor, asking first when its draft has changes
   const guarded = (action: () => void) => (editorDiscard.current ? void editorDiscard.current(action) : action())
   const select = (id: string, push = phone) => guarded(() => { setEditing(null); setQueryParams({ goal: id }, push) })
@@ -113,7 +116,7 @@ export function Goals() {
       <WarningsBanner warnings={calculationWarnings(snapshot, ['capital', 'cashflow', 'goals'])} />
       <div className="gl-split">
         {showList && (
-          <GoalList lines={lines} saving={saving} need={need} extra={extra} spare={spare} basis={basis}
+          <GoalList lines={lines} saving={saving} need={need} extra={extra} spare={spare} basis={loansDiffer ? `${basis} ${t('goalsPage.list.savingLoans')}` : basis}
             selected={phone ? null : selectedId} onSelect={select} fmt={fmt} hypothetical={whatIfPlan !== null}
             whatIf={actualSaving !== null && <WhatIfSaving actual={actualSaving} value={whatIfText} onChange={setWhatIfText} fmt={fmt} />} />
         )}

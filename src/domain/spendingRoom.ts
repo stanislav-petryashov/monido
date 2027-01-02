@@ -1,4 +1,4 @@
-import { averagedRows, PLAN_MONTHS, planYear } from './cashflow'
+import { averagedRows, PLAN_MONTHS, planYear, ratelessLoans } from './cashflow'
 import { round2 } from './fx'
 import { allocateGoals, extraForAll, goalsInBase } from './goals'
 import { SHARED_MEMBER } from './names'
@@ -9,6 +9,7 @@ export interface SpendingRoom {
   /** The closed months the averages are of */
   months: number
   income: number
+  /** The payments of the loans running now */
   loans: number
   /** What the goals plan puts aside: with "needed" of the Goals page when a goal is late; else the savings less its "left", which may be more than the deadlines need (the plan runs ahead with spare money) */
   goals: number
@@ -26,10 +27,10 @@ export interface SpendingRoom {
   people: { member: string; living: number }[]
 }
 
-/** "How much can we spend a month": the planning averages (`planYear`) less the loans and what the goals need. Null — not tracked, no months with flows, or a goal without a rate. */
+/** "How much can we spend a month": the planning averages (`planYear`) less the loans and what the goals need. Null — not tracked, no months with flows, or a goal or a loan without a rate. */
 export function spendingRoom(s: FinanceSnapshot): SpendingRoom | null {
-  const { months, income, expense, net } = planYear(s)
-  if (!s.trackFlows || months === 0 || s.goals.items.some(g => g.targetBase === null || g.currentBase === null)) return null
+  const { months, income, loans, living, net } = planYear(s)
+  if (!s.trackFlows || months === 0 || ratelessLoans(s.openLoans).length > 0 || s.goals.items.some(g => g.targetBase === null || g.currentBase === null)) return null
   const late = new Set(s.goals.plan.allocations.filter(a => a.status !== 'done' && a.monthsToDeadline === 0).map(a => a.goal.id))
   const items = s.goals.items.filter(g => !late.has(g.id)), saving = Math.max(0, net)
   const extra = extraForAll({ ...s, goals: { ...s.goals, items } }, saving)
@@ -38,8 +39,7 @@ export function spendingRoom(s: FinanceSnapshot): SpendingRoom | null {
   const goals = round2(extra !== null ? saving + extra
     : saving - Math.max(0, allocateGoals(goalsInBase(items, s.baseCurrency), saving, today, {}, s.baseCurrency, undefined, s.expectedReturn).surplusBase ?? 0))
   const rows = averagedRows(s.cashflow.rows, s.asOf.closedMonth, PLAN_MONTHS)
-  const loans = round2(rows.reduce((n, r) => n + (r.loan ? r.expenseBase! : 0), 0) / months)
-  const room = round2(income - loans - goals), living = round2(expense - loans)
+  const room = round2(income - loans - goals)
   const spent = new Map(s.members.filter(m => m !== SHARED_MEMBER).map(m => [m, 0]))
   let joint = 0
   for (const r of rows) {
@@ -47,7 +47,7 @@ export function spendingRoom(s: FinanceSnapshot): SpendingRoom | null {
     if (r.member === '' || r.member === SHARED_MEMBER) joint += r.expenseBase!
     else spent.set(r.member, (spent.get(r.member) ?? 0) + r.expenseBase!)
   }
-  const people = [...spent, [SHARED_MEMBER, joint] as const].map(([member, sum]) => ({ member, living: round2(sum / months) })).filter(p => p.living > 0)
+  const people = [...spent, [SHARED_MEMBER, joint] as const].map(([member, sum]) => ({ member, living: round2(sum / months - s.cashflow.loansInExpenses.reduce((n, l) => n + ((l.member || SHARED_MEMBER) === member ? l.perMonth : 0), 0)) })).filter(p => p.living > 0)
   return {
     months, income, loans, goals, room, perWeek: Number((room * 12 / 52).toPrecision(2)), living, spare: round2(room - living),
     overdue: s.goals.items.filter(g => late.has(g.id)).map(g => g.name),

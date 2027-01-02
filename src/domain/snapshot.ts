@@ -4,10 +4,10 @@ import { capitalAt, capitalHistory, loanSchedules, toHistoryPoint } from './capi
 import { monthChange } from './capitalChange'
 import { monthFlowExtras } from './flowExtras'
 import { milestones } from './milestones'
-import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, fundExpense, groupBy, monthTotals, planYear, savingsRate, summarize } from './cashflow'
+import { AVERAGE_MONTHS, averagedRows, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, fundExpense, groupBy, monthTotals, planYear, ratelessLoans, savingsRate, summarize } from './cashflow'
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
 import { currentPaymentIndex, payoffDate } from './loans'
-import { openMonths, type AccountClosure } from './monthClose'
+import { loanPaymentsFor, openMonths, type AccountClosure } from './monthClose'
 import { convert, convertRounded, round2 } from './fx'
 import { categorisedMonths, mandatorySpending } from './spending'
 import {
@@ -357,12 +357,20 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     const schedule = schedules.get(loan.name) ?? []
     const last = schedule.at(-1), next = schedule[currentPaymentIndex(schedule, today)]
     const ends = payoffDate(schedule) ?? last?.date
-    if (loan.status === 'closed' || !ends || !next || ends <= isoDate(today)) return []
+    if (loan.status === 'closed' || String(loan.issue_date).slice(0, 10) > isoDate(today) || !ends || !next || ends <= isoDate(today)) return []
     return [{
       name: loan.name, member: loan.member ?? '', currency: loan.currency, ends,
-      next: next.scheduledPayment > 0 ? { date: next.date, payment: round2(next.scheduledPayment) } : null,
+      next: next.scheduledPayment > 0 ? { date: next.date, payment: round2(next.scheduledPayment), paymentBase: convertRounded(next.scheduledPayment, loan.currency, base, rateAt(latest?.date ?? isoDate(today))) } : null,
     }]
   }).sort((a, b) => a.ends.localeCompare(b.ends))
+
+  // the year's payments the accounts' expenses hold: a month closed before loan payments had lines of their own, or before the loan was entered
+  const recorded = new Set(cfRows.filter(r => r.loan).map(r => `${r.month}|${r.bank}`))
+  const unsplit = [...new Set(averagedRows(cfRows, closed, PLAN_MONTHS).map(r => r.month))].flatMap(month =>
+    loanPaymentsFor(month, rows.loans, rows.earlyPayments, null).filter(l => !recorded.has(`${month}|${l.name}`)).map(l => ({
+      member: rows.loans.find(x => x.name === l.name)?.member ?? '', amount: convert(l.scheduled, l.currency, base, rateAt(`${month}-01`)) ?? 0,
+    })))
+  const loansInExpenses = [...groupBy(unsplit, l => l.member)].map(([member, list]) => ({ member, perMonth: round2(list.reduce((sum, l) => sum + l.amount, 0) / avg12m.months) }))
 
   // null — the month has no balances, or an account that counts is missing or without a rate
   const atHand = (month: string) => {
@@ -420,8 +428,10 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
   })
   // the year's average, not the last months': a repair does not move every goal, and a bonus is not planned with; not tracked: the savings are
   // unknown, not zero — no shortfall, no pace, no forecast
+  // a loan running now without a rate: unknown, as its payment is
   // tracked but no closed month with flows yet (a new family, a balances-only history import): unknown too, not zero
-  const monthlySavings = trackFlows && avg12m.months > 0 ? Math.max(0, planYear({ asOf: { closedMonth: closed }, cashflow: { rows: cfRows, avg12m }, income: { months: incomeByMonth } }).net) : null
+  const monthlySavings = trackFlows && avg12m.months > 0 && !ratelessLoans(openLoans).length
+    ? Math.max(0, planYear({ asOf: { closedMonth: closed }, cashflow: { rows: cfRows, avg12m, loansInExpenses }, income: { months: incomeByMonth }, openLoans }).net) : null
   const annualReturn = expectedReturn(rows.parameters)
   const planned = allocateGoals(rows.goals, monthlySavings ?? 0, today, todayRates, base, undefined, annualReturn)
   const plan = monthlySavings === null ? unknownSavingsPlan(planned) : planned
@@ -470,12 +480,12 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     markCrossings: found.crossings,
     growthBeyondSavings,
     cashflow: {
-      closedMonth: closedTotals, rows: cfRows, avg3m, avg12m,
+      closedMonth: closedTotals, rows: cfRows, avg3m, avg12m, loansInExpenses,
       savingsRatePct: closedTotals && savingsRate(closedTotals.income, closedTotals.expense),
     },
     spending: { months: spendingByMonth, mandatory },
     income: { months: incomeByMonth },
-    health: latest ? computeHealth({ capital: latest, month: closedTotals, fundExpense: fundExpense(avg12m), moneyAtHand: latestAtHand?.amount ?? null, coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
+    health: latest ? computeHealth({ capital: latest, month: closedTotals, openLoans, fundExpense: fundExpense(avg12m), moneyAtHand: latestAtHand?.amount ?? null, coverage: latestCoverage, realGrowthYoy: realGrowthYoy(inflation) }) : null,
     goals: { items, plan, fire },
     parameters: rows.parameters,
     inflation,

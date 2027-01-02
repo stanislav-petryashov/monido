@@ -39,7 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Close month": a loan issued in the month and a property bought in it are lines of "Does June add up?", so the check and "Unexplained" on "Overview" give the same figure.
 - "Close month": when every month is closed and the last one does not add up, the page says by how much, with "Fix"; "Unexplained" used to lead to "All months are closed" alone.
-- "Loans": the payments' share of income follows the payments beside it, a loan just added included.
 - "Income and expenses": while part of the month is not split, a category without an amount says "not split" instead of a drop to 0.
 - Without a connection a change says at once that it is not saved instead of waiting with the button off; "Close month" saves by itself once the connection is back.
 - Leaving a form with unsaved changes: the button that stays is "Keep editing", not a second "Cancel".
@@ -62,6 +61,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - What changed net worth: a month with spending above the income is worded so, not as negative savings; what is left of rounding is no longer "Unexplained"; loan payments of a month without categories are a row of their own.
 - "Goals": a goal saved past its target shows 100%; with nothing to put aside the page no longer blames other goals.
 - The question for Claude about expenses names the same missing sum as "Goals".
+- Loans count as they are paid now on "Overview", "Goals", "Financial health", "Loans" and in the Advisor: a new loan at once and whole, a repaid one no more. The goals plan used the year's average payments, so a new loan hardly moved the dates.
+- "Overview": the sentence under "How much the family can spend a month" says over how many months the average is.
+- "Loans": deleting a loan warns that the debt leaves the closed months too. A month reopened after that keeps the payment it held.
+- "Close month": when the month with a new loan or a purchase does not add up, the hint is about them, not about investment deposits.
+- "Income and expenses": the month under the pointer or in focus shows its income and expenses under the chart.
+- An amount field refuses a pasted sum or range ("500+1", "500-00") instead of running the digits together.
+- "Financial health": the scale of real growth starts "up to 0%", not "-0.05%". An unknown address under "Assets" opens the app's page for it.
+- Screen readers: a month in "Categories" is read with the percent it shows; "Settings" names one part of the menu, not two.
 - "Income and expenses" on a phone: Back from a category returns to the list.
 
 ## [2.5.2] - 2026-12-30

@@ -141,6 +141,7 @@
       "savingMeta_one": "im Durchschnitt über {{count}} Monat.",
       "savingMeta_other": "im Durchschnitt über {{count}} Monate.",
       "savingMetaOne": "für {{months}}.",
+      "savingLoans": "Kredite zählen mit den heutigen Raten.",
       "extra": "Um alle Fristen zu halten, fehlen noch {{amount}}",
       "enough": "Das reicht für alle Fristen, {{amount}} bleiben übrig",
       "needOff": "Nötig pro Monat",

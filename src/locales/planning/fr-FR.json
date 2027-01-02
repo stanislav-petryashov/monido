@@ -144,6 +144,7 @@
       "savingMeta_many": "en moyenne sur {{count}} mois.",
       "savingMeta_other": "en moyenne sur {{count}} mois.",
       "savingMetaOne": "pour {{months}}.",
+      "savingLoans": "Les crédits sont comptés aux mensualités d’aujourd’hui.",
       "extra": "Pour tenir toutes les échéances, il manque {{amount}}",
       "enough": "Toutes les échéances sont couvertes, il reste {{amount}}",
       "needOff": "Nécessaire par mois",

@@ -387,6 +387,17 @@ describe('Month-close action bar', () => {
     expect(card).toHaveTextContent(/New loan₽400Property bought−₽300/)
   })
 
+  it.each([
+    ['a loan paid straight to the seller, over unknown deposits', { borrowed: 400, gap: 400, depositsUnknown: true }, 'Perhaps the new loan’s money never came to these accounts.'],
+    ['a purchase paid past the accounts', { bought: 300, gap: -300 }, 'Perhaps the purchase was not paid from these accounts.'],
+    ['a loan too small for the gap', { borrowed: 10, gap: 400 }, 'An expense may be missing.'],
+    ['a loan that moves the gap the other way', { borrowed: 400, gap: -400 }, 'Some income may be missing.'],
+  ])('the hint: %s', async (_, over, text) => {
+    stubState({ ...base, check: { ...check, ...over } })
+    renderScreen()
+    expect(await sum()).toHaveTextContent(text)
+  })
+
   it('names the new account the gap most likely comes from', async () => {
     stubState({ ...base, check: { ...check, gap: -50, suspect: { name: 'Orb Savings', why: 'new' } } })
     renderScreen()

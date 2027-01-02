@@ -481,6 +481,7 @@
       "saved": "Kredit gespeichert",
       "deleted": "Kredit gelöscht",
       "deleteTitle": "Kredit „{{name}}“ löschen?",
+      "deleteText": "Die Schuld verschwindet auch aus allen abgeschlossenen Monaten, und deren Nettovermögen ändert sich. Einen getilgten Kredit sollten Sie besser als getilgt markieren, statt ihn zu löschen.",
       "balanceAtIssue": "Saldo bei Auszahlung",
       "closedShort": "getilgt",
       "closedMismatch": "Als getilgt erfasst am {{stored}}; laut Tilgungsplan wurde er am {{payoff}} getilgt.",
@@ -807,6 +808,8 @@
         "maybeExpense": "Vielleicht fehlt eine Ausgabe. Den Monat können Sie trotzdem abschließen.",
         "maybeIncome": "Vielleicht fehlt eine Einnahme. Den Monat können Sie trotzdem abschließen.",
         "maybeDeposit": "Vielleicht fehlt bei einem Anlagekonto, was eingezahlt oder entnommen wurde. Den Monat können Sie trotzdem abschließen.",
+        "maybeBorrowed": "Vielleicht ist das Geld des neuen Kredits nie auf diesen Konten eingegangen. Den Monat können Sie trotzdem abschließen.",
+        "maybeBought": "Vielleicht wurde der Kauf nicht von diesen Konten bezahlt. Den Monat können Sie trotzdem abschließen.",
         "maybeNew": "Wahrscheinlich das neue Konto „{{name}}“: Das Geld darauf war schon vorher da. Den Monat können Sie trotzdem abschließen.",
         "maybeZeros": "Wahrscheinlich „{{name}}“: Prüfen Sie die Nullen im Saldo. Den Monat können Sie trotzdem abschließen."
       },

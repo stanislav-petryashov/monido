@@ -697,12 +697,6 @@
     "accounts": "账户",
     "history": "变更历史",
     "setup": "分步设置",
-    "group": {
-      "main": "主页",
-      "money": "资金",
-      "planning": "规划",
-      "settings": "设置"
-    },
     "assets": "资产",
     "availableMoney": "可用资金",
     "settings": "设置",

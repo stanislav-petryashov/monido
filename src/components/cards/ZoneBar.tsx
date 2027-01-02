@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Zone } from '../../domain/types'
+import { fmtNum } from '../../lib/formatters'
 import { zoneTitle } from '../../lib/metricText'
 import '../../styles/status-card.css'
 
@@ -22,8 +23,9 @@ interface ZoneBarProps {
 }
 
 /** Four zones from «bad» to «excellent» with a word over each and its thresholds under it; the current one is filled. */
-export function ZoneBar({ zone, thresholds: [a, b, c], inverse, unit }: ZoneBarProps) {
+export function ZoneBar({ zone, thresholds, inverse, unit }: ZoneBarProps) {
   const { t } = useTranslation()
+  const [a, b, c] = thresholds.map(v => fmtNum(Math.round(v) || 0, 0))
   const labelsWith = (end: string) => inverse
     ? [t('cards.zone.from', { value: `${c}${end}` }), `${b}–${c}${end}`, `${a}–${b}${end}`, t('cards.zone.upTo', { value: `${a}${end}` })]
     : [t('cards.zone.upTo', { value: `${a}${end}` }), `${a}–${b}${end}`, `${b}–${c}${end}`, t('cards.zone.from', { value: `${c}${end}` })]

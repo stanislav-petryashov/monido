@@ -166,8 +166,8 @@
       "personTitle": "{{name}} pode gastar por mês",
       "noIncome": "Não houve receitas regulares.",
       "describe": "Da receita média de {{income}}, os empréstimos levam {{loans}} e as metas {{goals}}; dá para gastar {{room}}.",
-      "usuallyOver": "Em média você gasta {{spent}}, {{amount}} a mais.",
-      "usuallyWithin": "Em média você gasta {{spent}}, sobram {{amount}}.",
+      "usuallyOver": "Em {{months}} você gastou em média {{spent}} por mês, {{amount}} a mais.",
+      "usuallyWithin": "Em {{months}} você gastou em média {{spent}} por mês, sobram {{amount}}.",
       "without_one": "Sem a meta cujo prazo já chegou: {{names}}.",
       "without_many": "Sem as metas cujo prazo já chegou: {{names}}.",
       "without_other": "Sem as metas cujo prazo já chegou: {{names}}."

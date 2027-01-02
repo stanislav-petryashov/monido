@@ -12,7 +12,7 @@ import { PHONE, useMedia } from '../../lib/media'
 import { useAsOf } from '../../lib/useFinanceData'
 import { useVersion } from '../../lib/version'
 import { useSidebarCompact } from '../../lib/sidebarState'
-import { GROUP_LABEL, MENU_GROUPS, inMenu, type RouteDef } from '../../routes'
+import { MENU_GROUPS, inMenu, type RouteDef } from '../../routes'
 
 interface SidebarProps {
   path: string
@@ -122,7 +122,7 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
           {/* who is signed in, above Settings; empty in the demo and before sign-in (UserMenu renders nothing) */}
           <div className="sidebar__account"><UserMenu /></div>
           {settingsRows.length > 0 && (
-            <nav aria-label={t(GROUP_LABEL.settings)}>
+            <div>
               {settingsRows.map(r => (
                 <Link key={r.path} to={r.path} className="sidebar__row"
                   aria-current={isCurrent(r) ? 'page' : undefined}
@@ -131,7 +131,7 @@ export function Sidebar({ path, routes, open, onClose }: SidebarProps) {
                   <span className="sidebar__label">{t(r.title)}</span>
                 </Link>
               ))}
-            </nav>
+            </div>
           )}
           <div className="sidebar__meta">
             {version && <span className="sidebar__version" title={t('common.version', { value: version.version })}>{shortRelease ? t('common.versionShort', { value: shortRelease[0] }) : version.version}</span>}

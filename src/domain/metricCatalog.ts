@@ -1,6 +1,7 @@
 import { monthOf, monthsBetween } from './dates'
 import { computeCagr } from './goals'
-import { consumerDebtBase, emergencyFundMonths, loanPaymentsBase } from './health'
+import { loanPaymentsBase } from './cashflow'
+import { consumerDebtBase, emergencyFundMonths } from './health'
 import { partialCapitalMonths } from './overviewBlocks'
 import type { FinanceSnapshot, HealthKey, MsgParams, SavingsSummary } from './types'
 
@@ -244,7 +245,7 @@ export const METRICS: Catalog = {
   debt_payment_ratio: {
     value: healthValue('debt_payment_ratio', 'pct'),
     facts: s => [
-      money('loanPayments', s.capital ? loanPaymentsBase(s.capital.loans) : null),
+      money('loanPayments', loanPaymentsBase(s.openLoans)),
       money('incomeOfMonth', s.cashflow.closedMonth?.income),
     ],
     health: { unit: 'pct' },

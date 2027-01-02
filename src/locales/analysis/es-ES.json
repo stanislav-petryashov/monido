@@ -166,8 +166,8 @@
       "personTitle": "{{name}} puede gastar al mes",
       "noIncome": "No hubo ingresos regulares.",
       "describe": "De los ingresos medios de {{income}}, los préstamos se llevan {{loans}} y los objetivos {{goals}}; se pueden gastar {{room}}.",
-      "usuallyOver": "De media gastas {{spent}}, {{amount}} más.",
-      "usuallyWithin": "De media gastas {{spent}}, sobran {{amount}}.",
+      "usuallyOver": "En {{months}} gastaste de media {{spent}} al mes, {{amount}} más.",
+      "usuallyWithin": "En {{months}} gastaste de media {{spent}} al mes, sobran {{amount}}.",
       "without_one": "Sin el objetivo cuyo plazo ya ha llegado: {{names}}.",
       "without_many": "Sin los objetivos cuyo plazo ya ha llegado: {{names}}.",
       "without_other": "Sin los objetivos cuyo plazo ya ha llegado: {{names}}."

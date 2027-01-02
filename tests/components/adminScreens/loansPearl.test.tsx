@@ -25,8 +25,8 @@ const SNAPSHOT = makeSnapshot({
   capital: {
     ...base.capital!, date: '2026-09-30', liabilities: 385453.58,
     loans: [
-      { name: MORTGAGE.name, member: 'Ryan', type: 'mortgage', currency: 'USD', rate: 6.5, balance: 372281.53, balanceBase: 372281.53, payment: 2569.75, paymentBase: 2569.75 },
-      { name: CAR.name, member: 'Annika', type: 'consumer', currency: 'USD', rate: 7, balance: 13172.05, balanceBase: 13172.05, payment: 495.03, paymentBase: 495.03 },
+      { name: MORTGAGE.name, member: 'Ryan', type: 'mortgage', currency: 'USD', rate: 6.5, balance: 372281.53, balanceBase: 372281.53 },
+      { name: CAR.name, member: 'Annika', type: 'consumer', currency: 'USD', rate: 7, balance: 13172.05, balanceBase: 13172.05 },
     ],
   },
   cashflow: { ...base.cashflow, closedMonth: { ...base.cashflow.closedMonth!, month: '2026-09', income: 14080 } },
@@ -178,17 +178,6 @@ describe('the loan edited in place', () => {
   })
 })
 
-it('the share of income is that of the payments beside it, a loan added after the month was closed included', async () => {
-  const added = { ...CAR, rowid: 99, name: 'New loan' }
-  stub({ loans: [MORTGAGE, CAR, added] })
-  render()
-  await screen.findByRole('heading', { name: MORTGAGE.name })
-  const [, payment, share] = /\$([\d,]+) a month, ([\d.]+)% of income/.exec(document.querySelector('.ln-total')!.textContent)!
-  expect(Number(payment.replace(',', ''))).toBeGreaterThan(3500)
-  // $3,065 is 21.8% of the same income
-  expect(Number(share)).toBeCloseTo(21.8 * Number(payment.replace(',', '')) / 3065, 0)
-})
-
 describe('the close flow', () => {
   // the car loan repaid in full on 20.10.2026: the schedule ends in October
   const repaid = { loan_early_payments: [...EPS, { id: 30, loan_name: CAR.name, payment_date: '2026-10-20', amount: 12778.32, strategy: 'reduce_term', new_payment: null, principal_credit: null, notes: null }] }
@@ -203,8 +192,8 @@ describe('the close flow', () => {
     expect(screen.getByText('The schedule says this loan was repaid on 10/20/2026. Confirm with your bank before closing it.')).toBeInTheDocument()
     expect(screen.getByText('repaid 10/20/2026')).toBeInTheDocument()
     expect(fact('Total paid')).toMatch(/^Total paidof which interest \$3,59\d\$28,61\d$/)
-    // the family figures leave it out at once: the debt, the payments, no «then» with one loan still paying
-    expect(document.querySelector('.ln-total')).toHaveTextContent(/^Owed on November 10\$371,728\$2,570 a month, 18\.3% of income$/)
+    // the family figures leave it out at once: the debt, the payments, no «then» with one loan still paying (the share is the server’s)
+    expect(document.querySelector('.ln-total')).toHaveTextContent(/^Owed on November 10\$371,728\$2,570 a month, /)
     fireEvent.click(close)
     const dialog = await screen.findByRole('dialog')
     expect(dialog).toHaveTextContent(/Record the loan as closed on 10\/20\/2026\..*Total paid \$28,61\d, of which interest \$3,59\d\./)

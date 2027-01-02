@@ -497,6 +497,7 @@
       "saved": "Crédit enregistré",
       "deleted": "Crédit supprimé",
       "deleteTitle": "Supprimer le crédit « {{name}} » ?",
+      "deleteText": "La dette disparaîtra aussi de tous les mois clôturés, et leur patrimoine net changera. Un crédit remboursé, mieux vaut le clôturer que le supprimer.",
       "balanceAtIssue": "Solde à l’octroi",
       "closedShort": "clôturé",
       "closedMismatch": "Clôturé le {{stored}} ; selon l’échéancier, il a été remboursé le {{payoff}}.",
@@ -839,6 +840,8 @@
         "maybeExpense": "Il manque peut-être une dépense. Vous pouvez quand même clôturer le mois.",
         "maybeIncome": "Il manque peut-être un revenu. Vous pouvez quand même clôturer le mois.",
         "maybeDeposit": "Il manque peut-être ce qui a été versé sur un compte d’investissement ou retiré. Vous pouvez quand même clôturer le mois.",
+        "maybeBorrowed": "L’argent du nouveau crédit n’est peut-être jamais arrivé sur ces comptes. Vous pouvez quand même clôturer le mois.",
+        "maybeBought": "L’achat n’a peut-être pas été payé depuis ces comptes. Vous pouvez quand même clôturer le mois.",
         "maybeNew": "Sans doute le nouveau compte « {{name}} » : son argent était déjà là avant. Vous pouvez quand même clôturer le mois.",
         "maybeZeros": "Sans doute « {{name}} » : vérifiez les zéros de son solde. Vous pouvez quand même clôturer le mois."
       },

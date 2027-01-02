@@ -708,12 +708,6 @@
     "accounts": "Accounts",
     "history": "Change history",
     "setup": "Step-by-step setup",
-    "group": {
-      "main": "Main",
-      "money": "Money",
-      "planning": "Planning",
-      "settings": "Settings"
-    },
     "assets": "Assets",
     "availableMoney": "Available money",
     "settings": "Settings",

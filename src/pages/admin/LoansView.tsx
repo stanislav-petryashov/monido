@@ -58,7 +58,6 @@ export function LoansView() {
   const masked = useMoney()
   const write = useSnapshotWrite(WRITES)
   const snapshot = useSnapshot().data
-  const lastIncome = useSnapshot(s => s.cashflow.closedMonth?.income).data
   /** The edit form's save: a second submit while one is being written is ignored */
   const [runSave, saving, savePending] = useSingleFlight()
   const [runNew, creating, newPending] = useSingleFlight()
@@ -168,7 +167,7 @@ export function LoansView() {
     if (!selectedName) return
     const loan = loans.find(l => l.name === selectedName)
     if (!loan) return
-    if (!(await confirm({ title: t('data.loans.deleteTitle', { name: loan.name }), confirmLabel: t('data.common.delete'), tone: 'danger' }))) return
+    if (!(await confirm({ title: t('data.loans.deleteTitle', { name: loan.name }), text: t('data.loans.deleteText'), confirmLabel: t('data.common.delete'), tone: 'danger' }))) return
     const done = await write(() => apiSend(`/api/loans/${loan.rowid}`, 'DELETE'), [t('data.loans.deleted'), loan.name], t('data.common.deleteFailed'))
     if (done) { selection.clear(); pane.back() }
   }
@@ -307,9 +306,7 @@ export function LoansView() {
 
   const money = (v: number) => masked(v, selectedLoan?.currency ?? '')
   const totals = familyTotals(items, snapshot, today)
-  // the share of the payments shown beside it, a loan just added included: the health metric holds the closed month's
-  const paymentShare = lastIncome && totals.payment !== null && totals.currency === snapshot?.baseCurrency
-    ? totals.payment / lastIncome * 100 : snapshot?.health?.metrics.debt_payment_ratio?.value ?? null
+  const paymentShare = snapshot?.health?.metrics.debt_payment_ratio?.value ?? null
 
   const listed: ListLoan[] = items.map(({ loan, schedule: rows }) => {
     const isClosed = loan.status === 'closed'

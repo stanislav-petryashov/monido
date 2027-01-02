@@ -542,6 +542,12 @@ describe('AmountInput', () => {
     expect(raw()).toBe('7')
   })
 
+  it.each(['499 999+1', '500*2', '12/31', '500-00', '100 – 200', '=5+5'])('a paste of a sum or a range (%s) is refused, its digits are not run together', value => {
+    render(<Harness initial="7" />)
+    fireEvent.input(screen.getByLabelText('Sum'), { target: { value }, inputType: 'insertFromPaste' })
+    expect(raw()).toBe('7')
+  })
+
   it('pasting the same number over the whole field keeps every digit', () => {
     render(<Harness initial="65000" />)
     fireEvent.input(screen.getByLabelText('Sum'), { target: { value: '65000' }, inputType: 'insertFromPaste' })

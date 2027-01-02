@@ -40,10 +40,10 @@ export function mountStatic<E extends Env>(app: Hono<E>, root: string): void {
   const fallback = withCache(serveStatic({ path: join(root, 'index.html') }), () => 'no-cache')
   // a dot segment is a 404 from the app, neither the file nor the SPA page
   app.use('*', (c, next) => (hasDotSegment(c.req.path) ? next() : files(c, next)))
-  // an unknown /api (and /api/*) stays the app's JSON 404, and a missing asset is a 404, not the SPA page
-  // (an old tab after an update would request a script and get HTML)
+  // an unknown /api (and /api/*) stays the app's JSON 404, and a missing asset file is a 404, not the SPA page
+  // (an old tab after an update would request a script and get HTML); /assets is a page too, so a path with no file name is the SPA's
   app.get('*', (c, next) => {
     const path = c.req.path
-    return isApiPath(path) || path.startsWith('/assets/') || hasDotSegment(path) ? next() : fallback(c, next)
+    return isApiPath(path) || /^\/assets\/.*\.[^/]+$/.test(path) || hasDotSegment(path) ? next() : fallback(c, next)
   })
 }

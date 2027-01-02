@@ -1,5 +1,5 @@
 import { t } from '../../src/i18n/client'
-import { CORE_ROUTES, GROUP_LABEL, MENU_GROUPS, inMenu, matchRoute, redirectFor, routesFor } from '../../src/routes'
+import { CORE_ROUTES, MENU_GROUPS, inMenu, matchRoute, redirectFor, routesFor } from '../../src/routes'
 import { ru } from '../helpers/i18n'
 
 const all = routesFor({ demo: false })
@@ -50,12 +50,11 @@ describe('routes from modules', () => {
     expect(redirectFor('/advisor/connect', demo)).toBeNull()
   })
 
-  it('core titles and section labels are locale keys with a text in every language', () => {
+  it('core titles are locale keys with a text in every language', () => {
     expect(CORE_ROUTES.map(r => t(r.title))).toEqual([
       'Overview', 'Assets', 'Available money', 'Close month', 'Accounts', 'Settings', 'Family and access', 'Change history', 'Data', 'Step-by-step setup',
     ])
-    expect(MENU_GROUPS.map(g => t(GROUP_LABEL[g]))).toEqual(['Main', 'Money', 'Planning', 'Settings'])
-    for (const key of [...CORE_ROUTES.map(r => r.title), ...Object.values(GROUP_LABEL)]) expect(ru(key)).not.toBe(key)
+    for (const key of CORE_ROUTES.map(r => r.title)) expect(ru(key)).not.toBe(key)
   })
 
   it('every route the menu lists names its group, in the demo too', () => {
