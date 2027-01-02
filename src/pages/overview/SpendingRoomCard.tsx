@@ -88,7 +88,7 @@ export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
           <li key={p.member} className="row-list__row">
             <OwnerAvatar member={p.member} members={snapshot.members} />
             <div className="row-list__text"><strong>{ownerName(p.member)}</strong><span className="note">{t(`${R}.personUsually`, { amount: fmt(p.living) })}</span></div>
-            <span className="row-list__value">{fmt(shares[i]!)}</span>
+            <span className="row-list__value">{fmt(shares[i])}</span>
           </li>
         ))}</ul>}
       </>}
