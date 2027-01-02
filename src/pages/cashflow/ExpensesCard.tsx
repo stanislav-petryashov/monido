@@ -2,6 +2,7 @@ import { Fragment, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { expenseGroups, type CategoryPeriod, type CategoryRow, type PeriodFlows } from '../../domain/cashflowPeriod'
 import { Link } from '../../components/ui/Link'
+import { fmtMonthOf } from '../../lib/formatters'
 import { categoryTitle, signed } from '../../lib/pageHelpers'
 import { useMoney } from '../../lib/privacy'
 
@@ -11,6 +12,8 @@ interface ExpensesCardProps {
   expenses: CategoryPeriod
   /** The name of the period they are compared with; null — the usual month */
   against: string | null
+  /** How many months the page's usual month is of */
+  usualMonths: number
   flows: PeriodFlows | null
   /** The period's months: a longer period compares its average month */
   months: string[]
@@ -34,13 +37,15 @@ interface ExpensesCardProps {
  * category opens under its row; Escape or a second click closes it. A sum without a rate is unknown: "—", no bars, and the
  * card says why.
  */
-export function ExpensesCard({ expenses, against, flows, months, since, splitTo, open, onToggle, detail, periodName, fmt }: ExpensesCardProps) {
+export function ExpensesCard({ expenses, against, usualMonths, flows, months, since, splitTo, open, onToggle, detail, periodName, fmt }: ExpensesCardProps) {
   const { t } = useTranslation()
   const plain = useMoney()
   const rowRefs = useRef(new Map<number, HTMLButtonElement>())
   const groups = expenseGroups(expenses)
   const known = expenses.unallocated !== null && expenses.rows.every(r => r.value !== null)
   const compare = expenses.rows.some(r => r.usual !== null)
+  // the categories may have a shorter history than the figures above, whose usual month the compare menu names
+  const short = expenses.usualMonths < usualMonths
   const money = (v: number | null) => (v === null ? '—' : fmt(v))
 
   function onKeyDown(e: KeyboardEvent) {
@@ -57,7 +62,9 @@ export function ExpensesCard({ expenses, against, flows, months, since, splitTo,
       <div className="panel-head">
         <h2 className="panel-title" id="cf-expenses">{t('cashflowPage.expenses.title')}</h2>
         {compare && against && <span className="note">{t(months.length > 1 ? 'cashflowPage.expenses.comparedPerMonth' : 'cashflowPage.expenses.compared', { period: against })}</span>}
-        {compare && !against && <span className="note" title={t('cashflowPage.expenses.usualHint')}>{t(months.length > 1 ? 'cashflowPage.expenses.againstUsualPerMonth' : 'cashflowPage.expenses.againstUsual')}</span>}
+        {compare && !against && <span className="note" title={t('cashflowPage.expenses.usualHint')}>{short
+          ? t(months.length > 1 ? 'cashflowPage.expenses.againstUsualShortPerMonth' : 'cashflowPage.expenses.againstUsualShort', { count: expenses.usualMonths, month: fmtMonthOf(months[0]) })
+          : t(months.length > 1 ? 'cashflowPage.expenses.againstUsualPerMonth' : 'cashflowPage.expenses.againstUsual')}</span>}
       </div>
       {expenses.months.length === 0 ? (
         <p className="empty">{t('cashflowPage.expenses.empty', { period: periodName })}{splitTo && <>{' '}<Link to={splitTo} className="link-accent">{t('cashflowPage.expenses.split')}</Link></>}</p>
@@ -65,9 +72,9 @@ export function ExpensesCard({ expenses, against, flows, months, since, splitTo,
         {expenses.months.length < months.length && since && (
           <p className="note">
             {t('cashflowPage.expenses.coverage', { start: since, count: expenses.months.length, of: months.length, amount: money(expenses.total), total: money(flows?.expense ?? null) })}
-            {!compare && !against && <>{' '}{t('cashflowPage.expenses.noCompare')}</>}
           </p>
         )}
+        {!compare && !against && usualMonths > 0 && <p className="note">{t('cashflowPage.expenses.noCompare')}</p>}
         {!compare && against && <p className="note">{t('cashflowPage.expenses.noCompareBase', { period: against })}</p>}
         {!known && <p className="note">{t('cashflowPage.expenses.noRate')}</p>}
         <div className={compare ? 'cf-list' : 'cf-list cf-list--no-usual'}>

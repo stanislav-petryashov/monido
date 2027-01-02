@@ -14,20 +14,21 @@ const show = (search = '') => {
 const trigger = () => screen.getByRole('button', { name: /^Compare:/ })
 const summary = () => screen.getByRole('region', { name: 'Where the money came from and where it went' })
 const expenses = () => screen.getByRole('region', { name: 'Expenses by category' })
-const rowNote = (name: string) => within(summary()).getByText(name, { selector: 'dt' }).querySelector('.note')!.textContent
+const bar = (name: string) => within(summary()).getByRole('progressbar', { name })
+const spoken = (name: string) => bar(name).getAttribute('aria-valuetext')
 
 it('compares with the usual until another base is chosen; the address keeps the choice', () => {
   show()
   expect(trigger()).toHaveTextContent('Compare with the usual')
-  expect(rowNote('Came in')).toMatch(/^usually /)
+  expect(spoken('Came in')).toMatch(/, usually \$[\d,]+$/)
   fireEvent.click(trigger())
-  expect(screen.getAllByRole('menuitemradio').map(x => x.textContent)).toEqual(['vs usual', 'vs previous: August 2026', 'vs year ago: September 2025'])
+  expect(screen.getAllByRole('menuitemradio').map(x => x.textContent)).toEqual(['vs usual: March–August 2026', 'vs previous: August 2026', 'vs year ago: September 2025'])
   fireEvent.click(screen.getByRole('menuitemradio', { name: /year ago/ }))
   expect(window.location.search).toBe('?vs=year')
   expect(trigger()).toHaveTextContent('Compare with a year ago')
-  expect(rowNote('Came in')).toMatch(/^September 2025: \$/)
-  expect(rowNote('Went out')).toMatch(/^September 2025: \$/)
-  expect(summary()).toHaveTextContent(/of income saved, September 2025: [\d.]+%/)
+  expect(spoken('Came in')).toMatch(/, September 2025: \$[\d,]+$/)
+  expect(spoken('Went out')).toMatch(/, September 2025: \$[\d,]+$/)
+  expect(spoken('of income saved')).toMatch(/^[\d.]+%, September 2025: [\d.]+%$/)
   expect(summary()).not.toHaveTextContent(/usual/i)
 })
 
@@ -42,7 +43,7 @@ it('the categories are compared with the same base', () => {
 
 it('a longer period compares the average months', () => {
   show('?p=quarter&vs=prev')
-  expect(rowNote('Went out')).toMatch(/^\$[\d,]+ a month on average, April–June 2026: \$[\d,]+ a month$/)
+  expect(spoken('Went out')).toMatch(/^\$[\d,]+ a month, April–June 2026: \$[\d,]+$/)
 })
 
 it('says when the base has no categories to compare with', () => {
@@ -54,18 +55,25 @@ it('says when the base has no categories to compare with', () => {
 
 it('a base the period does not have falls back to the usual', () => {
   show('?p=year&vs=year')
-  expect(rowNote('Went out')).toMatch(/a month on average(, usually \$[\d,]+)?$/)
+  expect(spoken('Went out')).toMatch(/a month(, usually \$[\d,]+)?$/)
 })
 
 it('all time has nothing to compare with and no choice', () => {
   show('?p=all&vs=prev')
   expect(screen.queryByRole('button', { name: /^Compare:/ })).toBeNull()
-  expect(rowNote('Went out')).toMatch(/^\$[\d,]+ a month on average$/)
+  expect(spoken('Went out')).toMatch(/^\$[\d,]+ a month$/)
+  expect(bar('Went out').parentElement!.querySelector('.bar-tick')).toBeNull()
 })
 
 it('one person is compared with themselves', () => {
   const person = snapshot.members[0]!
   show(`?who=${encodeURIComponent(person)}&vs=prev`)
   const own = snapshot.cashflow.rows.filter(r => r.member === person && r.month === '2026-08').reduce((n, r) => n + r.activeBase! + r.passiveBase!, 0)
-  expect(rowNote('Came in')).toBe(`August 2026: $${Math.round(own).toLocaleString('en-US')}`)
+  expect(spoken('Came in')).toMatch(new RegExp(`, August 2026: \\$${Math.round(own).toLocaleString('en-US')}$`))
+})
+
+it('categories compared with fewer months than the rest say how many', () => {
+  const short = { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month >= '2026-07') } }
+  renderWithSnapshot(<CashFlow />, short)
+  expect(expenses()).toHaveTextContent('difference from the usual: 2 mo before September')
 })

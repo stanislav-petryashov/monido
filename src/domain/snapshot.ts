@@ -4,7 +4,7 @@ import { capitalAt, capitalHistory, loanSchedules, toHistoryPoint } from './capi
 import { monthChange } from './capitalChange'
 import { monthFlowExtras } from './flowExtras'
 import { milestones } from './milestones'
-import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, fundExpense, groupBy, monthTotals, savingsRate, summarize } from './cashflow'
+import { AVERAGE_MONTHS, PLAN_MONTHS, byMonthMemberName, closedMonth, convertCashflow, convertLoanPayments, emergencyMonths, fundExpense, groupBy, monthTotals, planYear, savingsRate, summarize } from './cashflow'
 import { isoDate, latestMonth, monthEnd, monthOf, shiftMonth } from './dates'
 import { currentPaymentIndex, payoffDate } from './loans'
 import { openMonths, type AccountClosure } from './monthClose'
@@ -418,10 +418,10 @@ export function buildSnapshot({ rows, rateAt, baseCurrency: base, familyCurrency
     if (targetBase === null) warn(unknownCurrency(g.currency, g.name, `goal:${g.id}`))
     return { ...g, targetBase, currentBase: convertRounded(g.current, g.currency, base, todayRates) }
   })
-  // the year's average, not the last months': a repair or a bonus does not move every goal; not tracked: the savings are
+  // the year's average, not the last months': a repair does not move every goal, and a bonus is not planned with; not tracked: the savings are
   // unknown, not zero — no shortfall, no pace, no forecast
   // tracked but no closed month with flows yet (a new family, a balances-only history import): unknown too, not zero
-  const monthlySavings = trackFlows && avg12m.months > 0 ? Math.max(0, avg12m.netPerMonth) : null
+  const monthlySavings = trackFlows && avg12m.months > 0 ? Math.max(0, planYear({ asOf: { closedMonth: closed }, cashflow: { rows: cfRows, avg12m }, income: { months: incomeByMonth } }).net) : null
   const annualReturn = expectedReturn(rows.parameters)
   const planned = allocateGoals(rows.goals, monthlySavings ?? 0, today, todayRates, base, undefined, annualReturn)
   const plan = monthlySavings === null ? unknownSavingsPlan(planned) : planned

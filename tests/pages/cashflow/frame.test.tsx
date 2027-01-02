@@ -2,7 +2,7 @@ import { CategoriesLead } from '../../../src/modules/cashflow/CategoriesLead'
 import { fireEvent, screen, within } from '@testing-library/react'
 import { CashFlow } from '../../../src/pages/CashFlow'
 import { OverviewNetCard } from '../../../src/modules/cashflow/OverviewNetCard'
-import { CashflowFinding, SplitAction } from '../../../src/pages/cashflow/TitleParts'
+import { SplitAction } from '../../../src/pages/cashflow/TitleParts'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
 import type { FinanceSnapshot } from '../../../src/domain/types'
 import { demoFamilyData } from '../../helpers/demoFamily'
@@ -24,7 +24,7 @@ const allSplit = (s: FinanceSnapshot): FinanceSnapshot => {
   return { ...s, spending: { ...s.spending, months: s.spending.months.map(split) }, income: { months: s.income.months.map(split) } }
 }
 
-describe('the finding under the title', () => {
+describe('a period with months missing', () => {
   it('a period whose months are not all recorded says how many are; a full one says nothing', async () => {
     const gap: FinanceSnapshot = { ...snapshot, cashflow: { ...snapshot.cashflow, rows: snapshot.cashflow.rows.filter(r => !['2026-06', '2026-07', '2026-08'].includes(r.month)) } }
     window.history.replaceState({}, '', '/cashflow?p=year')
@@ -37,17 +37,6 @@ describe('the finding under the title', () => {
     renderWithSnapshot(<CashFlow />, snapshot)
     await screen.findAllByText('Came in')
     expect(screen.queryByText(/Income and expenses recorded for/)).toBeNull()
-  })
-
-  it('September: the expenses against the usual month', () => {
-    const { container } = renderWithSnapshot(<CashflowFinding />, snapshot)
-    expect(container.textContent).toBe('Expenses are $819 below the usual.')
-  })
-
-  it('the quarter: per month, most of all travel', () => {
-    window.history.replaceState({}, '', '/cashflow?p=quarter')
-    const { container } = renderWithSnapshot(<CashflowFinding />, snapshot)
-    expect(container.textContent).toBe('Expenses are $720 a month above the usual, most of all Travel +$1,103.')
   })
 })
 

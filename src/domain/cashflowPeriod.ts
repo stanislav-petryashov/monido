@@ -226,26 +226,6 @@ export const periodMembers = (rows: CashflowRowBase[], months: string[]) =>
     rate: income === null || expense === null ? null : savingsRate(income, expense),
   }))
 
-/** The page's finding: a translation key, its params (amounts as numbers, formatted by the page) and the category it names (worded by the page: the reserved one's name is a key) */
-export interface Finding { key: string; params: Record<string, number>; category?: Pick<CategoryRow, 'kind' | 'name'> }
-
-const F = 'cashflowPage.finding'
-
-/**
- * The finding under the title: the expenses against the usual month — per month for a longer period, with the category
- * behind most of it when they grew: the one that grew most, or `rare`, one with no usual month (a repair). Null — no usual month to compare with. What was saved is the page's own figures.
- */
-export function cashflowFinding(flows: PeriodFlows, usual: UsualMonth | null, grew: CategoryRow | null, rare: CategoryRow | null = null): Finding | null {
-  if (!usual) return null
-  const diff = round2(flows.perMonth.expense - usual.expense)
-  const each = flows.months > 1 ? 'PerMonth' : ''
-  if (Math.round(diff) === 0) return { key: `${F}.expenseUsual`, params: {} }
-  if (diff < 0) return { key: `${F}.expenseBelow${each}`, params: { amount: -diff } }
-  if (rare && rare.perMonth! > Math.max(0, grew?.delta ?? 0)) return { key: `${F}.expenseAbove${each}Rare`, params: { amount: diff, spent: rare.perMonth! }, category: rare }
-  if (grew && grew.delta !== null && Math.round(grew.delta) > 0) return { key: `${F}.expenseAbove${each}Top`, params: { amount: diff, delta: grew.delta }, category: grew }
-  return { key: `${F}.expenseAbove${each}`, params: { amount: diff } }
-}
-
 /** The chart's window around the period: 13 months for a month or a quarter, 24 for a year, the whole history for all time */
 const WINDOW: Record<AssetPeriod, number> = { month: 13, quarter: 13, year: 24, all: Infinity }
 
@@ -269,7 +249,6 @@ export interface CashflowPeriodView {
   members: ReturnType<typeof periodMembers>
   /** The chart's months, oldest first, ending at the period's end; a month with a rateless row has null totals */
   chart: MonthFlow[]
-  finding: Finding | null
 }
 
 /** Who has income or expenses of their own, in the family's order; none when one person has all of it */
@@ -290,7 +269,7 @@ export function flowsOf(s: FinanceSnapshot, member: string): FinanceSnapshot {
 
 /**
  * Everything the page shows for a period ending at `month` (the last closed one when it is not a month with flows); null — no
- * flows. `all` — the family's months, when `s` is one person's (`flowsOf`): the periods stay the same for everyone. The finding is always against the usual.
+ * flows. `all` — the family's months, when `s` is one person's (`flowsOf`): the periods stay the same for everyone.
  */
 export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month: string | null, all = flowMonths(s.cashflow.rows), vs: CompareWith = 'usual'): CashflowPeriodView | null {
   // the closed months' boundary, not the closed month's totals: a rateless row blanks its periods, not the page
@@ -312,20 +291,15 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
     return base ? [{ vs: v, months: base }] : []
   })
   const chosen = options.find(o => o.vs === vs && vs !== 'usual')
-  const byUsual = categoryUsual(s.spending.months, months)
-  const grew = byUsual.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
-  // with no split month before the period every category lacks a usual one: none of them stands out
-  const rare = byUsual.usualMonths === 0 ? null : byUsual.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
   const window = all.filter(m => m <= end).slice(-Math.min(WINDOW[kind], all.length))
   const flowOf = new Map(trend(rows).map(m => [m.month, m]))
   return {
     last, end, months, all, calendarMonths, flows, usual,
     compare: { vs: chosen?.vs ?? 'usual', options, base: chosen ? baseMonth(rows, chosen.months) : usual },
-    expenses: chosen ? categoryUsual(s.spending.months, months, chosen.months) : byUsual,
+    expenses: chosen ? categoryUsual(s.spending.months, months, chosen.months) : categoryUsual(s.spending.months, months),
     income: categoryUsual(s.income.months, months),
     members: periodMembers(rows, months),
     chart: window.map(m => flowOf.get(m) ?? { month: m, income: 0, active: 0, passive: 0, expense: 0, net: 0 }),
-    finding: flows ? cashflowFinding(flows, usual, grew, rare) : null,
   }
 }
 

@@ -52,27 +52,13 @@
       "later": "Nächster Monat",
       "notClosed": "{{month}} ist noch nicht abgeschlossen"
     },
-    "finding": {
-      "expenseUsual": "Die Ausgaben sind wie üblich.",
-      "expenseBelow": "Die Ausgaben liegen {{amount}} unter dem Üblichen.",
-      "expenseBelowPerMonth": "Die Ausgaben liegen {{amount}} pro Monat unter dem Üblichen.",
-      "expenseAbove": "Die Ausgaben liegen {{amount}} über dem Üblichen.",
-      "expenseAboveTop": "Die Ausgaben liegen {{amount}} über dem Üblichen, am meisten {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen.",
-      "expenseAbovePerMonthTop": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, am meisten {{category}} {{delta}}.",
-      "expenseAboveRare": "Die Ausgaben liegen {{amount}} über dem Üblichen, das meiste ging an {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, das meiste ging an {{category}}: {{spent}}."
-    },
     "split": "{{amount}} von {{month}} aufteilen",
     "kpi": {
       "partialMonths": "Einnahmen und Ausgaben für {{count}} von {{total}} Monaten erfasst",
       "income": "Eingenommen",
       "expense": "Ausgegeben",
-      "usual": "üblich {{usual}}",
       "average": "{{avg}} pro Monat im Schnitt",
-      "averageUsual": "{{avg}} pro Monat im Schnitt, üblich {{usual}}",
       "savedShare": "der Einnahmen gespart",
-      "savedShareUsual": "der Einnahmen gespart, üblich {{rate}}",
       "spentMore": "Mehr ausgegeben als eingenommen",
       "fromSavings": "aus Ersparnissen genommen",
       "paidDown": "Getilgte Schulden",
@@ -84,12 +70,7 @@
       "fromAccounts": "davon {{amount}} von den Konten",
       "splitExpense": "Ausgaben aufteilen, {{amount}}",
       "splitIncome": "Einnahmen aufteilen, {{amount}}",
-      "usualNote_one": "Üblich: wie in {{count}} Monat vor {{month}}.",
-      "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}.",
-      "fromAccountsAll": "von den Konten",
-      "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} pro Monat im Schnitt, {{period}}: {{usual}} pro Monat",
-      "savedShareAgainst": "der Einnahmen gespart, {{period}}: {{rate}}"
+      "fromAccountsAll": "von den Konten"
     },
     "chart": {
       "label": "Einnahmen und Ausgaben nach Monat: {{from}} – {{to}}",
@@ -137,8 +118,7 @@
       "againstPerMonth": "{{period}}: {{usual}} pro Monat."
     },
     "income": {
-      "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums.",
-      "oneOff": "Einmalige Einnahmen {{amount}} ({{names}}) fließen nicht in Prognosen ein."
+      "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums."
     },
     "categories": {
       "lead": "Teilen Sie Ihre Einnahmen und Ausgaben nach Kategorie auf.",
@@ -169,18 +149,9 @@
     },
     "room": {
       "title": "So viel können Sie pro Monat ausgeben",
-      "average_one": "im Durchschnitt über {{count}} Monat",
-      "average_other": "im Durchschnitt über {{count}} Monate",
       "week": "etwa {{amount}} pro Woche",
-      "income": "Einnahmen im Schnitt",
       "loans": "Kreditraten",
-      "goals": "Für Ziele",
-      "goalsNote": "damit jedes Ziel rechtzeitig erreicht wird",
-      "goalsPlan": "nach dem Plan der Ziele",
-      "within": "Sie geben im Schnitt {{spent}} aus: Das liegt im Rahmen, {{spare}} bleiben übrig",
-      "over": "Sie geben im Schnitt {{spent}} aus: <over>{{amount}} mehr</over>",
-      "none": "Kredite und Ziele beanspruchen die gesamten Einnahmen. Siehe <goals>Ziele</goals>.",
-      "overdue": "Aktualisieren Sie zuerst die Fristen der Ziele: Eine lässt sich nicht mehr halten. Siehe <goals>Ziele</goals>."
+      "goals": "Für Ziele"
     },
     "compare": {
       "label": "Vergleichen",

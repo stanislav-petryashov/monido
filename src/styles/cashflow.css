@@ -34,8 +34,18 @@
 .cf-over { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
 .cf-over > strong { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.15); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .cf-room { display: grid; gap: var(--sp-15); }
-.cf-room > :is(p, .panel-head) { margin: 0; }
-.cf-room__over { color: var(--warning-text); }
+.cf-room > :is(p, h2) { margin: 0; }
+.room-bar__labels { position: relative; height: 2.7em; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.35; }
+.room-bar__label { position: absolute; white-space: nowrap; }
+.room-bar__label--end { text-align: end; }
+.room-bar__label > strong { display: block; color: var(--text-1); font-size: var(--fs-sm); font-weight: 400; }
+.room-bar__track { position: relative; height: 12px; margin-block: var(--sp-1); }
+.room-bar__track--hidden { border-radius: var(--r-pill); background: var(--bar-soft); }
+.room-bar__track > i { position: absolute; inset-block: 0; border-right: 2px solid var(--paper); background: var(--bar); background-clip: padding-box; }
+.room-bar__track > i:first-child { border-start-start-radius: var(--r-pill); border-end-start-radius: var(--r-pill); }
+.room-bar__track > .room-bar__goals { background-color: var(--bar-soft); }
+.room-bar__track > .room-bar__room { border-start-end-radius: var(--r-pill); border-end-end-radius: var(--r-pill); background-color: var(--primary); }
+.room-bar__track > .room-bar__over { inset-block: 4px; background-color: var(--warning); }
 
 /* The expenses by category beside the months, the people and the rows that open */
 .cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
@@ -49,6 +59,7 @@
 .cf-months__grid { stroke: var(--rule); }
 .cf-months__income, .cf-months__expense { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .cf-months__expense { stroke: var(--chart-6); stroke-dasharray: 5 4; }
+.cf-months__peak { fill: var(--text-1); font-size: var(--fs-meta); }
 .cf-months__dot { fill: var(--primary); }
 .cf-months__dot--expense { fill: var(--chart-6); }
 .cf-months__hit { fill: transparent; cursor: pointer; }
@@ -86,7 +97,12 @@
 .cf-sources b { font-weight: 400; }
 .cf-back { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-05); }
 
-@container workspace (width < 62rem) { .cf-grid { grid-template-columns: minmax(0, 1fr); } }
+/* in one column what can be spent comes right after the summary */
+@container workspace (width < 62rem) {
+  .cf-grid { grid-template-columns: minmax(0, 1fr); }
+  .cf-grid__col { display: contents; }
+  .cf-room { order: -1; }
+}
 @media (max-width: 640px) {
   /* its menu stands in the filters' row, the step under it */
   .cf-period { display: contents; }

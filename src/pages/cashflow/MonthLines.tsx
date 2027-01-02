@@ -24,7 +24,7 @@ const known = (m: MonthFlow | undefined): m is MonthTotals => !!m && m.net !== n
 
 /**
  * "By month": income in the primary colour and expenses in grey as two lines on a scale from zero, a dot on the period's
- * last month. Under them the month that overspent most. Each month's column is a button with its three figures as its name
+ * last month. The month that overspent most is named at its peak. Each month's column is a button with its three figures as its name
  * and title. A month whose totals are unknown breaks the lines; its figures read "—".
  */
 export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps) {
@@ -62,6 +62,10 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
           <circle className="cf-months__dot cf-months__dot--expense" cx={x(last)} cy={y(end.expense)} r={4.5} />
           <circle className="cf-months__dot" cx={x(last)} cy={y(end.income)} r={4.5} />
         </>}
+        {worst && (() => {
+          const i = months.findIndex(m => m.month === worst.month), text = `${fmtMonthShort(worst.month)} ${fmt(worst.net)}`, half = text.length * 3.6
+          return <text className="cf-months__peak" aria-hidden="true" x={round1(Math.min(Math.max(x(i), left + half), W - RIGHT - half))} y={round1(Math.max(11, y(worst.expense) - 9))} textAnchor="middle">{text}</text>
+        })()}
         {fitAxisLabels(months.flatMap((m, i) => ((last - i) % every === 0
           ? [{ month: m.month, x: x(i), anchor: i === last ? 'end' as const : i === 0 ? 'start' as const : 'middle' as const, text: i === last || i < every || m.month.endsWith('-01') ? fmtDate(m.month) : fmtMonthShort(m.month) }]
           : []))).map(l => <text key={l.month} className="cf-months__t" x={l.x} y={H - 6} textAnchor={l.anchor}>{l.text}</text>)}
@@ -76,7 +80,7 @@ export function MonthLines({ months, onPick, fmt, fmtCompact }: MonthLinesProps)
         <span className="cf-key--income"><i />{t('cashflowPage.chart.income')}</span>
         <span className="cf-key--expense"><i />{t('cashflowPage.chart.expenses')}</span>
       </div>
-      {worst && <p className="note">{t(overspent.length > 1 ? 'cashflowPage.chart.overspentMost' : 'cashflowPage.chart.overspent', { month: capitalize(worst.month.slice(0, 4) === end.month.slice(0, 4) ? fmtInMonth(worst.month) : monthPhrase(t, 'inMonthYear', worst.month)), amount: fmt(-worst.net) })}</p>}
+      {worst && <p className="sr-only">{t(overspent.length > 1 ? 'cashflowPage.chart.overspentMost' : 'cashflowPage.chart.overspent', { month: capitalize(worst.month.slice(0, 4) === end.month.slice(0, 4) ? fmtInMonth(worst.month) : monthPhrase(t, 'inMonthYear', worst.month)), amount: fmt(-worst.net) })}</p>}
     </section>
   )
 }

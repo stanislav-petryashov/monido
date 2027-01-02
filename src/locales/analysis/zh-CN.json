@@ -51,27 +51,13 @@
       "later": "下一个月",
       "notClosed": "{{month}}尚未结算"
     },
-    "finding": {
-      "expenseUsual": "支出与平常相当。",
-      "expenseBelow": "支出比平常少{{amount}}。",
-      "expenseBelowPerMonth": "支出每月比平常少{{amount}}。",
-      "expenseAbove": "支出比平常多{{amount}}。",
-      "expenseAboveTop": "支出比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
-      "expenseAbovePerMonth": "支出每月比平常多{{amount}}。",
-      "expenseAbovePerMonthTop": "支出每月比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
-      "expenseAboveRare": "支出比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。",
-      "expenseAbovePerMonthRare": "支出每月比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。"
-    },
     "split": "拆分{{month}}的{{amount}}",
     "kpi": {
       "partialMonths": "已记录{{total}}个月中{{count}}个月的收支",
       "income": "收入",
       "expense": "支出",
-      "usual": "平常 {{usual}}",
       "average": "平均每月{{avg}}",
-      "averageUsual": "平均每月 {{avg}}，平常 {{usual}}",
       "savedShare": "的收入存了下来",
-      "savedShareUsual": "的收入存了下来，平常 {{rate}}",
       "spentMore": "支出超过收入",
       "fromSavings": "取自储蓄",
       "paidDown": "偿还债务",
@@ -83,11 +69,7 @@
       "fromAccounts": "其中 {{amount}} 取自账户",
       "splitExpense": "拆分支出，{{amount}}",
       "splitIncome": "拆分收入，{{amount}}",
-      "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。",
-      "fromAccountsAll": "取自账户",
-      "against": "{{period}}：{{usual}}",
-      "averageAgainst": "平均每月 {{avg}}，{{period}}：每月 {{usual}}",
-      "savedShareAgainst": "的收入存了下来，{{period}}：{{rate}}"
+      "fromAccountsAll": "取自账户"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -134,8 +116,7 @@
       "againstPerMonth": "{{period}}：每月{{usual}}。"
     },
     "income": {
-      "coverage": "收入分类从{{start}}开始：本期间中有{{count}}/{{of}}个月。",
-      "oneOff": "一次性收入{{amount}}（{{names}}）不计入预测。"
+      "coverage": "收入分类从{{start}}开始：本期间中有{{count}}/{{of}}个月。"
     },
     "categories": {
       "lead": "按分类拆分你的收入和支出。",
@@ -166,17 +147,9 @@
     },
     "room": {
       "title": "每月可以花多少",
-      "average_other": "{{count}} 个月的平均值",
       "week": "每周约{{amount}}",
-      "income": "平均收入",
       "loans": "贷款还款",
-      "goals": "用于目标",
-      "goalsNote": "让每个目标都按期完成",
-      "goalsPlan": "按目标计划",
-      "within": "你平均支出{{spent}}：在范围内，还剩{{spare}}",
-      "over": "你平均支出{{spent}}：<over>超出{{amount}}</over>",
-      "none": "贷款和目标占用了全部收入。详见<goals>目标</goals>。",
-      "overdue": "先更新目标的截止日期：有一个已无法按期完成。详见<goals>目标</goals>。"
+      "goals": "用于目标"
     },
     "compare": {
       "label": "对比",

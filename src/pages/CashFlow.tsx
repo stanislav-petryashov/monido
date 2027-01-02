@@ -49,7 +49,7 @@ const sinceText = (t: (key: string, params?: Record<string, unknown>) => string,
  * Income and expenses over one period (a month by default, the last closed one) for the family or one of its people: where
  * the money came from and where it went as a diagram with the period's figures beside it, the expenses by category (a
  * category opens in place, on a phone on its own screen), income and expenses by month, who saved what, and for the family
- * what changed in net worth and the forecast as closed rows. The finding is in the title row (CashflowTitle.tsx). With
+ * what changed in net worth and the forecast as closed rows. With
  * tracking off the page is one notice.
  */
 export function CashFlow() {
@@ -149,11 +149,11 @@ export function CashFlow() {
         splitTo={splitTo} periodName={name} fmt={fmt} />
 
       <div className="cf-grid">
-        <ExpensesCard expenses={view.expenses} against={against} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
+        <ExpensesCard expenses={view.expenses} against={against} usualMonths={view.usual?.months.length ?? 0} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
           splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id }, compact)} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
           {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
-          {person === null && room && <SpendingRoomCard room={room} fmt={fmt} />}
+          {person === null && room && <SpendingRoomCard room={room} period={view.flows && state.kind !== 'all' ? { months: view.months, flows: view.flows } : null} fmt={fmt} />}
           {/* one month makes no line: the first of the history, or the only one */}
           {view.chart.length > 1 && <MonthLines months={view.chart} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} />}
           {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}

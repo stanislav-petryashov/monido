@@ -51,11 +51,11 @@ describe('expenses by category', () => {
     expect(expenses().getByText('difference from a usual month, per month')).toBeInTheDocument()
   })
 
-  it('a fully split year needs no coverage note; all time says how many months have categories and that there is no comparison', () => {
+  it('a fully split year needs no coverage note; all time says how many months have categories', () => {
     renderPage('?p=year')
     expect(screen.queryByText(/months of the period here/)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'All time' }))
-    expect(screen.getByText(/^Expense categories start in October 2025: 12 of 36 months of the period here, .* No comparison: there are no categories before the period\.$/)).toBeInTheDocument()
+    expect(screen.getByText(/^Expense categories start in October 2025: 12 of 36 months of the period here, /)).toBeInTheDocument()
   })
 
   it('a viewer sees no split links', () => {
@@ -125,10 +125,5 @@ describe('by month and by family member', () => {
     renderPage()
     const rows = [...screen.getByRole('region', { name: 'By family member' }).querySelectorAll('li')].map(r => r.textContent)
     expect(rows).toEqual(['RRyancame in $7,240, went out $6,100$1,140saved, 15.7%', 'AAnnikacame in $6,853, went out $4,409$2,443saved, 35.7%'])
-  })
-
-  it('the one-off line appears for December 2025', () => {
-    renderPage('?m=2025-12')
-    expect(screen.getByText('One-off income $7,000 (Bonus) is not counted in forecasts.')).toBeInTheDocument()
   })
 })

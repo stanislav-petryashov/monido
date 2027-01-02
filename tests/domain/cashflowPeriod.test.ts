@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, compareMonths, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, usualMonth } from '../../src/domain/cashflowPeriod'
+import { cashflowPeriodView, categorySeries, categorySources, categoryUsual, compareMonths, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, usualMonth } from '../../src/domain/cashflowPeriod'
 import { unsplitTotals } from '../../src/domain/unsplitTotals'
 import type { CategorisedMonth } from '../../src/domain/spending'
 import type { CashflowRowBase } from '../../src/domain/types'
@@ -193,36 +193,6 @@ describe('a one-time category is not usual', () => {
   })
 })
 
-describe('cashflowFinding', () => {
-  const sep = periodFlows(rows, SEP)!
-  it('September: expenses 819 below the usual month', () => {
-    const expenses = cashflowFinding(sep, usualMonth(rows, '2026-09'), null)!
-    expect(expenses.key).toBe('cashflowPage.finding.expenseBelow')
-    expect(expenses.params.amount).toBeCloseTo(819, 2)
-  })
-
-  it('the quarter: expenses above the usual month per month, most of all travel +1 103', () => {
-    const q = periodFlows(rows, Q3)!
-    const grew = categoryUsual(snapshot.spending.months, Q3).rows.reduce((a, b) => ((b.delta ?? 0) > (a.delta ?? 0) ? b : a))
-    const expenses = cashflowFinding(q, usualMonth(rows, '2026-07'), grew)!
-    expect(expenses.key).toBe('cashflowPage.finding.expenseAbovePerMonthTop')
-    expect(expenses.params).toMatchObject({ delta: 1103.33 })
-    expect(expenses.category?.name).toBe('Travel')
-  })
-
-  it('a category without a usual month is named when it outweighs the one that grew most', () => {
-    const q = periodFlows(rows, Q3)!, usual = usualMonth(rows, '2026-07')
-    const grew = categoryUsual(snapshot.spending.months, Q3).rows.reduce((a, b) => ((b.delta ?? 0) > (a.delta ?? 0) ? b : a))
-    const rare = { ...grew, name: 'Repair', usual: null, delta: null, perMonth: 5000 }
-    expect(cashflowFinding(q, usual, grew, rare)).toMatchObject({ key: 'cashflowPage.finding.expenseAbovePerMonthRare', params: { spent: 5000 }, category: { name: 'Repair' } })
-    expect(cashflowFinding(q, usual, grew, { ...rare, perMonth: 10 })!.category).toMatchObject({ name: 'Travel' })
-  })
-
-  it('all time has no usual month to compare with', () => {
-    expect(cashflowFinding(periodFlows(rows, months)!, null, null)).toBeNull()
-  })
-})
-
 describe('cashflowPeriodView and unsplitTotals', () => {
   it('defaults to the last closed month; a month without flows falls back to it', () => {
     expect(cashflowPeriodView(snapshot, 'month', null)).toMatchObject({ last: '2026-09', end: '2026-09', months: SEP })
@@ -339,18 +309,11 @@ describe('categoryUsual against a base period', () => {
 })
 
 describe('cashflowPeriodView compared', () => {
-  it('names no category as the reason when none was recorded before the period: there is nothing to tell them apart by', () => {
-    const view = cashflowPeriodView(snapshot, 'year', null)!
-    const only = { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => view.months.includes(m.month)) } }
-    expect(cashflowPeriodView(only, 'year', null)!.finding?.category).toBeUndefined()
-  })
-
-  it('offers the usual and every base there is; the finding stays against the usual', () => {
+  it('offers the usual and every base there is', () => {
     const usual = cashflowPeriodView(snapshot, 'month', null)!, prev = cashflowPeriodView(snapshot, 'month', null, undefined, 'prev')!
     expect(usual.compare).toEqual({ vs: 'usual', options: [{ vs: 'usual', months: usual.usual!.months }, { vs: 'prev', months: ['2026-08'] }, { vs: 'year', months: ['2025-09'] }], base: usual.usual })
     const august = periodFlows(rows, ['2026-08'])!
     expect(prev.compare).toMatchObject({ vs: 'prev', base: { months: ['2026-08'], income: august.income, expense: august.expense, rate: august.rate } })
-    expect(prev.finding).toEqual(usual.finding)
     expect(prev.usual).toEqual(usual.usual)
     expect(prev.expenses.rows.find(r => r.id === TRAVEL)!.usual).not.toBe(usual.expenses.rows.find(r => r.id === TRAVEL)!.usual)
   })

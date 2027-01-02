@@ -52,27 +52,13 @@
       "later": "Month later",
       "notClosed": "{{month}} is not closed yet"
     },
-    "finding": {
-      "expenseUsual": "Expenses are as usual.",
-      "expenseBelow": "Expenses are {{amount}} below the usual.",
-      "expenseBelowPerMonth": "Expenses are {{amount}} a month below the usual.",
-      "expenseAbove": "Expenses are {{amount}} above the usual.",
-      "expenseAboveTop": "Expenses are {{amount}} above the usual, most of all {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Expenses are {{amount}} a month above the usual.",
-      "expenseAbovePerMonthTop": "Expenses are {{amount}} a month above the usual, most of all {{category}} {{delta}}.",
-      "expenseAboveRare": "Expenses are {{amount}} above the usual, most of it {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "Expenses are {{amount}} a month above the usual, most of it {{category}}: {{spent}}."
-    },
     "split": "Split {{amount}} of {{month}}",
     "kpi": {
       "partialMonths": "Income and expenses recorded for {{count}} of {{total}} months",
       "income": "Came in",
       "expense": "Went out",
-      "usual": "usually {{usual}}",
-      "average": "{{avg}} a month on average",
-      "averageUsual": "{{avg}} a month on average, usually {{usual}}",
+      "average": "{{avg}} a month",
       "savedShare": "of income saved",
-      "savedShareUsual": "of income saved, usually {{rate}}",
       "spentMore": "Spent more than came in",
       "fromSavings": "taken from savings",
       "paidDown": "Paid down debt",
@@ -84,12 +70,9 @@
       "fromAccounts": "{{amount}} of it from the accounts",
       "splitExpense": "Split expenses, {{amount}}",
       "splitIncome": "Split income, {{amount}}",
-      "usualNote_one": "Usually: as in {{count}} month before {{month}}.",
-      "usualNote_other": "Usually: as in the {{count}} months before {{month}}.",
       "fromAccountsAll": "from the accounts",
-      "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} a month on average, {{period}}: {{usual}} a month",
-      "savedShareAgainst": "of income saved, {{period}}: {{rate}}"
+      "spokenUsual": "{{value}}, usually {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Income and expenses by month: {{from}} – {{to}}",
@@ -121,7 +104,9 @@
       "comparedPerMonth": "compared with {{period}}, per month",
       "noBase": "nothing to compare",
       "same": "no change",
-      "noCompareBase": "No categories in {{period}} to compare with."
+      "noCompareBase": "No categories in {{period}} to compare with.",
+      "againstUsualShort": "difference from the usual: {{count}} mo before {{month}}",
+      "againstUsualShortPerMonth": "difference from the usual, a month: {{count}} mo before {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} for {{period}}.",
@@ -137,8 +122,7 @@
       "againstPerMonth": "{{period}}: {{usual}} a month."
     },
     "income": {
-      "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period.",
-      "oneOff": "One-off income {{amount}} ({{names}}) is not counted in forecasts."
+      "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period."
     },
     "categories": {
       "lead": "Split your income and expenses by category.",
@@ -157,7 +141,8 @@
       "saved": "Saved",
       "fromSavings": "Taken from savings",
       "incomeNotSplit": "Income without a category",
-      "describe": "Came from: {{sources}}. Went to: {{uses}}."
+      "describe": "Came from: {{sources}}. Went to: {{uses}}.",
+      "oneOff": "one-off"
     },
     "people": {
       "title": "By family member",
@@ -169,18 +154,16 @@
     },
     "room": {
       "title": "How much you can spend a month",
-      "average_one": "average over {{count}} month",
-      "average_other": "average over {{count}} months",
       "week": "about {{amount}} a week",
-      "income": "Average income",
-      "loans": "Loan payments",
-      "goals": "For goals",
-      "goalsNote": "so that every goal is on time",
-      "goalsPlan": "by the goals plan",
-      "within": "You spend {{spent}} on average: within it, {{spare}} to spare",
-      "over": "You spend {{spent}} on average: <over>{{amount}} more</over>",
-      "none": "Loans and goals take the whole income. See <goals>Goals</goals>.",
-      "overdue": "Update the goals' deadlines first: one can no longer be met. See <goals>Goals</goals>."
+      "loans": "loans",
+      "goals": "goals",
+      "usually": "usually",
+      "noIncome": "There was no income.",
+      "describe": "Of the average income of {{income}}, loans take {{loans}} and goals {{goals}}; {{room}} can be spent.",
+      "usuallyOver": "You usually spend {{spent}}, {{amount}} more.",
+      "usuallyWithin": "You usually spend {{spent}}, {{amount}} to spare.",
+      "without_one": "Without the goal whose deadline has come: {{names}}.",
+      "without_other": "Without the goals whose deadlines have come: {{names}}."
     },
     "compare": {
       "label": "Compare",

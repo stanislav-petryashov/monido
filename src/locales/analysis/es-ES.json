@@ -53,27 +53,13 @@
       "later": "Mes siguiente",
       "notClosed": "Aún no se ha cerrado {{month}}"
     },
-    "finding": {
-      "expenseUsual": "Los gastos son los habituales.",
-      "expenseBelow": "Los gastos están {{amount}} por debajo de lo habitual.",
-      "expenseBelowPerMonth": "Los gastos están {{amount}} al mes por debajo de lo habitual.",
-      "expenseAbove": "Los gastos están {{amount}} por encima de lo habitual.",
-      "expenseAboveTop": "Los gastos están {{amount}} por encima de lo habitual, sobre todo {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Los gastos están {{amount}} al mes por encima de lo habitual.",
-      "expenseAbovePerMonthTop": "Los gastos están {{amount}} al mes por encima de lo habitual, sobre todo {{category}} {{delta}}.",
-      "expenseAboveRare": "Los gastos están {{amount}} por encima de lo habitual, la mayor parte en {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "Los gastos están {{amount}} al mes por encima de lo habitual, la mayor parte en {{category}}: {{spent}}."
-    },
     "split": "Repartir {{amount}} de {{month}}",
     "kpi": {
       "partialMonths": "Ingresos y gastos registrados durante {{count}} de {{total}} meses",
       "income": "Entradas",
       "expense": "Salidas",
-      "usual": "normalmente {{usual}}",
       "average": "{{avg}} al mes de media",
-      "averageUsual": "{{avg}} al mes de media, normalmente {{usual}}",
       "savedShare": "de los ingresos ahorrado",
-      "savedShareUsual": "de los ingresos ahorrado, normalmente {{rate}}",
       "spentMore": "Se gastó más de lo que entró",
       "fromSavings": "salió de los ahorros",
       "paidDown": "Deuda amortizada",
@@ -85,13 +71,7 @@
       "fromAccounts": "de ello, {{amount}} de las cuentas",
       "splitExpense": "Repartir gastos, {{amount}}",
       "splitIncome": "Repartir ingresos, {{amount}}",
-      "usualNote_one": "Normalmente: como en {{count}} mes antes de {{month}}.",
-      "usualNote_many": "Normalmente: como en los {{count}} meses antes de {{month}}.",
-      "usualNote_other": "Normalmente: como en los {{count}} meses antes de {{month}}.",
-      "fromAccountsAll": "de las cuentas",
-      "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} al mes de media, {{period}}: {{usual}} al mes",
-      "savedShareAgainst": "de los ingresos ahorrado, {{period}}: {{rate}}"
+      "fromAccountsAll": "de las cuentas"
     },
     "chart": {
       "label": "Ingresos y gastos por mes: {{from}} – {{to}}",
@@ -140,8 +120,7 @@
       "againstPerMonth": "{{period}}: {{usual}} al mes."
     },
     "income": {
-      "coverage": "Las categorías de ingresos empiezan en {{start}}: {{count}} de {{of}} meses del periodo.",
-      "oneOff": "Los ingresos puntuales de {{amount}} ({{names}}) no se cuentan en las previsiones."
+      "coverage": "Las categorías de ingresos empiezan en {{start}}: {{count}} de {{of}} meses del periodo."
     },
     "categories": {
       "lead": "Reparte tus ingresos y gastos por categorías.",
@@ -172,19 +151,9 @@
     },
     "room": {
       "title": "Cuánto puedes gastar al mes",
-      "average_one": "de media en {{count}} mes",
-      "average_many": "de media en {{count}} meses",
-      "average_other": "de media en {{count}} meses",
       "week": "unos {{amount}} a la semana",
-      "income": "Ingresos medios",
       "loans": "Cuotas de préstamos",
-      "goals": "Para objetivos",
-      "goalsNote": "para que cada objetivo llegue a tiempo",
-      "goalsPlan": "según el plan de objetivos",
-      "within": "Gastas {{spent}} de media: te alcanza y sobran {{spare}}",
-      "over": "Gastas {{spent}} de media: <over>{{amount}} más</over>",
-      "none": "Los préstamos y los objetivos se llevan todos los ingresos. Consulta <goals>Objetivos</goals>.",
-      "overdue": "Actualiza primero los plazos de los objetivos: uno ya no se puede cumplir. Consulta <goals>Objetivos</goals>."
+      "goals": "Para objetivos"
     },
     "compare": {
       "label": "Comparar",

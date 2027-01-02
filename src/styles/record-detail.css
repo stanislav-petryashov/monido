@@ -16,6 +16,10 @@
 .fact-list dt { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
 .fact-list dt > .note { display: block; margin: 0; }
 .fact-list dd { margin: 0; color: var(--text-1); text-align: end; white-space: nowrap; }
+.fact-list__row:has(> .fact-list__bar) { flex-wrap: wrap; }
+.fact-list .fact-list__bar { flex: 0 0 100%; padding-block: var(--sp-05); }
+.fact-list__delta { margin: 0 var(--sp-15) 0 0; }
+.fact-list__delta--under { display: block; margin: 0; }
 .fact-list__row--total { font-size: var(--fs-lg); }
 .fact-list__row--total dt { color: var(--text-1); }
 

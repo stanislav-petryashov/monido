@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import { spendingRoom } from '../../../src/domain/spendingRoom'
 import type { FinanceSnapshot, GoalRow } from '../../../src/domain/types'
 import { CashFlow } from '../../../src/pages/CashFlow'
 import { demoFamilyData } from '../../helpers/demoFamily'
@@ -9,6 +10,7 @@ const NAME = 'How much you can spend a month'
 const withGoal = (target: number, current: number, target_date: string): FinanceSnapshot =>
   build({ ...rows, goals: [{ id: 'g', name: 'Goal', target, current, target_date, emoji: null, currency: 'USD' } satisfies GoalRow] })
 const noGoals = build({ ...rows, goals: [] })
+const usd = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`
 
 beforeEach(() => { stubSnapshotFetch(); window.history.replaceState({}, '', '/cashflow') })
 afterEach(() => window.history.replaceState({}, '', '/'))
@@ -16,53 +18,84 @@ afterEach(() => window.history.replaceState({}, '', '/'))
 const show = (s: FinanceSnapshot, search = '') => {
   window.history.replaceState({}, '', `/cashflow${search}`)
   renderWithSnapshot(<CashFlow />, s)
+  return spendingRoom(s)!
 }
 const card = () => within(screen.getByRole('region', { name: NAME }))
+const spoken = () => card().getByRole('img').getAttribute('aria-label')
+const width = (part: string) => parseFloat(document.querySelector<HTMLElement>(`.room-bar__${part}`)!.style.width)
+const ticks = () => [...document.querySelectorAll<HTMLElement>('.room-bar .bar-tick')].map(x => parseFloat(x.style.left))
 
-it('shows the amount, a week of it, what it is made of and how the spending compares', () => {
-  show(withGoal(200_000, 0, '2030-12-31'))
-  expect(card().getByText('average over 12 months')).toBeInTheDocument()
+it('is one bar: the loans, the goals and what is left of the income, with the month and the usual marked on it', () => {
+  const r = show(withGoal(160_000, 0, '2030-12-31'))
+  expect(r.spare).toBeLessThan(0)
+  expect(card().getByText(usd(r.room))).toBeInTheDocument()
   expect(card().getByText(/^about \$[\d,]+ a week$/)).toBeInTheDocument()
-  expect(card().getAllByRole('term').map(x => x.firstChild!.textContent)).toEqual(['Average income', 'Loan payments', 'For goals'])
-  expect(card().getByText('so that every goal is on time')).toBeInTheDocument()
-  expect(card().getByText(/^\$[\d,]+ more$/)).toHaveClass('cf-room__over')
+  // the bar is as long as what is usually spent: the income ends before it, the rest is the tail
+  const whole = r.loans + r.goals + r.living
+  expect(width('loans')).toBeCloseTo(r.loans / whole * 100, 1)
+  expect(width('goals')).toBeCloseTo(r.goals / whole * 100, 1)
+  expect(width('room')).toBeCloseTo(r.room / whole * 100, 1)
+  expect(width('over')).toBeCloseTo(-r.spare / whole * 100, 1)
+  expect(ticks()).toHaveLength(2)
+  expect(ticks()[1]).toBeCloseTo(100, 1)
+  expect(card().getByText('November')).toBeInTheDocument()
+  expect(card().getByText('usually')).toBeInTheDocument()
+  expect(spoken()).toBe(`Of the average income of ${usd(r.income)}, loans take ${usd(r.loans)} and goals ${usd(r.goals)}; ${usd(r.room)} can be spent. You usually spend ${usd(r.living)}, ${usd(-r.spare)} more. November: ${card().getByText('November').querySelector('strong')!.textContent}.`)
 })
 
-it('a family within the amount reads what it has to spare, in no colour', () => {
-  show(withGoal(1000, 0, '2027-12-31'))
-  expect(card().getByText(/^You spend \$[\d,]+ on average: within it, \$[\d,]+ to spare$/)).toBeInTheDocument()
-  // the plan may put aside more than the deadlines need, so the line does not claim they need it
-  expect(card().getByText('by the goals plan')).toBeInTheDocument()
-  expect(document.querySelector('.cf-room__over')).toBeNull()
+it('a family within the amount has no tail', () => {
+  const r = show(withGoal(1000, 0, '2027-12-31'))
+  expect(document.querySelector('.room-bar__over')).toBeNull()
+  expect(width('room') + width('goals') + width('loans')).toBeCloseTo(100, 1)
+  expect(spoken()).toContain(`You usually spend ${usd(r.living)}, ${usd(r.spare)} to spare.`)
 })
 
-it('has no row for goals or loans there are none of', () => {
+it('has no part for goals or loans there are none of', () => {
   show({ ...noGoals, cashflow: { ...noGoals.cashflow, rows: noGoals.cashflow.rows.filter(r => !r.loan) } })
-  expect(card().getAllByRole('term').map(x => x.textContent)).toEqual(['Average income'])
+  expect(document.querySelector('.room-bar__loans, .room-bar__goals')).toBeNull()
+  expect(card().queryByText(/^(loans|goals)$/)).toBeNull()
 })
 
-it('says so when the loans and goals take the whole income, with the way to the goals', () => {
+it('loans and goals over the whole income: nothing to spend, the goals end at the income', () => {
   show(withGoal(90_000_000, 0, '2027-12-31'))
-  expect(card().getByText(/Loans and goals take the whole income/)).toBeInTheDocument()
+  expect(card().getByText('$0')).toBeInTheDocument()
   expect(card().queryByText(/a week/)).toBeNull()
-  expect(card().getByRole('link', { name: 'Goals' })).toHaveAttribute('href', '/goals')
+  expect(document.querySelector('.room-bar__room')).toBeNull()
+  expect(width('over')).toBeGreaterThan(50)
+  expect(card().queryByRole('link')).toBeNull()
 })
 
-it('asks to update the deadlines first when a goal has missed its own', () => {
+it('months without income say so instead of a bar', () => {
+  const none = { ...noGoals, income: { months: [] }, cashflow: { ...noGoals.cashflow, avg12m: { ...noGoals.cashflow.avg12m, incomePerMonth: 0, netPerMonth: -noGoals.cashflow.avg12m.expensePerMonth } } }
+  show(none)
+  expect(card().getByText('There was no income.')).toBeInTheDocument()
+  expect(card().queryByRole('img')).toBeNull()
+})
+
+it('a goal past its deadline is left out, in words for a screen reader only', () => {
   show(withGoal(900_000, 0, '2026-06-30'))
-  expect(card().getByText(/Update the goals' deadlines first/)).toBeInTheDocument()
-  expect(card().getByRole('link', { name: 'Goals' })).toHaveAttribute('href', '/goals')
-  expect(card().queryByRole('term')).toBeNull()
+  expect(document.querySelector('.room-bar__goals')).toBeNull()
+  expect(spoken()).toMatch(/ Without the goal whose deadline has come: Goal\.$/)
+  expect(card().queryByText(/deadline/)).toBeNull()
 })
 
-it('is the family\'s: one person\'s page has none, and the period does not change it', () => {
-  const person = snapshot.members[0]!
-  show(snapshot, `?who=${encodeURIComponent(person)}`)
+it('a longer period marks its average month by its ends; all time marks the usual alone', () => {
+  show(snapshot, '?p=quarter')
+  expect(card().getByText('Sep–Nov')).toBeInTheDocument()
+  document.body.innerHTML = ''
+  show(snapshot, '?p=all')
+  expect(ticks()).toHaveLength(1)
+})
+
+it('is the family\'s: one person\'s page has none', () => {
+  show(snapshot, `?who=${encodeURIComponent(snapshot.members[0]!)}`)
   expect(screen.queryByRole('region', { name: NAME })).toBeNull()
 })
 
-it('hides the amounts in privacy mode', () => {
+it('hides the amounts in privacy mode, and the shares with them', () => {
   stubPrivacyOn()
   show(withGoal(1000, 0, '2027-12-31'))
-  expect(screen.getByRole('region', { name: NAME }).textContent).not.toMatch(/\$\d/)
+  expect(screen.getByRole('region', { name: NAME }).innerHTML).not.toMatch(/\$\d/)
+  expect(document.querySelectorAll('.room-bar i')).toHaveLength(0)
+  expect(ticks()).toHaveLength(0)
 })

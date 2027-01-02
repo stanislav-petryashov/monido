@@ -11,6 +11,8 @@ export interface FlowSource {
   key: 'savings' | 'category' | 'notSplit'
   /** The category's; empty for the other two */
   name: string
+  /** A one-off category's: not expected to repeat, so no plan counts on it */
+  oneOff?: boolean
   amount: number
 }
 
@@ -62,12 +64,12 @@ export function incomeFlow(flows: PeriodFlows | null, income: CategorisedMonth[]
   if (over) return { problem: 'linesExceed', month: over.month }
   if (flows.income < 0) return { problem: 'negativeIncome' }
 
-  const byCategory = new Map<number, { name: string; amount: number }>()
+  const byCategory = new Map<number, { name: string; oneOff: boolean; amount: number }>()
   for (const c of earned.flatMap(m => m.categories)) {
     if (c.amountBase === null) return { problem: 'noRate' }
-    byCategory.set(c.categoryId, { name: c.name, amount: (byCategory.get(c.categoryId)?.amount ?? 0) + c.amountBase })
+    byCategory.set(c.categoryId, { name: c.name, oneOff: c.oneOff, amount: (byCategory.get(c.categoryId)?.amount ?? 0) + c.amountBase })
   }
-  const categories = [...byCategory.values()].map(c => ({ key: 'category' as const, name: c.name, amount: round2(c.amount) })).sort((a, b) => b.amount - a.amount)
+  const categories = [...byCategory.values()].map(c => ({ key: 'category' as const, name: c.name, ...(c.oneOff && { oneOff: true }), amount: round2(c.amount) })).sort((a, b) => b.amount - a.amount)
 
   const of = (k: 'payments' | 'principal' | 'invested' | 'mandatory' | 'optional') => sum(known.map(e => e[k]))
   const mandatory = of('mandatory'), optional = of('optional'), principal = of('principal')

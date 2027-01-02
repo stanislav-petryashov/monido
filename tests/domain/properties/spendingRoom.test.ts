@@ -28,7 +28,6 @@ it('income less the loans and the goals is the amount; the average spending and 
       goals: { items: gs.map(g => ({ ...g, targetBase: g.target, currentBase: g.current })), plan: allocateGoals(gs, saving, new Date(`${base.asOf.today}T12:00:00Z`), {}, 'USD', undefined, base.expectedReturn), fire: null },
     })
     const r = spendingRoom(s)!
-    if (r.state === 'overdue') throw new Error('every deadline is ahead')
     expect(r.income - r.loans - r.goals).toBeCloseTo(r.room, 1)
     expect(r.living + r.spare).toBeCloseTo(r.room, 1)
     expect(r.goals).toBeGreaterThanOrEqual(0)

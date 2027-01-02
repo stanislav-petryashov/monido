@@ -3,11 +3,12 @@ import type { IncomeFlow } from '../../domain/incomeFlow'
 import { wrapChartText } from '../../components/charts/chartText'
 import { useChartFrame } from '../../components/charts/useChartFrame'
 import { FactList } from '../../components/cards/FactList'
+import { Chip } from '../../components/ui/Chip'
 import { round1 } from '../../components/charts/chartFrame'
 import { fmtPct } from '../../lib/formatters'
 
 type Flow = Exclude<IncomeFlow, { problem: string }>
-interface Side { name: string; lines: string[]; note: string; amount: number; tone: string; share: number | null }
+interface Side { name: string; lines: string[]; note: string; amount: number; tone: string; share: number | null; oneOff?: boolean }
 
 /** The least height of the picture and the part of it that stands for the whole amount */
 const MIN_HEIGHT = 340, BODY = 270
@@ -47,7 +48,7 @@ export function MoneyFlow({ flow, fmt }: { flow: Flow; fmt: (v: number) => strin
   const wrap = (name: string, room: number) => wrapChartText(name, (room - GAP) * 12 / 7.6)
   const sources = flow.sources.map((s): Side => {
     const name = s.key === 'category' ? s.name : t(s.key === 'savings' ? 'cashflowPage.flow.fromSavings' : 'cashflowPage.flow.incomeNotSplit')
-    return { name, lines: wrap(name, LEFT), note: fmt(s.amount), amount: s.amount, tone: s.key === 'savings' ? 'savings' : 'income', share: null }
+    return { name, lines: wrap(name, LEFT), note: s.oneOff ? `${fmt(s.amount)}, ${t('cashflowPage.flow.oneOff')}` : fmt(s.amount), amount: s.amount, tone: s.key === 'savings' ? 'savings' : 'income', share: null, oneOff: s.oneOff }
   })
   const uses = flow.uses.map((u): Side => {
     const name = t({ saved: 'cashflowPage.flow.saved', loans: 'cashflowPage.expenses.loan', mandatory: 'cashflowPage.expenses.mandatory', optional: 'cashflowPage.expenses.optional', notSplit: 'cashflowPage.expenses.unallocated' }[u.key])
@@ -75,7 +76,7 @@ export function MoneyFlow({ flow, fmt }: { flow: Flow; fmt: (v: number) => strin
   }
   return (
     <div ref={ref} className="cf-flow">
-      {half && <FactList rows={sources.map(s => ({ key: s.name, label: s.name, value: s.note }))} />}
+      {half && <FactList rows={sources.map(s => ({ key: s.name, label: s.oneOff ? <>{s.name} <Chip>{t('cashflowPage.flow.oneOff')}</Chip></> : s.name, value: fmt(s.amount) }))} />}
       <svg viewBox={half ? `0 0 ${round1(W)} ${H}` : `0 -${CAPTION} ${round1(W)} ${H + CAPTION}`} role="img" aria-label={t('cashflowPage.flow.describe', { sources: list(sources), uses: list(uses) })}>
         {left.map(s => (
           <g key={s.name}>

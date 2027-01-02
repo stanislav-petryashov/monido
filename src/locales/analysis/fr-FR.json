@@ -53,27 +53,13 @@
       "later": "Mois suivant",
       "notClosed": "{{month}} n’est pas encore clôturé"
     },
-    "finding": {
-      "expenseUsual": "Les dépenses sont comme d’habitude.",
-      "expenseBelow": "Les dépenses sont inférieures de {{amount}} à l’habitude.",
-      "expenseBelowPerMonth": "Les dépenses sont inférieures de {{amount}} par mois à l’habitude.",
-      "expenseAbove": "Les dépenses sont supérieures de {{amount}} à l’habitude.",
-      "expenseAboveTop": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude.",
-      "expenseAbovePerMonthTop": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout {{category}} {{delta}}.",
-      "expenseAboveRare": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout pour {{category}} : {{spent}}.",
-      "expenseAbovePerMonthRare": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout pour {{category}} : {{spent}}."
-    },
     "split": "Répartir {{amount}} ({{month}})",
     "kpi": {
       "partialMonths": "Revenus et dépenses enregistrés pour {{count}} sur {{total}} mois",
       "income": "Entrées",
       "expense": "Sorties",
-      "usual": "d’habitude {{usual}}",
       "average": "{{avg}} par mois en moyenne",
-      "averageUsual": "{{avg}} par mois en moyenne, d’habitude {{usual}}",
       "savedShare": "des revenus épargnés",
-      "savedShareUsual": "des revenus épargnés, d’habitude {{rate}}",
       "spentMore": "Dépensé plus que ce qui est entré",
       "fromSavings": "pris sur l’épargne",
       "paidDown": "Dette remboursée",
@@ -85,13 +71,7 @@
       "fromAccounts": "dont {{amount}} pris sur les comptes",
       "splitExpense": "Répartir les dépenses, {{amount}}",
       "splitIncome": "Répartir les revenus, {{amount}}",
-      "usualNote_one": "D’habitude : comme sur {{count}} mois avant {{month}}.",
-      "usualNote_many": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "fromAccountsAll": "pris sur les comptes",
-      "against": "{{period}} : {{usual}}",
-      "averageAgainst": "{{avg}} par mois en moyenne, {{period}} : {{usual}} par mois",
-      "savedShareAgainst": "des revenus épargnés, {{period}} : {{rate}}"
+      "fromAccountsAll": "pris sur les comptes"
     },
     "chart": {
       "label": "Revenus et dépenses par mois : {{from}} – {{to}}",
@@ -140,8 +120,7 @@
       "againstPerMonth": "{{period}} : {{usual}} par mois."
     },
     "income": {
-      "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période.",
-      "oneOff": "Les revenus exceptionnels de {{amount}} ({{names}}) ne sont pas comptés dans les prévisions."
+      "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période."
     },
     "categories": {
       "lead": "Répartissez vos revenus et vos dépenses par catégorie.",
@@ -172,19 +151,9 @@
     },
     "room": {
       "title": "Combien vous pouvez dépenser par mois",
-      "average_one": "en moyenne sur {{count}} mois",
-      "average_many": "en moyenne sur {{count}} mois",
-      "average_other": "en moyenne sur {{count}} mois",
       "week": "environ {{amount}} par semaine",
-      "income": "Revenus moyens",
       "loans": "Mensualités de crédit",
-      "goals": "Pour les objectifs",
-      "goalsNote": "pour tenir toutes les échéances",
-      "goalsPlan": "selon le plan des objectifs",
-      "within": "Vous dépensez {{spent}} en moyenne : c’est dans la limite, il reste {{spare}}",
-      "over": "Vous dépensez {{spent}} en moyenne : <over>{{amount}} de plus</over>",
-      "none": "Les crédits et les objectifs absorbent tous les revenus. Voir <goals>Objectifs</goals>.",
-      "overdue": "Mettez d’abord à jour les échéances des objectifs : l’une ne peut plus être tenue. Voir <goals>Objectifs</goals>."
+      "goals": "Pour les objectifs"
     },
     "compare": {
       "label": "Comparer",

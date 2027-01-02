@@ -12,5 +12,5 @@ export function CompareMenu({ compare: { vs, options }, onChange }: { compare: C
   const phone = useMedia(PHONE)
   if (options.length < 2) return null
   return <RadioMenu value={vs} onChange={onChange} label={t(`${C}.label`)} triggerText={t(phone ? `${C}.short.${vs}` : `${C}.full.${vs}`)}
-    options={options.map(o => ({ value: o.vs, label: o.vs === 'usual' ? t(`${C}.short.usual`) : t('common.labelValue', { label: t(`${C}.short.${o.vs}`), value: periodLabel(o.months) }) }))} />
+    options={options.map(o => ({ value: o.vs, label: t('common.labelValue', { label: t(`${C}.short.${o.vs}`), value: periodLabel(o.months) }) }))} />
 }

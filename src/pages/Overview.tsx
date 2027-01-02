@@ -48,7 +48,8 @@ export function Overview() {
   if (snapshotQuery.isLoading) return <PageSkeleton />
   if (snapshotQuery.error || !snapshot) return <PageError onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
 
-  const cardsAt = (placement: 'family' | 'beside') => parts.flatMap(p => p.overview?.cards ?? [])
+  // the cards are the family's: one person's Overview has none of them
+  const cardsAt = (placement: 'family' | 'beside') => (owner === null ? parts : []).flatMap(p => p.overview?.cards ?? [])
     .filter(c => c.placement === placement && (!c.visible || c.visible(snapshot)))
     .sort((a, b) => a.order - b.order)
     .map(c => createElement(c.Card, { key: c.order }))

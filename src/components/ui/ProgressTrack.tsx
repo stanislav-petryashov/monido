@@ -6,16 +6,24 @@ interface ProgressTrackProps {
   label: string
   valueText?: string
   size?: 'compact' | 'tall'
+  /** `past`: a grey fill, an amount to compare and not progress */
+  tone?: 'primary' | 'past'
+  /** A mark across the track, % of it: what the value is compared with; `valueText` says it, also as the tooltip */
+  tick?: number | null
   className?: string
 }
 
 /** A continuous progress bar; non-finite values render an empty, unknown track. */
-export function ProgressTrack({ pct, label, valueText, size = 'compact', className = '' }: ProgressTrackProps) {
-  const value = Number.isFinite(pct) ? Math.min(100, Math.max(0, pct)) : undefined
+export function ProgressTrack({ pct, label, valueText, size = 'compact', tone = 'primary', tick = null, className = '' }: ProgressTrackProps) {
+  const clamp = (v: number) => Math.min(100, Math.max(0, v))
+  const value = Number.isFinite(pct) ? clamp(pct) : undefined
   return (
-    <span className={`progress-track progress-track--${size} ${className}`} role="progressbar" aria-label={label}
-      aria-valuetext={valueText} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value === undefined ? undefined : roundTo(value, 1)}>
-      <i style={{ width: `${value ?? 0}%` }} />
+    <span className={`progress-scale ${className}`} title={tick === null ? undefined : valueText}>
+      <span className={`progress-track progress-track--${size} progress-track--${tone}`} role="progressbar" aria-label={label}
+        aria-valuetext={valueText} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value === undefined ? undefined : roundTo(value, 1)}>
+        <i style={{ width: `${value ?? 0}%` }} />
+      </span>
+      {tick !== null && Number.isFinite(tick) && <b className="bar-tick" style={{ left: `${clamp(tick)}%` }} />}
     </span>
   )
 }

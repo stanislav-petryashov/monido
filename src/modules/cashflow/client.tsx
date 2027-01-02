@@ -2,7 +2,7 @@ import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import { lazy } from 'react'
 import { IconArrowsExchange, IconReceipt } from '@tabler/icons-react'
 import type { ClientModule } from '../client'
-import { CashflowPrimary, CashflowSubtitle, CategoriesSubtitle } from './CashflowTitle'
+import { CashflowPrimary, CategoriesSubtitle } from './CashflowTitle'
 import { CushionCell, ExpensesCell, IncomeCell, LeftCell } from './OverviewKpis'
 import { OverviewNetCard } from './OverviewNetCard'
 
@@ -22,7 +22,7 @@ export const cashflowClient: ClientModule = {
   routes: [
     {
       section: 'dashboard', path: '/cashflow', group: 'money', bottomBar: 40, bottomBarTitle: 'modules.cashflow.short', title: 'modules.cashflow.route', icon: IconArrowsExchange, order: 30,
-      subtitle: CashflowSubtitle,
+      subtitle: null,
       page: lazyWithChunks(() => import('../../pages/CashFlow').then(m => ({ default: m.CashFlow })), 'analysis', 'planning', 'records'),
     },
     {

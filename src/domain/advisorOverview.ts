@@ -22,7 +22,7 @@ export interface FamilyOverview {
   goals: { id: string; name: string; targetBase: number | null; currentBase: number | null; targetDate: string; status: GoalStatus | null; projectedDate: string | null }[]
   incomeShares: Impact['incomeShares']
   /**
-   * Income by category over the 12-month window (the income a month's), as an average a month (Σ ÷ monthsOfData, at least 1), largest first;
+   * Income by category over the 12-month window (the income a month's, and the one-off income it leaves out), as an average a month (Σ ÷ monthsOfData, at least 1), largest first;
    * `perMonthBase` null — a line has no rate. Empty without income lines in the window
    */
   incomeSources: { name: string; flow: Exclude<CategoryFlow, 'expense'>; oneOff: boolean; perMonthBase: number | null }[]
@@ -36,7 +36,7 @@ export interface FamilyOverview {
   gaps: Gap[]
 }
 
-/** The window's income sources and unallocated income, each an average a month over `divisor` months: the months avg12m reads, a month with a rateless row left out, so they add up to the income a month. */
+/** The window's income sources and unallocated income, each an average a month over `divisor` months: the months avg12m reads, a month with a rateless row left out, so they add up to the income a month plus the one-off ones, which the plan leaves out. */
 function incomeSourcesOf(s: FinanceSnapshot, month: string | null, divisor: number): Pick<FamilyOverview, 'incomeSources' | 'unallocatedIncomeBase'> {
   if (month === null) return { incomeSources: [], unallocatedIncomeBase: null }
   const averaged = new Set(averagedRows(s.cashflow.rows, month, PLAN_MONTHS).map(r => r.month))

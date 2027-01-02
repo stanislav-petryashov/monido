@@ -84,7 +84,9 @@ describe('the advisor divides only the months it summed (#9)', () => {
     const passive = s.cashflow.avg3m.passivePerMonth
     expect(earned + passive).toBeCloseTo(ctx.recent.incomePerMonth, 0)
     const o = familyOverview(s, DEMO_TODAY)
-    const sources = o.incomeSources.reduce((n, x) => n + (x.perMonthBase ?? 0), 0) + (o.unallocatedIncomeBase ?? 0)
+    // the one-off sources are named, and left out of the income a month
+    expect(o.incomeSources.some(x => x.oneOff)).toBe(true)
+    const sources = o.incomeSources.reduce((n, x) => n + (x.oneOff ? 0 : x.perMonthBase ?? 0), 0) + (o.unallocatedIncomeBase ?? 0)
     expect(sources).toBeCloseTo(ctx.incomePerMonth, 0)
   })
 })

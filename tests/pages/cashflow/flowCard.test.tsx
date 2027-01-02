@@ -70,16 +70,24 @@ describe('the picture of the period', () => {
 describe('the summary', () => {
   it('the savings rate against the usual, the totals, the loan payment in two, the way to split the rest', () => {
     const card = page()
-    expect(document.querySelector('.figure-meter')).toHaveTextContent('25.4%of income saved, usually 19.3%')
-    expect(facts()).toMatchObject({ 'Came inusually $13,966': '$14,093', 'Went outusually $11,328': '$10,509' })
+    expect(document.querySelector('.figure-meter')).toHaveTextContent(/^25\.4%of income saved$/)
+    expect(card.getByRole('progressbar', { name: 'of income saved' })).toHaveAttribute('aria-valuetext', '25.4%, usually 19.3%')
+    expect(facts()).toMatchObject({ 'Came in': '+$127$14,093', 'Went out': '−$819$10,509' })
     expect(Object.keys(facts())).toEqual(expect.arrayContaining(['Paid down debtpart of the loan payments', 'Interest to the bank']))
-    expect(card.getByText('Usually: as in the 6 months before September.')).toBeInTheDocument()
+    // what they are compared with: a tick on the bar, in words for a screen reader and a pointer
+    const wentOut = card.getByRole('progressbar', { name: 'Went out' })
+    expect(wentOut).toHaveAttribute('aria-valuetext', '$10,509, usually $11,328')
+    expect(wentOut.parentElement).toHaveAttribute('title', '$10,509, usually $11,328')
+    // both bars on one scale, the larger of the four amounts its end
+    expect(parseFloat(wentOut.querySelector('i')!.style.width)).toBeCloseTo(10509 / 14093 * 100, 1)
+    expect(parseFloat(wentOut.parentElement!.querySelector<HTMLElement>('.bar-tick')!.style.left)).toBeCloseTo(11328 / 14093 * 100, 1)
+    expect(screen.queryByText(/usual/i)).toBeNull()
     expect(card.getByRole('link', { name: 'Split expenses, $1,144' })).toHaveAttribute('href', '/cashflow/categories?month=2026-09')
   })
 
   it('a longer period speaks of its average month, and names the month its button splits', () => {
     const card = page('?p=quarter')
-    expect(facts()).toMatchObject({ 'Came in$13,997 a month on average, usually $13,974': '$41,991' })
+    expect(facts()).toMatchObject({ 'Came in$13,997 a month': '$41,991+$23' })
     expect(card.getByRole('link', { name: 'Split $1,144 of September' })).toBeInTheDocument()
   })
 
@@ -104,6 +112,13 @@ describe('the summary', () => {
     month(5000, 10000, { payments: 1000, principal: 300, newLoans: ['Car loan'] })
     expect(screen.getByText('Loans opened in this period: Car loan.')).toBeInTheDocument()
   })
+})
+
+it('income of a one-off category says so at its name', () => {
+  const s = snapshot.income.months.findLast(m => m.categories.some(c => c.oneOff && c.amountBase! > 0))!
+  const card = page(`?m=${s.month}`)
+  expect(card.getByRole('img')).toHaveAccessibleName(expect.stringMatching(/Bonus \$[\d,]+, one-off/))
+  expect(card.queryByText(/forecasts/)).toBeNull()
 })
 
 describe('instead of a picture', () => {

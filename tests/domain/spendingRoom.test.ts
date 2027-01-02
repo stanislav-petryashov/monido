@@ -11,15 +11,15 @@ const withGoals = (...goals: [number, number, string, string?][]) => build({
 })
 const figures = (s: Parameters<typeof spendingRoom>[0]) => {
   const r = spendingRoom(s)
-  if (!r || r.state === 'overdue') throw new Error(`no figures: ${r?.state}`)
+  if (!r) throw new Error('no figures')
   return r
 }
 
 describe('spendingRoom', () => {
-  it('leaves the average income less the loans and what the goals need; the rest is what the family lacks', () => {
+  it('leaves the average income without the bonus less the loans and what the goals need; the rest is what the family lacks', () => {
     const r = figures(snapshot)
-    expect(r).toMatchObject({ state: 'ok', months: 12, perWeek: 49000 })
-    expect([r.income, r.loans, r.goals, r.room, r.living, r.spare].map(Math.round)).toEqual([492189, 125553, 155963, 210673, 244673, -34000])
+    expect(r).toMatchObject({ months: 12, perWeek: 44000, overdue: [] })
+    expect([r.income, r.loans, r.goals, r.room, r.living, r.spare].map(Math.round)).toEqual([473023, 125553, 155796, 191673, 244673, -53000])
     expect(r.spare).toBeCloseTo(-extraForAll(snapshot, snapshot.goals.plan.monthlySavingsBase)!, 2)
   })
 
@@ -35,8 +35,14 @@ describe('spendingRoom', () => {
     expect(r.room).toBeCloseTo(r.income - r.loans, 2)
   })
 
-  it('a goal past its deadline gives no figure: no saving makes it', () => {
-    expect(spendingRoom(withGoals([900_000, 0, '2026-06-30']))).toEqual({ state: 'overdue' })
+  it('a goal past its deadline, or due this month, is named and left out: no saving makes it; the rest still count', () => {
+    const rest = figures(withGoals([1_200_000, 0, '2027-12-31']))
+    for (const day of ['2026-06-30', '2027-01-31']) {
+      const r = figures(withGoals([900_000, 0, day], [1_200_000, 0, '2027-12-31']))
+      expect(r.overdue).toEqual(['Goal 0'])
+      expect(r.goals).toBe(rest.goals)
+      expect(r.room).toBe(rest.room)
+    }
   })
 
   it('a reached goal past its deadline is no obstacle', () => {
@@ -46,14 +52,14 @@ describe('spendingRoom', () => {
   it('a family spending more than it earns is short by that and by all its goals need', () => {
     const s = withGoals([120_000, 0, '2027-12-31'])
     const { avg12m } = s.cashflow
-    const short = { ...s, cashflow: { ...s.cashflow, avg12m: { ...avg12m, expensePerMonth: avg12m.incomePerMonth + 5000, netPerMonth: -5000 } } }
+    const short = { ...s, income: { months: [] }, cashflow: { ...s.cashflow, avg12m: { ...avg12m, expensePerMonth: avg12m.incomePerMonth + 5000, netPerMonth: -5000 } } }
     const r = figures(short)
     expect(r.goals).toBeCloseTo(extraForAll(short, 0)!, 2)
     expect(r.spare).toBeCloseTo(-5000 - r.goals, 2)
   })
 
   it('goals and loans that take the whole income leave nothing', () => {
-    expect(spendingRoom(withGoals([90_000_000, 0, '2027-12-31']))).toMatchObject({ state: 'none' })
+    expect(figures(withGoals([90_000_000, 0, '2027-12-31'])).room).toBeLessThan(0)
   })
 
   it('at the start of history the averages are of the months there are', () => {
