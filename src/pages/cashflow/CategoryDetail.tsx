@@ -10,6 +10,8 @@ import { fmtInMonth, fmtMonth, fmtMonthShort, fmtMonthOf } from '../../lib/forma
 
 interface CategoryDetailProps {
   row: CategoryRow
+  /** The name of the period it is compared with; null — the usual month */
+  against: string | null
   /** The category's name as shown (the loan-payments one has no name of its own) */
   name: string
   series: ReturnType<typeof categorySeries>
@@ -32,10 +34,10 @@ const VALUE_ROOM = 78
 
 /**
  * One category opened: its months since categories began as bars (the period's primary, the values in ink on top where they fit), its
- * usual as a dashed line, one sentence (the period's sum, the usual and the months it reads, the largest month when it
+ * usual (or the average month of the period chosen to compare with) as a dashed line, one sentence (the period's sum, the usual and the months it reads, the largest month when it
  * stands out), the accounts of the period's last month that hold it, and the way to change that month's split.
  */
-export function CategoryDetail({ row, name, series, sources, months, periodName, members, editTo, fmt, moneyIn }: CategoryDetailProps) {
+export function CategoryDetail({ row, against, name, series, sources, months, periodName, members, editTo, fmt, moneyIn }: CategoryDetailProps) {
   const { t } = useTranslation()
   const { ref, width } = useChartFrame(400)
   const end = months[months.length - 1]
@@ -49,7 +51,7 @@ export function CategoryDetail({ row, name, series, sources, months, periodName,
   const top = series.top
   const sentence = [
     t(months.length > 1 ? 'cashflowPage.category.summaryPerMonth' : 'cashflowPage.category.summary', { name, amount: money(row.value), period: periodName, perMonth: money(row.perMonth) }),
-    row.usual !== null ? t('cashflowPage.category.usual', { usual: fmt(row.usual), count: row.usualCount }) : null,
+    row.usual === null ? null : against ? t(months.length > 1 ? 'cashflowPage.category.againstPerMonth' : 'cashflowPage.category.against', { period: against, usual: fmt(row.usual) }) : t('cashflowPage.category.usual', { usual: fmt(row.usual), count: row.usualCount }),
     top && top.value > 2 * (row.usual || top.value) ? t('cashflowPage.category.top', { month: fmtMonth(top.month), amount: fmt(top.value) }) : null,
   ].filter(Boolean).join(' ')
 

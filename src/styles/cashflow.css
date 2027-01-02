@@ -5,6 +5,7 @@
 /* The period and "‹ month ›" */
 .cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); min-width: 0; }
 .cf-page .pills__item { flex: none; }
+.cf-period__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-2); min-width: 0; }
 .cf-period__step { display: flex; align-items: center; gap: var(--sp-05); }
 .cf-period__step .icon-btn:disabled { opacity: .35; cursor: default; }
 .cf-period__step .cf-period__range { min-width: 7rem; text-align: center; }
@@ -89,7 +90,9 @@
 @media (max-width: 640px) {
   /* its menu stands in the filters' row, the step under it */
   .cf-period { display: contents; }
-  .cf-period__step, .cf-period > .cf-period__range { grid-column: 1 / -1; }
+  .cf-period__row { grid-column: 1 / -1; }
+  .cf-period__row .radio-menu { position: relative; margin-left: auto; }
+  .cf-period__row .radio-menu__list { left: auto; right: 0; }
   .cf-row { grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: var(--sp-1); padding-block: var(--sp-1); }
   .cf-list--no-usual .cf-row { grid-template-columns: minmax(0, 1fr) auto; }
   .cf-row__bar { grid-row: 2; grid-column: 1 / -1; }

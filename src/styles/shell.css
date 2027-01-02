@@ -254,16 +254,16 @@ html { scroll-padding-top: var(--sp-2); }
 .radio-menu__item:hover { background: var(--hover); }
 .radio-menu__item[aria-checked="true"] { background: var(--primary-16); color: var(--primary-text); }
 
-/* A page's own switches above its first card: whose figures, which period */
-.filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15) var(--sp-2); min-width: 0; }
+/* A page's own switches above its first card: whose figures, which period. z-index: the row enters with an animation, a layer of its own, and the card after it would cover an open list */
+.filter-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-15) var(--sp-2); min-width: 0; }
 @media (max-width: 640px) {
   .radio-menu__text { min-height: 44px; }
   .radio-menu__text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .radio-menu__text svg { flex: none; }
   .radio-menu__item { min-height: 44px; }
   /* menus side by side, a long name cut short; the lists open under the row's start, inside the screen */
-  /* z-index: the row enters with an animation, a layer of its own, and the card after it would cover the open list */
-  .filter-row { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: var(--sp-1); }
+  /* the third column takes the width of a longer row under the menus, so it does not spread them */
+  .filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)) minmax(0, 1fr); gap: var(--sp-1); }
   .filter-row .radio-menu { position: static; min-width: 0; }
   .filter-row .radio-menu__list { left: 0; right: auto; top: 50px; }
 }

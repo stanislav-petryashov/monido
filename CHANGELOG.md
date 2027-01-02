@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals need to be on time, with a week of it and how the family's average spending compares.
+- "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
+
 ### Changed
 
 - "Close month": the card of the month just closed shows the family's net worth and its change instead of repeating the figures just typed. If the month does not add up, it says by how much, with "Fix" to reopen it.

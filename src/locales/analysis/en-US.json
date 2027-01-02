@@ -86,7 +86,10 @@
       "splitIncome": "Split income, {{amount}}",
       "usualNote_one": "Usually: as in {{count}} month before {{month}}.",
       "usualNote_other": "Usually: as in the {{count}} months before {{month}}.",
-      "fromAccountsAll": "from the accounts"
+      "fromAccountsAll": "from the accounts",
+      "against": "{{period}}: {{usual}}",
+      "averageAgainst": "{{avg}} a month on average, {{period}}: {{usual}}",
+      "savedShareAgainst": "of income saved, {{period}}: {{rate}}"
     },
     "chart": {
       "label": "Income and expenses by month: {{from}} – {{to}}",
@@ -113,7 +116,12 @@
       "usualHint": "The usual is the median: half of those months were higher, half lower.",
       "againstUsual": "difference from a usual month",
       "againstUsualPerMonth": "difference from a usual month, per month",
-      "noUsual": "not usual"
+      "noUsual": "not usual",
+      "compared": "compared with {{period}}",
+      "comparedPerMonth": "compared with {{period}}, per month",
+      "noBase": "nothing to compare",
+      "same": "no change",
+      "noCompareBase": "No categories in {{period}} to compare with."
     },
     "category": {
       "summary": "{{name}}: {{amount}} for {{period}}.",
@@ -124,7 +132,9 @@
       "from": "Where it came from {{month}}",
       "edit": "Change the categories of {{month}}",
       "chart": "{{name}} by month",
-      "otherSource": "other source"
+      "otherSource": "other source",
+      "against": "{{period}}: {{usual}}.",
+      "againstPerMonth": "{{period}}: {{usual}} a month."
     },
     "income": {
       "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period.",
@@ -175,6 +185,19 @@
       "over": "You spend {{spent}} on average: <over>{{amount}} more</over>",
       "none": "Loans and goals take the whole income. See <goals>Goals</goals>.",
       "overdue": "Update the goals' deadlines first: one has already passed. See <goals>Goals</goals>."
+    },
+    "compare": {
+      "label": "Compare",
+      "full": {
+        "usual": "Compare with the usual",
+        "prev": "Compare with the previous",
+        "year": "Compare with a year ago"
+      },
+      "short": {
+        "usual": "vs usual",
+        "prev": "vs previous",
+        "year": "vs year ago"
+      }
     }
   },
   "capitalChange": {

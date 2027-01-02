@@ -21,7 +21,7 @@ for (const language of ['ru-RU', 'de-DE']) {
     await expectPageShown(page)
     await page.locator('select:has(option[value="ru-RU"])').selectOption(language)
     await expect(page.locator('html')).toHaveAttribute('lang', language)
-    for (const [path, limit] of [['/', 240], ['/cashflow', 335]] as const) {
+    for (const [path, limit] of [['/', 240], ['/cashflow', 335], ['/cashflow?vs=prev', 335], ['/cashflow?vs=year', 335]] as const) {
       for (const width of [390, 320]) {
         await page.setViewportSize({ width, height: 844 })
         await page.goto(path)
@@ -40,7 +40,10 @@ for (const language of ['ru-RU', 'de-DE']) {
           await page.getByRole('menuitemradio').last().click({ trial: true })
           await page.keyboard.press('Escape')
         }
-        expect(await page.locator('.radio-menu__text').count(), where).toBe(3)
+        expect(await page.locator('.radio-menu__text').count(), where).toBe(path === '/' ? 3 : 4)
+        // whose figures and the period stand side by side, not spread by the longer row under them
+        const [who, period] = await page.locator('.filter-row > .radio-menu .radio-menu__text, .cf-period > .radio-menu .radio-menu__text').evaluateAll(els => els.map(el => el.getBoundingClientRect()).map(r => ({ left: r.left, right: r.right })))
+        expect(period!.left - who!.right, where).toBeLessThanOrEqual(12)
         expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width)
       }
     }

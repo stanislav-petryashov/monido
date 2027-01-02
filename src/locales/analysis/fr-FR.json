@@ -88,7 +88,10 @@
       "usualNote_one": "D’habitude : comme sur {{count}} mois avant {{month}}.",
       "usualNote_many": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
       "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "fromAccountsAll": "pris sur les comptes"
+      "fromAccountsAll": "pris sur les comptes",
+      "against": "{{period}} : {{usual}}",
+      "averageAgainst": "{{avg}} par mois en moyenne, {{period}} : {{usual}}",
+      "savedShareAgainst": "des revenus épargnés, {{period}} : {{rate}}"
     },
     "chart": {
       "label": "Revenus et dépenses par mois : {{from}} – {{to}}",
@@ -115,7 +118,12 @@
       "usualHint": "L’habituel est la médiane : la moitié de ces mois étaient au-dessus, l’autre moitié en dessous.",
       "againstUsual": "écart avec un mois habituel",
       "againstUsualPerMonth": "écart avec un mois habituel, par mois",
-      "noUsual": "inhabituel"
+      "noUsual": "inhabituel",
+      "compared": "écart avec {{period}}",
+      "comparedPerMonth": "écart avec {{period}}, par mois",
+      "noBase": "sans repère",
+      "same": "identique",
+      "noCompareBase": "{{period}} : aucune catégorie à comparer."
     },
     "category": {
       "summary": "{{name}} : {{amount}} pour {{period}}.",
@@ -127,7 +135,9 @@
       "from": "D’où cela vient {{month}}",
       "edit": "Modifier les catégories pour {{month}}",
       "chart": "{{name}} par mois",
-      "otherSource": "autre source"
+      "otherSource": "autre source",
+      "against": "{{period}} : {{usual}}.",
+      "againstPerMonth": "{{period}} : {{usual}} par mois."
     },
     "income": {
       "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période.",
@@ -164,6 +174,34 @@
       "saved": "épargné",
       "savedRate": "épargné, {{rate}}",
       "overspent": "dépensé en trop"
+    },
+    "room": {
+      "title": "Combien vous pouvez dépenser par mois",
+      "average_one": "en moyenne sur {{count}} mois",
+      "average_many": "en moyenne sur {{count}} mois",
+      "average_other": "en moyenne sur {{count}} mois",
+      "week": "environ {{amount}} par semaine",
+      "income": "Revenus moyens",
+      "loans": "Mensualités de crédit",
+      "goals": "Pour les objectifs",
+      "goalsNote": "pour tenir toutes les échéances",
+      "within": "Vous dépensez {{spent}} en moyenne : c’est dans la limite, il reste {{spare}}",
+      "over": "Vous dépensez {{spent}} en moyenne : <over>{{amount}} de plus</over>",
+      "none": "Les crédits et les objectifs absorbent tous les revenus. Voir <goals>Objectifs</goals>.",
+      "overdue": "Mettez d’abord à jour les échéances des objectifs : l’une est déjà dépassée. Voir <goals>Objectifs</goals>."
+    },
+    "compare": {
+      "label": "Comparer",
+      "full": {
+        "usual": "Comparer avec l’habituel",
+        "prev": "Comparer avec la période précédente",
+        "year": "Comparer avec l’an dernier"
+      },
+      "short": {
+        "usual": "vs habituel",
+        "prev": "vs avant",
+        "year": "il y a un an"
+      }
     }
   },
   "capitalChange": {

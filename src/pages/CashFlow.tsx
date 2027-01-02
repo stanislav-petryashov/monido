@@ -29,6 +29,7 @@ import '../styles/cashflow.css'
 import { CapitalBridge } from './cashflow/CapitalBridge'
 import { CapitalHistory } from './cashflow/CapitalHistory'
 import { CategoryDetail } from './cashflow/CategoryDetail'
+import { CompareMenu } from './cashflow/CompareMenu'
 import { ExpensesCard } from './cashflow/ExpensesCard'
 import { FlowCard } from './cashflow/FlowCard'
 import { MonthLines } from './cashflow/MonthLines'
@@ -109,12 +110,13 @@ export function CashFlow() {
   if (!view) return byBalances(<div className="card card--p"><p className="empty empty--tile">{t('pages.cashflow.empty')}</p></div>)
 
   const name = periodLabel(view.months)
+  const against = view.compare.vs === 'usual' ? null : periodLabel(view.compare.base?.months ?? [])
   const splitTo = canEdit ? (m: string) => `/cashflow/categories?month=${m}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })
   const opened = view.expenses.rows.find(r => r.id === state.category) ?? null
   const titleOf = (r: CategoryRow) => categoryTitle(t, r)
   const detail = (r: CategoryRow) => (
-    <CategoryDetail row={r} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
+    <CategoryDetail row={r} against={against} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
       sources={records ? categorySources(records, r.id, view.end, person) : null} members={snapshot.members} editTo={splitTo?.(view.end) ?? null} fmt={fmt} moneyIn={money} />
   )
 
@@ -137,15 +139,17 @@ export function CashFlow() {
         {people.length > 0 && <PillsOrMenu overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} text={m => (m === null ? t('pages.overview.balances.family') : ownerName(m))} items={[null, ...people]} active={person}
           onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}
-          onKind={kind => setState({ kind, category: null })} onMonth={pick} />
+          onKind={kind => setState({ kind, category: null })} onMonth={pick}>
+          <CompareMenu compare={view.compare} onChange={vs => setState({ vs })} />
+        </PeriodControl>
       </div>
 
-      <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.usual} income={view.income}
+      <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.compare.base} against={against} income={view.income}
         months={view.months} calendarMonths={view.calendarMonths} since={sinceText(t, categoriesSince(own.income.months))} left={unsplitTotals(own, view.end)}
         splitTo={splitTo} periodName={name} fmt={fmt} />
 
       <div className="cf-grid">
-        <ExpensesCard expenses={view.expenses} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
+        <ExpensesCard expenses={view.expenses} against={against} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
           splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
           {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}

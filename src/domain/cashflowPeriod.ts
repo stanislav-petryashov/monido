@@ -1,6 +1,6 @@
 // The Income and expenses page's figures over a period the person picks (a month, a quarter, a year, all time, ending at
 // a closed month) and the one baseline the page compares with: "usual" — the median month of the last six closed months
-// before the period. The averages elsewhere (avg3m, avg12m, the cushion) are not this page's.
+// before the period — or, when the person asks, the period before or the same months a year ago. The averages elsewhere (avg3m, avg12m, the cushion) are not this page's.
 import type { SpendingRecords } from './api'
 import { flowsByMember, monthTotals, ratelessRow, savingsRate, trend } from './cashflow'
 import { monthsBetween, shiftMonth } from './dates'
@@ -70,6 +70,29 @@ export function usualMonth(rows: CashflowRowBase[], first: string): UsualMonth |
   return { months: before.map(m => m.month), income: med(m => m.income), expense: med(m => m.expense), net: med(m => m.net), rate: rate === null ? null : roundTo(rate, 1) }
 }
 
+/** What the page's figures stand beside: the usual month, as many months right before the period, or the same months a year earlier */
+export const COMPARE_WITH = ['usual', 'prev', 'year'] as const
+export type CompareWith = (typeof COMPARE_WITH)[number]
+
+/**
+ * The months of a base period; null — not offered: all time, a year against "a year ago" (the same as the period before),
+ * or a month of it that is not closed with flows or has a rateless row; for one person, also a base with nothing of theirs.
+ */
+export function compareMonths(rows: CashflowRowBase[], all: string[], kind: AssetPeriod, end: string, vs: 'prev' | 'year'): string[] | null {
+  const n = LENGTH[kind]
+  if (kind === 'all' || (kind === 'year' && vs === 'year')) return null
+  const last = shiftMonth(end, vs === 'prev' ? -n : -12)
+  const months = Array.from({ length: n }, (_, i) => shiftMonth(last, i - n + 1))
+  const own = rows.filter(r => months.includes(r.month))
+  return own.length > 0 && !own.some(ratelessRow) && months.every(m => all.includes(m)) ? months : null
+}
+
+/** The average month of a base period, in the shape of the usual one */
+function baseMonth(rows: CashflowRowBase[], months: string[]): UsualMonth | null {
+  const f = periodFlows(rows, months)
+  return f && { months, ...f.perMonth, rate: f.rate }
+}
+
 export interface CategoryRow {
   id: number; name: string; kind: CategoryKind; flow: CategoryFlow; oneOff: boolean
   /**
@@ -80,7 +103,9 @@ export interface CategoryRow {
   /**
    * The median of the up-to-six months with category data before the period (a month split in full without the
    * category is 0); null — none,
-   * or the category has a line in fewer than half of those months (a one-time repair is not usual)
+   * or the category has a line in fewer than half of those months (a one-time repair is not usual).
+   * Against a base period: its average month over the base's months with category data, as `perMonth` is the period's;
+   * null — a line of it has no rate, or the base has none of it and is not split in full
    */
   usual: number | null
   /** How many months `usual` read */
@@ -106,14 +131,15 @@ export interface CategoryPeriod {
  * One direction's categories over the period against usual (`data`: categorisedMonths, so only months with a category
  * line; a month the screen never split is not a month of zeros). A month need not be fully split: a category's usual
  * reads the months where it has a line and, as 0, the fully split months without one; a month with an unallocated remainder
- * says nothing about a category it has no line for.
+ * says nothing about a category it has no line for. With `base` (the months of a base period) the comparison is with the
+ * average month of those instead.
  */
-export function categoryUsual(data: CategorisedMonth[], months: string[]): CategoryPeriod {
+export function categoryUsual(data: CategorisedMonth[], months: string[], base?: string[]): CategoryPeriod {
   const have = data.filter(m => months.includes(m.month))
   const from = months[0]
-  const prior = from === undefined ? [] : data.filter(m => m.month < from).slice(-USUAL_MONTHS)
+  const prior = base ? data.filter(m => base.includes(m.month)) : from === undefined ? [] : data.filter(m => m.month < from).slice(-USUAL_MONTHS)
   // usual needs the category in at least half of those months: a one-time repair is not a usual expense to compare with
-  const usualIn = (id: number) => 2 * prior.filter(m => m.categories.some(x => x.categoryId === id)).length >= prior.length
+  const usualIn = (id: number) => !!base || 2 * prior.filter(m => m.categories.some(x => x.categoryId === id)).length >= prior.length
   // a line without a rate makes its category's sum unknown, not smaller
   const sums = new Map<number, { c: CategorisedMonth['categories'][number]; value: number | null }>()
   for (const m of have) for (const c of m.categories) {
@@ -122,17 +148,23 @@ export function categoryUsual(data: CategorisedMonth[], months: string[]): Categ
   }
   // a category usual before the period but without a line in it: it went to 0 there (the period has category data)
   if (have.length) for (const m of prior) for (const c of m.categories) if (!sums.has(c.categoryId) && usualIn(c.categoryId)) sums.set(c.categoryId, { c, value: 0 })
+  const fullySplit = (m: CategorisedMonth) => m.unallocatedBase !== null && m.unallocatedBase <= 0.01
+  const averageIn = (id: number): number | null => {
+    const lines = prior.flatMap(m => m.categories.filter(x => x.categoryId === id))
+    if (!prior.length || lines.some(x => x.amountBase === null) || (!lines.length && !prior.every(fullySplit))) return null
+    return lines.reduce((n, x) => n + x.amountBase!, 0) / prior.length
+  }
   const k = Math.max(1, have.length)
   const rows = [...sums.values()].map(({ c, value }): CategoryRow => {
     const values = usualIn(c.categoryId) ? prior.flatMap(m => {
       const line = m.categories.find(x => x.categoryId === c.categoryId)
-      if (!line) return m.unallocatedBase !== null && m.unallocatedBase <= 0.01 ? [0] : []
+      if (!line) return fullySplit(m) ? [0] : []
       return line.amountBase === null ? [] : [line.amountBase]
     }) : []
-    const usual = median(values), perMonth = value === null ? null : round2(value / k)
+    const usual = base ? averageIn(c.categoryId) : median(values), perMonth = value === null ? null : round2(value / k)
     return {
       id: c.categoryId, name: c.name, kind: c.kind, flow: c.flow, oneOff: c.oneOff, value: value === null ? null : round2(value), perMonth,
-      usual: usual === null ? null : round2(usual), usualCount: values.length, delta: usual === null || perMonth === null ? null : round2(perMonth - usual),
+      usual: usual === null ? null : round2(usual), usualCount: base ? prior.length : values.length, delta: usual === null || perMonth === null ? null : round2(perMonth - usual),
     }
   }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
   const known = (pick: (m: CategorisedMonth) => number | null) => have.some(m => pick(m) === null) ? null : round2(have.reduce((n, m) => n + pick(m)!, 0))
@@ -230,6 +262,8 @@ export interface CashflowPeriodView {
   flows: PeriodFlows | null
   /** null — nothing before the period (all time, the start of history) */
   usual: UsualMonth | null
+  /** What the figures and `expenses` are compared with: the choice (the usual when the asked base is not there), what may be chosen with its months, and the base's average month */
+  compare: { vs: CompareWith; options: { vs: CompareWith; months: string[] }[]; base: UsualMonth | null }
   expenses: CategoryPeriod
   income: CategoryPeriod
   members: ReturnType<typeof periodMembers>
@@ -256,9 +290,9 @@ export function flowsOf(s: FinanceSnapshot, member: string): FinanceSnapshot {
 
 /**
  * Everything the page shows for a period ending at `month` (the last closed one when it is not a month with flows); null — no
- * flows. `all` — the family's months, when `s` is one person's (`flowsOf`): the periods stay the same for everyone.
+ * flows. `all` — the family's months, when `s` is one person's (`flowsOf`): the periods stay the same for everyone. The finding is always against the usual.
  */
-export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month: string | null, all = flowMonths(s.cashflow.rows)): CashflowPeriodView | null {
+export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month: string | null, all = flowMonths(s.cashflow.rows), vs: CompareWith = 'usual'): CashflowPeriodView | null {
   // the closed months' boundary, not the closed month's totals: a rateless row blanks its periods, not the page
   const last = s.asOf.closedMonth
   const rows = s.cashflow.rows
@@ -273,13 +307,21 @@ export function cashflowPeriodView(s: FinanceSnapshot, kind: AssetPeriod, month:
   const calendarMonths = monthsBetween(start < first ? first : start, end) + 1
   const flows = periodFlows(rows, months)
   const usual = months[0] === undefined ? null : usualMonth(rows, months[0])
-  const expenses = categoryUsual(s.spending.months, months)
-  const grew = expenses.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
-  const rare = expenses.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
+  const options = COMPARE_WITH.flatMap(v => {
+    const base = v === 'usual' ? usual?.months ?? [] : compareMonths(rows, all, kind, end, v)
+    return base ? [{ vs: v, months: base }] : []
+  })
+  const chosen = options.find(o => o.vs === vs && vs !== 'usual')
+  const byUsual = categoryUsual(s.spending.months, months)
+  const grew = byUsual.rows.reduce<CategoryRow | null>((top, r) => ((r.delta ?? 0) > (top?.delta ?? 0) ? r : top), null)
+  const rare = byUsual.rows.reduce<CategoryRow | null>((top, r) => (r.usual === null && (r.perMonth ?? 0) > (top?.perMonth ?? 0) ? r : top), null)
   const window = all.filter(m => m <= end).slice(-Math.min(WINDOW[kind], all.length))
   const flowOf = new Map(trend(rows).map(m => [m.month, m]))
   return {
-    last, end, months, all, calendarMonths, flows, usual, expenses, income: categoryUsual(s.income.months, months),
+    last, end, months, all, calendarMonths, flows, usual,
+    compare: { vs: chosen?.vs ?? 'usual', options, base: chosen ? baseMonth(rows, chosen.months) : usual },
+    expenses: chosen ? categoryUsual(s.spending.months, months, chosen.months) : byUsual,
+    income: categoryUsual(s.income.months, months),
     members: periodMembers(rows, months),
     chart: window.map(m => flowOf.get(m) ?? { month: m, income: 0, active: 0, passive: 0, expense: 0, net: 0 }),
     finding: flows ? cashflowFinding(flows, usual, grew, rare) : null,

@@ -84,7 +84,10 @@
       "splitExpense": "拆分支出，{{amount}}",
       "splitIncome": "拆分收入，{{amount}}",
       "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。",
-      "fromAccountsAll": "取自账户"
+      "fromAccountsAll": "取自账户",
+      "against": "{{period}}：{{usual}}",
+      "averageAgainst": "平均每月 {{avg}}，{{period}}：{{usual}}",
+      "savedShareAgainst": "的收入存了下来，{{period}}：{{rate}}"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -111,7 +114,12 @@
       "usualHint": "平常值是中位数：这些月份中一半更高，一半更低。",
       "againstUsual": "与平常月份的差额",
       "againstUsualPerMonth": "与平常月份的差额（每月）",
-      "noUsual": "平常没有"
+      "noUsual": "平常没有",
+      "compared": "与{{period}}相比",
+      "comparedPerMonth": "与{{period}}相比（每月）",
+      "noBase": "无可对比",
+      "same": "持平",
+      "noCompareBase": "{{period}}没有可对比的分类。"
     },
     "category": {
       "summary": "{{name}}：{{period}}共{{amount}}。",
@@ -121,7 +129,9 @@
       "from": "{{month}}的来源",
       "edit": "修改{{month}}的分类",
       "chart": "{{name}}（按月）",
-      "otherSource": "其他来源"
+      "otherSource": "其他来源",
+      "against": "{{period}}：{{usual}}。",
+      "againstPerMonth": "{{period}}：每月{{usual}}。"
     },
     "income": {
       "coverage": "收入分类从{{start}}开始：本期间中有{{count}}/{{of}}个月。",
@@ -158,6 +168,32 @@
       "saved": "储蓄",
       "savedRate": "储蓄，{{rate}}",
       "overspent": "超支"
+    },
+    "room": {
+      "title": "每月可以花多少",
+      "average_other": "{{count}} 个月的平均值",
+      "week": "每周约{{amount}}",
+      "income": "平均收入",
+      "loans": "贷款还款",
+      "goals": "用于目标",
+      "goalsNote": "让每个目标都按期完成",
+      "within": "你平均支出{{spent}}：在范围内，还剩{{spare}}",
+      "over": "你平均支出{{spent}}：<over>超出{{amount}}</over>",
+      "none": "贷款和目标占用了全部收入。详见<goals>目标</goals>。",
+      "overdue": "先更新目标的截止日期：有一个已过期。详见<goals>目标</goals>。"
+    },
+    "compare": {
+      "label": "对比",
+      "full": {
+        "usual": "与平常对比",
+        "prev": "与上一期对比",
+        "year": "与去年同期对比"
+      },
+      "short": {
+        "usual": "对比平常",
+        "prev": "对比上期",
+        "year": "对比去年"
+      }
     }
   },
   "capitalChange": {

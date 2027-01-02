@@ -13,7 +13,9 @@ interface FlowCardProps {
   flow: IncomeFlow
   /** null — a row of the period has no rate: there is no summary */
   flows: PeriodFlows | null
+  /** The month the figures stand beside, and the name of its period; no name — the usual month */
   usual: UsualMonth | null
+  against?: string | null
   income: CategoryPeriod
   /** The period's months with flows, oldest first, and how many calendar months it spans */
   months: string[]
@@ -38,7 +40,7 @@ const ID = 'income'
  * savings rate first (what was taken from savings when the period overspent), with the way to split what has no category.
  * A problem (a missing rate, a month whose categories exceed its amounts) is said instead of a picture that would not add up.
  */
-export function FlowCard({ flow, flows, usual, income, months, calendarMonths, since, left, splitTo, periodName, fmt }: FlowCardProps) {
+export function FlowCard({ flow, flows, usual, against: period = null, income, months, calendarMonths, since, left, splitTo, periodName, fmt }: FlowCardProps) {
   const { t } = useTranslation()
   const overspent = flows !== null && Math.round(flows.net) < 0
   const drawn = !('problem' in flow) && flow.uses.length > 0
@@ -62,9 +64,9 @@ export function FlowCard({ flow, flows, usual, income, months, calendarMonths, s
   if (!flows) return <section className="card card--p" aria-labelledby={ID}>{main}</section>
 
   const against = (pick: 'income' | 'expense') => {
-    const params = { avg: fmt(flows.perMonth[pick]), usual: usual ? fmt(usual[pick]) : '' }
-    if (flows.months > 1) return t(usual ? `${K}.averageUsual` : `${K}.average`, params)
-    return usual && t(`${K}.usual`, params)
+    const params = { avg: fmt(flows.perMonth[pick]), usual: usual ? fmt(usual[pick]) : '', period }
+    if (flows.months > 1) return t(!usual ? `${K}.average` : period ? `${K}.averageAgainst` : `${K}.averageUsual`, params)
+    return usual && t(period ? `${K}.against` : `${K}.usual`, params)
   }
   const invested = 'problem' in flow ? 0 : flow.invested
   const facts = [
@@ -90,12 +92,12 @@ export function FlowCard({ flow, flows, usual, income, months, calendarMonths, s
       {overspent
         ? <div className="cf-over"><span>{t(`${K}.spentMore`)}</span><strong>{fmt(-flows.net)}</strong><span>{t(`${K}.fromSavings`)}</span></div>
         : flows.rate !== null && <FigureMeter value={fmtPct(flows.rate)} pct={flows.rate}
-          label={usual?.rate != null ? t(`${K}.savedShareUsual`, { rate: fmtPct(usual.rate) }) : t(`${K}.savedShare`)} />}
+          label={usual?.rate != null ? t(period ? `${K}.savedShareAgainst` : `${K}.savedShareUsual`, { rate: fmtPct(usual.rate), period }) : t(`${K}.savedShare`)} />}
       <FactList rows={facts.map(f => ({ ...f, key: f.label }))} />
       {split && left && splitTo && <Link to={splitTo(left.month)} className="btn btn--primary">{split}</Link>}
       {overspent && !('problem' in flow) && flow.newLoans.length > 0 && <p className="note">{t(`${P}.newLoans`, { names: flow.newLoans.join(', ') })}</p>}
       {months.length < calendarMonths && <p className="note">{t(`${K}.partialMonths`, { count: months.length, total: calendarMonths })}</p>}
-      {usual && <p className="note">{t(`${K}.usualNote`, { count: usual.months.length, month: fmtMonthOf(months[0]) })}</p>}
+      {usual && !period && <p className="note">{t(`${K}.usualNote`, { count: usual.months.length, month: fmtMonthOf(months[0]) })}</p>}
     </>}>{main}</SideSplit></section>
   )
 }

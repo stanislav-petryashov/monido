@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, usualMonth } from '../../src/domain/cashflowPeriod'
+import { cashflowFinding, cashflowPeriodView, categorySeries, categorySources, categoryUsual, compareMonths, expenseGroups, flowMonths, flowPeople, flowsOf, periodFlows, periodMembers, periodMonths, usualMonth } from '../../src/domain/cashflowPeriod'
 import { unsplitTotals } from '../../src/domain/unsplitTotals'
 import type { CategorisedMonth } from '../../src/domain/spending'
 import type { CashflowRowBase } from '../../src/domain/types'
@@ -288,5 +288,67 @@ describe('expenseGroups', () => {
     expect(expenseGroups(period([cat(1, 'mandatory', null), cat(3, 'optional', 400)], null, 1000)).map(g => [g.amount, g.rows[0]?.bar])).toEqual([
       [null, 0], [400, 0], [null, undefined],
     ])
+  })
+})
+
+describe('compareMonths', () => {
+  it('takes as many calendar months right before the period, or the same months a year earlier', () => {
+    expect(compareMonths(rows, months, 'month', '2026-09', 'prev')).toEqual(['2026-08'])
+    expect(compareMonths(rows, months, 'month', '2026-09', 'year')).toEqual(['2025-09'])
+    expect(compareMonths(rows, months, 'quarter', '2026-09', 'prev')).toEqual(['2026-04', '2026-05', '2026-06'])
+    expect(compareMonths(rows, months, 'quarter', '2026-09', 'year')).toEqual(['2025-07', '2025-08', '2025-09'])
+  })
+  it('a year has only the year before, all time nothing', () => {
+    const long = Array.from({ length: 24 }, (_, i) => `${2025 + Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`)
+    const flat = long.map(m => row(m, 10, 5))
+    expect(compareMonths(flat, long, 'year', '2026-12', 'prev')).toEqual(long.slice(0, 12))
+    expect(compareMonths(flat, long, 'year', '2026-12', 'year')).toBeNull()
+    expect(compareMonths(flat, long, 'all', '2026-12', 'prev')).toBeNull()
+  })
+  it('a hole, a month without a rate or the start of history leaves no base', () => {
+    const own = ['2026-01', '2026-03', '2026-04']
+    const list = own.map(m => row(m, 10, 5))
+    expect(compareMonths(list, own, 'month', '2026-03', 'prev')).toBeNull()
+    expect(compareMonths(list, own, 'month', '2026-01', 'prev')).toBeNull()
+    expect(compareMonths([row('2026-03', 10, 5, { expenseBase: null }), row('2026-04', 10, 5)], own, 'month', '2026-04', 'prev')).toBeNull()
+  })
+  it('a person with nothing of their own in the base has nothing to compare with', () => {
+    expect(compareMonths([row('2026-04', 10, 5)], ['2026-03', '2026-04'], 'month', '2026-04', 'prev')).toBeNull()
+  })
+})
+
+describe('categoryUsual against a base period', () => {
+  const line = (categoryId: number, amountBase: number | null) => ({ categoryId, name: `C${categoryId}`, kind: 'optional', flow: 'expense', oneOff: false, amountBase })
+  const split = (month: string, unallocatedBase: number, ...categories: ReturnType<typeof line>[]) => ({ month, unallocatedBase, totalBase: 1000, categories }) as unknown as CategorisedMonth
+  const against = (...data: CategorisedMonth[]) => categoryUsual(data, ['2026-04'], data.map(m => m.month).filter(m => m < '2026-04')).rows
+  it('reads the average month of the base, a one-time category too', () => {
+    const r = against(split('2026-02', 0, line(1, 100), line(2, 900)), split('2026-03', 0, line(1, 300)), split('2026-04', 0, line(1, 250)))
+    expect(r.find(x => x.id === 1)).toMatchObject({ usual: 200, usualCount: 2, delta: 50 })
+    expect(r.find(x => x.id === 2)).toMatchObject({ value: 0, usual: 450, delta: -450 })
+  })
+  it('a category the base has no line for was 0 in fully split months, unknown beside a remainder', () => {
+    expect(against(split('2026-03', 0, line(1, 100)), split('2026-04', 0, line(2, 40))).find(x => x.id === 2)).toMatchObject({ usual: 0, delta: 40 })
+    expect(against(split('2026-03', 50, line(1, 100)), split('2026-04', 0, line(2, 40))).find(x => x.id === 2)).toMatchObject({ usual: null, delta: null })
+  })
+  it('a line without a rate in the base leaves that category nothing to compare with', () => {
+    expect(against(split('2026-03', 0, line(1, null)), split('2026-04', 0, line(1, 40)))[0]).toMatchObject({ usual: null, delta: null })
+  })
+  it('a base with no split month compares nothing', () => {
+    expect(categoryUsual([split('2026-04', 0, line(1, 40))], ['2026-04'], ['2026-03']).rows[0]).toMatchObject({ usual: null, delta: null })
+  })
+})
+
+describe('cashflowPeriodView compared', () => {
+  it('offers the usual and every base there is; the finding stays against the usual', () => {
+    const usual = cashflowPeriodView(snapshot, 'month', null)!, prev = cashflowPeriodView(snapshot, 'month', null, undefined, 'prev')!
+    expect(usual.compare).toEqual({ vs: 'usual', options: [{ vs: 'usual', months: usual.usual!.months }, { vs: 'prev', months: ['2026-08'] }, { vs: 'year', months: ['2025-09'] }], base: usual.usual })
+    const august = periodFlows(rows, ['2026-08'])!
+    expect(prev.compare).toMatchObject({ vs: 'prev', base: { months: ['2026-08'], income: august.income, expense: august.expense, rate: august.rate } })
+    expect(prev.finding).toEqual(usual.finding)
+    expect(prev.usual).toEqual(usual.usual)
+    expect(prev.expenses.rows.find(r => r.id === TRAVEL)!.usual).not.toBe(usual.expenses.rows.find(r => r.id === TRAVEL)!.usual)
+  })
+  it('a base there is none for is the usual', () => {
+    expect(cashflowPeriodView(snapshot, 'all', null, undefined, 'year')!.compare).toMatchObject({ vs: 'usual', options: [{ vs: 'usual' }], base: null })
   })
 })

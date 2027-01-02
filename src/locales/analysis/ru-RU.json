@@ -90,7 +90,10 @@
       "usualNote_few": "Обычно: как в {{count}} месяца до {{month}}.",
       "usualNote_many": "Обычно: как в {{count}} месяцев до {{month}}.",
       "usualNote_other": "Обычно: как в {{count}} месяца до {{month}}.",
-      "fromAccountsAll": "со счетов"
+      "fromAccountsAll": "со счетов",
+      "against": "{{period}}: {{usual}}",
+      "averageAgainst": "в среднем {{avg}} в месяц, {{period}}: {{usual}}",
+      "savedShareAgainst": "дохода отложили, {{period}}: {{rate}}"
     },
     "chart": {
       "label": "Доходы и расходы по месяцам: {{from}} – {{to}}",
@@ -117,7 +120,12 @@
       "usualHint": "Обычный уровень это медиана: половина этих месяцев была выше, половина ниже.",
       "againstUsual": "разница с обычным месяцем",
       "againstUsualPerMonth": "разница с обычным месяцем, в месяц",
-      "noUsual": "обычно нет"
+      "noUsual": "обычно нет",
+      "compared": "разница, {{period}}",
+      "comparedPerMonth": "разница в месяц, {{period}}",
+      "noBase": "не с чем",
+      "same": "столько же",
+      "noCompareBase": "Сравнить не с чем: за {{period}} расходы не разложены."
     },
     "category": {
       "summary": "{{name}}: {{amount}} за {{period}}.",
@@ -130,7 +138,9 @@
       "from": "Откуда {{month}}",
       "edit": "Изменить категории {{month}}",
       "chart": "{{name}} по месяцам",
-      "otherSource": "другой источник"
+      "otherSource": "другой источник",
+      "against": "Для сравнения, {{period}}: {{usual}}.",
+      "againstPerMonth": "Для сравнения, {{period}}: {{usual}} в месяц."
     },
     "income": {
       "coverage": "Категории дохода есть с {{start}}: {{count}} из {{of}} месяцев периода.",
@@ -183,6 +193,19 @@
       "over": "В среднем тратите {{spent}}: <over>на {{amount}} больше</over>",
       "none": "Доход целиком уходит на кредиты и цели. Подробнее в разделе <goals>Цели</goals>.",
       "overdue": "Сначала обновите сроки целей: срок одной уже прошёл. Это можно сделать в разделе <goals>Цели</goals>."
+    },
+    "compare": {
+      "label": "Сравнение",
+      "full": {
+        "usual": "Сравнить с обычным",
+        "prev": "Сравнить с предыдущим",
+        "year": "Сравнить с прошлым годом"
+      },
+      "short": {
+        "usual": "С обычным",
+        "prev": "С прошлым",
+        "year": "Год назад"
+      }
     }
   },
   "capitalChange": {

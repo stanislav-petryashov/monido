@@ -86,7 +86,10 @@
       "splitIncome": "Einnahmen aufteilen, {{amount}}",
       "usualNote_one": "Üblich: wie in {{count}} Monat vor {{month}}.",
       "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}.",
-      "fromAccountsAll": "von den Konten"
+      "fromAccountsAll": "von den Konten",
+      "against": "{{period}}: {{usual}}",
+      "averageAgainst": "{{avg}} pro Monat im Schnitt, {{period}}: {{usual}}",
+      "savedShareAgainst": "der Einnahmen gespart, {{period}}: {{rate}}"
     },
     "chart": {
       "label": "Einnahmen und Ausgaben nach Monat: {{from}} – {{to}}",
@@ -113,7 +116,12 @@
       "usualHint": "Das Übliche ist der Median: Die Hälfte dieser Monate lag höher, die Hälfte niedriger.",
       "againstUsual": "Unterschied zu einem üblichen Monat",
       "againstUsualPerMonth": "Unterschied zu einem üblichen Monat, pro Monat",
-      "noUsual": "sonst nicht"
+      "noUsual": "sonst nicht",
+      "compared": "im Vergleich zu {{period}}",
+      "comparedPerMonth": "im Vergleich zu {{period}}, pro Monat",
+      "noBase": "kein Vergleich",
+      "same": "gleich",
+      "noCompareBase": "{{period}}: keine Kategorien zum Vergleichen."
     },
     "category": {
       "summary": "{{name}}: {{amount}} für {{period}}.",
@@ -124,7 +132,9 @@
       "from": "Herkunft {{month}}",
       "edit": "Kategorien von {{month}} ändern",
       "chart": "{{name}} nach Monat",
-      "otherSource": "andere Quelle"
+      "otherSource": "andere Quelle",
+      "against": "{{period}}: {{usual}}.",
+      "againstPerMonth": "{{period}}: {{usual}} pro Monat."
     },
     "income": {
       "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums.",
@@ -161,6 +171,33 @@
       "saved": "gespart",
       "savedRate": "gespart, {{rate}}",
       "overspent": "mehr ausgegeben"
+    },
+    "room": {
+      "title": "So viel können Sie pro Monat ausgeben",
+      "average_one": "im Durchschnitt über {{count}} Monat",
+      "average_other": "im Durchschnitt über {{count}} Monate",
+      "week": "etwa {{amount}} pro Woche",
+      "income": "Einnahmen im Schnitt",
+      "loans": "Kreditraten",
+      "goals": "Für Ziele",
+      "goalsNote": "damit jedes Ziel rechtzeitig erreicht wird",
+      "within": "Sie geben im Schnitt {{spent}} aus: Das liegt im Rahmen, {{spare}} bleiben übrig",
+      "over": "Sie geben im Schnitt {{spent}} aus: <over>{{amount}} mehr</over>",
+      "none": "Kredite und Ziele beanspruchen die gesamten Einnahmen. Siehe <goals>Ziele</goals>.",
+      "overdue": "Aktualisieren Sie zuerst die Fristen der Ziele: Eine ist bereits abgelaufen. Siehe <goals>Ziele</goals>."
+    },
+    "compare": {
+      "label": "Vergleichen",
+      "full": {
+        "usual": "Mit dem Üblichen vergleichen",
+        "prev": "Mit dem Zeitraum davor vergleichen",
+        "year": "Mit dem Vorjahr vergleichen"
+      },
+      "short": {
+        "usual": "vs. üblich",
+        "prev": "vs. davor",
+        "year": "vs. Vorjahr"
+      }
     }
   },
   "capitalChange": {
