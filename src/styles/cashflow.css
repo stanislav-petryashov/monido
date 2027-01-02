@@ -2,10 +2,9 @@
    the bars of the categories; grey the rest; --warning only for what was taken from savings. */
 .cf-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
 
-/* The period, "‹ month ›" and whose income and expenses */
-.cf-filters, .cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); min-width: 0; }
+/* The period and "‹ month ›" */
+.cf-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); min-width: 0; }
 .cf-page .pills__item { flex: none; }
-.cf-filters { justify-content: space-between; }
 .cf-period__step { display: flex; align-items: center; gap: var(--sp-05); }
 .cf-period__step .icon-btn:disabled { opacity: .35; cursor: default; }
 .cf-period__step .cf-period__range { min-width: 7rem; text-align: center; }
@@ -85,7 +84,9 @@
 
 @container workspace (width < 62rem) { .cf-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
-  .cf-period, .cf-period > .pills { max-width: 100%; }
+  /* its menu stands in the filters' row, the step under it */
+  .cf-period { display: contents; }
+  .cf-period__step, .cf-period > .cf-period__range { grid-column: 1 / -1; }
   .cf-row { grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: var(--sp-1); padding-block: var(--sp-1); }
   .cf-list--no-usual .cf-row { grid-template-columns: minmax(0, 1fr) auto; }
   .cf-row__bar { grid-row: 2; grid-column: 1 / -1; }

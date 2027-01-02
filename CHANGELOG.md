@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - "Close month": the card of the month just closed shows the family's net worth and its change instead of repeating the figures just typed. If the month does not add up, it says by how much, with "Fix" to reopen it.
+- On a phone "Overview" and "Income and expenses" reach their figures sooner: the currency, whose figures and the period are menus that show the choice, and "Overview" no longer repeats the button that closes the month.
+- The net-worth chart: on a phone the month and its amount stand above the line instead of covering it; on a wide screen the tooltip stands beside the point.
+- "Close month" on a computer: "No changes" is easier to hit.
 
 ### Fixed
 

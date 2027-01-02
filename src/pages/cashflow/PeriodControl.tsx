@@ -2,7 +2,7 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../domain/dates'
 import type { AssetPeriod } from '../../domain/types'
-import { SegmentedPills } from '../../components/ui/SegmentedPills'
+import { PillsOrMenu } from '../../components/ui/PillsOrMenu'
 import { fmtMonth } from '../../lib/formatters'
 import { ASSET_PERIODS } from '../../domain/types'
 import { periodLabel } from './text'
@@ -29,7 +29,7 @@ export function PeriodControl({ kind, end, months, all, last, onKind, onMonth }:
   const i = all.indexOf(end)
   return (
     <div className="cf-period">
-      <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.period.group')} items={ASSET_PERIODS} active={kind} onSelect={onKind} label={p => t(`cashflowPage.period.${p}`)} />
+      <PillsOrMenu overflow="scroll" ariaLabel={t('cashflowPage.period.group')} items={ASSET_PERIODS} active={kind} onSelect={onKind} text={p => t(`cashflowPage.period.${p}`)} />
       {kind === 'all' || all.length < 2 ? <span className="cf-period__range">{periodLabel(months)}</span> : (
         <div className="cf-period__step">
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.earlier')} disabled={i <= 0} onClick={() => onMonth(all[i - 1])}>

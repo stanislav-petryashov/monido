@@ -20,7 +20,7 @@ import { SectionLabel } from '../../src/components/ui/SectionLabel'
 import { PageSkeleton, Skeleton } from '../../src/components/ui/Skeleton'
 import type { DesignEntry } from '../registry'
 import { ShowAll } from '../../src/components/ui/ShowAll'
-import { ConfirmSample, DialogSample, PasswordSample, OwnerPillsSample, PillsSample, RadioMenuSample, SwitchSample, ToastSample } from '../samples'
+import { ConfirmSample, DialogSample, PasswordSample, OwnerPillsSample, PillsOrMenuSample, PillsSample, RadioMenuSample, SwitchSample, ToastSample } from '../samples'
 
 const MEMBERS = ['Alex', 'Sam']
 const ui = (file: string) => `src/components/ui/${file}`
@@ -81,6 +81,9 @@ export const UI_ENTRIES: DesignEntry[] = [
   { name: 'SegmentedPills', use: 'A choice of one view among a few (a period); not navigation between pages.', kind: 'component', from: ui('SegmentedPills.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'default', render: () => <PillsSample /> },
     { label: 'owners', render: () => <OwnerPillsSample /> },
+  ] },
+  { name: 'PillsOrMenu', use: 'The switches above a page\'s first card (whose figures, which period): pills, on a phone a menu that shows the choice. Inside a card use SegmentedPills.', kind: 'component', from: ui('PillsOrMenu.tsx'), owner: 'src/styles/shell.css', variants: [
+    { label: 'default', render: () => <PillsOrMenuSample /> },
   ] },
   { name: 'ShowAll', use: 'Under a truncated list: "Show all N <things>" / "Show fewer"; a section that folds is a Disclosure.', kind: 'component', from: ui('ShowAll.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'collapsed', render: () => <ShowAll expanded={false} onToggle={() => {}} controls="sample-list" label="Show all 24 months" /> },

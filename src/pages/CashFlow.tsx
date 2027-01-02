@@ -12,7 +12,7 @@ import { PageError } from '../components/PageError'
 import { Disclosure, DisclosureGroup } from '../components/ui/Disclosure'
 import { Link } from '../components/ui/Link'
 import { OwnerAvatar } from '../components/ui/OwnerAvatar'
-import { SegmentedPills } from '../components/ui/SegmentedPills'
+import { PillsOrMenu } from '../components/ui/PillsOrMenu'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { assetRecordPaths } from '../lib/assetRecords'
 import { useDashboard } from '../lib/dashboardState'
@@ -130,8 +130,8 @@ export function CashFlow() {
 
   return (
     <div className="cf-page">
-      <div className="cf-filters">
-        {people.length > 0 && <SegmentedPills overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} items={[null, ...people]} active={person}
+      <div className="filter-row">
+        {people.length > 0 && <PillsOrMenu overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} text={m => (m === null ? t('pages.overview.balances.family') : ownerName(m))} items={[null, ...people]} active={person}
           onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}
           onKind={kind => setState({ kind, category: null })} onMonth={pick} />

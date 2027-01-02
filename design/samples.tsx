@@ -20,6 +20,7 @@ import { IconCalendar } from '@tabler/icons-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Dialog } from '../src/components/ui/Dialog'
 import { PasswordInput } from '../src/components/ui/PasswordInput'
+import { PillsOrMenu } from '../src/components/ui/PillsOrMenu'
 import { RadioMenu } from '../src/components/ui/RadioMenu'
 import { SegmentedPills } from '../src/components/ui/SegmentedPills'
 import { Switch } from '../src/components/ui/Switch'
@@ -39,6 +40,11 @@ const PERIODS = ['month', 'quarter', 'year', 'all'] as const
 export function PillsSample() {
   const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
   return <SegmentedPills items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" />
+}
+
+export function PillsOrMenuSample() {
+  const [active, setActive] = useState<(typeof PERIODS)[number]>('month')
+  return <PillsOrMenu items={PERIODS} active={active} onSelect={setActive} ariaLabel="Period" text={p => p} />
 }
 
 export function OwnerPillsSample() {
