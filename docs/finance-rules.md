@@ -214,12 +214,13 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 
 **What it answers:** what is left of an average month for everything but loans and goals, and whether the family's spending fits in it.
 
-- **Base:** the last 12 closed months with flows (`planYear`: `avg12m` without the income of one-off categories; fewer at the start of history), the same figures the goals plan reads; the page's period does not change it.
+- **Base:** the last 12 closed months with flows (`planYear`: `avg12m` without the income of one-off categories; fewer at the start of history), the same figures the goals plan reads.
 - **Loan payments** = the average of the same months' payments, not the current schedule: otherwise the spare part would differ from the Goals page.
 - **For goals** = the savings + "needed" (`extraForAll`), the least with which every goal makes its deadline; when all are on time, the savings − what the plan leaves over (`surplusBase`, 0 when negative), as the Goals page says. That may be more than the deadlines need: the plan runs ahead with spare money. Not `totalRequiredBase`: it adds up needs the plan meets one after another.
 - **Can spend** = average income − loan payments − for goals. A week is the month × 12 / 52, to two significant digits.
 - **A goal whose deadline is this month or has passed** is left out of "for goals" (the Goals page marks it; the card says so to a screen reader only): no saving can make it, and it would take everything.
 - **Spare** = can spend − (average expenses − loan payments); for non-negative savings it is the surplus of the goals plan (0 when that is negative), or minus what it lacks.
+- **Each person's part** = can spend × their average expenses without loan payments / everyone's, over the same months, in whole units; the largest part takes the rounding, so the parts add up to the amount shown. Joint spending and spending of no account are one part, "Joint". An expense belongs to the owner of the account it left, so equal parts would make whoever pays for the whole family look like the one who overspends. No parts when nothing can be spent or only one of them spends.
 
 **Zero:** the loans and goals take the whole income. **No card:** flows are not tracked, no month has them, or a goal's currency has no rate.
 

@@ -1,7 +1,7 @@
 /* The track is translucent: it stands on hovered and selected rows, whose fill is as light as --track */
 .progress-track { display: block; height: 4px; overflow: hidden; border-radius: var(--r-pill); background: var(--bar-soft); }
 .progress-track > i { display: block; height: 100%; background: var(--primary); }
-/* What the value is compared with, across the track; also on the bar of "How much you can spend a month" */
+/* What the value is compared with, across the track; also on the bar of "How much the family can spend a month" */
 .progress-scale { position: relative; display: block; }
 .bar-tick { position: absolute; inset-block: -4px; width: 2px; border-radius: var(--r-mark); background: var(--text-1); transform: translateX(-50%); }
 .progress-scale:has(> .bar-tick__label) { margin-bottom: 2em; }

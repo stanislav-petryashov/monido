@@ -155,11 +155,12 @@
       "overspent": "gasto a mais"
     },
     "room": {
-      "title": "Quanto você pode gastar por mês",
+      "title": "Quanto a família pode gastar por mês",
       "week": "cerca de {{amount}} por semana",
       "loans": "empréstimos",
       "goals": "metas",
       "usually": "em média",
+      "personUsually": "em média {{amount}}",
       "noIncome": "Não houve receitas regulares.",
       "describe": "Da receita média de {{income}}, os empréstimos levam {{loans}} e as metas {{goals}}; dá para gastar {{room}}.",
       "usuallyOver": "Em média você gasta {{spent}}, {{amount}} a mais.",

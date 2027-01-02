@@ -33,26 +33,9 @@
 .cf-flow__band--notSplit { fill: var(--chart-6); }
 .cf-over { display: grid; gap: var(--sp-05); color: var(--text-2); font-size: var(--fs-sm); }
 .cf-over > strong { color: var(--text-1); font-size: calc(var(--fs-2xl) * 1.15); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
-.cf-room { display: grid; gap: var(--sp-15); }
-.cf-room > :is(p, h2) { margin: 0; }
-.room-bar__labels { position: relative; height: 2.7em; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.35; }
-.room-bar__label { position: absolute; white-space: nowrap; }
-.room-bar__label--end { text-align: end; }
-.room-bar__label > strong { display: block; color: var(--text-1); font-size: var(--fs-sm); font-weight: 400; }
-.room-bar__track { position: relative; height: 12px; margin-block: var(--sp-1); }
-.room-bar__track--hidden { border-radius: var(--r-pill); background: var(--bar-soft); }
-.room-bar__track > i { position: absolute; inset-block: 0; border-right: 2px solid var(--paper); background: var(--bar); background-clip: padding-box; }
-.room-bar__track > i:first-child { border-start-start-radius: var(--r-pill); border-end-start-radius: var(--r-pill); }
-.room-bar__track > .room-bar__goals { background-color: var(--bar-soft); }
-.room-bar__track > .room-bar__room { border-start-end-radius: var(--r-pill); border-end-end-radius: var(--r-pill); background-color: var(--primary); }
-.room-bar__track > .room-bar__over { inset-block: 4px; background-color: var(--warning); }
 
 /* The expenses by category beside the months, the people and the rows that open */
-.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--sp-2); align-items: start; }
-/* what can be spent comes first, and stands over the right column */
-.cf-grid > .cf-room { grid-area: 1 / 2; }
-.cf-grid > .cf-room + .card { grid-area: 1 / 1 / span 2; }
-.cf-grid > .cf-room ~ .cf-grid__col { grid-area: 2 / 2; }
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
 .cf-grid__col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
 .cf-meta { color: var(--text-3); font-size: var(--fs-sm); line-height: 1.5; }
 .cf-people { margin-top: var(--sp-05); }
@@ -103,7 +86,6 @@
 
 @container workspace (width < 62rem) {
   .cf-grid { grid-template: none / minmax(0, 1fr); }
-  .cf-grid > :is(.cf-room, .cf-room + .card) { grid-area: auto; }
   .cf-grid__col { display: contents; }
 }
 @media (max-width: 640px) {

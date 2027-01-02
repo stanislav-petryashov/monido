@@ -153,11 +153,12 @@
       "overspent": "mehr ausgegeben"
     },
     "room": {
-      "title": "So viel können Sie pro Monat ausgeben",
+      "title": "So viel kann die Familie pro Monat ausgeben",
       "week": "etwa {{amount}} pro Woche",
       "loans": "Kredite",
       "goals": "Ziele",
       "usually": "im Schnitt",
+      "personUsually": "im Schnitt {{amount}}",
       "noIncome": "Es gab keine regelmäßigen Einnahmen.",
       "describe": "Von den durchschnittlichen Einnahmen von {{income}} gehen {{loans}} an Kredite und {{goals}} an Ziele; {{room}} können ausgegeben werden.",
       "usuallyOver": "Im Schnitt geben Sie {{spent}} aus, {{amount}} mehr.",

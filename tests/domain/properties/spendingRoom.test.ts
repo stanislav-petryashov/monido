@@ -1,4 +1,4 @@
-// Properties of "How much you can spend a month" (src/domain/spendingRoom.ts): the lines add up to the amount, and the
+// Properties of "How much the family can spend a month" (src/domain/spendingRoom.ts): the lines add up to the amount, and the
 // spare part is the same figure the goals plan gives, for any averages and goals.
 import fc from 'fast-check'
 import { expect, it } from 'vitest'

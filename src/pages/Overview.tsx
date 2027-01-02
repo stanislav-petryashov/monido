@@ -17,6 +17,7 @@ import { useSnapshot } from '../lib/useFinanceData'
 import { CapitalSummary } from './overview/CapitalSummary'
 import { HouseholdReview } from './overview/HouseholdReview'
 import { NextPayments } from './overview/NextPayments'
+import { SpendingRoomCard } from './overview/SpendingRoomCard'
 import '../styles/overview.css'
 
 /** A notice with a bold title, a sentence and the button to act on it */
@@ -78,10 +79,11 @@ export function Overview() {
       <div className="overview-pair">
         {owner === null && <HouseholdReview snapshot={snapshot} />}
         <div className="overview-pair__side">
+          {owner === null && <SpendingRoomCard snapshot={snapshot} />}
           {cardsAt('beside')}
-          <NextPayments snapshot={snapshot} owner={owner} />
         </div>
       </div>
+      <NextPayments snapshot={snapshot} owner={owner} />
       {cardsAt('family')}
     </div>
   )

@@ -13,8 +13,9 @@
 }
 /* the month's review beside the column of short lists; alone, the lists stand side by side */
 .overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
-.overview-pair__side { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-2); min-width: 0; }
-.overview-pair__side:only-child { grid-column: 1 / -1; grid-template: auto / repeat(auto-fit, minmax(min(100%, 355px), 1fr)); }
+.overview-pair__side { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.overview-pair__side > :last-child { flex: 1; }
+.overview-pair__side:only-child { grid-column: 1 / -1; display: grid; grid-template: auto / repeat(auto-fit, minmax(min(100%, 355px), 1fr)); }
 .overview-pair__side:empty { display: none; }
 @media (max-width: 1000px) { .overview-pair { grid-template-columns: minmax(0, 1fr); } }
 .overview-deadline { margin: var(--sp-2) 0 0; color: var(--text-2); font-size: var(--fs-sm); }
@@ -27,3 +28,17 @@
 .rings__name { align-self: end; overflow-wrap: anywhere; color: var(--text-1); font-size: var(--fs-md); font-weight: 500; }
 .rings__meta { align-self: start; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.4; }
 @media (max-width: 640px) { .rings__item .ring { width: 72px; height: 72px; } }
+
+/* How much the family can spend a month (SpendingRoomCard.tsx) */
+.room-bar__labels { position: relative; height: 2.7em; color: var(--text-2); font-size: var(--fs-meta); line-height: 1.35; }
+.room-bar__label { position: absolute; white-space: nowrap; }
+.room-bar__label--end { text-align: end; }
+.room-bar__label > strong { display: block; color: var(--text-1); font-size: var(--fs-sm); font-weight: 400; }
+.room-bar__track { position: relative; height: 12px; margin-block: var(--sp-1); }
+.room-bar__track--hidden { border-radius: var(--r-pill); background: var(--bar-soft); }
+.room-bar__track > i { position: absolute; inset-block: 0; border-right: 2px solid var(--paper); background: var(--bar); background-clip: padding-box; }
+.room-bar__track > i:first-child { border-start-start-radius: var(--r-pill); border-end-start-radius: var(--r-pill); }
+.room-bar__track > .room-bar__goals { background-color: var(--bar-soft); }
+.room-bar__track > .room-bar__room { border-start-end-radius: var(--r-pill); border-end-end-radius: var(--r-pill); background-color: var(--primary); }
+.room-bar__track > .room-bar__over { inset-block: 4px; background-color: var(--warning); }
+.spending-room > .row-list { margin-top: var(--sp-1); }

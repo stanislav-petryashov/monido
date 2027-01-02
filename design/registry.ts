@@ -97,7 +97,7 @@ export const NOT_SHOWN: Record<string, string> = {
   '.record-row': 'a row of a record list, shown under the record list pattern of its screens',
   '.progress-label': 'the caption of ProgressTrack, shown there',
   '.progress-scale': 'the room of ProgressTrack\'s tick, shown there',
-  '.bar-tick': 'the tick of ProgressTrack, shown there; the bar of "How much you can spend a month" draws it too',
+  '.bar-tick': 'the tick of ProgressTrack, shown there; the bar of "How much the family can spend a month" draws it too',
   '.disclosure': 'the surface of Disclosure, shown there',
   '.disclosure-group': 'the frame of DisclosureGroup, shown there',
   '.gl-chart': 'the frame of a chart on Goals, shown with its chart',

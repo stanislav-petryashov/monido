@@ -1,8 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useChartFrame } from '../../components/charts/useChartFrame'
-import type { PeriodFlows } from '../../domain/cashflowPeriod'
-import type { SpendingRoom } from '../../domain/spendingRoom'
-import { fmtMonthName, fmtMonthShort } from '../../lib/formatters'
+import { cashflowPeriodView } from '../../domain/cashflowPeriod'
+import { OwnerAvatar } from '../../components/ui/OwnerAvatar'
+import { shareOut, spendingRoom } from '../../domain/spendingRoom'
+import type { FinanceSnapshot } from '../../domain/types'
+import { useDashboard } from '../../lib/dashboardState'
+import { fmtMonthName } from '../../lib/formatters'
+import { ownerName } from '../../lib/ownerName'
 import { usePrivacy } from '../../lib/privacy'
 import '../../styles/progress-track.css'
 
@@ -10,28 +14,28 @@ const R = 'cashflowPage.room'
 /** A figure's character and the space after a label, in text-sized units: what a label takes on the bar */
 const CHAR = 7.2, GAP = 6
 
-interface SpendingRoomCardProps {
-  room: SpendingRoom
-  /** The page's period: its average month is marked on the bar; null — all time, which is the usual */
-  period: { months: string[]; flows: PeriodFlows } | null
-  fmt: (v: number) => string
-}
-
 /**
- * "How much you can spend a month" as one bar: the average income cut into the loans, the goals and the rest, which is the
- * amount. Two marks on the rest: what the period's average month spent and what is usually spent; past the income a thin
- * tail runs to them. A label with no room of its own stays in the bar's words for a screen reader.
+ * "How much the family can spend a month" as one bar: the average income cut into the loans, the goals and the rest, which is the
+ * amount. Two marks on the rest: what the last closed month spent and what is usually spent; past the income a thin
+ * tail runs to them. Under it the amount shared out between the people by what each usually spends: a share stands beside
+ * the average it is measured against, and whoever pays for everyone's food gets the more for it. A label with no room of its own stays in the bar's words for a screen reader.
  */
-export function SpendingRoomCard({ room: r, period, fmt }: SpendingRoomCardProps) {
+export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
   const { t } = useTranslation()
+  const { fmt } = useDashboard()
   const { hidden } = usePrivacy()
   const { ref, width: W } = useChartFrame<HTMLDivElement>(400)
+  const r = spendingRoom(snapshot)
+  if (!r) return null
   // of the whole figures on the screen, so that they add up to the amount
   const [income, loans, goals, living] = [r.income, r.loans, r.goals, Math.max(0, r.living)].map(Math.round)
   const room = Math.max(0, income - loans - goals), start = loans + goals
-  const spent = period && Math.max(0, Math.round(period.flows.perMonth.expense - period.flows.loans / period.flows.months))
-  const first = period?.months[0] ?? '', last = period?.months.at(-1) ?? ''
-  const name = first === last ? last && fmtMonthName(last) : `${fmtMonthShort(first)}–${fmtMonthShort(last)}`
+  // null — an amount of the month has no exchange rate
+  const last = cashflowPeriodView(snapshot, 'month', null)
+  const spent = last?.flows ? Math.max(0, Math.round(last.flows.expense - last.flows.loans)) : null
+  const name = last ? fmtMonthName(last.end) : ''
+
+  const shares = room > 0 ? shareOut(room, r.people.map(p => p.living)) : []
 
   const whole = Math.max(income, start + living, start + (spent ?? 0))
   const pct = (v: number) => (v / whole) * 100
@@ -62,10 +66,10 @@ export function SpendingRoomCard({ room: r, period, fmt }: SpendingRoomCardProps
     </span>
   )
   return (
-    <section className="card card--p cf-room" aria-labelledby="cf-room">
-      <h2 className="panel-title" id="cf-room">{t(`${R}.title`)}</h2>
+    <section className="card card--p spending-room" aria-labelledby="spending-room">
+      <h2 className="panel-title" id="spending-room">{t(`${R}.title`)}</h2>
       {income <= 0 ? <p>{t(`${R}.noIncome`)}</p> : <>
-        <div className="cf-over"><strong>{fmt(room)}</strong>{room > 0 && <span>{t(`${R}.week`, { amount: fmt(r.perWeek) })}</span>}</div>
+        <p className="household-review__sum"><strong className="household-review__total num">{fmt(room)}</strong>{room > 0 && <span className="note">{t(`${R}.week`, { amount: fmt(r.perWeek) })}</span>}</p>
         <div ref={ref} className="room-bar" role="img" aria-label={words}>
           {spent !== null && !hidden && <div className="room-bar__labels">{label(markLabel(start + spent, fmt(spent), name), name, fmt(spent), true)}</div>}
           <div className={hidden ? 'room-bar__track room-bar__track--hidden' : 'room-bar__track'}>
@@ -80,6 +84,13 @@ export function SpendingRoomCard({ room: r, period, fmt }: SpendingRoomCardProps
             {label(usualAt, t(`${R}.usually`), fmt(living), true)}
           </div>}
         </div>
+        {shares.length > 0 && <ul className="row-list" aria-label={t('cashflowPage.people.title')}>{r.people.map((p, i) => (
+          <li key={p.member} className="row-list__row">
+            <OwnerAvatar member={p.member} members={snapshot.members} />
+            <div className="row-list__text"><strong>{ownerName(p.member)}</strong><span className="note">{t(`${R}.personUsually`, { amount: fmt(p.living) })}</span></div>
+            <span className="row-list__value">{fmt(shares[i])}</span>
+          </li>
+        ))}</ul>}
       </>}
     </section>
   )

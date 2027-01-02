@@ -4,7 +4,6 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { categoriesSince, categorySeries, categorySources, type CategoryRow } from '../domain/cashflowPeriod'
 import { unsplitTotals } from '../domain/unsplitTotals'
-import { spendingRoom } from '../domain/spendingRoom'
 import { incomeFlow } from '../domain/incomeFlow'
 import { capitalChangeView, type CapitalChangeView } from '../domain/capitalStory'
 import { periodMilestones } from '../domain/milestones'
@@ -37,7 +36,6 @@ import { MonthLines } from './cashflow/MonthLines'
 import { PeopleCard } from './cashflow/PeopleCard'
 import { pageView, usePageState } from './cashflow/period'
 import { PeriodControl } from './cashflow/PeriodControl'
-import { SpendingRoomCard } from './cashflow/SpendingRoomCard'
 import { periodLabel } from './cashflow/text'
 import { shiftMonth } from '../domain/dates'
 import { fmtMonthName, fmtMonthOf } from '../lib/formatters'
@@ -107,7 +105,6 @@ export function CashFlow() {
   )
 
   const { people, person, own, view } = pageView(snapshot, state)
-  const room = spendingRoom(snapshot)
   // tracked, but no month has flows yet (history imported as balances): the empty note, then the block by balances
   if (!view) return byBalances(<div className="card card--p"><p className="empty empty--tile">{t('pages.cashflow.empty')}</p></div>)
 
@@ -154,8 +151,6 @@ export function CashFlow() {
         splitTo={splitTo} periodName={name} fmt={fmt} />
 
       <div className="cf-grid">
-        {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
-        {person === null && room && <SpendingRoomCard room={room} period={view.flows && state.kind !== 'all' ? { months: view.months, flows: view.flows } : null} fmt={fmt} />}
         <ExpensesCard expenses={view.expenses} against={splitAgainst} usualMonths={view.usual?.months.length ?? 0} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
           splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id }, compact)} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
