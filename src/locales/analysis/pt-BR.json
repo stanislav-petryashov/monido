@@ -53,27 +53,13 @@
       "later": "Mês seguinte",
       "notClosed": "{{month}} ainda não está fechado"
     },
-    "finding": {
-      "expenseUsual": "As despesas estão no nível habitual.",
-      "expenseBelow": "As despesas estão {{amount}} abaixo do habitual.",
-      "expenseBelowPerMonth": "As despesas estão {{amount}} por mês abaixo do habitual.",
-      "expenseAbove": "As despesas estão {{amount}} acima do habitual.",
-      "expenseAboveTop": "As despesas estão {{amount}} acima do habitual, principalmente {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "As despesas estão {{amount}} por mês acima do habitual.",
-      "expenseAbovePerMonthTop": "As despesas estão {{amount}} por mês acima do habitual, principalmente {{category}} {{delta}}.",
-      "expenseAboveRare": "As despesas estão {{amount}} acima do habitual, a maior parte em {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "As despesas estão {{amount}} por mês acima do habitual, a maior parte em {{category}}: {{spent}}."
-    },
     "split": "Dividir {{amount}} de {{month}}",
     "kpi": {
       "partialMonths": "Receitas e despesas registradas em {{count}} de {{total}} meses",
       "income": "Entrou",
       "expense": "Saiu",
-      "usual": "normalmente {{usual}}",
-      "average": "{{avg}} por mês em média",
-      "averageUsual": "{{avg}} por mês em média, normalmente {{usual}}",
+      "average": "{{avg}} por mês",
       "savedShare": "da receita poupada",
-      "savedShareUsual": "da receita poupada, normalmente {{rate}}",
       "spentMore": "Gastou-se mais do que entrou",
       "fromSavings": "saiu das economias",
       "paidDown": "Dívida amortizada",
@@ -85,10 +71,9 @@
       "fromAccounts": "dos quais {{amount}} das contas",
       "splitExpense": "Dividir despesas, {{amount}}",
       "splitIncome": "Dividir receitas, {{amount}}",
-      "usualNote_one": "Normalmente: como em {{count}} mês antes de {{month}}.",
-      "usualNote_many": "Normalmente: como nos {{count}} meses antes de {{month}}.",
-      "usualNote_other": "Normalmente: como nos {{count}} meses antes de {{month}}.",
-      "fromAccountsAll": "das contas"
+      "fromAccountsAll": "das contas",
+      "spokenUsual": "{{value}}, normalmente {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Receitas e despesas por mês: {{from}} – {{to}}",
@@ -115,7 +100,14 @@
       "usualHint": "O habitual é a mediana: metade desses meses ficou acima, metade abaixo.",
       "againstUsual": "diferença para um mês comum",
       "againstUsualPerMonth": "diferença para um mês comum, por mês",
-      "noUsual": "não habitual"
+      "noUsual": "não habitual",
+      "compared": "comparado com {{period}}",
+      "comparedPerMonth": "comparado com {{period}}, por mês",
+      "noBase": "sem base",
+      "same": "igual",
+      "noCompareBase": "Não há categorias em {{period}} para comparar.",
+      "againstUsualShort": "diferença para o habitual: {{count}} m. antes de {{month}}",
+      "againstUsualShortPerMonth": "diferença para o habitual, por mês: {{count}} m. antes de {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} em {{period}}.",
@@ -127,19 +119,16 @@
       "from": "De onde veio {{month}}",
       "edit": "Alterar as categorias de {{month}}",
       "chart": "{{name}} por mês",
-      "otherSource": "outra origem"
+      "otherSource": "outra origem",
+      "against": "{{period}}: {{usual}}.",
+      "againstPerMonth": "{{period}}: {{usual}} por mês."
     },
     "income": {
-      "coverage": "As categorias de receitas começam em {{start}}: {{count}} de {{of}} meses do período.",
-      "oneOff": "Receitas pontuais de {{amount}} ({{names}}) não entram nas previsões."
+      "coverage": "As categorias de receitas começam em {{start}}: {{count}} de {{of}} meses do período."
     },
     "categories": {
       "lead": "Divida suas receitas e despesas por categoria.",
-      "unknown": "{{month}}: uma linha não tem taxa de câmbio, então não dá para calcular o que falta dividir.",
-      "left": "{{month}}: falta dividir {{expense}} de despesas e {{income}} de receitas.",
-      "leftExpense": "{{month}}: falta dividir {{expense}} de despesas.",
-      "leftIncome": "{{month}}: falta dividir {{income}} de receitas.",
-      "done": "{{month}}: tudo está dividido."
+      "unknown": "{{month}}: uma linha não tem taxa de câmbio, então não dá para calcular o que falta dividir."
     },
     "flow": {
       "title": "De onde veio o dinheiro e para onde foi",
@@ -149,13 +138,13 @@
       "linesExceed": "Em {{month}}, as categorias somam mais do que os valores do mês, então o gráfico não fecharia.",
       "linesExceedFix": "Corrigir as categorias de {{month}}",
       "empty": "Nada foi recebido durante {{period}}.",
-      "shares": "porcentagens da receita",
       "cameIn": "Entrou {{amount}}",
       "wentOut": "Saiu {{amount}}",
       "saved": "Poupado",
       "fromSavings": "Tirado das economias",
       "incomeNotSplit": "Receitas sem categoria",
-      "describe": "De onde: {{sources}}. Para onde: {{uses}}."
+      "describe": "De onde: {{sources}}. Para onde: {{uses}}.",
+      "oneOff": "pontual"
     },
     "people": {
       "title": "Por membro da família",
@@ -164,6 +153,33 @@
       "saved": "poupado",
       "savedRate": "poupado, {{rate}}",
       "overspent": "gasto a mais"
+    },
+    "room": {
+      "title": "Quanto você pode gastar por mês",
+      "week": "cerca de {{amount}} por semana",
+      "loans": "empréstimos",
+      "goals": "metas",
+      "usually": "normalmente",
+      "noIncome": "Não houve receitas.",
+      "describe": "Da receita média de {{income}}, os empréstimos levam {{loans}} e as metas {{goals}}; dá para gastar {{room}}.",
+      "usuallyOver": "Normalmente você gasta {{spent}}, {{amount}} a mais.",
+      "usuallyWithin": "Normalmente você gasta {{spent}}, sobram {{amount}}.",
+      "without_one": "Sem a meta cujo prazo já chegou: {{names}}.",
+      "without_many": "Sem as metas cujo prazo já chegou: {{names}}.",
+      "without_other": "Sem as metas cujo prazo já chegou: {{names}}."
+    },
+    "compare": {
+      "label": "Comparar",
+      "full": {
+        "usual": "Comparar com o habitual",
+        "prev": "Comparar com o período anterior",
+        "year": "Comparar com um ano atrás"
+      },
+      "short": {
+        "usual": "vs habitual",
+        "prev": "vs anterior",
+        "year": "um ano atrás"
+      }
     }
   },
   "capitalChange": {
@@ -176,6 +192,7 @@
       "downFxPer": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa são as taxas de câmbio: um {{base}} passou de {{from}} para {{to}} {{currency}}, ou seja, {{amount}}.",
       "downFxPlain": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa são as taxas de câmbio: {{amount}}.",
       "downSaved": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa é o que você poupou das receitas: {{amount}}.",
+      "downOverspent": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa: você gastou {{amount}} a mais do que ganhou.",
       "downDebtPaid": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa é a amortização de dívidas: {{amount}}.",
       "downEarlyInterest": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa são os juros das amortizações antecipadas: {{amount}}.",
       "downInvestments": "Em {{period}}, o patrimônio líquido caiu em {{change}}. A principal causa são os investimentos: {{amount}}.",
@@ -212,7 +229,6 @@
     },
     "rows": {
       "saved": "Poupado das receitas",
-      "savedSub": "receitas menos despesas",
       "overspent": "Gasto acima das receitas",
       "debtPaid": "Dívida amortizada",
       "debtPaidSub": "parcelas programadas sem os juros",

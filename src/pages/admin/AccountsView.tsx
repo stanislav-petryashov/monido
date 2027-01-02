@@ -365,7 +365,7 @@ export function AccountsView() {
       {canEdit && addingAcc && (
         <FormDialog title={t('data.accounts.newTitle')} submitLabel={t('data.accounts.create')} onSubmit={async () => { setValidationAttempt(n => n + 1); if (requiredAccountFields(newAccount).length) return false; return (await runCreate(createAccount)) ?? false }} busy={creating} beforeCancel={formRisk ? confirmDiscard : undefined} onCancel={() => setAddingAcc(false)}>
           <AccountFields validationAttempt={validationAttempt} invalidFields={validationAttempt ? requiredAccountFields(newAccount) : []} values={newAccount} onChange={patch => setNewAcc(a => ({ ...a, ...patch }))} members={members} currencies={currencies}
-            nameHint={t('data.accounts.nameHint')} namesId={namesId} />
+            namesId={namesId} />
         </FormDialog>
       )}
       <datalist id={namesId}>{[...new Set(accounts.map(a => a.bank))].map(n => <option key={n} value={n} />)}</datalist>

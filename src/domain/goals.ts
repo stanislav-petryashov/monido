@@ -434,6 +434,8 @@ export type PlanPreview = { noRate: true } | {
     steps: ReturnType<typeof shareSteps>
     status: GoalStatus
     projectedDate: string | null
+    /** Nothing is saved at all: it is not that other goals take the money */
+    noSavings: boolean
     /** The other goals whose month or first month with money moves (goalShifts, with the first months) */
     moves: PreviewMove[]
   } | null
@@ -469,7 +471,7 @@ export function planPreview(goals: GoalRow[], draft: GoalRow, saving: number | n
   })
   return {
     noRate: false, need: a.requiredMonthlyBase, order: at + 1,
-    plan: { steps: shareSteps(a.shares, thisMonth), status: a.status!, projectedDate: a.projectedDate, moves },
+    plan: { steps: shareSteps(a.shares, thisMonth), status: a.status!, projectedDate: a.projectedDate, noSavings: a.unreachableReason === 'no_savings', moves },
   }
 }
 

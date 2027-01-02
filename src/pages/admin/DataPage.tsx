@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode, type ComponentType } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import '../../styles/admin.css'
+import './fieldLabels'
 import { refreshSnapshot } from '../../lib/useFinanceData'
 import { PageActionSlot } from './ui/pageActionSlot'
 

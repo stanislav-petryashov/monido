@@ -40,8 +40,8 @@
       "date": "日期",
       "amount": "金额",
       "balance": "余额",
-      "active": "主动收入",
-      "passive": "被动收入",
+      "active": "工资和劳动收入",
+      "passive": "利息、租金、分红",
       "expense": "支出",
       "inCurrency": "{{label}}，{{currency}}"
     },
@@ -54,7 +54,6 @@
       "list": "账户",
       "empty": "还没有账户",
       "newTitle": "新账户",
-      "nameHint": "例如工资卡或定期存款",
       "create": "添加",
       "editTitle": "编辑账户",
       "history": "月度历史",
@@ -90,8 +89,7 @@
       "olderBalance_other": "未计入：{{count}}个账户的余额较旧"
     },
     "journal": {
-      "empty": "变更历史为空",
-      "emptyText": "对数据的每次修改都会显示在这里：改了什么、谁改的、何时改的。大多数修改可以用“撤销”还原；从文件恢复和删除所有数据则不能。",
+      "emptyText": "暂无修改。修改可以撤销；从文件恢复和删除所有数据则不能。",
       "who": "操作人",
       "viaClaude": "{{actor}}通过 Claude",
       "viaTelegram": "{{actor}}通过 Telegram",
@@ -323,7 +321,6 @@
       "csvExport": "导出 CSV",
       "csvSaved": "CSV 文件已保存",
       "csvFailed": "无法导出为 CSV",
-      "restoreNote": "使用从本应用下载的备份。",
       "restoreFromFile": "选择备份",
       "restoreTitle": "用备份替换所有数据？",
       "restoreText": "这将用所选文件替换所有财务数据和设置。登录凭据保持不变。当前数据库的副本会自动保留。",
@@ -350,12 +347,12 @@
       "rateRule": "从此日期起生效，直到该货币的下一个手动汇率。",
       "backupTitle": "数据库备份",
       "csvTitle": "CSV 表格",
-      "csvNote": "用于在电子表格中查看和分析。不能用于恢复数据。",
+      "csvNote": "不能用于恢复数据。",
       "filesPrivacy": "这些文件包含个人数据。请妥善保存。",
       "restoreWarning": "数据将被替换。我们会先保留当前数据库的副本。登录信息保持不变。",
       "dateFormat": "日期格式",
       "currencySearchShort": "代码或名称",
-      "returnMeaning": "用于“财务自由”目标的预测。如果你没有自己设置，则按{{rate}}%计算。",
+      "returnMeaning": "用于“财务自由”目标的预测。",
       "returnInput": "储蓄增长，每年 %",
       "returnShown": "储蓄增长：每年{{rate}}%",
       "returnInvalid": "0 到{{max}}%",
@@ -363,7 +360,6 @@
       "backupPreparing": "正在准备副本…"
     },
     "setup": {
-      "intro": "选择语言，添加家庭成员和货币。",
       "introAgain": "在每一步检查你当前的设置。",
       "steps": "设置步骤",
       "stepOf": "第{{n}}步，共{{count}}步：{{title}}",
@@ -401,23 +397,20 @@
       },
       "members": {
         "title": "家里有谁？",
-        "text": "添加所有有账户的人。他们不必登录，也不必记账。",
+        "text": "添加所有有账户的人。",
         "needOne": "请至少添加一个人",
         "name": "姓名"
       },
       "skipped": "已跳过设置。可在“设置 → 数据”中重新找到。",
       "currencies": {
         "title": "你使用哪些货币？",
-        "ratesHint": "汇率会自动下载。缺少的汇率可在“设置 → 常规 → 手动汇率”中添加。",
         "base": "主要货币",
         "baseHint": "合计以主要货币显示。账户货币保持不变。",
         "accounts": "账户货币",
-        "add": "添加货币",
-        "ratesTitle": "换算方式"
+        "add": "添加货币"
       },
       "block": {
         "title": "分步设置",
-        "text": "语言、家庭成员和货币。",
         "run": "打开分步设置",
         "note": "除非选择示例家庭，否则你的记录会保留。"
       },
@@ -519,7 +512,7 @@
         "saved": "提前还款已保存",
         "deleted": "提前还款已删除",
         "empty": "暂无",
-        "choose": "减少什么，以及效果如何",
+        "choose": "减少什么",
         "lastPayment": "最后一笔还款{{date}}",
         "insteadTerm_other": "原为{{date}}，少还{{count}}期",
         "payment": "月供{{amount}}",
@@ -539,7 +532,9 @@
           "reduce_term": "缩短期限",
           "reduce_payment": "降低月供"
         },
-        "editOn": "编辑{{date}}的提前还款"
+        "editOn": "编辑{{date}}的提前还款",
+        "dateRequired": "请输入还款日期",
+        "deleteTitle": "删除{{date}}的提前还款？"
       },
       "schedule": {
         "balanceAfter": "还款后余额",
@@ -556,9 +551,8 @@
         "all": "完整计划",
         "less": "仅即将到期的还款",
         "near": "近期还款",
-        "ofInterest": "其中利息{{amount}}",
         "withEarly": "另有提前还款{{amount}}",
-        "left": "剩余{{amount}}"
+        "left": "剩余"
       },
       "input": {
         "rate": "利率，每年 %",
@@ -572,7 +566,6 @@
       "reopenAction": "重新开启贷款",
       "reopenTitle": "重新开启贷款“{{name}}”？",
       "collateralNone": "无",
-      "collateralHint": "房产会显示家庭的房产净值以及贷款占其价值的比例。",
       "closeTotals": "共还款{{paid}}，其中利息{{interest}}。",
       "head": {
         "rate": "年利率{{rate}}",
@@ -601,7 +594,7 @@
         "payment": "每月{{payment}}",
         "paymentShare": "每月{{payment}}，占收入的{{share}}",
         "then": "从{{month}}起为{{payment}}",
-        "repaid": "已还{{pct}}",
+        "repaid": "已还",
         "until": "至{{month}}"
       },
       "summary": {
@@ -636,10 +629,10 @@
       "filledFigure": "{{filled}}/{{count}}",
       "filledLabel_other": "个账户已填写",
       "missingMore": "以及另外{{count}}个",
-      "reopen": "重新打开{{month}}",
-      "reopenTitle": "重新打开{{month}}？",
-      "reopenText": "本月的余额、收入和支出将从“概览”中消失，并回到“月度结算”。",
-      "reopenConfirm": "重新打开月份",
+      "reopen": "修改{{month}}",
+      "reopenTitle": "修改{{month}}？",
+      "reopenText": "已填写的内容会保留在字段中。",
+      "reopenConfirm": "打开月份",
       "closedToast": "{{month}}已结算",
       "reopenedToast": "{{month}}已重新打开",
       "allClosed": "所有月份都已结算",
@@ -679,7 +672,7 @@
       "listChanged": "账户列表已变化",
       "listChangedText": "请检查表格并重新结算月份",
       "closeFailed": "无法结算月份",
-      "reopenFailed": "无法重新打开月份",
+      "reopenFailed": "无法打开月份",
       "breakDown": "按分类",
       "breakDownFor": "按分类：{{account}}",
       "breakDownNotNumber": "<account/>，按分类拆分：不是数字",
@@ -695,7 +688,6 @@
       "undoUnchanged": "撤销",
       "operations": "收入和支出",
       "enterTitle": "结算{{month}}",
-      "balancesQuestion": "{{date}}每个账户里有多少钱？",
       "later": "接下来：{{months}}",
       "balanceAt": "截至{{date}}的余额",
       "unchangedHelp": "如果余额与上月相同且本月账户没有任何交易，请选择“无变动”。收入和支出将记为零。",
@@ -759,8 +751,7 @@
       },
       "changeLink": "是什么改变了我们的净资产",
       "yearResults": "年度总结",
-      "hintEntry": "录入每个账户的月末余额和当月收支。余额必填；只要录入了一项收入或支出，留空的就按零计算。收入按到账的净额录入：自己账户之间的转账、退款、收到的贷款和出售资产都不算收入。“按分类”说明一笔合计由哪些部分组成。未归入分类的部分显示在“收入和支出”页面。",
-      "noFlows": "本月没有收入和支出",
+      "hintEntry": "余额必填；只要录入了一项收入或支出，留空的就按零计算。",
       "transfersNote": "不要录入家庭成员之间以及自己账户之间的转账：它们既不是收入也不是支出。",
       "statement": "有银行账单？打开某个账户的收入和支出，选择“导入银行账单”，或<ask>通过 Claude 导入</ask>。",
       "accountsOn": "截至{{date}}的账户",
@@ -779,12 +770,15 @@
         "gapSoFar": "目前相差",
         "maybeExpense": "可能漏记了一笔支出。仍可结算本月。",
         "maybeIncome": "可能漏记了一笔收入。仍可结算本月。",
-        "maybeDeposit": "可能没有填写投资账户的转入或转出金额。仍可结算本月。"
+        "maybeDeposit": "可能没有填写投资账户的转入或转出金额。仍可结算本月。",
+        "maybeNew": "很可能是新账户“{{name}}”：里面的钱之前就有。仍可结算本月。",
+        "maybeZeros": "很可能是“{{name}}”：请检查其余额中零的个数。仍可结算本月。"
       },
       "depositedLabel": "本月转入 (+) 或转出 (−)，选填",
       "activeHelp": "通过工作获得的收入，例如税后工资、奖金或劳务报酬。",
       "passiveHelp": "储蓄或资产带来的收入，例如利息、股息或租金。",
-      "expenseHelp": "本月从此账户花出的钱。贷款还款请在贷款部分录入。"
+      "expenseHelp": "本月从此账户花出的钱。贷款还款请在贷款部分录入。",
+      "none": "没有"
     },
     "general": {
       "trackFlows": "每月记录收入和支出",
@@ -806,7 +800,7 @@
     },
     "history": {
       "title": "导入历史",
-      "lead": "从你自己的电子表格添加过去的月份。下载模板并填写。",
+      "lead": "来自你自己的电子表格的过去月份。",
       "formatTitle": "表格应该是什么样",
       "format": "每个月一行，每个账户一列，填写月末余额。或者每笔余额一行：月份、账户、余额、货币。中间的每个月都不能缺。收入和支出不会导入。",
       "endsAt": "表格中的最后一个月：{{month}}。之后的月份已经录入。",
@@ -895,7 +889,7 @@
       "minusIncome": "不带负号的",
       "allIncome": "都不是：全部是收入",
       "allExpense": "全部",
-      "check": "展开分组可查看其中的交易。不要计入家庭成员之间以及自己账户之间的转账：它们既不是收入也不是支出。",
+      "check": "不要计入家庭成员之间以及自己账户之间的转账：它们既不是收入也不是支出。",
       "groupCategory": "Monido 中的分类",
       "noCategory": "无分类",
       "skip": "不计入",
@@ -923,7 +917,7 @@
     },
     "statements": {
       "title": "导入多份银行账单",
-      "lead": "从银行文件中导入过去月份的收入、支出和余额。",
+      "lead": "来自银行文件的过去月份。",
       "filesText": "为每个账户选择一份 CSV 账单，时间跨度半年或更长。文件在本设备上读取，只保存按月的合计和你的回答。",
       "loansFirst": "如果有贷款，请先<loans>添加贷款</loans>：这样还款会与支出分开记录。",
       "chooseFiles": "选择账单",
@@ -1010,7 +1004,8 @@
         "salary": "薪资, 薪水, 代发工资, 工资收入, 工资薪金",
         "cashback": "返利, 奖励, 现金返还, 回馈金",
         "interest": "利息收入, 存款利息, 活期利息, 结息"
-      }
+      },
+      "section": "银行账单"
     }
   },
   "modules": {
@@ -1065,7 +1060,7 @@
           "incomeKind": "收入类型",
           "oneOff": "一次性",
           "oneOffLabel": "一次性收入",
-          "oneOffHint": "奖金、退税、奖品：不是每月都有的收入。",
+          "oneOffHint": "奖金、退税、奖品。计划不把它算在内；每年都发的十三薪不算一次性。",
           "incomeKindHint": "主动：工资、经营。被动：股息、利息、租金、补贴。",
           "fixedHint": "方向和收入类型无法更改：已有明细行依赖它们。",
           "mandatoryHint": "顾问据此算出还剩多少钱用于生活",
@@ -1110,7 +1105,7 @@
           "split": "已全部拆分",
           "loansAuto": "自动拆分",
           "addSource": "添加其他来源",
-          "editorNote": "账户合计不在这里修改：它们来自“月度结算”。Enter 保存，Esc 取消。",
+          "editorNote": "账户合计不在这里修改：它们来自“月度结算”。",
           "leftBoth": "收入：剩余 {{income}}，支出：{{expense}}",
           "leftIncome": "收入：剩余 {{amount}}",
           "leftExpense": "支出：剩余 {{amount}}",
@@ -1118,8 +1113,7 @@
           "incomeSplit": "的{{month}}收入已拆分",
           "leftExpenses": "剩余支出",
           "leftIncomes": "剩余收入",
-          "idle": "无变动：{{names}}。",
-          "paidLoan": "用于偿还贷款"
+          "idle": "无变动：{{names}}。"
         }
       },
       "accountCategories": {
@@ -1163,10 +1157,9 @@
         "since": "自购买以来{{change}}"
       },
       "changesAll_other": "同时修改该房产全部{{count}}条年度价值记录",
-      "firstValuation": "首次价值：从此该房产计入资产。以购买货币计。",
+      "firstValuation": "首次价值，以购买货币计",
       "enterAny": "录入价值",
       "equityOf": "房产净值{{equity}}",
-      "staleValue": "还没有{{year}}年的价值。按{{valued}}年的计算。",
       "allOwn": "无贷款",
       "editYear": "编辑{{year}}年的价值",
       "facts": {
@@ -1230,7 +1223,6 @@
       "table": {
         "change": "变化",
         "metaAll": "全部{{n}}个",
-        "metaLast": "最近{{n}}个，共{{total}}个",
         "noFlows": "此账户不保存收入或支出：只有月末余额。变化包括增长和存入。",
         "amountsIn": "金额以{{currency}}计",
         "transfers": "变化也包括账户之间的转账。"
@@ -1238,7 +1230,7 @@
     }
   },
   "family": {
-    "membersHint": "账户持有人及其个人设置。网站访问为可选。",
+    "membersHint": "网站访问为可选。",
     "pending": "已创建邀请",
     "disableAccess": "删除个人访问权限",
     "deleteTitle": "删除成员“{{name}}”？",

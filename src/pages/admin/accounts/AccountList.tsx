@@ -61,19 +61,22 @@ export function AccountList({ label, accounts, members, baseCurrency, who, selec
   const money = useMoney()
   const shown = listOrder(accounts).filter(a => who === null || a.acc.member === who)
 
-  const row = (a: ListAccount) => (
+  const row = (a: ListAccount) => {
+    const change = a.change === null ? null : signed(a.change, v => money(v, a.acc.currency))
+    return (
     <button key={a.key} type="button" aria-current={a.key === selected ? 'true' : undefined}
-      className="side-list__item record-row" onClick={() => onSelect(a.key)}>
+      className={change === null ? 'side-list__item record-row' : 'side-list__item record-row record-row--change'} onClick={() => onSelect(a.key)}>
       {/* no owner: a blank in the avatar's place keeps the names in one column */}
       {a.acc.member ? <OwnerAvatar member={a.acc.member} members={members} /> : <span className="lane__avatar holdings__noOwner" aria-hidden="true" />}
       <span className="record-row__name">{a.acc.bank}</span>
       <span className="record-row__bal num">{a.balance === undefined ? '' : money(a.balance, a.acc.currency)}</span>
       <span className="record-row__meta">{[
         ownerName(a.acc.member), a.olderMonth && t('data.accounts.onMonth', { month: fmtMonthYear(a.olderMonth) }),
-        a.change !== null && t('data.accounts.overMonth', { change: signed(a.change, v => money(v, a.acc.currency)) }),
       ].filter(Boolean).join(', ')}</span>
+      {change !== null && <span className="record-row__chg num"><span aria-hidden="true">{change}</span><span className="sr-only">{t('data.accounts.overMonth', { change })}</span></span>}
     </button>
-  )
+    )
+  }
 
   return (
     <div className="side-list acc-list" role="group" aria-label={label}>

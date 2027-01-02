@@ -1,36 +1,42 @@
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { EChartsType } from 'echarts/core'
 import { useTranslation } from 'react-i18next'
-import type { CapitalHistoryModel, CapitalSeriesKey } from '../../lib/capitalHistory'
-import { fmtDate, fmtMonth, fmtPct } from '../../lib/formatters'
+import type { CapitalHistoryModel } from '../../lib/capitalHistory'
+import { fmtDate, fmtMonth, fmtNum } from '../../lib/formatters'
 import { useDashboard } from '../../lib/dashboardState'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { PHONE, useMedia } from '../../lib/media'
-import { resolveColor } from '../../lib/chartColors'
+import { readCssPx, resolveColor } from '../../lib/chartColors'
+import { niceAxis, spread } from '../../lib/chartAxis'
 import { ThemedChart } from './ThemedChart'
 
 interface Props {
   model: CapitalHistoryModel
-  visibleSeries: CapitalSeriesKey[]
   selectedMonth: string | null
   onSelectMonth: (month: string, source: 'pointer' | 'keyboard') => void
   /** '100%' fills a parent of a definite height */
   height: number | '100%'
+  /** Net worth alone as a line from its own low, with a floating tooltip; without it, what the family has and owes with net worth between */
   overview?: boolean
 }
-const TOKENS = { capital: '--chart-1', assets: '--chart-2', liabilities: '--chart-3', capitalReal: '--text-3' } as const
+type SeriesKey = 'capital' | 'assets' | 'debts'
+const FIELD = { capital: 'netWorth', assets: 'assets', debts: 'liabilities' } as const
+const AXIS = { left: 44, top: 16, bottom: 32 }
+/** An end label's height: two lines of text */
+const LABEL_HEIGHT = 46
+
 const REPLACE_SERIES = ['series']
 const key = (name: string) => `pages.netWorth.historyPanel.${name}`
 
 /** ECharts draws marks; every tooltip and accessible money label is current React text. */
-export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, height, overview = false }: Props) {
+export function AreaChart({ model, selectedMonth, onSelectMonth, height, overview = false }: Props) {
   const { t } = useTranslation()
   const { fmt, fmtCompact } = useDashboard()
   const { hidden } = usePrivacy()
   const phone = useMedia(PHONE)
   const id = useId()
   const [interaction, setInteraction] = useState<{ month: string; source: 'pointer' | 'keyboard'; shown: boolean; revision: string } | null>(null)
-  const revision = JSON.stringify([model, visibleSeries])
+  const revision = JSON.stringify(model)
   const latest = useRef({ model, selectedMonth, onSelectMonth, revision })
   const instance = useRef<EChartsType | null>(null)
   const detach = useRef<(() => void) | null>(null)
@@ -89,31 +95,51 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
   }), [])
   const index = model.selected.findIndex(m => m.month === selectedMonth)
   const selected = model.selected[index]
-  const shownSeries = model.series.filter(s => visibleSeries.includes(s.key))
-  const rows = shownSeries.map(s => {
-    const amount = s.amounts[index], value = s.values[index]
-    return { ...s, amount: amount == null || !Number.isFinite(amount) ? t(key('unavailableValue')) : hidden ? PRIVACY_MASK : fmt(amount),
-      percent: s.unavailableReason ? t(key(s.unavailableReason)) : value == null ? t(key('unavailableValue')) : fmtPct(value, { sign: true, preserveNonzero: true }) }
+  const amountOf = (k: SeriesKey, point = selected?.point) => {
+    const v = point?.[FIELD[k]]
+    return v !== undefined && Number.isFinite(v) ? v : null
+  }
+  const column = (k: SeriesKey) => model.selected.map(m => amountOf(k, m.point))
+  // without a debt all there is is net worth: one line
+  const owes = !overview && column('debts').some(v => v)
+  const keys: SeriesKey[] = owes ? ['assets', 'capital', 'debts'] : ['capital']
+  const name = (k: SeriesKey) => t(key(overview ? k : `end.${k}`))
+  const rows = keys.map(k => {
+    const v = amountOf(k)
+    return { key: k, amount: v === null ? t(key('unavailableValue')) : hidden ? PRIVACY_MASK : fmt(v) }
   })
   const date = <p className="capital-chart__date">{selected ? fmtMonth(selected.month) : t(key('empty'))}</p>
   const values = <dl className="capital-chart__values">{rows.map(s => <div key={s.key}>
-      <dt><i aria-hidden="true" style={{ background: `var(${TOKENS[s.key]})` }} />{t(key(s.key))}</dt>
-      <dd>{s.amount}{model.unit === 'percent' && <span>{s.percent}</span>}</dd>
+      <dt>{overview && <i aria-hidden="true" />}{name(s.key)}</dt>
+      <dd>{s.amount}</dd>
     </div>)}</dl>
-  const baseNote = model.baseMonth && <p className="note">{t(key('base'), { month: fmtMonth(model.baseMonth) })}</p>
-  const details = <>{date}{selected?.point ? values : <p className="note">{t(key('missingMonth'))}</p>}{baseNote}</>
+  const details = <>{date}{selected?.point ? values : <p className="note">{t(key('missingMonth'))}</p>}</>
+  // the end labels stay where the lines end; the amounts in them are the chosen month's
+  const axis = niceAxis([...column('assets'), ...column('debts')].filter(v => v !== null))
+  const end = model.selected.findLast(m => m.point)?.point
+  // net worth is named in the middle of its fill; without debts it is a line of its own
+  const endsAt = (k: SeriesKey) => k === 'capital' && keys.length > 1 ? ((amountOf('debts', end) ?? 0) + (amountOf('assets', end) ?? 0)) / 2 : amountOf(k, end) ?? 0
+  const plotHeight = typeof height === 'number' ? height - AXIS.top - AXIS.bottom : 0
+  const labelAt = overview ? [] : spread(keys.map(k => AXIS.top + (axis.max - endsAt(k)) / (axis.max - axis.min) * plotHeight), LABEL_HEIGHT, AXIS.top + plotHeight)
+  const atEnd = index === model.selected.length - 1
   // the tooltip stands beside the point, on the side with room; 28px and 96px: the plot's right margin and the widest axis labels
   const at = model.selected.length > 1 ? index / (model.selected.length - 1) : 0
   const edge = at > .5 ? 'right' : 'left'
   const offset = edge === 'right' ? `100% - ${at} * (100% - 28px) + var(--sp-2)` : `96px + ${at} * (100% - 124px) + var(--sp-2)`
   const beside = { [edge]: `calc(${offset})`, maxWidth: `calc(100% - (${offset}))` }
-  const describe = !selected ? t(key('empty')) : !selected.point ? `${fmtMonth(selected.month)}; ${t(key('missingMonth'))}` : [fmtMonth(selected.month), ...rows.map(s => `${t(key(s.key))}: ${s.amount}${model.unit === 'percent' ? ` (${s.percent})` : ''}`)].join('; ')
+  const describe = !selected ? t(key('empty')) : !selected.point ? `${fmtMonth(selected.month)}; ${t(key('missingMonth'))}` : [fmtMonth(selected.month), ...rows.map(s => `${name(s.key)}: ${s.amount}`)].join('; ')
   const active = interaction?.revision === revision && interaction.month === selectedMonth
   const hide = () => setInteraction(old => old?.shown ? { ...old, shown: false } : old)
+  // the history's labels go back to the latest month once the pointer is gone; under a finger the choice stays
+  const leave = () => {
+    hide()
+    const last = model.selected.at(-1)?.month
+    if (!overview && last && !atEnd) onSelectMonth(last, 'pointer')
+  }
   return <div className="capital-chart">
     {/* under a finger the tooltip would cover the line: on a phone the month is read above it, its rows always there so the chart does not jump */}
-    {phone && <div className="capital-chart__readout" aria-hidden="true">{date}{values}{baseNote}</div>}
-    <div className="capital-chart__plot" role="group" aria-label={t(key('graph'))} aria-describedby={`${id}-help ${id}-details`} tabIndex={0} onPointerLeave={e => { if (e.pointerType !== 'touch') hide() }} onBlur={hide}
+    {overview && phone && <div className="capital-chart__readout" aria-hidden="true">{date}{values}</div>}
+    <div className="capital-chart__plot" role="group" aria-label={t(key('graph'))} aria-describedby={`${id}-help ${id}-details`} tabIndex={0} onPointerLeave={e => { if (e.pointerType !== 'touch') leave() }} onBlur={hide}
       onKeyDown={e => {
         if (e.key === 'Escape') { hide(); return }
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -125,38 +151,57 @@ export function AreaChart({ model, visibleSeries, selectedMonth, onSelectMonth, 
       }}>
       <span id={`${id}-help`} className="sr-only">{t(key('instructions'))}</span>
       <ThemedChart height={height} onEvents={events} onChartReady={ready} replaceMerge={REPLACE_SERIES} buildOption={() => {
-        const plotted = shownSeries.filter(s => !s.unavailableReason)
-        const hasValues = plotted.some(s => s.values.some(v => v !== null))
-        const years = overview && model.selected.length > 24
-        const axisLine = overview ? { show: true, onZero: false, lineStyle: { color: resolveColor('--text-3') } } : undefined
-        return {
+        const shared = {
           animation: false, aria: { enabled: true, label: { description: describe } },
           tooltip: { trigger: 'axis', showContent: false, triggerOn: 'none' }, axisPointer: { triggerOn: 'mousemove|click' },
+        }
+        const months = model.selected.map(m => m.month)
+        const pointer = { type: 'dashed', color: resolveColor('--text-3') }
+        if (!overview) {
+          const unit = [1e9, 1e6, 1e3].find(u => axis.max >= u * 10 || (axis.max >= u && u > 1e3)) ?? 1
+          const assets = column('assets'), debts = column('debts')
+          const gap = assets.map((v, i) => { const d = debts[i]; return v === null || d === null ? null : v - d })
+          const line = (id: string, data: (number | null)[], token: string) => ({
+            id, type: 'line', data: data.map((value, i) => ({ value, symbolSize: value !== null && data[i - 1] == null && data[i + 1] == null ? 5 : 0 })),
+            symbol: 'circle', lineStyle: { width: 1.5, color: resolveColor(token) }, itemStyle: { color: resolveColor(token) }, z: 3,
+          })
+          // the fill between the lines: the debts as an undrawn base, and on it what is above them or below
+          const fill = (id: string, data: (number | null)[], token?: string) => ({
+            id, type: 'line', data, stack: 'gap', stackStrategy: 'all', symbol: 'none', silent: true, lineStyle: { width: 0 }, ...(token && { areaStyle: { color: resolveColor(token), opacity: 1 } }),
+          })
+          return {
+            ...shared,
+            grid: { ...AXIS, right: readCssPx('--fs-meta', 12) * 11 },
+            xAxis: { type: 'category', boundaryGap: false, data: months,
+              axisLabel: { formatter: fmtDate, hideOverlap: true, showMinLabel: true, showMaxLabel: true, alignMinLabel: 'left', alignMaxLabel: 'right', interval: (i: number, ym: string) => i === 0 || i === months.length - 1 || ym.endsWith('-01') },
+              axisPointer: { show: !atEnd, snap: false, lineStyle: pointer, label: { show: true, formatter: ({ value }: { value: string }) => fmtDate(value), color: resolveColor('--text-1'), backgroundColor: resolveColor('--raised') } } },
+            yAxis: { type: 'value', min: axis.min, max: axis.max, interval: axis.step, axisLabel: { formatter: (v: number) => hidden ? PRIVACY_MASK : fmtNum(v / unit, 2) } },
+            series: [
+              fill('fill-base', debts), fill('fill', gap.map(v => v === null ? null : Math.max(0, v)), '--primary-8'), fill('fill-under', gap.map(v => v === null ? null : Math.min(0, v)), '--bar-soft'),
+              line('assets', assets, '--text-2'), ...(owes ? [line('debts', debts, '--chart-3')] : []),
+            ],
+          }
+        }
+        const data = column('capital'), last = data.findLastIndex(v => v !== null)
+        const years = model.selected.length > 24
+        const axisLine = { show: true, onZero: false, lineStyle: { color: resolveColor('--text-3') } }
+        const color = resolveColor('--chart-1')
+        return {
+          ...shared,
           // right: room for half of the last month's label, centred on the plot's right edge (boundaryGap: false)
-          grid: { left: 4, right: 28, top: 16, bottom: overview ? 8 : 40, containLabel: true },
-          xAxis: { axisLine, splitLine: overview ? { show: true, lineStyle: { color: resolveColor('--rule'), type: 'dashed' } } : undefined, type: 'category', boundaryGap: false, data: model.selected.map(m => m.month), axisLabel: { formatter: years ? (ym: string) => ym.slice(0, 4) : fmtDate, hideOverlap: true, interval: years ? (_: number, ym: string) => ym.endsWith('-01') : 'auto', showMaxLabel: true },
-            axisPointer: { show: true, snap: false, label: { show: false }, lineStyle: { type: 'dashed', color: resolveColor('--text-3') } } },
-          yAxis: { axisLine, type: 'value', scale: true, splitNumber: overview ? 5 : 3, min: hasValues ? null : 0, max: hasValues ? null : 1, axisLabel: { show: hasValues, formatter: (v: number) => model.unit === 'percent' ? fmtPct(v, { preserveNonzero: true }) : hidden ? PRIVACY_MASK : fmtCompact(v) } },
-          series: plotted.flatMap(s => {
-            const last = s.values.findLastIndex(v => v !== null), previous = s.values.findLastIndex((v, i) => v !== null && i < last)
-            const hue = resolveColor(TOKENS[s.key])
-            // Net worth is the main series: its past is ink (--bar), only the last segment and the end dot are blue. That is a
-            // second series over the same months, which keeps the axis tooltip and the accessible summary as they are: both
-            // read the months, not the series. Assets and loans keep their hue whole, so the three lines stay apart.
-            const now = s.key === 'capital'
-            const line = (id: string, color: string, data: (number | null)[], connectNulls: boolean, marker: boolean) => ({
-              // net worth in today's money: a dashed muted line beside the nominal one, never the main series
-              id, name: t(key(s.key)), type: 'line', smooth: false, connectNulls, showSymbol: true, symbol: 'emptyCircle', lineStyle: { width: 2, color, type: s.key === 'capitalReal' ? 'dashed' : 'solid' }, itemStyle: { color },
-              data: data.map((value, i) => ({ value, symbolSize: marker && value !== null && i === last ? 7 : 0 })),
-            })
-            if (!now || overview) return [{ ...line(s.key, hue, s.values, false, true), ...(overview && { areaStyle: { color: resolveColor('--primary-16'), origin: 'start' } }) }]
-            // the last segment: the end point and the one before it (a missing month between them is bridged)
-            const ends = s.values.map((v, i) => (i === last || i === previous ? v : null))
-            return [line(s.key, resolveColor('--bar'), s.values, false, false), line(`${s.key}-now`, hue, ends, true, true)]
-          }),
+          grid: { left: 4, right: 28, top: 16, bottom: 8, containLabel: true },
+          xAxis: { axisLine, splitLine: { show: true, lineStyle: { color: resolveColor('--rule'), type: 'dashed' } }, type: 'category', boundaryGap: false, data: months, axisLabel: { formatter: years ? (ym: string) => ym.slice(0, 4) : fmtDate, hideOverlap: true, interval: years ? (_: number, ym: string) => ym.endsWith('-01') : 'auto', showMaxLabel: true },
+            axisPointer: { show: true, snap: false, label: { show: false }, lineStyle: pointer } },
+          yAxis: { axisLine, type: 'value', scale: true, splitNumber: 5, min: last < 0 ? 0 : null, max: last < 0 ? 1 : null, axisLabel: { show: last >= 0, formatter: (v: number) => hidden ? PRIVACY_MASK : fmtCompact(v) } },
+          series: [{ id: 'capital', name: name('capital'), type: 'line', smooth: false, connectNulls: false, showSymbol: true, symbol: 'emptyCircle', lineStyle: { width: 2, color }, itemStyle: { color },
+            data: data.map((value, i) => ({ value, symbolSize: value !== null && i === last ? 7 : 0 })) }],
         }
       }} />
-      {!phone && active && interaction?.shown && <div className="capital-chart__tooltip" aria-hidden="true" style={beside}>{details}</div>}
+      {!overview && <div className="capital-chart__ends" aria-hidden="true">{keys.map((k, i) => {
+        const v = amountOf(k)
+        return <p key={k} className={`capital-chart__end capital-chart__end--${k}`} style={{ top: labelAt[i] }}>{name(k)}<b>{v === null ? '—' : hidden ? PRIVACY_MASK : fmtCompact(v, 1)}</b></p>
+      })}</div>}
+      {overview && !phone && active && interaction?.shown && <div className="capital-chart__tooltip" aria-hidden="true" style={beside}>{details}</div>}
     </div>
     <div id={`${id}-details`} className="sr-only" role="group" aria-label={t(key('selected'))}>{details}</div>
     <div className="sr-only" aria-live="polite" aria-atomic="true">{active && interaction?.source === 'keyboard' ? describe : ''}</div>

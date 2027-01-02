@@ -110,7 +110,7 @@ export function WhatHappens({ preview, currency, was, fmt, ask = false }: WhatHa
         key: 'gets',
         text: p.steps.now > 0
           ? (later ? t('goalsPage.preview.getsLater', { now: fmt(p.steps.now), later: fmt(later.perMonthBase), month: later.month }) : t('goalsPage.preview.gets', { now: fmt(p.steps.now) }))
-          : later ? t('goalsPage.preview.getsFrom', { month: later.month, later: fmt(later.perMonthBase) }) : t('goalsPage.preview.getsNone'),
+          : later ? t('goalsPage.preview.getsFrom', { month: later.month, later: fmt(later.perMonthBase) }) : t(p.noSavings ? 'goalsPage.preview.noSavings' : 'goalsPage.preview.getsNone'),
       })
       lines.push(p.status === 'on_track' || p.status === 'done'
         ? { key: 'status', text: t('goalsPage.preview.onTrack', { month: p.projectedDate ?? '' }), tone: 'gl-ok' }

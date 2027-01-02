@@ -1,5 +1,5 @@
 // Question-led financial analysis. Every result uses closed monthly observations; unknown is never zero.
-import { averagedRows, fundExpense, PLAN_MONTHS } from './cashflow'
+import { fundExpense, planYear } from './cashflow'
 import { MONTH_RE, shiftMonth } from './dates'
 import { round2 } from './fx'
 import type { FinanceSnapshot } from './types'
@@ -25,9 +25,7 @@ export function monthFlow(s: FinanceSnapshot, month: string): { income: number; 
 export function monthsLasting(s: FinanceSnapshot, incomeLeft: 0 | 0.5): { months: number | null; covers: boolean; money: number; expense: number; income: number } | null {
   const year = s.cashflow.avg12m, money = s.moneyAtHand, expense = fundExpense(year)
   if (money === null || !expense) return null
-  const averaged = new Set(averagedRows(s.cashflow.rows, s.asOf.closedMonth, PLAN_MONTHS).map(r => r.month))
-  const oneOff = s.income.months.filter(m => averaged.has(m.month)).flatMap(m => m.categories).filter(c => c.oneOff).reduce((sum, c) => sum + (c.amountBase ?? 0), 0)
-  const income = round2(Math.max(0, year.incomePerMonth - oneOff / year.months))
+  const { income } = planYear(s)
   const gap = expense - income * incomeLeft
   return { months: gap > 0 ? round2(money / gap) : null, covers: gap <= 0, money, expense, income }
 }

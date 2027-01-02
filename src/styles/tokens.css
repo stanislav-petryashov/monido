@@ -545,6 +545,8 @@ h2 { text-wrap: balance; }
 .switch[aria-checked='true']::before { background: var(--primary); border-color: var(--primary); }
 .switch[aria-checked='true'] .switch__thumb { transform: translateX(16px); background: var(--paper); }
 .switch:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--r-control); }
+/* a switch with its name beside it, pressed as one */
+.switch-field { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 44px; color: var(--text-2); font-size: var(--fs-sm); cursor: pointer; }
 .switch[aria-disabled='true'] { cursor: default; opacity: .6; }
 
 /* ── Focus & press states ─────────────────────────────────────────── */
@@ -620,7 +622,7 @@ summary:focus-visible {
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
-:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value, .close-bar__value,
+:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value,
   .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */

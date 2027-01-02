@@ -6,7 +6,7 @@ import { useCan } from '../../lib/rights'
 import { useSnapshot } from '../../lib/useFinanceData'
 import { setQueryParams } from '../../lib/queryAddress'
 
-/** The subtitle: how many goals make their deadlines; none for a single goal, whose own figures say it */
+/** The subtitle: why the goals have no forecast, or that there is none yet */
 export function GoalsFinding() {
   const { t } = useTranslation()
   const snapshot = useSnapshot().data
@@ -14,10 +14,8 @@ export function GoalsFinding() {
   const plan = snapshot.goals.plan
   const count = snapshot.goals.items.length
   if (count === 0) return <>{t('goalsPage.findingNone')}</>
-  if (count === 1) return null
-  if (plan.monthlySavingsBase === null) return <>{t(snapshot.trackFlows ? 'goalsPage.onTimeNoMonths' : 'goalsPage.onTimeOff')}</>
-  const onTime = plan.allocations.filter(a => a.status === 'on_track' || a.status === 'done').length
-  return <>{t('goalsPage.onTime', { onTime, count })}</>
+  if (count > 1 && plan.monthlySavingsBase === null) return <>{t(snapshot.trackFlows ? 'goalsPage.onTimeNoMonths' : 'goalsPage.onTimeOff')}</>
+  return null
 }
 
 /** The title row's «Add goal»: opens the new-goal dialog through `?new=1`. None for a viewer */

@@ -1,5 +1,6 @@
 import { latestMonth, monthOf, shiftMonth } from './dates'
 import { convertRounded, round2, roundTo } from './fx'
+import type { CategorisedMonth } from './spending'
 import type { CashflowInput, CashflowRowBase, LoanPaymentInput, MonthFlow, MonthTotals, RateLookup, SavingsSummary } from './types'
 
 /** Every row converted to the `base` currency at the rate of the first day of its month. */
@@ -129,6 +130,26 @@ export function summarize(rows: CashflowRowBase[], endMonth: string | null, mont
     netPerMonth: round2(income - expense),
     ratePct: savingsRate(t.income, t.expense),
   }
+}
+
+interface PlanSource {
+  asOf: { closedMonth: string | null }
+  cashflow: { rows: CashflowRowBase[]; avg12m: SavingsSummary }
+  income: { months: CategorisedMonth[] }
+}
+
+/** The closed months' income filed under one-off categories (a bonus, a tax refund), by month; an amount without a rate counts as none */
+export const oneOffIncome = (month: CategorisedMonth): number => month.categories.reduce((sum, c) => sum + (c.oneOff ? c.amountBase ?? 0 : 0), 0)
+
+/**
+ * What the goals, the spending money and the advisor plan with: the year's averages (`avg12m`) without the income that is not
+ * expected to repeat. One-off expenses stay in: a family meets some every year.
+ */
+export function planYear({ asOf, cashflow: { rows, avg12m }, income }: PlanSource): { months: number; income: number; expense: number; net: number } {
+  const averaged = new Set(averagedRows(rows, asOf.closedMonth, PLAN_MONTHS).map(r => r.month))
+  const oneOff = income.months.filter(m => averaged.has(m.month)).reduce((sum, m) => sum + oneOffIncome(m), 0)
+  const regular = round2(Math.max(0, avg12m.incomePerMonth - oneOff / Math.max(1, avg12m.months)))
+  return { months: avg12m.months, income: regular, expense: avg12m.expensePerMonth, net: round2(regular - avg12m.expensePerMonth) }
 }
 
 /** What an emergency fund is counted in months of: the year's average monthly expenses (`avg12m`, loan payments included); null — no month with flows. One yardstick for health, the advisor and Available money. */

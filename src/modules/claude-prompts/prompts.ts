@@ -1,3 +1,4 @@
+import { extraForAll } from '../../domain/goals'
 import { emergencyFundMonths, HEALTH_KEYS } from '../../domain/health'
 import { METRICS, type MetricKey } from '../../domain/metricCatalog'
 import { partialCapitalMonths } from '../../domain/overviewBlocks'
@@ -78,9 +79,10 @@ function summaryLines(s: FinanceSnapshot, key: MetricKey, f: PromptFormat): stri
   if (s.goals.fire) goals.push(`FIRE ${fmtNum(s.goals.fire.progressPct)}%`)
   const plan = s.goals.plan
   if (plan.totalRequiredBase > 0 && plan.surplusBase !== null) {
-    goals.push(plan.surplusBase >= 0
-      ? t(`${S}.surplus`, { value: f.money(plan.surplusBase) })
-      : t(`${S}.shortfall`, { value: f.money(-plan.surplusBase) }))
+    // the figure Goals and Overview show: what to add so that every goal makes its deadline; null — one cannot any more
+    const extra = extraForAll(s, plan.monthlySavingsBase)
+    if (extra) goals.push(t(`${S}.shortfall`, { value: f.money(extra) }))
+    else if (extra === 0 && plan.surplusBase >= 0) goals.push(t(`${S}.surplus`, { value: f.money(plan.surplusBase) }))
   }
   if (goals.length) lines.push(t(`${S}.goals`, { list: goals.join('; ') }))
   return lines

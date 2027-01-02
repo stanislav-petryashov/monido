@@ -8,10 +8,9 @@ describe('SetupBlock', () => {
   beforeEach(() => { stubApi(); window.history.replaceState(null, '', '/settings/backup') })
   afterEach(() => { resetAuth() })
 
-  it('describes the setup and opens /setup', () => {
+  it('opens /setup', () => {
     renderAdmin(<SetupBlock />)
     expect(screen.getByRole('heading', { name: 'Step-by-step setup' })).toBeInTheDocument()
-    expect(screen.getByText(/Language, family members and currencies/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Open the setup' }))
     expect(window.location.pathname).toBe('/setup')
   })

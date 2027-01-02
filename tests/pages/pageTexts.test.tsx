@@ -22,7 +22,7 @@ describe('the login screen', () => {
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
     await withLanguage('ru-RU', async () => {
       await waitFor(() => expect(screen.getByRole('button', { name: ru('auth.signIn') })).toBeInTheDocument())
-      expect(screen.getByLabelText(ru('auth.password'))).toBeInTheDocument()
+      expect(screen.getByLabelText(ru('auth.familyPassword'))).toBeInTheDocument()
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(ru('app.title'))
     })
   })
@@ -31,7 +31,7 @@ describe('the login screen', () => {
     setAuth({ mode: 'password', authenticated: false })
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') }))
     renderWithClient(<AuthGate><span>app</span></AuthGate>)
-    fireEvent.change(await screen.findByLabelText('Password'), { target: { value: 'x' } })
+    fireEvent.change(await screen.findByLabelText('Family password'), { target: { value: 'x' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('The server is unreachable')
     await act(() => applyFamilyLanguage('ru-RU'))
@@ -45,7 +45,7 @@ describe('the login screen', () => {
   it('says to wait on a 429 even when the body carries no code', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({}, 429)))
     render(<Login />)
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'x' } })
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'x' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Too many attempts. Wait a minute')
   })

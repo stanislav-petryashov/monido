@@ -18,7 +18,7 @@ export const PT_BR: FamilyProfile = {
   rates: { currency: 'BRL', perUsdByMonth: BRL_PER_USD_BY_MONTH },
   inflationRate: 4.5,
   checking: {
-    salary: [14000, 15000, 16000], bonus: 15000,
+    salary: [14000, 15000, 16000], bonus: 15000, bonusYearly: true,
     expense: { base: 8800, swing: 800, december: 2500 },
     balance: { start: 18000, slope: 120, swing: 1800, december: 2500 },
   },

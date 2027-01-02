@@ -19,7 +19,7 @@ describe('Login', () => {
 
   it('shows the typed password on request and hides it again', () => {
     render(<Login />)
-    const field = screen.getByLabelText('Password')
+    const field = screen.getByLabelText('Family password')
     const eye = screen.getByRole('button', { name: 'Show password' })
     expect(field).toHaveAttribute('type', 'password')
     fireEvent.click(eye)
@@ -31,16 +31,16 @@ describe('Login', () => {
 
   it('names the field by its caption alone, not with the eye inside the same label', () => {
     render(<Login />)
-    const field = screen.getByLabelText('Password')
-    expect(document.getElementById(field.getAttribute('aria-labelledby') ?? '')).toHaveTextContent(/^Password$/)
+    const field = screen.getByLabelText('Family password')
+    expect(document.getElementById(field.getAttribute('aria-labelledby') ?? '')).toHaveTextContent(/^Family password$/)
   })
 
-  it('reads where the password lives with the field, and the error once there is one', async () => {
+  it('a wrong password is read with the field, and with it whom to ask', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({ error: { code: 'wrong_password' } }, 401)))
     render(<Login />)
-    const field = screen.getByLabelText('Password')
+    const field = screen.getByLabelText('Family password')
     const described = () => (field.getAttribute('aria-describedby') ?? '').split(' ').map(id => document.getElementById(id)?.textContent)
-    expect(described()).toEqual([expect.stringContaining('Forgot the password?')])
+    expect(field).not.toHaveAttribute('aria-describedby')
     fireEvent.change(field, { target: { value: 'nope' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
@@ -50,17 +50,17 @@ describe('Login', () => {
   it('submits the password and shows the server error', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({ error: { code: 'wrong_password' } }, 401)))
     render(<Login />)
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'nope' } })
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'nope' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Wrong password'))
-    expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText('Family password')).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled()
   })
 
   it('words the error again in the new language after a switch', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({ error: { code: 'wrong_password' } }, 401)))
     render(<Login />)
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'nope' } })
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'nope' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Wrong password'))
     await withLanguage('ru-RU', () => waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(ru('errors.wrong_password'))))
@@ -69,7 +69,7 @@ describe('Login', () => {
   it('explains a cookie the browser did not keep (https APP_URL opened over http)', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (url === '/api/auth' ? json({ mode: 'password', authenticated: false }) : json({ ok: true }))))
     render(<Login />)
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'correct horse' } })
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'correct horse' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('The browser did not keep the cookie: open the site at the APP_URL address (https)'))
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled()
@@ -81,15 +81,20 @@ describe('Login', () => {
     render(<Login />)
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(fetchMock).not.toHaveBeenCalled()
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'x' } })
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'x' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Too many attempts. Wait a minute'))
   })
 })
 
 describe('Login forgot line', () => {
-  it('the password screen shows the new forgot line, no .env', () => {
+  it('comes with a wrong password, not before it, and names no .env', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => json({ error: { code: 'wrong_password' } }, 401)))
     render(<Login />)
+    expect(screen.queryByText(/Forgot the password\?/)).toBeNull()
+    fireEvent.change(screen.getByLabelText('Family password'), { target: { value: 'nope' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+    await screen.findByRole('alert')
     expect(screen.getByText(/Forgot the password\?/)).toHaveTextContent('Ask the family member who manages the settings')
     expect(document.body.textContent).not.toContain('.env')
   })

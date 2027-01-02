@@ -82,7 +82,7 @@ describe('Overview setup notices', () => {
 })
 
 describe('Overview', () => {
-  it('shares owner and period with the ledger while goals keep their family scope', () => {
+  it('shares owner and period with the ledger; goals and health, which are of the family, leave the page of one person', () => {
     const base = withGoals()
     const accounts = base.capital!.accounts
     const snapshot = { ...base, balanceHistory: ['2026-08', '2026-09'].map(month => ({ month, accounts, realEstate: [], loans: [] })) }
@@ -93,7 +93,8 @@ describe('Overview', () => {
     expect(within(filter).queryByRole('button', { name: 'No member' })).toBeNull()
     fireEvent.click(within(filter).getByRole('button', { name: new RegExp(owner) }))
     expect(screen.getByText('Personal net worth')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Family goals' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Family goals' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Financial health' })).toBeNull()
     const list = document.querySelector<HTMLElement>('.capital .row-list')!
     // the owner is chosen in the filter above: the rows do not repeat the name
     expect(within(list).queryByText(owner)).toBeNull()
@@ -305,7 +306,7 @@ describe('what was put aside and the savings', () => {
 describe('Stability card', () => {
   it('answers three questions, each with its zone, and leads to every metric', () => {
     renderPage(<Overview />, demo())
-    expect(['Is there a reserve?', 'Do debts weigh on you?', 'Is the money growing?'].map(name => screen.getByRole('heading', { name }).closest('section')!.querySelectorAll('.chip').length)).toEqual([1, 1, 1])
+    for (const name of ['Is there a reserve?', 'Do debts weigh on you?', 'Is the money growing?']) expect(screen.getByRole('heading', { name }).closest('section')!.querySelector('.row-list__value')).toHaveTextContent(/\d.*(Excellent|Good|Needs work|Critical)$/)
     expect(screen.getByRole('link', { name: 'All metrics' })).toHaveAttribute('href', expect.stringContaining('/health'))
   })
 

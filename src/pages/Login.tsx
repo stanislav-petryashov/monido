@@ -243,10 +243,10 @@ export function Login() {
       <form className="form-stack" onSubmit={submit}>
         {demo ? <h2 className="login__title">{t('demo.login.title')}</h2> : <h1 className="login__title">{t('app.title')}</h1>}
         {demo
-          ? <DemoIntro demo={demo} locked={busy || switching} onSwitching={setSwitching} />
-          : <p className="login__subtitle">{t('auth.subtitle')}</p>}
-        {/* the demo's password is filled in and named under the field; a family is told whom to ask */}
-        <Field label={t('auth.password')} hint={demo ? undefined : t('auth.forgot')}>
+          && <DemoIntro demo={demo} locked={busy || switching} onSwitching={setSwitching} />}
+        {/* `error` keeps the line under the field mounted, so the hint does not remount the input under the cursor.
+            The demo's password is filled in and named under the field; a family is told whom to ask once it did not fit */}
+        <Field label={t(demo ? 'auth.password' : 'auth.familyPassword')} error={undefined} hint={!demo && error?.status === 401 ? t('auth.forgot') : undefined}>
           <PasswordInput autoFocus={!demo} value={password} onChange={setPassword} aria-describedby={error ? errorId : undefined} invalid={error?.status === 401} />
         </Field>
         {demo && (

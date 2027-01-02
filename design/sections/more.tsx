@@ -13,7 +13,6 @@ import { MetricExplainer } from '../../src/components/cards/MetricExplainer'
 import { RecordKpis } from '../../src/components/cards/RecordKpis'
 import { StatRow } from '../../src/components/cards/StatRow'
 import { StatusCard } from '../../src/components/cards/StatusCard'
-import { ZoneChip } from '../../src/components/cards/ZoneChip'
 import { ZoneBar, ZoneScale } from '../../src/components/cards/ZoneBar'
 import { CapitalHistoryPanel } from '../../src/components/charts/CapitalHistoryPanel'
 import { ThemedChart } from '../../src/components/charts/ThemedChart'
@@ -110,8 +109,6 @@ export const MORE_ENTRIES: DesignEntry[] = [
     { label: 'not graded yet', render: () => <StatusCard label="Financial independence" value="0%" zone={null} ungraded="Not yet" thresholds={[5, 15, 25]} inverse={false} unit="%" /> },
     { label: 'unknown', render: () => <StatusCard label="Savings rate" value="—" zone={null} thresholds={[5, 10, 20]} inverse={false} unit="%" /> },
   ] },
-  { name: 'ZoneChip', use: 'The zone of a health indicator as a status chip; not a tag.', kind: 'component', from: cards('ZoneChip.tsx'), owner: T, variants:
-    (['red', 'amber', 'green', 'excellent'] as const).map(zone => ({ label: zone, render: () => <ZoneChip zone={zone} /> })) },
   { name: 'ZoneScale', use: 'The four zones alone with the current one lit, in a row whose words name the zone; the borders are in ZoneBar.', kind: 'component', from: cards('ZoneBar.tsx'), owner: 'src/styles/status-card.css', variants: [
     { label: 'good', render: () => <ZoneScale zone="green" /> },
   ] },

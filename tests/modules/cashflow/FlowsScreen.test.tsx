@@ -108,6 +108,19 @@ async function openMonth(month: string) {
 }
 
 describe('Breakdown screen', () => {
+  it('a second line of the same category and currency is refused under its amount, before the server', async () => {
+    const calls = stub()
+    renderAdmin(<FlowsScreen />)
+    const dialog = await openOther()
+    fireEvent.change(within(dialog).getByLabelText('Source'), { target: { value: 'Cash' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add line' }))
+    for (const input of within(dialog).getAllByRole('textbox', { name: 'Amount' })) fireEvent.change(input, { target: { value: '10' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    expect(within(within(dialog).getByRole('group', { name: 'Line 2' })).getByText('This category is already in another line')).toBeVisible()
+    expect(within(within(dialog).getByRole('group', { name: 'Line 1' })).queryByText('This category is already in another line')).toBeNull()
+    expect(calls).toEqual([])
+  })
+
   it('opens a linked closed zero-flow month inline', async () => {
     window.history.replaceState({}, '', '/cashflow/categories?month=2031-07')
     const zero = { month: '2031-07', bank: 'Quiet Bank', member: '', currency: 'USD', totals: { active: 0, passive: 0, expense: 0 }, items: [], allocated: { active: 0, passive: 0, expense: 0 }, orphaned: false }

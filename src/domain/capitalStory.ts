@@ -110,6 +110,7 @@ export function changeStory(p: PeriodChange): Story {
   const along = CAUSES[p.form].filter(k => Math.sign(row(p, k)) === Math.sign(change))
   const cause = largest(along.length ? along : CAUSES[p.form])
   const params: Story['params'] = { change: Math.abs(change), amount: row(p, cause) }
+  if (cause === 'saved' && row(p, 'saved') < 0) return { key: 'capitalChange.sentence.downOverspent', params: { ...params, amount: -row(p, 'saved') }, tail }
   if (cause !== 'fx') return { key: `capitalChange.sentence.${dir}${capitalised(cause)}`, params, tail }
   const rate = mainRate(p)
   if (!rate) return { key: `capitalChange.sentence.${dir}FxPlain`, params, tail }

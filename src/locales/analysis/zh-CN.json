@@ -51,27 +51,13 @@
       "later": "下一个月",
       "notClosed": "{{month}}尚未结算"
     },
-    "finding": {
-      "expenseUsual": "支出与平常相当。",
-      "expenseBelow": "支出比平常少{{amount}}。",
-      "expenseBelowPerMonth": "支出每月比平常少{{amount}}。",
-      "expenseAbove": "支出比平常多{{amount}}。",
-      "expenseAboveTop": "支出比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
-      "expenseAbovePerMonth": "支出每月比平常多{{amount}}。",
-      "expenseAbovePerMonthTop": "支出每月比平常多{{amount}}，其中{{category}}增加最多（{{delta}}）。",
-      "expenseAboveRare": "支出比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。",
-      "expenseAbovePerMonthRare": "支出每月比平常多{{amount}}，花得最多的是{{category}}：{{spent}}。"
-    },
     "split": "拆分{{month}}的{{amount}}",
     "kpi": {
       "partialMonths": "已记录{{total}}个月中{{count}}个月的收支",
       "income": "收入",
       "expense": "支出",
-      "usual": "平常 {{usual}}",
-      "average": "平均每月{{avg}}",
-      "averageUsual": "平均每月 {{avg}}，平常 {{usual}}",
+      "average": "每月{{avg}}",
       "savedShare": "的收入存了下来",
-      "savedShareUsual": "的收入存了下来，平常 {{rate}}",
       "spentMore": "支出超过收入",
       "fromSavings": "取自储蓄",
       "paidDown": "偿还债务",
@@ -83,8 +69,9 @@
       "fromAccounts": "其中 {{amount}} 取自账户",
       "splitExpense": "拆分支出，{{amount}}",
       "splitIncome": "拆分收入，{{amount}}",
-      "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。",
-      "fromAccountsAll": "取自账户"
+      "fromAccountsAll": "取自账户",
+      "spokenUsual": "{{value}}，通常{{base}}",
+      "spokenAgainst": "{{value}}，{{period}}：{{base}}"
     },
     "chart": {
       "label": "按月收入和支出：{{from}} – {{to}}",
@@ -111,7 +98,14 @@
       "usualHint": "平常值是中位数：这些月份中一半更高，一半更低。",
       "againstUsual": "与平常月份的差额",
       "againstUsualPerMonth": "与平常月份的差额（每月）",
-      "noUsual": "平常没有"
+      "noUsual": "平常没有",
+      "compared": "与{{period}}相比",
+      "comparedPerMonth": "与{{period}}相比（每月）",
+      "noBase": "无可对比",
+      "same": "持平",
+      "noCompareBase": "{{period}}没有可对比的分类。",
+      "againstUsualShort": "与平常的差额：{{month}}前{{count}}个月",
+      "againstUsualShortPerMonth": "与平常的差额（每月）：{{month}}前{{count}}个月"
     },
     "category": {
       "summary": "{{name}}：{{period}}共{{amount}}。",
@@ -121,19 +115,16 @@
       "from": "{{month}}的来源",
       "edit": "修改{{month}}的分类",
       "chart": "{{name}}（按月）",
-      "otherSource": "其他来源"
+      "otherSource": "其他来源",
+      "against": "{{period}}：{{usual}}。",
+      "againstPerMonth": "{{period}}：每月{{usual}}。"
     },
     "income": {
-      "coverage": "收入分类从{{start}}开始：本期间中有{{count}}/{{of}}个月。",
-      "oneOff": "一次性收入{{amount}}（{{names}}）不计入预测。"
+      "coverage": "收入分类从{{start}}开始：本期间中有{{count}}/{{of}}个月。"
     },
     "categories": {
       "lead": "按分类拆分你的收入和支出。",
-      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。",
-      "left": "{{month}}：还有{{expense}}支出和{{income}}收入待拆分。",
-      "leftExpense": "{{month}}：还有{{expense}}支出待拆分。",
-      "leftIncome": "{{month}}：还有{{income}}收入待拆分。",
-      "done": "{{month}}：已全部拆分。"
+      "unknown": "{{month}}：有一行没有汇率，因此无法计算剩余待拆分的金额。"
     },
     "flow": {
       "title": "钱从哪里来，花到哪里去",
@@ -143,13 +134,13 @@
       "linesExceed": "{{month}}各分类的总和超过了当月的金额，因此图表无法平衡。",
       "linesExceedFix": "修正{{month}}的分类",
       "empty": "{{period}}没有进账。",
-      "shares": "占收入的百分比",
       "cameIn": "收入 {{amount}}",
       "wentOut": "支出 {{amount}}",
       "saved": "储蓄",
       "fromSavings": "取自储蓄",
       "incomeNotSplit": "未分类收入",
-      "describe": "来源：{{sources}}。去向：{{uses}}。"
+      "describe": "来源：{{sources}}。去向：{{uses}}。",
+      "oneOff": "一次性"
     },
     "people": {
       "title": "按家庭成员",
@@ -158,6 +149,31 @@
       "saved": "储蓄",
       "savedRate": "储蓄，{{rate}}",
       "overspent": "超支"
+    },
+    "room": {
+      "title": "每月可以花多少",
+      "week": "每周约{{amount}}",
+      "loans": "贷款",
+      "goals": "目标",
+      "usually": "通常",
+      "noIncome": "没有收入。",
+      "describe": "平均收入{{income}}中，贷款占{{loans}}，目标占{{goals}}；可以花{{room}}。",
+      "usuallyOver": "你通常花{{spent}}，多出{{amount}}。",
+      "usuallyWithin": "你通常花{{spent}}，还剩{{amount}}。",
+      "without_other": "不含期限已到的目标：{{names}}。"
+    },
+    "compare": {
+      "label": "对比",
+      "full": {
+        "usual": "与平常对比",
+        "prev": "与上期对比",
+        "year": "与去年对比"
+      },
+      "short": {
+        "usual": "对比平常",
+        "prev": "对比上期",
+        "year": "对比去年"
+      }
     }
   },
   "capitalChange": {
@@ -170,6 +186,7 @@
       "downFxPer": "在{{period}}，净资产下降了{{change}}。主要原因是汇率变动：1 {{base}}从{{from}}变为{{to}} {{currency}}，即{{amount}}。",
       "downFxPlain": "在{{period}}，净资产下降了{{change}}。主要原因是汇率变动：{{amount}}。",
       "downSaved": "在{{period}}，净资产下降了{{change}}。主要原因是你们从收入中存下的钱：{{amount}}。",
+      "downOverspent": "在{{period}}，净资产下降了{{change}}。主要原因：你们的支出比收入多{{amount}}。",
       "downDebtPaid": "在{{period}}，净资产下降了{{change}}。主要原因是偿还债务：{{amount}}。",
       "downEarlyInterest": "在{{period}}，净资产下降了{{change}}。主要原因是提前还款产生的利息：{{amount}}。",
       "downInvestments": "在{{period}}，净资产下降了{{change}}。主要原因是投资：{{amount}}。",
@@ -202,7 +219,6 @@
     },
     "rows": {
       "saved": "从收入中存下",
-      "savedSub": "收入减去支出",
       "overspent": "支出超过收入",
       "debtPaid": "已偿还债务",
       "debtPaidSub": "按计划还款，不含利息",

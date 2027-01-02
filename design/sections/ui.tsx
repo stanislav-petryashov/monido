@@ -65,14 +65,16 @@ export const UI_ENTRIES: DesignEntry[] = [
   ] },
   { name: 'FigureMeter', use: 'The one large share of a summary with what it is a share of and a tall ProgressTrack.', kind: 'component', from: ui('FigureMeter.tsx'), owner: 'src/styles/side-split.css', variants: [
     { label: 'share', render: () => <FigureMeter value="42%" label="saved, 42 of 100" pct={42} /> },
+    { label: 'with a labelled mark', render: () => <FigureMeter value="8.5%" label="saved for the goal" pct={8.5} tick={83} tickLabel="by the deadline 83%" valueText="8.5%, by the deadline 83%" /> },
   ] },
   { name: 'DoneMark', use: 'The state at the start of a row: a tick once it is filled in or counted, an empty circle until then; not a checkbox.', kind: 'component', from: ui('DoneMark.tsx'), owner: 'src/styles/side-split.css', variants: [
     { label: 'done', render: () => <DoneMark done label="filled in" /> },
     { label: 'not yet', render: () => <DoneMark done={false} label="filled in" /> },
   ] },
-  { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (blue fill).', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
+  { name: 'ProgressTrack', use: 'Progress towards a target as a filled track (blue fill); grey (`past`) for an amount, a tick for what it is compared with.', kind: 'component', from: ui('ProgressTrack.tsx'), owner: 'src/styles/progress-track.css', variants: [
     { label: 'compact', render: () => <ProgressTrack pct={42} label="Emergency fund" valueText="42%" /> },
     { label: 'tall, full', render: () => <ProgressTrack pct={100} label="Car" valueText="100%" size="tall" /> },
+    { label: 'past, with what it is compared with', render: () => <ProgressTrack pct={64} tick={67} tone="past" label="Went out" valueText="$10,509, usually $11,328" /> },
   ] },
   { name: 'Ring', use: 'One score in a ring (financial health); not a chart of several values.', kind: 'component', from: ui('Ring.tsx'), owner: 'src/styles/tokens.css', variants: [
     { label: 'large', render: () => <Ring pct={72} label="Health" /> },

@@ -4,7 +4,6 @@ import { act, fireEvent, screen, within } from '@testing-library/react'
 import { Goals } from '../../../src/pages/Goals'
 import { GoalsFinding } from '../../../src/pages/goals/TitleParts'
 import { resetAuth, setAuth } from '../../../src/lib/authState'
-import { ru, withLanguage } from '../../helpers/i18n'
 import { DEMO_GOALS, goalsSnapshot, GOALS_TODAY } from '../../helpers/goals'
 import { pageText, renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../helpers/render'
 
@@ -28,9 +27,15 @@ const list = () => document.querySelector<HTMLElement>('.gl-list')!
 const facts = () => [...head().querySelectorAll('.gl-facts li')].map(k => k.textContent)
 
 describe('the finding and the list', () => {
-  it('says how many goals make their deadlines', () => {
-    renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
-    expect(document.body).toHaveTextContent('1 of 3 goals are on time.')
+  it('has no line under the title while the plan has its forecast', () => {
+    const { container } = renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('with nothing saved the only goal is not told that other goals take the savings', () => {
+    renderWithSnapshot(<Goals />, goalsSnapshot({ goals: [DEMO_GOALS[0]], saving: 0 }))
+    expect(head()).toHaveTextContent('nothing: there is nothing to put aside')
+    expect(head()).not.toHaveTextContent('other goals')
   })
 
   it('a single goal without a rate is not called late, and its head keeps the share saved', () => {
@@ -58,23 +63,15 @@ describe('the finding and the list', () => {
     expect(list()).toHaveTextContent('$2,141for September 2026.')
   })
 
-  it('in Russian, as the mock-up', async () => {
-    const plain = (text: string) => text.replace(/\s/g, ' ')
-    await withLanguage('ru-RU', () => {
-      renderWithSnapshot(<GoalsFinding />, goalsSnapshot())
-      expect(plain(document.body.textContent ?? '')).toContain(plain(ru('goalsPage.onTime', { onTime: 1, count: 3 })))
-    })
-  })
-
   it('heads the list with the saving and what every deadline still lacks, then a row per goal in the plan\'s order', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(list()).toHaveTextContent('You save a month$2,141on average over 3 months. To make every deadline, $2,700 more is needed')
     // the percent is in the row's name once, from the bar
-    expect(within(list()).getByRole('button', { name: 'Emergency fund (6 months)Saved 50.8%late, May 2028' })).toBeInTheDocument()
+    expect(within(list()).getByRole('button', { name: 'Emergency fund (6 months)Saved 50.8%late: May 2028' })).toBeInTheDocument()
     expect([...list().querySelectorAll('.gl-row__name')].map(n => n.textContent)).toEqual(['Trip to Japan', 'Emergency fund (6 months)', 'Financial independence by 55'])
     const states = [...list().querySelectorAll('.gl-row__st')]
-    expect(states.map(n => n.textContent)).toEqual(['on time, May 2027', 'late, May 2028', 'late, May 2046'])
-    expect(states.map(n => n.classList.contains('gl-late'))).toEqual([false, true, true])
+    expect(states.map(n => n.textContent)).toEqual(['on time: May 2027', 'late: May 2028', 'late: May 2046'])
+    expect(states.map(n => !!n.querySelector('.gl-late'))).toEqual([false, true, true])
   })
 
   it('enough for every deadline: what is left instead of what is missing', () => {
@@ -113,8 +110,8 @@ describe('the finding and the list', () => {
 describe('the chosen goal', () => {
   it('the share saved, what it holds by the deadline it misses, and the facts beside them', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
-    expect(head()).toHaveTextContent('50.8%saved for this goal, $32,000 of $63,000')
-    expect(head()).toHaveTextContent('It will hold $54,230 by the deadline, 86.1% of the goal.')
+    expect(head()).toHaveTextContent('50.8%$32,000 of $63,000by the deadline 86.1%')
+    expect(within(head()).getByRole('progressbar')).toHaveAttribute('aria-valuetext', '50.8%. It will hold $54,230 by the deadline, 86.1% of the goal.')
     expect(facts()).toEqual(['DeadlineDecember 2027', 'Forecast5 mo after the deadlineMay 2028', 'Going in now$2,141 from June 2027$1,207'])
     expect(head().querySelector('.note.gl-late')).toHaveTextContent('5 mo after the deadline')
   })
@@ -137,7 +134,8 @@ describe('the chosen goal', () => {
     window.history.replaceState(null, '', '/goals?goal=fire')
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(facts()).toEqual(['DeadlineDecember 2040', 'Forecast5 years 5 mo after the deadlineMay 2046', 'Going in now$2,141 from June 2028$0'])
-    expect(head()).toHaveTextContent('It will hold $1,190,083 by the deadline, 59.5% of the goal.')
+    expect(head()).toHaveTextContent('by the deadline 59.5%')
+    expect(within(head()).getByRole('progressbar')).toHaveAttribute('aria-valuetext', expect.stringContaining('It will hold $1,190,083 by the deadline'))
   })
 
   it('a reached goal: said once, with no contribution, no paces and no deadline to move', () => {

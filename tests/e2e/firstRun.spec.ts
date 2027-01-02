@@ -12,8 +12,8 @@ test('the first visitor sets the password, signs out and signs back in; a wrong 
   await accountMenu.click()
   await page.getByRole('button', { name: 'Sign out' }).click()
 
-  await expect(page.getByText('Enter your family password.')).toBeVisible()
-  const password = page.getByLabel('Password', { exact: true })
+  const password = page.getByLabel('Family password', { exact: true })
+  await expect(password).toBeVisible()
   const card = (await page.locator('.login__card form').boundingBox())!, submit = (await page.getByRole('button', { name: 'Sign in' }).boundingBox())!
   expect(Math.abs(card.x + card.width - submit.x - submit.width)).toBeLessThanOrEqual(1)
   await password.fill('not-the-family-password')

@@ -70,12 +70,6 @@ describe('CurrencySwitch', () => {
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('shows the "Show in:" caption beside the switch', () => {
-    renderSwitch(['GBP', 'USD'])
-    const caption = screen.getByText('Show in:')
-    expect(caption.nextElementSibling).toBe(screen.getByRole('group', { name: 'Currency' }))
-  })
-
   it('names the family currency in a tooltip only', () => {
     const setView = renderSwitch(['EUR', 'RUB', 'USD'], 'EUR', 'RUB')
     const pills = within(screen.getByRole('group', { name: 'Currency' })).getAllByRole('button')

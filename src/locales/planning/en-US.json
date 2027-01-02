@@ -87,37 +87,25 @@
         "graph": "Net worth history",
         "selected": "Selected month",
         "instructions": "Use Left and Right to select a month. Escape closes the floating details.",
-        "base": "Change from {{month}}",
         "capital": "Net worth",
-        "assets": "Assets",
-        "liabilities": "Loans",
-        "missing-base": "No value in the base month.",
-        "invalid-base": "The base value is unavailable.",
-        "nonpositive-base": "Percent change needs a positive base.",
         "period": "History period",
         "3m": "3 months",
         "6m": "6 months",
         "12m": "12 months",
         "all": "All",
-        "series": "Chart series",
-        "units": "Chart units",
-        "amount": "Amounts",
-        "percent": "Change, %",
-        "noPercent": "No selected series has a valid percentage base.",
-        "showAmounts": "Show amounts",
-        "dates": "{{from}} – {{to}} (closed months)",
         "actualDates": "Calculation: {{from}} – {{to}}",
         "change": "Net worth change",
         "insufficient": "Growth needs two available monthly balances.",
         "contributions": "Net worth growth includes your contributions; it is not investment return.",
-        "from": "From month",
-        "to": "To month",
-        "rangeStart": "Range start",
-        "rangeEnd": "Range end",
         "capitalReal": "In today’s money",
         "no-inflation": "Set the yearly inflation in Settings → General to see it.",
         "other-currency": "Shown when the dashboard is in {{currency}}, the inflation’s currency.",
-        "realCaption": "In today’s money: each month lifted by one inflation rate of {{rate}} a year to the last month’s prices."
+        "realCaption": "The chart and the growth are in the last month’s prices, at one inflation rate of {{rate}} a year.",
+        "end": {
+          "assets": "all you have",
+          "capital": "net worth",
+          "debts": "debts"
+        }
       },
       "noDoubling": "At zero or negative growth, net worth has no finite doubling time."
     }
@@ -130,27 +118,14 @@
         "emergency_months": "You are {{amount}} short of a reserve for {{goal}}."
       },
       "notYet": "Not yet",
-      "plain": {
-        "savings_rate": "How much of the income you put aside",
-        "emergency_months": "How long the money lasts without income",
-        "fi_rate": "Rent, interest and dividends",
-        "debt_to_asset": "Debts as a part of everything you have",
-        "real_growth_yoy": "How much faster net worth grew than prices",
-        "avg_debt_rate": "What banks charge for the loans in a year",
-        "consumer_debt_months": "All loans except the mortgage",
-        "debt_payment_ratio": "How much of the income goes to loans"
-      },
       "moreOn": "More on the {{page}} page",
       "fine": "In good shape",
       "ungraded": "Not graded",
       "summary": "Summary",
       "fineFigure": "{{fine}} of {{total}}",
-      "startWith": "Start with this",
       "about": {
-        "title": "About these figures",
         "norms": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
-        "months": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero.",
-        "forecast": "Try a scenario"
+        "months": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero."
       },
       "fineOf_one": "metric in good shape",
       "fineOf_other": "metrics in good shape"
@@ -176,8 +151,8 @@
       "done": "reached",
       "unknown": "on time or not: no data",
       "noRate": "no {{currency}} rate, not in the plan",
-      "makes": "on time, {{month, month}}",
-      "misses": "late, {{month, month}}",
+      "makes": "on time:",
+      "misses": "late:",
       "never": "will not be reached",
       "unreachableWhy": {
         "no_savings": "not reached: nothing was saved in the last closed months",
@@ -186,7 +161,6 @@
       }
     },
     "head": {
-      "overdue": "deadline passed",
       "update": "Update saved",
       "menu": "Goal actions",
       "edit": "Edit goal",
@@ -197,7 +171,7 @@
     "kpi": {
       "figures": "The goal's figures",
       "saved": "saved for this goal",
-      "savedOf": "saved for this goal, {{saved}} of {{target}}",
+      "savedOf": "{{saved}} of {{target}}",
       "atDeadline": "It will hold {{amount}} by the deadline, {{pct}} of the goal.",
       "move": "Move the deadline to {{month, month}}",
       "deadline": "Deadline",
@@ -205,7 +179,9 @@
       "now": "Going in now",
       "perMonth": "a month",
       "getsNone": "nothing: other goals take the savings",
-      "need": "Needed a month"
+      "noSavings": "nothing: there is nothing to put aside",
+      "need": "Needed a month",
+      "tick": "by the deadline {{pct}}"
     },
     "notice": "Income and expenses are not tracked, so how much you save is unknown and when a goal is reached cannot be computed. <settings>Settings → General</settings>",
     "noticeNoMonths": "No month with income and expenses is closed yet, so how much you save is unknown and when a goal is reached cannot be computed. Close a month in Close month to see it.",
@@ -227,7 +203,6 @@
       "monthWas": "was {{month}}",
       "fire": "Financial independence goal",
       "fireTaken": "The financial independence goal is already set: “{{name}}”",
-      "keys": "Enter saves, Esc cancels",
       "create": "Add",
       "needName": "Name the goal",
       "needAmount": "Enter the goal's amount",
@@ -246,6 +221,7 @@
       "getsLater": "Gets {{now}} now and {{later}} from {{month, month}}.",
       "getsFrom": "Starts getting money in {{month, month}}: {{later}} a month.",
       "getsNone": "Other goals take the savings: it gets nothing.",
+      "noSavings": "There is nothing to put aside: it gets nothing.",
       "onTrack": "On time for {{month, month}}.",
       "late": "Reached in {{month, month}}, after the deadline.",
       "never": "Not reached at the current savings.",
@@ -260,13 +236,11 @@
     "askAdvisor": "Ask the Advisor",
     "whatIf": {
       "label": "A month for all goals",
-      "hint": "A trial for all goals at once, nothing is saved.",
+      "hint": "Nothing is saved.",
       "reset": "Back to {{amount}}, what you save",
       "saving": "If we saved a month",
       "savingMeta": "A trial: you save the average of {{months}}."
     },
-    "onTime_one": "{{onTime}} of {{count}} goal is on time.",
-    "onTime_other": "{{onTime}} of {{count}} goals are on time.",
     "onTimeOff": "Whether the goals are on time is unknown: income and expenses are not tracked.",
     "onTimeNoMonths": "Whether the goals are on time will show once a month with income and expenses is closed.",
     "when": {
@@ -302,9 +276,11 @@
     },
     "queue": {
       "title": "The goals’ queue",
-      "meta": "the nearest deadline first",
-      "late": "late",
       "need": "needs {{amount}} a month"
+    },
+    "due": {
+      "thisMonth": "this month",
+      "passed": "deadline passed"
     }
   }
 }

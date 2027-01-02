@@ -88,37 +88,25 @@
         "graph": "Historique du patrimoine net",
         "selected": "Mois sélectionné",
         "instructions": "Utilisez les flèches gauche et droite pour choisir un mois. Échap ferme les détails.",
-        "base": "Variation depuis {{month}}",
         "capital": "Patrimoine net",
-        "assets": "Actifs",
-        "liabilities": "Crédits",
-        "missing-base": "Aucune valeur pour le mois de base.",
-        "invalid-base": "La valeur de base est indisponible.",
-        "nonpositive-base": "Une variation en pourcentage exige une base positive.",
         "period": "Période de l’historique",
         "3m": "3 mois",
         "6m": "6 mois",
         "12m": "12 mois",
         "all": "Tout",
-        "series": "Séries du graphique",
-        "units": "Unités du graphique",
-        "amount": "Montants",
-        "percent": "Variation, %",
-        "noPercent": "Aucune série sélectionnée n’a de base valide pour un pourcentage.",
-        "showAmounts": "Afficher les montants",
-        "dates": "{{from}} – {{to}} (mois clôturés)",
         "actualDates": "Calcul : {{from}} – {{to}}",
         "change": "Variation du patrimoine net",
         "insufficient": "La croissance exige deux soldes mensuels disponibles.",
         "contributions": "La croissance du patrimoine net inclut vos apports ; ce n’est pas un rendement des placements.",
-        "from": "Mois de début",
-        "to": "Mois de fin",
-        "rangeStart": "Début de la plage",
-        "rangeEnd": "Fin de la plage",
         "capitalReal": "En argent d’aujourd’hui",
         "no-inflation": "Indiquez l’inflation annuelle dans Paramètres → Général pour la voir.",
         "other-currency": "Affichée quand le tableau de bord est en {{currency}}, la devise de l’inflation.",
-        "realCaption": "En argent d’aujourd’hui : chaque mois ramené aux prix du dernier mois avec un seul taux d’inflation de {{rate}} par an."
+        "realCaption": "Le graphique et la croissance sont aux prix du dernier mois, avec un seul taux d’inflation de {{rate}} par an.",
+        "end": {
+          "assets": "vos avoirs",
+          "capital": "patrimoine net",
+          "debts": "dettes"
+        }
       },
       "noDoubling": "Avec une croissance nulle ou négative, le patrimoine net n’a pas de durée de doublement finie."
     }
@@ -131,27 +119,14 @@
         "emergency_months": "Il vous manque {{amount}} pour avoir une réserve de {{goal}}."
       },
       "notYet": "Pas encore",
-      "plain": {
-        "savings_rate": "Part des revenus que vous mettez de côté",
-        "emergency_months": "Combien de temps l’argent dure sans revenu",
-        "fi_rate": "Loyers, intérêts et dividendes",
-        "debt_to_asset": "Les dettes par rapport à tout ce que vous avez",
-        "real_growth_yoy": "De combien le patrimoine net a augmenté plus vite que les prix",
-        "avg_debt_rate": "Ce que les banques prennent par an pour les crédits",
-        "consumer_debt_months": "Tous les crédits, hors crédit immobilier",
-        "debt_payment_ratio": "Part des revenus qui part dans les crédits"
-      },
       "moreOn": "Plus de détails sur la page {{page}}",
       "fine": "En bonne santé",
       "ungraded": "Sans évaluation",
       "summary": "Bilan",
       "fineFigure": "{{fine}} sur {{total}}",
-      "startWith": "Commencez par ceci",
       "about": {
-        "title": "À propos de ces chiffres",
         "norms": "Les indicateurs suivent des repères généraux de l’application. Le montant d’épargne de précaution qu’il vous faut dépend des dépenses essentielles, des personnes à charge et de la stabilité des revenus.",
-        "months": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro.",
-        "forecast": "Essayer un scénario"
+        "months": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro."
       },
       "fineOf_one": "indicateur en bonne santé",
       "fineOf_many": "indicateurs en bonne santé",
@@ -179,8 +154,8 @@
       "done": "atteint",
       "unknown": "dans les temps ou non : pas de données",
       "noRate": "pas de taux {{currency}}, hors du plan",
-      "makes": "dans les temps, {{month, month}}",
-      "misses": "en retard, {{month, month}}",
+      "makes": "dans les temps :",
+      "misses": "en retard :",
       "never": "ne sera pas atteint",
       "unreachableWhy": {
         "no_savings": "non atteint : rien n’a été épargné les derniers mois clôturés",
@@ -189,7 +164,6 @@
       }
     },
     "head": {
-      "overdue": "échéance dépassée",
       "update": "Mettre à jour le montant épargné",
       "menu": "Actions sur l’objectif",
       "edit": "Modifier l’objectif",
@@ -200,7 +174,7 @@
     "kpi": {
       "figures": "Les chiffres de l’objectif",
       "saved": "épargné pour cet objectif",
-      "savedOf": "épargné pour cet objectif, {{saved}} sur {{target}}",
+      "savedOf": "{{saved}} sur {{target}}",
       "atDeadline": "À l’échéance, il y aura {{amount}}, soit {{pct}} de l’objectif.",
       "move": "Reporter l’échéance à {{month, month}}",
       "deadline": "Échéance",
@@ -208,7 +182,9 @@
       "now": "Versé actuellement",
       "perMonth": "par mois",
       "getsNone": "rien : d’autres objectifs prennent l’épargne",
-      "need": "Nécessaire par mois"
+      "noSavings": "rien : il n’y a rien à mettre de côté",
+      "need": "Nécessaire par mois",
+      "tick": "à l’échéance {{pct}}"
     },
     "notice": "Les revenus et dépenses ne sont pas suivis : le montant épargné est inconnu et la date d’atteinte d’un objectif ne peut pas être calculée. <settings>Paramètres → Général</settings>",
     "noticeNoMonths": "Aucun mois avec des revenus et des dépenses n’est encore clôturé : on ne sait donc pas combien vous épargnez, et la date à laquelle un objectif sera atteint ne peut pas être calculée. Clôturez un mois dans « Clôturer le mois » pour la voir.",
@@ -230,7 +206,6 @@
       "monthWas": "avant : {{month}}",
       "fire": "Objectif d’indépendance financière",
       "fireTaken": "L’objectif d’indépendance financière est déjà défini : « {{name}} »",
-      "keys": "Entrée enregistre, Échap annule",
       "create": "Ajouter",
       "needName": "Nommez l’objectif",
       "needAmount": "Saisissez le montant de l’objectif",
@@ -249,6 +224,7 @@
       "getsLater": "Reçoit {{now}} maintenant et {{later}} dès {{month, month}}.",
       "getsFrom": "Commence à recevoir de l’argent en {{month, month}} : {{later}} par mois.",
       "getsNone": "D’autres objectifs prennent l’épargne : il ne reçoit rien.",
+      "noSavings": "Il n’y a rien à mettre de côté : il ne reçoit rien.",
       "onTrack": "Dans les temps pour {{month, month}}.",
       "late": "Atteint en {{month, month}}, après l’échéance.",
       "never": "Non atteint avec l’épargne actuelle.",
@@ -263,14 +239,11 @@
     "askAdvisor": "Demander au Conseiller",
     "whatIf": {
       "label": "Par mois pour tous les objectifs",
-      "hint": "Un essai pour tous les objectifs à la fois, rien n’est enregistré.",
+      "hint": "Rien n’est enregistré.",
       "reset": "Revenir à {{amount}}, ce que vous épargnez",
       "saving": "Si nous épargnions par mois",
       "savingMeta": "C’est un essai : vous épargnez la moyenne de {{months}}."
     },
-    "onTime_one": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
-    "onTime_many": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
-    "onTime_other": "Objectifs dans les temps : {{onTime}} sur {{count}}.",
     "onTimeOff": "On ne sait pas si les objectifs sont dans les temps : les revenus et dépenses ne sont pas suivis.",
     "onTimeNoMonths": "Vous verrez si les objectifs sont dans les temps dès qu’un mois avec revenus et dépenses sera clôturé.",
     "when": {
@@ -306,9 +279,11 @@
     },
     "queue": {
       "title": "La file des objectifs",
-      "meta": "l’échéance la plus proche d’abord",
-      "late": "après l’échéance",
       "need": "nécessite {{amount}} par mois"
+    },
+    "due": {
+      "thisMonth": "ce mois-ci",
+      "passed": "échéance passée"
     }
   }
 }

@@ -17,7 +17,8 @@ describe('Schedule', () => {
     const { container } = render(<Schedule schedule={schedule} currentIdx={4} currency="USD" />)
     expect(dates(container)).toEqual(['05/01/2031', '06/01/2031', '07/01/2031', '08/01/2031'])
     expect(screen.getByRole('region', { name: 'Next payments' })).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('05/01/2031of which interest $10$110$700 left')
+    expect(screen.getAllByRole('columnheader').map(h => h.textContent)).toEqual(['Date', 'Payment', 'Interest', 'Left'])
+    expect(screen.getAllByRole('row')[1]).toHaveTextContent('05/01/2031$110$10$700')
   })
 
   it('marks the current row for sight and for a screen reader, without a warning colour', () => {
@@ -54,7 +55,7 @@ describe('Schedule', () => {
 
   it('marks an early payment with an icon in its cell, not with a row background', () => {
     const { container } = render(<Schedule schedule={schedule} currentIdx={1} currency="USD" />)
-    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('plus an early payment of $500')
+    expect(screen.getAllByRole('row')[1]).toHaveTextContent('plus an early payment of $500')
     openAll()
     const rows = container.querySelectorAll('tbody tr')
     expect(rows[1].querySelector('svg')).not.toBeNull()

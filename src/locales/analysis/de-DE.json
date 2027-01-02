@@ -52,27 +52,13 @@
       "later": "Nächster Monat",
       "notClosed": "{{month}} ist noch nicht abgeschlossen"
     },
-    "finding": {
-      "expenseUsual": "Die Ausgaben sind wie üblich.",
-      "expenseBelow": "Die Ausgaben liegen {{amount}} unter dem Üblichen.",
-      "expenseBelowPerMonth": "Die Ausgaben liegen {{amount}} pro Monat unter dem Üblichen.",
-      "expenseAbove": "Die Ausgaben liegen {{amount}} über dem Üblichen.",
-      "expenseAboveTop": "Die Ausgaben liegen {{amount}} über dem Üblichen, am meisten {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen.",
-      "expenseAbovePerMonthTop": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, am meisten {{category}} {{delta}}.",
-      "expenseAboveRare": "Die Ausgaben liegen {{amount}} über dem Üblichen, das meiste ging an {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "Die Ausgaben liegen {{amount}} pro Monat über dem Üblichen, das meiste ging an {{category}}: {{spent}}."
-    },
     "split": "{{amount}} von {{month}} aufteilen",
     "kpi": {
       "partialMonths": "Einnahmen und Ausgaben für {{count}} von {{total}} Monaten erfasst",
       "income": "Eingenommen",
       "expense": "Ausgegeben",
-      "usual": "üblich {{usual}}",
-      "average": "{{avg}} pro Monat im Schnitt",
-      "averageUsual": "{{avg}} pro Monat im Schnitt, üblich {{usual}}",
+      "average": "{{avg}} pro Monat",
       "savedShare": "der Einnahmen gespart",
-      "savedShareUsual": "der Einnahmen gespart, üblich {{rate}}",
       "spentMore": "Mehr ausgegeben als eingenommen",
       "fromSavings": "aus Ersparnissen genommen",
       "paidDown": "Getilgte Schulden",
@@ -84,9 +70,9 @@
       "fromAccounts": "davon {{amount}} von den Konten",
       "splitExpense": "Ausgaben aufteilen, {{amount}}",
       "splitIncome": "Einnahmen aufteilen, {{amount}}",
-      "usualNote_one": "Üblich: wie in {{count}} Monat vor {{month}}.",
-      "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}.",
-      "fromAccountsAll": "von den Konten"
+      "fromAccountsAll": "von den Konten",
+      "spokenUsual": "{{value}}, sonst {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Einnahmen und Ausgaben nach Monat: {{from}} – {{to}}",
@@ -113,7 +99,14 @@
       "usualHint": "Das Übliche ist der Median: Die Hälfte dieser Monate lag höher, die Hälfte niedriger.",
       "againstUsual": "Unterschied zu einem üblichen Monat",
       "againstUsualPerMonth": "Unterschied zu einem üblichen Monat, pro Monat",
-      "noUsual": "sonst nicht"
+      "noUsual": "sonst nicht",
+      "compared": "im Vergleich zu {{period}}",
+      "comparedPerMonth": "im Vergleich zu {{period}}, pro Monat",
+      "noBase": "kein Vergleich",
+      "same": "gleich",
+      "noCompareBase": "{{period}}: keine Kategorien zum Vergleichen.",
+      "againstUsualShort": "Unterschied zum Üblichen: {{count}} Mon. vor {{month}}",
+      "againstUsualShortPerMonth": "Unterschied zum Üblichen, pro Monat: {{count}} Mon. vor {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} für {{period}}.",
@@ -124,19 +117,16 @@
       "from": "Herkunft {{month}}",
       "edit": "Kategorien von {{month}} ändern",
       "chart": "{{name}} nach Monat",
-      "otherSource": "andere Quelle"
+      "otherSource": "andere Quelle",
+      "against": "{{period}}: {{usual}}.",
+      "againstPerMonth": "{{period}}: {{usual}} pro Monat."
     },
     "income": {
-      "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums.",
-      "oneOff": "Einmalige Einnahmen {{amount}} ({{names}}) fließen nicht in Prognosen ein."
+      "coverage": "Einnahmenkategorien gibt es ab {{start}}: {{count}} von {{of}} Monaten des Zeitraums."
     },
     "categories": {
       "lead": "Teilen Sie Ihre Einnahmen und Ausgaben nach Kategorie auf.",
-      "unknown": "{{month}}: Eine Zeile hat keinen Wechselkurs, daher lässt sich nicht berechnen, was noch aufzuteilen ist.",
-      "left": "{{month}}: noch {{expense}} Ausgaben und {{income}} Einnahmen aufzuteilen.",
-      "leftExpense": "{{month}}: noch {{expense}} Ausgaben aufzuteilen.",
-      "leftIncome": "{{month}}: noch {{income}} Einnahmen aufzuteilen.",
-      "done": "{{month}}: alles ist aufgeteilt."
+      "unknown": "{{month}}: Eine Zeile hat keinen Wechselkurs, daher lässt sich nicht berechnen, was noch aufzuteilen ist."
     },
     "flow": {
       "title": "Woher das Geld kam und wohin es ging",
@@ -146,13 +136,13 @@
       "linesExceed": "Für {{month}} ergeben die Kategorien zusammen mehr als die Beträge des Monats, deshalb ginge das Diagramm nicht auf.",
       "linesExceedFix": "Kategorien von {{month}} korrigieren",
       "empty": "In {{period}} ist nichts eingegangen.",
-      "shares": "Prozent der Einnahmen",
       "cameIn": "Eingenommen {{amount}}",
       "wentOut": "Ausgegeben {{amount}}",
       "saved": "Gespart",
       "fromSavings": "Aus Ersparnissen",
       "incomeNotSplit": "Einnahmen ohne Kategorie",
-      "describe": "Woher: {{sources}}. Wohin: {{uses}}."
+      "describe": "Woher: {{sources}}. Wohin: {{uses}}.",
+      "oneOff": "einmalig"
     },
     "people": {
       "title": "Nach Familienmitglied",
@@ -161,6 +151,32 @@
       "saved": "gespart",
       "savedRate": "gespart, {{rate}}",
       "overspent": "mehr ausgegeben"
+    },
+    "room": {
+      "title": "So viel können Sie pro Monat ausgeben",
+      "week": "etwa {{amount}} pro Woche",
+      "loans": "Kredite",
+      "goals": "Ziele",
+      "usually": "üblich",
+      "noIncome": "Es gab keine Einnahmen.",
+      "describe": "Von den durchschnittlichen Einnahmen von {{income}} gehen {{loans}} an Kredite und {{goals}} an Ziele; {{room}} können ausgegeben werden.",
+      "usuallyOver": "Üblicherweise geben Sie {{spent}} aus, {{amount}} mehr.",
+      "usuallyWithin": "Üblicherweise geben Sie {{spent}} aus, {{amount}} bleiben übrig.",
+      "without_one": "Ohne das Ziel, dessen Frist erreicht ist: {{names}}.",
+      "without_other": "Ohne die Ziele, deren Frist erreicht ist: {{names}}."
+    },
+    "compare": {
+      "label": "Vergleichen",
+      "full": {
+        "usual": "Mit dem Üblichen vergleichen",
+        "prev": "Mit dem Zeitraum davor vergleichen",
+        "year": "Mit dem Vorjahr vergleichen"
+      },
+      "short": {
+        "usual": "vs. üblich",
+        "prev": "vs. davor",
+        "year": "vs. Vorjahr"
+      }
     }
   },
   "capitalChange": {
@@ -173,6 +189,7 @@
       "downFxPer": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache sind die Wechselkurse: Ein {{base}} ging von {{from}} auf {{to}} {{currency}}, das heißt {{amount}}.",
       "downFxPlain": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache sind die Wechselkurse: {{amount}}.",
       "downSaved": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache ist, was Sie von den Einnahmen gespart haben: {{amount}}.",
+      "downOverspent": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache: Sie haben {{amount}} mehr ausgegeben als eingenommen.",
       "downDebtPaid": "In {{period}} sank das Nettovermögen um {{change}}. Der Hauptgrund ist der Schuldenabbau: {{amount}}.",
       "downEarlyInterest": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache sind die Zinsen der Sondertilgungen: {{amount}}.",
       "downInvestments": "In {{period}} sank das Nettovermögen um {{change}}. Hauptursache sind die Anlagen: {{amount}}.",
@@ -207,7 +224,6 @@
     },
     "rows": {
       "saved": "Von den Einnahmen gespart",
-      "savedSub": "Einnahmen minus Ausgaben",
       "overspent": "Mehr ausgegeben als eingenommen",
       "debtPaid": "Getilgte Schulden",
       "debtPaidSub": "planmäßige Raten ohne Zinsen",

@@ -527,11 +527,10 @@ describe('Parameters screen: expected return', () => {
     expect(screen.queryByRole('textbox', { name: 'Inflation, % a year' })).toBeNull()
   })
 
-  it('says 8% is in use until set, creates the parameter on Save and refuses a value out of range', async () => {
+  it('creates the parameter on Save and refuses a value out of range', async () => {
     const fetchMock = stubApi({ parameters: [], currencies: [] }, { answer: WRITES_OK })
     renderPage(<DataPage screen={ParametersView} />)
     const field = await input()
-    expect(section().getByText(/Unless you set your own, we take 8%\./)).toBeInTheDocument()
     fireEvent.change(field, { target: { value: '45' } })
     expect(section().getByRole('button', { name: 'Save' })).toBeDisabled()
     fireEvent.change(field, { target: { value: '6,5' } })

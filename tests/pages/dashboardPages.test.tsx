@@ -138,16 +138,14 @@ describe('CashFlow income by source', () => {
   const withIncome = (months: CategorisedMonth[]) => flowsSnapshot({ income: { months } })
   const card = () => within(screen.getByRole('region', { name: 'Where the money came from and where it went' }))
 
-  it('shows the sources, the unsplit rest and the one-off line; the heading is the #income anchor', () => {
+  it('shows the sources, the unsplit rest and the one-off one; the heading is the #income anchor', () => {
     renderPage(<CashFlow />, withIncome([month()]))
     expect(screen.getByRole('heading', { name: 'Where the money came from and where it went' }).id).toBe('income')
-    expect(card().getByRole('img', { name: /Salary \$5,000; Bonus \$800; Income without a category \$530; Rent \$400|Salary \$5,000; Bonus \$800; Rent \$400; Income without a category \$530/ })).toBeInTheDocument()
-    expect(card().getByText('One-off income $800 (Bonus) is not counted in forecasts.')).toBeInTheDocument()
+    expect(card().getByRole('img', { name: /Salary \$5,000; Bonus \$800, one-off; Rent \$400; Income without a category \$530/ })).toBeInTheDocument()
   })
-  it('has no remainder when everything is split, and no one-off line without one-off sources', () => {
+  it('has no remainder when everything is split', () => {
     renderPage(<CashFlow />, withIncome([month({ categories: [cat(1, 'Salary', 'active', 6730)], allocatedBase: 6730, unallocatedBase: 0, coveragePct: 100 })]))
     expect(card().queryByText(/^Income without/)).toBeNull()
-    expect(card().queryByText(/One-off income/)).toBeNull()
   })
   it('without income lines in the month all of it has no category', () => {
     renderPage(<CashFlow />, withIncome([month({ month: '2031-05' })]))
@@ -181,7 +179,7 @@ describe('module-dependent blocks', () => {
 
   it('Goals without tracked income and expenses keep the progress and say the plan has no data', () => {
     renderPage(<Goals />, goalsSnapshot({ track: false }))
-    expect(screen.getByText('saved for this goal, $3,400 of $9,000')).toBeInTheDocument()
+    expect(screen.getByText('$3,400 of $9,000')).toBeInTheDocument()
     expect(screen.queryByText('You save a month')).toBeNull()
     expect(screen.getByRole('link', { name: 'Settings → General' })).toHaveAttribute('href', '/settings/general')
   })

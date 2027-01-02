@@ -152,6 +152,7 @@ describe('deposits and withdrawals of an investment account', () => {
     expect(parseDraft({ rows: [{ ...broker(), deposited: 5 }] }).rows[0].deposited).toBe(5)
     expect(parseDraft({ rows: [broker()] }).rows[0]).not.toHaveProperty('deposited')
     expect(() => parseDraft({ rows: [{ ...broker(), deposited: 'x' }] })).toThrow(/deposited/)
+    expect(() => parseDraft({ rows: [{ ...broker(), balance: 1e21 }] })).toThrow(/balance/)
     const prev = [bal('2030-05-31', 'Orb Broker', 800, 'Robin', 'USD', 'broker'), bal('2030-05-31', 'Quillmark Bank', 1)]
     const rows = accountsFor('2030-05', prev, [], [], { rows: [broker({ deposited: 5 }), row({ deposited: 9 })] })
     expect(rows.find(r => r.name === 'Orb Broker')?.deposited).toBe(5)
@@ -281,6 +282,14 @@ describe('monthCheck', () => {
     const euro = row({ name: 'Euro', currency: 'EUR', balance: 110, active: 10, passive: 0, expense: 0 })
     expect(check([euro], { [hint('Euro')]: 100 }, [], [], { EUR: 0.5 })).toMatchObject({ income: 20, actual: 20, gap: 0 })
     expect(check([euro], { [hint('Euro')]: 100 })).toBeNull()
+  })
+  it('names the account a gap most likely comes from: a balance with its zeros off, else a new account', () => {
+    const fresh = row({ name: 'New', balance: 300, active: 0, passive: 0, expense: 0 })
+    expect(check([row(), fresh], { [hint()]: 224 })).toMatchObject({ gap: -300, suspect: { name: 'New', why: 'new' } })
+    expect(check([row({ balance: 2400 })], { [hint()]: 230 })).toMatchObject({ suspect: { name: 'Quillmark Bank', why: 'zeros' } })
+    expect(check([row()], { [hint()]: 234 })!.suspect).toBeUndefined()
+    // a new account adds money: it cannot explain an expense that is missing
+    expect(check([row({ balance: 200 }), { ...fresh, balance: 1 }], { [hint()]: 240 })!.suspect).toBeUndefined()
   })
   it('does not call a gap under one percent of the movements material', () => {
     const big = row({ balance: 5, active: 1000, expense: 1000 })

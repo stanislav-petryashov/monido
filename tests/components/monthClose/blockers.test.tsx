@@ -34,7 +34,7 @@ describe('Month-close wizard', () => {
     const [link] = within(list).getAllByRole('link', { name: 'Quillmark Bank' })
     expect(link).toHaveAttribute('href', `#${field.id}`)
     fireEvent.click(link)
-    expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
+    expect(screen.getByLabelText('Salary and earnings: Quillmark Bank')).toHaveFocus()
   })
 
   it('accounts not started yet are counted by the bar, not listed as an obstacle', async () => {
@@ -58,9 +58,9 @@ describe('Month-close wizard', () => {
     const field = (label: string) => screen.getByLabelText(label).closest<HTMLElement>('.close-ops__field, td')!
     await screen.findByLabelText('Balance: Quillmark Bank')
     fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('close-table__unfilled')
+    expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('sr-only')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAccessibleDescription('RUB not filled')
-    for (const label of ['Active income: Quillmark Bank', 'Passive income: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
+    for (const label of ['Salary and earnings: Quillmark Bank', 'Interest, rent, dividends: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
     // the name cell no longer lists what is missing
     expect(within(screen.getByText('Quillmark Bank', { selector: '.close-table__account' }).closest('td')!).queryByText(/not filled/i)).toBeNull()
     expect(within(screen.getByText('Deposit', { selector: '.close-table__account' }).closest('tr')!).queryByText('not filled')).toBeNull()
@@ -99,7 +99,7 @@ describe('Month-close wizard', () => {
     const jump = within(screen.getByRole('complementary')).getByRole('button', { name: 'Quillmark Bank' })
     for (let press = 0; press < 2; press++) {
       fireEvent.click(jump)
-      expect(screen.getByLabelText('Active income: Quillmark Bank')).toHaveFocus()
+      expect(screen.getByLabelText('Salary and earnings: Quillmark Bank')).toHaveFocus()
       screen.getByLabelText('Balance: Deposit').focus()
     }
   })
@@ -184,7 +184,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     expect(marks()).not.toEqual([])
-    expect(screen.queryByRole('button', { name: 'No income or expenses this month' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^None: / })).toBeNull()
     fireEvent.change(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), { target: { value: '0' } })
     expect(screen.getByLabelText('Expense: Quillmark Bank')).toHaveValue('0')
     expect(marks()).toEqual([])
@@ -205,8 +205,8 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
-    fireEvent.click(screen.getByRole('button', { name: 'Reopen May' }))
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fix May' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Open the month' }))
     await screen.findByRole('button', { name: 'Close May 2031' })
     fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' })).toHaveValue('20'))

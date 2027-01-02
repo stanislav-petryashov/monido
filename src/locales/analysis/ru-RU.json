@@ -54,27 +54,13 @@
       "later": "Месяц позже",
       "notClosed": "{{month}} ещё не закрыт"
     },
-    "finding": {
-      "expenseUsual": "Расходы как обычно.",
-      "expenseBelow": "Расходы ниже обычного на {{amount}}.",
-      "expenseBelowPerMonth": "Расходы ниже обычного на {{amount}} в месяц.",
-      "expenseAbove": "Расходы выше обычного на {{amount}}.",
-      "expenseAboveTop": "Расходы выше обычного на {{amount}}, больше всего выросла категория «{{category}}»: {{delta}}.",
-      "expenseAbovePerMonth": "Расходы выше обычного на {{amount}} в месяц.",
-      "expenseAbovePerMonthTop": "Расходы выше обычного на {{amount}} в месяц, больше всего выросла категория «{{category}}»: {{delta}}.",
-      "expenseAboveRare": "Расходы выше обычного на {{amount}}, больше всего ушло на «{{category}}»: {{spent}}.",
-      "expenseAbovePerMonthRare": "Расходы выше обычного на {{amount}} в месяц, больше всего ушло на «{{category}}»: {{spent}}."
-    },
     "split": "Разложить {{amount}} за {{month}}",
     "kpi": {
       "partialMonths": "Доходы и расходы записаны за {{count}} мес. из {{total}}",
       "income": "Пришло",
       "expense": "Ушло",
-      "usual": "обычно {{usual}}",
-      "average": "в среднем {{avg}} в месяц",
-      "averageUsual": "в среднем {{avg}} в месяц, обычно {{usual}}",
+      "average": "{{avg}} в месяц",
       "savedShare": "дохода отложили",
-      "savedShareUsual": "дохода отложили, обычно {{rate}}",
       "spentMore": "Потратили больше, чем пришло",
       "fromSavings": "взяли из накоплений",
       "paidDown": "Погасили долг",
@@ -86,11 +72,9 @@
       "fromAccounts": "из них {{amount}} со счетов",
       "splitExpense": "Разложить расходы, {{amount}}",
       "splitIncome": "Разложить доходы, {{amount}}",
-      "usualNote_one": "Обычно: как в {{count}} месяц до {{month}}.",
-      "usualNote_few": "Обычно: как в {{count}} месяца до {{month}}.",
-      "usualNote_many": "Обычно: как в {{count}} месяцев до {{month}}.",
-      "usualNote_other": "Обычно: как в {{count}} месяца до {{month}}.",
-      "fromAccountsAll": "со счетов"
+      "fromAccountsAll": "со счетов",
+      "spokenUsual": "{{value}}, обычно {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Доходы и расходы по месяцам: {{from}} – {{to}}",
@@ -117,7 +101,14 @@
       "usualHint": "Обычный уровень это медиана: половина этих месяцев была выше, половина ниже.",
       "againstUsual": "разница с обычным месяцем",
       "againstUsualPerMonth": "разница с обычным месяцем, в месяц",
-      "noUsual": "обычно нет"
+      "noUsual": "обычно нет",
+      "compared": "разница, {{period}}",
+      "comparedPerMonth": "разница в месяц, {{period}}",
+      "noBase": "не с чем",
+      "same": "столько же",
+      "noCompareBase": "Сравнить не с чем: за {{period}} расходы не разложены.",
+      "againstUsualShort": "разница с обычным: {{count}} мес. до {{month}}",
+      "againstUsualShortPerMonth": "разница с обычным, в месяц: {{count}} мес. до {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} за {{period}}.",
@@ -130,19 +121,16 @@
       "from": "Откуда {{month}}",
       "edit": "Изменить категории {{month}}",
       "chart": "{{name}} по месяцам",
-      "otherSource": "другой источник"
+      "otherSource": "другой источник",
+      "against": "Для сравнения, {{period}}: {{usual}}.",
+      "againstPerMonth": "Для сравнения, {{period}}: {{usual}} в месяц."
     },
     "income": {
-      "coverage": "Категории дохода есть с {{start}}: {{count}} из {{of}} месяцев периода.",
-      "oneOff": "Разовый доход {{amount}} ({{names}}) в прогнозах не учитывается."
+      "coverage": "Категории дохода есть с {{start}}: {{count}} из {{of}} месяцев периода."
     },
     "categories": {
       "lead": "Разложите доходы и расходы по категориям.",
-      "unknown": "{{month}}: у строки нет курса, поэтому не посчитать, сколько осталось разложить.",
-      "left": "{{month}}: осталось разложить {{expense}} расходов и {{income}} доходов.",
-      "leftExpense": "{{month}}: осталось разложить {{expense}} расходов.",
-      "leftIncome": "{{month}}: осталось разложить {{income}} доходов.",
-      "done": "{{month}}: всё разложено."
+      "unknown": "{{month}}: у строки нет курса, поэтому не посчитать, сколько осталось разложить."
     },
     "flow": {
       "title": "Откуда пришло и куда ушло",
@@ -152,13 +140,13 @@
       "linesExceed": "За {{month}} категории в сумме больше сумм месяца, поэтому картина не сойдётся.",
       "linesExceedFix": "Исправить категории за {{month}}",
       "empty": "За {{period}} доходов не было.",
-      "shares": "проценты от дохода",
       "cameIn": "Пришло {{amount}}",
       "wentOut": "Ушло {{amount}}",
       "saved": "Отложили",
       "fromSavings": "Взяли из накоплений",
       "incomeNotSplit": "Доход без категории",
-      "describe": "Откуда: {{sources}}. Куда: {{uses}}."
+      "describe": "Откуда: {{sources}}. Куда: {{uses}}.",
+      "oneOff": "разовый"
     },
     "people": {
       "title": "По членам семьи",
@@ -167,6 +155,34 @@
       "saved": "отложено",
       "savedRate": "отложено, {{rate}}",
       "overspent": "перерасход"
+    },
+    "room": {
+      "title": "Сколько можно тратить в месяц",
+      "week": "около {{amount}} в неделю",
+      "loans": "кредиты",
+      "goals": "цели",
+      "usually": "обычно",
+      "noIncome": "Дохода не было.",
+      "describe": "Из среднего дохода {{income}} на кредиты уходит {{loans}}, на цели {{goals}}, можно тратить {{room}}.",
+      "usuallyOver": "Обычно тратите {{spent}}, это на {{amount}} больше.",
+      "usuallyWithin": "Обычно тратите {{spent}}, остаётся {{amount}}.",
+      "without_one": "Без цели, срок которой уже наступил: {{names}}.",
+      "without_other": "Без целей, срок которых уже наступил: {{names}}.",
+      "without_few": "Без целей, срок которых уже наступил: {{names}}.",
+      "without_many": "Без целей, срок которых уже наступил: {{names}}."
+    },
+    "compare": {
+      "label": "Сравнение",
+      "full": {
+        "usual": "Сравнить с обычным",
+        "prev": "Сравнить с прошлым периодом",
+        "year": "Сравнить: год назад"
+      },
+      "short": {
+        "usual": "С обычным",
+        "prev": "С прошлым",
+        "year": "Год назад"
+      }
     }
   },
   "capitalChange": {
@@ -179,6 +195,7 @@
       "downFxPer": "За {{period}} капитал снизился на {{change}}. Главная причина в курсах валют: {{base}} стоил {{from}} {{currency}}, стал {{to}}, это {{amount}}.",
       "downFxPlain": "За {{period}} капитал снизился на {{change}}. Главная причина в курсах валют: {{amount}}.",
       "downSaved": "За {{period}} капитал снизился на {{change}}. Главная причина в том, что вы отложили из дохода {{amount}}.",
+      "downOverspent": "За {{period}} капитал снизился на {{change}}. Главная причина в том, что вы потратили на {{amount}} больше, чем получили.",
       "downDebtPaid": "За {{period}} капитал снизился на {{change}}. Главная причина: погашение долга, {{amount}}.",
       "downEarlyInterest": "За {{period}} капитал снизился на {{change}}. Главная причина: проценты досрочных погашений, {{amount}}.",
       "downInvestments": "За {{period}} капитал снизился на {{change}}. Главная причина: инвестиции, {{amount}}.",
@@ -217,7 +234,6 @@
     },
     "rows": {
       "saved": "Отложили из дохода",
-      "savedSub": "доход минус расходы",
       "overspent": "Потратили сверх дохода",
       "debtPaid": "Погасили долг",
       "debtPaidSub": "платежи по графику без процентов",

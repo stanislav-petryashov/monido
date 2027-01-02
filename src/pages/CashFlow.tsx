@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { categoriesSince, categorySeries, categorySources, type CategoryRow } from '../domain/cashflowPeriod'
 import { unsplitTotals } from '../domain/unsplitTotals'
+import { spendingRoom } from '../domain/spendingRoom'
 import { incomeFlow } from '../domain/incomeFlow'
 import { capitalChangeView, type CapitalChangeView } from '../domain/capitalStory'
 import { periodMilestones } from '../domain/milestones'
@@ -28,12 +29,14 @@ import '../styles/cashflow.css'
 import { CapitalBridge } from './cashflow/CapitalBridge'
 import { CapitalHistory } from './cashflow/CapitalHistory'
 import { CategoryDetail } from './cashflow/CategoryDetail'
+import { CompareMenu } from './cashflow/CompareMenu'
 import { ExpensesCard } from './cashflow/ExpensesCard'
 import { FlowCard } from './cashflow/FlowCard'
 import { MonthLines } from './cashflow/MonthLines'
 import { PeopleCard } from './cashflow/PeopleCard'
 import { pageView, usePageState } from './cashflow/period'
 import { PeriodControl } from './cashflow/PeriodControl'
+import { SpendingRoomCard } from './cashflow/SpendingRoomCard'
 import { periodLabel } from './cashflow/text'
 import { shiftMonth } from '../domain/dates'
 import { fmtMonthName, fmtMonthOf } from '../lib/formatters'
@@ -46,7 +49,7 @@ const sinceText = (t: (key: string, params?: Record<string, unknown>) => string,
  * Income and expenses over one period (a month by default, the last closed one) for the family or one of its people: where
  * the money came from and where it went as a diagram with the period's figures beside it, the expenses by category (a
  * category opens in place, on a phone on its own screen), income and expenses by month, who saved what, and for the family
- * what changed in net worth and the forecast as closed rows. The finding is in the title row (CashflowTitle.tsx). With
+ * what changed in net worth and the forecast as closed rows. With
  * tracking off the page is one notice.
  */
 export function CashFlow() {
@@ -102,16 +105,18 @@ export function CashFlow() {
   )
 
   const { people, person, own, view } = pageView(snapshot, state)
+  const room = spendingRoom(snapshot)
   // tracked, but no month has flows yet (history imported as balances): the empty note, then the block by balances
   if (!view) return byBalances(<div className="card card--p"><p className="empty empty--tile">{t('pages.cashflow.empty')}</p></div>)
 
   const name = periodLabel(view.months)
+  const against = view.compare.vs === 'usual' ? null : periodLabel(view.compare.base?.months ?? [])
   const splitTo = canEdit ? (m: string) => `/cashflow/categories?month=${m}` : null
   const pick = (m: string) => setState({ month: m === view.last ? null : m })
   const opened = view.expenses.rows.find(r => r.id === state.category) ?? null
   const titleOf = (r: CategoryRow) => categoryTitle(t, r)
   const detail = (r: CategoryRow) => (
-    <CategoryDetail row={r} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
+    <CategoryDetail row={r} against={against} name={titleOf(r)} series={categorySeries(own.spending.months, r.id)} months={view.months} periodName={name}
       sources={records ? categorySources(records, r.id, view.end, person) : null} members={snapshot.members} editTo={splitTo?.(view.end) ?? null} fmt={fmt} moneyIn={money} />
   )
 
@@ -134,17 +139,21 @@ export function CashFlow() {
         {people.length > 0 && <PillsOrMenu overflow="scroll" ariaLabel={t('cashflowPage.people.whose')} text={m => (m === null ? t('pages.overview.balances.family') : ownerName(m))} items={[null, ...people]} active={person}
           onSelect={who => setState({ who, category: null })} label={m => (m === null ? t('pages.overview.balances.family') : <><OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}</>)} />}
         <PeriodControl kind={state.kind} end={view.end} months={view.months} all={view.all} last={view.last}
-          onKind={kind => setState({ kind, category: null })} onMonth={pick} />
+          onKind={kind => setState({ kind, category: null })} onMonth={pick}>
+          <CompareMenu compare={view.compare} onChange={vs => setState({ vs })} />
+        </PeriodControl>
       </div>
 
-      <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.usual} income={view.income}
+      <FlowCard flow={incomeFlow(view.flows, own.income.months, view.months, snapshot.flowExtras, person)} flows={view.flows} usual={view.compare.base} against={against} income={view.income}
         months={view.months} calendarMonths={view.calendarMonths} since={sinceText(t, categoriesSince(own.income.months))} left={unsplitTotals(own, view.end)}
         splitTo={splitTo} periodName={name} fmt={fmt} />
 
       <div className="cf-grid">
-        <ExpensesCard expenses={view.expenses} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
-          splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id })} detail={detail} periodName={name} fmt={fmt} />
+        <ExpensesCard expenses={view.expenses} against={against} usualMonths={view.usual?.months.length ?? 0} flows={view.flows} months={view.months} since={sinceText(t, categoriesSince(own.spending.months))}
+          splitTo={splitTo?.(view.end) ?? null} open={opened?.id ?? null} onToggle={id => setState({ category: id }, compact)} detail={detail} periodName={name} fmt={fmt} />
         <div className="cf-grid__col">
+          {/* of the last twelve closed months whatever the period, and the family's: its goals belong to no one person */}
+          {person === null && room && <SpendingRoomCard room={room} period={view.flows && state.kind !== 'all' ? { months: view.months, flows: view.flows } : null} fmt={fmt} />}
           {/* one month makes no line: the first of the history, or the only one */}
           {view.chart.length > 1 && <MonthLines months={view.chart} onPick={pick} fmt={fmt} fmtCompact={fmtCompact} />}
           {view.all.length < 2 && <p className="note">{t('cashflowPage.chart.later', { month: fmtMonthName(shiftMonth(view.last, 1)) })}</p>}

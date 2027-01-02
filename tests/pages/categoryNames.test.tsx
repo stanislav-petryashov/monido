@@ -3,7 +3,6 @@ import { fireEvent } from '@testing-library/react'
 import { t } from '../../src/i18n/client'
 import { LANGUAGES } from '../../src/i18n/languages'
 import { CashFlow } from '../../src/pages/CashFlow'
-import { CashflowFinding } from '../../src/pages/cashflow/TitleParts'
 import { HouseholdReview } from '../../src/pages/overview/HouseholdReview'
 import { demoFamilyData } from '../helpers/demoFamily'
 import { withLanguage } from '../helpers/i18n'
@@ -25,14 +24,13 @@ afterEach(() => { window.history.replaceState({}, '', '/') })
 describe.each(LANGUAGES)('loan payments in %s', lang => {
   it.each(Object.entries(CASES))('are called by their translated name everywhere (%s)', async (_, snapshot) => {
     await withLanguage(lang, () => {
-      const finding = renderWithSnapshot(<CashflowFinding />, snapshot)
-      expect(finding.container.textContent).toContain(t('modules.cashflow.spending.loanPayments'))
       const page = renderWithSnapshot(<CashFlow />, snapshot)
+      expect(page.container.textContent).toContain(t('modules.cashflow.spending.loanPayments'))
       // the category's own panel too
       fireEvent.click(page.container.querySelector(`#cf-cat-${reserved.id}`)!)
       const review = renderWithSnapshot(<HouseholdReview snapshot={snapshot} />, snapshot)
       // innerHTML: the hints and the names for screen readers are attributes
-      for (const { container } of [finding, page, review]) expect(container.innerHTML).not.toContain(reserved.name)
+      for (const { container } of [page, review]) expect(container.innerHTML).not.toContain(reserved.name)
     })
   })
 })

@@ -397,11 +397,16 @@ export interface MonthCheck {
   actual: number
   /** expected − actual: above zero, money left the accounts unrecorded */
   gap: number
+  /** The account a material gap most likely comes from: its zeros are off, or it is new and its money was there before */
+  suspect?: { name: string; why: 'zeros' | 'new' }
   /** The gap is worth a look: at least one unit and MATERIAL_SHARE of the recorded movements */
   material: boolean
   /** A filled investment account whose deposits were not entered: they may be the gap */
   depositsUnknown: boolean
 }
+
+/** A gap worth a look: at least one unit and MATERIAL_SHARE of the month's recorded movements */
+export const isMaterialGap = (gap: number, moved: number): boolean => Math.abs(gap) >= Math.max(1, MATERIAL_SHARE * moved)
 
 /** Null when nothing is filled in yet or a currency has no rate. */
 export function monthCheck(
@@ -426,9 +431,18 @@ export function monthCheck(
   if (unknown) return null
   const expected = round2(income - expense - paid - prepaid)
   const gap = round2(expected - actual)
+  const material = isMaterialGap(gap, income + expense + paid + prepaid)
+  // only an account that moves the gap the way it went explains it
+  const suspects = !material ? [] : done.filter(r => !tracksTransfers(r.class)).flatMap(r => {
+    const before = hints[keyOf(r)]
+    const why = before === undefined ? 'new' as const : balanceCheck(r.balance!, before).warning === 'magnitude' ? 'zeros' as const : null
+    const moved = r.balance! - (before ?? 0)
+    return why && Math.sign(moved) === -Math.sign(gap) && Math.abs(convert(moved, r.currency, base, rates)!) >= Math.abs(gap) / 2 ? [{ name: r.name, why }] : []
+  })
+  const suspect = suspects.find(s => s.why === 'zeros') ?? suspects[0]
   return {
     currency: base, accounts: done.length, income, expense, loans: paid, early: prepaid, expected, actual, gap,
-    material: Math.abs(gap) >= Math.max(1, MATERIAL_SHARE * (income + expense + paid + prepaid)),
+    material, ...(suspect && { suspect }),
     depositsUnknown: done.some(r => tracksTransfers(r.class) && !filled(r.deposited ?? null)),
   }
 }
@@ -450,7 +464,9 @@ export function incompleteMonths(months: ClosedMonth[], assets: AssetInput[], ca
 }
 
 const isText = (v: unknown, limit = MAX_TEXT): v is string => typeof v === 'string' && v.length <= limit
-const isValue = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v))
+/** An amount this large is a key held down, not money: refused wherever one is typed or saved */
+export const MAX_AMOUNT = 1e12
+const isValue = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Math.abs(v) < MAX_AMOUNT)
 
 /** A draft from a request body: extra keys are dropped, a wrong shape is an error naming the field. */
 export function parseDraft(body: unknown): MonthDraft {

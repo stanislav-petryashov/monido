@@ -38,6 +38,6 @@ it.each([null, 0, 210])('plots an owner’s missing or recorded February balance
     }] : [],
   })
   const { history, partial } = overviewHistory(snapshot, 'Bea')
-  const chart = buildCapitalHistory(history, null, 'amount', [...partial])
+  const chart = buildCapitalHistory(history, 'all', [...partial])
   expect(chart.selected.map(m => m.point?.netWorth ?? null)).toEqual([200, value])
 })

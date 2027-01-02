@@ -54,7 +54,7 @@ describe('Goals v2', () => {
     const { container } = renderPage(<Goals />, goalsSnapshot({ goals: [late, ...DEMO_GOALS] }))
     const facts = [...container.querySelectorAll('.gl-facts li')].map(k => k.textContent)
     expect(facts[0]).toBe('Deadlinedeadline passedJune 2026')
-    expect(facts[1]).toBe('Forecast7 mo after the deadlineJanuary 2027')
+    expect(facts[1]).toBe('ForecastJanuary 2027')
     expect(pageText(container)).not.toContain('$0 a month')
   })
 
@@ -138,7 +138,7 @@ describe('the month result', () => {
   }
   it('does not call it overspending when the difference rounds to nothing', () => {
     renderPage(<CashFlow />, withNet(-0.3))
-    expect(document.querySelector('.cf-over')).toBeNull()
+    expect(document.querySelector('[aria-labelledby="income"] .cf-over')).toBeNull()
   })
 
   it('names the share saved when income covers the expenses', () => {

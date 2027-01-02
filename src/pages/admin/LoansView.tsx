@@ -1,4 +1,5 @@
 import { AdminReadNotice } from './ui/AdminReadNotice'
+import { holdFocus } from '../../lib/pageFocus'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'
@@ -97,7 +98,7 @@ export function LoansView() {
   const newDefaults = (data: Fields): Fields => ({ currency: defaultCurrency, member: members.length === 1 ? members[0] : '', type: 'consumer', ...data })
   const formRisk = saving || savingEP || creating || (addingLoan && changed(newDefaults(newLoan), newDefaults(newBaseline))) || (editingLoan && changed(editLoanData, loanBaseline)) || (epForm !== null && changed(epData, epBaseline))
   const { discard, confirmDiscard } = useDiscardGuard(formRisk, savePending, epPending, newPending)
-  function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null) }
+  function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null); holdFocus()() }
 
   /**
    * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner or its term is over
@@ -140,6 +141,7 @@ export function LoansView() {
     setEditingLoan(false)
     setLoanTarget(null)
     selection.pick(newName)
+    holdFocus()()
   }
 
   /** Sets the stored closing day to the schedule's payoff day (a plain loan edit: journalled, revertible from Change history) */
@@ -196,6 +198,7 @@ export function LoansView() {
 
   async function addEarlyPayment(): Promise<boolean> {
     if (!selectedName) return false
+    if (!epData['payment_date']) return refuseEp('payment_date', t('data.loans.ep.dateRequired'))
     if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs)) return false
     const amount = epAmount(epData['amount']) ?? 0
     const maxAllowed = limitOn(epData['payment_date'] ?? '')
@@ -208,10 +211,12 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
+    holdFocus()()
     return true
   }
 
   async function updateEarlyPayment(id: number): Promise<boolean> {
+    if (!epData['payment_date']) return refuseEp('payment_date', t('data.loans.ep.dateRequired'))
     if (!readable(epData, epAmountInvalid(epData)) || !beforePayoff(selectedEPs.filter(ep => (ep.rowid ?? ep.id) !== id), selectedEPs.find(ep => (ep.rowid ?? ep.id) === id))) return false
     const amount = epAmount(epData['amount']) ?? 0
     if (selectedLoan && amount > Number(selectedLoan.principal)) return refuseEp('amount', t('data.loans.overPrincipal', { amount: fmtNum(amount, 2), max: hidden ? PRIVACY_MASK : fmtNum(Number(selectedLoan.principal), 0) }))
@@ -222,6 +227,7 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
+    holdFocus()()
     return true
   }
 
@@ -263,6 +269,8 @@ export function LoansView() {
   }
 
   async function deleteEarlyPayment(id: number) {
+    const payment = selectedEPs.find(ep => (ep.rowid ?? ep.id) === id)
+    if (!payment || !(await confirm({ title: t('data.loans.ep.deleteTitle', { date: fmtDayNumeric(String(payment.payment_date)) }), confirmLabel: t('data.common.delete'), tone: 'danger' }))) return
     await optimisticRows(paymentRows.rows, paymentRows.setRows, eps => eps.filter(ep => (ep.rowid ?? ep.id) !== id),
       () => write(() => apiSend(`/api/admin/loan_early_payments/${id}`, 'DELETE'), t('data.loans.ep.deleted'), t('data.common.deleteFailed')))
   }

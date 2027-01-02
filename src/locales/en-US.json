@@ -20,7 +20,6 @@
     "sharedOwner": "Joint",
     "noData": "No data",
     "currency": "Currency",
-    "showIn": "Show in:",
     "familyCurrencyHint": "the family’s main currency",
     "labelValue": "{{label}}: {{value}}",
     "loadError": "Failed to load",
@@ -49,7 +48,6 @@
   },
   "auth": {
     "serverDown": "The server is unavailable. Please refresh the page later.",
-    "subtitle": "Enter your family password.",
     "password": "Password",
     "forgot": "Forgot the password? Ask the family member who manages the settings; the server's owner can reset it with one command.",
     "bootstrap": {
@@ -97,7 +95,8 @@
     },
     "oidcInvite": {
       "provider": "the identity provider"
-    }
+    },
+    "familyPassword": "Family password"
   },
   "bot": {
     "link": {
@@ -159,9 +158,6 @@
     "logout": "Sign out",
     "logoutFailed": "Could not sign out: the server did not answer. You are still signed in; try again",
     "noData": "No data yet",
-    "dataFor": "<lead>Data for </lead><month/>",
-    "dataForOpen": "Data for {{month}}. <close>{{open}} is not closed yet</close>",
-    "dataForOpenRange": "Data for {{month}}. <close>{{open}} are not closed yet</close>",
     "rate": "1 USD = {{rate}} {{code}} on {{date}}",
     "todoTitle": "To do",
     "openMonthSub": "{{month}}",
@@ -185,7 +181,9 @@
       "title": "No such page",
       "text": "The address may have changed or has a typo.",
       "action": "Open Overview"
-    }
+    },
+    "open": "{{open}} is not closed yet",
+    "openRange": "{{open}} are not closed yet"
   },
   "theme": {
     "label": "Theme",
@@ -523,11 +521,11 @@
       "missing": "not filled in: {{fields}}",
       "negative": "negative value: {{fields}}",
       "loan_payment": "Loan payment “{{name}}”: enter an amount (zero if nothing was paid)",
-      "over_allocated": "the lines by category ({{lines, amount}}) exceed the {{flow}} ({{total, amount}}): lower a line or raise the total"
+      "over_allocated": "the lines by category ({{lines, amount}}) exceed {{flow}} ({{total, amount}}): lower a line or raise the total"
     },
     "loans": {
       "title": "Loan payments",
-      "note": "Filled in from each loan’s schedule. Change an amount if the bank charged something else; zero if nothing was paid.",
+      "note": "From the schedule. Correct it if the bank charged something else.",
       "amount": "Amount",
       "scheduled": "By schedule: {{amount}}",
       "expenseHint": "Expenses: leave out loan payments, they are entered in the block below.",
@@ -536,8 +534,8 @@
     },
     "field": {
       "balance": "balance",
-      "active": "active income",
-      "passive": "passive income",
+      "active": "“Salary and earnings”",
+      "passive": "“Interest, rent, dividends”",
       "expense": "expenses"
     },
     "problemAccount": "“{{name}}”: {{problem}}",
@@ -643,7 +641,7 @@
     "early_payment_after_payoff": "The loan would be repaid before an early payment: that payment would have nothing left to reduce",
     "early_payment_over_balance": "The payment is more than the loan owes on its date ({{max, amount}})",
     "principal_credit_over_amount": "The principal repaid cannot be more than the payment itself",
-    "closed_month_row": "This entry is part of a closed month. Fix the value on the Accounts screen or reopen the month in Close month",
+    "closed_month_row": "This entry is part of a closed month. Fix the value on the Accounts screen or open the month again in Close month",
     "month_conflict": "The month is already closed or already has entries. Refresh the page",
     "invalid_month": "Invalid month",
     "month_out_of_order": "This month cannot be filled in yet: months are closed in order. Refresh the page",
@@ -651,7 +649,7 @@
     "draft_conflict": "The saved draft changed. Your input is still here. Copy it if needed, then reload the draft before saving or closing.",
     "invalid_draft": "{{detail}}",
     "month_has_problems": "The month cannot be closed: {{problems, problems}}",
-    "reopen_not_last": "Only the last closed month can be reopened. Refresh the page",
+    "reopen_not_last": "Only the last closed month can be opened again. Refresh the page",
     "reopen_before_wizard": "This month was entered before months were closed in the app: edit its values on the Accounts screen",
     "reopen_imported": "Imported months are not reopened one by one: remove the imported history in Settings → Data",
     "history_has_problems": "The sheet has problems: check it again",
@@ -771,9 +769,7 @@
         "chartNeedsOpen": "A line needs two closed months. {{month}} can be closed now.",
         "chartImport": "Have bank statements or kept balances in a spreadsheet? <import>Import your history</import> and the chart is there at once.",
         "composition": "What net worth is made of",
-        "ringNote": "Net worth: everything you have, minus debts.",
-        "tick": "One tick is 1% of everything you have; the red ones are debts.",
-        "tickNoDebts": "One tick is 1% of everything you have.",
+        "tick": "One tick: 1%",
         "tickDebts": "Debts are larger than everything you have. One tick is 1% of the debts; the red ones are debts.",
         "rest": "The rest ({{total}})",
         "restLoans": "Other loans ({{total}})",
@@ -881,7 +877,6 @@
         "bank": "Bank accounts",
         "other": "Other"
       },
-      "since": "changes since {{date}}",
       "holdingsTitle": "Accounts and property",
       "fxOnly": "the {{currency}} rate only",
       "noChange": "no change",
@@ -953,8 +948,7 @@
           "source": "Source",
           "newTitle": "New source",
           "editTitle": "Edit source",
-          "newText": "A card or cash that is not an account, for one month. Lines of the same category and currency are not allowed twice.",
-          "sourceHint": "A card or cash, as you want to see it in the list",
+          "newText": "A card or cash outside the accounts, for one month.",
           "replaceNote": "This source already has lines for the month; they are loaded below. Saving replaces them with what is here.",
           "category": "Category",
           "lineN": "Line {{n}}",
@@ -966,7 +960,8 @@
           "saved": "Other source saved",
           "deleted": "Other source deleted",
           "deleteTitle": "Delete source “{{name}}”?",
-          "deleteText": "All lines of this source for the month will be removed."
+          "deleteText": "All lines of this source for the month will be removed.",
+          "repeated": "This category is already in another line"
         },
         "manual": {
           "amount": "Amount"
@@ -1040,14 +1035,14 @@
     "health": {
       "route": "Financial health",
       "label": {
-        "savings_rate": "Savings rate",
-        "emergency_months": "Emergency fund",
-        "fi_rate": "Covered by passive income",
-        "debt_to_asset": "Debt to assets",
-        "real_growth_yoy": "Real growth over the year",
-        "avg_debt_rate": "Debt interest rate",
-        "consumer_debt_months": "Consumer debt",
-        "debt_payment_ratio": "Loan payments to income"
+        "savings_rate": "Income you put aside",
+        "emergency_months": "How long the money lasts without income",
+        "fi_rate": "Rent, interest and dividends cover expenses",
+        "debt_to_asset": "Debts out of everything you have",
+        "real_growth_yoy": "Net worth grew faster than prices over the year",
+        "avg_debt_rate": "What banks charge for loans in a year",
+        "consumer_debt_months": "Loans except the mortgage",
+        "debt_payment_ratio": "Income that goes to loans"
       },
       "noData": "Not enough data for an assessment",
       "noDataText": "To compute the metrics, account balances and income and expenses for at least one month are needed. Enter them in",
@@ -1059,7 +1054,6 @@
         "reserve": "Is there a reserve?",
         "debts": "Do debts weigh on you?",
         "growth": "Is the money growing?",
-        "withoutIncome": "that is how long the money lasts without income",
         "debt_payment_ratio": "Loan payments take {{value}} of income.",
         "debt_to_asset": "Debts are {{value}} of all you own.",
         "avg_debt_rate": "Banks charge {{value}} a year.",
@@ -1068,7 +1062,8 @@
         "saving": "You put aside {{value}} of income.",
         "overspent": "You spend more than you earn.",
         "aheadOfPrices": "Over the year net worth grew {{value}} faster than prices.",
-        "behindPrices": "Over the year net worth fell {{value}} behind prices."
+        "behindPrices": "Over the year net worth fell {{value}} behind prices.",
+        "lasts": "Without income the money lasts {{value}}."
       },
       "todo": {
         "savings_rate": "You put aside {{value}} of income: {{zone}}",
@@ -1080,7 +1075,15 @@
         "consumer_debt_months": "Debts except mortgages are {{value}} of income: {{zone}}",
         "debt_payment_ratio": "Loan payments take {{value}} of income: {{zone}}"
       },
-      "answersDue": "Your answers about the accounts are from six months ago or more: check them."
+      "answersDue": "Your answers about the accounts are from six months ago or more: check them.",
+      "figure": {
+        "ofIncome": "{{value}} of income",
+        "debts": "debts {{value}}",
+        "aYear": "{{value}} a year",
+        "overPrices": "{{value}} over prices",
+        "underPrices": "{{value}} vs prices",
+        "none": "none"
+      }
     },
     "claude_prompts": {
       "hint": "Question for Claude",
@@ -1210,7 +1213,7 @@
       },
       "bot": {
         "title": "Telegram bot",
-        "none": "Not connected. The bot sends reminders and signs people in with Telegram.",
+        "none": "Not connected",
         "token": "Bot token",
         "tokenHint": "In Telegram open @BotFather, send /newbot and copy the token it gives you. It is stored on the server and never shown again.",
         "check": "Check and save",
@@ -1223,7 +1226,8 @@
         "envNote": "The token is set by <code>TELEGRAM_BOT_TOKEN</code> in the server's <code>.env</code>. Remove that line and restart the server to manage it here.",
         "saved": "Bot connected: {{username}}",
         "replacedNote": "After replacing the bot, each member opens the new bot in Telegram and presses Start, or it cannot write to them.",
-        "disconnected": "Bot disconnected"
+        "disconnected": "Bot disconnected",
+        "use": "Reminders and sign-in with Telegram"
       },
       "switch": {
         "title": "Switch to Telegram sign-in",
@@ -1316,7 +1320,6 @@
     "recipients": "Recipients",
     "recipientsHint": "Who receives reminders in Telegram.",
     "schedule": "Schedule",
-    "scheduleHint": "For all recipients.",
     "remind": "Remind about unclosed months",
     "test": "Check delivery",
     "testHint": "Only the selected recipient receives the test message.",

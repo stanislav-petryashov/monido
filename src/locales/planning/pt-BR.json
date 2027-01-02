@@ -88,37 +88,25 @@
         "graph": "Histórico do patrimônio líquido",
         "selected": "Mês selecionado",
         "instructions": "Use as setas para a esquerda e para a direita para selecionar um mês. Esc fecha os detalhes flutuantes.",
-        "base": "Variação desde {{month}}",
         "capital": "Patrimônio líquido",
-        "assets": "Ativos",
-        "liabilities": "Empréstimos",
-        "missing-base": "Sem valor no mês-base.",
-        "invalid-base": "O valor-base está indisponível.",
-        "nonpositive-base": "A variação percentual precisa de uma base positiva.",
         "period": "Período do histórico",
         "3m": "3 meses",
         "6m": "6 meses",
         "12m": "12 meses",
         "all": "Tudo",
-        "series": "Séries do gráfico",
-        "units": "Unidades do gráfico",
-        "amount": "Valores",
-        "percent": "Variação, %",
-        "noPercent": "Nenhuma série selecionada tem uma base percentual válida.",
-        "showAmounts": "Mostrar valores",
-        "dates": "{{from}} – {{to}} (meses fechados)",
         "actualDates": "Cálculo: {{from}} – {{to}}",
         "change": "Variação do patrimônio líquido",
         "insufficient": "Para calcular o crescimento, são necessários dois saldos mensais disponíveis.",
         "contributions": "O crescimento do patrimônio líquido inclui seus aportes; não é retorno de investimento.",
-        "from": "Do mês",
-        "to": "Até o mês",
-        "rangeStart": "Início do intervalo",
-        "rangeEnd": "Fim do intervalo",
         "capitalReal": "Em dinheiro de hoje",
         "no-inflation": "Informe a inflação anual em Configurações → Geral para vê-la.",
         "other-currency": "Aparece quando o painel está em {{currency}}, a moeda da inflação.",
-        "realCaption": "Em dinheiro de hoje: cada mês levado aos preços do último mês por uma única taxa de inflação de {{rate}} ao ano."
+        "realCaption": "O gráfico e o crescimento estão em preços do último mês, a uma única taxa de inflação de {{rate}} ao ano.",
+        "end": {
+          "assets": "o que você tem",
+          "capital": "patrimônio líquido",
+          "debts": "dívidas"
+        }
       },
       "noDoubling": "Com crescimento zero ou negativo, o patrimônio líquido não tem um tempo de duplicação finito."
     }
@@ -131,27 +119,14 @@
         "emergency_months": "Faltam {{amount}} para ter uma reserva de {{goal}}."
       },
       "notYet": "Ainda não",
-      "plain": {
-        "savings_rate": "Quanto das receitas você guarda",
-        "emergency_months": "Quanto tempo o dinheiro dura sem receita",
-        "fi_rate": "Aluguéis, juros e dividendos",
-        "debt_to_asset": "As dívidas como parte de tudo o que você tem",
-        "real_growth_yoy": "Quanto o patrimônio líquido cresceu mais rápido que os preços",
-        "avg_debt_rate": "Quanto os bancos cobram pelos empréstimos em um ano",
-        "consumer_debt_months": "Todos os empréstimos, menos o financiamento imobiliário",
-        "debt_payment_ratio": "Quanto das receitas vai para os empréstimos"
-      },
       "moreOn": "Mais na página {{page}}",
       "fine": "Em ordem",
       "ungraded": "Sem avaliação",
       "summary": "Resumo",
       "fineFigure": "{{fine}} de {{total}}",
-      "startWith": "Comece por isto",
       "about": {
-        "title": "Sobre estes números",
         "norms": "Os indicadores usam referências gerais do app. O tamanho da reserva de emergência de que você precisa depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
-        "months": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero.",
-        "forecast": "Testar um cenário"
+        "months": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero."
       },
       "fineOf_one": "indicador em ordem",
       "fineOf_many": "indicadores em ordem",
@@ -179,8 +154,8 @@
       "done": "alcançada",
       "unknown": "no prazo ou não: sem dados",
       "noRate": "sem taxa de {{currency}}, fora do plano",
-      "makes": "no prazo, {{month, month}}",
-      "misses": "atrasada, {{month, month}}",
+      "makes": "no prazo:",
+      "misses": "atrasada:",
       "never": "não será alcançada",
       "unreachableWhy": {
         "no_savings": "não alcançada: nada foi poupado nos últimos meses fechados",
@@ -189,7 +164,6 @@
       }
     },
     "head": {
-      "overdue": "prazo vencido",
       "update": "Atualizar valor poupado",
       "menu": "Ações da meta",
       "edit": "Editar meta",
@@ -200,7 +174,7 @@
     "kpi": {
       "figures": "Os números da meta",
       "saved": "poupado para esta meta",
-      "savedOf": "poupado para esta meta, {{saved}} de {{target}}",
+      "savedOf": "{{saved}} de {{target}}",
       "atDeadline": "Até o prazo haverá {{amount}}, {{pct}} da meta.",
       "move": "Mudar o prazo para {{month, month}}",
       "deadline": "Prazo",
@@ -208,7 +182,9 @@
       "now": "Poupado para ela agora",
       "perMonth": "por mês",
       "getsNone": "nada: outras metas ficam com o valor poupado",
-      "need": "Necessário por mês"
+      "noSavings": "nada: não há o que guardar",
+      "need": "Necessário por mês",
+      "tick": "até o prazo {{pct}}"
     },
     "notice": "Receitas e despesas não são acompanhadas, então não se sabe quanto você poupa e não dá para calcular quando uma meta será alcançada. <settings>Configurações → Geral</settings>",
     "noticeNoMonths": "Ainda não foi fechado nenhum mês com receitas e despesas, então não se sabe quanto você poupa e não dá para calcular quando uma meta será alcançada. Feche um mês em “Fechar o mês” para ver isso.",
@@ -230,7 +206,6 @@
       "monthWas": "era {{month}}",
       "fire": "Meta de independência financeira",
       "fireTaken": "A meta de independência financeira já está definida: “{{name}}”",
-      "keys": "Enter salva, Esc cancela",
       "create": "Adicionar",
       "needName": "Dê um nome à meta",
       "needAmount": "Informe o valor da meta",
@@ -249,6 +224,7 @@
       "getsLater": "Recebe {{now}} agora e {{later}} a partir de {{month, month}}.",
       "getsFrom": "Começa a receber dinheiro em {{month, month}}: {{later}} por mês.",
       "getsNone": "Outras metas ficam com o valor poupado: ela não recebe nada.",
+      "noSavings": "Não há o que guardar: ela não recebe nada.",
       "onTrack": "No prazo para {{month, month}}.",
       "late": "Alcançada em {{month, month}}, depois do prazo.",
       "never": "Não alcançada com o valor poupado atual.",
@@ -263,14 +239,11 @@
     "askAdvisor": "Perguntar ao Consultor",
     "whatIf": {
       "label": "Por mês para todas as metas",
-      "hint": "Um teste para todas as metas de uma vez, nada é salvo.",
+      "hint": "Nada é salvo.",
       "reset": "Voltar a {{amount}}, o que você poupa",
       "saving": "Se poupássemos por mês",
       "savingMeta": "É um teste: você poupa a média de {{months}}."
     },
-    "onTime_one": "{{onTime}} de {{count}} meta está no prazo.",
-    "onTime_many": "{{onTime}} de {{count}} metas estão no prazo.",
-    "onTime_other": "{{onTime}} de {{count}} metas estão no prazo.",
     "onTimeOff": "Não se sabe se as metas estão no prazo: as receitas e despesas não são registradas.",
     "onTimeNoMonths": "Dá para ver se as metas estão no prazo quando um mês com receitas e despesas for fechado.",
     "when": {
@@ -306,9 +279,11 @@
     },
     "queue": {
       "title": "A fila de metas",
-      "meta": "o prazo mais próximo primeiro",
-      "late": "depois do prazo",
       "need": "precisa de {{amount}} por mês"
+    },
+    "due": {
+      "thisMonth": "este mês",
+      "passed": "prazo vencido"
     }
   }
 }

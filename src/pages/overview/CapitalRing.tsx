@@ -115,7 +115,7 @@ export function CapitalRing({ snapshot, owner, preset, net, change }: Props) {
   return <Card className="card--p capital">
     <div className="panel-head">
       <h2 className="panel-title">{t(key('composition'))}</h2>
-      <p className="note">{t(key('ringNote'))}{drawn && ` ${t(key(scale === 'debts' ? 'tickDebts' : debts ? 'tick' : 'tickNoDebts'))}`}</p>
+      {drawn && <p className="note">{t(key(scale === 'debts' ? 'tickDebts' : 'tick'))}</p>}
     </div>
     <div ref={flow} className={`capital__flow${hot ? ' capital__flow--dim' : ''}`} onPointerLeave={() => setHot(null)}
       onPointerOver={e => setHot((e.target as Element).closest('[data-row]')?.getAttribute('data-row') ?? null)}>

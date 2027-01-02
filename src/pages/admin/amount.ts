@@ -1,3 +1,4 @@
+import { MAX_AMOUNT } from '../../domain/monthClose'
 import { fmtCompact, fmtCompactCurrency } from '../../lib/formatters'
 import { focusInvalid } from './ui/focusInvalid'
 import { hasUnreadDate } from './dateMask'
@@ -16,7 +17,7 @@ export function parseAmount(text: string): { value: number | null; invalid: bool
   // exactly three digits after the separator with a non-zero whole part is most likely a thousands separator
   if (fraction?.length === 3 && Number(whole) !== 0) return { value: null, invalid: true }
   const value = Number(fraction ? `${whole}.${fraction}` : whole)
-  return Number.isFinite(value) ? { value, invalid: false } : { value: null, invalid: true }
+  return Math.abs(value) < MAX_AMOUNT ? { value, invalid: false } : { value: null, invalid: true }
 }
 
 /**

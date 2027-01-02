@@ -35,15 +35,13 @@ describe('Journal screen', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
     renderPage(<DataPage screen={JournalView} />)
     expect(screen.getByText('Loading…')).toBeInTheDocument()
-    expect(screen.queryByText('The change history is empty')).toBeNull()
+    expect(screen.queryByText(/^No edits yet/)).toBeNull()
   })
 
   it('says the journal is empty once it has loaded with no entries', async () => {
     stubApi()
     renderPage(<DataPage screen={JournalView} />)
-    expect(await screen.findByText('The change history is empty')).toBeInTheDocument()
-    // what appears here, in a line
-    expect(screen.getByText(/Every edit of your data appears here: what changed, who did it and when/)).toBeInTheDocument()
+    expect(await screen.findByText(/^No edits yet/)).toBeInTheDocument()
   })
 
   it('privacy mode hides the amounts in the change lines', async () => {
@@ -253,5 +251,5 @@ it('offers retry after a load error and recovers without an endless spinner', as
   const retry = await screen.findByRole('button', { name: 'Retry' })
   expect(screen.queryByText('Loading…')).toBeNull()
   fireEvent.click(retry)
-  expect(await screen.findByText('The change history is empty')).toBeInTheDocument()
+  expect(await screen.findByText(/^No edits yet/)).toBeInTheDocument()
 })

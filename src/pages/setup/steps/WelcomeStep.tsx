@@ -78,7 +78,7 @@ export function WelcomeStep({ wizard }: StepProps) {
   return (
     <form ref={formRef} className="form-stack" onSubmit={submit}>
       <Heading className="setup-card__title" tabIndex={-1}>{t('data.setup.welcomeTitle')}</Heading>
-      <p className="setup-card__intro">{t(wizard.again ? 'data.setup.introAgain' : 'data.setup.intro')}</p>
+      {wizard.again && <p className="setup-card__intro">{t('data.setup.introAgain')}</p>}
       <Field label={t('data.params.language')} hint={t('data.params.languageHint')} group={isOptionGroup(LANGUAGES.length)}>
         <OptionPicker options={LANGUAGES.map(l => ({ value: l, label: languageName(l) }))} value={picked} disabled={busy} onChange={pick} />
       </Field>

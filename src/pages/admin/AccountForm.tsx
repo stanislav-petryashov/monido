@@ -29,8 +29,6 @@ export interface AccountFieldsProps {
   onChange(patch: Partial<AccountFormValues>): void
   members: string[]
   currencies: string[]
-  /** Under the name field */
-  nameHint?: string
   /** The id of a <datalist> with the names to suggest */
   namesId?: string
   autoFocusName?: boolean
@@ -39,7 +37,7 @@ export interface AccountFieldsProps {
 }
 
 /** The four fields of an account (name, member, currency, type), the same in the wizard's form, the new-account dialog and the edit panel */
-export function AccountFields({ values, onChange, members, currencies, nameHint, namesId, autoFocusName, invalidFields = [], validationAttempt = 0 }: AccountFieldsProps) {
+export function AccountFields({ values, onChange, members, currencies, namesId, autoFocusName, invalidFields = [], validationAttempt = 0 }: AccountFieldsProps) {
   const { t } = useTranslation()
   const root = useRef<HTMLDivElement>(null)
   const { field, error } = useFieldError(invalidFields.includes('name'), t('data.close.nameRequired'), undefined, validationAttempt > 0)
@@ -48,7 +46,7 @@ export function AccountFields({ values, onChange, members, currencies, nameHint,
   }, [validationAttempt])
   return (
     <div ref={root} style={{ display: 'contents' }}>
-      <Field label={t('data.field.name')} hint={<>{error || nameHint}</>}>
+      <Field label={t('data.field.name')} hint={<>{error}</>}>
         <input aria-invalid={field['aria-invalid']} onBlur={field.onBlur} className="admin-input" maxLength={NAME_MAX} list={namesId} value={values.name} autoFocus={autoFocusName} onChange={e => onChange({ name: e.target.value })} />
       </Field>
       <OwnerField value={values.member} members={members} submitted={invalidFields.includes('member')} onChange={member => onChange({ member })} />

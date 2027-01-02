@@ -6,7 +6,6 @@
 .status:focus, .status > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: var(--sp-05); border-radius: var(--r-control); }
 .status > summary:hover .status__label { color: var(--primary-text); }
 .status__label { min-width: 0; color: var(--text-1); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
-.status__plain { display: block; color: var(--text-3); font-size: var(--fs-sm); font-weight: 400; }
 .status__grade { display: grid; min-width: 0; text-align: end; line-height: 1.45; }
 .status__value { color: var(--text-1); font-weight: 400; }
 .status__unit { color: var(--text-2); }

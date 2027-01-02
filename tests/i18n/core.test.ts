@@ -102,7 +102,7 @@ describe('problemText', () => {
   it('words an over-allocated account with its flow and both sums', async () => {
     const t = await translator('en-US')
     expect(problemText(t, { code: 'over_allocated', flow: 'passive', lines: 1200.5, total: 1000 }))
-      .toBe('the lines by category (1,200.5) exceed the passive income (1,000): lower a line or raise the total')
+      .toBe('the lines by category (1,200.5) exceed “Interest, rent, dividends” (1,000): lower a line or raise the total')
   })
 
   it('keeps the Russian wording', async () => {

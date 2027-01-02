@@ -7,6 +7,7 @@ import { serverModules } from '../modules/server'
 import type { Database, PreparedStatement } from './db'
 import { InputError, plainObject, requireRight, type Actor } from './http'
 import { readTrackFlows } from './data'
+import { MAX_AMOUNT } from '../domain/monthClose'
 import { buildRenameAccount } from './monthClose'
 import { commitMutation } from './mutations'
 import { assertNewBalance, buildDeleteRow, buildInsertRow, buildUpdateRow, insertStatement, logStatement, nextRowid, tableColumns } from './rows'
@@ -138,7 +139,7 @@ async function monthTransfer(db: Database, actor: Actor, stored: StoredRow | und
 }
 
 function amount(value: unknown, column: string): number {
-  if (typeof value !== 'number' || !Number.isFinite(value)) throw new InputError('expected_number', 400, { column })
+  if (typeof value !== 'number' || !(Math.abs(value) < MAX_AMOUNT)) throw new InputError('expected_number', 400, { column })
   return value
 }
 

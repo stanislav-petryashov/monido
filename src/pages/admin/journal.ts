@@ -2,6 +2,7 @@ import { isDateFormat } from '../../domain/dateFormat'
 import { fmtMoney, fmtNum, fmtDayNumeric, fmtMonthYear } from '../../lib/formatters'
 import type { ChangeEntry } from '../../domain/api'
 import { t } from '../../i18n/client'
+import { FIELD_LABELS } from './fieldLabels'
 import { PRIVACY_MASK } from '../../lib/privacy'
 import { isAuthSettingEntry, isRevertibleTable } from '../../domain/journal'
 
@@ -131,23 +132,6 @@ export function journalDetails(e: ChangeEntry, mask = false): string {
   return JSON.stringify({ table: e.table_name, row: e.row_id, before: safe(e.before_json), after: safe(e.after_json) }, null, 2)
 }
 
-const HUMAN_FIELDS: Record<string, string> = {
-  name: 'data.field.name', member: 'data.field.owner', date: 'data.field.date', month: 'data.field.month',
-  currency: 'common.currency', amount: 'data.field.amount', balance: 'data.field.balance',
-  active_income: 'data.field.active', passive_income: 'data.field.passive', expense: 'data.field.expense',
-  value: 'data.journal.human.value', valuation_year: 'modules.real_estate.field.year', notes: 'modules.real_estate.field.notes',
-  purchase_date: 'modules.real_estate.field.purchase_date', purchase_price: 'modules.real_estate.field.purchase_price',
-  purchase_currency: 'common.currency', target: 'data.journal.human.target', current: 'data.journal.human.current',
-  reserve: 'data.journal.human.reserve', goals: 'data.journal.table.goals', commitments: 'data.journal.human.commitments',
-  principal: 'data.loans.field.principal', monthly_payment: 'data.loans.field.monthly_payment',
-  new_payment: 'data.loans.ep.newPayment', principal_credit: 'data.loans.ep.credited',
-  rate: 'data.loans.field.rate', term_months: 'data.loans.field.term_months',
-  issue_date: 'data.loans.field.issue_date', payment_day: 'data.loans.field.payment_day', secured_by: 'data.loans.field.secured_by',
-  available: 'data.journal.human.available', enabled: 'data.journal.human.enabled',
-  bank: 'data.journal.human.account', source: 'data.journal.human.source', loan_name: 'data.journal.human.loan',
-  category_id: 'data.journal.human.category', kind: 'data.journal.human.kind', flow: 'data.journal.human.flow', one_off: 'modules.cashflow.flows.categories.oneOffLabel',
-}
-
 /** What an insert, an update or a delete is about (the names as recorded, the member, the month) and its fields in words */
 function readChange(e: ChangeEntry, mask: boolean): { names: string[]; category: string; about: string; changes: string } {
   const before = parse(e.before_json)
@@ -185,8 +169,8 @@ function readChange(e: ChangeEntry, mask: boolean): { names: string[]; category:
   // a line by category recorded without the category's name says its number
   const category = ['flow_lines', 'category_spending'].includes(e.table_name) && row.category_id != null && !row.category_name ? display('category_id', row.category_id) : ''
   const about = [row.member, row.valuation_year, row.month ? display('month', row.month) : row.date ? display('date', row.date) : null].map(text).filter(Boolean).join(', ')
-  const keys = Object.keys(row).filter(k => HUMAN_FIELDS[k] && (before && after ? show(before[k]) !== show(after[k]) : row[k] != null && row[k] !== '' && !['name', 'bank', 'source', 'loan_name', 'category_id', 'member', 'valuation_year', 'month', 'date', ...(e.table_name === 'real_estate' ? ['purchase_date', 'purchase_price', 'purchase_currency', 'currency'] : [])].includes(k)))
-  const changes = keys.map(k => `${t(HUMAN_FIELDS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
+  const keys = Object.keys(row).filter(k => FIELD_LABELS[k] && (before && after ? show(before[k]) !== show(after[k]) : row[k] != null && row[k] !== '' && !['name', 'bank', 'source', 'loan_name', 'category_id', 'member', 'valuation_year', 'month', 'date', ...(e.table_name === 'real_estate' ? ['purchase_date', 'purchase_price', 'purchase_currency', 'currency'] : [])].includes(k)))
+  const changes = keys.map(k => `${t(FIELD_LABELS[k])}: ${before && after ? `${display(k, before[k], before)} → ` : ''}${display(k, row[k], row)}`).join('; ')
   return { names, category, about, changes }
 }
 

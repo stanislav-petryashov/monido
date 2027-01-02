@@ -101,6 +101,9 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
     const { items: nextItems, invalid } = read(next, categories)
     onChange?.(nextItems, invalid, next.map(l => ({ categoryId: l.category, amount: l.amount })), origin)
   }
+  /** The line just added takes the focus */
+  const [added, setAdded] = useState<number | null>(null)
+  const add = (category: number) => { const line = lineOf(category, ''); setAdded(line.id); update([...lines, line]) }
   const patch = (lineId: number, change: Partial<Line>) => update(lines.map(l => (l.id === lineId ? { ...l, ...change } : l)))
 
   // the panel is left (not a move between its own fields): the wizard saves at once instead of after the pause
@@ -158,7 +161,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             </div>
             {mine.map((line, i) => (
               <div key={line.id} className="allocation-line" role="group" aria-label={lineName(i + 1)}>
-                <Select aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value) })}>
+                <Select autoFocus={line.id === added} aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value) })}>
                   {own.filter(c => c.id === line.category || !mine.some(l => l.category === c.id)).map(c => <option key={c.id} value={c.id}>{title(c)}</option>)}
                 </Select>
                 <div className="allocation-line__amount"><AmountInput label={`${t(`${P}.amount`)}: ${lineName(i + 1)}`} value={line.amount} onChange={amount => patch(line.id, { amount })} /></div>
@@ -176,7 +179,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
                   </button>
                 )}
                 {free.length > 0 && (
-                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, lineOf(free[0].id, '')])}>
+                  <button type="button" className="btn btn--ghost" onClick={() => add(free[0].id)}>
                     {t(direction === 'income' ? `${P}.addIncome` : `${P}.addExpense`)}
                   </button>
                 )}

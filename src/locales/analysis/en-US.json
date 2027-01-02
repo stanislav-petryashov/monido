@@ -52,27 +52,13 @@
       "later": "Month later",
       "notClosed": "{{month}} is not closed yet"
     },
-    "finding": {
-      "expenseUsual": "Expenses are as usual.",
-      "expenseBelow": "Expenses are {{amount}} below the usual.",
-      "expenseBelowPerMonth": "Expenses are {{amount}} a month below the usual.",
-      "expenseAbove": "Expenses are {{amount}} above the usual.",
-      "expenseAboveTop": "Expenses are {{amount}} above the usual, most of all {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Expenses are {{amount}} a month above the usual.",
-      "expenseAbovePerMonthTop": "Expenses are {{amount}} a month above the usual, most of all {{category}} {{delta}}.",
-      "expenseAboveRare": "Expenses are {{amount}} above the usual, most of it {{category}}: {{spent}}.",
-      "expenseAbovePerMonthRare": "Expenses are {{amount}} a month above the usual, most of it {{category}}: {{spent}}."
-    },
     "split": "Split {{amount}} of {{month}}",
     "kpi": {
       "partialMonths": "Income and expenses recorded for {{count}} of {{total}} months",
       "income": "Came in",
       "expense": "Went out",
-      "usual": "usually {{usual}}",
-      "average": "{{avg}} a month on average",
-      "averageUsual": "{{avg}} a month on average, usually {{usual}}",
+      "average": "{{avg}} a month",
       "savedShare": "of income saved",
-      "savedShareUsual": "of income saved, usually {{rate}}",
       "spentMore": "Spent more than came in",
       "fromSavings": "taken from savings",
       "paidDown": "Paid down debt",
@@ -84,9 +70,9 @@
       "fromAccounts": "{{amount}} of it from the accounts",
       "splitExpense": "Split expenses, {{amount}}",
       "splitIncome": "Split income, {{amount}}",
-      "usualNote_one": "Usually: as in {{count}} month before {{month}}.",
-      "usualNote_other": "Usually: as in the {{count}} months before {{month}}.",
-      "fromAccountsAll": "from the accounts"
+      "fromAccountsAll": "from the accounts",
+      "spokenUsual": "{{value}}, usually {{base}}",
+      "spokenAgainst": "{{value}}, {{period}}: {{base}}"
     },
     "chart": {
       "label": "Income and expenses by month: {{from}} – {{to}}",
@@ -113,7 +99,14 @@
       "usualHint": "The usual is the median: half of those months were higher, half lower.",
       "againstUsual": "difference from a usual month",
       "againstUsualPerMonth": "difference from a usual month, per month",
-      "noUsual": "not usual"
+      "noUsual": "not usual",
+      "compared": "compared with {{period}}",
+      "comparedPerMonth": "compared with {{period}}, per month",
+      "noBase": "nothing to compare",
+      "same": "no change",
+      "noCompareBase": "No categories in {{period}} to compare with.",
+      "againstUsualShort": "difference from the usual: {{count}} mo before {{month}}",
+      "againstUsualShortPerMonth": "difference from the usual, a month: {{count}} mo before {{month}}"
     },
     "category": {
       "summary": "{{name}}: {{amount}} for {{period}}.",
@@ -124,19 +117,16 @@
       "from": "Where it came from {{month}}",
       "edit": "Change the categories of {{month}}",
       "chart": "{{name}} by month",
-      "otherSource": "other source"
+      "otherSource": "other source",
+      "against": "{{period}}: {{usual}}.",
+      "againstPerMonth": "{{period}}: {{usual}} a month."
     },
     "income": {
-      "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period.",
-      "oneOff": "One-off income {{amount}} ({{names}}) is not counted in forecasts."
+      "coverage": "Income categories start in {{start}}: {{count}} of {{of}} months of the period."
     },
     "categories": {
       "lead": "Split your income and expenses by category.",
-      "unknown": "{{month}}: a line has no exchange rate, so what is left to split cannot be counted.",
-      "left": "{{month}}: {{expense}} of expenses and {{income}} of income left to split.",
-      "leftExpense": "{{month}}: {{expense}} of expenses left to split.",
-      "leftIncome": "{{month}}: {{income}} of income left to split.",
-      "done": "{{month}}: everything is split."
+      "unknown": "{{month}}: a line has no exchange rate, so what is left to split cannot be counted."
     },
     "flow": {
       "title": "Where the money came from and where it went",
@@ -146,13 +136,13 @@
       "linesExceed": "For {{month}} the categories add up to more than the month's amounts, so the picture would not balance.",
       "linesExceedFix": "Fix the categories of {{month}}",
       "empty": "Nothing came in during {{period}}.",
-      "shares": "percentages of income",
       "cameIn": "Came in {{amount}}",
       "wentOut": "Went out {{amount}}",
       "saved": "Saved",
       "fromSavings": "Taken from savings",
       "incomeNotSplit": "Income without a category",
-      "describe": "Came from: {{sources}}. Went to: {{uses}}."
+      "describe": "Came from: {{sources}}. Went to: {{uses}}.",
+      "oneOff": "one-off"
     },
     "people": {
       "title": "By family member",
@@ -161,6 +151,32 @@
       "saved": "saved",
       "savedRate": "saved, {{rate}}",
       "overspent": "overspent"
+    },
+    "room": {
+      "title": "How much you can spend a month",
+      "week": "about {{amount}} a week",
+      "loans": "loans",
+      "goals": "goals",
+      "usually": "usually",
+      "noIncome": "There was no income.",
+      "describe": "Of the average income of {{income}}, loans take {{loans}} and goals {{goals}}; {{room}} can be spent.",
+      "usuallyOver": "You usually spend {{spent}}, {{amount}} more.",
+      "usuallyWithin": "You usually spend {{spent}}, {{amount}} to spare.",
+      "without_one": "Without the goal whose deadline has come: {{names}}.",
+      "without_other": "Without the goals whose deadlines have come: {{names}}."
+    },
+    "compare": {
+      "label": "Compare",
+      "full": {
+        "usual": "Compare with the usual",
+        "prev": "Compare with the previous",
+        "year": "Compare with a year ago"
+      },
+      "short": {
+        "usual": "vs usual",
+        "prev": "vs previous",
+        "year": "vs year ago"
+      }
     }
   },
   "capitalChange": {
@@ -173,6 +189,7 @@
       "downFxPer": "In {{period}} net worth fell by {{change}}. The main cause is exchange rates: one {{base}} went from {{from}} to {{to}} {{currency}}, that is {{amount}}.",
       "downFxPlain": "In {{period}} net worth fell by {{change}}. The main cause is exchange rates: {{amount}}.",
       "downSaved": "In {{period}} net worth fell by {{change}}. The main cause is what you saved from income: {{amount}}.",
+      "downOverspent": "In {{period}} net worth fell by {{change}}. The main cause: you spent {{amount}} more than you earned.",
       "downDebtPaid": "In {{period}} net worth fell by {{change}}. The main cause is paying down debt: {{amount}}.",
       "downEarlyInterest": "In {{period}} net worth fell by {{change}}. The main cause is the interest of early repayments: {{amount}}.",
       "downInvestments": "In {{period}} net worth fell by {{change}}. The main cause is investments: {{amount}}.",
@@ -207,7 +224,6 @@
     },
     "rows": {
       "saved": "Saved from income",
-      "savedSub": "income minus expenses",
       "overspent": "Spent beyond income",
       "debtPaid": "Paid down debt",
       "debtPaidSub": "scheduled payments without interest",

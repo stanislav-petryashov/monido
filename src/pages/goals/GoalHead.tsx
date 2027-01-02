@@ -5,6 +5,7 @@ import { Link } from '../../components/ui/Link'
 import { missesDeadline } from '../../domain/goals'
 import { fmtMonth, fmtPct } from '../../lib/formatters'
 import { useSnapshot } from '../../lib/useFinanceData'
+import { DueChip } from './GoalStatus'
 import { deadlineOf, distance, stagesText } from './text'
 import { progressOf, type GoalLine } from './view'
 
@@ -19,7 +20,7 @@ interface GoalHeadProps {
   onMoveDeadline: ((month: string) => void) | null
 }
 
-interface Fact { key: string; label: string; value: string; note?: string; late?: boolean }
+interface Fact { key: string; label: string; value: string; note?: ReactNode; late?: boolean }
 
 /**
  * The chosen goal: its name with «Update saved» and the menu, the share saved with a bar and what it holds by a deadline it
@@ -34,21 +35,22 @@ export function GoalHead({ line, saving, fmt, actions, onMoveDeadline }: GoalHea
   const { alloc: a, stages, atDeadline, item: { targetBase: target, currentBase: current } } = line
   const reached = a?.projectedDate ?? null
   const late = a !== null && missesDeadline(a)
-  const overdue = a !== null && a.monthsToDeadline <= 0 && a.status !== 'done'
   const pct = fmtPct(progressOf(line))
+  // what it holds by a deadline it misses, as a mark on the bar; a deadline that has come has the chip
+  const short = late && !line.due && atDeadline !== null && target !== null && target > 0 ? { at: (atDeadline / target) * 100, amount: atDeadline } : null
 
-  const facts: Fact[] = [{ key: 'deadline', label: t('goalsPage.kpi.deadline'), value: fmtMonth(deadlineOf(line)), note: overdue ? t('goalsPage.head.overdue') : undefined, late: overdue }]
+  const facts: Fact[] = [{ key: 'deadline', label: t('goalsPage.kpi.deadline'), value: fmtMonth(deadlineOf(line)), note: line.due && <DueChip due={line.due} /> }]
   if (a?.status === 'done') facts.push({ key: 'when', label: t('goalsPage.kpi.forecast'), value: t('goalsPage.status.done') })
   else if (a && stages) {
     const when = distance(t, line, reached)
     const zero = stages.every(s => s.perMonthBase <= 0)
     facts.push(reached === null
       ? { key: 'when', label: t('goalsPage.kpi.forecast'), value: '—', note: a.unreachableReason && t(`goalsPage.status.unreachableWhy.${a.unreachableReason}`), late: true }
-      : { key: 'when', label: t('goalsPage.kpi.forecast'), value: fmtMonth(reached), note: when.text, late: when.late })
+      : { key: 'when', label: t('goalsPage.kpi.forecast'), value: fmtMonth(reached), note: line.due ? undefined : when.text, late: when.late })
     facts.push({
       key: 'now', label: t('goalsPage.kpi.now'), value: fmt(stages[0].perMonthBase),
       // the row's figure is the first stage: the note starts at the next one
-      note: zero ? t('goalsPage.kpi.getsNone') : stages.length === 1 ? t('goalsPage.kpi.perMonth') : stagesText(t, [{ ...stages[0], perMonthBase: 0 }, ...stages.slice(1)], fmt),
+      note: zero ? t(a.unreachableReason === 'no_savings' ? 'goalsPage.kpi.noSavings' : 'goalsPage.kpi.getsNone') : stages.length === 1 ? t('goalsPage.kpi.perMonth') : stagesText(t, [{ ...stages[0], perMonthBase: 0 }, ...stages.slice(1)], fmt),
     })
   } else if (a) facts.push({ key: 'need', label: t('goalsPage.kpi.need'), value: fmt(a.monthsToDeadline > 0 || target === null || current === null ? a.requiredMonthlyBase : target - current) })
   // the figures are in the page's currency: a goal kept in another one says so
@@ -62,11 +64,9 @@ export function GoalHead({ line, saving, fmt, actions, onMoveDeadline }: GoalHea
       </div>
       <div className="gl-head__cols">
         <div className="gl-head__saved">
-          <FigureMeter value={pct} pct={progressOf(line)}
+          <FigureMeter value={pct} pct={progressOf(line)} tick={short?.at} tickLabel={short && t('goalsPage.kpi.tick', { pct: fmtPct(short.at) })}
+            valueText={short ? `${pct}. ${t('goalsPage.kpi.atDeadline', { amount: fmt(short.amount), pct: fmtPct(short.at) })}` : pct}
             label={current === null || target === null ? t('goalsPage.kpi.saved') : t('goalsPage.kpi.savedOf', { saved: fmt(current), target: fmt(target) })} />
-          {late && !overdue && atDeadline !== null && target !== null && target > 0 && (
-            <p>{t('goalsPage.kpi.atDeadline', { amount: fmt(atDeadline), pct: fmtPct((atDeadline / target) * 100) })}</p>
-          )}
           {late && !line.isFire && reached !== null && onMoveDeadline && (
             <button type="button" className="link-button" onClick={() => onMoveDeadline(reached)}>{t('goalsPage.kpi.move', { month: reached })}</button>
           )}

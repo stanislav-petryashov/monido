@@ -1,7 +1,6 @@
 /* The Assets page: the page's one period, then the figure beside its chart, then a panel per owner */
 .assets-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15); margin-bottom: var(--sp-2); }
 /* the date the period starts sits in the row, not under it */
-.assets-period > .note { margin: 0; }
 /* two filled pills of text would not fit a narrow phone: the switch scrolls in its row */
 .assets-period .pills__item { flex: none; }
 .assets-top--chart { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); align-items: start; }

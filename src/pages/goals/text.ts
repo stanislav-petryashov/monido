@@ -1,7 +1,7 @@
 // The Goals page's words for the plan's figures: a goal's status line, its contributions, its distance from the deadline.
 import type { Translate } from '../../i18n/core'
 import { monthOf, monthsBetween } from '../../domain/dates'
-import { missesDeadline, type ShareStage } from '../../domain/goals'
+import type { ShareStage } from '../../domain/goals'
 import { fmtNum, fmtSpan } from '../../lib/formatters'
 import type { GoalLine } from './view'
 
@@ -24,16 +24,6 @@ export function stagesText(t: Translate, stages: ShareStage[], fmt: (v: number) 
     ...(first.perMonthBase > 0 ? [t('goalsPage.stage.first', { amount: fmt(first.perMonthBase) })] : []),
     ...later.map(s => t('goalsPage.stage.later', { month: s.month, amount: fmt(s.perMonthBase) })),
   ].join(', ')
-}
-
-/** The goal's status as the list says it: in time or not, and the month it is reached; the reason is on the goal itself */
-export function statusLine(t: Translate, l: GoalLine): { text: string; late: boolean } {
-  const a = l.alloc
-  if (!a) return { text: t('goalsPage.status.noRate', { currency: l.item.currency }), late: false }
-  if (a.status === 'done') return { text: t('goalsPage.status.done'), late: false }
-  if (a.status === null) return { text: t('goalsPage.status.unknown'), late: false }
-  if (a.projectedDate === null) return { text: t('goalsPage.status.never'), late: true }
-  return { text: t(missesDeadline(a) ? 'goalsPage.status.misses' : 'goalsPage.status.makes', { month: a.projectedDate }), late: missesDeadline(a) }
 }
 
 /** A yearly return as the page writes it: 8, 7.5 (no needless decimal) */

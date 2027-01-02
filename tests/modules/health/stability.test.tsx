@@ -33,13 +33,13 @@ it('a question takes the worst zone of its metrics', () => {
     debt_payment_ratio: { value: 20, zone: 'excellent' }, debt_to_asset: { value: 30, zone: 'green' }, avg_debt_rate: { value: 14, zone: 'amber' }, consumer_debt_months: { value: 1, zone: 'green' },
     savings_rate: { value: -5, zone: 'red' }, real_growth_yoy: { value: -2, zone: 'red' },
   } } }))
-  expect(question('Do debts weigh on you?')).toHaveTextContent('Loan payments take 20% of income. Debts are 30% of all you own. Banks charge 14% a year.Needs work')
-  expect(question('Is the money growing?')).toHaveTextContent('You spend more than you earn. Over the year net worth fell 2% behind prices.Critical')
+  expect(question('Do debts weigh on you?')).toHaveTextContent('Loan payments take 20% of income. Debts are 30% of all you own. Banks charge 14% a year.14% a yearNeeds work')
+  expect(question('Is the money growing?')).toHaveTextContent('You spend more than you earn. Over the year net worth fell 2% behind prices.−5% of incomeCritical')
 })
 
 it('says there are no debts instead of zeros', () => {
   renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_payment_ratio: { value: 0, zone: 'excellent' }, debt_to_asset: { value: 0, zone: 'excellent' } } } }))
-  expect(question('Do debts weigh on you?')).toHaveTextContent('No debts.Excellent')
+  expect(question('Do debts weigh on you?')).toHaveTextContent('No debts.noneExcellent')
 })
 
 it('does not announce unavailable stability metrics when only independence metrics are null', () => {
@@ -54,5 +54,10 @@ it.each([[0, '0', '0'], [0.01, '<0.1', '<0.1'], [13.59, '13.6', '13.6']] as cons
     debt_payment_ratio: { value, zone: 'green' },
   } } }))
   expect(screen.getByText(`${months} mo`)).toBeVisible()
-  expect(screen.getByText(`Loan payments take ${display}% of income.`)).toBeVisible()
+  expect(screen.getByText(`${display}% of income`)).toBeVisible()
+})
+
+it('a light consumer debt that decides the answer is said to a screen reader too', () => {
+  renderWithSnapshot(<StabilityCard />, makeSnapshot({ health: { composite: 90, metrics: { debt_to_asset: { value: 3, zone: 'excellent' }, consumer_debt_months: { value: 1.9, zone: 'green' } } } }))
+  expect(question('Do debts weigh on you?')).toHaveTextContent(/1\.9 mo.*1\.9 mo of income/)
 })

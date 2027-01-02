@@ -29,5 +29,12 @@
   .capital-row__trend { width: 32px; }
   .capital__totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* em of the reader's own text size: a phone with large text drops the trend and wraps the amount, so names are not cut up */
+@media (max-width: 22em) {
+  .capital-row__trend { display: none; }
+  .capital-row { flex-wrap: wrap; }
+  .capital-row > .row-list__text { flex-basis: 9rem; }
+  .capital-row > .row-list__value { margin-inline-start: auto; }
+}
 @media (prefers-reduced-motion: reduce) { .capital-row, .capital-dial path, .capital__wires g { transition: none; } }
 @media (forced-colors: active) { .capital-dial, .capital__wires, .capital-row__trend { forced-color-adjust: none; } }

@@ -75,11 +75,10 @@ describe('Real estate: the list', () => {
 })
 
 describe('Real estate: the head and the top card', () => {
-  it('a valuation older than the closed month says so, with the primary for the year', async () => {
+  it('a valuation older than the closed month is asked for by the primary of the year', async () => {
     stub()
     render()
     await ready()
-    expect(screen.getByText('No value for 2026 yet. We use the 2025 one.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Enter the 2026 value' })).toHaveClass('btn--primary')
   })
 

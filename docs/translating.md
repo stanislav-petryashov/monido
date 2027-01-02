@@ -99,7 +99,7 @@ One term, one rendering, everywhere. The English column is the app's own wording
 | Financial independence | `goalsPage.form.fire` | Finanzielle Unabhängigkeit | Independencia financiera | Indépendance financière | Independência financeira | 财务自由 |
 | Financial health | `modules.health.route` | Finanzielle Gesundheit | Salud financiera | Santé financière | Saúde financeira | 财务健康 |
 | Close month | `routes.close` | Monat abschließen | Cerrar el mes | Clôturer le mois | Fechar o mês | 月度结算 |
-| Reopen month | `data.close.reopenConfirm` | Monat wieder öffnen | Reabrir el mes | Rouvrir le mois | Reabrir o mês | 重新打开月份 |
+| Open the month (a closed one, to fix it) | `data.close.reopenConfirm` | Monat öffnen | Abrir el mes | Ouvrir le mois | Abrir o mês | 打开月份 |
 | Step-by-step setup | `routes.setup` | Einrichtung Schritt für Schritt | Configuración paso a paso | Configuration pas à pas | Configuração passo a passo | 分步设置 |
 | Records | `cashflowPage.capital.closedOnly` | Einträge | Registros | Écritures | Registros | 记录 |
 | Categories | `modules.cashflow.spending.categories.title` | Kategorien | Categorías | Catégories | Categorias | 分类 |

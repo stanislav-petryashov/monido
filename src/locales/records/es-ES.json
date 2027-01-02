@@ -42,8 +42,8 @@
       "date": "Fecha",
       "amount": "Importe",
       "balance": "Saldo",
-      "active": "Ingresos activos",
-      "passive": "Ingresos pasivos",
+      "active": "Sueldo y ganancias",
+      "passive": "Intereses, alquiler, dividendos",
       "expense": "Gasto",
       "inCurrency": "{{label}}, {{currency}}"
     },
@@ -56,7 +56,6 @@
       "list": "Cuentas",
       "empty": "Aún no hay cuentas",
       "newTitle": "Nueva cuenta",
-      "nameHint": "Por ejemplo, Cuenta nómina o Depósito",
       "create": "Añadir",
       "editTitle": "Editar cuenta",
       "history": "Historial mensual",
@@ -94,8 +93,7 @@
       "olderBalance_other": "no se cuentan: {{count}} con un saldo más antiguo"
     },
     "journal": {
-      "empty": "El historial de cambios está vacío",
-      "emptyText": "Aquí aparece cada edición de tus datos: qué cambió, quién lo hizo y cuándo. La mayoría de las ediciones se pueden deshacer con «Deshacer»; una restauración desde un archivo y la eliminación de todos los datos no.",
+      "emptyText": "Aún no hay ediciones. Una edición se puede deshacer; una restauración desde un archivo y la eliminación de todos los datos no.",
       "who": "Quién",
       "viaClaude": "{{actor}} a través de Claude",
       "viaTelegram": "{{actor}} a través de Telegram",
@@ -355,7 +353,6 @@
       "csvExport": "Exportar CSV",
       "csvSaved": "Archivos CSV guardados",
       "csvFailed": "No se ha podido exportar a CSV",
-      "restoreNote": "Usa una copia de seguridad descargada de esta aplicación.",
       "restoreFromFile": "Elegir copia de seguridad",
       "restoreTitle": "¿Sustituir todos los datos por una copia de seguridad?",
       "restoreText": "Esto sustituye todos los datos financieros y ajustes por el archivo seleccionado. Las credenciales de inicio de sesión no cambian. Se guardará automáticamente una copia de la base de datos actual.",
@@ -382,12 +379,12 @@
       "rateRule": "Se aplica desde esta fecha hasta el siguiente tipo manual de esta moneda.",
       "backupTitle": "Copia de seguridad de la base de datos",
       "csvTitle": "Tablas CSV",
-      "csvNote": "Para consultar y analizar en hojas de cálculo. No sirve para restaurar datos.",
+      "csvNote": "No sirve para restaurar datos.",
       "filesPrivacy": "Estos archivos contienen datos personales. Guárdalos en un lugar seguro.",
       "restoreWarning": "Los datos se sustituirán. Antes guardaremos una copia de la base de datos actual. Los datos de inicio de sesión no cambian.",
       "dateFormat": "Formato de fecha",
       "currencySearchShort": "Código o nombre",
-      "returnMeaning": "Se usa en la previsión del objetivo «Independencia financiera». Si no pones tu propia cifra, tomamos un {{rate}} %.",
+      "returnMeaning": "Para la previsión del objetivo «Independencia financiera».",
       "returnInput": "Crecimiento del ahorro, % anual",
       "returnShown": "Crecimiento del ahorro: {{rate}} % anual",
       "returnInvalid": "De 0 a {{max}} %",
@@ -395,7 +392,6 @@
       "backupPreparing": "Preparando la copia…"
     },
     "setup": {
-      "intro": "Elige un idioma y añade a tu familia y las monedas.",
       "introAgain": "Revisa tus ajustes actuales en cada paso.",
       "steps": "Pasos de la configuración",
       "stepOf": "Paso {{n}} de {{count}}: {{title}}",
@@ -433,23 +429,20 @@
       },
       "members": {
         "title": "¿Quién forma la familia?",
-        "text": "Añade a todos los que tienen cuentas. No tienen que iniciar sesión ni llevar los registros.",
+        "text": "Añade a todos los que tienen cuentas.",
         "needOne": "Añade al menos una persona",
         "name": "Nombre"
       },
       "skipped": "Configuración omitida. La encontrarás de nuevo en Ajustes → Datos.",
       "currencies": {
         "title": "¿Qué monedas usas?",
-        "ratesHint": "Los tipos de cambio se descargan automáticamente. Añade un tipo que falte en Ajustes → General → Tipos manuales.",
         "base": "Moneda principal",
         "baseHint": "Los totales se muestran en la moneda principal. Las monedas de las cuentas no cambian.",
         "accounts": "Monedas de las cuentas",
-        "add": "Añadir una moneda",
-        "ratesTitle": "Cómo funciona la conversión"
+        "add": "Añadir una moneda"
       },
       "block": {
         "title": "Configuración paso a paso",
-        "text": "Idioma, miembros de la familia y monedas.",
         "run": "Abrir la configuración",
         "note": "Tus registros se conservan salvo que elijas la familia de ejemplo."
       },
@@ -551,7 +544,7 @@
         "saved": "Amortización anticipada guardada",
         "deleted": "Amortización anticipada eliminada",
         "empty": "aún ninguna",
-        "choose": "Qué reducir y qué se consigue",
+        "choose": "Qué reducir",
         "lastPayment": "última cuota {{date}}",
         "insteadTerm_one": "en lugar de {{date}}, {{count}} cuota menos",
         "insteadTerm_many": "en lugar de {{date}}, {{count}} cuotas menos",
@@ -573,7 +566,9 @@
           "reduce_term": "plazo más corto",
           "reduce_payment": "cuota más baja"
         },
-        "editOn": "Editar la amortización anticipada del {{date}}"
+        "editOn": "Editar la amortización anticipada del {{date}}",
+        "dateRequired": "Introduce la fecha del pago",
+        "deleteTitle": "¿Eliminar la amortización anticipada del {{date}}?"
       },
       "schedule": {
         "balanceAfter": "Saldo tras la cuota",
@@ -592,9 +587,8 @@
         "all": "Cuadro completo",
         "less": "Solo las próximas cuotas",
         "near": "Próximas cuotas",
-        "ofInterest": "de los cuales intereses {{amount}}",
         "withEarly": "más amortización anticipada de {{amount}}",
-        "left": "quedarán {{amount}}"
+        "left": "Pendiente"
       },
       "input": {
         "rate": "Interés, % anual",
@@ -608,7 +602,6 @@
       "reopenAction": "Reabrir préstamo",
       "reopenTitle": "¿Reabrir el préstamo «{{name}}»?",
       "collateralNone": "Ninguno",
-      "collateralHint": "El inmueble mostrará entonces el capital propio de la familia y la parte de su valor que cubre el préstamo.",
       "closeTotals": "Total pagado {{paid}}, de los cuales intereses {{interest}}.",
       "head": {
         "rate": "{{rate}} anual",
@@ -641,7 +634,7 @@
         "payment": "{{payment}} al mes",
         "paymentShare": "{{payment}} al mes, {{share}} de los ingresos",
         "then": "Desde {{month}} serán {{payment}}",
-        "repaid": "{{pct}} amortizado",
+        "repaid": "amortizado",
         "until": "hasta {{month}}"
       },
       "summary": {
@@ -688,10 +681,10 @@
       "filledLabel_many": "cuentas rellenadas",
       "filledLabel_other": "cuentas rellenadas",
       "missingMore": "y {{count}} más",
-      "reopen": "Reabrir {{month}}",
-      "reopenTitle": "¿Reabrir {{month}}?",
-      "reopenText": "Los saldos, ingresos y gastos de este mes desaparecerán de «Resumen» y volverán a «Cerrar el mes».",
-      "reopenConfirm": "Reabrir el mes",
+      "reopen": "Corregir {{month}}",
+      "reopenTitle": "¿Corregir {{month}}?",
+      "reopenText": "Lo que introdujiste se queda en los campos.",
+      "reopenConfirm": "Abrir el mes",
       "closedToast": "{{month}} cerrado",
       "reopenedToast": "{{month}} reabierto",
       "allClosed": "Todos los meses están cerrados",
@@ -735,7 +728,7 @@
       "listChanged": "La lista de cuentas ha cambiado",
       "listChangedText": "Revisa la tabla y vuelve a cerrar el mes",
       "closeFailed": "No se ha podido cerrar el mes",
-      "reopenFailed": "No se ha podido reabrir el mes",
+      "reopenFailed": "No se ha podido abrir el mes",
       "breakDown": "Por categorías",
       "breakDownFor": "Por categorías: {{account}}",
       "breakDownNotNumber": "<account/>, por categorías: no es un número",
@@ -751,7 +744,6 @@
       "undoUnchanged": "Deshacer",
       "operations": "Ingresos y gastos",
       "enterTitle": "Cerrar {{month}}",
-      "balancesQuestion": "¿Cuánto dinero había en cada cuenta el {{date}}?",
       "later": "Después: {{months}}",
       "balanceAt": "Saldo a {{date}}",
       "unchangedHelp": "Elige «Sin cambios» si el saldo sigue igual y no hubo movimientos en la cuenta. Se registrarán cero ingresos y gastos.",
@@ -819,8 +811,7 @@
       },
       "changeLink": "Qué ha cambiado nuestro patrimonio neto",
       "yearResults": "Resultados del año",
-      "hintEntry": "Introduce el saldo a fin de mes y los ingresos y gastos del mes de cada cuenta. El saldo es obligatorio; en cuanto se introduce un ingreso o un gasto, el que quede vacío cuenta como cero. Los ingresos se introducen netos, tal como llegaron a la cuenta: las transferencias entre tus propias cuentas, las devoluciones, los préstamos recibidos y las ventas de activos no son ingresos. «Por categorías» indica de qué se compone un total. Lo que queda sin categoría se muestra en la página Ingresos y gastos.",
-      "noFlows": "Sin ingresos ni gastos este mes",
+      "hintEntry": "El saldo es obligatorio; en cuanto se introduce un ingreso o un gasto, el que quede vacío cuenta como cero.",
       "transfersNote": "No incluyas las transferencias entre miembros de la familia ni entre tus propias cuentas: no son ingresos ni gastos.",
       "statement": "¿Tienes un extracto bancario? Abre los ingresos y gastos de una cuenta y elige «Cargar un extracto bancario», o <ask>cárgalo a través de Claude</ask>.",
       "accountsOn": "Cuentas a {{date}}",
@@ -843,12 +834,15 @@
         "gapSoFar": "Diferencia de momento",
         "maybeExpense": "Puede que falte un gasto. Aun así, puedes cerrar el mes.",
         "maybeIncome": "Puede que falte un ingreso. Aun así, puedes cerrar el mes.",
-        "maybeDeposit": "Puede que falte indicar lo aportado o retirado en una cuenta de inversión. Aun así, puedes cerrar el mes."
+        "maybeDeposit": "Puede que falte indicar lo aportado o retirado en una cuenta de inversión. Aun así, puedes cerrar el mes.",
+        "maybeNew": "Lo más probable es la cuenta nueva «{{name}}»: su dinero ya estaba antes. Aun así, puedes cerrar el mes.",
+        "maybeZeros": "Lo más probable es «{{name}}»: revisa los ceros de su saldo. Aun así, puedes cerrar el mes."
       },
       "depositedLabel": "Aportado (+) o retirado (−) este mes, opcional",
       "activeHelp": "Dinero recibido por tu trabajo, como el sueldo neto, las primas o los honorarios.",
       "passiveHelp": "Ingresos procedentes de tus ahorros o bienes, como intereses, dividendos o alquileres.",
-      "expenseHelp": "Dinero gastado desde esta cuenta durante el mes. Registra las cuotas de préstamos en el apartado de préstamos."
+      "expenseHelp": "Dinero gastado desde esta cuenta durante el mes. Registra las cuotas de préstamos en el apartado de préstamos.",
+      "none": "Ninguno"
     },
     "general": {
       "trackFlows": "Registrar ingresos y gastos cada mes",
@@ -870,7 +864,7 @@
     },
     "history": {
       "title": "Importar historial",
-      "lead": "Añade meses pasados desde tu propia hoja de cálculo. Descarga la plantilla y rellénala.",
+      "lead": "Meses pasados desde tu propia hoja de cálculo.",
       "formatTitle": "Cómo debe ser la hoja de cálculo",
       "format": "Una fila por mes y una columna por cuenta, con el saldo a fin de mes. O una fila por saldo: mes, cuenta, saldo, moneda. Hacen falta todos los meses, sin saltos. Los ingresos y gastos no se importan.",
       "endsAt": "El último mes de la hoja de cálculo: {{month}}. Los meses posteriores ya están introducidos.",
@@ -959,7 +953,7 @@
       "minusIncome": "Los que no llevan signo menos",
       "allIncome": "Ninguno: todos son ingresos",
       "allExpense": "Todos",
-      "check": "Abre un grupo para ver sus movimientos. No incluyas las transferencias entre miembros de la familia ni entre tus propias cuentas: no son ingresos ni gastos.",
+      "check": "No incluyas las transferencias entre miembros de la familia ni entre tus propias cuentas: no son ingresos ni gastos.",
       "groupCategory": "Categoría en Monido",
       "noCategory": "Sin categoría",
       "skip": "No contar",
@@ -999,7 +993,7 @@
     },
     "statements": {
       "title": "Cargar extractos bancarios",
-      "lead": "Meses pasados con ingresos, gastos y saldos a partir de los archivos de tus bancos.",
+      "lead": "Meses pasados a partir de los archivos de tus bancos.",
       "filesText": "Elige un extracto en CSV para cada cuenta, de medio año o más. Los archivos se leen en este dispositivo; solo se guardan los totales por mes y tus respuestas.",
       "loansFirst": "Si tienes préstamos, <loans>añádelos</loans> primero: así sus cuotas quedan separadas de los gastos.",
       "chooseFiles": "Elegir extractos",
@@ -1100,7 +1094,8 @@
         "salary": "nómina, nomina, nóminas, sueldo, salarios",
         "cashback": "cash back, recompensas, bonificaciones",
         "interest": "intereses cobrados, intereses abonados, intereses de cuenta, rendimientos"
-      }
+      },
+      "section": "Extractos bancarios"
     }
   },
   "modules": {
@@ -1155,7 +1150,7 @@
           "incomeKind": "Tipo de ingreso",
           "oneOff": "puntual",
           "oneOffLabel": "Ingreso puntual",
-          "oneOffHint": "Una paga extra, una devolución de impuestos, un premio: ingresos que no se esperan cada mes.",
+          "oneOffHint": "Un bonus, una devolución de impuestos, un premio. Los planes no cuentan con ello; la paga extra que llega cada año no es puntual.",
           "incomeKindHint": "Activos: salario, negocio. Pasivos: dividendos, intereses, alquiler, prestaciones.",
           "fixedHint": "La dirección y el tipo de ingreso no se pueden cambiar: ya hay líneas que dependen de ellos.",
           "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir",
@@ -1200,7 +1195,7 @@
           "split": "todo repartido",
           "loansAuto": "se reparten solos",
           "addSource": "Añadir otro origen",
-          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes». Intro guarda, Esc cancela.",
+          "editorNote": "Los totales de las cuentas no cambian aquí: vienen de «Cerrar el mes».",
           "leftBoth": "ingresos: quedan {{income}}, gastos: {{expense}}",
           "leftIncome": "ingresos: quedan {{amount}}",
           "leftExpense": "gastos: quedan {{amount}}",
@@ -1208,8 +1203,7 @@
           "incomeSplit": "de los ingresos de {{month}} repartido",
           "leftExpenses": "Gastos por repartir",
           "leftIncomes": "Ingresos por repartir",
-          "idle": "Sin movimientos: {{names}}.",
-          "paidLoan": "con ella se pagó un préstamo"
+          "idle": "Sin movimientos: {{names}}."
         }
       },
       "accountCategories": {
@@ -1255,10 +1249,9 @@
       "changesAll_one": "Cambia la entrada de valor anual del inmueble",
       "changesAll_many": "Cambia a la vez las {{count}} entradas de valor anual del inmueble",
       "changesAll_other": "Cambia a la vez las {{count}} entradas de valor anual del inmueble",
-      "firstValuation": "Primer valor: a partir de él el inmueble entra en los activos. Está en la moneda de compra.",
+      "firstValuation": "Primer valor, en la moneda de compra",
       "enterAny": "Introducir un valor",
       "equityOf": "capital propio {{equity}}",
-      "staleValue": "Aún no hay valor de {{year}}. Usamos el de {{valued}}.",
       "allOwn": "sin préstamo",
       "editYear": "Editar el valor de {{year}}",
       "facts": {
@@ -1324,7 +1317,6 @@
       "table": {
         "change": "Cambio",
         "metaAll": "los {{n}}",
-        "metaLast": "los últimos {{n}} de {{total}}",
         "noFlows": "En esta cuenta no se guardan ingresos ni gastos: solo el saldo a final de mes. El cambio es crecimiento y aportaciones.",
         "amountsIn": "importes en {{currency}}",
         "transfers": "El cambio incluye también las transferencias entre cuentas."
@@ -1332,7 +1324,7 @@
     }
   },
   "family": {
-    "membersHint": "Titulares de cuentas y sus ajustes personales. El acceso a la web es opcional.",
+    "membersHint": "El acceso a la web es opcional.",
     "pending": "Invitación creada",
     "disableAccess": "Eliminar el acceso personal",
     "deleteTitle": "¿Eliminar al miembro «{{name}}»?",

@@ -95,6 +95,9 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
   const [submitted, setSubmitted] = useState(false)
   // a line without an amount is a line not filled in
   const filled = lines.filter(l => l.amount.trim() !== '')
+  // one sum per category and currency: the later line of a pair is the repeated one
+  const keyOf = (l: Line) => `${l.category}|${l.currency || currency}`
+  const repeated = filled.filter((l, i) => filled.findIndex(x => keyOf(x) === keyOf(l)) < i).map(l => l.id)
   // the server takes months up to the last finished one
   const notFinished = !!month && month !== UNREAD_DATE && monthOf(month) > prevFinishedMonth(new Date())
 
@@ -102,7 +105,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
     if (!ready) return false
     setSubmitted(true)
     // each refusal is said under its field
-    if (month === UNREAD_DATE || !month || notFinished || !source.trim() || filled.some(l => parseAmount(l.amount).invalid) || filled.length === 0 || filled.some(l => !(l.currency || currency))) {
+    if (month === UNREAD_DATE || !month || notFinished || !source.trim() || filled.some(l => parseAmount(l.amount).invalid) || filled.length === 0 || repeated.length > 0 || filled.some(l => !(l.currency || currency))) {
       focusInvalid()
       return false
     }
@@ -116,7 +119,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
         <Field label={t(`${P}.months.month`)}>
           <MonthInput label={t(`${P}.months.month`)} value={month} onChange={iso => pick(iso, source)} finished disabled={!!edit} invalid={submitted && notFinished} invalidMessage={submitted && !month ? t(`${P}.months.needMonth`) : undefined} />
         </Field>
-        <Field label={t(`${P}.months.source`)} hint={t(`${P}.months.sourceHint`)} error={submitted && !source.trim() ? t(`${P}.months.needSource`) : undefined}>
+        <Field label={t(`${P}.months.source`)} error={submitted && !source.trim() ? t(`${P}.months.needSource`) : undefined}>
           <input className="admin-input" aria-invalid={(submitted && !source.trim()) || undefined} list={sourcesId} maxLength={NAME_MAX} value={source} disabled={!!edit} onChange={e => pick(month, e.target.value)} />
         </Field>
         <datalist id={sourcesId}>{[...new Set(entries.map(e => e.source))].map(s => <option key={s} value={s} />)}</datalist>
@@ -131,7 +134,7 @@ export function SourceDialog({ ready, categories, currencies, currency, entries,
             <Field label={t(`${P}.manual.amount`)} error={submitted && !(line.currency || currency) ? t('data.close.currencyRequired') : undefined}>
               {/* a currency that left the project stays selectable on the line that holds it */}
               <AmountInput label={t(`${P}.manual.amount`)} value={line.amount} onChange={amount => patch(line.id, { amount })} submitted={submitted} errorLine
-                invalid={submitted && i === 0 && filled.length === 0} invalidMessage={filled.length === 0 ? t(`${P}.months.needLine`) : undefined}
+                invalid={submitted && (repeated.includes(line.id) || (i === 0 && filled.length === 0))} invalidMessage={repeated.includes(line.id) ? t(`${P}.months.repeated`) : filled.length === 0 ? t(`${P}.months.needLine`) : undefined}
                 unitSelect={<UnitSelect label={t('common.currency')} options={withCurrent(line.currency, currencies)} value={line.currency || currency} onChange={v => patch(line.id, { currency: v })} />} />
             </Field>
             {lines.length > 1 && (

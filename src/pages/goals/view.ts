@@ -1,6 +1,7 @@
 // The Goals page's model: each goal with what the plan (the snapshot's goals.plan, computed by the domain) says about it,
 // in the plan's order, the goals without a rate last. Selection, finding and figures read it; nothing here sums rows.
-import { PLAN_MONTHS } from '../../domain/cashflow'
+import { oneOffIncome, PLAN_MONTHS } from '../../domain/cashflow'
+import { round2 } from '../../domain/fx'
 import { isoDate, monthOf, shiftMonth } from '../../domain/dates'
 import { fireValues, isFireGoal, missesDeadline, shareStages, type ShareStage } from '../../domain/goals'
 import type { FinanceSnapshot, GoalAllocation, GoalItem, GoalsPlan, Rates } from '../../domain/types'
@@ -19,10 +20,12 @@ export interface GoalLine {
   stages: ShareStage[] | null
   /** What it holds by its deadline month on the plan (independence: with its return); null — unknown */
   atDeadline: number | null
+  /** The deadline of a goal not reached yet has come: it is this month, or has passed; null — ahead, reached, or not in the plan */
+  due: 'thisMonth' | 'passed' | null
 }
 
-/** The share of the target saved, %; without a rate, from the goal's own amounts */
-export const progressOf = ({ alloc, item }: GoalLine): number => alloc?.progressPct ?? (item.target > 0 ? (item.current / item.target) * 100 : 0)
+/** The share of the target saved, % (at most all of it); without a rate, from the goal's own amounts */
+export const progressOf = ({ alloc, item }: GoalLine): number => Math.min(100, alloc?.progressPct ?? (item.target > 0 ? (item.current / item.target) * 100 : 0))
 
 /** The goals plan uses the snapshot's day, independent of the browser clock. */
 export const planToday = (s: FinanceSnapshot): Date => new Date(`${s.asOf.today}T12:00:00Z`)
@@ -43,7 +46,9 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
     const item = s.goals.items.find(g => g.id === a.goal.id) ?? { ...a.goal, targetBase: null, currentBase: null }
     const isFire = fire?.goalId === a.goal.id
     const current = item.currentBase ?? 0
+    const deadline = monthOf(a.goal.target_date)
     return {
+      due: a.status === 'done' || deadline > month ? null : deadline === month ? 'thisMonth' : 'passed',
       id: a.goal.id, name: a.goal.name, item, alloc: a, isFire, order: i + 1,
       stages: known ? shareStages(a.shares, month) : null,
       atDeadline: !known ? null
@@ -52,7 +57,7 @@ export function goalLines(s: FinanceSnapshot, month: string, plan: GoalsPlan = s
     }
   })
   const outside = s.goals.items.filter(g => !inPlan.some(l => l.id === g.id))
-    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, stages: null, atDeadline: null }))
+    .map((item): GoalLine => ({ id: item.id, name: item.name, item, alloc: null, isFire: isFireGoal(item), order: null, stages: null, atDeadline: null, due: null }))
   return [...inPlan, ...outside]
 }
 
@@ -62,12 +67,13 @@ export function defaultGoal(lines: GoalLine[]): string | null {
   return (off ?? lines[0])?.id ?? null
 }
 
-/** The closed months the saving is the average of (`cashflow.avg12m`: the last PLAN_MONTHS up to the closed month, a rateless month left out), with each month's net */
+/** The closed months the saving is the average of (`cashflow.avg12m`: the last PLAN_MONTHS up to the closed month, a rateless month left out), with what each month left of its regular income */
 export function averageMonths(s: FinanceSnapshot): { month: string; net: number }[] {
   const end = s.asOf.closedMonth
   if (!end || !s.trackFlows) return []
   const start = shiftMonth(end, -(PLAN_MONTHS - 1))
-  return cashflowView(s, '1y').monthlyTrend.flatMap(r => (r.month >= start && r.month <= end && r.net !== null ? [{ month: r.month, net: r.net }] : []))
+  const oneOff = new Map(s.income.months.map(m => [m.month, oneOffIncome(m)]))
+  return cashflowView(s, '1y').monthlyTrend.flatMap(r => (r.month >= start && r.month <= end && r.net !== null ? [{ month: r.month, net: round2(r.net - (oneOff.get(r.month) ?? 0)) }] : []))
 }
 
 /**

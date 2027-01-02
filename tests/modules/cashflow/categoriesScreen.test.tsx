@@ -75,15 +75,15 @@ describe('the categories screen on the demo family', () => {
     expect(card).toHaveTextContent('Income left$280')
   })
 
-  it('what is left to split is said once, under the title, for the month shown', async () => {
+  it('what is left to split is counted in the card alone: no line under the title', async () => {
     stub()
     const client = testClient()
     client.setQueryData(snapshotQueryKey(null), snapshot)
     renderAdmin(<><p data-testid="lead"><CategoriesLead /></p><FlowsScreen /></>, { client })
     await table()
-    expect(screen.getByTestId('lead')).toHaveTextContent('September 2026: $1,144 of expenses and $280 of income left to split.')
+    expect(screen.getByTestId('lead')).toBeEmptyDOMElement()
     fireEvent.click(screen.getByRole('button', { name: /^July 2026:/ }))
-    expect(screen.getByTestId('lead')).toHaveTextContent(/^July 2026: /)
+    expect(screen.getByTestId('lead')).toBeEmptyDOMElement()
     expect(window.location.search).toBe('?month=2026-07')
   })
 
@@ -135,8 +135,8 @@ describe('the categories screen on the demo family', () => {
       'Kestrel Brokerage: all split',
       'Rheinau Bank: expenses: €290 left',
       'Loan payments: split by themselves',
-      'Brisaluna card (Annika): a loan was paid from it',
-      'Harborline card (Ryan): a loan was paid from it',
+      'Brisaluna card (Annika): ',
+      'Harborline card (Ryan): ',
     ])
     expect(rows.find(r => r.textContent.includes('Loan payments'))).toHaveTextContent('$3,065')
     // every demo account moves every month (the line itself is covered by FlowsScreen.test.tsx)

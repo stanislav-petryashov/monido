@@ -42,7 +42,7 @@ describe('Month-close wizard', () => {
     expect(screen.getByText('View only: editing is unavailable')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
-    expect(screen.queryByRole('button', { name: /Reopen/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Fix / })).toBeNull()
     expect(screen.queryByRole('button', { name: /draft/i })).toBeNull()
     expect(barFigure()).toBe('filled, 0 of 2 accounts')
     expect(document.querySelectorAll('button.close-seg')).toHaveLength(0)
@@ -122,12 +122,12 @@ describe('Month-close wizard', () => {
     expect(screen.getByText('Added since May').nextElementSibling).toHaveTextContent('+₽300')
   })
 
-  it('“No income or expenses this month” fills the three flows with zeros and leaves the balance for the person', async () => {
+  it('“None” beside income and expenses fills the three flows with zeros and leaves the balance for the person', async () => {
     stubState(base, () => base)
     renderScreen()
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    fireEvent.click(screen.getByRole('button', { name: 'No income or expenses this month' }))
-    for (const col of ['Active income', 'Passive income', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
+    fireEvent.click(screen.getByRole('button', { name: 'None: Income and expenses, Quillmark Bank' }))
+    for (const col of ['Salary and earnings', 'Interest, rent, dividends', 'Expense']) expect(screen.getByLabelText(`${col}: Quillmark Bank`)).toHaveValue('0')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveValue('')
   })
 
@@ -327,7 +327,7 @@ describe('Month-close wizard: one ruled table per member', () => {
     expect([...document.querySelectorAll('.close-table__meta .meta-list')].map(m => [...m.children].map(c => c.textContent))).toEqual([['RUB', 'Bank'], ['RUB', 'Bank']])
   })
 
-  it('a started row says “not filled” under each empty field, not a line under the name', async () => {
+  it('a started row says “not filled” of each empty field to a screen reader only', async () => {
     stubState({ ...base, rows: [{ ...account('Quillmark Bank'), balance: 1 }, account('Deposit')] })
     renderScreen()
     await screen.findByLabelText('Balance: Quillmark Bank')

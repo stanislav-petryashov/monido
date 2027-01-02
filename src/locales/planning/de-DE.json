@@ -87,37 +87,25 @@
         "graph": "Verlauf des Nettovermögens",
         "selected": "Gewählter Monat",
         "instructions": "Mit den Pfeiltasten links und rechts wählen Sie einen Monat. Escape schließt die eingeblendeten Details.",
-        "base": "Änderung seit {{month}}",
         "capital": "Nettovermögen",
-        "assets": "Vermögenswerte",
-        "liabilities": "Kredite",
-        "missing-base": "Kein Wert im Basismonat.",
-        "invalid-base": "Der Basiswert ist nicht verfügbar.",
-        "nonpositive-base": "Eine prozentuale Änderung braucht eine positive Basis.",
         "period": "Zeitraum des Verlaufs",
         "3m": "3 Monate",
         "6m": "6 Monate",
         "12m": "12 Monate",
         "all": "Alle",
-        "series": "Datenreihen",
-        "units": "Einheiten",
-        "amount": "Beträge",
-        "percent": "Änderung, %",
-        "noPercent": "Keine gewählte Datenreihe hat eine gültige Basis für Prozente.",
-        "showAmounts": "Beträge anzeigen",
-        "dates": "{{from}} – {{to}} (abgeschlossene Monate)",
         "actualDates": "Berechnung: {{from}} – {{to}}",
         "change": "Änderung des Nettovermögens",
         "insufficient": "Für das Wachstum braucht es zwei verfügbare Monatssalden.",
         "contributions": "Das Wachstum des Nettovermögens enthält Ihre Einzahlungen; es ist keine Anlagerendite.",
-        "from": "Von Monat",
-        "to": "Bis Monat",
-        "rangeStart": "Beginn des Zeitraums",
-        "rangeEnd": "Ende des Zeitraums",
         "capitalReal": "In heutigem Geld",
         "no-inflation": "Legen Sie die jährliche Inflation unter Einstellungen → Allgemein fest, um sie zu sehen.",
         "other-currency": "Wird gezeigt, wenn das Dashboard in {{currency}} ist, der Währung der Inflation.",
-        "realCaption": "In heutigem Geld: jeder Monat mit einer einzigen Inflationsrate von {{rate}} pro Jahr auf die Preise des letzten Monats hochgerechnet."
+        "realCaption": "Diagramm und Wachstum in Preisen des letzten Monats, mit einer einzigen Inflationsrate von {{rate}} pro Jahr.",
+        "end": {
+          "assets": "Ihr Besitz",
+          "capital": "Nettovermögen",
+          "debts": "Schulden"
+        }
       },
       "noDoubling": "Bei null oder negativem Wachstum hat das Nettovermögen keine endliche Verdopplungszeit."
     }
@@ -130,27 +118,14 @@
         "emergency_months": "Bis zu einer Rücklage für {{goal}} fehlen {{amount}}."
       },
       "notYet": "Noch nicht",
-      "plain": {
-        "savings_rate": "Wie viel der Einnahmen Sie zurücklegen",
-        "emergency_months": "Wie lange das Geld ohne Einnahmen reicht",
-        "fi_rate": "Miete, Zinsen und Dividenden",
-        "debt_to_asset": "Schulden als Teil von allem, was Sie haben",
-        "real_growth_yoy": "Wie viel schneller das Nettovermögen wuchs als die Preise",
-        "avg_debt_rate": "Was die Banken im Jahr für die Kredite verlangen",
-        "consumer_debt_months": "Alle Kredite außer der Hypothek",
-        "debt_payment_ratio": "Wie viel der Einnahmen in Kredite fließt"
-      },
       "moreOn": "Mehr auf der Seite {{page}}",
       "fine": "In Ordnung",
       "ungraded": "Ohne Bewertung",
       "summary": "Ergebnis",
       "fineFigure": "{{fine}} von {{total}}",
-      "startWith": "Beginnen Sie hiermit",
       "about": {
-        "title": "Über diese Zahlen",
         "norms": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
-        "months": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
-        "forecast": "Szenario durchspielen"
+        "months": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null."
       },
       "fineOf_one": "Kennzahl in Ordnung",
       "fineOf_other": "Kennzahlen in Ordnung"
@@ -176,8 +151,8 @@
       "done": "erreicht",
       "unknown": "rechtzeitig oder nicht: keine Daten",
       "noRate": "kein Wechselkurs für {{currency}}, nicht im Plan",
-      "makes": "rechtzeitig, {{month, month}}",
-      "misses": "zu spät, {{month, month}}",
+      "makes": "rechtzeitig:",
+      "misses": "zu spät:",
       "never": "wird nicht erreicht",
       "unreachableWhy": {
         "no_savings": "nicht erreichbar: in den letzten abgeschlossenen Monaten wurde nichts gespart",
@@ -186,7 +161,6 @@
       }
     },
     "head": {
-      "overdue": "Frist abgelaufen",
       "update": "Gespartes aktualisieren",
       "menu": "Aktionen für das Ziel",
       "edit": "Ziel bearbeiten",
@@ -197,7 +171,7 @@
     "kpi": {
       "figures": "Die Zahlen des Ziels",
       "saved": "für dieses Ziel gespart",
-      "savedOf": "für dieses Ziel gespart, {{saved}} von {{target}}",
+      "savedOf": "{{saved}} von {{target}}",
       "atDeadline": "Bis zur Frist sind es {{amount}}, das sind {{pct}} des Ziels.",
       "move": "Frist auf {{month, month}} verschieben",
       "deadline": "Frist",
@@ -205,7 +179,9 @@
       "now": "Fließt jetzt hinein",
       "perMonth": "pro Monat",
       "getsNone": "nichts: andere Ziele nehmen die Ersparnisse",
-      "need": "Nötig pro Monat"
+      "noSavings": "nichts: es gibt nichts zurückzulegen",
+      "need": "Nötig pro Monat",
+      "tick": "bis zur Frist {{pct}}"
     },
     "notice": "Einnahmen und Ausgaben werden nicht erfasst, daher ist unbekannt, wie viel Sie sparen, und wann ein Ziel erreicht wird, lässt sich nicht berechnen. <settings>Einstellungen → Allgemein</settings>",
     "noticeNoMonths": "Da noch kein Monat mit Einnahmen und Ausgaben abgeschlossen ist, ist nicht bekannt, wie viel Sie sparen, und es lässt sich nicht berechnen, wann ein Ziel erreicht ist. Schließen Sie einen Monat unter „Monat abschließen“ ab, um dies zu sehen.",
@@ -227,7 +203,6 @@
       "monthWas": "vorher {{month}}",
       "fire": "Ziel der finanziellen Unabhängigkeit",
       "fireTaken": "Das Ziel der finanziellen Unabhängigkeit ist bereits festgelegt: „{{name}}“",
-      "keys": "Enter speichert, Esc bricht ab",
       "create": "Hinzufügen",
       "needName": "Geben Sie dem Ziel einen Namen",
       "needAmount": "Geben Sie den Betrag des Ziels ein",
@@ -246,6 +221,7 @@
       "getsLater": "Bekommt jetzt {{now}} und ab {{month, month}} {{later}}.",
       "getsFrom": "Bekommt ab {{month, month}} Geld: {{later}} pro Monat.",
       "getsNone": "Andere Ziele nehmen die Ersparnisse: Es bekommt nichts.",
+      "noSavings": "Es gibt nichts zurückzulegen: Es bekommt nichts.",
       "onTrack": "Rechtzeitig bis {{month, month}}.",
       "late": "Erreicht im {{month, month}}, nach der Frist.",
       "never": "Mit den aktuellen Ersparnissen nicht erreichbar.",
@@ -260,13 +236,11 @@
     "askAdvisor": "Den Berater fragen",
     "whatIf": {
       "label": "Pro Monat für alle Ziele",
-      "hint": "Ein Test für alle Ziele zugleich, nichts wird gespeichert.",
+      "hint": "Nichts wird gespeichert.",
       "reset": "Zurück zu {{amount}}, was Sie sparen",
       "saving": "Wenn wir monatlich sparen",
       "savingMeta": "Ein Test: Sie sparen den Durchschnitt von {{months}}."
     },
-    "onTime_one": "{{onTime}} von {{count}} Ziel ist rechtzeitig.",
-    "onTime_other": "{{onTime}} von {{count}} Zielen sind rechtzeitig.",
     "onTimeOff": "Ob die Ziele rechtzeitig sind, ist unbekannt: Einnahmen und Ausgaben werden nicht erfasst.",
     "onTimeNoMonths": "Ob die Ziele rechtzeitig sind, zeigt sich, sobald ein Monat mit Einnahmen und Ausgaben abgeschlossen ist.",
     "when": {
@@ -302,9 +276,11 @@
     },
     "queue": {
       "title": "Reihenfolge der Ziele",
-      "meta": "die nächste Frist zuerst",
-      "late": "nach der Frist",
       "need": "braucht {{amount}} pro Monat"
+    },
+    "due": {
+      "thisMonth": "diesen Monat",
+      "passed": "Frist abgelaufen"
     }
   }
 }

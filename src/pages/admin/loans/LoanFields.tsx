@@ -116,7 +116,7 @@ export function CollateralField({ names, value, onChange }: CollateralFieldProps
   const options = [{ value: '', label: t('data.loans.collateralNone') }, ...names.map(n => ({ value: n, label: n }))]
   return (
     <div className="loan-collateral">
-      <Field label={t('data.loans.field.secured_by')} hint={t('data.loans.collateralHint')} group={isOptionGroup(options.length)}>
+      <Field label={t('data.loans.field.secured_by')} group={isOptionGroup(options.length)}>
         <OptionPicker options={options} value={names.includes(value) ? value : ''} onChange={onChange} />
       </Field>
     </div>

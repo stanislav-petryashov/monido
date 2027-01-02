@@ -53,27 +53,13 @@
       "later": "Mois suivant",
       "notClosed": "{{month}} n’est pas encore clôturé"
     },
-    "finding": {
-      "expenseUsual": "Les dépenses sont comme d’habitude.",
-      "expenseBelow": "Les dépenses sont inférieures de {{amount}} à l’habitude.",
-      "expenseBelowPerMonth": "Les dépenses sont inférieures de {{amount}} par mois à l’habitude.",
-      "expenseAbove": "Les dépenses sont supérieures de {{amount}} à l’habitude.",
-      "expenseAboveTop": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout {{category}} {{delta}}.",
-      "expenseAbovePerMonth": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude.",
-      "expenseAbovePerMonthTop": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout {{category}} {{delta}}.",
-      "expenseAboveRare": "Les dépenses sont supérieures de {{amount}} à l’habitude, surtout pour {{category}} : {{spent}}.",
-      "expenseAbovePerMonthRare": "Les dépenses sont supérieures de {{amount}} par mois à l’habitude, surtout pour {{category}} : {{spent}}."
-    },
     "split": "Répartir {{amount}} ({{month}})",
     "kpi": {
       "partialMonths": "Revenus et dépenses enregistrés pour {{count}} sur {{total}} mois",
       "income": "Entrées",
       "expense": "Sorties",
-      "usual": "d’habitude {{usual}}",
-      "average": "{{avg}} par mois en moyenne",
-      "averageUsual": "{{avg}} par mois en moyenne, d’habitude {{usual}}",
+      "average": "{{avg}} par mois",
       "savedShare": "des revenus épargnés",
-      "savedShareUsual": "des revenus épargnés, d’habitude {{rate}}",
       "spentMore": "Dépensé plus que ce qui est entré",
       "fromSavings": "pris sur l’épargne",
       "paidDown": "Dette remboursée",
@@ -85,10 +71,9 @@
       "fromAccounts": "dont {{amount}} pris sur les comptes",
       "splitExpense": "Répartir les dépenses, {{amount}}",
       "splitIncome": "Répartir les revenus, {{amount}}",
-      "usualNote_one": "D’habitude : comme sur {{count}} mois avant {{month}}.",
-      "usualNote_many": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
-      "fromAccountsAll": "pris sur les comptes"
+      "fromAccountsAll": "pris sur les comptes",
+      "spokenUsual": "{{value}}, d’habitude {{base}}",
+      "spokenAgainst": "{{value}}, {{period}} : {{base}}"
     },
     "chart": {
       "label": "Revenus et dépenses par mois : {{from}} – {{to}}",
@@ -115,7 +100,14 @@
       "usualHint": "L’habituel est la médiane : la moitié de ces mois étaient au-dessus, l’autre moitié en dessous.",
       "againstUsual": "écart avec un mois habituel",
       "againstUsualPerMonth": "écart avec un mois habituel, par mois",
-      "noUsual": "inhabituel"
+      "noUsual": "inhabituel",
+      "compared": "écart avec {{period}}",
+      "comparedPerMonth": "écart avec {{period}}, par mois",
+      "noBase": "sans repère",
+      "same": "identique",
+      "noCompareBase": "{{period}} : aucune catégorie à comparer.",
+      "againstUsualShort": "écart avec l’habituel : {{count}} mois avant {{month}}",
+      "againstUsualShortPerMonth": "écart avec l’habituel, par mois : {{count}} mois avant {{month}}"
     },
     "category": {
       "summary": "{{name}} : {{amount}} pour {{period}}.",
@@ -127,19 +119,16 @@
       "from": "D’où cela vient {{month}}",
       "edit": "Modifier les catégories pour {{month}}",
       "chart": "{{name}} par mois",
-      "otherSource": "autre source"
+      "otherSource": "autre source",
+      "against": "{{period}} : {{usual}}.",
+      "againstPerMonth": "{{period}} : {{usual}} par mois."
     },
     "income": {
-      "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période.",
-      "oneOff": "Les revenus exceptionnels de {{amount}} ({{names}}) ne sont pas comptés dans les prévisions."
+      "coverage": "Les catégories de revenus commencent en {{start}} : {{count}} mois sur {{of}} de la période."
     },
     "categories": {
       "lead": "Répartissez vos revenus et vos dépenses par catégorie.",
-      "unknown": "{{month}} : une ligne n’a pas de taux de change, le reste à répartir ne peut donc pas être compté.",
-      "left": "{{month}} : il reste {{expense}} de dépenses et {{income}} de revenus à répartir.",
-      "leftExpense": "{{month}} : il reste {{expense}} de dépenses à répartir.",
-      "leftIncome": "{{month}} : il reste {{income}} de revenus à répartir.",
-      "done": "{{month}} : tout est réparti."
+      "unknown": "{{month}} : une ligne n’a pas de taux de change, le reste à répartir ne peut donc pas être compté."
     },
     "flow": {
       "title": "D’où vient l’argent et où il est allé",
@@ -149,13 +138,13 @@
       "linesExceed": "Pour {{month}}, le total des catégories dépasse les montants du mois : le graphique ne serait pas équilibré.",
       "linesExceedFix": "Corriger les catégories pour {{month}}",
       "empty": "{{period}} : rien n’est entré.",
-      "shares": "pourcentages des revenus",
       "cameIn": "Entré {{amount}}",
       "wentOut": "Sorti {{amount}}",
       "saved": "Épargné",
       "fromSavings": "Pris sur l’épargne",
       "incomeNotSplit": "Revenus sans catégorie",
-      "describe": "Provenance : {{sources}}. Destination : {{uses}}."
+      "describe": "Provenance : {{sources}}. Destination : {{uses}}.",
+      "oneOff": "exceptionnel"
     },
     "people": {
       "title": "Par membre de la famille",
@@ -164,6 +153,33 @@
       "saved": "épargné",
       "savedRate": "épargné, {{rate}}",
       "overspent": "dépensé en trop"
+    },
+    "room": {
+      "title": "Combien vous pouvez dépenser par mois",
+      "week": "environ {{amount}} par semaine",
+      "loans": "crédits",
+      "goals": "objectifs",
+      "usually": "d’habitude",
+      "noIncome": "Il n’y a pas eu de revenus.",
+      "describe": "Sur les revenus moyens de {{income}}, les crédits prennent {{loans}} et les objectifs {{goals}} ; {{room}} peuvent être dépensés.",
+      "usuallyOver": "D’habitude, vous dépensez {{spent}}, soit {{amount}} de plus.",
+      "usuallyWithin": "D’habitude, vous dépensez {{spent}}, il reste {{amount}}.",
+      "without_one": "Sans l’objectif dont l’échéance est arrivée : {{names}}.",
+      "without_many": "Sans les objectifs dont l’échéance est arrivée : {{names}}.",
+      "without_other": "Sans les objectifs dont l’échéance est arrivée : {{names}}."
+    },
+    "compare": {
+      "label": "Comparer",
+      "full": {
+        "usual": "Comparer avec l’habituel",
+        "prev": "Comparer avec la période d’avant",
+        "year": "Comparer avec l’an dernier"
+      },
+      "short": {
+        "usual": "vs habituel",
+        "prev": "vs avant",
+        "year": "il y a un an"
+      }
     }
   },
   "capitalChange": {
@@ -176,6 +192,7 @@
       "downFxPer": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les taux de change : un {{base}} est passé de {{from}} à {{to}} {{currency}}, soit {{amount}}.",
       "downFxPlain": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les taux de change : {{amount}}.",
       "downSaved": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans ce que vous avez épargné sur vos revenus : {{amount}}.",
+      "downOverspent": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale : vous avez dépensé {{amount}} de plus que vous n’avez gagné.",
       "downDebtPaid": "{{period}} : le patrimoine net a baissé de {{change}}. La principale cause est le remboursement de la dette : {{amount}}.",
       "downEarlyInterest": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les intérêts liés aux remboursements anticipés : {{amount}}.",
       "downInvestments": "{{period}} : le patrimoine net a baissé de {{change}}. La cause principale réside dans les placements : {{amount}}.",
@@ -212,7 +229,6 @@
     },
     "rows": {
       "saved": "Épargné sur les revenus",
-      "savedSub": "revenus moins dépenses",
       "overspent": "Dépensé au-delà des revenus",
       "debtPaid": "Dette remboursée",
       "debtPaidSub": "mensualités prévues, hors intérêts",

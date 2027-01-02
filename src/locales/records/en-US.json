@@ -41,8 +41,8 @@
       "date": "Date",
       "amount": "Amount",
       "balance": "Balance",
-      "active": "Active income",
-      "passive": "Passive income",
+      "active": "Salary and earnings",
+      "passive": "Interest, rent, dividends",
       "expense": "Expense",
       "inCurrency": "{{label}}, {{currency}}"
     },
@@ -55,7 +55,6 @@
       "list": "Accounts",
       "empty": "No accounts yet",
       "newTitle": "New account",
-      "nameHint": "For example Salary card or Deposit",
       "create": "Add",
       "editTitle": "Edit account",
       "history": "Monthly history",
@@ -92,8 +91,7 @@
       "olderBalance_other": "not counted: {{count}} with an older balance"
     },
     "journal": {
-      "empty": "The change history is empty",
-      "emptyText": "Every edit of your data appears here: what changed, who did it and when. Most edits can be undone with “Revert”; a restore from a file and deleting all data cannot.",
+      "emptyText": "No edits yet. An edit can be reverted; a restore from a file and deleting all data cannot.",
       "who": "Who",
       "viaClaude": "{{actor}} via Claude",
       "viaTelegram": "{{actor}} via Telegram",
@@ -339,7 +337,6 @@
       "csvExport": "Export CSV",
       "csvSaved": "CSV files saved",
       "csvFailed": "Could not export to CSV",
-      "restoreNote": "Use a backup downloaded from this app.",
       "restoreFromFile": "Choose backup",
       "restoreTitle": "Replace all data with a backup?",
       "restoreText": "This replaces all financial data and settings with the selected file. Sign-in credentials stay unchanged. A copy of the current database will be kept automatically.",
@@ -366,12 +363,12 @@
       "rateRule": "Applies from this date until the next manual rate for this currency.",
       "backupTitle": "Database backup",
       "csvTitle": "CSV tables",
-      "csvNote": "For viewing and analysis in spreadsheets. Cannot be used to restore data.",
+      "csvNote": "Cannot be used to restore data.",
       "filesPrivacy": "These files hold personal data. Keep them in a safe place.",
       "restoreWarning": "Data will be replaced. We will keep a copy of the current database first. Sign-in details stay the same.",
       "dateFormat": "Date format",
       "currencySearchShort": "Code or name",
-      "returnMeaning": "Used in the forecast of the “Financial independence” goal. Unless you set your own, we take {{rate}}%.",
+      "returnMeaning": "For the forecast of the “Financial independence” goal.",
       "returnInput": "Savings growth, % a year",
       "returnShown": "Savings growth: {{rate}}% a year",
       "returnInvalid": "From 0 to {{max}}%",
@@ -379,7 +376,6 @@
       "backupPreparing": "Preparing the copy…"
     },
     "setup": {
-      "intro": "Choose a language, add your family and currencies.",
       "introAgain": "Review your current settings at each step.",
       "steps": "Setup steps",
       "stepOf": "Step {{n}} of {{count}}: {{title}}",
@@ -417,23 +413,20 @@
       },
       "members": {
         "title": "Who is in the family?",
-        "text": "Add everyone who has accounts. They don’t have to sign in or keep the records.",
+        "text": "Add everyone who has accounts.",
         "needOne": "Add at least one person",
         "name": "Name"
       },
       "skipped": "Setup skipped. Find it again in Settings → Data.",
       "currencies": {
         "title": "Which currencies do you use?",
-        "ratesHint": "Rates are downloaded automatically. Add a missing rate in Settings → General → Manual rates.",
         "base": "Main currency",
         "baseHint": "Totals are shown in the main currency. Account currencies stay unchanged.",
         "accounts": "Account currencies",
-        "add": "Add a currency",
-        "ratesTitle": "How conversion works"
+        "add": "Add a currency"
       },
       "block": {
         "title": "Step-by-step setup",
-        "text": "Language, family members and currencies.",
         "run": "Open the setup",
         "note": "Your records stay unless you choose the sample family."
       },
@@ -535,7 +528,7 @@
         "saved": "Early payment saved",
         "deleted": "Early payment deleted",
         "empty": "none yet",
-        "choose": "What to reduce, and what it gives",
+        "choose": "What to reduce",
         "lastPayment": "last payment {{date}}",
         "insteadTerm_one": "instead of {{date}}, {{count}} payment fewer",
         "insteadTerm_other": "instead of {{date}}, {{count}} payments fewer",
@@ -556,7 +549,9 @@
           "reduce_term": "shorter term",
           "reduce_payment": "lower payment"
         },
-        "editOn": "Edit the early payment of {{date}}"
+        "editOn": "Edit the early payment of {{date}}",
+        "dateRequired": "Enter the payment date",
+        "deleteTitle": "Delete the early payment of {{date}}?"
       },
       "schedule": {
         "balanceAfter": "Balance after payment",
@@ -574,9 +569,8 @@
         "all": "Full schedule",
         "less": "Coming payments only",
         "near": "Next payments",
-        "ofInterest": "of which interest {{amount}}",
         "withEarly": "plus an early payment of {{amount}}",
-        "left": "{{amount}} left"
+        "left": "Left"
       },
       "input": {
         "rate": "Rate, % a year",
@@ -590,7 +584,6 @@
       "reopenAction": "Reopen loan",
       "reopenTitle": "Reopen loan “{{name}}”?",
       "collateralNone": "None",
-      "collateralHint": "The property then shows the family’s equity and the loan’s share of its value.",
       "closeTotals": "Total paid {{paid}}, of which interest {{interest}}.",
       "head": {
         "rate": "{{rate}} a year",
@@ -621,7 +614,7 @@
         "payment": "{{payment}} a month",
         "paymentShare": "{{payment}} a month, {{share}} of income",
         "then": "From {{month}} it will be {{payment}}",
-        "repaid": "{{pct}} repaid",
+        "repaid": "repaid",
         "until": "until {{month}}"
       },
       "summary": {
@@ -662,12 +655,12 @@
       "filledLabel_one": "account filled",
       "filledLabel_other": "accounts filled",
       "missingMore": "and {{count}} more",
-      "reopen": "Reopen {{month}}",
-      "reopenTitle": "Reopen {{month}}?",
-      "reopenText": "This month’s balances, income and expenses will disappear from Overview and go back to Close month.",
-      "reopenConfirm": "Reopen month",
+      "reopen": "Fix {{month}}",
+      "reopenTitle": "Fix {{month}}?",
+      "reopenText": "What you entered stays in the fields.",
+      "reopenConfirm": "Open the month",
       "closedToast": "{{month}} closed",
-      "reopenedToast": "{{month}} reopened",
+      "reopenedToast": "{{month}} is open again",
       "allClosed": "All months are closed",
       "nextOne": "{{month}} can be closed from {{day}}.",
       "hintStart": "Starting balances: enter what is on each account today. They are saved as of {{date}}; the next close asks for the exact month-end figures.",
@@ -707,7 +700,7 @@
       "listChanged": "The list of accounts has changed",
       "listChangedText": "Check the table and close the month again",
       "closeFailed": "Could not close the month",
-      "reopenFailed": "Could not reopen the month",
+      "reopenFailed": "Could not open the month",
       "breakDown": "By category",
       "breakDownFor": "By category: {{account}}",
       "breakDownNotNumber": "<account/>, breakdown by category: not a number",
@@ -723,7 +716,6 @@
       "undoUnchanged": "Undo",
       "operations": "Income and expenses",
       "enterTitle": "Close {{month}}",
-      "balancesQuestion": "How much money was in each account on {{date}}?",
       "later": "Next: {{months}}",
       "balanceAt": "Balance on {{date}}",
       "unchangedHelp": "Choose “No changes” when the balance stayed the same and the account had no activity. This records zero income and expenses.",
@@ -789,8 +781,7 @@
       },
       "changeLink": "What changed our net worth",
       "yearResults": "The year's results",
-      "hintEntry": "Enter the balance at the end of the month and the month’s flows for each account. The balance is required; once one income or expense is entered, an empty one counts as zero. Income is entered net, as it arrived on the account: transfers between your own accounts, refunds, loans received and asset sales are not income. “By category” says what a total was made of. What is left without a category is shown on the Income and expenses page.",
-      "noFlows": "No income or expenses this month",
+      "hintEntry": "The balance is required; once one income or expense is entered, an empty one counts as zero.",
       "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
       "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>.",
       "accountsOn": "Accounts on {{date}}",
@@ -811,12 +802,15 @@
         "gapSoFar": "Difference so far",
         "maybeExpense": "An expense may be missing. You can still close the month.",
         "maybeIncome": "Some income may be missing. You can still close the month.",
-        "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month."
+        "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month.",
+        "maybeNew": "Most likely the new account “{{name}}”: its money was there before. You can still close the month.",
+        "maybeZeros": "Most likely “{{name}}”: check the zeros in its balance. You can still close the month."
       },
       "depositedLabel": "Put in (+) or taken out (−) this month, optional",
       "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
       "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
-      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section."
+      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section.",
+      "none": "None"
     },
     "general": {
       "trackFlows": "Record income and expenses every month",
@@ -838,7 +832,7 @@
     },
     "history": {
       "title": "Import history",
-      "lead": "Add past months from your own spreadsheet. Download the template and fill it in.",
+      "lead": "Past months from your own spreadsheet.",
       "formatTitle": "What the spreadsheet should look like",
       "format": "One row per month and one column per account, with the balance at the end of the month. Or one row per balance: month, account, balance, currency. Every month in between is needed. Income and expenses are not imported.",
       "endsAt": "The last month in the spreadsheet: {{month}}. The months after it are already entered.",
@@ -927,7 +921,7 @@
       "minusIncome": "Without a minus",
       "allIncome": "None: all are income",
       "allExpense": "All",
-      "check": "Open a group to see its operations. Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
+      "check": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
       "groupCategory": "Category in Monido",
       "noCategory": "Without a category",
       "skip": "Do not count",
@@ -961,7 +955,7 @@
     },
     "statements": {
       "title": "Load bank statements",
-      "lead": "Past months with income, expenses and balances from your banks’ files.",
+      "lead": "Past months from your banks’ files.",
       "filesText": "Choose a CSV statement for each account, for half a year or more. The files are read on this device; only the totals by month and your answers are saved.",
       "loansFirst": "If you have loans, <loans>add them</loans> first: their payments are then kept apart from expenses.",
       "chooseFiles": "Choose statements",
@@ -1055,7 +1049,8 @@
         "salary": "payroll, wages, paycheck",
         "cashback": "cash back, rewards, bonuses",
         "interest": "interest earned, interest paid"
-      }
+      },
+      "section": "Bank statements"
     }
   },
   "modules": {
@@ -1110,7 +1105,7 @@
           "incomeKind": "Income kind",
           "oneOff": "one-off",
           "oneOffLabel": "One-off income",
-          "oneOffHint": "A bonus, a tax refund, a prize: income not expected every month.",
+          "oneOffHint": "A bonus, a tax refund, a prize. Plans do not count on it; a 13th salary that comes every year is not one-off.",
           "incomeKindHint": "Active: salary, business. Passive: dividends, interest, rent, benefits.",
           "fixedHint": "The direction and the income kind cannot change: lines already depend on them.",
           "mandatoryHint": "From these the Advisor works out how much is left to live on",
@@ -1155,7 +1150,7 @@
           "split": "all split",
           "loansAuto": "split by themselves",
           "addSource": "Add other source",
-          "editorNote": "Account totals do not change here: they come from Close month. Enter saves, Esc cancels.",
+          "editorNote": "Account totals do not change here: they come from Close month.",
           "leftBoth": "income: {{income}} left, expenses: {{expense}}",
           "leftIncome": "income: {{amount}} left",
           "leftExpense": "expenses: {{amount}} left",
@@ -1163,8 +1158,7 @@
           "incomeSplit": "of {{month}} income split",
           "leftExpenses": "Expenses left",
           "leftIncomes": "Income left",
-          "idle": "No movement: {{names}}.",
-          "paidLoan": "a loan was paid from it"
+          "idle": "No movement: {{names}}."
         }
       },
       "accountCategories": {
@@ -1209,10 +1203,9 @@
       },
       "changesAll_one": "Changes the property’s {{count}} yearly value entry",
       "changesAll_other": "Changes all {{count}} yearly value entries of the property at once",
-      "firstValuation": "First value: from it the property enters the assets. It is in the purchase currency.",
+      "firstValuation": "First value, in the purchase currency",
       "enterAny": "Enter a value",
       "equityOf": "equity {{equity}}",
-      "staleValue": "No value for {{year}} yet. We use the {{valued}} one.",
       "allOwn": "no loan",
       "editYear": "Edit the {{year}} value",
       "facts": {
@@ -1277,7 +1270,6 @@
       "table": {
         "change": "Change",
         "metaAll": "all {{n}}",
-        "metaLast": "the last {{n}} of {{total}}",
         "noFlows": "No income or expenses are kept for this account: only the month-end balance. The change is growth and contributions.",
         "amountsIn": "amounts in {{currency}}",
         "transfers": "The change includes transfers between accounts."
@@ -1285,7 +1277,7 @@
     }
   },
   "family": {
-    "membersHint": "Account owners and their personal settings. Website access is optional.",
+    "membersHint": "Website access is optional.",
     "pending": "Invitation created",
     "disableAccess": "Delete personal access",
     "deleteTitle": "Delete member “{{name}}”?",

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ProgressTrack } from '../../components/ui/ProgressTrack'
 import { fmtPct } from '../../lib/formatters'
-import { statusLine } from './text'
+import { GoalStatus } from './GoalStatus'
 import { progressOf, type GoalLine } from './view'
 
 interface GoalListProps {
@@ -48,14 +48,13 @@ export function GoalList({ lines, saving, need, extra, spare, basis, selected, o
       <div className="gl-rows">
         {lines.map(l => {
           const pct = progressOf(l)
-          const status = statusLine(t, l)
           return (
             <button key={l.id} type="button" className="gl-row" aria-current={l.id === selected ? 'true' : undefined} onClick={() => onSelect(l.id)}>
               <span className="gl-row__name">{l.name}</span>
               {/* the button's name takes the percent from the bar, in words, and only once */}
               <span className="gl-row__pct num" aria-hidden="true">{fmtPct(pct)}</span>
               <ProgressTrack pct={pct} className="gl-row__progress" label={t('goalsPage.list.progress', { pct: fmtPct(pct) })} valueText={t('goalsPage.list.progress', { pct: fmtPct(pct) })} />
-              <span className={status.late ? 'gl-row__st gl-late' : 'gl-row__st'}>{status.text}</span>
+              <span className="gl-row__st"><GoalStatus line={l} /></span>
             </button>
           )
         })}

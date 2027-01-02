@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError, apiFetch, apiSend, downloadFile } from '../../src/lib/api'
 import { resetAuth, setAuth, useAuth } from '../../src/lib/authState'
+import { loadLocaleChunk } from '../../src/i18n/client'
 import { renderHook } from '@testing-library/react'
 import { ru, withLanguage } from '../helpers/i18n'
 import { jsonResponse } from '../helpers/http'
@@ -16,6 +17,15 @@ describe('apiFetch', () => {
   it('still shows a plain-text error body as received', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'legacy text' }, 409)))
     await expect(apiFetch('/api/month-close')).rejects.toThrow('legacy text')
+  })
+
+  it('names the field as the form does, and an unknown one as it came', async () => {
+    await loadLocaleChunk('records')
+    await import('../../src/pages/admin/fieldLabels')
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { code: 'expected_number', params: { column: 'monthly_payment' } } }, 400)))
+    await expect(apiFetch('/api/loans')).rejects.toThrow('Expected number: Payment/mo')
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { code: 'expected_number', params: { column: 'odd_one' } } }, 400)))
+    await expect(apiFetch('/api/loans')).rejects.toThrow('Expected number: odd_one')
   })
 
   it('falls back to the HTTP status when the error body is not JSON (an HTML 502 from a proxy)', async () => {

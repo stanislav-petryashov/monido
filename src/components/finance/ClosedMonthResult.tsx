@@ -25,7 +25,7 @@ export default function ClosedMonthResult({ month, snapshot, yearHref }: { month
   const others = shown.filter(m => m !== headline)
   // a closed December opens its calendar year, when a module has a page for it
   const year = capital && month.endsWith('-12') ? yearHref?.(Number(month.slice(0, 4))) ?? null : null
-  return <section className="card" aria-labelledby="closed-month-result">
+  return <section className="card card--p" aria-labelledby="closed-month-result">
     <h2 id="closed-month-result" className="card-hd">{t('data.close.resultTitle', { month: fmtMonth(month) })}</h2>
     {capital && <p>{partialCapitalMonths(snapshot).has(month) ? t('pages.overview.netWorthIncomplete') : (change && isMonthChange(change) ? t('data.close.resultCapitalChange', { amount: fmt(capital.netWorth), change: signed(change.end - change.start, fmt) }) : t('data.close.resultCapital', { amount: fmt(capital.netWorth) }))}</p>}
     {change && isMonthChange(change) && <p>{changeText(t, change, fmt)}</p>}

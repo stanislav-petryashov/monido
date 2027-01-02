@@ -1,5 +1,4 @@
-import { IconArrowsExchange, IconBuilding, IconBuildingBank, IconChartLine, IconCreditCard, IconCurrencyDollar, IconPigMoney, IconQuestionMark, type TablerIcon } from '@tabler/icons-react'
-import type { TFunction } from 'i18next'
+import { IconArrowsExchange, IconBuilding, IconBuildingBank, IconChartLine, IconChevronRight, IconCreditCard, IconCurrencyDollar, IconPigMoney, IconQuestionMark, type TablerIcon } from '@tabler/icons-react'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Avatar } from '../../components/ui/Avatar'
@@ -7,13 +6,16 @@ import { Link } from '../../components/ui/Link'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
 import { isMonthChange } from '../../domain/capitalChange'
 import { shiftMonth } from '../../domain/dates'
+import { isMaterialGap } from '../../domain/monthClose'
 import { monthFlow } from '../../domain/financialAnalysis'
+import { round2 } from '../../domain/fx'
 import type { ChangeRowKey, FinanceSnapshot, MonthChange } from '../../domain/types'
 import { monthTitle } from '../../i18n/dates'
 import { useDashboard } from '../../lib/dashboardState'
 import { categoryTitle, signed } from '../../lib/pageHelpers'
 import { usePrivacy } from '../../lib/privacy'
 import { useCan } from '../../lib/rights'
+import '../../styles/record-detail.css'
 import '../../styles/household-review.css'
 import { capitalize, fmtInMonth, fmtMonthName } from '../../lib/formatters'
 
@@ -22,8 +24,7 @@ const ICONS: Record<ChangeRowKey, TablerIcon> = {
   fx: IconCurrencyDollar, property: IconBuilding, moves: IconArrowsExchange, unexplained: IconQuestionMark,
 }
 /** What a cause is made of: the records behind it by name, the two largest and how many more */
-function about(change: MonthChange, id: ChangeRowKey, t: TFunction): string | undefined {
-  if (id === 'saved') return t('capitalChange.rows.savedSub')
+function about(change: MonthChange, id: ChangeRowKey): string | undefined {
   if (!(id in change.items)) return undefined
   const items = [...(change.items[id as keyof MonthChange['items']] ?? [])].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
   const names = [...new Set(items.map(i => i.name))]
@@ -65,7 +66,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       total = change.end - change.start
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
       for (const [id, amount] of Object.entries(change.rows)) {
-        if (amount) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey, t) })
+        // under half a unit is rounding, not a cause
+        if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: about(change, id as ChangeRowKey) })
       }
     } else {
       note = capitalize(t(`capitalChange.gap.${change.reason}`, { month: monthTitle(t, change.at ?? month) }))
@@ -80,7 +82,10 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       for (const c of categories?.categories ?? []) {
         if (c.amountBase) rows.push({ id: String(c.categoryId), name: categoryTitle(t, c), amount: c.amountBase })
       }
-      rest = categories?.unallocatedBase ?? flow.expense
+      // a month with no line at all is not in the categorised months: its loan payments still have their category
+      const loans = categories ? 0 : snapshot.cashflow.rows.filter(r => r.loan && r.month === month).reduce((sum, r) => sum + (r.expenseBase ?? 0), 0)
+      if (loans) rows.push({ id: 'loans', name: categoryTitle(t, { kind: 'loan_payment', name: '' }), amount: loans })
+      rest = categories?.unallocatedBase ?? round2(flow.expense - loans)
     }
   }
   rows.sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
@@ -89,6 +94,8 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const amountText = (v: number) => capital ? signed(v, fmt) : fmt(v)
   const period = month.slice(0, 4) === snapshot.asOf.today.slice(0, 4) ? fmtMonthName(month) : monthTitle(t, month)
   const title = t(key('title'), { month: period })
+  // a gap worth a look leads to the month's own page, where it can be opened again: only the last closed month can
+  const fixable = (id: string, amount: number) => id === 'unexplained' && canEdit && month === snapshot.asOf.closedMonth && flow !== null && isMaterialGap(amount, flow.income + flow.expense)
 
   return <section className="card card--p household-review" aria-labelledby="household-review-title">
     <header className="panel-head">
@@ -102,15 +109,18 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
     </p>
     {note ? <p className="note">{note}</p> : (rows.length > 0 || rest !== 0) && <>
       <ul className="row-list household-review__rows">{visible.map(row => <li key={row.id} className="row-list__row">
-        {row.icon && <Avatar icon={row.icon} color="primary" size="md" />}
+        {row.icon && <Avatar icon={row.icon} color={fixable(row.id, row.amount) ? 'warning' : 'primary'} size="md" />}
         <div className="row-list__text">
-          <strong>{row.name}</strong>
+          <strong>{fixable(row.id, row.amount)
+            ? <Link to="/close?fix=1" className="row-press" aria-label={`${row.name}, ${amountText(row.amount)}. ${t('data.close.reopen', { month: fmtMonthName(month) })}`}>{row.name}</Link>
+            : row.name}</strong>
           {row.about && <span className="note">{row.about}</span>}
           {!hidden && <div aria-hidden="true" className={`household-review__track${capital ? ' household-review__track--signed' : ''}`}>
             <i className={row.amount < 0 ? 'is-negative' : undefined} style={{ width: `${Math.abs(row.amount) / max * (capital ? 50 : 100)}%` }} />
           </div>}
         </div>
         <span className="row-list__value">{amountText(row.amount)}</span>
+        {fixable(row.id, row.amount) && <IconChevronRight className="household-review__go" size={16} stroke={2} aria-hidden="true" />}
       </li>)}
         {rest !== 0 && <li className="row-list__row">
           <span className="row-list__text note">{canEdit ? <Trans i18nKey="pages.overview.household.split" components={{ split: <Link to={`/cashflow/categories?month=${month}`} className="link-accent" /> }} /> : t('cashflowPage.expenses.unallocated')}</span>

@@ -1,6 +1,6 @@
 // The advisor's input: the scenario a family member asks about, and the family's numbers it is weighed against.
 import { NAME_MAX } from './names'
-import { AVERAGE_MONTHS, averagedRows, fundExpense } from './cashflow'
+import { AVERAGE_MONTHS, averagedRows, fundExpense, planYear } from './cashflow'
 import { isDay, isoDate, MONTH_RE, monthOf, shiftMonth } from './dates'
 import { round2 } from './fx'
 import { goalsInBase } from './goals'
@@ -110,7 +110,7 @@ export interface AdvisorContext {
   month: string | null
   /** Closed months with flows in the 12-month window (`avg12m`) */
   months: number
-  /** The planning baseline: 12-month averages (`avg12m`), as the Goals page plans with; expenses include loan payments */
+  /** The planning baseline: 12-month averages (`avg12m`), as the Goals page plans with, one-off income left out (`planYear`); expenses include loan payments */
   incomePerMonth: number; expensePerMonth: number
   /** The recent trend: the 3-month averages (`avg3m`), what the stress test weighs (a job loss must show at once) */
   recent: { months: number; incomePerMonth: number; expensePerMonth: number }
@@ -183,7 +183,7 @@ export function advisorContext(s: FinanceSnapshot, today: Date): AdvisorContext 
     annualReturn: s.expectedReturn,
     month,
     months: year.months,
-    incomePerMonth: year.incomePerMonth,
+    incomePerMonth: planYear(s).income,
     expensePerMonth: year.expensePerMonth,
     recent: { months: avg.months, incomePerMonth: avg.incomePerMonth, expensePerMonth: avg.expensePerMonth },
     closed: s.cashflow.closedMonth && { income: s.cashflow.closedMonth.income, expense: s.cashflow.closedMonth.expense },

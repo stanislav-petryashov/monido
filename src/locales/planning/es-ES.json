@@ -88,37 +88,25 @@
         "graph": "Historial del patrimonio neto",
         "selected": "Mes seleccionado",
         "instructions": "Usa las flechas izquierda y derecha para elegir un mes. Escape cierra los detalles flotantes.",
-        "base": "Cambio desde {{month}}",
         "capital": "Patrimonio neto",
-        "assets": "Activos",
-        "liabilities": "Préstamos",
-        "missing-base": "No hay valor en el mes base.",
-        "invalid-base": "El valor base no está disponible.",
-        "nonpositive-base": "El cambio porcentual necesita una base positiva.",
         "period": "Periodo del historial",
         "3m": "3 meses",
         "6m": "6 meses",
         "12m": "12 meses",
         "all": "Todo",
-        "series": "Series del gráfico",
-        "units": "Unidades del gráfico",
-        "amount": "Importes",
-        "percent": "Cambio, %",
-        "noPercent": "Ninguna serie seleccionada tiene una base porcentual válida.",
-        "showAmounts": "Mostrar importes",
-        "dates": "{{from}} – {{to}} (meses cerrados)",
         "actualDates": "Cálculo: {{from}} – {{to}}",
         "change": "Cambio del patrimonio neto",
         "insufficient": "El crecimiento necesita dos saldos mensuales disponibles.",
         "contributions": "El crecimiento del patrimonio neto incluye tus aportaciones; no es rentabilidad de inversión.",
-        "from": "Desde el mes",
-        "to": "Hasta el mes",
-        "rangeStart": "Inicio del intervalo",
-        "rangeEnd": "Fin del intervalo",
         "capitalReal": "En dinero de hoy",
         "no-inflation": "Indica la inflación anual en Ajustes → General para verla.",
         "other-currency": "Se muestra cuando el panel está en {{currency}}, la moneda de la inflación.",
-        "realCaption": "En dinero de hoy: cada mes llevado a los precios del último mes con una única tasa de inflación del {{rate}} anual."
+        "realCaption": "El gráfico y el crecimiento están en precios del último mes, con una única tasa de inflación del {{rate}} anual.",
+        "end": {
+          "assets": "lo que tienes",
+          "capital": "patrimonio neto",
+          "debts": "deudas"
+        }
       },
       "noDoubling": "Con un crecimiento nulo o negativo, el patrimonio neto no tiene un tiempo de duplicación finito."
     }
@@ -131,27 +119,14 @@
         "emergency_months": "Te faltan {{amount}} para tener una reserva de {{goal}}."
       },
       "notYet": "Aún no",
-      "plain": {
-        "savings_rate": "Qué parte de los ingresos ahorras",
-        "emergency_months": "Cuánto dura el dinero sin ingresos",
-        "fi_rate": "Alquileres, intereses y dividendos",
-        "debt_to_asset": "Las deudas como parte de todo lo que tienes",
-        "real_growth_yoy": "Cuánto más rápido que los precios creció el patrimonio neto",
-        "avg_debt_rate": "Lo que cobran los bancos por los préstamos en un año",
-        "consumer_debt_months": "Todos los préstamos salvo la hipoteca",
-        "debt_payment_ratio": "Qué parte de los ingresos se va en préstamos"
-      },
       "moreOn": "Más en la página {{page}}",
       "fine": "En buen estado",
       "ungraded": "Sin evaluar",
       "summary": "Resumen",
       "fineFigure": "{{fine}} de {{total}}",
-      "startWith": "Empieza por aquí",
       "about": {
-        "title": "Sobre estas cifras",
         "norms": "Los indicadores usan pautas generales de la aplicación. El fondo de emergencia que necesitas depende de los gastos esenciales, las personas a cargo y la estabilidad de los ingresos.",
-        "months": "Patrimonio neto: {{capital}}. Ingresos y gastos: {{flow}}. Los datos que faltan y los importes sin repartir por categorías no son cero.",
-        "forecast": "Probar un escenario"
+        "months": "Patrimonio neto: {{capital}}. Ingresos y gastos: {{flow}}. Los datos que faltan y los importes sin repartir por categorías no son cero."
       },
       "fineOf_one": "indicador en buen estado",
       "fineOf_many": "indicadores en buen estado",
@@ -179,8 +154,8 @@
       "done": "alcanzado",
       "unknown": "a tiempo o no: sin datos",
       "noRate": "sin tipo de cambio de {{currency}}, fuera del plan",
-      "makes": "a tiempo, {{month, month}}",
-      "misses": "con retraso, {{month, month}}",
+      "makes": "a tiempo:",
+      "misses": "con retraso:",
       "never": "no se alcanzará",
       "unreachableWhy": {
         "no_savings": "no se alcanza: no se ahorró nada en los últimos meses cerrados",
@@ -189,7 +164,6 @@
       }
     },
     "head": {
-      "overdue": "plazo vencido",
       "update": "Actualizar lo ahorrado",
       "menu": "Acciones del objetivo",
       "edit": "Editar objetivo",
@@ -200,7 +174,7 @@
     "kpi": {
       "figures": "Las cifras del objetivo",
       "saved": "ahorrado para este objetivo",
-      "savedOf": "ahorrado para este objetivo, {{saved}} de {{target}}",
+      "savedOf": "{{saved}} de {{target}}",
       "atDeadline": "Al final del plazo habrá {{amount}}, el {{pct}} del objetivo.",
       "move": "Mover el plazo a {{month, month}}",
       "deadline": "Plazo",
@@ -208,7 +182,9 @@
       "now": "Se le destina ahora",
       "perMonth": "al mes",
       "getsNone": "nada: otros objetivos se llevan el ahorro",
-      "need": "Necesario al mes"
+      "noSavings": "nada: no hay nada que ahorrar",
+      "need": "Necesario al mes",
+      "tick": "al final del plazo {{pct}}"
     },
     "notice": "No se registran ingresos y gastos, así que no se sabe cuánto ahorras ni se puede calcular cuándo se alcanza un objetivo. <settings>Ajustes → General</settings>",
     "noticeNoMonths": "Aún no se ha cerrado ningún mes con ingresos y gastos, por lo que se desconoce cuánto ahorras y no se puede calcular cuándo se alcanzará un objetivo. Cierra un mes en «Cerrar el mes» para verlo.",
@@ -230,7 +206,6 @@
       "monthWas": "era {{month}}",
       "fire": "Objetivo de independencia financiera",
       "fireTaken": "El objetivo de independencia financiera ya está fijado: «{{name}}»",
-      "keys": "Intro guarda, Esc cancela",
       "create": "Añadir",
       "needName": "Ponle nombre al objetivo",
       "needAmount": "Introduce el importe del objetivo",
@@ -249,6 +224,7 @@
       "getsLater": "Recibe {{now}} ahora y {{later}} desde {{month, month}}.",
       "getsFrom": "Empieza a recibir dinero en {{month, month}}: {{later}} al mes.",
       "getsNone": "Otros objetivos se llevan el ahorro: no recibe nada.",
+      "noSavings": "No hay nada que ahorrar: no recibe nada.",
       "onTrack": "A tiempo para {{month, month}}.",
       "late": "Se alcanza en {{month, month}}, después del plazo.",
       "never": "No se alcanza con el ahorro actual.",
@@ -263,14 +239,11 @@
     "askAdvisor": "Preguntar al Asesor",
     "whatIf": {
       "label": "Al mes para todos los objetivos",
-      "hint": "Una prueba para todos los objetivos a la vez, no se guarda nada.",
+      "hint": "No se guarda nada.",
       "reset": "Volver a {{amount}}, lo que ahorras",
       "saving": "Si ahorráramos al mes",
       "savingMeta": "Es una prueba: ahorras la media de {{months}}."
     },
-    "onTime_one": "{{onTime}} de {{count}} objetivo llega a tiempo.",
-    "onTime_many": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
-    "onTime_other": "{{onTime}} de {{count}} objetivos llegan a tiempo.",
     "onTimeOff": "No se sabe si los objetivos llegan a tiempo: no se registran ingresos y gastos.",
     "onTimeNoMonths": "Se verá si los objetivos llegan a tiempo cuando se cierre un mes con ingresos y gastos.",
     "when": {
@@ -306,9 +279,11 @@
     },
     "queue": {
       "title": "La cola de objetivos",
-      "meta": "primero el plazo más cercano",
-      "late": "después del plazo",
       "need": "necesita {{amount}} al mes"
+    },
+    "due": {
+      "thisMonth": "este mes",
+      "passed": "plazo vencido"
     }
   }
 }
