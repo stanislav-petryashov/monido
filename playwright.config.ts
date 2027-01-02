@@ -36,7 +36,7 @@ export default defineConfig({
     const use = { browserName, baseURL: app, channel: browserName === 'chromium' ? process.env.PW_CHANNEL : undefined }
     return [
       { name: `${browserName}-first-run`, testMatch: 'firstRun.spec.ts', use },
-      { name: `${browserName}-app`, testMatch: ['routes.spec.ts', 'monthClose.spec.ts', 'privacy.spec.ts'], use, dependencies: [`${browserName}-first-run`] },
+      { name: `${browserName}-app`, testMatch: ['routes.spec.ts', 'monthClose.spec.ts', 'privacy.spec.ts', 'targets.spec.ts'], use, dependencies: [`${browserName}-first-run`] },
       { name: `${browserName}-language`, testMatch: 'language.spec.ts', use, dependencies: [`${browserName}-app`] },
       { name: `${browserName}-demo`, testMatch: 'demo.spec.ts', use: { ...use, baseURL: demo } },
     ]

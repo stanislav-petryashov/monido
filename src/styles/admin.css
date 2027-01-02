@@ -423,7 +423,7 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 /* Tab brings a field out from behind the floating bar */
 html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
 @media (max-width: 640px) { html:has(.close-bar) { scroll-padding-bottom: 16rem; } }
-.close-table__unchanged { display: block; width: 100%; margin-top: var(--sp-05); font-size: var(--fs-sm); text-align: end; }
+.close-table__unchanged { display: block; width: 100%; min-height: 32px; font-size: var(--fs-sm); text-align: end; }
 .close-table--owners .close-ops__toggle { justify-content: space-between; width: 100%; height: auto; min-height: 40px; padding-inline: var(--sp-1); color: var(--primary-text); white-space: normal; }
 .close-ops__toggle[aria-expanded="true"] > .disclosure__chevron { transform: rotate(180deg); }
 .close-ops > .field__hint { padding-inline: var(--sp-1); }

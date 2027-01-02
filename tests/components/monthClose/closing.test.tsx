@@ -509,7 +509,7 @@ describe('the month just closed', () => {
       renderScreen()
       fireEvent.click(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))
       const card = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).closest('section')!
-      await waitFor(() => expect(card.textContent!.replace(/\u00a0/g, ' ')).toContain('136 673 ₽капитал семьи, +1 673 ₽ за месяц'))
+      await waitFor(() => expect(card.textContent!.replace(/\u00a0/g, ' ')).toContain(`136 673 ₽${ru('data.close.resultNetWorthChange', { change: '+1 673 ₽' })}`))
     })
   })
 })
