@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "放弃未保存的更改？",
       "text": "离开时未保存的更改可能会丢失。",
+      "keep": "继续编辑",
       "discard": "放弃更改"
     },
     "overQuarter": "近 3 个月",
@@ -772,6 +773,7 @@
         "goals": "家庭目标",
         "amount": "{{current}} / {{target}}",
         "short": "要按期完成所有目标，每月还差{{amount}}。",
+        "allGoals": "全部目标（{{total}}）",
         "amountBy": "{{amount}}，{{by}}",
         "shortOne": "要按期完成，每月还差{{amount}}。"
       },

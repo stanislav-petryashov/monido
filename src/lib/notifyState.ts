@@ -35,6 +35,8 @@ export interface ConfirmOptions {
   title: string
   text?: string
   confirmLabel: string
+  /** "Cancel" when absent */
+  cancelLabel?: string
   tone: 'danger' | 'warning'
 }
 /** true if confirmed; false on Cancel, Escape, the backdrop or a new question on top. */

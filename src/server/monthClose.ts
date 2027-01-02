@@ -1,7 +1,7 @@
 // The month-close wizard on SQLite: state for the screen, a draft per month, and closing a month
 // as one batch — balances, flows, journal and the closed mark land together or not at all.
 import type { Database, PreparedStatement } from './db'
-import { allRows, str, loadAssets, loadCashflow, loadClosedMonths, loadClosures, loadEarlyPayments, loadLoanPayments, loadLoans, readTrackFlows } from './data'
+import { allRows, str, loadAssets, loadCashflow, loadClosedMonths, loadClosures, loadEarlyPayments, loadLoanPayments, loadLoans, loadRealEstate, readTrackFlows } from './data'
 import { readFamilyCurrency } from './familyCurrency'
 import { ensureRates } from './fx'
 import { InputError, type Actor } from './http'
@@ -10,6 +10,7 @@ import { advanceDraftRevision, draftRevision, requireDraftRevision, revisionReco
 import { insertStatement, logStatement, nextRowid, tableColumns, type Column } from './rows'
 import type { AccountIdentity, DraftRevisionRequest, MonthCloseState } from '../domain/api'
 import { accountKey, type AccountKey } from '../domain/accounts'
+import { realEstateIn } from '../domain/capital'
 import { ownerOptions } from '../domain/names'
 import { isoDate, MONTH_RE, monthEnd, monthOf, shiftMonth } from '../domain/dates'
 import {
@@ -18,7 +19,7 @@ import {
   type AccountClosure, type ClosedMonth, type DraftLoanPayment, type DraftRow, type MonthDraft,
 } from '../domain/monthClose'
 import type { LoanEarlyPayment, LoanRow } from '../domain/loans'
-import type { AccountTransferInput, AssetInput, CashflowInput, LoanPaymentInput } from '../domain/types'
+import type { AccountTransferInput, AssetInput, CashflowInput, LoanPaymentInput, RealEstateInput } from '../domain/types'
 import { checkModuleClose } from '../modules/closeChecks'
 // a cycle by design: the catch-up grid reuses this file's loader, and the wizard's state says whether the grid is offered
 import { catchUpOffered } from './catchUp'
@@ -37,6 +38,7 @@ export interface Loaded {
   flows: boolean
   loans: LoanRow[]
   earlyPayments: LoanEarlyPayment[]
+  realEstate: RealEstateInput[]
   loanPayments: Stored<LoanPaymentInput>[]
   /** Deposits and withdrawals of the investment accounts (account_transfers), written and read back whether flows are tracked or not */
   transfers: Stored<AccountTransferInput>[]
@@ -54,15 +56,15 @@ export async function load(db: Database): Promise<Loaded> {
     allRows(db, 'SELECT rowid, date, name, member, amount, currency FROM account_transfers'),
   ])
   // hidden like the flows: while they are not tracked the wizard neither asks for nor touches loan payments
-  const [loans, earlyPayments, loanPayments] = flows
-    ? await Promise.all([loadLoans(db), loadEarlyPayments(db), loadLoanPayments(db)])
-    : [[], [], []]
+  const [loans, earlyPayments, loanPayments, realEstate] = flows
+    ? await Promise.all([loadLoans(db), loadEarlyPayments(db), loadLoanPayments(db), loadRealEstate(db)])
+    : [[], [], [], []]
   return {
     closed,
     closures,
     assets,
     // hidden flow rows are invisible to the screen and the rules; the wizard leaves them alone
-    flows, loans, earlyPayments, loanPayments,
+    flows, loans, earlyPayments, loanPayments, realEstate,
     transfers: transfers.map(r => ({ rowid: Number(r.rowid), date: str(r.date), name: str(r.name), member: str(r.member), amount: Number(r.amount), currency: str(r.currency) })),
     cashflow: flows ? cashflow : [],
     members: ownerOptions(members.map(r => str(r.name)).sort()),
@@ -171,11 +173,14 @@ async function checkOf(db: Database, data: Loaded, month: string, now: Date, row
   const currencyOf = new Map(data.loans.map(l => [l.name, l.currency]))
   const early = data.earlyPayments.filter(e => monthOf(e.payment_date) === month && currencyOf.has(e.loan_name))
     .map(e => ({ amount: Number(e.amount), currency: currencyOf.get(e.loan_name)! }))
+  // as the net-worth bridge takes them: a loan's money came to the accounts, a property's value left them
+  const borrowed = data.loans.filter(l => monthOf(String(l.issue_date)) === month).map(l => ({ amount: Number(l.principal), currency: l.currency }))
+  const bought = realEstateIn(data.realEstate.filter(r => monthOf(r.purchase_date) === month), month).map(r => ({ amount: r.value, currency: r.currency }))
   const base = await readFamilyCurrency(db, data.currencies)
-  const used = [...new Set([base, ...[...rows, ...loanPayments, ...early].map(x => x.currency)])]
+  const used = [...new Set([base, ...[...rows, ...loanPayments, ...early, ...borrowed, ...bought].map(x => x.currency)])]
   // null: nothing is downloaded while a month is being typed, the snapshot has fetched what there is
   const rates = used.length > 1 ? (await ensureRates(db, [monthEnd(month)], used, isoDate(now), null)).lookup(monthEnd(month)) : {}
-  return monthCheck(rows, hints, loanPayments, early, rates, base)
+  return monthCheck(rows, hints, loanPayments, early, rates, base, { borrowed, bought })
 }
 
 function historyState(data: Loaded, now: Date): MonthCloseState['history'] {

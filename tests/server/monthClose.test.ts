@@ -83,6 +83,16 @@ describe('month close on SQLite', () => {
     expect(check).toMatchObject({ currency: 'RUB', accounts: 2, income: 810, expense: 5, loans: 100, early: 50, expected: 655, actual: 820, gap: -165, material: true })
   })
 
+  it('the month\'s new loan and property bought are in its check, other months\' are not', async () => {
+    db.sqlite.exec(`
+      INSERT INTO app_settings (key, value) VALUES ('currency', 'RUB') ON CONFLICT (key) DO UPDATE SET value = 'RUB';
+      INSERT INTO loans (name, issue_date, principal, rate, term_months, monthly_payment, currency, member) VALUES ('Car', '2031-06-10', 400, 0, 12, 40, 'RUB', 'Robin'), ('Old', '2031-01-10', 900, 0, 12, 0, 'RUB', 'Robin');
+      INSERT INTO real_estate (name, purchase_date, purchase_price, purchase_currency, valuation_year, value, currency) VALUES ('Garage', '2031-06-12', 300, 'RUB', 2031, 310, 'RUB'), ('Flat', '2030-06-12', 5000, 'RUB', 2030, 5000, 'RUB');
+    `)
+    const { check } = await saveDraft(db, '2031-06', { rows: [account('Quillmark Bank', 120)] }, NOW)
+    expect(check).toMatchObject({ borrowed: 400, bought: 310 })
+  })
+
   it('keeps a draft across calls and reflects it in the state', async () => {
     const state = await saveDraft(db, '2031-06', { rows: [{ ...full.rows[0], balance: 120 }] }, NOW)
     expect(state.rows.find(r => r.name === 'Quillmark Bank')?.balance).toBe(120)

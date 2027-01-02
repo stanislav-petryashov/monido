@@ -57,7 +57,7 @@ describe('Accounts screen', () => {
     await accountMenu('Account settings')
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Draft' } })
     fireEvent.click(screen.getByRole('button', { name: /Quillmark Bank/ }))
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
     expect(screen.getByLabelText('Name')).toHaveValue('Draft')
   })
   const stubAccounts = (answer: Record<string, Answer> = {}) => stubApi({

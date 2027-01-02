@@ -382,14 +382,14 @@ describe('Breakdown screen', () => {
     stub()
     renderAdmin(<FlowsScreen />); expandDisclosures()
     expect(texts(await findMonth())).toEqual([
-      'Quillmark BankRobinincome: $890 left, expenses: $3,180',
-      'Walletexpenses: €300 left',
+      'Quillmark BankRobinnot split: income $890, expenses $3,180',
+      'Walletnot split: expenses €300',
       'Brisaluna CardOther source | €1,201, $300',
       'CashOther source | €80',
     ])
     await openMonth('2031-08')
     expect(texts(getMonth())).toEqual([
-      'Quillmark BankRobinIncome: Total not enteredexpenses: $5,000 left',
+      'Quillmark BankRobinIncome: Total not enterednot split: expenses $5,000',
       'Old Bankthe account is not in this month',
       'Brisaluna CardOther source | €900',
     ])
@@ -704,7 +704,7 @@ it('masks what an account leaves to split', async () => {
   stub()
   renderAdmin(<PrivacyContext.Provider value={{ hidden: true, toggle: vi.fn() }}><FlowsScreen /></PrivacyContext.Provider>)
   const list = await findMonth()
-  expect(list).toHaveTextContent('income: ••• left, expenses: •••')
+  expect(list).toHaveTextContent('not split: income •••, expenses •••')
   expect(list.outerHTML).not.toMatch(/890|3,180/)
 })
 
@@ -883,7 +883,7 @@ it('protects edited account allocation on cancel and retains input when discard 
   fireEvent.change(within(editor).getByLabelText('Amount: Income line 1'), { target: { value: '6200' } })
   fireEvent.click(within(editor).getByRole('button', { name: 'Cancel' }))
   const warning = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
-  fireEvent.click(within(warning).getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(within(warning).getByRole('button', { name: 'Keep editing' }))
   await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull())
   expect(within(editor).getByLabelText('Amount: Income line 1')).toHaveValue('6,200')
   expect(calls).toEqual([])

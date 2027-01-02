@@ -106,6 +106,7 @@
       "comparedPerMonth": "разница в месяц, {{period}}",
       "noBase": "не с чем",
       "same": "столько же",
+      "notSplit": "не разложено",
       "noCompareBase": "Сравнить не с чем: за {{period}} мало месяцев с категориями.",
       "againstUsualShort": "разница с обычным: {{count}} мес. до {{month}}",
       "againstUsualShortPerMonth": "разница с обычным, в месяц: {{count}} мес. до {{month}}"

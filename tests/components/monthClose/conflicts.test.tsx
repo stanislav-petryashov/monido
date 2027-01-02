@@ -176,7 +176,7 @@ it('protects incomplete amount text from navigation and browser unload after its
   await waitFor(() => expect(saves).toBe(1))
   await waitFor(() => expect(screen.queryByText('Saving…')).toBeNull())
   act(() => navigate('/goals'))
-  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
   expect(location.pathname).toBe('/close')
   expect(field).toHaveValue('12.')
   field.focus()
@@ -212,7 +212,7 @@ it.each(['invalid', 'saving'])('protects %s category lines with clean month tota
     await waitFor(() => expect(writes).toBe(1))
   }
   act(() => navigate('/goals'))
-  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
   expect(location.pathname).toBe('/close')
   expect(field).toHaveValue(state === 'invalid' ? '12.' : '50')
   const event = new Event('beforeunload', { cancelable: true })

@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "¿Descartar los cambios sin guardar?",
       "text": "Los cambios sin guardar pueden perderse si sales.",
+      "keep": "Seguir editando",
       "discard": "Descartar cambios"
     },
     "overQuarter": "en 3 meses",
@@ -796,6 +797,7 @@
         "goals": "Objetivos de la familia",
         "amount": "{{current}} de {{target}}",
         "short": "Para llegar a tiempo a todos los objetivos necesitas {{amount}} más al mes.",
+        "allGoals": "Todos los objetivos ({{total}})",
         "amountBy": "{{amount}}, {{by}}",
         "shortOne": "Para llegar a tiempo necesitas {{amount}} más al mes."
       },

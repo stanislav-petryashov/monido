@@ -4,9 +4,10 @@ import { Fragment, useCallback, useEffect, useEffectEvent, useId, useRef, useSta
 import { Trans, useTranslation } from 'react-i18next'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
-import { isMonthChange } from '../../domain/capitalChange'
+import { gapOf, isMonthChange } from '../../domain/capitalChange'
 import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
-import { balanceCheck, type DraftRow } from '../../domain/monthClose'
+import { balanceCheck, isMaterialGap, type DraftRow } from '../../domain/monthClose'
+import type { FinanceSnapshot } from '../../domain/types'
 import { partialCapitalMonths } from '../../domain/overviewBlocks'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
@@ -188,6 +189,14 @@ function ClosedNetWorth({ month }: { month: string }) {
   )
 }
 
+/** The last closed month when it does not add up, as Overview's "Unexplained" says it */
+function lastMonthGap(s: FinanceSnapshot) {
+  const change = s.capitalChange.at(-1), flow = s.cashflow.closedMonth
+  if (!change || !isMonthChange(change) || flow?.month !== change.month) return null
+  const gap = gapOf(change)
+  return { month: change.month, gap, currency: s.baseCurrency, material: isMaterialGap(gap, flow.income + flow.expense) }
+}
+
 /** The month-close wizard: one finished month at a time, strictly in order. */
 export function MonthCloseView() {
   const { t } = useTranslation()
@@ -255,6 +264,7 @@ export function MonthCloseView() {
   const doneId = useId()
   // the family in its own order (the snapshot's, as Overview tints it); the wizard's list is sorted by name
   const familyOrder = useSnapshot(s => s.members).data
+  const lastGap = useSnapshot(lastMonthGap).data
   const loanRecords = useSnapshot(s => s.capital?.loans).data
   const narrow = useMedia(BESIDE)
   const modules = useClientModules()
@@ -274,6 +284,18 @@ export function MonthCloseView() {
     if (canEdit && m.state?.lastClosed?.reopenable) void reopen(m.state.lastClosed.month)
   })
   useEffect(() => { if (m.loaded) askToFix() }, [m.loaded])
+
+  // what could not be saved without a connection is saved when it is back
+  const saveAgain = useEffectEvent(() => {
+    if (m.conflict) return
+    if (m.saveError && m.dirty) void m.save()
+    if (alloc.pending) void alloc.flush()
+  })
+  useEffect(() => {
+    const again = () => saveAgain()
+    window.addEventListener('online', again)
+    return () => window.removeEventListener('online', again)
+  }, [])
 
   if (!m.loaded || !m.state) return <LoadingScreen action={t('routes.close')} />
   const { state, rows } = m
@@ -406,10 +428,11 @@ export function MonthCloseView() {
   const showObstacles = canEdit && rows.length > 0 && obstacles.length > 0
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
   const reopenDisabled = alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading
-  const closedCheck = m.closedResult?.check
+  // every month closed: the last one's gap is the figure Overview leads here with
+  const closedCheck = m.closedResult ? m.closedResult.check : !month && lastGap && lastGap.month === state.lastClosed?.month ? lastGap : null
   const gap = closedCheck?.material ? (hidden ? PRIVACY_MASK : fmtCurrency(Math.abs(closedCheck.gap), closedCheck.currency)) : null
-  /** The month just closed, when it does not add up and can be reopened: Fix stands in place of the reopen button */
-  const fixable = gap && reopenable === m.closedResult?.month ? reopenable : null
+  /** The month just closed, or the last one when nothing is left to close, when it does not add up and can be reopened: Fix stands in place of the reopen button */
+  const fixable = gap && (!m.closedResult || reopenable === m.closedResult.month) ? reopenable : null
   const reopenButton = reopenable && !fixable && (
     <button className="btn btn--quiet" disabled={reopenDisabled} onClick={() => reopen(reopenable)}>
       {t('data.close.reopen', { month: fmtMonthName(reopenable) })}
@@ -666,7 +689,7 @@ export function MonthCloseView() {
           </h2>
           {m.closedResult && <ClosedNetWorth month={m.closedResult.month} />}
           {gap && <p className="close-done__gap">{fixable
-            ? <Trans i18nKey="data.close.resultGap" values={{ amount: gap }} components={{ fix: <button type="button" className="link-button" disabled={reopenDisabled} onClick={() => reopen(fixable)} /> }} />
+            ? <Trans i18nKey={m.closedResult ? 'data.close.resultGap' : 'data.close.lastGap'} values={{ amount: gap, month: capitalize(fmtMonthName(fixable)) }} components={{ fix: <button type="button" className="link-button" disabled={reopenDisabled} onClick={() => reopen(fixable)} /> }} />
             : <>{t('data.close.check.gap')} {gap}</>}</p>}
           {!m.closedResult && !month && state.nextOpensOn && <p className="note note--help">
             {t('data.close.nextOne', { month: capitalize(fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1))), day: fmtDay(state.nextOpensOn) })}

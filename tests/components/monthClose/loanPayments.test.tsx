@@ -25,7 +25,7 @@ describe('Month-close wizard: loan payments', () => {
   })
 
   it('adds up several payments and, once the month is complete, says their share of the income', async () => {
-    const check = { currency: 'RUB', accounts: ready.rows.length, income: 6000, expense: 0, loans: 1500, early: 0, expected: 4500, actual: 4500, gap: 0, material: false, depositsUnknown: false }
+    const check = { currency: 'RUB', accounts: ready.rows.length, income: 6000, expense: 0, loans: 1500, early: 0, borrowed: 0, bought: 0, expected: 4500, actual: 4500, gap: 0, material: false, depositsUnknown: false }
     stubState({ ...ready, check, loanPayments: [...ready.loanPayments, { ...ready.loanPayments[0], name: 'Home loan', amount: 500, scheduled: 500 }] })
     renderScreen()
     expect((await screen.findByText('Total, 25% of income')).nextElementSibling).toHaveTextContent('1,500')

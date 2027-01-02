@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "Ungespeicherte Änderungen verwerfen?",
       "text": "Ungespeicherte Änderungen gehen beim Verlassen womöglich verloren.",
+      "keep": "Weiter bearbeiten",
       "discard": "Änderungen verwerfen"
     },
     "overQuarter": "über 3 Monate",
@@ -784,6 +785,7 @@
         "goals": "Familienziele",
         "amount": "{{current}} von {{target}}",
         "short": "Um jedes Ziel rechtzeitig zu erreichen, fehlen {{amount}} pro Monat.",
+        "allGoals": "Alle Ziele ({{total}})",
         "amountBy": "{{amount}}, {{by}}",
         "shortOne": "Um es rechtzeitig zu schaffen, fehlen {{amount}} pro Monat."
       },

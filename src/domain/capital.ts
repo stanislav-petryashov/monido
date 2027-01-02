@@ -29,7 +29,7 @@ function accountsIn(assets: AssetInput[], ym: string): AssetInput[] {
  * Latest valuation up to the snapshot year; before the first one — the purchase price. Nothing before the purchase date.
  * The owner is that row's, '' when none is set.
  */
-function realEstateIn(rows: RealEstateInput[], ym: string): Omit<RealEstateValue, 'valueBase'>[] {
+export function realEstateIn(rows: RealEstateInput[], ym: string): Omit<RealEstateValue, 'valueBase'>[] {
   const year = Number(ym.slice(0, 4))
   const end = monthEnd(ym)
   const byName = groupBy(rows, row => row.name)

@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "Discard unsaved changes?",
       "text": "Unsaved changes may be lost when you leave.",
+      "keep": "Keep editing",
       "discard": "Discard changes"
     },
     "overQuarter": "over 3 months",
@@ -784,6 +785,7 @@
         "goals": "Family goals",
         "amount": "{{current}} of {{target}}",
         "short": "To meet every goal in time you need {{amount}} more a month.",
+        "allGoals": "All goals ({{total}})",
         "amountBy": "{{amount}}, {{by}}",
         "shortOne": "To make it in time you need {{amount}} more a month."
       },

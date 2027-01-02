@@ -166,6 +166,20 @@ describe('Month-close wizard', () => {
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
   })
 
+  it('saves what was typed without a connection as soon as it is back', async () => {
+    let offline = true, calls = 0
+    stubState(base, () => { calls += 1; if (offline) throw new Error('offline'); return base })
+    renderScreen()
+    const field = await screen.findByLabelText('Expense: Quillmark Bank')
+    fireEvent.change(field, { target: { value: '700' } })
+    fireEvent.blur(field)
+    expect(await screen.findByText('Not saved: offline')).toBeInTheDocument()
+    offline = false
+    act(() => { window.dispatchEvent(new Event('online')) })
+    await waitFor(() => expect(screen.queryByText(/^Not saved/)).toBeNull())
+    expect(calls).toBe(2)
+  })
+
   it('does not hammer the server after a failed save', async () => {
     let calls = 0
     stubState(base, () => { calls += 1; throw new Error('boom') })
@@ -215,6 +229,21 @@ describe('Month-close wizard', () => {
     expect(await screen.findByText(/All months are closed/)).toBeInTheDocument()
     expect(screen.getByText(/from November 1/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Close / })).toBeNull()
+  })
+
+  it('with every month closed says that the last one does not add up, by the figure Overview leads here with', async () => {
+    const s = makeSnapshot(), month = s.asOf.closedMonth!
+    const at = (unexplained: number) => ({ ...s, capitalChange: [{ month, change: 0, rows: { unexplained }, items: { noDeposits: [{ name: 'Fund', member: '', amount: 1000 }] } }] }) as unknown as typeof s
+    stubState({ ...base, queue: [], month: null, rows: [], problems: [], nextOpensOn: '2031-11-01', lastClosed: { month, reopenable: true } })
+    const { unmount } = renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: freshClient(at(-400_000)) })
+    await screen.findByText(/All months are closed/)
+    expect(document.querySelector('.close-done__gap')).toHaveTextContent(/does not add up by \$401,000\. Fix$/)
+    fireEvent.click(screen.getByRole('button', { name: 'Fix' }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent(/^Fix /)
+    unmount()
+    renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: freshClient(at(1000)) })
+    await screen.findByText(/All months are closed/)
+    expect(document.querySelector('.close-done__gap')).toBeNull()
   })
 
   it('with every month closed leads to splitting what the last one left without a category, the undo quiet beside it', async () => {
@@ -337,7 +366,7 @@ describe('Month-close action bar', () => {
     expect(side.querySelector('dd')).toHaveTextContent(/^•••$/)
   })
 
-  const check = { currency: 'RUB', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, expected: 350, actual: 300, gap: 50, material: true, depositsUnknown: false }
+  const check = { currency: 'RUB', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, borrowed: 0, bought: 0, expected: 350, actual: 300, gap: 50, material: true, depositsUnknown: false }
   const sum = async () => (await screen.findByRole('heading', { name: 'Does June add up?' })).closest('section')!
   it('says by how much the month does not add up, and what may be missing', async () => {
     stubState({ ...base, check })
@@ -349,6 +378,13 @@ describe('Month-close action bar', () => {
     expect(within(card).getByText(/^An expense may be missing/)).toBeInTheDocument()
     // said by the close button too only once no account is left
     expect(screen.queryByRole('button', { name: /^Does not add up by/ })).toBeNull()
+  })
+
+  it('a new loan and a property bought are lines of the sum', async () => {
+    stubState({ ...base, check: { ...check, borrowed: 400, bought: 300 } })
+    renderScreen()
+    const card = await sum()
+    expect(card).toHaveTextContent(/New loan₽400Property bought−₽300/)
   })
 
   it('names the new account the gap most likely comes from', async () => {
@@ -446,7 +482,7 @@ it('reopen ignores duplicate submissions and clears its pending state after fail
 
 
 describe('the month just closed', () => {
-  const check = { currency: 'USD', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, expected: 350, actual: 300, gap: -50, material: true, depositsUnknown: false }
+  const check = { currency: 'USD', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, borrowed: 0, bought: 0, expected: 350, actual: 300, gap: -50, material: true, depositsUnknown: false }
   const filled = { ...base, problems: [], rows: base.rows.map(r => ({ ...r, balance: 4321, active: 25, passive: 0, expense: 0 })) }
   const change = { month: '2031-06', start: 135000, end: 136673, rows: {} } as unknown as FinanceSnapshot['capitalChange'][number]
   const closedSnapshot = makeSnapshot({ capitalChange: [change] })

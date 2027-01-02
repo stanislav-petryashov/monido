@@ -23,6 +23,8 @@ export function CloseCheck({ id, check, month, total }: { id: string; check: Mon
         <div><dt>{t('charts.expenses')}</dt><dd>{amount(-check.expense)}</dd></div>
         {check.loans > 0 && <div><dt>{t('monthClose.loans.title')}</dt><dd>{amount(-check.loans)}</dd></div>}
         {check.early > 0 && <div><dt>{t('data.close.check.early')}</dt><dd>{amount(-check.early)}</dd></div>}
+        {check.borrowed > 0 && <div><dt>{t('data.close.check.borrowed')}</dt><dd>{amount(check.borrowed)}</dd></div>}
+        {check.bought > 0 && <div><dt>{t('data.close.check.bought')}</dt><dd>{amount(-check.bought)}</dd></div>}
         <div className="close-check-sum__total"><dt>{t('data.close.check.expected')}</dt><dd>{amount(check.expected)}</dd></div>
         <div><dt>{t('data.close.check.actual')}</dt><dd>{amount(check.actual)}</dd></div>
         <div className={wrong ? 'close-check-sum__gap close-check-sum__gap--wrong' : 'close-check-sum__gap'}>

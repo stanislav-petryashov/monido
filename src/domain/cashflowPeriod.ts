@@ -110,8 +110,10 @@ export interface CategoryRow {
   usual: number | null
   /** How many months `usual` read */
   usualCount: number
-  /** perMonth − usual; null without a usual or without a known sum */
+  /** perMonth − usual; null without a usual, without a known sum or when `unsplit` */
   delta: number | null
+  /** No line in the period, whose unsplit remainder may hold the usual amount: not a drop to 0 */
+  unsplit: boolean
 }
 
 export interface CategoryPeriod {
@@ -156,6 +158,7 @@ export function categoryUsual(data: CategorisedMonth[], months: string[], base?:
     return lines.reduce((n, x) => n + x.amountBase!, 0) / prior.length
   }
   const k = Math.max(1, have.length)
+  const rest = have.some(m => m.unallocatedBase === null) ? Infinity : have.reduce((n, m) => n + m.unallocatedBase!, 0) / k
   const rows = [...sums.values()].map(({ c, value }): CategoryRow => {
     const values = usualIn(c.categoryId) ? prior.flatMap(m => {
       const line = m.categories.find(x => x.categoryId === c.categoryId)
@@ -163,9 +166,10 @@ export function categoryUsual(data: CategorisedMonth[], months: string[], base?:
       return line.amountBase === null ? [] : [line.amountBase]
     }) : []
     const usual = base ? averageIn(c.categoryId) : median(values), perMonth = value === null ? null : round2(value / k)
+    const unsplit = usual !== null && usual > 0 && rest >= usual && !have.some(m => m.categories.some(x => x.categoryId === c.categoryId))
     return {
       id: c.categoryId, name: c.name, kind: c.kind, flow: c.flow, oneOff: c.oneOff, value: value === null ? null : round2(value), perMonth,
-      usual: usual === null ? null : round2(usual), usualCount: base ? prior.length : values.length, delta: usual === null || perMonth === null ? null : round2(perMonth - usual),
+      usual: usual === null ? null : round2(usual), usualCount: base ? prior.length : values.length, unsplit, delta: unsplit || usual === null || perMonth === null ? null : round2(perMonth - usual),
     }
   }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
   const known = (pick: (m: CategorisedMonth) => number | null) => have.some(m => pick(m) === null) ? null : round2(have.reduce((n, m) => n + pick(m)!, 0))

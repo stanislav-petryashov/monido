@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "Abandonner les modifications non enregistrées ?",
       "text": "Les modifications non enregistrées peuvent être perdues si vous quittez la page.",
+      "keep": "Continuer la saisie",
       "discard": "Abandonner les modifications"
     },
     "overQuarter": "sur 3 mois",
@@ -796,6 +797,7 @@
         "goals": "Objectifs de la famille",
         "amount": "{{current}} sur {{target}}",
         "short": "Pour atteindre tous les objectifs à temps, il vous faut {{amount}} de plus par mois.",
+        "allGoals": "Tous les objectifs ({{total}})",
         "amountBy": "{{amount}}, {{by}}",
         "shortOne": "Pour y arriver à temps, il vous faut {{amount}} de plus par mois."
       },

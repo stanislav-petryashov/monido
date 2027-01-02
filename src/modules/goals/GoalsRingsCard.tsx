@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/ui/Card'
+import { Link } from '../../components/ui/Link'
 import { Ring } from '../../components/ui/Ring'
 import { extraForAll } from '../../domain/goals'
 import { monthPhrase } from '../../i18n/dates'
@@ -24,7 +25,8 @@ export function GoalsRingsCard() {
   const roomy = goals.items.length < MAX_GOALS
   return (
     <Card className="card--p rings-card">
-      <h2 className="panel-title">{t('pages.overview.family.goals')}</h2>
+      <div className="panel-head"><h2 className="panel-title">{t('pages.overview.family.goals')}</h2>
+        {goals.items.length > MAX_GOALS && <Link to="/goals" className="link-quiet note">{t('pages.overview.family.allGoals', { total: goals.items.length })}</Link>}</div>
       <ul className="rings">
         {goals.items.slice(0, MAX_GOALS).map(g => (
           <li key={g.id} className="rings__item">

@@ -153,7 +153,7 @@ describe('atomic property changes', () => {
     if (fireEvent.keyDown(cancel, { key: 'Enter' })) fireEvent.click(cancel)
     const question = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
     expect(sent(fetchMock, ['POST', 'PUT'])).toHaveLength(0)
-    fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(question).getByRole('button', { name: 'Keep editing' }))
     expect(screen.getByRole('textbox', { name: 'Value (USD)' })).toHaveValue('145,000')
   })
   it('keeps a rejected valuation edit open and sends only one pending save', async () => {
@@ -180,7 +180,7 @@ describe('atomic property changes', () => {
     await propertyMenu('Edit property')
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Unsent' } })
     fireEvent.click(screen.getByRole('button', { name: /Other/ }))
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Unsent')
   })
   it('sends shared fields once and keeps selection and edits after a failed save', async () => {

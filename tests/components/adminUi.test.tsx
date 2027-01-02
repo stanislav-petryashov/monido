@@ -1074,7 +1074,7 @@ describe('FormDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     const question = await screen.findByRole('dialog', { name: 'Discard unsaved changes?' })
     expect(onCancel).not.toHaveBeenCalled()
-    fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(question).getByRole('button', { name: 'Keep editing' }))
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull())
     expect(name).toHaveValue('Car')
     // back to the value it opened with: nothing to lose, no question
