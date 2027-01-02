@@ -1081,7 +1081,7 @@
         "debts": "debts {{value}}",
         "aYear": "{{value}} a year",
         "overPrices": "{{value}} over prices",
-        "underPrices": "{{value}} to prices",
+        "underPrices": "{{value}} vs prices",
         "none": "none"
       }
     },
