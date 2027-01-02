@@ -119,5 +119,26 @@
       "switchNotice": "Trocar o login desconecta o Claude para todos: cada pessoa precisa conectá-lo de novo.",
       "copyQuestion": "Copiar: {{question}}"
     }
+  },
+  "bot": {
+    "link": {
+      "done": "{{name}}, esta conta do Telegram agora está vinculada ao Monido. Se você já estava conectado ao site, entre de novo e reconecte o Claude, se o usava.",
+      "invalid": "Este link de convite não funciona: já foi usado, expirou ou foi substituído por um novo. Peça um novo link ao administrador da família.",
+      "linkedElsewhere": "Esta conta do Telegram já está vinculada a {{member}}, então o convite não foi usado. Para vinculá-la aqui, um membro da família que gerencia usuários precisa primeiro excluir o usuário {{member}}; ou abra o convite a partir de outra conta do Telegram."
+    },
+    "login": {
+      "ask": "Entrar no Monido? Se não foi você que tocou em “Entrar” agora há pouco, não confirme.",
+      "confirm": "Confirmar",
+      "done": "Login realizado.",
+      "expired": "Esta solicitação de login expirou ou já foi usada. Toque em “Entrar” no site de novo.",
+      "notInvited": "Esta conta do Telegram não foi convidada para o Monido. Peça um link de convite ao administrador da família."
+    },
+    "rights": {
+      "can": "Você pode: {{list}}.",
+      "cannot": "Você não pode: {{list}}.",
+      "view": "visualizar",
+      "edit": "registrar dados",
+      "manage": "gerenciar usuários e configurações"
+    }
   }
 }

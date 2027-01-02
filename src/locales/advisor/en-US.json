@@ -118,5 +118,26 @@
       "switchNotice": "Switching the sign-in disconnects Claude for everyone: each person connects it again.",
       "copyQuestion": "Copy: {{question}}"
     }
+  },
+  "bot": {
+    "link": {
+      "done": "{{name}}, this Telegram account is now linked to Monido. If you were signed in to the site before, sign in again, and reconnect Claude if you used it.",
+      "invalid": "This invitation link does not work: it was already used, has expired or was replaced by a new one. Ask the family’s administrator for a new link.",
+      "linkedElsewhere": "This Telegram account is already linked to {{member}}, so the invitation was not used. To link it here instead, a family member who manages users must first delete the user {{member}}; or open the invitation from another Telegram account."
+    },
+    "login": {
+      "ask": "Sign in to Monido? If you did not press “Sign in” yourself just now, do not confirm.",
+      "confirm": "Confirm",
+      "done": "Signed in.",
+      "expired": "This sign-in request has expired or was already used. Press “Sign in” on the site again.",
+      "notInvited": "This Telegram account is not invited to Monido. Ask the family’s administrator for an invitation link."
+    },
+    "rights": {
+      "can": "You can: {{list}}.",
+      "cannot": "You cannot: {{list}}.",
+      "view": "view",
+      "edit": "enter data",
+      "manage": "manage users and settings"
+    }
   }
 }

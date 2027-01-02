@@ -117,5 +117,26 @@
       "switchNotice": "切换登录方式会为所有人断开 Claude：每个人都需要重新连接。",
       "copyQuestion": "复制：{{question}}"
     }
+  },
+  "bot": {
+    "link": {
+      "done": "{{name}}，此 Telegram 账号已关联到 Monido。如果你之前已登录网站，请重新登录；如果你用过 Claude，请重新连接。",
+      "invalid": "此邀请链接无效：它已被使用、已过期或已被新链接取代。请向家庭管理员索取新链接。",
+      "linkedElsewhere": "此 Telegram 账号已关联到{{member}}，因此邀请未被使用。如果要关联到这里，需要由管理用户的家庭成员先删除用户{{member}}；或者从另一个 Telegram 账号打开邀请。"
+    },
+    "login": {
+      "ask": "登录 Monido？如果你刚才没有亲自点击“登录”，请不要确认。",
+      "confirm": "确认",
+      "done": "已登录。",
+      "expired": "此登录请求已过期或已被使用。请在网站上重新点击“登录”。",
+      "notInvited": "此 Telegram 账号未受邀使用 Monido。请向家庭管理员索取邀请链接。"
+    },
+    "rights": {
+      "can": "你可以：{{list}}。",
+      "cannot": "你不能：{{list}}。",
+      "view": "查看",
+      "edit": "录入数据",
+      "manage": "管理用户和设置"
+    }
   }
 }

@@ -324,7 +324,7 @@ src/i18n/            ← i18next: UI language, translations and language-aware f
   lazyWithChunks.ts  lazyWithChunks(load, ...chunks): `lazy()` that loads the page and its chunks together; one retry after 0.5 s; used by every lazy page (the routes in `routes.ts` and the modules' `client.tsx`, AuthGate's Login, SetupGate's SetupScreen, AppShell's DataPage) and the lazy parts (Assets' CapitalHistoryPanel, OverviewNetCard's chart, cash flow's `accountDetail`)
   dates.ts        monthTitle, inMonth, dayOfMonth, monthShort: month names from locale files (dates.*), not Intl
   client.ts       the browser i18n instance: initClientI18n (before first render), applyFamilyLanguage (latest switch wins, sets <html lang>), loadLocaleChunk(chunk), textInEveryLanguage(key), t, errorMessage(code, params, fallback), currentLanguage for code outside components
-src/locales/         ← en-US.json (source of the key set, fallback), ru-RU.json, de-DE.json, es-ES.json, fr-FR.json, pt-BR.json, zh-CN.json; the same seven in each chunk: advisor/ (Advisor pages), analysis/, planning/, records/ (Records and Settings `data.*`; `data.common.save` and `data.common.loadFailed` stay in the main files, used by the initial bundle)
+src/locales/         ← en-US.json (source of the key set, fallback), ru-RU.json, de-DE.json, es-ES.json, fr-FR.json, pt-BR.json, zh-CN.json; the same seven in each chunk: advisor/ (Advisor pages and the server-only `bot.*` texts, which no browser needs on its first load), analysis/, planning/, records/ (Records and Settings `data.*`; `data.common.save` and `data.common.loadFailed` stay in the main files, used by the initial bundle)
 
 src/lib/
   types.ts                UI row shapes, no logic

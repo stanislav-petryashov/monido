@@ -119,5 +119,26 @@
       "switchNotice": "Cambiar el inicio de sesión desconecta Claude para todos: cada persona vuelve a conectarlo.",
       "copyQuestion": "Copiar: {{question}}"
     }
+  },
+  "bot": {
+    "link": {
+      "done": "{{name}}, esta cuenta de Telegram ya está vinculada a Monido. Si habías iniciado sesión en la web, vuelve a iniciarla y reconecta Claude si lo usabas.",
+      "invalid": "Este enlace de invitación no funciona: ya se usó, ha caducado o se ha sustituido por uno nuevo. Pide un enlace nuevo al administrador de la familia.",
+      "linkedElsewhere": "Esta cuenta de Telegram ya está vinculada a {{member}}, así que no se ha usado la invitación. Para vincularla aquí, un miembro de la familia que gestione usuarios debe eliminar antes al usuario {{member}}; o abre la invitación desde otra cuenta de Telegram."
+    },
+    "login": {
+      "ask": "¿Iniciar sesión en Monido? Si no has pulsado tú «Iniciar sesión» hace un momento, no lo confirmes.",
+      "confirm": "Confirmar",
+      "done": "Sesión iniciada.",
+      "expired": "Esta solicitud de inicio de sesión ha caducado o ya se usó. Vuelve a pulsar «Iniciar sesión» en la web.",
+      "notInvited": "Esta cuenta de Telegram no está invitada a Monido. Pide un enlace de invitación al administrador de la familia."
+    },
+    "rights": {
+      "can": "Puedes: {{list}}.",
+      "cannot": "No puedes: {{list}}.",
+      "view": "ver",
+      "edit": "introducir datos",
+      "manage": "gestionar usuarios y ajustes"
+    }
   }
 }

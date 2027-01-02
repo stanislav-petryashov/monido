@@ -119,5 +119,26 @@
       "switchNotice": "Changer de méthode de connexion déconnecte Claude pour tout le monde : chacun doit le reconnecter.",
       "copyQuestion": "Copier : {{question}}"
     }
+  },
+  "bot": {
+    "link": {
+      "done": "{{name}}, ce compte Telegram est désormais lié à Monido. Si vous étiez déjà connecté au site, reconnectez-vous, et reconnectez Claude si vous l’utilisiez.",
+      "invalid": "Ce lien d’invitation ne fonctionne pas : il a déjà été utilisé, a expiré ou a été remplacé par un nouveau. Demandez un nouveau lien à l’administrateur de la famille.",
+      "linkedElsewhere": "Ce compte Telegram est déjà lié à {{member}} : l’invitation n’a donc pas été utilisée. Pour le lier ici à la place, un membre de la famille qui gère les utilisateurs doit d’abord supprimer l’utilisateur {{member}} ; ou ouvrez l’invitation depuis un autre compte Telegram."
+    },
+    "login": {
+      "ask": "Se connecter à Monido ? Si vous n’avez pas appuyé vous-même sur « Se connecter » à l’instant, ne confirmez pas.",
+      "confirm": "Confirmer",
+      "done": "Connecté.",
+      "expired": "Cette demande de connexion a expiré ou a déjà été utilisée. Appuyez à nouveau sur « Se connecter » sur le site.",
+      "notInvited": "Ce compte Telegram n’est pas invité dans Monido. Demandez un lien d’invitation à l’administrateur de la famille."
+    },
+    "rights": {
+      "can": "Vous pouvez : {{list}}.",
+      "cannot": "Vous ne pouvez pas : {{list}}.",
+      "view": "consulter",
+      "edit": "saisir des données",
+      "manage": "gérer les utilisateurs et les paramètres"
+    }
   }
 }
