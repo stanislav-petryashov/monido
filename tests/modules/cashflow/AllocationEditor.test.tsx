@@ -51,6 +51,14 @@ describe('AllocationEditor', () => {
     expect(within(expense).getAllByRole('option').map(o => o.textContent)).toEqual(['Housing'])
   })
 
+  it('another category under a line added from last month drops that line’s old amount', () => {
+    draw(props({ items: [], allocated: { active: 0, passive: 0, expense: 0 }, previous: { month: '2031-05', lines: [{ categoryId: 10, amount: 6500, steady: false }] } }))
+    fireEvent.click(screen.getByRole('button', { name: 'Income: As in May' }))
+    expect(screen.getByLabelText('Amount: Income line 1')).toHaveAttribute('placeholder', '6,500')
+    fireEvent.change(within(group('Income line 1')).getByRole('combobox'), { target: { value: within(group('Income line 1')).getByRole<HTMLOptionElement>('option', { name: 'Dividends' }).value } })
+    expect(screen.getByLabelText('Amount: Income line 1')).not.toHaveAttribute('placeholder', '6,500')
+  })
+
   it('a total not filled in reads “Of —”; lines over a total mark the header', () => {
     draw(props({ totals: { active: null, passive: null, expense: 5000 } }))
     expect(text(group('Income'))).toContain('Of —: 6,500 split')
@@ -60,14 +68,14 @@ describe('AllocationEditor', () => {
 
   it('with one income total filled in and the other not, the header says each flow’s own state instead of “Of —”', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [], allocated: { active: 0, passive: 0, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0 of 5,000 split; Passive: total not filled in')
+    expect(text(group('Income'))).toContain('Salary and earnings: 0 of 5,000 split; Interest, rent, dividends: total not filled in')
     expect(text(group('Income'))).not.toContain('Of —')
-    expect(within(group('Income')).getByText(/^Active:/)).not.toHaveClass('allocation__summary--over')
+    expect(within(group('Income')).getByText(/^Salary and earnings:/)).not.toHaveClass('allocation__summary--over')
   })
 
   it('a flow whose total is not filled in still says how much is already allocated to it', () => {
     draw(props({ totals: { active: 5000, passive: null, expense: 5280 }, items: [{ categoryId: 12, amount: 200 }], allocated: { active: 0, passive: 200, expense: 0 } }))
-    expect(text(group('Income'))).toContain('Active: 0 of 5,000 split; Passive: 200 split, total not filled in')
+    expect(text(group('Income'))).toContain('Salary and earnings: 0 of 5,000 split; Interest, rent, dividends: 200 split, total not filled in')
   })
 
   it('lines over the one total filled in say so, though the other total is not filled in yet', () => {

@@ -3,9 +3,9 @@
 import { useState, type FocusEvent } from 'react'
 import { IconTrash } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
-import { allocatedByFlow, allocationSummary, FLOWS_OF } from '../../domain/spending'
+import { allocatedByFlow, allocationSummary, FLOWS_OF, type LastLine } from '../../domain/spending'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
-import { fmtMoney, fmtNum } from '../../lib/formatters'
+import { fmtInMonth, fmtMoney, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
 import { Link } from '../../components/ui/Link'
 import { amountText, parseAmount } from '../../pages/admin/amount'
@@ -34,8 +34,8 @@ export interface AllocationEditorProps {
   typed?: readonly TypedLine[] | null
   /** The lines' sum per flow for `items`, as the server gives it; the editor sums only what is typed here */
   allocated: Record<CategoryFlow, number>
-  /** The account's usual lines (the same in recent months): offered by a button in their group, never added by themselves */
-  usual?: readonly AllocationItem[]
+  /** What the account was split into the month before (`month`): a button in each group adds those categories, a steady one with its amount, the rest empty with last month's amount as the placeholder */
+  previous?: { month: string; lines: readonly LastLine[] }
   /** autosave — every edit is told (`onChange`) and the leaving of the panel too (`onCommit`); explicit — nothing is saved by itself: a dialog around the editor saves (it reads `onChange`) */
   mode: 'autosave' | 'explicit'
   /** `base`: the stored lines the panel's own were taken from (or last saved as): a save against them is refused when the lines changed elsewhere since */
@@ -46,8 +46,8 @@ export interface AllocationEditorProps {
   id?: string
 }
 
-/** A line being edited; `id` is its own (a removed line must not hand its field's state to the next one) */
-interface Line { id: number; category: number; amount: string }
+/** A line being edited; `id` is its own (a removed line must not hand its field's state to the next one), `was` last month's amount */
+interface Line { id: number; category: number; amount: string; was?: number }
 let lastLineId = 0
 const lineOf = (category: number, amount: string): Line => ({ id: ++lastLineId, category, amount })
 
@@ -69,7 +69,7 @@ function sameItems(a: readonly AllocationItem[], b: readonly AllocationItem[]): 
   return key(a) === key(b)
 }
 
-export function AllocationEditor({ account, categories, totals, items, typed, allocated, usual = [], mode, onChange, onCommit, status, error, id }: AllocationEditorProps) {
+export function AllocationEditor({ account, categories, totals, items, typed, allocated, previous, mode, onChange, onCommit, status, error, id }: AllocationEditorProps) {
   const { t } = useTranslation()
   // whole amounts to read, the exact ones where a line must fit under the total
   const { hidden } = usePrivacy()
@@ -101,9 +101,15 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
     const { items: nextItems, invalid } = read(next, categories)
     onChange?.(nextItems, invalid, next.map(l => ({ categoryId: l.category, amount: l.amount })), origin)
   }
-  /** The line just added takes the focus */
-  const [added, setAdded] = useState<number | null>(null)
-  const add = (category: number) => { const line = lineOf(category, ''); setAdded(line.id); update([...lines, line]) }
+  /** The field the lines just added give the focus to: a new line's category, or the first amount still to type */
+  const [added, setAdded] = useState<{ id: number; field: 'category' | 'amount' } | null>(null)
+  const add = (category: number) => { const line = lineOf(category, ''); setAdded({ id: line.id, field: 'category' }); update([...lines, line]) }
+  function addPrevious(last: LastLine[]) {
+    const next = last.map(l => ({ ...lineOf(l.categoryId, l.steady ? amountText(l.amount) : ''), was: l.amount }))
+    const first = next.find(l => l.amount === '') ?? next[0]
+    setAdded({ id: first.id, field: 'amount' })
+    update([...lines, ...next])
+  }
   const patch = (lineId: number, change: Partial<Line>) => update(lines.map(l => (l.id === lineId ? { ...l, ...change } : l)))
 
   // the panel is left (not a move between its own fields): the wizard saves at once instead of after the pause
@@ -137,7 +143,7 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
         const flows = FLOWS_OF[direction]
         const partial = totals !== null && flows.length > 1 && flows.some(f => totals[f] !== null)
         const perFlow = () => flows.map(f => {
-          const flow = t(`modules.cashflow.flows.kind.${f}`)
+          const flow = t(`data.field.${f}`)
           const total = totals?.[f] ?? null
           return total === null ? (sums[f] > 0 ? t(`${P}.flowNoTotalAllocated`, { flow, allocated: money(sums[f]) }) : t(`${P}.flowNoTotal`, { flow })) : t(`${P}.flowOf`, { flow, allocated: money(sums[f]), total: money(total) })
         }).join('; ')
@@ -149,9 +155,8 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             : Math.round(summary.rest ?? 0) === 0 ? t(`${P}.full`, { total: money(summary.total), allocated: money(summary.allocated) })
               : t(`${P}.of`, { total: money(summary.total), allocated: money(summary.allocated), rest: money(summary.rest ?? 0) })
         const free = own.filter(c => !mine.some(l => l.category === c.id))
-        // the usual lines of this group whose category has no line yet
-        const missingUsual = usual.filter(u => ids.has(u.categoryId) && !mine.some(l => l.category === u.categoryId))
-        const usualText = missingUsual.map(u => `${title(own.find(c => c.id === u.categoryId)!)} ${money(u.amount)}`).join(', ')
+        // last month's categories of this group without a line yet; nothing left to split needs none
+        const last = summary.rest !== null && Math.round(summary.rest) === 0 ? [] : (previous?.lines ?? []).filter(l => ids.has(l.categoryId) && !mine.some(x => x.category === l.categoryId))
         const lineName = (n: number) => t(direction === 'income' ? `${P}.incomeLine` : `${P}.expenseLine`, { n })
         return (
           <div key={direction} className="allocation__group" role="group" aria-label={t(`${P}.${direction}`)}>
@@ -161,21 +166,22 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
             </div>
             {mine.map((line, i) => (
               <div key={line.id} className="allocation-line" role="group" aria-label={lineName(i + 1)}>
-                <Select autoFocus={line.id === added} aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value) })}>
+                <Select autoFocus={added?.field === 'category' && line.id === added.id} aria-label={`${t(`${P}.category`)}: ${lineName(i + 1)}`} value={String(line.category)} onChange={e => patch(line.id, { category: Number(e.target.value), was: undefined })}>
                   {own.filter(c => c.id === line.category || !mine.some(l => l.category === c.id)).map(c => <option key={c.id} value={c.id}>{title(c)}</option>)}
                 </Select>
-                <div className="allocation-line__amount"><AmountInput label={`${t(`${P}.amount`)}: ${lineName(i + 1)}`} value={line.amount} onChange={amount => patch(line.id, { amount })} /></div>
+                <div className="allocation-line__amount"><AmountInput label={`${t(`${P}.amount`)}: ${lineName(i + 1)}`} value={line.amount} onChange={amount => patch(line.id, { amount })}
+                  placeholder={line.was === undefined ? undefined : money(line.was)} autoFocus={added?.field === 'amount' && line.id === added.id} /></div>
                 <button type="button" className="icon-btn" aria-label={t(`${P}.removeLine`)} title={t(`${P}.removeLine`)}
                   onClick={() => update(lines.filter(l => l.id !== line.id))}>
                   <IconTrash size={18} stroke={2} aria-hidden="true" />
                 </button>
               </div>
             ))}
-            {(free.length > 0 || missingUsual.length > 0) && (
+            {(free.length > 0 || last.length > 0) && (
               <div className="form-actions form-actions--start">
-                {missingUsual.length > 0 && (
-                  <button type="button" className="btn btn--ghost" onClick={() => update([...lines, ...missingUsual.map(u => lineOf(u.categoryId, amountText(u.amount)))])}>
-                    {t(`${P}.addUsual`, { lines: usualText })}
+                {previous && last.length > 0 && (
+                  <button type="button" className="btn btn--ghost" aria-label={`${t(`${P}.${direction}`)}: ${t(`${P}.asIn`, { inMonth: fmtInMonth(previous.month) })}`} onClick={() => addPrevious(last)}>
+                    {t(`${P}.asIn`, { inMonth: fmtInMonth(previous.month) })}
                   </button>
                 )}
                 {free.length > 0 && (

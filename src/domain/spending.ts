@@ -239,17 +239,18 @@ export function mandatorySpending(months: CategorisedMonth[], closedMonth: strin
   return { perMonthBase: round2(total / window.length), months: window.length }
 }
 
-/**
- * An account's usual lines for `month`: last month's lines whose category holds the same amount in one of the two months
- * before (exact repeats, no average). Learned from the history, never declared; the wizard offers them, nothing adds them.
- */
-export function steadyLines(
-  accounts: readonly { month: string; bank: string; member: string; items: readonly { categoryId: number; amount: number }[] }[],
-  month: string, bank: string, member: string,
-): { categoryId: number; amount: number }[] {
-  const itemsIn = (m: string) => accounts.find(a => a.month === m && a.bank === bank && a.member === member)?.items ?? []
+/** A line of the month before; `steady`: its category held the same amount in one of the two months before that too */
+export interface LastLine { categoryId: number; amount: number; steady: boolean }
+
+/** What an account was split into the month before `month`, in the same currency. The editors offer it in one press, nothing adds it by itself. */
+export function lastLines(
+  accounts: readonly { month: string; bank: string; member: string; currency: string | null; items: readonly { categoryId: number; amount: number }[] }[],
+  month: string, { bank, member, currency }: { bank: string; member: string; currency: string | null },
+): LastLine[] {
+  const itemsIn = (m: string) => accounts.find(a => a.month === m && a.bank === bank && a.member === member && a.currency === currency)?.items ?? []
   const before = [shiftMonth(month, -2), shiftMonth(month, -3)].map(itemsIn)
-  return itemsIn(shiftMonth(month, -1))
-    .filter(l => before.some(items => items.some(i => i.categoryId === l.categoryId && round2(i.amount) === round2(l.amount))))
-    .map(l => ({ categoryId: l.categoryId, amount: l.amount }))
+  return itemsIn(shiftMonth(month, -1)).map(l => ({
+    categoryId: l.categoryId, amount: l.amount,
+    steady: before.some(items => items.some(i => i.categoryId === l.categoryId && round2(i.amount) === round2(l.amount))),
+  }))
 }

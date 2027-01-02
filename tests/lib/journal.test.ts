@@ -237,7 +237,7 @@ it.each(['monthly_cashflow', 'flow_lines', 'category_spending', 'loan_payments']
 it('uses only recorded category names and translates category metadata changes', () => {
   const change = entry({ table_name: 'spending_categories', before_json: '{"name":"Food","kind":"optional","flow":"expense","one_off":0}', after_json: '{"name":"Food","kind":"mandatory","flow":"active","one_off":1}' })
   expect(journalSummary(change)).toContain('Optional → Mandatory')
-  expect(journalSummary(change)).toContain('Expenses → Active')
+  expect(journalSummary(change)).toContain('Expenses → Salary and earnings')
   expect(journalSummary(change)).toContain('No → Yes')
   expect(journalUndoEffect(change)).toContain('Optional → Mandatory')
   expect(journalSummary(entry({ table_name: 'flow_lines', op: 'insert', before_json: null, after_json: '{"category_id":4,"category_name":"Recorded food","amount":5}' }))).toContain('Recorded food')

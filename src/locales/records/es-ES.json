@@ -1123,7 +1123,7 @@
         "custom": "Tus propias categorías se añaden en <records>Categorías</records>.",
         "saved": "Categorías guardadas",
         "notSaved": "No guardado: {{error}}",
-        "addUsual": "Añadir las líneas habituales: {{lines}}"
+        "asIn": "Como {{inMonth}}"
       },
       "flows": {
         "coverage": {
@@ -1151,7 +1151,6 @@
           "oneOff": "puntual",
           "oneOffLabel": "Ingreso puntual",
           "oneOffHint": "Un bonus, una devolución de impuestos, un premio. Los planes no cuentan con ello; la paga extra que llega cada año no es puntual.",
-          "incomeKindHint": "Activos: salario, negocio. Pasivos: dividendos, intereses, alquiler, prestaciones.",
           "fixedHint": "La dirección y el tipo de ingreso no se pueden cambiar: ya hay líneas que dependen de ellos.",
           "mandatoryHint": "Con esto el Asesor calcula cuánto queda para vivir",
           "showAll": "Mostrar todas: {{count}}",
@@ -1159,18 +1158,12 @@
           "as": {
             "mandatory": "obligatorio",
             "optional": "opcional",
-            "active": "activo",
-            "passive": "pasivo",
             "system": "del sistema (de los préstamos)"
           }
         },
         "direction": {
           "income": "Ingresos",
           "expense": "Gastos"
-        },
-        "kind": {
-          "active": "Activos",
-          "passive": "Pasivos"
         },
         "breakdown": {
           "title": "Categorías por mes",

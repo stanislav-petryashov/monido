@@ -589,7 +589,7 @@ describe('Close month: Break down', () => {
     await waitFor(() => expect(calls.filter(c => c.url === '/api/spending/categories')).toHaveLength(37))
   })
 
-  it('offers the usual lines (the same in May and in April or March) and adds them as editable lines', async () => {
+  it('adds last month’s categories in one press: a steady amount is filled in, the rest wait with last month’s as a placeholder', async () => {
     const past = (month: string, items: { categoryId: number; amount: number }[]) =>
       ({ ...withLines(items).accounts[0], month })
     const records = { ...withLines([]), accounts: [
@@ -601,11 +601,16 @@ describe('Close month: Break down', () => {
     renderScreen()
     fireEvent.click(await breakDown('Quillmark Bank'))
     const box = panel('Quillmark Bank')
-    expect(within(box).queryByRole('button', { name: /Add usual lines: Salary/ })).toBeNull()
-    fireEvent.click(within(box).getByRole('button', { name: 'Add usual lines: Housing 1,200' }))
+    fireEvent.click(within(box).getByRole('button', { name: 'Income: As in May' }))
+    const salary = within(box).getByLabelText('Amount: Income line 1')
+    expect(salary).toHaveValue('')
+    expect(salary).toHaveAttribute('placeholder', '6,890')
+    expect(salary).toHaveFocus()
+    fireEvent.click(within(box).getByRole('button', { name: 'Expenses: As in May' }))
     expect(within(box).getByLabelText('Amount: Expense line 1')).toHaveValue('1,200')
-    expect(within(box).queryByRole('button', { name: /Add usual lines/ })).toBeNull()
+    expect(within(box).queryByRole('button', { name: /As in May/ })).toBeNull()
     fireEvent.blur(within(box).getByLabelText('Amount: Expense line 1'), { relatedTarget: document.body })
+    // a line left empty is not saved
     await waitFor(() => expect(calls.find(c => c.url === '/api/spending/months/2031-06/account')?.body).toMatchObject({ items: [{ categoryId: 2, amount: 1200 }] }))
   })
 

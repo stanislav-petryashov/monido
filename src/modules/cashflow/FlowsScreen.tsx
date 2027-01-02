@@ -76,7 +76,7 @@ export function FlowsScreen() {
 
   /** The line under a category's name: its kind, then "one-off" */
   const kindText = (c: SpendingCategory) => {
-    const kind = t(`${F}.categories.as.${c.kind === 'loan_payment' ? 'system' : c.flow === 'expense' ? c.kind : c.flow}`)
+    const kind = c.flow === 'expense' ? t(`${F}.categories.as.${c.kind === 'loan_payment' ? 'system' : c.kind}`) : t(`data.field.${c.flow}`)
     return c.oneOff ? `${kind}, ${t(`${F}.categories.oneOff`)}` : kind
   }
 
@@ -191,8 +191,8 @@ function CategoryDialog({ target, onSave, onCancel }: {
         </Field>
         {income ? (
           <>
-            <Field label={t(`${F}.categories.incomeKind`)} hint={t(`${F}.categories.incomeKindHint`)} group>
-              <OptionPicker<CategoryForm['flow']> options={[{ value: 'active', label: t(`${F}.kind.active`) }, { value: 'passive', label: t(`${F}.kind.passive`) }]}
+            <Field label={t(`${F}.categories.incomeKind`)} group>
+              <OptionPicker<CategoryForm['flow']> options={[{ value: 'active', label: t('data.field.active') }, { value: 'passive', label: t('data.field.passive') }]}
                 value={form.flow} disabled={!adding} onChange={flow => patch({ flow })} />
             </Field>
             <div>

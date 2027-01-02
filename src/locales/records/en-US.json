@@ -1078,7 +1078,7 @@
         "custom": "Your own categories are added in <records>Categories</records>.",
         "saved": "Categories saved",
         "notSaved": "Not saved: {{error}}",
-        "addUsual": "Add usual lines: {{lines}}"
+        "asIn": "As {{inMonth}}"
       },
       "flows": {
         "coverage": {
@@ -1106,7 +1106,6 @@
           "oneOff": "one-off",
           "oneOffLabel": "One-off income",
           "oneOffHint": "A bonus, a tax refund, a prize. Plans do not count on it; a 13th salary that comes every year is not one-off.",
-          "incomeKindHint": "Active: salary, business. Passive: dividends, interest, rent, benefits.",
           "fixedHint": "The direction and the income kind cannot change: lines already depend on them.",
           "mandatoryHint": "From these the Advisor works out how much is left to live on",
           "showAll": "Show all: {{count}}",
@@ -1114,18 +1113,12 @@
           "as": {
             "mandatory": "mandatory",
             "optional": "optional",
-            "active": "active",
-            "passive": "passive",
             "system": "system (from loans)"
           }
         },
         "direction": {
           "income": "Income",
           "expense": "Expenses"
-        },
-        "kind": {
-          "active": "Active",
-          "passive": "Passive"
         },
         "breakdown": {
           "title": "Categories by month",

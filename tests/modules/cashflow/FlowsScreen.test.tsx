@@ -153,7 +153,7 @@ describe('Breakdown screen', () => {
     const rows = [...within(expenses).getAllByRole('listitem'), ...within(income).getAllByRole('listitem')]
     expect(rows.map(row => [...row.querySelectorAll('strong, .note')].map(c => c.textContent))).toEqual([
       ['Groceries', 'mandatory'], ['Cinema', 'optional'], ['Loan payments', 'system (from loans)'],
-      ['Salary', 'active'], ['Bonus', 'active, one-off'], ['Dividends', 'passive'],
+      ['Salary', 'Salary and earnings'], ['Bonus', 'Salary and earnings, one-off'], ['Dividends', 'Interest, rent, dividends'],
     ])
     expect(within(rows[2]!).queryByRole('button')).toBeNull()
     expect(within(rows[0]!).getByText('mandatory')).toHaveAttribute('title', 'From these the Advisor works out how much is left to live on')
@@ -212,7 +212,7 @@ describe('Breakdown screen', () => {
     expect(within(dialog).queryByRole('radiogroup', { name: 'Kind' })).toBeNull()
     expect(within(dialog).getByText(/A bonus, a tax refund, a prize/)).toBeInTheDocument()
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Name' }), { target: { value: 'Prize' } })
-    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Income kind' })).getByRole('radio', { name: 'Passive' }))
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: 'Income kind' })).getByRole('radio', { name: 'Interest, rent, dividends' }))
     fireEvent.click(within(dialog).getByRole('switch', { name: 'One-off income' }))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     await waitFor(() => expect(calls).toEqual([{ url: '/api/spending/categories', method: 'POST', body: { name: 'Prize', flow: 'passive', oneOff: true } }]))
@@ -718,7 +718,7 @@ it('places the months first, the category catalog under them, and groups directi
   const income = within(catalog).getByRole('list', { name: 'Category list: Income' })
   expect(within(expense).getByText('Groceries')).toBeInTheDocument()
   expect(within(income).getByText('Bonus')).toBeInTheDocument()
-  expect(within(income).getByText('active, one-off')).toBeInTheDocument()
+  expect(within(income).getByText('Salary and earnings, one-off')).toBeInTheDocument()
   expect(within(catalog).getByRole('button', { name: 'Add category' })).toBeInTheDocument()
 })
 
