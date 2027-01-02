@@ -180,25 +180,25 @@
 .close-table input { min-width: 96px; }
 /* the amount fields line up at the top: the balance one carries the difference from last month underneath */
 .close-table td.td-num { vertical-align: top; }
-/* a started row: "not filled" under each field still empty */
-.close-table__unfilled { color: var(--warning-text); }
 /* under a balance: a likely typo next to last month (a zero too many, a flipped sign); a warning, never a blocker */
 .close-check { color: var(--warning-text); }
 .close-table__account { display: flex; align-items: center; gap: var(--sp-05); color: var(--text-1); font-weight: 500; }
 .close-table__meta { display: block; color: var(--text-3); font-size: var(--fs-sm); }
-/* a narrow screen's bar at the foot of the viewport: the count, the close and what is left */
+/* a narrow screen's bar at the foot of the viewport: one row under the progress; what went wrong with the saving adds another */
 .close-bar {
-  position: sticky; bottom: var(--sp-2); z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: var(--sp-1) var(--sp-2); margin-top: var(--sp-3); padding: var(--sp-15) var(--sp-2);
+  position: sticky; bottom: var(--sp-2); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--sp-05) var(--sp-1); margin-top: var(--sp-3); padding: var(--sp-15) var(--sp-2);
   color: var(--text-2); font-size: var(--fs-sm);
 }
-.close-bar__fig { display: grid; gap: var(--sp-05); }
-.close-bar__value { color: var(--text-1); font-size: var(--fs-lg); font-weight: 400; line-height: 1.1; white-space: nowrap; }
-.close-bar__label { color: var(--text-2); font-size: var(--fs-meta); }
-.close-bar__body { grid-column: 1 / -1; display: grid; gap: var(--sp-05); min-width: 0; }
-.close-bar__left { margin: 0; }
-/* the names run in a sentence: a finger's height each would break it apart */
-.close-bar__left .link-button { min-height: 0; }
+.close-bar__progress { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.close-bar__count { position: relative; margin-inline-end: auto; color: var(--text-1); font-size: var(--fs-md); white-space: nowrap; }
+.close-bar__toggle { display: flex; align-items: center; gap: var(--sp-1); min-height: 44px; border: 0; }
+.close-bar__count [aria-expanded="false"] > .disclosure__chevron { transform: rotate(180deg); }
+.close-bar__count [aria-expanded="true"] > .disclosure__chevron { transform: none; }
+.close-bar__left { position: absolute; bottom: calc(100% + var(--sp-2)); inset-inline-start: calc(var(--sp-1) * -1); display: grid; width: max-content; max-width: calc(100vw - var(--sp-6)); max-height: 50vh; overflow-y: auto; padding: var(--sp-1); white-space: normal; }
+.close-bar > .close-status { flex-basis: 100%; }
+/* saved on its own: read out, not drawn */
+.close-bar .close-status--quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .close-status { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
 /* the month does not add up: read, not skimmed past */
 .close-status__check { font-size: var(--fs-sm); }
@@ -347,7 +347,6 @@
 /* a phone: the bar rides above the menu bar; the save state is read out, not drawn, unless a save failed */
 @media (max-width: 640px) {
   .close-view .close-bar { bottom: calc(var(--bottom-bar-height) + var(--sp-1)); }
-  .close-bar .close-status--quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .close-bar .btn__well { display: none; }
 }
 
@@ -423,12 +422,13 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 .close-table--owners .close-table__account { font-size: var(--fs-md); }
 .close-table--owners .admin-input { width: 100%; min-width: 0; min-height: 40px; text-align: end; }
 /* Tab brings a field out from behind the floating bar */
-html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
-@media (max-width: 640px) { html:has(.close-bar) { scroll-padding-bottom: 16rem; } }
+html:has(.close-bar) { scroll-padding-block: 4rem 7rem; }
+@media (max-width: 640px) { html:has(.close-bar) { scroll-padding-bottom: 11rem; } }
 .close-table__unchanged { display: block; width: 100%; min-height: 32px; font-size: var(--fs-sm); text-align: end; }
 .close-table--owners .close-ops__toggle { justify-content: space-between; width: 100%; height: auto; min-height: 40px; padding-inline: var(--sp-1); color: var(--primary-text); white-space: normal; }
 .close-ops__toggle[aria-expanded="true"] > .disclosure__chevron { transform: rotate(180deg); }
-.close-ops > .field__hint { padding-inline: var(--sp-1); }
+.close-ops { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-05) var(--sp-1); }
+.close-ops__none { flex: none; min-height: 32px; height: 32px; font-size: var(--fs-sm); }
 .close-ops__summary { display: grid; gap: var(--sp-05); flex: 1; color: var(--text-2); font-weight: 400; text-align: start; }
 .close-ops__summary > span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--sp-1); }
 .close-ops__summary b { color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -447,19 +447,19 @@ html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
   .close-table--owners .close-table__deposit > td:first-child { grid-column: 1 / -1; padding-inline-start: 0; }
   .close-owner .close-table--owners :is(.close-ops__panel, .close-table__panel) > td { padding-inline-start: 0; }
   .close-table--owners .close-ops__toggle:has(.close-ops__summary) { padding-inline: 0; }
+  .close-ops { flex-wrap: nowrap; }
   .close-ops__summary + .disclosure__chevron { display: none; }
   .close-table--owners .admin-input { min-height: 44px; }
   .close-ops__fields { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
-  .close-ops__toggle, .close-ops__tools button, .close-table__unchanged { min-height: 44px; }
+  .close-ops__toggle, .close-ops__none, .close-ops__tools button, .close-table__unchanged { min-height: 44px; }
   .close-table__row .td-actions .btn { min-width: 44px; min-height: 44px; }
-  .close-bar__left .link-button { padding-block: var(--sp-1); }
 }
 @media (pointer: coarse) { .close-table--owners :is(.admin-input, .close-ops__toggle) { min-height: 44px; } }
 /* a phone: the currency and the ± button leave half a row no room for a seven-digit balance */
 @container close-form (max-width: 480px) {
   .close-table--owners .close-table__row > .close-table__balance, .close-table--owners .close-table__deposit > td { grid-column: 1 / -1; }
   .close-table--owners .close-table__row > .close-ops { grid-area: 3 / 1 / auto / -1; }
-  .close-table--owners .close-ops__toggle, .close-ops > .field__hint { padding-inline: 0; }
+  .close-table--owners .close-ops__toggle { padding-inline: 0; }
   .close-ops__summary { grid-template-columns: repeat(2, auto); justify-content: space-between; }
   .close-loans > .row-list__row { flex-wrap: wrap; }
   .close-loans .row-list__text { flex-basis: 6rem; }

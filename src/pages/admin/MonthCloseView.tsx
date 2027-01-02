@@ -39,7 +39,7 @@ import { DoneMark } from '../../components/ui/DoneMark'
 import { CloseCheck } from './CloseCheck'
 import { CloseOwnerGroup } from './CloseOwnerGroup'
 import { CloseProgress } from './CloseProgress'
-import { CloseBar, CloseMeter, CloseSide } from './CloseSummary'
+import { CloseBar, CloseSide } from './CloseSummary'
 import { PageAction } from './ui/PageAction'
 import { StatementDialog } from './StatementDialog'
 import { useMonthCloseAnnouncement } from './useMonthCloseAnnouncement'
@@ -82,7 +82,7 @@ interface AmountProps {
   currency: string
   /** For the balance: last month's balance and that month — the difference and a likely typo are said under the field */
   previous?: { value: number; month: string }
-  /** The row is started and this field is still empty: "not filled" is said under it */
+  /** The row is started and this field is still empty: said to a screen reader; on the screen the row's empty circle says it */
   missing?: boolean
   /** For a loan's payment: the schedule's own figure, said under the field once the amount differs from it */
   scheduled?: number
@@ -127,7 +127,7 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
   // text that is not a number is said in the list of what blocks closing, not as "not filled"
   const unfilled = missing && !invalid
   let line = compactHint(amount, currency, hidden)
-  // a zero is not offered: an empty flow beside a typed one closes as zero, and "No income or expenses" sets all three
+  // a zero is not offered: an empty flow beside a typed one closes as zero, and "None" sets all three
   const offered = suggestion?.value && amount === null && !invalid ? suggestion : undefined
   const offeredFigure = offered && (hidden ? PRIVACY_MASK : fmtMoney(offered.value))
   if (scheduled !== undefined) line = amount === scheduled ? undefined : t('monthClose.loans.scheduled', { amount: hidden ? PRIVACY_MASK : fmtMoney(scheduled) })
@@ -153,7 +153,7 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
     <>
       {/* the problem is said in the list of what blocks closing, not in a line under the field */}
       <span className="sr-only" id={currencyId}>{currency}</span>
-      <NumberInput id={id} prefix={currency} label={label} value={text} onChange={typed} decimals={2} signed={signed} guessThousands hint={line}
+      <NumberInput id={id} prefix={currency} label={label} value={text} onChange={typed} decimals={2} signed={signed} guessThousands selectOnFocus hint={line}
         invalid={marked} errorLine={false} onBlur={() => setEditing(false)}
         describedBy={[currencyId, warning ? warningId : '', unfilled ? missingId : '', marked ? problemsId : ''].filter(Boolean).join(' ') || undefined} />
       {offered?.steady && (
@@ -163,7 +163,7 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
           </button>
         </div>
       )}
-      {unfilled && <div id={missingId} className="field__hint close-table__unfilled">{t('data.close.fieldMissing')}</div>}
+      {unfilled && <div id={missingId} className="sr-only">{t('data.close.fieldMissing')}</div>}
       {warning && <div id={warningId} className="field__hint close-check">{warning}</div>}
     </>
   )
@@ -308,7 +308,7 @@ export function MonthCloseView() {
   const notFilled = rows.filter(r => !filledOf(r)).length
   /** The fields a row still lacks */
   const missingOf = (key: string) => problems.find(p => p.key === key && p.problem.code === 'missing')?.problem.fields ?? []
-  // "not filled" under a field is only for a partly filled row (some fields have a value, some do not); an untouched row is counted in the progress card only
+  // "not filled" of a field is only for a partly filled row (some fields have a value, some do not); an untouched row is counted in the progress card only
   const partlyMissingOf = (key: string) => {
     const missing = missingOf(key)
     return missing.length < columns.length ? missing : []
@@ -498,7 +498,9 @@ export function MonthCloseView() {
           <button type="button" className="btn btn--quiet close-ops__toggle" aria-expanded={showFlows} aria-controls={flowId} onClick={toggleFlows}>
             {summary}<DisclosureChevron />
           </button>
-          {!showFlows && flowFields.some(x => missing.includes(x)) && <div className="field__hint close-table__unfilled">{t('data.close.fieldMissing')}</div>}
+          {!showFlows && flowFields.some(x => missing.includes(x)) && <span className="sr-only">{t('data.close.fieldMissing')}</span>}
+          {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--ghost close-ops__none" disabled={!actionsAvailable}
+            aria-label={`${t('data.close.none')}: ${t('data.close.operations')}, ${label(r)}`} onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.none')}</button>}
         </td>}
         <td className="td-actions">
           {canEdit && <div className="close-table__actions">
@@ -544,8 +546,6 @@ export function MonthCloseView() {
         <div className="close-ops__tools">
           {canEdit && alloc.loaded && <button type="button" className="btn btn--ghost" disabled={!actionsAvailable}
             onClick={() => setStatement(key)}>{t('data.statement.open')}</button>}
-          {canEdit && m.canFillEmptyFlows(r) && <button type="button" className="btn btn--quiet" disabled={!actionsAvailable}
-            onClick={() => { m.fillEmptyFlows(key); foldFlows() }}>{t('data.close.noFlows')}</button>}
           {breakable && <button type="button" className="btn btn--quiet" aria-expanded={expanded} aria-controls={expanded ? panelId : undefined}
             aria-label={t('data.close.breakDownFor', { account: label(r) })} onClick={toggleBreakdown}>{t('data.close.breakDown')}</button>}
           <button type="button" className="btn btn--quiet" onClick={foldFlows}>{t('data.close.foldOperations')}</button>
@@ -641,7 +641,7 @@ export function MonthCloseView() {
   </>
   const summary = {
     filled: rows.filter(doneOf).length, total: rows.length,
-    left: failed && narrow ? [] : rows.filter(r => !doneOf(r)).map(r => ({ key: accountKey(r.name, r.member), label: label(r) })),
+    left: rows.filter(r => !doneOf(r)).map(r => ({ key: accountKey(r.name, r.member), label: label(r) })),
     onJump: canEdit ? jumpToAccount : undefined,
     totals: state.totals, since: state.lastClosed && t(`dates.monthTo.${Number(state.lastClosed.month.slice(5, 7))}`),
     status, actions,
@@ -707,7 +707,6 @@ export function MonthCloseView() {
           )) : (
             <section className="card card--p" aria-labelledby={accountsId}>
               <h2 id={accountsId} className="panel-title">{t('data.close.accountsOn', { date: fmtDay(monthEnd(month)) })}</h2>
-              {narrow && <CloseMeter filled={summary.filled} total={summary.total} />}
               <div className={narrow ? undefined : 'side-split'}>
                 <div className="side-split__main">
                   {owners.map(member => (

@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useMedia } from '../../../lib/media'
 import { useFieldError } from './useFieldError'
@@ -31,6 +31,8 @@ export interface NumberInputProps {
   /** A description drawn elsewhere (one note for several fields) */
   describedBy?: string
   autoFocus?: boolean
+  /** Entering a filled field selects its whole number: typing replaces it (Close month) */
+  selectOnFocus?: boolean
   submitted?: boolean
   invalid?: boolean
   /** What `invalid` says under the field; by default "not a number" */
@@ -51,7 +53,7 @@ export interface NumberInputProps {
  * the decimals cut to `decimals`. No spinner and no wheel, unlike type="number". The decimal keypad has no minus, so a
  * signed field gets it on a touchscreen only together with the ± button; with a mouse the keyboard has a minus.
  */
-export function NumberInput({ id, label, value, onChange, decimals, signed = false, guessThousands = false, unit, unitSelect, prefix, hint, placeholder, describedBy, autoFocus, submitted = false, invalid = false, invalidMessage, errorLine = true, onBlur, 'aria-describedby': fieldHint }: NumberInputProps) {
+export function NumberInput({ id, label, value, onChange, decimals, signed = false, guessThousands = false, unit, unitSelect, prefix, hint, placeholder, describedBy, autoFocus, selectOnFocus = false, submitted = false, invalid = false, invalidMessage, errorLine = true, onBlur, 'aria-describedby': fieldHint }: NumberInputProps) {
   const { t } = useTranslation()
   const coarse = useMedia('(pointer: coarse)')
   const { ref, display, onChange: onInput, setValue } = useMaskedInput(value, onChange, { decimals, signed, guessThousands })
@@ -73,9 +75,19 @@ export function NumberInput({ id, label, value, onChange, decimals, signed = fal
     observer.observe(span)
     return () => observer.disconnect()
   }, [prefix])
+  // the press that brings the focus drops the selection made on focus: it is made again after it, unless a part was dragged over
+  const entered = useRef(false)
+  const selection = selectOnFocus ? {
+    onFocus: (e: FocusEvent<HTMLInputElement>) => { entered.current = true; e.currentTarget.select() },
+    onClick: (e: MouseEvent<HTMLInputElement>) => {
+      const el = e.currentTarget
+      if (entered.current && el.selectionStart === el.selectionEnd) el.select()
+      entered.current = false
+    },
+  } : undefined
   const input = (
     <input ref={ref} id={id} className="admin-input admin-input--num" inputMode={signed && !coarse ? undefined : 'decimal'}
-      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder ?? (prefix ? undefined : ' ')} value={display} onChange={onInput} autoFocus={autoFocus} {...field}
+      aria-label={unit ? `${label} (${unit})` : label} placeholder={placeholder ?? (prefix ? undefined : ' ')} value={display} onChange={onInput} autoFocus={autoFocus} {...selection} {...field}
       aria-invalid={invalid || undefined} onBlur={() => { field.onBlur(); onBlur?.() }} />
   )
   // beside a unit dropdown the unit is read in the name but not drawn again

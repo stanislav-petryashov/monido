@@ -810,7 +810,6 @@
       "changeLink": "Ce qui a fait évoluer notre patrimoine net",
       "yearResults": "Le bilan de l’année",
       "hintEntry": "Saisissez pour chaque compte le solde de fin de mois et les mouvements du mois. Le solde est obligatoire ; dès qu’un revenu ou une dépense est saisi, un champ vide compte pour zéro. Les revenus se saisissent nets, tels qu’ils sont arrivés sur le compte : les virements entre vos propres comptes, les remboursements, les crédits reçus et les ventes d’actifs ne sont pas des revenus. « Par catégorie » indique de quoi un total se compose. Ce qui reste sans catégorie s’affiche sur la page Revenus et dépenses.",
-      "noFlows": "Ni revenus ni dépenses ce mois-ci",
       "transfersNote": "N’incluez pas les virements entre membres de la famille ni entre vos propres comptes : ce ne sont ni des revenus ni des dépenses.",
       "statement": "Vous avez un relevé bancaire ? Ouvrez les revenus et dépenses d’un compte et choisissez « Charger un relevé bancaire », ou <ask>chargez-le via Claude</ask>.",
       "accountsOn": "Comptes au {{date}}",

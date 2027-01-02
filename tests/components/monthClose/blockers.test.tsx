@@ -58,7 +58,7 @@ describe('Month-close wizard', () => {
     const field = (label: string) => screen.getByLabelText(label).closest<HTMLElement>('.close-ops__field, td')!
     await screen.findByLabelText('Balance: Quillmark Bank')
     fireEvent.click(screen.getByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
-    expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('close-table__unfilled')
+    expect(within(field('Balance: Quillmark Bank')).getByText('not filled')).toHaveClass('sr-only')
     expect(screen.getByLabelText('Balance: Quillmark Bank')).toHaveAccessibleDescription('RUB not filled')
     for (const label of ['Salary and earnings: Quillmark Bank', 'Interest, rent, dividends: Quillmark Bank', 'Expense: Quillmark Bank']) expect(within(field(label)).queryByText('not filled')).toBeNull()
     // the name cell no longer lists what is missing
@@ -184,7 +184,7 @@ describe('Month-close wizard: a "not a number" mark goes with its text', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Income and expenses: Quillmark Bank$/ }))
     typeText(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), '100,')
     expect(marks()).not.toEqual([])
-    expect(screen.queryByRole('button', { name: 'No income or expenses this month' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^None: / })).toBeNull()
     fireEvent.change(screen.getByRole('textbox', { name: 'Expense: Quillmark Bank' }), { target: { value: '0' } })
     expect(screen.getByLabelText('Expense: Quillmark Bank')).toHaveValue('0')
     expect(marks()).toEqual([])

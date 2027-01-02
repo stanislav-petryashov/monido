@@ -620,7 +620,7 @@ summary:focus-visible {
 /* Numbers in columns: equal digit width */
 .num { font-variant-numeric: tabular-nums; }
 /* Figures of 24px and up stand alone: ordinary digits, or a narrow 1 is ringed with space. Fixed-width ones are for columns */
-:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value, .close-bar__value,
+:root :is(.hl__value, .kpi__value, .stat__value, .net-card__value, .gl-total__v, .side-split__figure, .figure-meter__value,
   .capital-dial__center strong, .overview-capital__facts strong, .household-review__total) { font-variant-numeric: normal; }
 
 /* Login screen */

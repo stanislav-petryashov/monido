@@ -288,17 +288,23 @@ describe('Month-close action bar', () => {
     expect(within(side).getAllByRole('listitem').map(x => x.textContent)).toEqual([...Array.from({ length: 6 }, (_, i) => `Account ${i + 1}`), 'and 3 more'])
   })
 
-  it('on a narrow screen the share stands above the accounts and a bar at the foot holds the rest', async () => {
+  it('on a narrow screen one bar at the foot holds the progress, the accounts left under its count, and the close', async () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 1359px)', addEventListener: () => {}, removeEventListener: () => {} }))
     stubState(base)
     renderScreen()
     const bar = await screen.findByRole('region', { name: 'Month totals' })
     expect(bar).toHaveClass('close-bar')
-    expect(bar.querySelector('.close-bar__fig')).toHaveTextContent('0 of 2accounts filled')
-    expect(bar).toHaveTextContent('Left to fill in: Quillmark Bank, Deposit')
+    expect(bar.querySelector<HTMLElement>('.progress-track > i')!.style.width).toBe('0%')
+    expect(bar).not.toHaveTextContent('Deposit')
+    fireEvent.click(within(bar).getByRole('button', { name: '0 of 2 accounts filled' }))
+    const left = within(bar).getByRole('group', { name: 'Left to fill in' })
+    expect(within(left).getAllByRole('button').map(b => b.textContent)).toEqual(['Quillmark Bank', 'Deposit'])
+    fireEvent.click(within(left).getByRole('button', { name: 'Deposit' }))
+    expect(screen.getByLabelText('Balance: Deposit')).toHaveFocus()
+    expect(within(bar).queryByRole('group', { name: 'Left to fill in' })).toBeNull()
     expect(within(bar).getByRole('button', { name: 'Close June 2031' })).toHaveClass('btn--primary')
     expect(document.querySelector('.close-side')).toBeNull()
-    expect(document.querySelector('.figure-meter')!.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.querySelector('.figure-meter')).toBeNull()
   })
 
   it('draws no bar with no rows and no totals', async () => {

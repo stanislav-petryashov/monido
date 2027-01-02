@@ -810,7 +810,6 @@
       "changeLink": "O que mudou nosso patrimônio líquido",
       "yearResults": "Os resultados do ano",
       "hintEntry": "Informe o saldo no fim do mês e as receitas e despesas do mês em cada conta. O saldo é obrigatório; depois que uma receita ou despesa é informada, um campo vazio conta como zero. A receita é informada líquida, como chegou à conta: transferências entre suas próprias contas, reembolsos, empréstimos recebidos e vendas de ativos não são receita. “Por categoria” mostra do que um total foi formado. O que ficar sem categoria aparece na página Receitas e despesas.",
-      "noFlows": "Sem receitas nem despesas neste mês",
       "transfersNote": "Deixe de fora as transferências entre membros da família e entre suas próprias contas: elas não são receita nem despesa.",
       "statement": "Tem um extrato bancário? Abra as receitas e despesas de uma conta e escolha “Carregar um extrato bancário”, ou <ask>carregue-o pelo Claude</ask>.",
       "accountsOn": "Contas em {{date}}",

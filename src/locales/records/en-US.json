@@ -782,7 +782,6 @@
       "changeLink": "What changed our net worth",
       "yearResults": "The year's results",
       "hintEntry": "The balance is required; once one income or expense is entered, an empty one counts as zero.",
-      "noFlows": "No income or expenses this month",
       "transfersNote": "Leave out transfers between family members and between your own accounts: they are neither income nor expenses.",
       "statement": "Have a bank statement? Open an account's income and expenses and choose \"Load a bank statement\", or <ask>load it through Claude</ask>.",
       "accountsOn": "Accounts on {{date}}",
@@ -810,7 +809,8 @@
       "depositedLabel": "Put in (+) or taken out (−) this month, optional",
       "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",
       "passiveHelp": "Income from savings or assets, such as interest, dividends or rent.",
-      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section."
+      "expenseHelp": "Money spent from this account during the month. Record loan payments in the loan section.",
+      "none": "None"
     },
     "general": {
       "trackFlows": "Record income and expenses every month",
