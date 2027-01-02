@@ -22,7 +22,7 @@ export interface SpendingRoom {
   spare: number
   /** Goals past their deadline or due this month, by name: no saving makes them, so they are not in `goals` */
   overdue: string[]
-  /** `living` by whose account it left, in the family's order; joint and nobody's spending is one line, the last. Empty — fewer than two lines */
+  /** `living` by whose account it left, in the family's order; joint and nobody's spending is one line, the last. */
   people: { member: string; living: number }[]
 }
 
@@ -51,7 +51,7 @@ export function spendingRoom(s: FinanceSnapshot): SpendingRoom | null {
   return {
     months, income, loans, goals, room, perWeek: Number((room * 12 / 52).toPrecision(2)), living, spare: round2(room - living),
     overdue: s.goals.items.filter(g => late.has(g.id)).map(g => g.name),
-    people: people.length > 1 ? people : [],
+    people,
   }
 }
 

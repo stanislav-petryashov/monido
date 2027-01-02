@@ -96,9 +96,9 @@ describe('what each person usually spends', () => {
     expect(all.map(p => p.member)).toEqual([second, SHARED_MEMBER])
   })
 
-  it('someone who spends nothing has no line, and one line alone says nothing new', () => {
-    expect(people(r => (r.member === first && !r.loan ? { expenseBase: 0 } : {}))).toEqual([])
-    expect(people(() => ({ member: first }))).toEqual([])
+  it('someone who spends nothing has no line', () => {
+    expect(people(r => (r.member === first && !r.loan ? { expenseBase: 0 } : {}))).toHaveLength(1)
+    expect(people(() => ({ member: first })).map(p => p.member)).toEqual([first])
   })
 })
 

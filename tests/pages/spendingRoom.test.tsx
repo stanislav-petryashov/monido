@@ -92,6 +92,20 @@ it('one person\'s Overview has their part of it', () => {
   expect(own).toHaveTextContent(`average ${usd(living)}`)
 })
 
+it('with nothing to spend a person\'s part is zero, not missing', () => {
+  const r = show(withGoal(90_000_000, 0, '2027-12-31'))
+  fireEvent.click(screen.getByRole('button', { name: r.people[0]!.member }))
+  expect(screen.getByRole('region', { name: `${r.people[0]!.member} can spend a month` })).toHaveTextContent('$0of $0 for the whole family')
+})
+
+it('the only one who spends has the whole amount, with no list of one on the family\'s card', () => {
+  const { member } = spendingRoom(snapshot)!.people[0]!
+  const r = show({ ...noGoals, cashflow: { ...noGoals.cashflow, rows: noGoals.cashflow.rows.map(x => ({ ...x, member })) } })
+  expect(card().queryByRole('list')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: member }))
+  expect(screen.getByRole('region', { name: `${member} can spend a month` })).toHaveTextContent(`${usd(r.room)}of ${usd(r.room)}`)
+})
+
 it('a last month without an exchange rate has no mark of its own', () => {
   const rows = snapshot.cashflow.rows.map(r => (r.month === snapshot.asOf.closedMonth && !r.loan ? { ...r, expenseBase: null } : r))
   show({ ...snapshot, cashflow: { ...snapshot.cashflow, rows } })

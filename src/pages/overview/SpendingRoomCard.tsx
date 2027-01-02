@@ -40,10 +40,10 @@ export function SpendingRoomCard({ snapshot, owner }: { snapshot: FinanceSnapsho
   // one person's Overview: their part of the family's amount
   if (owner !== null) {
     const i = r.people.findIndex(p => p.member === owner)
-    return i < 0 || shares[i] === undefined ? null : (
+    return i < 0 ? null : (
       <section className="card card--p spending-room" aria-labelledby="spending-room">
         <h2 className="panel-title" id="spending-room">{t(`${R}.personTitle`, { name: ownerName(owner) })}</h2>
-        {figure(shares[i], t(`${R}.personOf`, { amount: fmt(room) }))}
+        {figure(shares[i] ?? 0, t(`${R}.personOf`, { amount: fmt(room) }))}
         <p className="note">{t(`${R}.personUsually`, { amount: fmt(r.people[i].living) })}</p>
       </section>
     )
@@ -97,7 +97,7 @@ export function SpendingRoomCard({ snapshot, owner }: { snapshot: FinanceSnapsho
           </div>}
         </div>
         <p className="note">{t(living > room ? `${R}.usuallyOver` : `${R}.usuallyWithin`, { spent: fmt(living), amount: fmt(Math.abs(room - living)) })}</p>
-        {shares.length > 0 && <ul className="row-list" aria-label={t('cashflowPage.people.title')}>{r.people.map((p, i) => (
+        {shares.length > 1 && <ul className="row-list" aria-label={t('cashflowPage.people.title')}>{r.people.map((p, i) => (
           <li key={p.member} className="row-list__row">
             <OwnerAvatar member={p.member} members={snapshot.members} />
             <div className="row-list__text"><strong>{ownerName(p.member)}</strong><span className="note">{t(`${R}.personUsually`, { amount: fmt(p.living) })}</span></div>
