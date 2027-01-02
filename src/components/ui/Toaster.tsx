@@ -1,3 +1,4 @@
+import { useRoute } from '../../lib/router'
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { IconX } from '@tabler/icons-react'
@@ -39,9 +40,19 @@ export function Toaster({ toasts, onDismiss, host = null }: { toasts: ToastItem[
     <div className="toaster" role="region" aria-label={t('common.notifications')}>
       <div role="status" className="sr-only">{latest ? [latest.title, latest.text, latest.links?.map(l => l.label).join(', ')].filter(Boolean).join('. ') : ''}</div>
       {toasts.map(t => <Toast key={t.id} toast={t} onDismiss={() => onDismiss(t.id)} />)}
+      {toasts.some(t => t.tone === 'error') && <ErrorsLeaveWithPage onLeave={() => { for (const t of toasts) if (t.tone === 'error') onDismiss(t.id) }} />}
     </div>,
     mount,
   )
+}
+
+/** An error waits for its ✕ only on the page it happened on */
+function ErrorsLeaveWithPage({ onLeave }: { onLeave: () => void }) {
+  const route = useRoute()
+  const [shownOn] = useState(route)
+  const leave = useEffectEvent(onLeave)
+  useEffect(() => { if (route !== shownOn) leave() }, [route, shownOn])
+  return null
 }
 
 function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }) {

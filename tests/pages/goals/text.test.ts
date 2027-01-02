@@ -12,6 +12,6 @@ const lineWith = (alloc: Partial<GoalAllocation>): GoalLine => ({
 
 it('a goal reached late or never is not on time', () => {
   expect(statusLine(t, lineWith({ unreachableReason: 'no_savings' }))).toEqual({ text: 'will not be reached', late: true })
-  expect(statusLine(t, lineWith({ status: 'at_risk', projectedDate: '2031-01' }))).toEqual({ text: 'late, January 2031', late: true })
-  expect(statusLine(t, lineWith({ status: 'on_track', projectedDate: '2030-05' }))).toEqual({ text: 'on time, May 2030', late: false })
+  expect(statusLine(t, lineWith({ status: 'at_risk', projectedDate: '2031-01' }))).toEqual({ text: 'late: planned for January 2031', late: true })
+  expect(statusLine(t, lineWith({ status: 'on_track', projectedDate: '2030-05' }))).toEqual({ text: 'on time: planned for May 2030', late: false })
 })

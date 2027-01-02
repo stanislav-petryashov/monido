@@ -200,6 +200,8 @@
 /* the names run in a sentence: a finger's height each would break it apart */
 .close-bar__left .link-button { min-height: 0; }
 .close-status { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
+/* the month does not add up: read, not skimmed past */
+.close-status__check { font-size: var(--fs-sm); }
 .close-status--why { color: var(--warning-text); }
 .close-status__error { color: var(--error-text); }
 /* the month just closed, or all closed: title, the net worth, what comes next, then the actions, each step apart */

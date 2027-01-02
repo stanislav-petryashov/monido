@@ -1,4 +1,5 @@
 import { ownerName } from '../../lib/ownerName'
+import { holdFocus } from '../../lib/pageFocus'
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
@@ -358,8 +359,9 @@ export function MonthCloseView() {
 
   async function close() {
     if (accountDirty && !(await confirmDiscard())) return
+    const back = holdFocus()
     const closed = await m.close(alloc.flush)
-    if (closed) { setAdding(false); toast.success(t('data.close.closedToast', { month: capitalize(fmtMonth(closed)) })) }
+    if (closed) { back(); setAdding(false); toast.success(t('data.close.closedToast', { month: capitalize(fmtMonth(closed)) })) }
   }
 
   async function reopen(target: string) {
@@ -643,7 +645,7 @@ export function MonthCloseView() {
 
   return (
     <>
-    <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
+    <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}{announcement === t('data.close.savedAnnouncement') && mismatch && `. ${t('data.close.check.gap')} ${hidden ? PRIVACY_MASK : fmtCurrency(Math.abs(mismatch.gap), mismatch.currency)}`}</span>
     {statementDialog}
     <fieldset key={reloadVersion} className="close-view" disabled={terminalBusy} onBlur={onBlur}>
       <ViewOnlyNote right="edit" />

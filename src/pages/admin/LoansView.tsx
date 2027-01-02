@@ -1,4 +1,5 @@
 import { AdminReadNotice } from './ui/AdminReadNotice'
+import { holdFocus } from '../../lib/pageFocus'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { useRecordPane } from './useRecordPane'
 import { useMemo, useState } from 'react'
@@ -97,7 +98,7 @@ export function LoansView() {
   const newDefaults = (data: Fields): Fields => ({ currency: defaultCurrency, member: members.length === 1 ? members[0] : '', type: 'consumer', ...data })
   const formRisk = saving || savingEP || creating || (addingLoan && changed(newDefaults(newLoan), newDefaults(newBaseline))) || (editingLoan && changed(editLoanData, loanBaseline)) || (epForm !== null && changed(epData, epBaseline))
   const { discard, confirmDiscard } = useDiscardGuard(formRisk, savePending, epPending, newPending)
-  function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null) }
+  function cancelEditors() { setEditingLoan(false); setEpForm(null); setLoanTarget(null); holdFocus()() }
 
   /**
    * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner or its term is over
@@ -140,6 +141,7 @@ export function LoansView() {
     setEditingLoan(false)
     setLoanTarget(null)
     selection.pick(newName)
+    holdFocus()()
   }
 
   /** Sets the stored closing day to the schedule's payoff day (a plain loan edit: journalled, revertible from Change history) */
@@ -209,6 +211,7 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
+    holdFocus()()
     return true
   }
 
@@ -224,6 +227,7 @@ export function LoansView() {
     if (!saved) return false
     setEpForm(null)
     setLoanTarget(null)
+    holdFocus()()
     return true
   }
 

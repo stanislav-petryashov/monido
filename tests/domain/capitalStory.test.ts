@@ -188,6 +188,11 @@ describe('the final review fixes', () => {
     expect(changeStory({ ...up, start: 1000 }).key).toBe('capitalChange.sentence.upSaved')
   })
 
+  it('spending above the income is not worded as money saved', () => {
+    const down: PeriodChange = { ...march, start: 1000, end: 700, rows: { saved: -300, debtPaid: 0, investments: 0, fx: 0, property: 0, unexplained: 0 }, items: {}, rates: [] }
+    expect(changeStory(down)).toMatchObject({ key: 'capitalChange.sentence.downOverspent', params: { change: 300, amount: 300 } })
+  })
+
   it('the Year history covers the same twelve months as its bridge (I3)', () => {
     const v = capitalChangeView(year(), 'year', '2026-03')!
     const p = v.change as PeriodChange

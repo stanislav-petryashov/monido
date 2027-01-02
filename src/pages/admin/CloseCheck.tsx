@@ -30,7 +30,7 @@ export function CloseCheck({ id, check, month, total }: { id: string; check: Mon
           <dd>{!fits && amount(Math.abs(check.gap))}</dd>
         </div>
       </dl>
-      {wrong && <p className="note">{t(check.depositsUnknown ? 'data.close.check.maybeDeposit' : check.gap > 0 ? 'data.close.check.maybeExpense' : 'data.close.check.maybeIncome')}</p>}
+      {wrong && <p className="note">{check.suspect ? t(check.suspect.why === 'zeros' ? 'data.close.check.maybeZeros' : 'data.close.check.maybeNew', { name: check.suspect.name }) : t(check.depositsUnknown ? 'data.close.check.maybeDeposit' : check.gap > 0 ? 'data.close.check.maybeExpense' : 'data.close.check.maybeIncome')}</p>}
     </section>
   )
 }

@@ -18,11 +18,17 @@ export class ApiError extends Error {
   }
 }
 
+/** A stored field as the message names it; the records pages bring the names of their forms (their texts load with them) */
+let fieldName = (field: string) => field
+export const nameFields = (names: typeof fieldName): void => { fieldName = names }
+
 /** Params as the messages read them: a wait in seconds (`{ retryAfter }`, the demo's refusals) reads in whole minutes, rounded up, as the plural `count`. */
 function displayParams(params?: MsgParams): MsgParams {
   const wait = params?.retryAfter
   return {
     ...params,
+    ...(params?.column !== undefined && { column: fieldName(String(params.column)) }),
+    ...(params?.field !== undefined && { field: fieldName(String(params.field)) }),
     ...(typeof wait === 'number' ? { count: Math.max(1, Math.ceil(wait / 60)) } : {}),
   }
 }

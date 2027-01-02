@@ -18,10 +18,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On a phone "Overview" and "Income and expenses" reach their figures sooner: the currency, whose figures and the period are menus that show the choice, and "Overview" no longer repeats the button that closes the month.
 - The net-worth chart: on a phone the month and its amount stand above the line instead of covering it; on a wide screen the tooltip stands beside the point.
 - "Close month" on a computer: "No changes" is easier to hit.
+- Plain words: "Financial health" names each indicator in one line (the usual term is inside the opened row), and a month's income is "Salary and earnings" and "Interest, rent, dividends" instead of active and passive.
+- Charts: net worth on "Overview" is a line without a fill, and the expenses of "Month by month" are dashed, so the two lines differ by more than colour.
+- A goal's status says that its month is the plan's: "late: planned for October 2042".
 
 ### Fixed
 
 - The demo's sign-in page: on a phone the "Sign in" button is in view at once. When the demo is busy or over its limit, the password field is no longer marked as wrong.
+- "Overview" on a phone no longer scrolls sideways for some families; with very large text the account names are not cut up.
+- "Close month": the sum pasted over the same sum keeps every digit; an amount of a trillion or more is refused instead of being saved as 1e+21; when a month does not add up, the new account or the balance with its zeros off is named.
+- "Loans": an early payment without a date is refused at the field, and deleting one asks first; the name field keeps the focus after its error is gone.
+- After a form is saved or a row goes, the keyboard stays in its place instead of returning to the top of the page.
+- Errors name a field as its form does and leave with the page they happened on.
+- What changed net worth: a month with spending above the income is worded so, not as negative savings; what is left of rounding is no longer "Unexplained"; loan payments of a month without categories are a row of their own.
+- "Goals": a goal saved past its target shows 100%; with nothing to put aside the page no longer blames other goals.
+- The question for Claude about expenses names the same missing sum as "Goals".
+- "Income and expenses" on a phone: Back from a category returns to the list.
 
 ## [2.5.2] - 2026-12-30
 

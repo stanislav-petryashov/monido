@@ -332,6 +332,12 @@ describe('Month-close action bar', () => {
     expect(screen.queryByRole('button', { name: /^Does not add up by/ })).toBeNull()
   })
 
+  it('names the new account the gap most likely comes from', async () => {
+    stubState({ ...base, check: { ...check, gap: -50, suspect: { name: 'Orb Savings', why: 'new' } } })
+    renderScreen()
+    expect(await sum()).toHaveTextContent('Most likely the new account “Orb Savings”: its money was there before.')
+  })
+
   it('a full month that does not add up says so beside the close button', async () => {
     stubState({ ...base, check, problems: [], rows: base.rows.map(r => ({ ...r, balance: 1, active: 0, passive: 0, expense: 0 })) })
     renderScreen()

@@ -1,6 +1,7 @@
 // "Categories by month" on the Categories screen: a month's accounts with what each still leaves without a category, the
 // AllocationEditor opened in place under its row, the loan payments (split by themselves) with the cards they were paid
 // from, and the free sources ("Other sources") that are not accounts; beside them the month's share split and what is left.
+import { holdFocus } from '../../lib/pageFocus'
 import { ownerName } from '../../lib/ownerName'
 import { focusInvalid } from '../../pages/admin/ui/focusInvalid'
 import { useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
@@ -167,8 +168,8 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
                     ? [{ label: t(`${P}.delete`), danger: true, onSelect: () => void clearLines(a, true) }]
                     : [{ label: t(`${P}.clear`), danger: true, onSelect: () => void clearLines(a, false) }]} />}
                 </>}
-                {open && <InlineEditor account={a} categories={categories} onCancel={() => setEditing(null)}
-                  onSave={async (items, base) => { const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) setEditing(null); return done }} />}
+                {open && <InlineEditor account={a} categories={categories} onCancel={() => { const back = holdFocus(); setEditing(null); back() }}
+                  onSave={async (items, base) => { const back = holdFocus(); const done = await saveAccount(a.month, a, items, base, t('modules.cashflow.allocation.saved')); if (done) { setEditing(null); back() } return done }} />}
               </li>
             )
           })}

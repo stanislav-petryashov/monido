@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react'
-import { consumePageFocus, requestPageFocus, useHashFocus } from '../../src/lib/pageFocus'
+import { consumePageFocus, holdFocus, requestPageFocus, useHashFocus } from '../../src/lib/pageFocus'
 
 afterEach(() => { document.body.innerHTML = ''; window.history.replaceState(null, '', '/') })
 
@@ -63,5 +63,34 @@ describe('useHashFocus', () => {
     act(() => vi.advanceTimersToNextFrame())
     expect(result.current).toBe('')
     expect(document.body).toHaveFocus()
+  })
+})
+
+describe('holdFocus', () => {
+  const frame = () => new Promise(r => requestAnimationFrame(r))
+  beforeEach(() => { document.body.innerHTML = '<h1 id="page-title" tabindex="-1">Loans</h1><ul><li><button>Split</button><form><button>Save</button></form></li></ul><div><button>Close month</button></div>' })
+
+  it('returns to the row whose form has closed', async () => {
+    const save = document.querySelector<HTMLElement>('form button')!
+    save.focus()
+    const back = holdFocus()
+    save.closest('form')!.remove()
+    back()
+    await frame()
+    expect(document.activeElement).toBe(document.querySelector('li button'))
+  })
+
+  it('goes to the title when the control was in no row, and leaves a focus that has moved on', async () => {
+    const close = document.querySelector<HTMLElement>('div button')!
+    close.focus()
+    const back = holdFocus()
+    close.remove()
+    back()
+    await frame()
+    expect(document.activeElement).toBe(document.getElementById('page-title'))
+    document.querySelector<HTMLElement>('li button')!.focus()
+    back()
+    await frame()
+    expect(document.activeElement).toBe(document.querySelector('li button'))
   })
 })

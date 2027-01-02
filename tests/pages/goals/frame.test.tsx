@@ -33,6 +33,12 @@ describe('the finding and the list', () => {
     expect(document.body).toHaveTextContent('1 of 3 goals are on time.')
   })
 
+  it('with nothing saved the only goal is not told that other goals take the savings', () => {
+    renderWithSnapshot(<Goals />, goalsSnapshot({ goals: [DEMO_GOALS[0]], saving: 0 }))
+    expect(head()).toHaveTextContent('nothing: there is nothing to put aside')
+    expect(head()).not.toHaveTextContent('other goals')
+  })
+
   it('a single goal without a rate is not called late, and its head keeps the share saved', () => {
     const only = goalsSnapshot({ goals: [{ ...DEMO_GOALS[0], currency: 'EUR', target: 1000, current: 250 }] })
     const snapshot = { ...only, goals: { ...only.goals, plan: { ...only.goals.plan, allocations: [] } } }
@@ -70,10 +76,10 @@ describe('the finding and the list', () => {
     renderWithSnapshot(<Goals />, goalsSnapshot())
     expect(list()).toHaveTextContent('You save a month$2,141on average over 3 months. To make every deadline, $2,700 more is needed')
     // the percent is in the row's name once, from the bar
-    expect(within(list()).getByRole('button', { name: 'Emergency fund (6 months)Saved 50.8%late, May 2028' })).toBeInTheDocument()
+    expect(within(list()).getByRole('button', { name: 'Emergency fund (6 months)Saved 50.8%late: planned for May 2028' })).toBeInTheDocument()
     expect([...list().querySelectorAll('.gl-row__name')].map(n => n.textContent)).toEqual(['Trip to Japan', 'Emergency fund (6 months)', 'Financial independence by 55'])
     const states = [...list().querySelectorAll('.gl-row__st')]
-    expect(states.map(n => n.textContent)).toEqual(['on time, May 2027', 'late, May 2028', 'late, May 2046'])
+    expect(states.map(n => n.textContent)).toEqual(['on time: planned for May 2027', 'late: planned for May 2028', 'late: planned for May 2046'])
     expect(states.map(n => n.classList.contains('gl-late'))).toEqual([false, true, true])
   })
 

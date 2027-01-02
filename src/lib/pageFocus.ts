@@ -35,6 +35,19 @@ export function requestPageFocus(): void {
   }
 }
 
+/**
+ * Keep the keyboard's place over an action that removes the focused control (a saved form closes, a button goes): call it
+ * before the action and the returned function after it. The focus goes to the first button of the same list row, else to the title.
+ */
+export function holdFocus(): () => void {
+  const row = document.activeElement?.closest('li')
+  return () => requestAnimationFrame(() => {
+    if (document.activeElement !== document.body && document.activeElement?.isConnected) return
+    const back = row?.isConnected ? row.querySelector<HTMLElement>('button:not(:disabled)') : null
+    ;(back ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
+  })
+}
+
 /** Called by TitleRow on mount: takes the deferred focus request. */
 export function consumePageFocus(title: HTMLElement): void {
   if (!pending) return

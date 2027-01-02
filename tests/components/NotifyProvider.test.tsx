@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { NotifyProvider } from '../../src/components/NotifyProvider'
 import { SUCCESS_MS } from '../../src/components/ui/Toaster'
+import { navigate } from '../../src/lib/router'
 import { useToast } from '../../src/lib/notifyState'
 
 let moduleCount = 0
@@ -49,6 +50,14 @@ describe('NotifyProvider toasts', () => {
     act(() => { vi.advanceTimersByTime(1) })
     expect(successCard()).toBeNull()
     expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('an error goes away with the page it happened on', () => {
+    const { fail } = renderToasts()
+    fireEvent.click(fail)
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    act(() => navigate('/health'))
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 
   it('waits while the pointer is over a success toast', () => {

@@ -813,7 +813,9 @@
         "gapSoFar": "Difference so far",
         "maybeExpense": "An expense may be missing. You can still close the month.",
         "maybeIncome": "Some income may be missing. You can still close the month.",
-        "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month."
+        "maybeDeposit": "Perhaps an investment account lacks what was put in or taken out. You can still close the month.",
+        "maybeNew": "Most likely the new account “{{name}}”: its money was there before. You can still close the month.",
+        "maybeZeros": "Most likely “{{name}}”: check the zeros in its balance. You can still close the month."
       },
       "depositedLabel": "Put in (+) or taken out (−) this month, optional",
       "activeHelp": "Money you earned from work, such as take-home pay, bonuses or freelance fees.",

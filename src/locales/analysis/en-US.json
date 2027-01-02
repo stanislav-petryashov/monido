@@ -211,6 +211,7 @@
       "downFxPer": "In {{period}} net worth fell by {{change}}. The main cause is exchange rates: one {{base}} went from {{from}} to {{to}} {{currency}}, that is {{amount}}.",
       "downFxPlain": "In {{period}} net worth fell by {{change}}. The main cause is exchange rates: {{amount}}.",
       "downSaved": "In {{period}} net worth fell by {{change}}. The main cause is what you saved from income: {{amount}}.",
+      "downOverspent": "In {{period}} net worth fell by {{change}}. The main cause: you spent {{amount}} more than you earned.",
       "downDebtPaid": "In {{period}} net worth fell by {{change}}. The main cause is paying down debt: {{amount}}.",
       "downEarlyInterest": "In {{period}} net worth fell by {{change}}. The main cause is the interest of early repayments: {{amount}}.",
       "downInvestments": "In {{period}} net worth fell by {{change}}. The main cause is investments: {{amount}}.",

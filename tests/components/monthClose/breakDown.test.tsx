@@ -484,6 +484,14 @@ describe('Close month: Break down', () => {
     expect(list).not.toHaveTextContent(/5,000|4,000/)
   })
 
+  it('a new line takes the focus, its category first', async () => {
+    stub(ready, withLines([]))
+    renderScreen()
+    fireEvent.click(await breakDown('Quillmark Bank'))
+    fireEvent.click(within(panel('Quillmark Bank')).getByRole('button', { name: 'Add expense line' }))
+    expect(within(panel('Quillmark Bank')).getByLabelText('Category: Expense line 1')).toHaveFocus()
+  })
+
   it('an unfinished amount is still in its field when the panel is opened again', async () => {
     stub(ready, withLines([]))
     renderScreen()

@@ -48,7 +48,7 @@ export function GoalHead({ line, saving, fmt, actions, onMoveDeadline }: GoalHea
     facts.push({
       key: 'now', label: t('goalsPage.kpi.now'), value: fmt(stages[0].perMonthBase),
       // the row's figure is the first stage: the note starts at the next one
-      note: zero ? t('goalsPage.kpi.getsNone') : stages.length === 1 ? t('goalsPage.kpi.perMonth') : stagesText(t, [{ ...stages[0], perMonthBase: 0 }, ...stages.slice(1)], fmt),
+      note: zero ? t(a.unreachableReason === 'no_savings' ? 'goalsPage.kpi.noSavings' : 'goalsPage.kpi.getsNone') : stages.length === 1 ? t('goalsPage.kpi.perMonth') : stagesText(t, [{ ...stages[0], perMonthBase: 0 }, ...stages.slice(1)], fmt),
     })
   } else if (a) facts.push({ key: 'need', label: t('goalsPage.kpi.need'), value: fmt(a.monthsToDeadline > 0 || target === null || current === null ? a.requiredMonthlyBase : target - current) })
   // the figures are in the page's currency: a goal kept in another one says so

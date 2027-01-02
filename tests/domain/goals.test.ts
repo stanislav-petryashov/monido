@@ -386,6 +386,12 @@ describe('planPreview (the demo, 12.11.2026)', () => {
     expect(p.plan).toMatchObject({ status: 'on_track', projectedDate: '2029-12' })
     expect(p.plan!.moves.find(m => m.goalId === 'fire')).toMatchObject({ before: '2046-05', after: '2046-12' })
   })
+  it('says when nothing is saved at all: no other goal takes the money', () => {
+    const only = goal({ id: 'draft', name: 'Car', target: 25000, target_date: '2029-12-31' })
+    expect(planPreview([], only, 0, today, {}, 'USD', ANNUAL_RETURN)).toMatchObject({ plan: { noSavings: true } })
+    expect(planPreview([], only, SAVING, today, {}, 'USD', ANNUAL_RETURN)).toMatchObject({ plan: { noSavings: false } })
+  })
+
   it('runs at the family\'s expected return, as the page does: independence of 1 000 000 by 12.2045 at 3% is late, at 8% on time', () => {
     const fire = goal({ id: 'fire', name: 'Financial independence', target: 1000000, current: 200000, target_date: '2045-12-31' })
     const at = (annualReturn: number) => {

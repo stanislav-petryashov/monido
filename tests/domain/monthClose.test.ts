@@ -283,6 +283,14 @@ describe('monthCheck', () => {
     expect(check([euro], { [hint('Euro')]: 100 }, [], [], { EUR: 0.5 })).toMatchObject({ income: 20, actual: 20, gap: 0 })
     expect(check([euro], { [hint('Euro')]: 100 })).toBeNull()
   })
+  it('names the account a gap most likely comes from: a balance with its zeros off, else a new account', () => {
+    const fresh = row({ name: 'New', balance: 300, active: 0, passive: 0, expense: 0 })
+    expect(check([row(), fresh], { [hint()]: 224 })).toMatchObject({ gap: -300, suspect: { name: 'New', why: 'new' } })
+    expect(check([row({ balance: 2400 })], { [hint()]: 230 })).toMatchObject({ suspect: { name: 'Quillmark Bank', why: 'zeros' } })
+    expect(check([row()], { [hint()]: 234 })!.suspect).toBeUndefined()
+    // a new account adds money: it cannot explain an expense that is missing
+    expect(check([row({ balance: 200 }), { ...fresh, balance: 1 }], { [hint()]: 240 })!.suspect).toBeUndefined()
+  })
   it('does not call a gap under one percent of the movements material', () => {
     const big = row({ balance: 5, active: 1000, expense: 1000 })
     expect(check([big], {})).toMatchObject({ gap: -5, material: false })
