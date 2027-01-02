@@ -885,6 +885,13 @@ describe('the year as the baseline, the last three months as the recent trend', 
     expect(contextGaps(ctxOf({ months: 3, recent: { months: 3, incomePerMonth: 5000, expensePerMonth: 4900 } })).map(g => g.code)).not.toContain('recent_drop')
   })
 
+  it('recent_drop: a loan repaid or taken since is no change in the saving itself', () => {
+    const recent = { months: 3, incomePerMonth: 5000, expensePerMonth: 3500 }
+    const codes = (expensePerMonth: number, spent = 3500) => contextGaps(ctxOf({ ...year, expensePerMonth, recent: { ...recent, expensePerMonth: spent } })).map(g => g.code)
+    expect(codes(2500)).not.toContain('recent_drop')
+    expect(codes(4500, 4100)).toContain('recent_drop')
+  })
+
   it('recent_drop: a bonus in the last three months does not hide the fall', () => {
     const recent = { months: 3, incomePerMonth: 6000, expensePerMonth: 4100 }
     expect(contextGaps(ctxOf({ ...year, recent, recentOneOffPerMonth: 1000 })).find(g => g.code === 'recent_drop')?.params).toEqual({ recentPerMonth: 900, yearPerMonth: 1500 })

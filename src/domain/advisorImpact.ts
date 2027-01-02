@@ -158,13 +158,14 @@ export function incomeSharesOf(ctx: AdvisorContext): Impact['incomeShares'] {
 export const RECENT_DROP_POINTS = 10
 
 /**
- * The recent trend notably worse than the year the figures are planned on: the last three months' saving below the year's
+ * The recent trend notably worse than the year's: the last three months' saving below the year's
  * by more than RECENT_DROP_POINTS % of the year's income, both without one-off income. Null — no drop, or no year longer than the recent months.
  */
 function recentDrop(ctx: AdvisorContext): { recentPerMonth: number; yearPerMonth: number } | null {
   const { recent } = ctx
   if (!ctx.trackFlows || recent.months === 0 || ctx.months <= recent.months || ctx.incomePerMonth <= 0) return null
-  const year = ctx.incomePerMonth - ctx.expensePerMonth
+  // what was spent, not the plan: a loan repaid since is no drop, a new one does not hide it
+  const year = ctx.incomePerMonth - (ctx.fundExpense ?? ctx.expensePerMonth)
   const last = recent.incomePerMonth - ctx.recentOneOffPerMonth - recent.expensePerMonth
   return year - last > (RECENT_DROP_POINTS / 100) * ctx.incomePerMonth ? { recentPerMonth: round2(last), yearPerMonth: round2(year) } : null
 }

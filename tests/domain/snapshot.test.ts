@@ -549,6 +549,13 @@ describe('the open loans', () => {
     expect(build(rows({ loans: [{ ...car, issue_date: '2031-05-20' }] })).openLoans).toEqual([])
   })
 
+  it('a running loan without a rate is named in the warnings, issued after the last closed month too', () => {
+    const late = { ...car, currency: 'GBP', issue_date: '2031-05-12' }
+    const s = build(rows({ loans: [late], assets: [bank('2031-04-30', 'A', 1000)] }))
+    expect(s.openLoans[0]?.next?.paymentBase).toBeNull()
+    expect(s.warnings.filter(w => w.ref === 'loan:Car')).toEqual([{ code: 'fx_unknown_currency', ref: 'loan:Car', params: { currency: 'GBP', name: 'Car' } }])
+  })
+
   it('the payment is the schedule’s, not loans.monthly_payment, after an early payment that lowers it', () => {
     const early = { rowid: 1, id: 1, loan_name: 'Car', payment_date: '2031-05-12', amount: 400, strategy: 'reduce_payment', new_payment: 50, principal_credit: null, notes: null }
     expect(build(rows({ loans: [car], earlyPayments: [early] })).openLoans[0]?.next).toEqual({ date: '2031-06-10', payment: 50, paymentBase: 60 })

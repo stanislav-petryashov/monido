@@ -287,7 +287,7 @@ export function MonthCloseView() {
 
   // what could not be saved without a connection is saved when it is back
   const saveAgain = useEffectEvent(() => {
-    if (m.conflict) return
+    if (m.conflict || m.closing || m.reopening) return
     if (m.saveError && m.dirty) void m.save()
     if (alloc.pending) void alloc.flush()
   })

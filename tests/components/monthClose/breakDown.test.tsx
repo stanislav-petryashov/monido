@@ -229,6 +229,33 @@ describe('Close month: Break down', () => {
     expect(await screen.findByRole('button', { name: 'Close May 2031' })).toBeInTheDocument()
     expect(writes).toEqual(['/api/month-close/2031-06/draft', '/api/month-close/2031-05/reopen'])
   })
+  it('a connection back while a month is being reopened sends no draft of the month left behind', async () => {
+    const state = { ...ready, lastClosed: { month: '2031-05', reopenable: true } }
+    const gate = deferred<Response>()
+    const writes: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if ((init?.method ?? 'GET') !== 'GET') writes.push(url)
+      if (url.endsWith('/draft')) return jsonResponse({ error: 'offline' }, 500)
+      if (url.endsWith('/reopen')) return gate.promise
+      return jsonResponse(url === '/api/spending' ? withLines([]) : state)
+    }))
+    renderScreen()
+    const field = await screen.findByLabelText('Expense: Quillmark Bank')
+    fireEvent.change(field, { target: { value: '700' } })
+    fireEvent.blur(field)
+    await screen.findByText(/^Not saved/)
+    fireEvent.click(screen.getByRole('button', { name: 'Fix May' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Open the month' }))
+    await waitFor(() => expect(writes.at(-1)).toMatch(/reopen$/))
+    const sent = writes.length
+    act(() => { window.dispatchEvent(new Event('online')) })
+    await act(async () => { await new Promise(r => setTimeout(r, 20)) })
+    expect(writes).toHaveLength(sent)
+    await act(async () => gate.resolve(jsonResponse({ ...state, month: '2031-05', queue: ['2031-05', '2031-06'], lastClosed: null })))
+    expect(await screen.findByRole('button', { name: 'Close May 2031' })).toBeInTheDocument()
+  })
+
   it.each([200, 500])('waits for an old-month allocation PUT (%s) before reopening and prevents a new transition write', async status => {
     let current: MonthCloseState = { ...ready, lastClosed: { month: '2031-05', reopenable: true } }
     const gate = deferred<Response>()
