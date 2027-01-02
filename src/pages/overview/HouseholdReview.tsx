@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Avatar } from '../../components/ui/Avatar'
 import { Link } from '../../components/ui/Link'
 import { SegmentedPills } from '../../components/ui/SegmentedPills'
-import { isMonthChange } from '../../domain/capitalChange'
+import { gapOf, isMonthChange } from '../../domain/capitalChange'
 import { shiftMonth } from '../../domain/dates'
 import { isMaterialGap } from '../../domain/monthClose'
 import { monthFlow } from '../../domain/financialAnalysis'
@@ -71,10 +71,10 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       total = change.end - change.start
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
       // what does not add up is the same figure as in "Close month": the investments whose deposits are not entered apart
-      const noDeposits = change.items.noDeposits ?? [], apart = round2(noDeposits.reduce((sum, i) => sum + i.amount, 0))
+      const noDeposits = change.items.noDeposits ?? [], apart = round2((change.rows.unexplained ?? 0) - gapOf(change))
       if (Math.round(apart)) rows.push({ id: 'noDeposits', name: t('capitalChange.rows.noDeposits'), amount: apart, icon: ICONS.investments, about: twoNames(noDeposits) })
       for (const [id, value] of Object.entries(change.rows)) {
-        const amount = id === 'unexplained' ? round2(value - apart) : value
+        const amount = id === 'unexplained' ? gapOf(change) : value
         // under half a unit is rounding, not a cause
         if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: id === 'unexplained' ? suspects && t(key('check'), { names: suspects }) : about(change, id as ChangeRowKey) })
       }
@@ -117,7 +117,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
       <span className="note">{previous === null ? t(key('month')) : t(key('monthVs'), { inMonth: fmtInMonth(prevMonth), amount: amountText(previous) })}</span>
     </p>
     {note ? <p className="note">{note}</p> : (rows.length > 0 || rest !== 0) && <>
-      <ul className="row-list household-review__rows">{visible.map(row => <li key={row.id} className="row-list__row">
+      <ul className="row-list">{visible.map(row => <li key={row.id} className="row-list__row">
         {row.icon && <Avatar icon={row.icon} color={fixable(row.id, row.amount) ? 'warning' : 'primary'} size="md" />}
         <div className="row-list__text">
           <strong>{fixable(row.id, row.amount)

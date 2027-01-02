@@ -263,8 +263,15 @@ describe('monthCheck', () => {
   it('compares what was recorded with what the accounts gained', () => {
     // 30 in, 14 out, 5 to the loan, 1 early: 10 should be left, the balance grew by 10
     expect(check([row()], { [hint()]: 230 }, [car], [{ amount: 1, currency: 'USD' }]))
-      .toEqual({ currency: 'USD', accounts: 1, income: 30, expense: 14, loans: 5, early: 1, expected: 10, actual: 10, gap: 0, material: false, depositsUnknown: false })
+      .toEqual({ currency: 'USD', accounts: 1, income: 30, expense: 14, loans: 5, early: 1, borrowed: 0, bought: 0, expected: 10, actual: 10, gap: 0, material: false, depositsUnknown: false })
     expect(check([row()], { [hint()]: 234 }, [car])).toMatchObject({ expected: 11, actual: 6, gap: 5, material: true })
+  })
+  it('a loan issued in the month came to the accounts, a property bought left them', () => {
+    const of = (moves: { borrowed: { amount: number; currency: string }[]; bought: { amount: number; currency: string }[] }) =>
+      monthCheck([row()], { [hint()]: 224 }, [], [], {}, 'USD', moves)
+    expect(of({ borrowed: [], bought: [] })).toMatchObject({ gap: 0 })
+    expect(of({ borrowed: [{ amount: 400, currency: 'USD' }], bought: [] })).toMatchObject({ borrowed: 400, bought: 0, expected: 416, gap: 400, material: true })
+    expect(of({ borrowed: [{ amount: 400, currency: 'USD' }], bought: [{ amount: 400, currency: 'USD' }] })).toMatchObject({ bought: 400, gap: 0 })
   })
   it('counts only the accounts filled in', () => {
     const rows = [row(), row({ name: 'Deposit', balance: null, active: 1000 })]

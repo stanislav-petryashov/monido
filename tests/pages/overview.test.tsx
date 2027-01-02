@@ -104,6 +104,15 @@ describe('Overview', () => {
     expect(trend()).toBe(year) // the history has two months: both windows show them
   })
 
+  it('the goals card leads to all the goals once it does not show them all', () => {
+    const items = ['a', 'b', 'c', 'd'].map(id => goalItem(id, `Goal ${id}`, 10000, 2500, '2033-05-31'))
+    const { unmount } = renderPage(<Overview />, withGoals({}, items))
+    expect(screen.getByRole('link', { name: 'All goals (4)' })).toHaveAttribute('href', '/goals')
+    unmount()
+    renderPage(<Overview />, withGoals({}, items.slice(0, 3)))
+    expect(screen.queryByRole('link', { name: /^All goals/ })).toBeNull()
+  })
+
   it('says how much net worth grew over the months it knows', () => {
     const point = (date: string, netWorth: number) => ({ date, netWorth, assets: netWorth, liabilities: 0 })
     const caption = (history: ReturnType<typeof point>[]) => {

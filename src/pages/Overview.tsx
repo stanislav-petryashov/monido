@@ -84,14 +84,13 @@ export function Overview() {
       {/* on a phone what can be spent comes before the month's long review */}
       {phone && spending}
       <div className="overview-pair">
-        {owner === null && <HouseholdReview snapshot={snapshot} />}
+        {owner === null && <div className="overview-pair__side"><HouseholdReview snapshot={snapshot} />{payments}</div>}
         <div className="overview-pair__side">
           {!phone && spending}
           {cardsAt('beside')}
           {owner !== null && payments}
         </div>
       </div>
-      {owner === null && payments}
       {cardsAt('family')}
     </div>
   )

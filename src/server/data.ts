@@ -4,7 +4,7 @@ import { readSetting } from './familyCurrency'
 import type { AvailabilityAssessment } from '../domain/availability'
 import type { LoanEarlyPayment, LoanRow } from '../domain/loans'
 import type { AccountClosure, ClosedMonth } from '../domain/monthClose'
-import type { AccountTransferInput, AssetInput, CashflowInput, CategoryFlow, CategoryKind, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, SpendingCategory } from '../domain/types'
+import type { AccountTransferInput, AssetInput, CashflowInput, CategoryFlow, CategoryKind, CategorySpendingInput, FinanceRows, FlowLineInput, LoanPaymentInput, RealEstateInput, SpendingCategory } from '../domain/types'
 
 export const str = (v: unknown) => String(v ?? '')
 const num = (v: unknown) => Number(v ?? 0)
@@ -110,6 +110,14 @@ export async function loadAvailability(db: Database): Promise<AvailabilityAssess
   }))
 }
 
+export async function loadRealEstate(db: Database): Promise<RealEstateInput[]> {
+  return (await allRows(db, 'SELECT * FROM real_estate')).map(r => ({
+    name: str(r.name), purchase_date: day(r.purchase_date), purchase_price: num(r.purchase_price),
+    purchase_currency: str(r.purchase_currency), valuation_year: num(r.valuation_year),
+    value: num(r.value), currency: str(r.currency), member: r.member == null ? null : str(r.member),
+  }))
+}
+
 /** Every table the snapshot needs, normalized to domain input rows. */
 export async function loadAll(db: Database): Promise<FinanceRows> {
   const [assets, cashflow, loanPayments, categories, categorySpending, flowLines, realEstate, loans, earlyPayments, transfers, availability, goals, parameters, closedMonths, closures, trackFlows, currencies, members] = await Promise.all([
@@ -119,7 +127,7 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     allRows(db, 'SELECT id, name, kind, flow, one_off FROM spending_categories ORDER BY id'),
     allRows(db, 'SELECT date, category_id, source, amount, currency FROM category_spending'),
     allRows(db, 'SELECT date, bank, member, category_id, amount FROM flow_lines'),
-    allRows(db, 'SELECT * FROM real_estate'),
+    loadRealEstate(db),
     loadLoans(db),
     loadEarlyPayments(db),
     allRows(db, 'SELECT date, name, member, amount, currency FROM account_transfers'),
@@ -145,11 +153,7 @@ export async function loadAll(db: Database): Promise<FinanceRows> {
     flowLines: flowLines.map((r): FlowLineInput => ({
       date: day(r.date), bank: str(r.bank), member: str(r.member), category_id: num(r.category_id), amount: num(r.amount),
     })),
-    realEstate: realEstate.map(r => ({
-      name: str(r.name), purchase_date: day(r.purchase_date), purchase_price: num(r.purchase_price),
-      purchase_currency: str(r.purchase_currency), valuation_year: num(r.valuation_year),
-      value: num(r.value), currency: str(r.currency), member: r.member == null ? null : str(r.member),
-    })),
+    realEstate,
     loans,
     earlyPayments,
     accountTransfers: transfers.map((r): AccountTransferInput => ({ date: day(r.date), name: str(r.name), member: str(r.member), amount: num(r.amount), currency: str(r.currency) })),

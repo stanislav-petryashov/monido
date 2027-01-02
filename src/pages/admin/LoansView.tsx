@@ -58,6 +58,7 @@ export function LoansView() {
   const masked = useMoney()
   const write = useSnapshotWrite(WRITES)
   const snapshot = useSnapshot().data
+  const lastIncome = useSnapshot(s => s.cashflow.closedMonth?.income).data
   /** The edit form's save: a second submit while one is being written is ignored */
   const [runSave, saving, savePending] = useSingleFlight()
   const [runNew, creating, newPending] = useSingleFlight()
@@ -306,6 +307,9 @@ export function LoansView() {
 
   const money = (v: number) => masked(v, selectedLoan?.currency ?? '')
   const totals = familyTotals(items, snapshot, today)
+  // the share of the payments shown beside it, a loan just added included: the health metric holds the closed month's
+  const paymentShare = lastIncome && totals.payment !== null && totals.currency === snapshot?.baseCurrency
+    ? totals.payment / lastIncome * 100 : snapshot?.health?.metrics.debt_payment_ratio?.value ?? null
 
   const listed: ListLoan[] = items.map(({ loan, schedule: rows }) => {
     const isClosed = loan.status === 'closed'
@@ -346,7 +350,7 @@ export function LoansView() {
         members={snapshot?.members ?? members}
         totals={scheduleReady ? {
           date: todayIso, currency: totals.currency, balance: totals.balance, payment: totals.payment, endsNext: totals.endsNext,
-          share: snapshot?.health?.metrics.debt_payment_ratio?.value ?? null,
+          share: paymentShare,
         } : null}
         selected={pane.visible ? selectedName : null}
         onSelect={name => { if (name === selectedName) { pane.open(); return }; void discard(() => { cancelEditors(); selection.choose(name); pane.open() }) }}

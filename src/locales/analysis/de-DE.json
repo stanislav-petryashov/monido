@@ -104,6 +104,7 @@
       "comparedPerMonth": "im Vergleich zu {{period}}, pro Monat",
       "noBase": "kein Vergleich",
       "same": "gleich",
+      "notSplit": "nicht aufgeteilt",
       "noCompareBase": "{{period}}: zu wenige Monate mit Kategorien zum Vergleichen.",
       "againstUsualShort": "Unterschied zum Üblichen: {{count}} Mon. vor {{month}}",
       "againstUsualShortPerMonth": "Unterschied zum Üblichen, pro Monat: {{count}} Mon. vor {{month}}"

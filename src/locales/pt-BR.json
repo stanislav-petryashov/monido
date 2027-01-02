@@ -39,6 +39,7 @@
     "unsaved": {
       "title": "Descartar as alterações não salvas?",
       "text": "As alterações não salvas podem se perder quando você sair.",
+      "keep": "Continuar editando",
       "discard": "Descartar alterações"
     },
     "overQuarter": "em 3 meses",
@@ -796,6 +797,7 @@
         "goals": "Metas da família",
         "amount": "{{current}} de {{target}}",
         "short": "Para cumprir todas as metas no prazo, faltam {{amount}} por mês.",
+        "allGoals": "Todas as metas ({{total}})",
         "amountBy": "{{amount}}, {{by}}",
         "shortOne": "Para cumprir no prazo, faltam {{amount}} por mês."
       },

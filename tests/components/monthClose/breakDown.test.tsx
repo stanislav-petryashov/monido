@@ -397,7 +397,7 @@ describe('Close month: Break down', () => {
     const input = screen.getByLabelText('Name')
     fireEvent.change(input, { target: { value: 'Unadded' } })
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
     expect(input).toHaveValue('Unadded')
     await act(async () => { await applyFamilyLanguage('ru-RU') })
     try {

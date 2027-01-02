@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- "Overview": the goals card leads to all the goals when there are more than three.
 - "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it. Under it, what each person can spend, by what they usually do. One person's "Overview" shows that person's part. On a phone the card stands before the month's review.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 - Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with what it "was" last month in grey.
@@ -36,6 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Close month": a loan issued in the month and a property bought in it are lines of "Does June add up?", so the check and "Unexplained" on "Overview" give the same figure.
+- "Close month": when every month is closed and the last one does not add up, the page says by how much, with "Fix"; "Unexplained" used to lead to "All months are closed" alone.
+- "Loans": the payments' share of income follows the payments beside it, a loan just added included.
+- "Income and expenses": while part of the month is not split, a category without an amount says "not split" instead of a drop to 0.
+- Without a connection a change says at once that it is not saved instead of waiting with the button off; "Close month" saves by itself once the connection is back.
+- Leaving a form with unsaved changes: the button that stays is "Keep editing", not a second "Cancel".
+- "Categories": what an account has left starts with "not split".
 - "Categories": saving added lines without an amount no longer says "Categories saved"; the empty fields are marked.
 - "Loans": a new loan without its amount, rate, term or issue date names the empty fields instead of a general error.
 - "Income and expenses": a year or a quarter compared with another says that the difference is a month's; categories are not compared with a period split in fewer than half of its months, such as one December for a whole year.

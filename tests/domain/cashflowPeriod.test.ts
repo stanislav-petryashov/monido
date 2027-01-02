@@ -109,6 +109,15 @@ describe('categoryUsual', () => {
     expect(row).toMatchObject({ value: 0, perMonth: 0, usual: 50, delta: -50 })
   })
 
+  it('no drop to 0 while the amount may be in what is not split', () => {
+    const prior = [month('2030-01', [cat(1, 40), cat(2, 50)]), month('2030-02', [cat(1, 60), cat(2, 50)])]
+    const of = (over: Partial<CategorisedMonth>) => categoryUsual([...prior, month('2030-03', [cat(1, 10)], over)], ['2030-03']).rows
+    expect(of({ unallocatedBase: 90 }).find(r => r.id === 2)).toMatchObject({ unsplit: true, delta: null })
+    // a category that has its line is compared as it is
+    expect(of({ unallocatedBase: 90 }).find(r => r.id === 1)).toMatchObject({ unsplit: false, delta: -40 })
+    expect(of({ unallocatedBase: 0 }).find(r => r.id === 2)).toMatchObject({ unsplit: false, delta: -50 })
+  })
+
   it('a fully split month without the category is a 0 in its usual; a partly split one says nothing', () => {
     const split = { unallocatedBase: 0 }
     const now = month('2030-07', [cat(1, 40), cat(9, 10)])

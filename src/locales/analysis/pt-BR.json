@@ -105,6 +105,7 @@
       "comparedPerMonth": "comparado com {{period}}, por mês",
       "noBase": "sem base",
       "same": "igual",
+      "notSplit": "não dividido",
       "noCompareBase": "Há poucos meses com categorias em {{period}} para comparar.",
       "againstUsualShort": "diferença para o habitual: {{count}} m. antes de {{month}}",
       "againstUsualShortPerMonth": "diferença para o habitual, por mês: {{count}} m. antes de {{month}}"

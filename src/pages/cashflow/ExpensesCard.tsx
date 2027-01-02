@@ -55,7 +55,7 @@ export function ExpensesCard({ expenses, against, usualMonths, flows, months, si
     onToggle(null)
   }
 
-  const deltaText = (r: CategoryRow) => (r.usual === null ? t(against ? 'cashflowPage.expenses.noBase' : 'cashflowPage.expenses.noUsual') : r.delta === null ? '' : Math.round(r.delta) === 0 ? t(against ? 'cashflowPage.expenses.same' : 'cashflowPage.expenses.asUsual') : signed(r.delta, plain))
+  const deltaText = (r: CategoryRow) => (r.unsplit ? t('cashflowPage.expenses.notSplit') : r.usual === null ? t(against ? 'cashflowPage.expenses.noBase' : 'cashflowPage.expenses.noUsual') : r.delta === null ? '' : Math.round(r.delta) === 0 ? t(against ? 'cashflowPage.expenses.same' : 'cashflowPage.expenses.asUsual') : signed(r.delta, plain))
 
   return (
     <section className="card card--p" aria-labelledby="cf-expenses" onKeyDown={onKeyDown}>
@@ -87,7 +87,7 @@ export function ExpensesCard({ expenses, against, usualMonths, flows, months, si
                     ref={el => { if (el) rowRefs.current.set(r.id, el); else rowRefs.current.delete(r.id) }} onClick={() => onToggle(open === r.id ? null : r.id)}>
                     <span className="cf-row__name">{categoryTitle(t, r)}</span>
                     <span className="cf-row__bar progress-track" aria-hidden="true"><i style={{ width: `${r.bar}%` }} /></span>
-                    <span className="cf-row__value num">{money(r.value)}</span>
+                    <span className="cf-row__value num">{money(r.unsplit ? null : r.value)}</span>
                     {compare && <span className="cf-row__delta note">{deltaText(r)}</span>}
                   </button>
                   {open === r.id && detail(r)}

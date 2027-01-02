@@ -50,7 +50,7 @@ export function CategoryDetail({ row, against, name, series, sources, months, pe
   const Y = (v: number) => H - BOTTOM - (v / max) * (H - BOTTOM - TOP)
   const top = series.top
   const sentence = [
-    t(months.length > 1 ? 'cashflowPage.category.summaryPerMonth' : 'cashflowPage.category.summary', { name, amount: money(row.value), period: periodName, perMonth: money(row.perMonth) }),
+    t(months.length > 1 ? 'cashflowPage.category.summaryPerMonth' : 'cashflowPage.category.summary', { name, amount: money(row.unsplit ? null : row.value), period: periodName, perMonth: money(row.unsplit ? null : row.perMonth) }),
     row.usual === null ? null : against ? t(months.length > 1 ? 'cashflowPage.category.againstPerMonth' : 'cashflowPage.category.against', { period: against, usual: fmt(row.usual) }) : t('cashflowPage.category.usual', { usual: fmt(row.usual), count: row.usualCount }),
     top && top.value > 2 * (row.usual || top.value) ? t('cashflowPage.category.top', { month: fmtMonth(top.month), amount: fmt(top.value) }) : null,
   ].filter(Boolean).join(' ')

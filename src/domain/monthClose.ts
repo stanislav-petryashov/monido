@@ -392,6 +392,10 @@ export interface MonthCheck {
   loans: number
   /** Early loan repayments of the month: they leave the accounts without being an expense */
   early: number
+  /** The principal of the loans issued in the month: it comes to the accounts without being income */
+  borrowed: number
+  /** The value of the property bought in the month: it leaves the accounts without being an expense */
+  bought: number
   expected: number
   /** The accounts' gain at the month-end rate, so a rate change is no gain; an investment account counts its deposits and its own income, not its prices */
   actual: number
@@ -411,6 +415,7 @@ export const isMaterialGap = (gap: number, moved: number): boolean => Math.abs(g
 /** Null when nothing is filled in yet or a currency has no rate. */
 export function monthCheck(
   rows: DraftRow[], hints: Record<AccountKey, number>, loans: DraftLoanPayment[], early: { amount: number; currency: string }[], rates: Rates, base: string,
+  moves: { borrowed: { amount: number; currency: string }[]; bought: { amount: number; currency: string }[] } = { borrowed: [], bought: [] },
 ): MonthCheck | null {
   const done = rows.filter(r => !missingFields(r).length)
   if (!done.length) return null
@@ -425,11 +430,12 @@ export function monthCheck(
   const expense = round2(total(done, r => r.expense ?? 0))
   const paid = round2(total(loans, l => l.amount ?? 0))
   const prepaid = round2(total(early, e => e.amount))
+  const borrowed = round2(total(moves.borrowed, m => m.amount)), bought = round2(total(moves.bought, m => m.amount))
   const actual = round2(total(done, r => (tracksTransfers(r.class)
     ? (r.deposited ?? 0) + incomeOf(r) - (r.expense ?? 0)
     : r.balance! - (hints[keyOf(r)] ?? 0))))
   if (unknown) return null
-  const expected = round2(income - expense - paid - prepaid)
+  const expected = round2(income - expense - paid - prepaid + borrowed - bought)
   const gap = round2(expected - actual)
   const material = isMaterialGap(gap, income + expense + paid + prepaid)
   // only an account that moves the gap the way it went explains it
@@ -441,7 +447,7 @@ export function monthCheck(
   })
   const suspect = suspects.find(s => s.why === 'zeros') ?? suspects[0]
   return {
-    currency: base, accounts: done.length, income, expense, loans: paid, early: prepaid, expected, actual, gap,
+    currency: base, accounts: done.length, income, expense, loans: paid, early: prepaid, borrowed, bought, expected, actual, gap,
     material, ...(suspect && { suspect }),
     depositsUnknown: done.some(r => tracksTransfers(r.class) && !filled(r.deposited ?? null)),
   }

@@ -103,6 +103,7 @@
       "comparedPerMonth": "与{{period}}相比（每月）",
       "noBase": "无可对比",
       "same": "持平",
+      "notSplit": "未拆分",
       "noCompareBase": "{{period}}有分类的月份太少，无法对比。",
       "againstUsualShort": "与平常的差额：{{month}}前{{count}}个月",
       "againstUsualShortPerMonth": "与平常的差额（每月）：{{month}}前{{count}}个月"

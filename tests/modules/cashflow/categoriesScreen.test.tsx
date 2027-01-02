@@ -130,10 +130,10 @@ describe('the categories screen on the demo family', () => {
     render()
     const rows = within(await table()).getAllByRole('listitem')
     expect(rows.map(r => `${r.querySelector('strong')!.textContent}: ${[...r.querySelectorAll('.note')].map(x => x.textContent).join('; ')}`)).toEqual([
-      'Bluefinch High-Yield Savings: expenses: $510 left',
-      'Harborline Checking: income: $280 left, expenses: $300',
+      'Bluefinch High-Yield Savings: not split: expenses $510',
+      'Harborline Checking: not split: income $280, expenses $300',
       'Kestrel Brokerage: all split',
-      'Rheinau Bank: expenses: €290 left',
+      'Rheinau Bank: not split: expenses €290',
       'Loan payments: split by themselves',
       'Brisaluna card (Annika): ',
       'Harborline card (Ryan): ',

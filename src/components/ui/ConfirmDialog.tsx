@@ -35,7 +35,7 @@ export function ConfirmDialog({ options, onAnswer }: { options: ConfirmOptions; 
         <h2 id={titleId} className="confirm-dialog__title">{options.title}</h2>
         {options.text && <p id={textId} className="confirm-dialog__text">{options.text}</p>}
         <div className="confirm-dialog__actions">
-          <button ref={cancelRef} type="button" className="btn btn--ghost" onClick={() => close('cancel')}>{t('common.cancel')}</button>
+          <button ref={cancelRef} type="button" className="btn btn--ghost" onClick={() => close('cancel')}>{options.cancelLabel ?? t('common.cancel')}</button>
           <button type="button" className={tone.button} onClick={e => { if (e.detail < 2) close('confirm') }}>{options.confirmLabel}</button>
         </div>
       </div>

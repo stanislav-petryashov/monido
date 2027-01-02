@@ -13,7 +13,7 @@ export function useUnsavedChanges(atRisk: boolean): { confirmDiscard: () => Prom
     if (pending.current) return pending.current
     const answer = confirm({
       title: t('common.unsaved.title'), text: t('common.unsaved.text'),
-      confirmLabel: t('common.unsaved.discard'), tone: 'warning',
+      confirmLabel: t('common.unsaved.discard'), cancelLabel: t('common.unsaved.keep'), tone: 'warning',
     }).finally(() => { pending.current = null })
     pending.current = answer
     return answer

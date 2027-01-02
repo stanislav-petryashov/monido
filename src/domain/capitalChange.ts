@@ -35,6 +35,9 @@ export const addedOf = (m: { rows: Partial<Record<ChangeRowKey, number>> }) => p
 /** What markets and rates did: investment returns, exchange rates and property revaluation */
 export const marketsOf = (m: { rows: Partial<Record<ChangeRowKey, number>> }) => part(m, ['investments', 'fx', 'property'])
 
+/** What "Close month" says does not add up: the unexplained rest less the investments whose deposits were not entered */
+export const gapOf = (m: MonthChange) => round2((m.rows.unexplained ?? 0) - (m.items.noDeposits ?? []).reduce((a, i) => a + i.amount, 0))
+
 const sum = (xs: number[]) => round2(xs.reduce((a, b) => a + b, 0))
 
 export function monthChange(input: MonthChangeInput): MonthChange | MonthChangeGap {

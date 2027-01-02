@@ -71,7 +71,7 @@ describe('Loans screen', () => {
     await editLoan()
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Draft A' } })
     fireEvent.click(screen.getByRole('button', { name: /B/ }))
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Keep editing' }))
     tables.loans = tables.loans.filter(row => row.name !== 'A')
     await act(async () => { await client.invalidateQueries({ queryKey: ['admin', 'loans'] }) })
     await waitFor(() => expect(screen.queryByRole('button', { name: /^A / })).toBeNull())
