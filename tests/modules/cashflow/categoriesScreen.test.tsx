@@ -165,6 +165,22 @@ describe('the categories screen on the demo family', () => {
     expect(sent.base).toEqual(spending.accounts.find(a => a.month === '2026-09' && a.bank === 'Harborline Checking')!.items)
   })
 
+  it('Save with an empty line and nothing else does not say "saved": the line is marked', async () => {
+    const calls = stub()
+    render()
+    fireEvent.click(await screen.findByRole('button', { name: HARBORLINE }))
+    const editor = await screen.findByRole('form', { name: HARBORLINE_FORM })
+    fireEvent.click(within(editor).getByRole('button', { name: 'Add expense line' }))
+    fireEvent.submit(editor)
+    expect(await within(editor).findByText('Enter the amount or remove the line')).toBeInTheDocument()
+    expect(calls).toHaveLength(0)
+    const amounts = within(editor).getAllByLabelText(/^Amount: Expense line/)
+    fireEvent.change(amounts.at(-1)!, { target: { value: '300' } })
+    expect(within(editor).queryByText('Enter the amount or remove the line')).toBeNull()
+    fireEvent.submit(editor)
+    await waitFor(() => expect(calls).toHaveLength(1))
+  })
+
   it('a 409 row_changed keeps the editor with what was typed and says so', async () => {
     stub(() => jsonResponse({ error: { code: 'row_changed' } }, 409))
     render()

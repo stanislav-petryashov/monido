@@ -87,7 +87,7 @@ describe('the summary', () => {
 
   it('a longer period speaks of its average month, and names the month its button splits', () => {
     const card = page('?p=quarter')
-    expect(facts()).toMatchObject({ 'Came in$13,997 a month': '$41,991+$23' })
+    expect(facts()).toMatchObject({ 'Came in$13,997 a month': '$41,991+$23 a month' })
     expect(card.getByRole('link', { name: 'Split $1,144 of September' })).toBeInTheDocument()
   })
 

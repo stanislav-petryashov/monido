@@ -2,6 +2,7 @@
   "data": {
     "common": {
       "saving": "Saving…",
+      "required": "Fill in this field",
       "edit": "Edit",
       "delete": "Delete",
       "saveFailed": "Could not save",
@@ -1064,6 +1065,8 @@
         "noTotal": "Of —: {{allocated}} split",
         "over": "Of {{total}}: {{allocated}} split, more than the total: lower a line or raise the total",
         "overNoTotal": "Of —: {{allocated}} split, more than a total filled in: lower a line or raise the total",
+        "needAmount": "Enter the amount or remove the line",
+        "was": "was {{amount}}",
         "flowOf": "{{flow}}: {{allocated}} of {{total}} split",
         "flowNoTotal": "{{flow}}: total not filled in",
         "flowNoTotalAllocated": "{{flow}}: {{allocated}} split, total not filled in",

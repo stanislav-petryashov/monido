@@ -133,6 +133,8 @@ describe('monthChange', () => {
   it('leaves an investment account without a transfer row to unexplained and names it', () => {
     const m = change(brokerMonth([]))
     expect(m.rows).toMatchObject({ investments: 0, unexplained: 25_000 })
+    // the account's own growth apart, the rest is −30 000: what the month's check, which counts no prices, says is missing
+    expect(m.items.noDeposits).toMatchObject([{ name: 'Broker', amount: 55_000 }])
     expect(m.candidates).toContainEqual({ name: 'Broker', member: 'Ira', reason: 'no_transfer', change: 60_000 })
   })
 

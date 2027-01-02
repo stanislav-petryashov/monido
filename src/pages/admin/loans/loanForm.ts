@@ -58,6 +58,15 @@ const LOAN_AMOUNTS = ['principal', 'monthly_payment']
 /** True when an amount field of the loan holds text parseAmount refuses; such a form is not saved. */
 export const loanAmountInvalid = (data: Fields): boolean => amountsInvalid(data, LOAN_AMOUNTS)
 
+/** The fields the server refuses a loan without, the name and the owner apart; the payment waits for the amount and the term it is calculated from */
+const REQUIRED = ['principal', 'rate', 'term_months', 'issue_date'] as const
+export const loanFieldMissing = (data: Fields, field: string): boolean => {
+  const empty = (f: string) => !(data[f] ?? '').trim()
+  if (field === 'monthly_payment') return empty(field) && formulaPayment(data) !== undefined
+  return (REQUIRED as readonly string[]).includes(field) && empty(field)
+}
+export const loanIncomplete = (data: Fields): boolean => [...REQUIRED, 'monthly_payment'].some(f => loanFieldMissing(data, f))
+
 /** True when the form's term is over MAX_TERM_MONTHS (35 years): such a form is not saved, the server refuses it too */
 export const termTooLong = (data: Fields): boolean => (parseDecimal(data.term_months ?? '') ?? 0) > MAX_TERM_MONTHS
 

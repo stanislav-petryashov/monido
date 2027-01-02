@@ -56,6 +56,18 @@ describe('a month that does not add up', () => {
     expect(screen.getByText('check Quillmark Bank, Orb Card, +1')).toBeVisible()
   })
 
+  it('investments without their deposits are a row apart: the rest is the figure Close month gives', () => {
+    const last = snapshot.capitalChange.at(-1) as MonthChange
+    const noDeposits = [{ kind: 'account' as const, name: 'Broker', member: '', currency: 'USD', amount: 1200 }]
+    show({ ...snapshot, capitalChange: [...snapshot.capitalChange.slice(0, -1), { ...last, rows: { ...last.rows, unexplained: 5000 }, items: { ...last.items, noDeposits },
+      candidates: [{ name: 'Broker', member: '', reason: 'no_transfer', change: 1200 }, { name: 'Cash', member: '', reason: 'no_record', change: 10 }] }] })
+    expect(screen.getByRole('link', { name: 'Unexplained, +$3,800. Fix September' })).toBeVisible()
+    expect(screen.getByText('check Cash')).toBeVisible()
+    const row = screen.getByText('Investments, deposits not entered').closest('li')!
+    expect(row).toHaveTextContent('Broker')
+    expect(row).toHaveTextContent('+$1,200')
+  })
+
   it('a small difference, a viewer and an earlier month get a plain row', () => {
     const { unmount } = show(off(2))
     expect(screen.getByText('Unexplained')).toBeVisible()

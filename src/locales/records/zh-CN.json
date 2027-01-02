@@ -2,6 +2,7 @@
   "data": {
     "common": {
       "saving": "正在保存…",
+      "required": "请填写此项",
       "edit": "编辑",
       "delete": "删除",
       "saveFailed": "无法保存",
@@ -1019,6 +1020,8 @@
         "noTotal": "共 —：已拆分{{allocated}}",
         "over": "共{{total}}：已拆分{{allocated}}，超过总额：请减少某一行或提高总额",
         "overNoTotal": "共 —：已拆分{{allocated}}，超过已填写的总额：请减少某一行或提高总额",
+        "needAmount": "请输入金额或移除该行",
+        "was": "之前{{amount}}",
         "flowOf": "{{flow}}：已拆分{{allocated}}/{{total}}",
         "flowNoTotal": "{{flow}}：未填写总额",
         "flowNoTotalAllocated": "{{flow}}：已拆分{{allocated}}，未填写总额",

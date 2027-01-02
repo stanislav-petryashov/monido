@@ -35,7 +35,7 @@ export function LoanFormFields({ data, setData, currencies, members, adding = fa
           <div key={f} className={f === 'name' || f === 'member' || f === 'type' ? 'ln-form__wide' : undefined}>
             {f === 'member' ? <OwnerField value={data.member ?? (adding && members.length === 1 ? members[0] : '')} members={members} submitted={tried} onChange={v => setData(d => ({ ...d, member: v }))} /> : <Field label={t(label)} group={f === 'type'} hideLabel {...(f === 'name' && { error: nameMissing ? t('data.loans.needName') : undefined })}>
               <LoanFieldInput field={f} data={data} setData={setData} label={t(label)} unit={loanUnit(f, data.currency ?? (adding ? defaultCurrency : undefined))}
-                currencies={currencies} adding={adding} defaultCurrency={defaultCurrency} submitted={submitted} invalid={f === 'name' && nameMissing} />
+                currencies={currencies} adding={adding} defaultCurrency={defaultCurrency} submitted={submitted} tried={tried} invalid={f === 'name' && nameMissing} />
             </Field>}
           </div>
         ))}

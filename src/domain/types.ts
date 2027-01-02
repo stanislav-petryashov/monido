@@ -215,7 +215,8 @@ export interface MonthChange {
   form: 'tracked' | 'balances'
   start: number; end: number
   rows: Partial<Record<ChangeRowKey, number>>
-  items: Partial<Record<'debtPaid' | 'fx' | 'property' | 'investments', ChangeItem[]>>
+  /** `noDeposits`: a part of `unexplained`, what the investment accounts whose deposits were not entered gained */
+  items: Partial<Record<'debtPaid' | 'fx' | 'property' | 'investments' | 'noDeposits', ChangeItem[]>>
   pairs: ChangePair[]
   candidates: ChangeCandidate[]
   /** Base units per unit of each foreign currency held at both ends */

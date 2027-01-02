@@ -8,7 +8,7 @@ import { parseDecimal } from '../amount'
 import { AmountInput } from '../ui/AmountInput'
 import { DateInput } from '../ui/DateInput'
 import { NumberInput } from '../ui/NumberInput'
-import { followPayment, formulaPayment, HIGH_RATE, LOAN_FORM, LOAN_TYPE_OPTIONS, paymentFollows, rateCheck, type Fields } from './loanForm'
+import { followPayment, formulaPayment, HIGH_RATE, LOAN_FORM, LOAN_TYPE_OPTIONS, loanFieldMissing, paymentFollows, rateCheck, type Fields } from './loanForm'
 import { Field } from '../ui/Field'
 import { OptionPicker } from '../ui/OptionPicker'
 import { isOptionGroup } from '../ui/optionGroup'
@@ -26,6 +26,8 @@ interface LoanFieldInputProps {
   /** The new loan's currency until one is chosen: the family currency when listed, else the first */
   defaultCurrency?: string
   submitted?: boolean
+  /** A save was tried: an empty required field says so */
+  tried?: boolean
   /** The plain text field (the name) is refused: the words are under it, in Field */
   invalid?: boolean
   /** The caption, for the fields that name themselves (AmountInput, NumberInput, DateInput, TermInput) */
@@ -42,9 +44,12 @@ interface LoanFieldInputProps {
  * payment ("Calculated from the amount, rate and term" under it); a payment typed from the bank stays when the loan changes, and a "Use the
  * formula" link under it brings the formula back. A rate that looks like a fraction or a typo is said under the rate.
  */
-export function LoanFieldInput({ field: f, data, setData, currencies, adding = false, defaultCurrency, submitted = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
+export function LoanFieldInput({ field: f, data, setData, currencies, adding = false, defaultCurrency, submitted = false, tried = false, invalid = false, label, unit, ...aria }: LoanFieldInputProps) {
   const { t } = useTranslation()
   const money = useMoney()
+  const missing = tried && loanFieldMissing(data, f)
+  /** What NumberInput and the inputs over it take to say the field is empty */
+  const required = missing ? { submitted: true, invalid: true, errorLine: true, invalidMessage: t('data.common.required') } : {}
   const set = (value: string) => setData(d => ({ ...d, [f]: value }))
   /** A change of the principal, the rate or the term: the payment follows it while it is the formula one */
   const setLoan = (field: string) => (value: string) => setData(d => followPayment(d, { ...d, [field]: value }))
@@ -61,14 +66,15 @@ export function LoanFieldInput({ field: f, data, setData, currencies, adding = f
     </Select>
   )
   if (f === 'issue_date') return (
-    <DateInput label={label} {...aria} value={data[f] ?? ''} onChange={set} />
+    <DateInput label={label} submitted={missing} requiredMessage={missing ? t('data.common.required') : undefined} {...aria} value={data[f] ?? ''} onChange={set} />
   )
   if (f === 'principal') return (
-    <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} describedBy={aria['aria-describedby']}
+    <AmountInput {...required} label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} describedBy={aria['aria-describedby']}
       unitSelect={<UnitSelect label={t('common.currency')} options={currencies} value={data.currency ?? (adding ? defaultCurrency : undefined) ?? ''} onChange={v => setData(d => ({ ...d, currency: v }))} />} />
   )
   if (f === 'term_months') return (
-    <TermInput submitted={submitted} invalid={submitted && Number(data[f] ?? 0) > MAX_TERM_MONTHS} invalidMessage={t('data.loans.termTooLong', { years: fmtNum(MAX_TERM_MONTHS / 12), months: fmtNum(MAX_TERM_MONTHS) })} label={label} aria-describedby={aria['aria-describedby']} value={data[f] ?? ''} onChange={setLoan(f)} />
+    <TermInput submitted={submitted || missing} invalid={missing || (submitted && Number(data[f] ?? 0) > MAX_TERM_MONTHS)}
+      invalidMessage={missing ? t('data.common.required') : t('data.loans.termTooLong', { years: fmtNum(MAX_TERM_MONTHS / 12), months: fmtNum(MAX_TERM_MONTHS) })} label={label} aria-describedby={aria['aria-describedby']} value={data[f] ?? ''} onChange={setLoan(f)} />
   )
   if (f === 'rate') {
     const rate = parseDecimal(data[f] ?? '')
@@ -82,7 +88,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, adding = f
       </>
     ) : check?.kind === 'high' ? <span className="field__check">{t('data.loans.rateHigh', { max: fmtNum(HIGH_RATE) })}</span> : undefined
     return (
-      <NumberInput label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} decimals={3} hint={hint} describedBy={aria['aria-describedby']} />
+      <NumberInput {...required} label={label} unit={unit} value={data[f] ?? ''} onChange={setLoan(f)} decimals={3} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
   if (f === 'monthly_payment') {
@@ -93,7 +99,7 @@ export function LoanFieldInput({ field: f, data, setData, currencies, adding = f
       </button>
     )
     return (
-      <AmountInput label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
+      <AmountInput {...required} label={label} unit={unit} value={data[f] ?? ''} onChange={set} hint={hint} describedBy={aria['aria-describedby']} />
     )
   }
   return <input className="admin-input" placeholder=" " {...aria} aria-invalid={invalid || undefined} maxLength={f === 'name' ? NAME_MAX : undefined} value={data[f] ?? ''} onChange={e => set(e.target.value)} />

@@ -2,6 +2,7 @@
   "data": {
     "common": {
       "saving": "Wird gespeichert…",
+      "required": "Füllen Sie dieses Feld aus",
       "edit": "Bearbeiten",
       "delete": "Löschen",
       "saveFailed": "Speichern fehlgeschlagen",
@@ -1064,6 +1065,8 @@
         "noTotal": "Von —: {{allocated}} aufgeteilt",
         "over": "Von {{total}}: {{allocated}} aufgeteilt, mehr als die Summe: Senken Sie eine Zeile oder erhöhen Sie die Summe",
         "overNoTotal": "Von —: {{allocated}} aufgeteilt, mehr als eine eingetragene Summe: Senken Sie eine Zeile oder erhöhen Sie die Summe",
+        "needAmount": "Geben Sie den Betrag ein oder entfernen Sie die Zeile",
+        "was": "war {{amount}}",
         "flowOf": "{{flow}}: {{allocated}} von {{total}} aufgeteilt",
         "flowNoTotal": "{{flow}}: Summe nicht ausgefüllt",
         "flowNoTotalAllocated": "{{flow}}: {{allocated}} aufgeteilt, Summe nicht ausgefüllt",

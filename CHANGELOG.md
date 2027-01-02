@@ -9,15 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it. Under it, what each person can spend, by what they usually do.
+- "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it. Under it, what each person can spend, by what they usually do. One person's "Overview" shows that person's part. On a phone the card stands before the month's review.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
-- Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with last month's in grey.
+- Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with what it "was" last month in grey.
 
 ### Changed
 
 - On a phone "Goals" takes the place of "Assets" in the bottom bar ("Assets" is under "More"), and the menu of an area's pages is a button; on "Income and expenses" it shares a row with the page's other menus, so the figures start higher.
 - "Close month": once a month is closed, its card also leads to splitting what has no category.
-- "Overview": "Unexplained" names the accounts to check first. Growth that is written as 0% is "level with prices" and "Needs work", not "Critical".
+- "Overview": "Unexplained" names the accounts to check first and is the same figure as "Does not add up by" in "Close month": investment accounts whose deposits were not entered are a row of their own. Growth that is written as 0% is "level with prices" and "Needs work", not "Critical".
 - Errors: trying again takes the old message away; lines over an account's total say so once in the panel and once beside "Close".
 - Fewer captions on every page: what a bar, a mark or an icon shows is no longer repeated in words, and a word that stood in every row is a column heading or gone. Screen readers still get the full phrases.
 - "Close month": "None" beside "Income and expenses" says in one press that there were none; entering a field selects its whole number; on a phone the bar at the bottom is one row with the progress along its edge, and "1 of 4" opens the accounts left. "Reopen" is now "Fix".
@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Categories": saving added lines without an amount no longer says "Categories saved"; the empty fields are marked.
+- "Loans": a new loan without its amount, rate, term or issue date names the empty fields instead of a general error.
+- "Income and expenses": a year or a quarter compared with another says that the difference is a month's; categories are not compared with a period split in fewer than half of its months, such as one December for a whole year.
 - The demo's sign-in page: on a phone the "Sign in" button is in view at once. When the demo is busy or over its limit, the password field is no longer marked as wrong.
 - "Overview" on a phone no longer scrolls sideways for some families; with very large text the account names are not cut up.
 - "Close month": the sum pasted over the same sum keeps every digit; an amount of a trillion or more is refused instead of being saved as 1e+21; when a month does not add up, the new account or the balance with its zeros off is named.

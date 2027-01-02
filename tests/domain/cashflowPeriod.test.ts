@@ -303,6 +303,12 @@ describe('categoryUsual against a base period', () => {
   it('a line without a rate in the base leaves that category nothing to compare with', () => {
     expect(against(split('2026-03', 0, line(1, null)), split('2026-04', 0, line(1, 40)))[0]).toMatchObject({ usual: null, delta: null })
   })
+  it('a base split in fewer than half of its months compares nothing', () => {
+    const year = Array.from({ length: 12 }, (_, i) => `2025-${String(i + 1).padStart(2, '0')}`)
+    const split12 = (n: number) => categoryUsual([...year.slice(-n).map(m => split(m, 0, line(1, 100))), split('2026-04', 0, line(1, 40))], ['2026-04'], year).rows[0]
+    expect(split12(1)).toMatchObject({ usual: null, delta: null })
+    expect(split12(6)).toMatchObject({ usual: 100, delta: -60 })
+  })
   it('a base with no split month compares nothing', () => {
     expect(categoryUsual([split('2026-04', 0, line(1, 40))], ['2026-04'], ['2026-03']).rows[0]).toMatchObject({ usual: null, delta: null })
   })

@@ -254,3 +254,9 @@ export function lastLines(
     steady: before.some(items => items.some(i => i.categoryId === l.categoryId && round2(i.amount) === round2(l.amount))),
   }))
 }
+
+/** Whether two sets of lines hold the same amounts by category, in any order */
+export function sameItems(a: readonly { categoryId: number; amount: number }[], b: readonly { categoryId: number; amount: number }[]): boolean {
+  const key = (items: readonly { categoryId: number; amount: number }[]) => JSON.stringify([...items].sort((x, y) => x.categoryId - y.categoryId).map(i => [i.categoryId, i.amount]))
+  return key(a) === key(b)
+}

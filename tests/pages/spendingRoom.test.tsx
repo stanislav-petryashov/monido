@@ -39,16 +39,17 @@ it('is one bar: the loans, the goals and what is left of the income, with the mo
   expect(width('over')).toBeCloseTo(-r.spare / whole * 100, 1)
   expect(ticks()).toHaveLength(2)
   expect(ticks()[1]).toBeCloseTo(100, 1)
+  expect(card().getByText(`On average you spend ${usd(r.living)}, ${usd(-r.spare)} more.`)).toBeVisible()
   expect(card().getByText('November')).toBeInTheDocument()
   expect(card().getByText('average')).toBeInTheDocument()
-  expect(spoken()).toBe(`Of the average income of ${usd(r.income)}, loans take ${usd(r.loans)} and goals ${usd(r.goals)}; ${usd(r.room)} can be spent. On average you spend ${usd(r.living)}, ${usd(-r.spare)} more. November: ${card().getByText('November').querySelector('strong')!.textContent}.`)
+  expect(spoken()).toBe(`Of the average income of ${usd(r.income)}, loans take ${usd(r.loans)} and goals ${usd(r.goals)}; ${usd(r.room)} can be spent. November: ${card().getByText('November').querySelector('strong')!.textContent}.`)
 })
 
 it('a family within the amount has no tail', () => {
   const r = show(withGoal(1000, 0, '2027-12-31'))
   expect(document.querySelector('.room-bar__over')).toBeNull()
   expect(width('room') + width('goals') + width('loans')).toBeCloseTo(100, 1)
-  expect(spoken()).toContain(`On average you spend ${usd(r.living)}, ${usd(r.spare)} to spare.`)
+  expect(card().getByText(`On average you spend ${usd(r.living)}, ${usd(r.spare)} to spare.`)).toBeVisible()
 })
 
 it('has no part for goals or loans there are none of', () => {
@@ -80,10 +81,29 @@ it('a goal past its deadline is left out, in words for a screen reader only', ()
   expect(card().queryByText(/deadline/)).toBeNull()
 })
 
-it('is the family\'s: one person\'s Overview has none', () => {
-  show(snapshot)
-  fireEvent.click(screen.getByRole('button', { name: snapshot.members[0]! }))
+it('one person\'s Overview has their part of it', () => {
+  const r = show(withGoal(1000, 0, '2027-12-31'))
+  const share = card().getAllByRole('listitem')[0]!.querySelector('.row-list__value')!.textContent!
+  const { member, living } = r.people[0]!
+  fireEvent.click(screen.getByRole('button', { name: member }))
   expect(screen.queryByRole('region', { name: NAME })).toBeNull()
+  const own = screen.getByRole('region', { name: `${member} can spend a month` })
+  expect(own).toHaveTextContent(`${share}of ${usd(r.room)} for the whole family`)
+  expect(own).toHaveTextContent(`average ${usd(living)}`)
+})
+
+it('with nothing to spend a person\'s part is zero, not missing', () => {
+  const r = show(withGoal(90_000_000, 0, '2027-12-31'))
+  fireEvent.click(screen.getByRole('button', { name: r.people[0]!.member }))
+  expect(screen.getByRole('region', { name: `${r.people[0]!.member} can spend a month` })).toHaveTextContent('$0of $0 for the whole family')
+})
+
+it('the only one who spends has the whole amount, with no list of one on the family\'s card', () => {
+  const { member } = spendingRoom(snapshot)!.people[0]!
+  const r = show({ ...noGoals, cashflow: { ...noGoals.cashflow, rows: noGoals.cashflow.rows.map(x => ({ ...x, member })) } })
+  expect(card().queryByRole('list')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: member }))
+  expect(screen.getByRole('region', { name: `${member} can spend a month` })).toHaveTextContent(`${usd(r.room)}of ${usd(r.room)}`)
 })
 
 it('a last month without an exchange rate has no mark of its own', () => {

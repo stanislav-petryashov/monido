@@ -69,7 +69,7 @@ export function FlowCard({ flow, flows, usual, against: period = null, income, m
     const label = t(`${K}.${pick}`), month = flows.perMonth[pick], long = flows.months > 1
     const perMonth = long ? t(`${K}.average`, { avg: fmt(month) }) : undefined, diff = usual ? Math.round(month) - Math.round(usual[pick]) : 0
     return {
-      label, note: perMonth, value: fmt(flows[pick]), delta: diff === 0 ? null : signed(diff, fmt), deltaUnder: long,
+      label, note: perMonth, value: fmt(flows[pick]), delta: diff === 0 ? null : long ? t(`${K}.average`, { avg: signed(diff, fmt) }) : signed(diff, fmt), deltaUnder: long,
       bar: <ProgressTrack pct={month / scale * 100} tick={usual && usual[pick] / scale * 100} tone="past" label={label} valueText={spoken(perMonth ?? fmt(month), usual && fmt(usual[pick]))} />,
     }
   }
