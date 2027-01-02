@@ -21,7 +21,7 @@ import { optimisticRows, useAdminRows } from './useAdminRows'
 import { useSingleFlight } from './useSingleFlight'
 import { changed, useDiscardGuard } from '../../lib/useUnsavedChanges'
 import { amountText, readable } from './amount'
-import { epAmount, epAmountInvalid, epPayload, LOAN_FIELDS, loanAmountInvalid, normaliseLoanData, termTooLong, withoutUnchangedTerm, type Fields } from './loans/loanForm'
+import { epAmount, epAmountInvalid, epPayload, LOAN_FIELDS, loanAmountInvalid, loanIncomplete, normaliseLoanData, termTooLong, withoutUnchangedTerm, type Fields } from './loans/loanForm'
 import { familyTotals, loanItems, withRowid, type LoanItem, type StoredPayment } from './loans/figures'
 import { EarlyPayments } from './loans/view/EarlyPayments'
 import { Schedule } from './loans/view/Schedule'
@@ -102,11 +102,12 @@ export function LoansView() {
   function cancelEditors(focus?: string) { setEditingLoan(false); setEpForm(null); setLoanTarget(null); holdFocus()(focus) }
 
   /**
-   * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner or its term is over
-   * MAX_TERM_MONTHS (the server refuses it too): the field says so, and the focus goes to it
+   * False when the form has no name (the loan is chosen and its early payments are tied by it), no owner, a figure the server refuses
+   * a loan without, or a term over MAX_TERM_MONTHS: the field says so, and the focus goes to it
    */
-  function complete(data: Fields): boolean {
-    if ((data['name'] ?? '').trim() && data['member'] && !termTooLong(data)) return true
+  /** `shown`: every field of the form, the ones not sent too */
+  function complete(data: Fields, shown = data): boolean {
+    if ((data['name'] ?? '').trim() && data['member'] && !termTooLong(data) && !loanIncomplete(shown)) return true
     focusInvalid()
     return false
   }
@@ -131,7 +132,7 @@ export function LoansView() {
     if (!loan) return
     // an unchanged term is neither checked nor sent: a loan stored with a longer one before the limit stays editable
     const data = withoutUnchangedTerm(editLoanData, loan.term_months)
-    if (!complete(data) || !readable(data, loanAmountInvalid(data))) return
+    if (!complete(data, editLoanData) || !readable(data, loanAmountInvalid(data))) return
     const newName = data['name'] ?? selectedName
     // only the fields the form changed: an untouched one is not rewritten over a change made on another device
     const edited = Object.fromEntries(Object.entries(data).filter(([k, v]) => v !== (loanBaseline[k] ?? '')))

@@ -9,6 +9,7 @@ import { PageSkeleton } from '../components/ui/Skeleton'
 import { MONTH_RE, monthOf } from '../domain/dates'
 import type { CapitalHistoryPreset } from '../lib/capitalHistory'
 import { milestoneText } from '../lib/milestoneText'
+import { PHONE, useMedia } from '../lib/media'
 import { useMoney } from '../lib/privacy'
 import { useAuth } from '../lib/authState'
 import { useCan, useCanRunSetup } from '../lib/rights'
@@ -43,6 +44,7 @@ export function Overview() {
   const canRunSetup = useCanRunSetup()
   const canEdit = useCan('edit')
   const demo = useAuth().mode === 'demo'
+  const phone = useMedia(PHONE)
   const [owner, setOwner] = useState<string | null>(null)
   const [preset, setPreset] = useState<CapitalHistoryPreset>('12m')
 
@@ -61,6 +63,9 @@ export function Overview() {
   const month = snapshot.asOf.capitalDate && monthOf(snapshot.asOf.capitalDate)
   const milestone = month && owner === null && resultMonth !== month && snapshot.milestones.find(m => m.month === month && m.headline && m.announced)
 
+  const spending = <SpendingRoomCard snapshot={snapshot} owner={owner} />
+  const payments = <NextPayments snapshot={snapshot} owner={owner} />
+
   return (
     <div className="family-overview">
       {resultMonth && <ClosedMonthResult month={resultMonth} snapshot={snapshot} yearHref={yearHref} />}
@@ -76,14 +81,17 @@ export function Overview() {
           text={!demo && <Trans i18nKey="pages.overview.importOld" components={{ import: <Link to="/settings/data" className="link-accent" /> }} />} />
       ) : <Card><p className="empty empty--tile">{t('pages.netWorth.empty')}</p></Card>}
       {milestone && <p className="note">{milestoneText(t, milestone, fmtIn)}</p>}
+      {/* on a phone what can be spent comes before the month's long review */}
+      {phone && spending}
       <div className="overview-pair">
         {owner === null && <HouseholdReview snapshot={snapshot} />}
         <div className="overview-pair__side">
-          {owner === null && <SpendingRoomCard snapshot={snapshot} />}
+          {!phone && spending}
           {cardsAt('beside')}
+          {owner !== null && payments}
         </div>
       </div>
-      <NextPayments snapshot={snapshot} owner={owner} />
+      {owner === null && payments}
       {cardsAt('family')}
     </div>
   )

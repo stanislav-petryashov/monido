@@ -50,7 +50,7 @@ it('says when the base has no categories to compare with', () => {
   const since = snapshot.spending.months[0]!.month
   show(`?m=${since}&vs=prev`)
   expect(trigger()).toHaveTextContent('Compare with the previous')
-  expect(expenses()).toHaveTextContent(/No categories in .+ to compare with\./)
+  expect(expenses()).toHaveTextContent(/Too few months with categories in .+ to compare with\./)
 })
 
 it('a base the period does not have falls back to the usual', () => {
@@ -80,7 +80,7 @@ it('categories compared with fewer months than the rest say how many', () => {
 
 it('categories that start inside the base name the months they are compared with', () => {
   window.history.replaceState({}, '', '/cashflow?p=quarter&vs=prev')
-  renderWithSnapshot(<CashFlow />, { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month >= '2026-06') } })
-  expect(expenses()).toHaveTextContent('compared with June 2026, per month')
+  renderWithSnapshot(<CashFlow />, { ...snapshot, spending: { ...snapshot.spending, months: snapshot.spending.months.filter(m => m.month >= '2026-05') } })
+  expect(expenses()).toHaveTextContent('compared with May–June 2026, per month')
   expect(spoken('Went out')).toMatch(/April–June 2026/)
 })

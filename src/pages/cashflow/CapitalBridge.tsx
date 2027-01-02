@@ -94,11 +94,13 @@ export function CapitalBridge({ change, story, yard, periodName, recordPaths, fm
   // the main rate always names the exchange-rates row: for a family in several currencies it is the row's fact
   const rate = mainRate(p)
   const fxSub = rate ? t(rate.inverse ? 'capitalChange.rows.fxSubPer' : 'capitalChange.rows.fxSub', { currency: rate.currency, from: fmtNum(rate.from, 2), to: fmtNum(rate.to, 2), base }) : ''
+  // the part of the rest Overview names apart, so that both pages speak of the same figures
+  const noDeposits = (p.items.noDeposits ?? []).reduce((sum, i) => sum + i.amount, 0)
   const sub = (k: ChangeRowKey): string => ({
     debtPaid: t('capitalChange.rows.debtPaidSub'),
     investments: t('capitalChange.rows.investmentsSub'), fx: fxSub,
     moves: t('capitalChange.rows.movesSub'),
-    unexplained: p.candidates.length ? t('capitalChange.unexplained.count', { count: p.candidates.length }) : '',
+    unexplained: Math.round(noDeposits) ? t('common.labelValue', { label: t('capitalChange.rows.noDeposits'), value: signed(noDeposits, fmt) }) : p.candidates.length ? t('capitalChange.unexplained.count', { count: p.candidates.length }) : '',
   } as Partial<Record<ChangeRowKey, string>>)[k] ?? ''
   const name = (k: ChangeRowKey) => t(`capitalChange.rows.${k === 'saved' && value('saved') < 0 ? 'overspent' : k}`)
 

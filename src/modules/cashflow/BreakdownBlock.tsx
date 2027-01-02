@@ -14,7 +14,7 @@ import { shiftMonth } from '../../domain/dates'
 import { unsplitTotals } from '../../domain/unsplitTotals'
 import type { SpendingRecords } from '../../domain/api'
 import { STATEMENT_SOURCE_PREFIX } from '../../domain/statements'
-import { allocationSummary, lastLines, type LastLine } from '../../domain/spending'
+import { allocationSummary, lastLines, sameItems, type LastLine } from '../../domain/spending'
 import type { CategoryDirection, SpendingCategory } from '../../domain/types'
 import { apiSend } from '../../lib/api'
 import { setQueryParams } from '../../lib/queryAddress'
@@ -260,7 +260,8 @@ function InlineEditor({ account, last, categories, onSave, onCancel }: {
   // the lines the edit starts from, fixed when the editor opens: a refetch with another device's lines does not move them
   const [base] = useState(account.items)
   const [allocated] = useState(account.allocated)
-  const [edit, setEdit] = useState<{ items: AllocationItem[]; invalid: boolean }>({ items: base, invalid: false })
+  const [edit, setEdit] = useState<{ items: AllocationItem[]; invalid: boolean; empty: boolean }>({ items: base, invalid: false, empty: false })
+  const [unfilled, setUnfilled] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [busy, setBusy] = useState(false)
   const { confirmDiscard } = useUnsavedChanges(dirty && !busy)
@@ -268,6 +269,8 @@ function InlineEditor({ account, last, categories, onSave, onCancel }: {
     e.preventDefault()
     if (busy) return
     if (edit.invalid) { focusInvalid(e.currentTarget); return }
+    // only empty lines were added: "saved" would be said of nothing
+    if (edit.empty && sameItems(edit.items, base)) { setUnfilled(true); focusInvalid(e.currentTarget); return }
     setBusy(true)
     const done = await onSave(edit.items, base)
     setBusy(false)
@@ -286,7 +289,8 @@ function InlineEditor({ account, last, categories, onSave, onCancel }: {
   return (
     <form className="breakdown-editor" onSubmit={e => void submit(e)} onKeyDown={onKeyDown} aria-label={t(`${P}.breakDownTitle`, { name: accountName(account), month: fmtMonth(account.month) })}>
       <AllocationEditor account={accountName(account)} categories={categories} totals={account.totals} items={base} allocated={allocated}
-        previous={{ month: shiftMonth(account.month, -1), lines: last }} mode="explicit" onChange={(items, invalid) => { setDirty(true); setEdit({ items, invalid }) }} />
+        previous={{ month: shiftMonth(account.month, -1), lines: last }} mode="explicit" unfilled={unfilled}
+        onChange={(items, invalid, typed) => { setDirty(true); setUnfilled(false); setEdit({ items, invalid, empty: typed.some(l => !l.amount.trim()) }) }} />
       <div className="breakdown-editor__foot">
         <p className="note">{t(`${P}.editorNote`)}</p>
         <button type="button" className="btn btn--quiet" onClick={() => void cancel()}>{t('common.cancel')}</button>

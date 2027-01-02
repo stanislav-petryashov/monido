@@ -12,7 +12,7 @@ import '../../styles/progress-track.css'
 
 const R = 'cashflowPage.room'
 /** A figure's character and the space after a label, in text-sized units: what a label takes on the bar */
-const CHAR = 7.2, GAP = 6
+const CHAR = 7.2, GAP = 12
 
 /**
  * "How much the family can spend a month" as one bar: the average income cut into the loans, the goals and the rest, which is the
@@ -20,7 +20,7 @@ const CHAR = 7.2, GAP = 6
  * tail runs to them. Under it the amount shared out between the people by what each usually spends: a share stands beside
  * the average it is measured against, and whoever pays for everyone's food gets the more for it. A label with no room of its own stays in the bar's words for a screen reader.
  */
-export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
+export function SpendingRoomCard({ snapshot, owner }: { snapshot: FinanceSnapshot; owner: string | null }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
   const { hidden } = usePrivacy()
@@ -36,6 +36,18 @@ export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
   const name = last ? fmtMonthName(last.end) : ''
 
   const shares = room > 0 ? shareOut(room, r.people.map(p => p.living)) : []
+  const figure = (amount: number, note: string | null) => <p className="household-review__sum"><strong className="household-review__total num">{fmt(amount)}</strong>{note && <span className="note">{note}</span>}</p>
+  // one person's Overview: their part of the family's amount
+  if (owner !== null) {
+    const i = r.people.findIndex(p => p.member === owner)
+    return i < 0 || shares[i] === undefined ? null : (
+      <section className="card card--p spending-room" aria-labelledby="spending-room">
+        <h2 className="panel-title" id="spending-room">{t(`${R}.personTitle`, { name: ownerName(owner) })}</h2>
+        {figure(shares[i], t(`${R}.personOf`, { amount: fmt(room) }))}
+        <p className="note">{t(`${R}.personUsually`, { amount: fmt(r.people[i].living) })}</p>
+      </section>
+    )
+  }
 
   const whole = Math.max(income, start + living, start + (spent ?? 0))
   const pct = (v: number) => (v / whole) * 100
@@ -50,13 +62,13 @@ export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
   const size = (text: string) => text.length * CHAR + GAP
   const markLabel = (at: number, label: string, text = '') => Math.min(Math.max(0, size(text) - size(label), pct(at) / 100 * W - size(label)), W - size(label))
   const usualAt = markLabel(start + living, fmt(living))
-  const goalsAt = pct(loans) / 100 * W
+  const loansFit = loans > 0 && size(fmt(loans)) <= usualAt
+  // a narrow part under the loans gives its label the room after theirs
+  const goalsAt = Math.max(pct(loans) / 100 * W, loansFit ? size(fmt(loans)) : 0)
   const goalsFit = goals > 0 && goalsAt + size(fmt(goals)) <= usualAt
-  const loansFit = loans > 0 && size(fmt(loans)) <= (goals > 0 ? goalsAt : usualAt)
 
   const words = [
     t(`${R}.describe`, { income: fmt(income), loans: fmt(loans), goals: fmt(goals), room: fmt(room) }),
-    t(living > room ? `${R}.usuallyOver` : `${R}.usuallyWithin`, { spent: fmt(living), amount: fmt(Math.abs(room - living)) }),
     ...(spent === null ? [] : [t('common.labelValue', { label: name, value: `${fmt(spent)}.` })]),
     ...(r.overdue.length ? [t(`${R}.without`, { count: r.overdue.length, names: r.overdue.join(', ') })] : []),
   ].join(' ')
@@ -69,7 +81,7 @@ export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
     <section className="card card--p spending-room" aria-labelledby="spending-room">
       <h2 className="panel-title" id="spending-room">{t(`${R}.title`)}</h2>
       {income <= 0 ? <p>{t(`${R}.noIncome`)}</p> : <>
-        <p className="household-review__sum"><strong className="household-review__total num">{fmt(room)}</strong>{room > 0 && <span className="note">{t(`${R}.week`, { amount: fmt(r.perWeek) })}</span>}</p>
+        {figure(room, room > 0 ? t(`${R}.week`, { amount: fmt(r.perWeek) }) : null)}
         <div ref={ref} className="room-bar" role="img" aria-label={words}>
           {spent !== null && !hidden && <div className="room-bar__labels">{label(markLabel(start + spent, fmt(spent), name), name, fmt(spent), true)}</div>}
           <div className={hidden ? 'room-bar__track room-bar__track--hidden' : 'room-bar__track'}>
@@ -84,6 +96,7 @@ export function SpendingRoomCard({ snapshot }: { snapshot: FinanceSnapshot }) {
             {label(usualAt, t(`${R}.usually`), fmt(living), true)}
           </div>}
         </div>
+        <p className="note">{t(living > room ? `${R}.usuallyOver` : `${R}.usuallyWithin`, { spent: fmt(living), amount: fmt(Math.abs(room - living)) })}</p>
         {shares.length > 0 && <ul className="row-list" aria-label={t('cashflowPage.people.title')}>{r.people.map((p, i) => (
           <li key={p.member} className="row-list__row">
             <OwnerAvatar member={p.member} members={snapshot.members} />

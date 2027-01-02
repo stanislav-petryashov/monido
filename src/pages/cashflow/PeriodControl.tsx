@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { shiftMonth } from '../../domain/dates'
 import type { AssetPeriod } from '../../domain/types'
 import { PillsOrMenu } from '../../components/ui/PillsOrMenu'
-import { fmtMonth } from '../../lib/formatters'
+import { fmtDate, fmtMonth } from '../../lib/formatters'
 import { ASSET_PERIODS } from '../../domain/types'
+import { PHONE, useMedia } from '../../lib/media'
 import { periodLabel } from './text'
 
 interface PeriodControlProps {
@@ -29,6 +30,9 @@ interface PeriodControlProps {
  */
 export function PeriodControl({ kind, end, months, all, last, onKind, onMonth, children }: PeriodControlProps) {
   const { t } = useTranslation()
+  // a phone has the room for the compare menu beside a year only when its months are short
+  const short = useMedia(PHONE) && months.length > 3
+  const label = short ? `${fmtDate(months[0])}–${fmtDate(months[months.length - 1])}` : periodLabel(months)
   const i = all.indexOf(end)
   return (
     <div className="cf-period">
@@ -38,7 +42,7 @@ export function PeriodControl({ kind, end, months, all, last, onKind, onMonth, c
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.earlier')} disabled={i <= 0} onClick={() => onMonth(all[i - 1])}>
             <IconChevronLeft size={18} stroke={2} aria-hidden="true" />
           </button>
-          <span className="cf-period__range" aria-live="polite">{periodLabel(months)}</span>
+          <span className="cf-period__range" aria-live="polite">{label}</span>
           <button type="button" className="icon-btn" aria-label={t('cashflowPage.period.later')} disabled={end >= last}
             title={end >= last ? t('cashflowPage.period.notClosed', { month: fmtMonth(shiftMonth(last, 1)) }) : undefined} onClick={() => onMonth(all[i + 1])}>
             <IconChevronRight size={18} stroke={2} aria-hidden="true" />

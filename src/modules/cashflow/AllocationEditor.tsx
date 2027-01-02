@@ -3,7 +3,7 @@
 import { useState, type FocusEvent } from 'react'
 import { IconTrash } from '@tabler/icons-react'
 import { Trans, useTranslation } from 'react-i18next'
-import { allocatedByFlow, allocationSummary, FLOWS_OF, type LastLine } from '../../domain/spending'
+import { allocatedByFlow, allocationSummary, FLOWS_OF, sameItems, type LastLine } from '../../domain/spending'
 import { directionOf, type CategoryDirection, type CategoryFlow, type SpendingCategory } from '../../domain/types'
 import { fmtInMonth, fmtMoney, fmtNum } from '../../lib/formatters'
 import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
@@ -34,7 +34,7 @@ export interface AllocationEditorProps {
   typed?: readonly TypedLine[] | null
   /** The lines' sum per flow for `items`, as the server gives it; the editor sums only what is typed here */
   allocated: Record<CategoryFlow, number>
-  /** What the account was split into the month before (`month`): a button in each group adds those categories, a steady one with its amount, the rest empty with last month's amount as the placeholder */
+  /** What the account was split into the month before (`month`): a button in each group adds those categories, a steady one with its amount, the rest empty, last month's amount said in the field as what it was */
   previous?: { month: string; lines: readonly LastLine[] }
   /** autosave — every edit is told (`onChange`) and the leaving of the panel too (`onCommit`); explicit — nothing is saved by itself: a dialog around the editor saves (it reads `onChange`) */
   mode: 'autosave' | 'explicit'
@@ -43,6 +43,8 @@ export interface AllocationEditorProps {
   onCommit?: () => void
   status?: 'saving' | null
   error?: string | null
+  /** Save was pressed with lines added and no amount in any of them: the empty ones are marked */
+  unfilled?: boolean
   id?: string
 }
 
@@ -63,13 +65,7 @@ function read(lines: Line[], categories: SpendingCategory[]): { items: Allocatio
   }
 }
 
-/** Whether two sets of lines hold the same amounts by category, in any order */
-function sameItems(a: readonly AllocationItem[], b: readonly AllocationItem[]): boolean {
-  const key = (items: readonly AllocationItem[]) => JSON.stringify([...items].sort((x, y) => x.categoryId - y.categoryId).map(i => [i.categoryId, i.amount]))
-  return key(a) === key(b)
-}
-
-export function AllocationEditor({ account, categories, totals, items, typed, allocated, previous, mode, onChange, onCommit, status, error, id }: AllocationEditorProps) {
+export function AllocationEditor({ account, categories, totals, items, typed, allocated, previous, mode, onChange, onCommit, status, error, unfilled = false, id }: AllocationEditorProps) {
   const { t } = useTranslation()
   // whole amounts to read, the exact ones where a line must fit under the total
   const { hidden } = usePrivacy()
@@ -171,7 +167,8 @@ export function AllocationEditor({ account, categories, totals, items, typed, al
                   {own.filter(c => c.id === line.category || !mine.some(l => l.category === c.id)).map(c => <option key={c.id} value={c.id}>{title(c)}</option>)}
                 </Select>
                 <div className="allocation-line__amount"><AmountInput label={`${t(`${P}.amount`)}: ${lineName(i + 1)}`} value={line.amount} onChange={amount => patch(line.id, { amount })}
-                  placeholder={line.was === undefined ? undefined : money(line.was)} autoFocus={added?.field === 'amount' && line.id === added.id} /></div>
+                  submitted={unfilled} invalid={unfilled && !line.amount.trim()} errorLine invalidMessage={unfilled && !line.amount.trim() ? t(`${P}.needAmount`) : undefined}
+                  placeholder={line.was === undefined ? undefined : t(`${P}.was`, { amount: money(line.was) })} autoFocus={added?.field === 'amount' && line.id === added.id} /></div>
                 <button type="button" className="icon-btn" aria-label={t(`${P}.removeLine`)} title={t(`${P}.removeLine`)}
                   onClick={() => update(lines.filter(l => l.id !== line.id))}>
                   <IconTrash size={18} stroke={2} aria-hidden="true" />

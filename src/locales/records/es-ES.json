@@ -2,6 +2,7 @@
   "data": {
     "common": {
       "saving": "Guardando…",
+      "required": "Rellena este campo",
       "edit": "Editar",
       "delete": "Eliminar",
       "saveFailed": "No se ha podido guardar",
@@ -1109,6 +1110,8 @@
         "noTotal": "De —: {{allocated}} repartido",
         "over": "De {{total}}: {{allocated}} repartido, más que el total: reduce una línea o aumenta el total",
         "overNoTotal": "De —: {{allocated}} repartido, más que un total introducido: reduce una línea o aumenta el total",
+        "needAmount": "Introduce el importe o quita la línea",
+        "was": "era {{amount}}",
         "flowOf": "{{flow}}: {{allocated}} de {{total}} repartido",
         "flowNoTotal": "{{flow}}: total sin rellenar",
         "flowNoTotalAllocated": "{{flow}}: {{allocated}} repartido, total sin rellenar",

@@ -147,17 +147,18 @@ export function monthChange(input: MonthChangeInput): MonthChange | MonthChangeG
   const transferOf = (name: string, member: string) => transfers.find(t => t.name === name && t.member === member)
 
   // Investments: an investment account's change less its deposits and its own recorded flows, in the months with deposits entered
-  const investments: ChangeItem[] = []
+  // Without the deposits it is a part of the rest that has a name: the month's check leaves it out of what does not add up
+  const investments: ChangeItem[] = [], noDeposits: ChangeItem[] = []
   for (const [key, e] of accountsAfter) {
     const t = transferOf(e.name, e.member)
-    if (!RETURN_CLASSES.includes(e.class) || !t) continue
+    if (!RETURN_CLASSES.includes(e.class)) continue
     const r = r1(e.currency)
     if (r === null) return gap()
     const s = accountsBefore.get(key)
     const own = accountFlow(e.name, e.member)
-    const native = round2(e.value - (s?.value ?? 0) - t.amount - (own ? own.active + own.passive - own.expense : 0))
+    const native = round2(e.value - (s?.value ?? 0) - (t?.amount ?? 0) - (own ? own.active + own.passive - own.expense : 0))
     const amount = round2(native * r)
-    if (amount) investments.push({ kind: 'account', name: e.name, member: e.member, currency: e.currency, amount, native })
+    if (amount) (t ? investments : noDeposits).push({ kind: 'account', name: e.name, member: e.member, currency: e.currency, amount, native })
   }
 
   const rows: Partial<Record<ChangeRowKey, number>> = { saved, ...known, investments: sum(investments.map(i => i.amount)) }
@@ -181,5 +182,5 @@ export function monthChange(input: MonthChangeInput): MonthChange | MonthChangeG
     }
   }
 
-  return result('tracked', { ...rows, unexplained }, { items: { ...items, investments }, candidates })
+  return result('tracked', { ...rows, unexplained }, { items: { ...items, investments, noDeposits }, candidates })
 }

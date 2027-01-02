@@ -60,7 +60,7 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
   const categories = snapshot.spending.months.find(s => s.month === month)
   const rows: { id: string; name: string; amount: number; icon?: TablerIcon; about?: string }[] = []
   /** The accounts that may explain the unexplained, the one that moved most first */
-  const suspects = change && isMonthChange(change) ? twoNames([...change.candidates].sort((a, b) => Math.abs(b.change) - Math.abs(a.change))) : undefined
+  const suspects = change && isMonthChange(change) ? twoNames(change.candidates.filter(c => c.reason === 'no_record').sort((a, b) => Math.abs(b.change) - Math.abs(a.change))) : undefined
   let total: number | null = null
   let previous: number | null = null
   /** What no category explains yet: said last, outside the bars' scale */
@@ -70,7 +70,11 @@ export function HouseholdReview({ snapshot }: { snapshot: FinanceSnapshot }) {
     if (isMonthChange(change)) {
       total = change.end - change.start
       previous = prevChange && isMonthChange(prevChange) ? prevChange.end - prevChange.start : null
-      for (const [id, amount] of Object.entries(change.rows)) {
+      // what does not add up is the same figure as in "Close month": the investments whose deposits are not entered apart
+      const noDeposits = change.items.noDeposits ?? [], apart = round2(noDeposits.reduce((sum, i) => sum + i.amount, 0))
+      if (Math.round(apart)) rows.push({ id: 'noDeposits', name: t('capitalChange.rows.noDeposits'), amount: apart, icon: ICONS.investments, about: twoNames(noDeposits) })
+      for (const [id, value] of Object.entries(change.rows)) {
+        const amount = id === 'unexplained' ? round2(value - apart) : value
         // under half a unit is rounding, not a cause
         if (Math.round(amount)) rows.push({ id, name: t(`capitalChange.rows.${id === 'saved' && amount < 0 ? 'overspent' : id}`), amount, icon: ICONS[id as ChangeRowKey], about: id === 'unexplained' ? suspects && t(key('check'), { names: suspects }) : about(change, id as ChangeRowKey) })
       }

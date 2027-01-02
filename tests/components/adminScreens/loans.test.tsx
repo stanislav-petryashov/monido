@@ -24,6 +24,12 @@ async function editLoan() {
   fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit loan' }))
 }
 
+/** The figures a loan is not sent without */
+function fillFigures(dialog: HTMLElement) {
+  const fill = (name: RegExp, value: string) => fireEvent.change(within(dialog).getByRole('textbox', { name }), { target: { value } })
+  fill(/^Loan amount/, '10000'); fill(/^Rate/, '10'); fill(/^Term/, '2'); fill(/^Issue date/, '2026-02-01')
+}
+
 describe('Loans screen', () => {
   it('refreshes the summary after a save: the debt on this page must not wait for leaving it', async () => {
     const fetchMock = stubLoans({}, { 'POST *': () => jsonResponse({ ok: true }) })
@@ -210,6 +216,18 @@ describe('Loans screen', () => {
     expect(within(dialog).getByLabelText('Name')).toBe(name)
   })
 
+  it('a new loan without its figures is not sent: each empty field says so', async () => {
+    const fetchMock = stubLoans()
+    renderPage(<DataPage screen={LoansView} />)
+    fireEvent.click(await headerAction('Add loan'))
+    const dialog = screen.getByRole('dialog', { name: 'New loan' })
+    fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Boat loan' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    expect(await within(dialog).findAllByText('Fill in this field')).toHaveLength(4)
+    for (const name of [/^Loan amount/, 'Rate, % a year', /^Term/, /^Issue date/]) expect(within(dialog).getByLabelText(name)).toHaveAttribute('aria-invalid', 'true')
+    expect(sent(fetchMock, 'POST')).toHaveLength(0)
+  })
+
   it('labels every field of the new-loan form', async () => {
     stubLoans()
     renderPage(<DataPage screen={LoansView} />)
@@ -230,6 +248,7 @@ describe('Loans screen', () => {
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     const posts = () => sent(fetchMock, 'POST')
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Boat loan' } })
+    fillFigures(dialog)
     // unreadable: a separator with no digits after it (a typed "1.000" is now "1.00", a readable one)
     typeText(within(dialog).getByLabelText(/^Loan amount/), '1,')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
@@ -249,7 +268,7 @@ describe('Loans screen', () => {
     fireEvent.click(await headerAction('Add loan'))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: '   ' } })
-    fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '10000' } })
+    fillFigures(dialog)
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Enter the loan\'s name')
     expect(screen.getByRole('dialog', { name: 'New loan' })).toBeInTheDocument()
@@ -271,7 +290,7 @@ describe('Loans screen', () => {
     fireEvent.click(await headerAction('Add loan'))
     const dialog = screen.getByRole('dialog', { name: 'New loan' })
     fireEvent.change(within(dialog).getByLabelText('Name'), { target: { value: 'Mortgage' } })
-    fireEvent.change(within(dialog).getByLabelText(/^Loan amount/), { target: { value: '100000' } })
+    fillFigures(dialog)
     fireEvent.change(within(dialog).getByRole('combobox', { name: 'Years or months' }), { target: { value: 'months' } })
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Term' }), { target: { value: '421' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
@@ -621,6 +640,7 @@ describe('Loans screen', () => {
       renderPage(<DataPage screen={LoansView} />)
       fireEvent.click(await headerAction('Add loan'))
       const dialog = screen.getByRole('dialog', { name: 'New loan' })
+      fillFigures(dialog)
       const unit = within(dialog).getByRole('combobox', { name: 'Years or months' })
       expect(unit).toHaveValue('years')
       fireEvent.change(unit, { target: { value: 'months' } })

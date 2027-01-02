@@ -132,12 +132,13 @@ export interface CategoryPeriod {
  * line; a month the screen never split is not a month of zeros). A month need not be fully split: a category's usual
  * reads the months where it has a line and, as 0, the fully split months without one; a month with an unallocated remainder
  * says nothing about a category it has no line for. With `base` (the months of a base period) the comparison is with the
- * average month of those instead.
+ * average month of those instead; categories in fewer than half of them compare nothing: one December is no year.
  */
 export function categoryUsual(data: CategorisedMonth[], months: string[], base?: string[]): CategoryPeriod {
   const have = data.filter(m => months.includes(m.month))
   const from = months[0]
-  const prior = base ? data.filter(m => base.includes(m.month)) : from === undefined ? [] : data.filter(m => m.month < from).slice(-USUAL_MONTHS)
+  const ofBase = data.filter(m => base?.includes(m.month))
+  const prior = base ? (2 * ofBase.length >= base.length ? ofBase : []) : from === undefined ? [] : data.filter(m => m.month < from).slice(-USUAL_MONTHS)
   // usual needs the category in at least half of those months: a one-time repair is not a usual expense to compare with
   const usualIn = (id: number) => !!base || 2 * prior.filter(m => m.categories.some(x => x.categoryId === id)).length >= prior.length
   // a line without a rate makes its category's sum unknown, not smaller

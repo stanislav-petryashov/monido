@@ -17,6 +17,7 @@
 .fact-list dt > .note { display: block; margin: 0; }
 .fact-list dd { margin: 0; color: var(--text-1); text-align: end; white-space: nowrap; }
 .fact-list__row:has(> .fact-list__bar) { flex-wrap: wrap; }
+.fact-list__row:has(> .fact-list__bar) > dt { flex: 1 1 0; }
 .fact-list .fact-list__bar { flex: 0 0 100%; padding-block: var(--sp-05); }
 .fact-list__delta { margin: 0 var(--sp-15) 0 0; }
 .fact-list__delta--under { display: block; margin: 0; }

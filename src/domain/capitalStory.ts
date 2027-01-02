@@ -63,7 +63,7 @@ export function periodChange(all: (MonthChange | MonthChangeGap)[], months: stri
   const keys = [...new Set(used.flatMap(m => Object.keys(m.rows) as ChangeRowKey[]))]
   const single = used.length === 1
   const items: PeriodChange['items'] = {}
-  for (const k of ['debtPaid', 'fx', 'property', 'investments'] as const) {
+  for (const k of ['debtPaid', 'fx', 'property', 'investments', 'noDeposits'] as const) {
     const merged = mergeItems(used.flatMap(m => m.items[k] ?? []), single)
     if (used.some(m => m.items[k])) items[k] = merged
   }

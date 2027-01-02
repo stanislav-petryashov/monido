@@ -604,7 +604,7 @@ describe('Close month: Break down', () => {
     fireEvent.click(within(box).getByRole('button', { name: 'Income: As in May' }))
     const salary = within(box).getByLabelText('Amount: Income line 1')
     expect(salary).toHaveValue('')
-    expect(salary).toHaveAttribute('placeholder', '6,890')
+    expect(salary).toHaveAttribute('placeholder', 'was 6,890')
     expect(salary).toHaveFocus()
     fireEvent.click(within(box).getByRole('button', { name: 'Expenses: As in May' }))
     expect(within(box).getByLabelText('Amount: Expense line 1')).toHaveValue('1,200')

@@ -2,6 +2,7 @@
   "data": {
     "common": {
       "saving": "Enregistrement…",
+      "required": "Renseignez ce champ",
       "edit": "Modifier",
       "delete": "Supprimer",
       "saveFailed": "Impossible d’enregistrer",
@@ -1109,6 +1110,8 @@
         "noTotal": "Sur — : {{allocated}} réparti",
         "over": "Sur {{total}} : {{allocated}} réparti, plus que le total : réduisez une ligne ou augmentez le total",
         "overNoTotal": "Sur — : {{allocated}} réparti, plus qu’un total renseigné : réduisez une ligne ou augmentez le total",
+        "needAmount": "Saisissez le montant ou retirez la ligne",
+        "was": "était {{amount}}",
         "flowOf": "{{flow}} : {{allocated}} réparti sur {{total}}",
         "flowNoTotal": "{{flow}} : total non renseigné",
         "flowNoTotalAllocated": "{{flow}} : {{allocated}} réparti, total non renseigné",
