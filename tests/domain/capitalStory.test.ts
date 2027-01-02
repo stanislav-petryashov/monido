@@ -76,6 +76,11 @@ describe('changeStory', () => {
     expect(changeStory(inUsd)).toMatchObject({ key: 'capitalChange.sentence.upFxPer', params: { currency: 'RUB', from: 92, to: 84 } })
   })
 
+  it('a fall that no cause explains is not called overspending', () => {
+    const moved: PeriodChange = { ...march, start: 12_000_000, end: 11_990_000, rows: { saved: 0, fx: 0, debtPaid: 0, investments: 0, property: 0, unexplained: 0 } }
+    expect(changeStory(moved).key).not.toBe('capitalChange.sentence.downOverspent')
+  })
+
   it('says flat when the causes cancel out', () => {
     const april: PeriodChange = { ...march, start: 12_000_000, end: 12_001_000, rows: { saved: 104_000, fx: -101_000, debtPaid: 0, investments: -2_000, property: 0, unexplained: 0 } }
     expect(changeStory(april).key).toBe('capitalChange.sentence.flat')

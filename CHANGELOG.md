@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Overview" on a phone no longer scrolls sideways for some families; with very large text the account names are not cut up.
 - "Close month": the sum pasted over the same sum keeps every digit; an amount of a trillion or more is refused instead of being saved as 1e+21; when a month does not add up, the new account or the balance with its zeros off is named.
 - "Loans": an early payment without a date is refused at the field, and deleting one asks first; the name field keeps the focus after its error is gone.
-- After a form is saved or a row goes, the keyboard stays in its place instead of returning to the top of the page.
+- After a form is saved or a row goes, the keyboard goes to the same row, to what came of the action or to the page's title instead of being lost.
 - Errors name a field as its form does and leave with the page they happened on.
 - What changed net worth: a month with spending above the income is worded so, not as negative savings; what is left of rounding is no longer "Unexplained"; loan payments of a month without categories are a row of their own.
 - "Goals": a goal saved past its target shows 100%; with nothing to put aside the page no longer blames other goals.

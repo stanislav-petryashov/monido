@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { SegmentedPills } from '../ui/SegmentedPills'
 import { Switch } from '../ui/Switch'
 import { useTranslation } from 'react-i18next'
@@ -18,6 +19,7 @@ const label = (name: string) => `pages.netWorth.historyPanel.${name}`
 export function CapitalHistoryPanel({ history, state, onChange, unavailableMonths, real }: { history: HistoryPoint[]; state: CapitalHistoryState; onChange: (state: CapitalHistoryState) => void; unavailableMonths?: readonly string[]; real?: RealLine }) {
   const { t } = useTranslation()
   const { fmt } = useDashboard()
+  const whyId = useId()
   const ratePct = real && 'ratePct' in real ? real.ratePct : null
   const inReal = state.real && ratePct !== null
   const { model, selectedMonth } = resolveCapitalHistory(inReal ? inTodaysMoney(history, ratePct) : history, state, unavailableMonths)
@@ -31,10 +33,10 @@ export function CapitalHistoryPanel({ history, state, onChange, unavailableMonth
       <div className="capital-history__top">
         {real && <div>
           <label className="switch-field">
-            <Switch checked={inReal} disabled={ratePct === null} label={t(label('capitalReal'))} onChange={next => onChange({ ...state, real: next })} />
+            <Switch checked={inReal} disabled={ratePct === null} describedBy={ratePct === null ? whyId : undefined} label={t(label('capitalReal'))} onChange={next => onChange({ ...state, real: next })} />
             <span>{t(label('capitalReal'))}</span>
           </label>
-          {'unavailable' in real && <span className="note">{t(label(real.unavailable), { currency: 'currency' in real ? real.currency : '' })}</span>}
+          {'unavailable' in real && <span className="note" id={whyId}>{t(label(real.unavailable), { currency: 'currency' in real ? real.currency : '' })}</span>}
         </div>}
         <SegmentedPills ariaLabel={t(label('period'))} items={PRESETS} active={state.preset} label={p => t(label(p))}
           onSelect={p => onChange({ ...state, preset: p, selectedMonth: null })} />

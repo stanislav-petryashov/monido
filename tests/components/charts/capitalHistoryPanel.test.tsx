@@ -101,6 +101,7 @@ it('says why there is no today\'s money: no inflation, or the dashboard in anoth
   const { unmount } = renderWithSnapshot(<Example real={{ unavailable: 'no-inflation' }} />)
   expect(screen.getByRole('switch', { name: 'In today’s money' })).toHaveAttribute('aria-disabled', 'true')
   expect(screen.getByText(/Set the yearly inflation in Settings → General/)).toBeInTheDocument()
+  expect(screen.getByRole('switch', { name: 'In today’s money' })).toHaveAccessibleDescription(/Set the yearly inflation/)
   unmount()
   renderWithSnapshot(<Example real={{ unavailable: 'other-currency', currency: 'RUB' }} />)
   expect(screen.getByText('Shown when the dashboard is in RUB, the inflation’s currency.')).toBeInTheDocument()

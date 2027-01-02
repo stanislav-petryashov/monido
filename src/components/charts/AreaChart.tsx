@@ -117,7 +117,8 @@ export function AreaChart({ model, selectedMonth, onSelectMonth, height, overvie
   // the end labels stay where the lines end; the amounts in them are the chosen month's
   const axis = niceAxis([...column('assets'), ...column('debts')].filter(v => v !== null))
   const end = model.selected.findLast(m => m.point)?.point
-  const endsAt = (k: SeriesKey) => (amountOf(k === 'capital' ? 'debts' : k, end) ?? 0) + (k === 'capital' ? (amountOf('capital', end) ?? 0) / 2 : 0)
+  // net worth is named in the middle of its fill; without debts it is a line of its own
+  const endsAt = (k: SeriesKey) => k === 'capital' && keys.length > 1 ? ((amountOf('debts', end) ?? 0) + (amountOf('assets', end) ?? 0)) / 2 : amountOf(k, end) ?? 0
   const plotHeight = typeof height === 'number' ? height - AXIS.top - AXIS.bottom : 0
   const labelAt = overview ? [] : spread(keys.map(k => AXIS.top + (axis.max - endsAt(k)) / (axis.max - axis.min) * plotHeight), LABEL_HEIGHT, AXIS.top + plotHeight)
   const atEnd = index === model.selected.length - 1

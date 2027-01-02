@@ -44,7 +44,7 @@ export function SpendingRoomCard({ room: r, period, fmt }: SpendingRoomCardProps
 
   // a mark's label ends at the mark, and stays within the bar
   const size = (text: string) => text.length * CHAR + GAP
-  const markLabel = (at: number, label: string) => Math.min(Math.max(0, pct(at) / 100 * W - size(label)), W - size(label))
+  const markLabel = (at: number, label: string, text = '') => Math.min(Math.max(0, size(text) - size(label), pct(at) / 100 * W - size(label)), W - size(label))
   const usualAt = markLabel(start + living, fmt(living))
   const goalsAt = pct(loans) / 100 * W
   const goalsFit = goals > 0 && goalsAt + size(fmt(goals)) <= usualAt
@@ -67,7 +67,7 @@ export function SpendingRoomCard({ room: r, period, fmt }: SpendingRoomCardProps
       {income <= 0 ? <p>{t(`${R}.noIncome`)}</p> : <>
         <div className="cf-over"><strong>{fmt(room)}</strong>{room > 0 && <span>{t(`${R}.week`, { amount: fmt(r.perWeek) })}</span>}</div>
         <div ref={ref} className="room-bar" role="img" aria-label={words}>
-          {spent !== null && !hidden && <div className="room-bar__labels">{label(markLabel(start + spent, fmt(spent)), name, fmt(spent), true)}</div>}
+          {spent !== null && !hidden && <div className="room-bar__labels">{label(markLabel(start + spent, fmt(spent), name), name, fmt(spent), true)}</div>}
           <div className={hidden ? 'room-bar__track room-bar__track--hidden' : 'room-bar__track'}>
             {!hidden && <>
               {parts.map(p => <i key={p.key} className={`room-bar__${p.key}`} style={{ left: `${pct(p.from)}%`, width: `${pct(p.to - p.from)}%` }} />)}

@@ -45,7 +45,9 @@ export function holdFocus(): (id?: string) => void {
   return id => requestAnimationFrame(() => {
     if (document.activeElement !== document.body && document.activeElement?.isConnected) return
     const back = row?.isConnected ? row.querySelector<HTMLElement>('button:not(:disabled)') : null
-    ;(back ?? (id ? document.getElementById(id) : null) ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
+    const result = id ? document.getElementById(id) : null
+    if (!back && result) return result.focus()
+    ;(back ?? document.getElementById('page-title'))?.focus({ preventScroll: true })
   })
 }
 

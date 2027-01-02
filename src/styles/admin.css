@@ -454,7 +454,7 @@ html:has(.close-bar) { scroll-padding-block: 4rem 7rem; }
   .close-ops__toggle, .close-ops__none, .close-ops__tools button, .close-table__unchanged { min-height: 44px; }
   .close-table__row .td-actions .btn { min-width: 44px; min-height: 44px; }
 }
-@media (pointer: coarse) { .close-table--owners :is(.admin-input, .close-ops__toggle) { min-height: 44px; } }
+@media (pointer: coarse) { .close-table--owners :is(.admin-input, .close-ops__toggle, .close-ops__none) { min-height: 44px; } }
 /* a phone: the currency and the ± button leave half a row no room for a seven-digit balance */
 @container close-form (max-width: 480px) {
   .close-table--owners .close-table__row > .close-table__balance, .close-table--owners .close-table__deposit > td { grid-column: 1 / -1; }
