@@ -202,10 +202,11 @@
 .close-status { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
 .close-status--why { color: var(--warning-text); }
 .close-status__error { color: var(--error-text); }
-/* the month just closed, or all closed: title, the figures, what comes next, then the actions, each step apart */
+/* the month just closed, or all closed: title, the net worth, what comes next, then the actions, each step apart */
 .close-done { display: grid; gap: var(--sp-2); justify-items: start; }
 .close-done__title { margin: 0; color: var(--text-1); font-size: var(--fs-lg); font-weight: 600; }
-.close-done__figures { width: 100%; margin: 0; }
+.close-done__figure { display: grid; gap: var(--sp-05); max-width: 100%; margin: 0; color: var(--text-2); font-size: var(--fs-sm); }
+.close-done__gap { margin: 0; color: var(--warning-text); font-size: var(--fs-sm); }
 .close-done .note { margin: 0; }
 .close-done__actions > .btn--quiet:first-child { margin-left: calc(var(--sp-2) * -1); }
 .close-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); margin-top: var(--sp-1); }
@@ -422,7 +423,7 @@ body:has(.close-intro) .title-row { margin-bottom: var(--sp-1); }
 /* Tab brings a field out from behind the floating bar */
 html:has(.close-bar) { scroll-padding-block: 4rem 12rem; }
 @media (max-width: 640px) { html:has(.close-bar) { scroll-padding-bottom: 16rem; } }
-.close-table__unchanged { display: block; width: 100%; margin-top: var(--sp-05); font-size: var(--fs-sm); text-align: end; }
+.close-table__unchanged { display: block; width: 100%; min-height: 32px; font-size: var(--fs-sm); text-align: end; }
 .close-table--owners .close-ops__toggle { justify-content: space-between; width: 100%; height: auto; min-height: 40px; padding-inline: var(--sp-1); color: var(--primary-text); white-space: normal; }
 .close-ops__toggle[aria-expanded="true"] > .disclosure__chevron { transform: rotate(180deg); }
 .close-ops > .field__hint { padding-inline: var(--sp-1); }

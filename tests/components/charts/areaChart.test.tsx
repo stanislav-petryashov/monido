@@ -6,6 +6,7 @@ import { GridComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
 import { AreaChart } from '../../../src/components/charts/AreaChart'
 import { buildCapitalHistory } from '../../../src/lib/capitalHistory'
+import { stubPhone } from '../../helpers/render'
 import { PrivacyContext } from '../../../src/lib/privacy'
 import { ThemeContext } from '../../../src/lib/themeState'
 
@@ -118,4 +119,34 @@ it('announces keyboard selection without cached money or hover spam', () => {
   fireEvent.keyDown(screen.getByRole('group', { name: 'Net worth history' }), { key: 'ArrowLeft' })
   expect(props.onSelectMonth).toHaveBeenCalledWith('2031-02', 'keyboard')
   expect(container.querySelector('[aria-live]')).toBeInTheDocument()
+})
+
+it('on a phone the chosen month stands above the plot from the start, and nothing floats over the line', () => {
+  stubPhone()
+  const { container, rerender } = render(<AreaChart {...props} visibleSeries={['capital']} />)
+  const line = container.querySelector('.capital-chart__readout')!
+  expect(line).toHaveTextContent('March 2031')
+  expect(line).toHaveTextContent('$140')
+  expect(line.compareDocumentPosition(container.querySelector('.capital-chart__plot')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  // the description for a screen reader says it already
+  expect(line).toHaveAttribute('aria-hidden', 'true')
+  const { chart } = fakeChart()
+  act(() => captured.onChartReady(chart)); flush()
+  act(() => captured.onEvents.updateaxispointer({ axesInfo: [{ axisDim: 'x', axisIndex: 0, value: 2 }] }, chart))
+  expect(container.querySelector('.capital-chart__tooltip')).toBeNull()
+  // a month without data keeps its rows, so the chart does not jump
+  rerender(<AreaChart {...props} selectedMonth="2031-02" />)
+  expect(line.querySelectorAll('dd')).toHaveLength(3)
+  rerender(<PrivacyContext.Provider value={{ hidden: true, toggle: () => {} }}><AreaChart {...props} /></PrivacyContext.Provider>)
+  expect(container.querySelector('.capital-chart__readout')).toHaveTextContent('•••')
+  expect(container.textContent).not.toContain('$140')
+})
+it.each([['2031-03', 2, 'right'], ['2031-01', 0, 'left']] as const)('on a wide screen the tooltip of %s stands beside the point, on the side with room', (month, value, edge) => {
+  const { container } = render(<AreaChart {...props} selectedMonth={month} />)
+  const { chart } = fakeChart()
+  act(() => captured.onChartReady(chart)); flush()
+  act(() => captured.onEvents.updateaxispointer({ axesInfo: [{ axisDim: 'x', axisIndex: 0, value }] }, chart))
+  const style = container.querySelector<HTMLElement>('.capital-chart__tooltip')!.style
+  expect([style.left, style.right].map(v => v !== '')).toEqual(edge === 'left' ? [true, false] : [false, true])
+  expect(container.querySelector('.capital-chart__readout')).toBeNull()
 })

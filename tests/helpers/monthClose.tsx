@@ -4,6 +4,7 @@ import { MonthCloseView } from '../../src/pages/admin/MonthCloseView'
 import type { MonthCloseState, SpendingRecords, CatchUpState } from '../../src/domain/api'
 import { jsonResponse } from './http'
 import { renderAdmin } from './render'
+import { makeSnapshot } from './snapshot'
 
 // the month-close wizard's fixture, shared by tests/components/monthClose/*
 
@@ -31,12 +32,13 @@ export const base: MonthCloseState = {
 /** The Cash flow module's records with nothing in them: what the wizard's breakdown reads by default */
 export const noSpending: SpendingRecords = { categories: [], accounts: [], sources: [] }
 
-/** GET /api/month-close returns state (GET /api/spending — `spending`, GET the catch-up grid — `catchUp`); other requests go to onRequest (returns a new state or throws). */
-export function stubState(state: MonthCloseState, onRequest?: (url: string, init: RequestInit) => MonthCloseState, spending: SpendingRecords = noSpending, catchUp: CatchUpState | null = null) {
+/** GET /api/month-close returns state (GET /api/spending — `spending`, GET the catch-up grid — `catchUp`, GET /api/snapshot — `snapshot`); other requests go to onRequest (returns a new state or throws). */
+export function stubState(state: MonthCloseState, onRequest?: (url: string, init: RequestInit) => MonthCloseState, spending: SpendingRecords = noSpending, catchUp: CatchUpState | null = null, snapshot: () => Response | Promise<Response> = () => jsonResponse(makeSnapshot())) {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
     if (url === '/api/spending' && (!init?.method || init.method === 'GET')) return jsonResponse(spending)
     if (url === '/api/month-close/catch-up' && (!init?.method || init.method === 'GET')) return jsonResponse({ grid: catchUp })
+    if (url.startsWith('/api/snapshot')) return snapshot()
     if (!init?.method || init.method === 'GET') return jsonResponse(state)
     try { return jsonResponse(onRequest ? onRequest(url, init) : state) } catch (e) { return jsonResponse({ error: (e as Error).message }, 500) }
   }))

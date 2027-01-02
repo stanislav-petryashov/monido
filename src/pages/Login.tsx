@@ -185,7 +185,7 @@ export function Login() {
   // the demo's password is public: it is filled in (the auth answer is in before this screen shows), and the card says so
   const [password, setPassword] = useState(() => demo?.hint ?? '')
   // the error is a function, called at render: the text follows a language switch (the hook's t is bound to one language)
-  const [error, setError] = useState<(() => string) | null>(null)
+  const [error, setError] = useState<{ text: () => string; status: number } | null>(null)
   const [busy, setBusy] = useState(false)
   // the demo's language is loading: the sign-in waits for it
   const [switching, setSwitching] = useState(false)
@@ -200,7 +200,7 @@ export function Login() {
     setError(null)
     try {
       const result = await login(password)
-      if (!result.ok) setError(() => result.error)
+      if (!result.ok) setError({ text: result.error, status: result.status })
     } finally {
       setBusy(false)
     }
@@ -247,7 +247,7 @@ export function Login() {
           : <p className="login__subtitle">{t('auth.subtitle')}</p>}
         {/* the demo's password is filled in and named under the field; a family is told whom to ask */}
         <Field label={t('auth.password')} hint={demo ? undefined : t('auth.forgot')}>
-          <PasswordInput autoFocus={!demo} value={password} onChange={setPassword} aria-describedby={error ? errorId : undefined} invalid={error !== null} />
+          <PasswordInput autoFocus={!demo} value={password} onChange={setPassword} aria-describedby={error ? errorId : undefined} invalid={error?.status === 401} />
         </Field>
         {demo && (
           <p className="login__note">
@@ -256,8 +256,8 @@ export function Login() {
           </p>
         )}
         {!demo && <ProviderReturn {...returned} provider={provider} />}
-        {error && <p id={errorId} role="alert" className="login__error">{error()}</p>}
-        <div className="form-actions">
+        <div className="login__foot">
+          {error && <p id={errorId} role="alert" className="login__error">{error.text()}</p>}
           <button type="submit" className={demo ? 'btn btn--primary login__submit' : 'btn btn--primary'} disabled={busy || switching}>{t('auth.signIn')}</button>
         </div>
       </form>

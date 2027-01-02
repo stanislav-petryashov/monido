@@ -11,6 +11,7 @@ import { renderAdmin, snapshotClient, stubPrivacyOn, testClient } from '../../he
 import { makeSnapshot } from '../../helpers/snapshot'
 import { snapshotQueryKey } from '../../../src/lib/useFinanceData'
 import type { FinanceSnapshot } from '../../../src/domain/types'
+import type { MonthCloseState } from '../../../src/domain/api'
 import { account, base, renderScreen, stubState, closable } from '../../helpers/monthClose'
 
 afterEach(() => { act(() => { resetAuth() }) })
@@ -90,7 +91,6 @@ describe('Month-close wizard', () => {
     expect(await screen.findByRole('button', { name: 'Close July 2031' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reopen June' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View results' })).toHaveAttribute('href', '/?month=2031-06')
-    expect(screen.getByText('Account balances')).toBeInTheDocument()
   })
 
   it('a double click on “Close” closes the month once: one save, one close, no failure notice', async () => {
@@ -420,64 +420,97 @@ it('reopen ignores duplicate submissions and clears its pending state after fail
 })
 
 
-/** The closed month's figures as "label: value" lines */
-const facts = (card: HTMLElement) => [...card.querySelectorAll('.kpi')].map(k => `${k.querySelector('dt')?.textContent}: ${k.querySelector('dd')?.textContent}`)
+describe('the month just closed', () => {
+  const check = { currency: 'USD', accounts: 2, income: 500, expense: 100, loans: 50, early: 0, expected: 350, actual: 300, gap: -50, material: true, depositsUnknown: false }
+  const filled = { ...base, problems: [], rows: base.rows.map(r => ({ ...r, balance: 4321, active: 25, passive: 0, expense: 0 })) }
+  const change = { month: '2031-06', start: 135000, end: 136673, rows: {} } as unknown as FinanceSnapshot['capitalChange'][number]
+  const closedSnapshot = makeSnapshot({ capitalChange: [change] })
+  const before = makeSnapshot({ history: makeSnapshot().history.slice(0, 1) })
+  /** Nothing left to close, June the last closed */
+  const done: MonthCloseState = { ...base, queue: [], month: null, rows: [], nextOpensOn: '2031-08-01', lastClosed: { month: '2031-06', reopenable: true } }
 
-it('keeps the saved backlog month and native currency groups after the queue advances', async () => {
-  const ready = { ...base, problems: [], rows: [
-    { ...base.rows[0], balance: 120, active: 100, passive: 0, expense: 60 },
-    { ...base.rows[1], currency: 'USD', balance: 30, active: 20, passive: 0, expense: 25 },
-  ] }
-  const next = { ...base, month: '2031-07', lastClosed: { month: '2031-10', reopenable: false } }
-  stubState(ready, url => url.endsWith('/close') ? next : ready)
-  renderScreen()
-  fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-  const result = await screen.findByRole('link', { name: 'View results' })
-  expect(result).toHaveAttribute('href', '/?month=2031-06')
-  const summary = result.closest('section')!
-  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: ₽120', 'Account balances: $30', 'Left after expenses: ₽40', 'Overspent: $5']))
-  expect(summary).not.toHaveTextContent('Net worth')
-})
+  async function closeJune({ ready = filled as MonthCloseState, next = done, snapshot = () => jsonResponse(closedSnapshot) as Response | Promise<Response>, calls = [] as string[], cached = before } = {}) {
+    stubState(ready, url => { calls.push(url); return url.endsWith('/close') ? next : ready }, undefined, null, snapshot)
+    renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true, client: snapshotClient(cached) })
+    fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
+    return (await screen.findByRole('link', { name: 'View results' })).closest('section')!
+  }
 
-
-it('formats successful results in their own currencies even when the quick view differs', async () => {
-  sessionStorage.setItem('fc.viewCurrency', 'EUR')
-  const ready = { ...base, problems: [], rows: [
-    { ...base.rows[0], currency: 'USD', balance: 12345, active: 1.25, passive: 0, expense: 0 },
-    { ...base.rows[1], currency: 'GBP', balance: -12.34, active: 0, passive: 0, expense: 0 },
-  ] }
-  const next = { ...base, month: '2031-07', queue: ['2031-07'] }
-  stubState(ready, url => url.endsWith('/close') ? next : ready)
-  renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
-  fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-  const summary = (await screen.findByRole('link', { name: 'View results' })).closest('section')!
-  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: $12,345', 'Account balances: −£12', 'Income: $1', 'Expenses: $0', 'Left after expenses: $1']))
-  expect(summary).not.toHaveTextContent('USD')
-  expect(summary).not.toHaveTextContent('EUR')
-  sessionStorage.removeItem('fc.viewCurrency')
-})
-
-it('formats Russian successful results in whole rubles', async () => {
-  await withLanguage('ru-RU', async () => {
-    const ready = { ...base, problems: [], rows: base.rows.map((r, i) => ({ ...r, balance: i ? 0 : 12345.67, active: 0, passive: 0, expense: 0 })) }
-    const next = { ...base, month: '2031-07', queue: ['2031-07'] }
-    stubState(ready, url => url.endsWith('/close') ? next : ready)
-    renderScreen()
-    fireEvent.click(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))
-    const summary = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).closest('section')!
-    expect(facts(summary).map(f => f.replace(/\u00a0/g, ' '))).toContain(`${ru('data.close.resultBalances')}: 12 346 ₽`)
+  it('says its net worth and the change once the snapshot has the month, and repeats nothing just typed', async () => {
+    const answer = deferred<void>()
+    const card = await closeJune({ snapshot: () => answer.promise.then(() => jsonResponse(closedSnapshot)) })
+    expect(card.querySelector('.skeleton')).toBeInTheDocument()
+    expect(card).not.toHaveTextContent('$')
+    await act(async () => { answer.resolve() })
+    expect(await within(card).findByText('$136,673')).toBeInTheDocument()
+    expect(card).toHaveTextContent('family net worth, +$1,673 for the month')
+    expect(card.querySelector('.skeleton')).toBeNull()
+    expect(card).not.toHaveTextContent(/Account balances|Income|Expenses|4,321|can be closed/)
   })
-})
 
-it('masks every successful result amount including accessible attributes', async () => {
-  stubPrivacyOn()
-  const ready = { ...base, problems: [], rows: base.rows.map(r => ({ ...r, balance: 12345, active: 25, passive: 0, expense: 0 })) }
-  const next = { ...base, month: '2031-07', queue: ['2031-07'] }
-  stubState(ready, url => url.endsWith('/close') ? next : ready)
-  renderAdmin(<DataPage screen={MonthCloseView} />, { dashboard: true })
-  fireEvent.click(await screen.findByRole('button', { name: 'Close June 2031' }))
-  const summary = (await screen.findByRole('link', { name: 'View results' })).closest('section')!
-  expect(facts(summary)).toEqual(expect.arrayContaining(['Account balances: •••', 'Income: •••', 'Expenses: •••', 'Left after expenses: •••']))
-  expect(summary.outerHTML).not.toMatch(/12,?345|25\.00/)
-  expect(summary.querySelector('[title], [aria-label]')).toBeNull()
+  it('does not show the old figure of a month closed again until the new one arrives', async () => {
+    const card = await closeJune({ snapshot: () => new Promise(() => {}), cached: closedSnapshot })
+    expect(card).not.toHaveTextContent('136,673')
+  })
+
+  it('without a change says the net worth alone', async () => {
+    const card = await closeJune({ snapshot: () => jsonResponse(makeSnapshot()) })
+    expect(await within(card).findByText('$136,673')).toBeInTheDocument()
+    expect(within(card).getByText('family net worth')).toBeInTheDocument()
+  })
+
+  it.each([
+    ['an incomplete net worth', () => jsonResponse({ ...closedSnapshot, capitalCoverage: closedSnapshot.capitalCoverage.map(c => ({ ...c, capitalKnown: false, assetsKnown: false })) })],
+    ['a failed load', () => jsonResponse({ error: 'x' }, 500)],
+  ])('%s is not named', async (_, snapshot) => {
+    // the cache holds the figure of an earlier close: a failed load must not bring it back
+    const card = await closeJune({ snapshot, cached: closedSnapshot })
+    await waitFor(() => expect(card.querySelector('.skeleton')).toBeNull(), { timeout: 4000 })
+    expect(card).not.toHaveTextContent('136,673')
+    expect(within(card).getByRole('link', { name: 'View results' })).toBeInTheDocument()
+  })
+
+  it('a month that adds up offers the undo', async () => {
+    const card = await closeJune()
+    expect(within(card).getByRole('button', { name: 'Reopen June' })).toBeInTheDocument()
+    expect(within(card).queryByRole('button', { name: 'Fix' })).toBeNull()
+  })
+
+  it.each([
+    ['every month closed', done],
+    ['the next month open', { ...base, queue: ['2031-07'], month: '2031-07', lastClosed: { month: '2031-06', reopenable: true } }],
+  ])('with %s a material gap stays, and Fix reopens the closed month in place of the undo', async (_, next) => {
+    const calls: string[] = []
+    const card = await closeJune({ ready: { ...filled, check }, next, calls })
+    expect(card).toHaveTextContent('Does not add up by $50')
+    expect(screen.queryByRole('button', { name: 'Reopen June' })).toBeNull()
+    fireEvent.click(within(card).getByRole('button', { name: 'Fix' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Reopen month' }))
+    await waitFor(() => expect(calls.at(-1)).toBe('/api/month-close/2031-06/reopen'))
+  })
+
+  it('a gap in a month that cannot be reopened is said without Fix', async () => {
+    const card = await closeJune({ ready: { ...filled, check }, next: { ...base, month: '2031-07', lastClosed: { month: '2031-10', reopenable: false } } })
+    expect(card).toHaveTextContent('Does not add up by $50')
+    expect(within(card).queryByRole('button', { name: 'Fix' })).toBeNull()
+    expect(within(card).getByRole('link', { name: 'View results' })).toHaveAttribute('href', '/?month=2031-06')
+  })
+
+  it('privacy hides the net worth, its change and the gap', async () => {
+    stubPrivacyOn()
+    const card = await closeJune({ ready: { ...filled, check } })
+    await waitFor(() => expect(card).toHaveTextContent('family net worth'))
+    expect(card).toHaveTextContent('Does not add up by •••')
+    expect(card.outerHTML).not.toMatch(/136,?673|1,?673|\$50/)
+  })
+
+  it('in Russian the amounts are whole roubles', async () => {
+    await withLanguage('ru-RU', async () => {
+      stubState(filled, url => url.endsWith('/close') ? done : filled, undefined, null, () => jsonResponse({ ...closedSnapshot, baseCurrency: 'RUB' }))
+      renderScreen()
+      fireEvent.click(await screen.findByRole('button', { name: ru('data.close.closeMonth', { month: fmtMonth('2031-06') }) }))
+      const card = (await screen.findByRole('link', { name: ru('data.close.viewResults') })).closest('section')!
+      await waitFor(() => expect(card.textContent!.replace(/\u00a0/g, ' ')).toContain(`136 673 ₽${ru('data.close.resultNetWorthChange', { change: '+1 673 ₽' })}`))
+    })
+  })
 })

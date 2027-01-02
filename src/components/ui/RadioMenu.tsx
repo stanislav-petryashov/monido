@@ -1,15 +1,15 @@
 import { createElement, useEffect, useEffectEvent, useRef, type KeyboardEvent } from 'react'
-import type { TablerIcon } from '@tabler/icons-react'
+import { IconChevronDown, type TablerIcon } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { useDisclosure } from './usePopover'
 
-export interface RadioOption<T extends string> {
+export interface RadioOption<T extends string | null> {
   value: T
   label: string
   icon?: TablerIcon
 }
 
-interface RadioMenuProps<T extends string> {
+interface RadioMenuProps<T extends string | null> {
   value: T
   options: readonly RadioOption<T>[]
   onChange: (value: T) => void
@@ -33,8 +33,8 @@ function nextIndex(key: string, current: number, count: number): number | null {
   return null
 }
 
-/** Menu of mutually exclusive options (a radio group in a popover): theme, language. */
-export function RadioMenu<T extends string>({
+/** Menu of mutually exclusive options (a radio group in a popover): language, currency, and the page's switches on a phone (`PillsOrMenu`). */
+export function RadioMenu<T extends string | null>({
   value, options, onChange, label, triggerIcon, triggerText, focusOnMount = false,
 }: RadioMenuProps<T>) {
   const { t } = useTranslation()
@@ -82,13 +82,13 @@ export function RadioMenu<T extends string>({
         aria-expanded={open}
         onClick={toggle}
       >
-        {triggerText ?? (icon && createElement(icon, { size: 20, stroke: 1.75, 'aria-hidden': true }))}
+        {triggerText ? <><span>{triggerText}</span><IconChevronDown size={16} stroke={2} aria-hidden="true" /></> : (icon && createElement(icon, { size: 20, stroke: 1.75, 'aria-hidden': true }))}
       </button>
       {open && (
         <div className="floating-surface radio-menu__list" role="menu" aria-label={label} onKeyDown={onListKeyDown}>
           {options.map((o, i) => (
             <button
-              key={o.value}
+              key={o.value === null ? 'family' : 'item:' + o.value}
               ref={el => { itemRefs.current[i] = el }}
               type="button"
               role="menuitemradio"

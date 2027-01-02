@@ -8,6 +8,7 @@ import { NotifyProvider } from '../../src/components/NotifyProvider'
 import { snapshotQueryKey } from '../../src/lib/useFinanceData'
 import type { FinanceSnapshot } from '../../src/domain/types'
 import { queryClient } from '../../src/lib/queryClient'
+import { PHONE } from '../../src/lib/media'
 
 /** A query client for tests: no retries, so an error arrives at once. */
 export function testClient() {
@@ -93,4 +94,9 @@ export function renderExpandedSnapshot(...args: Parameters<typeof renderWithSnap
   const result = renderWithSnapshot(...args)
   expandDisclosures(result.container)
   return result
+}
+
+/** A phone's screen for the test: matchMedia answers yes to the phone layout's query only. Undone before the next test (unstubGlobals). */
+export function stubPhone() {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === PHONE, addEventListener: () => {}, removeEventListener: () => {} }))
 }

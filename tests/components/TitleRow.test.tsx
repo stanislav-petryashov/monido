@@ -3,12 +3,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { TitleRow } from '../../src/components/layout/TitleRow'
 import { Freshness } from '../../src/components/layout/Freshness'
 import { CurrencySwitch } from '../../src/components/layout/CurrencySwitch'
+import { CloseMonthAction } from '../../src/pages/overview/CloseMonthAction'
 import { WarningsMenu } from '../../src/components/layout/WarningsMenu'
 import { PACKAGE_URL } from '../../src/lib/imageRepo'
 import { resetAuth, setAuth } from '../../src/lib/authState'
 import type { FinanceSnapshot } from '../../src/domain/types'
 import { emptySnapshot, makeSnapshot } from '../helpers/snapshot'
-import { renderWithSnapshot } from '../helpers/render'
+import { renderWithSnapshot, stubPhone } from '../helpers/render'
 import { ru, withLanguage } from '../helpers/i18n'
 import { monthTitle } from '../../src/i18n/dates'
 
@@ -52,6 +53,25 @@ describe('TitleRow', () => {
     expect(eye.compareDocumentPosition(pills) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(pills.compareDocumentPosition(primary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.queryByRole('group', { name: 'Period' })).toBeNull()
+  })
+
+  it('on a phone the currency is a menu beside the eye; the primary action stays under the title', () => {
+    stubPhone()
+    renderRow(makeSnapshot(), { primary: <button>Add account</button>, actions: <CurrencySwitch /> })
+    expect(screen.getByRole('button', { name: 'Currency: USD' }).closest('.title-row__tools')).not.toBeNull()
+    expect(screen.queryByRole('group', { name: 'Currency' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Add account' }).closest('.title-row__end')).not.toBeNull()
+  })
+
+  it('on a phone Overview leaves closing the month to the line under the title and the bottom bar', () => {
+    const open = makeSnapshot({ asOf: { ...makeSnapshot().asOf, openMonths: ['2031-07'] } })
+    const { unmount } = renderRow(open, { primary: <CloseMonthAction /> })
+    expect(screen.getByRole('link', { name: /^Close July/ })).toBeInTheDocument()
+    unmount()
+    stubPhone()
+    renderRow(open, { primary: <CloseMonthAction /> })
+    expect(screen.queryByRole('link', { name: /^Close July/ })).toBeNull()
+    expect(subtitle()!.querySelector('a')).toHaveAttribute('href', '/close')
   })
 
   it('keeps ordinary short history out of the data-warning counter', () => {

@@ -1,5 +1,5 @@
 import { ownerName } from '../../lib/ownerName'
-import { SegmentedPills } from '../../components/ui/SegmentedPills'
+import { PillsOrMenu } from '../../components/ui/PillsOrMenu'
 import { Suspense, useMemo, useState } from 'react'
 import { lazyWithChunks } from '../../i18n/lazyWithChunks'
 import { Trans, useTranslation } from 'react-i18next'
@@ -91,14 +91,14 @@ export function CapitalSummary({ snapshot, owner, setOwner, preset, setPreset }:
   // what has no owner is in the family's figures only
   for (const item of [...c.accounts, ...c.realEstate, ...c.loans]) if (item.member) owners.add(item.member)
   return <div className="overview-capital">
-    <div className="overview-capital__filters">
-      <SegmentedPills ariaLabel={t('data.accounts.ownerFilter')}
+    <div className="filter-row">
+      <PillsOrMenu ariaLabel={t('data.accounts.ownerFilter')} text={m => m === null ? t(key('family')) : ownerName(m)}
         items={[null, ...owners]} active={owner} onSelect={m => { setOwner(m); setSelected(null) }}
         label={m => m === null ? t(key('family')) : <>
           <OwnerAvatar member={m} members={snapshot.members} />{ownerName(m)}
         </>} />
-      {!first && <SegmentedPills ariaLabel={t('pages.netWorth.historyPanel.period')}
-        items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} label={p => t(key(p))} />}
+      {!first && <PillsOrMenu ariaLabel={t('pages.netWorth.historyPanel.period')}
+        items={presets} active={preset} onSelect={p => { setPreset(p); setSelected(null) }} text={p => t(key(p))} />}
     </div>
     {partial.has(month) && <p className="note">{t('pages.overview.netWorthIncomplete')}</p>}
     <CapitalRing snapshot={snapshot} owner={owner} preset={preset} net={net} change={change} />

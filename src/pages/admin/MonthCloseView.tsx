@@ -3,13 +3,16 @@ import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEv
 import { Trans, useTranslation } from 'react-i18next'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-react'
 import { accountKey, tracksTransfers, type AccountKey } from '../../domain/accounts'
+import { isMonthChange } from '../../domain/capitalChange'
 import { monthEnd, monthOf, shiftMonth } from '../../domain/dates'
-import { balanceCheck, draftTotals, type DraftRow } from '../../domain/monthClose'
+import { balanceCheck, type DraftRow } from '../../domain/monthClose'
+import { partialCapitalMonths } from '../../domain/overviewBlocks'
 import { currentLanguage } from '../../i18n/client'
 import { problemText } from '../../i18n/core'
 import { capitalize, classLabel, fmtCurrency, fmtDay, fmtInMonth, fmtMoney, fmtMonth, fmtMonthName, fmtMonthOf, fmtNum, fmtPct } from '../../lib/formatters'
 import { useConfirm, useToast } from '../../lib/notifyState'
-import { PRIVACY_MASK, usePrivacy } from '../../lib/privacy'
+import { signed } from '../../lib/pageHelpers'
+import { PRIVACY_MASK, useMoney, usePrivacy } from '../../lib/privacy'
 import { useUnsavedChanges } from '../../lib/useUnsavedChanges'
 import { usePageTitle } from '../../lib/pageTitle'
 import { useCan } from '../../lib/rights'
@@ -17,7 +20,7 @@ import { PHONE, useMedia } from '../../lib/media'
 import { useSnapshot, useSeveralCurrencies } from '../../lib/useFinanceData'
 import { Avatar } from '../../components/ui/Avatar'
 import { Link } from '../../components/ui/Link'
-import { RecordKpis } from '../../components/cards/RecordKpis'
+import { Skeleton } from '../../components/ui/Skeleton'
 import { MetaList } from '../../components/ui/MetaList'
 import { ViewOnlyNote } from '../../components/ui/ViewOnlyNote'
 import { AllocationEditor } from '../../modules/cashflow/AllocationEditor'
@@ -161,6 +164,25 @@ function Amount({ id, label, value, wrong, signed, currency, previous, missing =
       {unfilled && <div id={missingId} className="field__hint close-table__unfilled">{t('data.close.fieldMissing')}</div>}
       {warning && <div id={warningId} className="field__hint close-check">{warning}</div>}
     </>
+  )
+}
+
+/** The closed month's net worth and its change, from the snapshot as it is after the close */
+function ClosedNetWorth({ month }: { month: string }) {
+  const { t } = useTranslation()
+  const money = useMoney()
+  const { data, isFetching, isError } = useSnapshot()
+  // the snapshot in the cache is from before the close: an old figure for a month closed again
+  if (isFetching) return <Skeleton width={220} height={62} />
+  const capital = isError ? undefined : data?.history.find(p => monthOf(p.date) === month)
+  if (!data || !capital || partialCapitalMonths(data).has(month)) return null
+  const fmt = (n: number) => money(n, data.baseCurrency)
+  const change = data.capitalChange.find(c => c.month === month)
+  return (
+    <p className="close-done__figure">
+      <strong className="hl__value">{fmt(capital.netWorth)}</strong>
+      <span>{change && isMonthChange(change) ? t('data.close.resultNetWorthChange', { change: signed(change.end - change.start, fmt) }) : t('data.close.resultNetWorth')}</span>
+    </p>
   )
 }
 
@@ -372,8 +394,13 @@ export function MonthCloseView() {
   const whyId = `${problemsId}-why`
   const showObstacles = canEdit && rows.length > 0 && obstacles.length > 0
   const reopenable = canEdit && state.lastClosed?.reopenable ? state.lastClosed.month : null
-  const reopenButton = reopenable && (
-    <button className="btn btn--quiet" disabled={alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading} onClick={() => reopen(reopenable)}>
+  const reopenDisabled = alloc.transitioning || m.reopening || m.closing || m.conflict || m.reloading
+  const closedCheck = m.closedResult?.check
+  const gap = closedCheck?.material ? (hidden ? PRIVACY_MASK : fmtCurrency(Math.abs(closedCheck.gap), closedCheck.currency)) : null
+  /** The month just closed, when it does not add up and can be reopened: Fix stands in place of the reopen button */
+  const fixable = gap && reopenable === m.closedResult?.month ? reopenable : null
+  const reopenButton = reopenable && !fixable && (
+    <button className="btn btn--quiet" disabled={reopenDisabled} onClick={() => reopen(reopenable)}>
       {t('data.close.reopen', { month: fmtMonthOf(reopenable) })}
     </button>
   )
@@ -620,25 +647,17 @@ export function MonthCloseView() {
     {statementDialog}
     <fieldset key={reloadVersion} className="close-view" disabled={terminalBusy} onBlur={onBlur}>
       <ViewOnlyNote right="edit" />
-      {/* the month just closed, or nothing left to close: one card with the figures, what comes next and the undo */}
+      {/* the month just closed, or nothing left to close: one card with its net worth, what comes next and the undo */}
       {(m.closedResult || (!month && state.nextOpensOn)) && (
         <section className="card card--p close-done" aria-labelledby={doneId}>
           <h2 id={doneId} className="close-done__title">
             {m.closedResult ? t('data.close.closedToast', { month: capitalize(fmtMonth(m.closedResult.month)) }) : t('data.close.allClosed')}
           </h2>
-          {m.closedResult && draftTotals(m.closedResult.rows, {}, m.closedResult.flows, m.closedResult.loans).map(({ currency, income, expense, balanceChange: balance }) => {
-            const money = (n: number) => hidden ? PRIVACY_MASK : fmtCurrency(n, currency)
-            const overspent = income - expense < -0.005
-            return <RecordKpis key={currency} className="close-done__figures" cells={[
-              { key: 'balance', label: t('data.close.resultBalances', { currency }), value: money(balance), meta: null },
-              ...(m.closedResult!.flows ? [
-                { key: 'income', label: t('charts.income'), value: money(income), meta: null },
-                { key: 'expense', label: t('charts.expenses'), value: money(expense), meta: null },
-                { key: 'net', label: t(overspent ? 'data.close.overspent' : 'metrics.cashflow_net.title'), value: money(Math.abs(income - expense)), meta: null, bad: overspent },
-              ] : []),
-            ]} />
-          })}
-          {!month && state.nextOpensOn && <p className="note note--help">
+          {m.closedResult && <ClosedNetWorth month={m.closedResult.month} />}
+          {gap && <p className="close-done__gap">{fixable
+            ? <Trans i18nKey="data.close.resultGap" values={{ amount: gap }} components={{ fix: <button type="button" className="link-button" disabled={reopenDisabled} onClick={() => reopen(fixable)} /> }} />
+            : <>{t('data.close.check.gap')} {gap}</>}</p>}
+          {!m.closedResult && !month && state.nextOpensOn && <p className="note note--help">
             {t('data.close.nextOne', { month: capitalize(fmtMonth(shiftMonth(monthOf(state.nextOpensOn), -1))), day: fmtDay(state.nextOpensOn) })}
           </p>}
           {(m.closedResult || (!month && reopenButton)) && <div className="close-done__actions">

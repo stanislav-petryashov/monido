@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Trans } from 'react-i18next'
 import { PACKAGE_URL } from '../../lib/imageRepo'
+import { PHONE, useMedia } from '../../lib/media'
 import { consumePageFocus } from '../../lib/pageFocus'
 import { isDistorting } from '../../lib/snapshotSelectors'
 import { useWarnings } from '../../lib/useFinanceData'
@@ -25,12 +26,13 @@ const UPDATE_COMMAND = 'docker compose pull && docker compose up -d'
 
 /**
  * The row at the top of every page, in place of a top bar: the title (`#page-title`, the focus target on navigation) with its subtitle, and at the end the demo
- * pill, the notices, the privacy eye, the currency pills and, last, the screen's primary action. Nothing pins.
+ * pill, the notices, the privacy eye, the currency pills and, last, the screen's primary action. On a phone the currency is a menu before the eye. Nothing pins.
  */
 export function TitleRow({ title, subtitle, primary, actions, tools = true }: TitleRowProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (titleRef.current) consumePageFocus(titleRef.current) }, [])
   const warnings = useWarnings()
+  const phone = useMedia(PHONE)
   const { data: version } = useVersion()
   const notices = version?.behind && version.latest
     ? [{
@@ -51,11 +53,12 @@ export function TitleRow({ title, subtitle, primary, actions, tools = true }: Ti
         <DemoPill />
         {/* the remarks that distort the totals are the banner under the row; a short history is no remark at all */}
         {tools && <WarningsMenu warnings={(warnings.data ?? []).filter(w => !isDistorting(w) && w.code !== 'short_history')} notices={notices} />}
+        {phone && actions}
         {tools && <PrivacyToggle />}
       </div>
       {subtitle ? <p className="title-row__subtitle">{subtitle}</p> : null}
-      {(primary || actions) && <div className="title-row__end">
-        {actions}
+      {(primary || (actions && !phone)) && <div className="title-row__end">
+        {!phone && actions}
         {primary}
       </div>}
     </div>

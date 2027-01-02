@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-interface SegmentedPillsProps<T extends string | null> {
+export interface SegmentedPillsProps<T extends string | null> {
   overflow?: 'scroll'
   items: readonly T[]
   /** null selects the family option when present, otherwise clears the selection. */
