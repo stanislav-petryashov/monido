@@ -151,7 +151,7 @@
       "overspent": "超支"
     },
     "room": {
-      "title": "每月可以花多少",
+      "title": "家庭每月可以花多少",
       "week": "每周约{{amount}}",
       "loans": "贷款",
       "goals": "目标",

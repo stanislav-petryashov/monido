@@ -155,7 +155,7 @@
       "overspent": "dépensé en trop"
     },
     "room": {
-      "title": "Combien vous pouvez dépenser par mois",
+      "title": "Combien la famille peut dépenser par mois",
       "week": "environ {{amount}} par semaine",
       "loans": "crédits",
       "goals": "objectifs",

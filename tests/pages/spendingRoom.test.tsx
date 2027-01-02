@@ -1,23 +1,24 @@
-import { screen, within } from '@testing-library/react'
-import { spendingRoom } from '../../../src/domain/spendingRoom'
-import type { FinanceSnapshot, GoalRow } from '../../../src/domain/types'
-import { CashFlow } from '../../../src/pages/CashFlow'
-import { demoFamilyData } from '../../helpers/demoFamily'
-import { renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../../helpers/render'
+import { fireEvent, screen, within } from '@testing-library/react'
+import { spendingRoom } from '../../src/domain/spendingRoom'
+import type { FinanceSnapshot, GoalRow } from '../../src/domain/types'
+import { Overview } from '../../src/pages/Overview'
+import { demoFamilyData } from '../helpers/demoFamily'
+import { renderWithSnapshot, stubPrivacyOn, stubSnapshotFetch } from '../helpers/render'
 
 const { snapshot, rows, build } = await demoFamilyData('en-US', 'USD', new Date('2027-01-02T12:00:00Z'))
-const NAME = 'How much you can spend a month'
+const NAME = 'How much the family can spend a month'
 const withGoal = (target: number, current: number, target_date: string): FinanceSnapshot =>
   build({ ...rows, goals: [{ id: 'g', name: 'Goal', target, current, target_date, emoji: null, currency: 'USD' } satisfies GoalRow] })
 const noGoals = build({ ...rows, goals: [] })
 const usd = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`
 
-beforeEach(() => { stubSnapshotFetch(); window.history.replaceState({}, '', '/cashflow') })
-afterEach(() => window.history.replaceState({}, '', '/'))
+vi.mock('../../src/components/charts/echarts', () => import('../helpers/echartsStub'))
+vi.mock('echarts-for-react/lib/core', () => import('../helpers/echartsStub'))
 
-const show = (s: FinanceSnapshot, search = '') => {
-  window.history.replaceState({}, '', `/cashflow${search}`)
-  renderWithSnapshot(<CashFlow />, s)
+beforeEach(() => { stubSnapshotFetch() })
+
+const show = (s: FinanceSnapshot) => {
+  renderWithSnapshot(<Overview />, s)
   return spendingRoom(s)!
 }
 const card = () => within(screen.getByRole('region', { name: NAME }))
@@ -79,17 +80,17 @@ it('a goal past its deadline is left out, in words for a screen reader only', ()
   expect(card().queryByText(/deadline/)).toBeNull()
 })
 
-it('a longer period marks its average month by its ends; all time marks the usual alone', () => {
-  show(snapshot, '?p=quarter')
-  expect(card().getByText('Sep–Nov')).toBeInTheDocument()
-  document.body.innerHTML = ''
-  show(snapshot, '?p=all')
-  expect(ticks()).toHaveLength(1)
+it('is the family\'s: one person\'s Overview has none', () => {
+  show(snapshot)
+  fireEvent.click(screen.getByRole('button', { name: snapshot.members[0]! }))
+  expect(screen.queryByRole('region', { name: NAME })).toBeNull()
 })
 
-it('is the family\'s: one person\'s page has none', () => {
-  show(snapshot, `?who=${encodeURIComponent(snapshot.members[0]!)}`)
-  expect(screen.queryByRole('region', { name: NAME })).toBeNull()
+it('a last month without an exchange rate has no mark of its own', () => {
+  const rows = snapshot.cashflow.rows.map(r => (r.month === snapshot.asOf.closedMonth && !r.loan ? { ...r, expenseBase: null } : r))
+  show({ ...snapshot, cashflow: { ...snapshot.cashflow, rows } })
+  expect(ticks()).toHaveLength(1)
+  expect(card().queryByText('November')).toBeNull()
 })
 
 it('hides the amounts in privacy mode, and the shares with them', () => {

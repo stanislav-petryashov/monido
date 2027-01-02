@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it.
+- "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 - Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with last month's in grey.
 
@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Assets", "History": two lines, all you have and the debts, with net worth as the fill between them, named at their ends. "In today's money" turns the chart and the growth together. The change in percent is gone from the chart: the growth a year stands under it.
 - "Income and expenses": what the figures are compared with is a mark on their bars, and a one-off income says so beside its amount. The sentence under the title is gone.
 - "Goals": a check or a warning sign beside the month instead of "on time" and "late"; what a goal will hold by its deadline is a mark on its bar; a goal whose deadline is this month or has passed says so.
-- The goals plan, "How much you can spend a month" and the Advisor no longer count on one-off income such as a bonus; the one-off mark of an income category says so. Pay that comes every year, a 13th salary, is better left without the mark.
+- The goals plan, "How much the family can spend a month" and the Advisor no longer count on one-off income such as a bonus; the one-off mark of an income category says so. Pay that comes every year, a 13th salary, is better left without the mark.
 - "Financial health" says each advice once, in the indicator's opened row with what the indicator means; "Overview" answers its three questions with one figure each.
 - "Loans": the next payments are a table.
 - "Close month": the card of the month just closed shows the family's net worth and its change instead of repeating the figures just typed. If the month does not add up, it says by how much, with "Fix" to reopen it.

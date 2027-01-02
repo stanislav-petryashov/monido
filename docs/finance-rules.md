@@ -214,7 +214,7 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 
 **What it answers:** what is left of an average month for everything but loans and goals, and whether the family's spending fits in it.
 
-- **Base:** the last 12 closed months with flows (`planYear`: `avg12m` without the income of one-off categories; fewer at the start of history), the same figures the goals plan reads; the page's period does not change it.
+- **Base:** the last 12 closed months with flows (`planYear`: `avg12m` without the income of one-off categories; fewer at the start of history), the same figures the goals plan reads.
 - **Loan payments** = the average of the same months' payments, not the current schedule: otherwise the spare part would differ from the Goals page.
 - **For goals** = the savings + "needed" (`extraForAll`), the least with which every goal makes its deadline; when all are on time, the savings − what the plan leaves over (`surplusBase`, 0 when negative), as the Goals page says. That may be more than the deadlines need: the plan runs ahead with spare money. Not `totalRequiredBase`: it adds up needs the plan meets one after another.
 - **Can spend** = average income − loan payments − for goals. A week is the month × 12 / 52, to two significant digits.

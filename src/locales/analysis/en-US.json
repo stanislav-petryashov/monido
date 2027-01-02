@@ -153,7 +153,7 @@
       "overspent": "overspent"
     },
     "room": {
-      "title": "How much you can spend a month",
+      "title": "How much the family can spend a month",
       "week": "about {{amount}} a week",
       "loans": "loans",
       "goals": "goals",

@@ -155,7 +155,7 @@
       "overspent": "gasto a mais"
     },
     "room": {
-      "title": "Quanto você pode gastar por mês",
+      "title": "Quanto a família pode gastar por mês",
       "week": "cerca de {{amount}} por semana",
       "loans": "empréstimos",
       "goals": "metas",
