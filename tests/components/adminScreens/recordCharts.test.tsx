@@ -50,7 +50,7 @@ describe('Accounts record views', () => {
     stubAccounts()
     renderPage(<DataPage screen={AccountsView} />, { dashboard: true })
     const item = await screen.findByRole('button', { name: /Brisaluna Bank/ })
-    expect(within(item).getByText('•••')).toBeInTheDocument()
+    expect(item).toHaveTextContent('•••')
     expect(item).not.toHaveTextContent('5,800')
     const history = await screen.findByRole('table')
     expect(within(history).queryByText(/5,800|5,400|5,000/)).toBeNull()

@@ -136,12 +136,9 @@
       "ungraded": "Sin evaluar",
       "summary": "Resumen",
       "fineFigure": "{{fine}} de {{total}}",
-      "startWith": "Empieza por aquí",
       "about": {
-        "title": "Sobre estas cifras",
         "norms": "Los indicadores usan pautas generales de la aplicación. El fondo de emergencia que necesitas depende de los gastos esenciales, las personas a cargo y la estabilidad de los ingresos.",
-        "months": "Patrimonio neto: {{capital}}. Ingresos y gastos: {{flow}}. Los datos que faltan y los importes sin repartir por categorías no son cero.",
-        "forecast": "Probar un escenario"
+        "months": "Patrimonio neto: {{capital}}. Ingresos y gastos: {{flow}}. Los datos que faltan y los importes sin repartir por categorías no son cero."
       },
       "fineOf_one": "indicador en buen estado",
       "fineOf_many": "indicadores en buen estado",

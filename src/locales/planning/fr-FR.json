@@ -136,12 +136,9 @@
       "ungraded": "Sans évaluation",
       "summary": "Bilan",
       "fineFigure": "{{fine}} sur {{total}}",
-      "startWith": "Commencez par ceci",
       "about": {
-        "title": "À propos de ces chiffres",
         "norms": "Les indicateurs suivent des repères généraux de l’application. Le montant d’épargne de précaution qu’il vous faut dépend des dépenses essentielles, des personnes à charge et de la stabilité des revenus.",
-        "months": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro.",
-        "forecast": "Essayer un scénario"
+        "months": "Patrimoine net : {{capital}}. Revenus et dépenses : {{flow}}. Les données manquantes et les montants non répartis par catégorie ne valent pas zéro."
       },
       "fineOf_one": "indicateur en bonne santé",
       "fineOf_many": "indicateurs en bonne santé",

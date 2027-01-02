@@ -13,6 +13,8 @@ export interface StatusCardProps {
   label: string
   /** The metric's usual term, inside the opened row: the row itself says it in plain words */
   term?: string
+  /** What the metric means, under its term */
+  meaning?: string
   /** Text, or text with a quieter unit part (`.status__unit`) */
   value: ReactNode
   /** null — the metric could not be computed */
@@ -39,7 +41,7 @@ export interface StatusCardProps {
 }
 
 /** A row of Financial health: the metric's zone, value and assessment stay visible; the borders of the zones and the advice open in place. */
-export function StatusCard({ label, term, value, zone, ungraded, thresholds, inverse, unit, advice, promptKey, id, target, rows, link, note, about }: StatusCardProps) {
+export function StatusCard({ label, term, meaning, value, zone, ungraded, thresholds, inverse, unit, advice, promptKey, id, target, rows, link, note, about }: StatusCardProps) {
   const { t } = useTranslation()
   const color = zone ? ZONE_COLOR[zone] : 'secondary'
   return <details className="status" id={id} tabIndex={target ? -1 : undefined} open={target || !!note || undefined}>
@@ -56,6 +58,7 @@ export function StatusCard({ label, term, value, zone, ungraded, thresholds, inv
       {!ungraded && <ZoneBar zone={zone} thresholds={thresholds} inverse={inverse} unit={unit} />}
       <div className="status__notes">
         {term && <p className="note">{term}</p>}
+        {meaning && <p className="note">{meaning}</p>}
         {rows?.map(r => <StatRow key={r.label} label={r.label} value={r.value} />)}
         {advice && <p className="status__advice">{advice}</p>}
         {note && <p className="status__advice">{note}</p>}

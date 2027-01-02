@@ -135,8 +135,8 @@ describe('the categories screen on the demo family', () => {
       'Kestrel Brokerage: all split',
       'Rheinau Bank: expenses: €290 left',
       'Loan payments: split by themselves',
-      'Brisaluna card (Annika): a loan was paid from it',
-      'Harborline card (Ryan): a loan was paid from it',
+      'Brisaluna card (Annika): ',
+      'Harborline card (Ryan): ',
     ])
     expect(rows.find(r => r.textContent.includes('Loan payments'))).toHaveTextContent('$3,065')
     // every demo account moves every month (the line itself is covered by FlowsScreen.test.tsx)

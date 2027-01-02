@@ -585,7 +585,6 @@
         "all": "Échéancier complet",
         "less": "Échéances à venir uniquement",
         "near": "Prochaines échéances",
-        "ofInterest": "dont intérêts {{amount}}",
         "withEarly": "plus un remboursement anticipé de {{amount}}",
         "left": "restera {{amount}}"
       },
@@ -1199,8 +1198,7 @@
           "incomeSplit": "des revenus répartis, {{month}}",
           "leftExpenses": "Dépenses restantes",
           "leftIncomes": "Revenus restants",
-          "idle": "Aucun mouvement : {{names}}.",
-          "paidLoan": "un crédit a été payé avec"
+          "idle": "Aucun mouvement : {{names}}."
         }
       },
       "accountCategories": {

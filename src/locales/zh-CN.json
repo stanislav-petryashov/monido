@@ -1034,7 +1034,6 @@
         "reserve": "有储备吗？",
         "debts": "负债压力大吗？",
         "growth": "钱在增长吗？",
-        "withoutIncome": "没有收入时钱能撑这么久",
         "debt_payment_ratio": "还贷占收入的{{value}}。",
         "debt_to_asset": "负债占你所拥有一切的{{value}}。",
         "avg_debt_rate": "银行每年收取{{value}}。",

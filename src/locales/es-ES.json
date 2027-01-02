@@ -1066,7 +1066,6 @@
         "reserve": "¿Hay reserva?",
         "debts": "¿Pesan las deudas?",
         "growth": "¿Crece el dinero?",
-        "withoutIncome": "es lo que dura el dinero sin ingresos",
         "debt_payment_ratio": "Las cuotas de préstamos se llevan el {{value}} de los ingresos.",
         "debt_to_asset": "Las deudas son el {{value}} de todo lo que tienes.",
         "avg_debt_rate": "Los bancos cobran un {{value}} al año.",

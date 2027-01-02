@@ -136,12 +136,9 @@
       "ungraded": "Sem avaliação",
       "summary": "Resumo",
       "fineFigure": "{{fine}} de {{total}}",
-      "startWith": "Comece por isto",
       "about": {
-        "title": "Sobre estes números",
         "norms": "Os indicadores usam referências gerais do app. O tamanho da reserva de emergência de que você precisa depende dos custos essenciais, dos dependentes e da estabilidade das receitas.",
-        "months": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero.",
-        "forecast": "Testar um cenário"
+        "months": "Patrimônio líquido: {{capital}}. Receitas e despesas: {{flow}}. Dados ausentes e valores não divididos por categoria não são zero."
       },
       "fineOf_one": "indicador em ordem",
       "fineOf_many": "indicadores em ordem",

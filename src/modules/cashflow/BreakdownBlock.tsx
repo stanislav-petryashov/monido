@@ -188,7 +188,7 @@ export function BreakdownBlock({ data, canEdit }: { data: SpendingRecords; canEd
           )}
           {sources.filter(paidLoan).map(s => (
             <li key={`l|${s.source}`} className="row-list__row cat-row--sub">
-              <div className="row-list__text"><strong>{s.source}</strong><span className="note">{t(`${P}.paidLoan`)}</span></div>
+              <div className="row-list__text"><strong>{s.source}</strong></div>
               {sums(s)}{sourceMenu(s)}
             </li>
           ))}

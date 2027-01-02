@@ -29,24 +29,23 @@ const cardIds = () => [...document.querySelectorAll('.status')].map(el => el.id)
 describe('Financial health page', () => {
   const summary = () => screen.getByRole('complementary', { name: 'Summary' })
 
-  it('says beside the list how many graded metrics are fine and which to start with', () => {
+  it('says beside the list how many graded metrics are fine, and nothing else', () => {
     const s = makeSnapshot()
     renderWithSnapshot(<HealthPage />, s)
     const zones = HEALTH_KEYS.map(key => s.health!.metrics[key]!.zone)
     const fine = zones.filter(z => z === 'green' || z === 'excellent').length
     expect(summary()).toHaveTextContent(`${fine} of 8metrics in good shape`)
-    expect(within(summary()).getByRole('heading', { name: 'Start with this' })).toBeInTheDocument()
-    // the first row of the list, unless it is the passive income share
-    expect(summary()).toHaveTextContent(new RegExp(`Start with this${within(card(cardIds()[0])!).getByText(/./, { selector: '.status__label' }).firstChild!.textContent}`))
-    expect(within(summary()).getByRole('button', { name: /^Ask Claude/ })).toBeInTheDocument()
+    // where to start is the first group; the advice and Claude are in its rows, once
+    expect(within(summary()).queryByRole('button')).toBeNull()
+    expect(within(summary()).queryByRole('heading')).toBeNull()
+    expect(within(card('savings_rate')!).getByText(/./, { selector: '.status__notes > p:nth-child(2)' })).toHaveTextContent(i18n.t('metrics.savings_rate.meaning'))
   })
 
-  it('all fine: nothing to start with', () => {
+  it('all fine: no group that needs work', () => {
     const s = makeSnapshot()
     const metrics = Object.fromEntries(HEALTH_KEYS.map(key => [key, { value: 1, zone: 'green' }])) as unknown as NonNullable<FinanceSnapshot['health']>['metrics']
     renderWithSnapshot(<HealthPage />, { ...s, health: { ...s.health!, metrics } })
     expect(summary()).toHaveTextContent('8 of 8metrics in good shape')
-    expect(screen.queryByRole('heading', { name: 'Start with this' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Needs work' })).toBeNull()
   })
 
@@ -130,7 +129,7 @@ describe('Financial health page', () => {
     const { container } = renderWithSnapshot(<HealthPage />, makeSnapshot())
     expect(container.querySelectorAll('.insight')).toHaveLength(0)
     expect(container.querySelectorAll('.status__advice').length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('button', { name: /^Ask Claude/ })).toHaveLength(9) // a row's own and the summary's
+    expect(screen.getAllByRole('button', { name: /^Ask Claude/ })).toHaveLength(8) // one in each row
   })
 
   it('orders the cards worst zone first, the catalog order within a zone', () => {

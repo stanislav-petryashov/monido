@@ -51,7 +51,7 @@ describe('the Loans page on 10.11.2026', () => {
     expect(container.querySelector('.ln-total')).toHaveTextContent('Owed on November 10$384,061$3,065 a month, 21.8% of income. From March 2029 it will be $2,570')
     const row = screen.getByRole('button', { name: new RegExp(MORTGAGE.name) })
     expect(row).toHaveTextContent('$371,728')
-    expect(row).toHaveTextContent('11% repaid, until June 2050')
+    expect(row).toHaveTextContent('repaid 11%, until June 2050')
     expect(screen.getByRole('button', { name: /Car loan/ })).toHaveTextContent('$12,333')
   })
 

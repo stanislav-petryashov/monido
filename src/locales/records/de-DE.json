@@ -567,7 +567,6 @@
         "all": "Vollständiger Tilgungsplan",
         "less": "Nur kommende Raten",
         "near": "Nächste Raten",
-        "ofInterest": "davon Zinsen {{amount}}",
         "withEarly": "zuzüglich Sondertilgung {{amount}}",
         "left": "danach {{amount}}"
       },
@@ -1154,8 +1153,7 @@
           "incomeSplit": "der Einnahmen im {{month}} aufgeteilt",
           "leftExpenses": "Ausgaben übrig",
           "leftIncomes": "Einnahmen übrig",
-          "idle": "Keine Bewegung: {{names}}.",
-          "paidLoan": "davon wurde ein Kredit bezahlt"
+          "idle": "Keine Bewegung: {{names}}."
         }
       },
       "accountCategories": {

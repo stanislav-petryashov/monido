@@ -569,9 +569,8 @@
         "all": "Full schedule",
         "less": "Coming payments only",
         "near": "Next payments",
-        "ofInterest": "of which interest {{amount}}",
         "withEarly": "plus an early payment of {{amount}}",
-        "left": "{{amount}} left"
+        "left": "Left"
       },
       "input": {
         "rate": "Rate, % a year",
@@ -615,7 +614,7 @@
         "payment": "{{payment}} a month",
         "paymentShare": "{{payment}} a month, {{share}} of income",
         "then": "From {{month}} it will be {{payment}}",
-        "repaid": "{{pct}} repaid",
+        "repaid": "repaid",
         "until": "until {{month}}"
       },
       "summary": {
@@ -1159,8 +1158,7 @@
           "incomeSplit": "of {{month}} income split",
           "leftExpenses": "Expenses left",
           "leftIncomes": "Income left",
-          "idle": "No movement: {{names}}.",
-          "paidLoan": "a loan was paid from it"
+          "idle": "No movement: {{names}}."
         }
       },
       "accountCategories": {

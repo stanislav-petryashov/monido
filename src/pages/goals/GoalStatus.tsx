@@ -25,7 +25,7 @@ export function GoalStatus({ line: { alloc: a, due, item } }: { line: GoalLine }
   return (
     <span className={late ? 'gl-status gl-late' : 'gl-status'}>
       <Icon size={16} stroke={2} aria-hidden="true" />
-      {a.projectedDate === null ? t('goalsPage.status.never') : <span><span className="sr-only">{t(late ? 'goalsPage.status.misses' : 'goalsPage.status.makes')} </span>{fmtMonth(a.projectedDate)}</span>}
+      {a.projectedDate === null ? t('goalsPage.status.never') : <span><span className="sr-only">{t(late ? 'goalsPage.status.misses' : 'goalsPage.status.makes')}</span> {fmtMonth(a.projectedDate)}</span>}
     </span>
   )
 }

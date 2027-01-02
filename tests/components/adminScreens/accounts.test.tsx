@@ -827,13 +827,13 @@ describe('Accounts screen: the grouped list and the head', () => {
     const groups = [...container.querySelectorAll('.acc-group__title')]
     expect(groups.map(g => g.textContent)).toEqual(['Bank accounts', 'Brokerage accounts'])
     const harbor = screen.getByRole('button', { name: /Harborline Checking/ })
-    expect(within(harbor).getByText('Ryan, +$1,720 this month')).toBeInTheDocument()
+    expect(harbor).toHaveTextContent(/Ryan\+\$1,720\+\$1,720 this month$/)
     expect(within(harbor).getByText('$10,520')).toBeInTheDocument()
     fireEvent.click(harbor)
     // the detail's balance is the same month's
     expect(await screen.findByText('Ryan, balance on May 31')).toBeInTheDocument()
     expect(screen.getByText('Ryan, balance on May 31').nextElementSibling).toHaveTextContent('$10,520')
-    expect(within(screen.getByRole('button', { name: /Rheinau Bank/ })).getByText('Annika, +€210 this month')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Rheinau Bank/ })).toHaveTextContent(/Annika\+€210\+€210 this month$/)
   })
 
   const snapshotAccounts = [

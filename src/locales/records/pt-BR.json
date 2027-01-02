@@ -585,7 +585,6 @@
         "all": "Cronograma completo",
         "less": "Só as próximas parcelas",
         "near": "Próximas parcelas",
-        "ofInterest": "dos quais juros {{amount}}",
         "withEarly": "mais amortização antecipada de {{amount}}",
         "left": "restará {{amount}}"
       },
@@ -1199,8 +1198,7 @@
           "incomeSplit": "das receitas de {{month}} divididas",
           "leftExpenses": "Despesas restantes",
           "leftIncomes": "Receitas restantes",
-          "idle": "Sem movimento: {{names}}.",
-          "paidLoan": "pagou um empréstimo"
+          "idle": "Sem movimento: {{names}}."
         }
       },
       "accountCategories": {

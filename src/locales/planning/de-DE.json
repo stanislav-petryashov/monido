@@ -135,12 +135,9 @@
       "ungraded": "Ohne Bewertung",
       "summary": "Ergebnis",
       "fineFigure": "{{fine}} von {{total}}",
-      "startWith": "Beginnen Sie hiermit",
       "about": {
-        "title": "Über diese Zahlen",
         "norms": "Die Kennzahlen beruhen auf allgemeinen Richtwerten der App. Wie groß Ihr Notgroschen sein sollte, hängt von den notwendigen Kosten, Unterhaltsberechtigten und der Stabilität der Einnahmen ab.",
-        "months": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null.",
-        "forecast": "Szenario durchspielen"
+        "months": "Nettovermögen: {{capital}}. Einnahmen und Ausgaben: {{flow}}. Fehlende Daten und nicht nach Kategorie aufgeteilte Beträge sind nicht null."
       },
       "fineOf_one": "Kennzahl in Ordnung",
       "fineOf_other": "Kennzahlen in Ordnung"

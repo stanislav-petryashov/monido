@@ -1050,7 +1050,6 @@
         "reserve": "Gibt es eine Reserve?",
         "debts": "Belasten die Schulden?",
         "growth": "Wächst das Geld?",
-        "withoutIncome": "so lange reicht das Geld ohne Einnahmen",
         "debt_payment_ratio": "Die Kreditraten nehmen {{value}} der Einnahmen.",
         "debt_to_asset": "Die Schulden machen {{value}} von allem aus, was Sie besitzen.",
         "avg_debt_rate": "Die Banken verlangen {{value}} im Jahr.",

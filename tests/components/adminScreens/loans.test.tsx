@@ -88,7 +88,7 @@ describe('Loans screen', () => {
     stubLoans({ rate: 11.2 })
     renderPage(<DataPage screen={LoansView} />)
     const row = await screen.findByRole('button', { name: /Car loan/ })
-    expect(row).toHaveTextContent(/\d+% repaid, until [A-Z][a-z]+ \d{4}/)
+    expect(row).toHaveTextContent(/repaid \d+%, until [A-Z][a-z]+ \d{4}/)
     expect(screen.getByText(/11\.2% a year/)).toBeInTheDocument()
   })
 
@@ -987,7 +987,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
     renderPage(<DataPage screen={LoansView} />)
     const item = await screen.findByRole('button', { name: /Car loan/ })
     expect(within(item).getByText('$24,000')).toHaveClass('record-row__bal')
-    expect(within(item).getByText('0% repaid, until June 2034')).toBeInTheDocument()
+    expect(item).toHaveTextContent('repaid 0%, until June 2034')
   })
 
   it('masks the list balance, the family total and the KPIs in privacy mode', async () => {
@@ -1235,7 +1235,7 @@ describe('Loans screen: summary, chart, list balance, intentional status', () =>
   it('a one-payment loan lists its one payment', async () => {
     stubApi({ loans: [{ ...loan, term_months: 1 }], loan_early_payments: [] })
     renderPage(<DataPage screen={LoansView} />)
-    expect(within(await screen.findByRole('region', { name: 'Next payments' })).getAllByRole('listitem')).toHaveLength(1)
+    expect(within(await screen.findByRole('region', { name: 'Next payments' })).getAllByRole('row')).toHaveLength(2) // the head and the payment
   })
 })
 

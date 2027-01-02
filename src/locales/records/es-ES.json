@@ -585,7 +585,6 @@
         "all": "Cuadro completo",
         "less": "Solo las próximas cuotas",
         "near": "Próximas cuotas",
-        "ofInterest": "de los cuales intereses {{amount}}",
         "withEarly": "más amortización anticipada de {{amount}}",
         "left": "quedarán {{amount}}"
       },
@@ -1199,8 +1198,7 @@
           "incomeSplit": "de los ingresos de {{month}} repartido",
           "leftExpenses": "Gastos por repartir",
           "leftIncomes": "Ingresos por repartir",
-          "idle": "Sin movimientos: {{names}}.",
-          "paidLoan": "con ella se pagó un préstamo"
+          "idle": "Sin movimientos: {{names}}."
         }
       },
       "accountCategories": {

@@ -50,17 +50,21 @@ export function Schedule({ schedule, currentIdx, currency }: ScheduleProps) {
         {schedule.length > 0 && <button type="button" className="link-accent ln-all" aria-expanded={all} onClick={() => setAll(a => !a)}>{t(all ? 'data.loans.schedule.less' : 'data.loans.schedule.all')}</button>}
       </div>
       {schedule.length === 0 ? <p className="empty">{t('data.loans.schedule.empty')}</p> : !all ? (
-        <ul className="row-list">
-          {near.map(row => (
-            <li key={row.rowNum} className="row-list__row">
-              <div className="row-list__text">
-                <strong><time dateTime={row.date}>{fmtDayNumeric(row.date)}</time></strong>
-                <span className="note">{[t('data.loans.schedule.ofInterest', { amount: money(row.interest) }), row.earlyPayment > 0 && t('data.loans.schedule.withEarly', { amount: money(row.earlyPayment) })].filter(Boolean).join(', ')}</span>
-              </div>
-              <span className="row-list__value">{money(row.scheduledPayment)}<span className="note">{t('data.loans.schedule.left', { amount: money(row.closingBalance) })}</span></span>
-            </li>
-          ))}
-        </ul>
+        <div className="admin-table-scroll">
+          <table className="page-table ln-near">
+            <thead><tr><th>{t('data.field.date')}</th><th className="num">{t('data.loans.schedule.payment')}</th><th className="num">{t('data.loans.schedule.interest')}</th><th className="num">{t('data.loans.schedule.left')}</th></tr></thead>
+            <tbody>
+              {near.map(row => (
+                <tr key={row.rowNum}>
+                  <td><time dateTime={row.date}>{fmtDayNumeric(row.date)}</time>{row.earlyPayment > 0 && <span className="note">{t('data.loans.schedule.withEarly', { amount: money(row.earlyPayment) })}</span>}</td>
+                  <td className="num">{money(row.scheduledPayment)}</td>
+                  <td className="num">{money(row.interest)}</td>
+                  <td className="num">{money(row.closingBalance)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <div className="admin-table-scroll admin-table-scroll--schedule" ref={scrollRef} role="region" aria-labelledby={titleId} tabIndex={0}>
           <table className="page-table ln-sched" role="table">

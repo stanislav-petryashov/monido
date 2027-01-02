@@ -605,9 +605,8 @@
         "all": "Весь график",
         "less": "Только ближайшие",
         "near": "Ближайшие платежи",
-        "ofInterest": "из них проценты {{amount}}",
         "withEarly": "и досрочный {{amount}}",
-        "left": "останется {{amount}}"
+        "left": "Остаток"
       },
       "input": {
         "rate": "Ставка, % в год",
@@ -655,7 +654,7 @@
         "payment": "{{payment}} в месяц",
         "paymentShare": "{{payment}} в месяц, {{share}} дохода",
         "then": "С {{month}} платёж станет {{payment}}",
-        "repaid": "выплачено {{pct}}",
+        "repaid": "выплачено",
         "until": "до {{month}}"
       },
       "summary": {
@@ -1249,8 +1248,7 @@
           "incomeSplit": "доходов {{month}} разложено",
           "leftExpenses": "Осталось расходов",
           "leftIncomes": "Осталось доходов",
-          "idle": "Без движения: {{names}}.",
-          "paidLoan": "с неё платили кредит"
+          "idle": "Без движения: {{names}}."
         }
       },
       "accountCategories": {

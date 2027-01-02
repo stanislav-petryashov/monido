@@ -134,12 +134,9 @@
       "ungraded": "未评估",
       "summary": "结论",
       "fineFigure": "{{fine}}/{{total}}",
-      "startWith": "先从这里开始",
       "about": {
-        "title": "关于这些数据",
         "norms": "这些指标采用应用的通用准则。需要多少应急资金取决于必要开支、受抚养人和收入的稳定性。",
-        "months": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。",
-        "forecast": "试算情景"
+        "months": "净资产：{{capital}}。收入和支出：{{flow}}。缺失的数据和未按分类拆分的金额不等于零。"
       },
       "fineOf_other": "项指标状况良好"
     }

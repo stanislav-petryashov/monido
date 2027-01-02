@@ -79,7 +79,7 @@ export function LoanList({ label, loans, members, totals, selected, onSelect, em
           {l.share !== null && <span className="record-row__bar"><span className="progress-track" aria-hidden="true"><i style={{ width: `${l.share}%` }} /></span></span>}
           <span className="record-row__meta">{l.closed !== null
             ? l.closed ? t('data.loans.listing.closed', { date: fmtDayNumeric(l.closed) }) : t('data.loans.closedShort')
-            : [l.share !== null && t('data.loans.listing.repaid', { pct: fmtPct(l.share, { digits: 0 }) }), l.last && t('data.loans.listing.until', { month: monthYear(l.last) })].filter(Boolean).join(', ')}</span>
+            : <>{l.share !== null && <><span className="sr-only">{t('data.loans.listing.repaid')} </span>{fmtPct(l.share, { digits: 0 })}{l.last && ', '}</>}{l.last && t('data.loans.listing.until', { month: monthYear(l.last) })}</>}</span>
         </button>
       ))}
       {loans.length === 0 && <p className="empty">{empty}</p>}

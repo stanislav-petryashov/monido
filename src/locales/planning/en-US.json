@@ -135,12 +135,9 @@
       "ungraded": "Not graded",
       "summary": "Summary",
       "fineFigure": "{{fine}} of {{total}}",
-      "startWith": "Start with this",
       "about": {
-        "title": "About these figures",
         "norms": "The indicators use general application guidelines. How large an emergency fund you need depends on essential costs, dependants and income stability.",
-        "months": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero.",
-        "forecast": "Try a scenario"
+        "months": "Net worth: {{capital}}. Income and expenses: {{flow}}. Missing data and amounts not split by category are not zero."
       },
       "fineOf_one": "metric in good shape",
       "fineOf_other": "metrics in good shape"

@@ -1066,7 +1066,6 @@
         "reserve": "Y a-t-il une réserve ?",
         "debts": "Les dettes pèsent-elles ?",
         "growth": "L’argent augmente-t-il ?",
-        "withoutIncome": "c’est le temps que l’argent durerait sans revenus",
         "debt_payment_ratio": "Les mensualités de crédit prennent {{value}} des revenus.",
         "debt_to_asset": "Les dettes représentent {{value}} de tout ce que vous avez.",
         "avg_debt_rate": "Les banques prennent {{value}} par an.",

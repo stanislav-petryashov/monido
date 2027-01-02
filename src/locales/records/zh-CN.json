@@ -549,7 +549,6 @@
         "all": "完整计划",
         "less": "仅即将到期的还款",
         "near": "近期还款",
-        "ofInterest": "其中利息{{amount}}",
         "withEarly": "另有提前还款{{amount}}",
         "left": "剩余{{amount}}"
       },
@@ -1109,8 +1108,7 @@
           "incomeSplit": "的{{month}}收入已拆分",
           "leftExpenses": "剩余支出",
           "leftIncomes": "剩余收入",
-          "idle": "无变动：{{names}}。",
-          "paidLoan": "用于偿还贷款"
+          "idle": "无变动：{{names}}。"
         }
       },
       "accountCategories": {
