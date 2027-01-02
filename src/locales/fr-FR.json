@@ -148,7 +148,8 @@
       "title": "Essayez la démo",
       "pick": "Choisissez une famille. Toutes les modifications que vous apportez sont conservées dans votre copie et supprimées par la suite.",
       "families": "Famille",
-      "passwordNote": "Le mot de passe de la démo est <code>{{password}}</code>. Il est déjà renseigné : il suffit de cliquer sur « Se connecter »."
+      "passwordNote": "Le mot de passe de la démo est <code>{{password}}</code>.",
+      "passwordFilled": "Il est déjà renseigné : il suffit de cliquer sur « Se connecter »."
     }
   },
   "nav": {

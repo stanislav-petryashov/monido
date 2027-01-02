@@ -147,7 +147,8 @@
       "title": "Try the demo",
       "pick": "Pick a family. Everything you change stays in your copy and is deleted after.",
       "families": "Family",
-      "passwordNote": "The demo password is <code>{{password}}</code>. It is already filled in: just press Sign in."
+      "passwordNote": "The demo password is <code>{{password}}</code>.",
+      "passwordFilled": "It is already filled in: just press Sign in."
     }
   },
   "nav": {

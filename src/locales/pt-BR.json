@@ -148,7 +148,8 @@
       "title": "Experimente a demonstração",
       "pick": "Escolha uma família. Tudo o que você alterar fica na sua cópia e é excluído depois.",
       "families": "Família",
-      "passwordNote": "A senha da demonstração é <code>{{password}}</code>. Ela já está preenchida: basta clicar em “Entrar”."
+      "passwordNote": "A senha da demonstração é <code>{{password}}</code>.",
+      "passwordFilled": "Ela já está preenchida: basta clicar em “Entrar”."
     }
   },
   "nav": {

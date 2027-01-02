@@ -5,6 +5,7 @@
 .ln-total { padding: var(--sp-05) var(--sp-15) var(--sp-15); }
 .ln-total p { margin: var(--sp-05) 0 0; color: var(--text-2); font-size: var(--fs-md); }
 .ln-about { margin: var(--sp-05) 0 0; }
+.ln-about .link-accent { text-decoration: underline; text-underline-offset: 2px; }
 .ln-repaid { display: grid; gap: var(--sp-1); margin-bottom: var(--sp-1); }
 .ln-repaid > .note { margin: 0; }
 @media (pointer: coarse) {

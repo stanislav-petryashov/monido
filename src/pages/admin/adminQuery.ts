@@ -120,20 +120,23 @@ export const PARAMETER_WRITES = ['parameters', 'currencies', 'members'].map(tabl
 /**
  * A Data-section write (useMutation): on success the `ok` notification (null — none) and a refetch of `keys`,
  * awaited, so the screen shows the server's rows when the write resolves; on failure toast.error(fail, e), unless
- * `handled(e)` says the caller shows that error itself, and the same awaited refetch. Resolves to true when the request succeeded.
+ * `handled(e)` says the caller shows that error itself, and the same awaited refetch.
+ * The next write takes the previous one's error away. Resolves to true when the request succeeded.
  */
 export function useAdminWrite(keys: readonly QueryKey[]) {
   const queryClient = useQueryClient()
   const toast = useToast()
+  const lastError = useRef<(() => void) | null>(null)
   const { mutateAsync } = useMutation({
     mutationFn: ({ request }: WriteVars) => request(),
+    onMutate: () => { lastError.current?.(); lastError.current = null },
     onSuccess: async (_answer, { ok }) => {
       if (typeof ok === 'string') toast.success(ok)
       else if (ok) toast.success(...ok)
       await Promise.all(keys.map(queryKey => queryClient.invalidateQueries({ queryKey })))
     },
     onError: async (e, { fail, handled }) => {
-      if (!handled?.(e)) toast.error(fail, e)
+      if (!handled?.(e)) lastError.current = toast.error(fail, e)
       // a refusal may be for a state the screen did not show (changed or deleted elsewhere): read it again, so an
       // optimistic edit is replaced by the stored rows; a caller rolls back only rows the read did not replace
       await Promise.all(keys.map(queryKey => queryClient.invalidateQueries({ queryKey })))

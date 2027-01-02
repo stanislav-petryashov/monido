@@ -29,12 +29,16 @@ export function NotifyProvider({ children }: { children: ReactNode }) {
     const push = (item: Omit<ToastItem, 'id'>) => {
       const id = nextId.current++
       setToasts(ts => [...ts, { ...item, id }].slice(-MAX_TOASTS))
+      return id
     }
     return {
-      success: (title, text, links) => push({ tone: 'success', title, text, links }),
-      error: (title, error) => push({ tone: 'error', title, text: error === undefined ? undefined : errorText(error) }),
+      success: (title, text, links) => { push({ tone: 'success', title, text, links }) },
+      error: (title, error) => {
+        const id = push({ tone: 'error', title, text: error === undefined ? undefined : errorText(error) })
+        return () => dismiss(id)
+      },
     }
-  }, [])
+  }, [dismiss])
 
   const confirm = useCallback<Confirm>(options => new Promise<boolean>(resolve => {
     const previous = pending.current

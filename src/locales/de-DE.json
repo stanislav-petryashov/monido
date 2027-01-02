@@ -147,7 +147,8 @@
       "title": "Probieren Sie die Demo aus",
       "pick": "Wählen Sie eine Familie aus. Alle Änderungen, die Sie vornehmen, bleiben in Ihrer Kopie erhalten und werden anschließend gelöscht.",
       "families": "Familie",
-      "passwordNote": "Das Demo-Passwort lautet <code>{{password}}</code>. Es ist bereits ausgefüllt: Klicken Sie einfach auf „Anmelden“."
+      "passwordNote": "Das Demo-Passwort lautet <code>{{password}}</code>.",
+      "passwordFilled": "Es ist bereits ausgefüllt: Klicken Sie einfach auf „Anmelden“."
     }
   },
   "nav": {

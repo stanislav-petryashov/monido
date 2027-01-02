@@ -32,6 +32,10 @@ describe('healthCardView', () => {
     expect(healthCardView('real_growth_yoy', { value: -3.1, zone: 'red' }).rec).toBe('Your net worth is losing purchasing power. Review returns and expenses')
   })
 
+  it('a growth just below prices is not written as zero', () => {
+    expect(healthCardView('real_growth_yoy', { value: -0.03, zone: 'red' }).formattedValue).toBe('>−0.1%')
+  })
+
   it('in Russian takes the advice and the unit from the Russian locale', async () => {
     await withLanguage('ru-RU', () => {
       expect(healthCardView('real_growth_yoy', { value: 1.8, zone: 'amber' }).rec).toBe(ru('metrics.real_growth_yoy.amberAdvice'))

@@ -6,7 +6,8 @@ import { botNamePoll, useAdminWrite, useLoadFailedToast } from '../../src/pages/
 import type { AuthSettingsView } from '../../src/domain/api'
 import { testClient } from '../helpers/render'
 
-const toast: ToastApi = { success: vi.fn(), error: vi.fn() }
+const dismiss = vi.fn()
+const toast: ToastApi = { success: vi.fn(), error: vi.fn(() => dismiss) }
 function wrapperWith(client = testClient()) {
   return ({ children }: { children: ReactNode }) =>
     createElement(QueryClientProvider, { client }, createElement(ToastContext.Provider, { value: toast }, children))
@@ -35,7 +36,10 @@ describe('useAdminWrite', () => {
     const boom = new Error('boom')
     expect(await result.current(() => Promise.reject(boom), 'Saved', 'Could not save')).toBe(false)
     expect(toast.error).toHaveBeenCalledWith('Could not save', boom)
+    expect(dismiss).not.toHaveBeenCalled()
+    // the next attempt takes the old error away
     expect(await result.current(() => Promise.resolve(), null, 'Could not save')).toBe(true)
+    expect(dismiss).toHaveBeenCalledTimes(1)
     expect(toast.success).not.toHaveBeenCalled()
   })
 })

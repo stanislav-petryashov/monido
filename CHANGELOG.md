@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Errors: trying again takes the old message away; lines over an account's total say so once in the panel and once beside "Close". A growth just below prices reads ">−0.1%", not "0%".
 - Fewer captions on every page: what a bar, a mark or an icon shows is no longer repeated in words, and a word that stood in every row is a column heading or gone. Screen readers still get the full phrases.
 - "Close month": "None" beside "Income and expenses" says in one press that there were none; entering a field selects its whole number; on a phone the bar at the bottom is one row with the progress along its edge, and "1 of 4" opens the accounts left. "Reopen" is now "Fix".
 - "Assets", "History": two lines, all you have and the debts, with net worth as the fill between them, named at their ends. "In today's money" turns the chart and the growth together. The change in percent is gone from the chart: the growth a year stands under it.

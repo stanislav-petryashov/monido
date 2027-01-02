@@ -16,7 +16,7 @@ export function AreaNavigation({ path, routes }: { path: string; routes: RouteDe
   const parent = routes.find(route => route.path === area)
   const children = routes.filter(route => route.area === area).sort((a, b) => a.order - b.order)
   if (!drawer || !parent || !children.length) return null
-  return <nav className="general-navigation" aria-label={t('ux.areaNavigation')}>
+  return <nav className="general-navigation" aria-label={t(parent.title)}>
     <Select className="admin-select--navigation" aria-label={t('ux.areaNavigation')} value={path} onChange={e => navigate(e.target.value)}>
       {[parent, ...children].map(route => <option key={route.path} value={route.path}>{t(route.navigationTitle ?? (route === parent ? 'ux.summary' : route.title))}</option>)}
     </Select>
