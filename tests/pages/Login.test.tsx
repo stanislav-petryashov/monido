@@ -53,6 +53,7 @@ describe('Login', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'nope' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Wrong password'))
+    expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled()
   })
 
@@ -264,6 +265,8 @@ describe('Login in the demo', () => {
       const { unmount } = render(<Login />)
       fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
       await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(text))
+      // the password is right: only the message speaks of the wait
+      expect(screen.getByLabelText('Password')).not.toHaveAttribute('aria-invalid')
       unmount()
     }
   })

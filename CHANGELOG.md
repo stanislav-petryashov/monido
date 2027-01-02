@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Close month": the card of the month just closed shows the family's net worth and its change instead of repeating the figures just typed. If the month does not add up, it says by how much, with "Fix" to reopen it.
 
+### Fixed
+
+- The demo's sign-in page: on a phone the "Sign in" button is in view at once. When the demo is busy or over its limit, the password field is no longer marked as wrong.
+
 ## [2.5.2] - 2026-12-30
 
 ### Changed
