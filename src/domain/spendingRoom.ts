@@ -4,7 +4,7 @@ import { extraForAll, missesDeadline } from './goals'
 import type { FinanceSnapshot } from './types'
 
 export type SpendingRoom =
-  /** A goal no saving makes in time (its deadline has passed): what the goals need is unknown */
+  /** A goal no saving makes in time (its deadline has passed or is this month): what the goals need is unknown */
   | { state: 'overdue' }
   /** All a month, in the base currency; `none` — the loans and the goals take the whole income */
   | {
@@ -13,7 +13,7 @@ export type SpendingRoom =
     months: number
     income: number
     loans: number
-    /** What to put aside for every goal to make its deadline: the figure behind "needed" and "left" on the Goals page */
+    /** What the goals plan puts aside: with "needed" of the Goals page when a goal is late; else the savings less its "left", which may be more than the deadlines need (the plan runs ahead with spare money) */
     goals: number
     /** income − loans − goals */
     room: number

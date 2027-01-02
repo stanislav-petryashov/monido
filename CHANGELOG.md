@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals need to be on time, with a week of it and how the family's average spending compares.
+- "Income and expenses": "How much you can spend a month" is the average income less the loan payments and what the goals take, with a week of it and how the family's average spending compares.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 
 ### Changed

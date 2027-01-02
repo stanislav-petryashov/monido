@@ -216,11 +216,15 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 
 - **Base:** the last 12 closed months with flows (`avg12m`, fewer at the start of history), the months the goals plan reads; the page's period does not change it.
 - **Loan payments** = the average of the same months' payments, not the current schedule: otherwise the spare part would differ from the Goals page.
-- **For goals** = the monthly saving with which every goal makes its deadline: the savings + "needed" (`extraForAll`), or the savings − what the plan leaves over (`surplusBase`) when all are on time. Not `totalRequiredBase`: it adds up needs the plan meets one after another.
+- **For goals** = the savings + "needed" (`extraForAll`), the least with which every goal makes its deadline; when all are on time, the savings − what the plan leaves over (`surplusBase`, 0 when negative), as the Goals page says. That may be more than the deadlines need: the plan runs ahead with spare money. Not `totalRequiredBase`: it adds up needs the plan meets one after another.
 - **Can spend** = average income − loan payments − for goals. A week is the month × 12 / 52, to two significant digits.
-- **Spare** = can spend − (average expenses − loan payments); for non-negative savings it is the surplus of the goals plan, or minus what it lacks.
+- **Spare** = can spend − (average expenses − loan payments); for non-negative savings it is the surplus of the goals plan (0 when that is negative), or minus what it lacks.
 
-**No amount:** the loans and goals take the whole income, or a goal cannot make its deadline whatever is saved (it has passed). **No card:** flows are not tracked, no month has them, or a goal's currency has no rate.
+**No amount:** the loans and goals take the whole income, or a goal cannot make its deadline whatever is saved (it has passed or is this month). **No card:** flows are not tracked, no month has them, or a goal's currency has no rate.
+
+## Comparing a period (`compareMonths`, `categoryUsual`)
+
+"The usual" is the median month of up to six closed months before the period. The previous period (as many calendar months right before) and a year ago (the same months a year earlier) are compared by their **average** month, as the shown period is. Each is offered only when all its months are closed with flows and no row lacks a rate. In such a base a category counts as 0 in a month without its line, as in the shown period; with no line in the whole base it is 0 if every month with categories is split in full, otherwise there is nothing to compare with.
 
 ## Milestones (`milestones`)
 

@@ -88,7 +88,7 @@
       "usualNote_other": "Usually: as in the {{count}} months before {{month}}.",
       "fromAccountsAll": "from the accounts",
       "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} a month on average, {{period}}: {{usual}}",
+      "averageAgainst": "{{avg}} a month on average, {{period}}: {{usual}} a month",
       "savedShareAgainst": "of income saved, {{period}}: {{rate}}"
     },
     "chart": {
@@ -181,10 +181,11 @@
       "loans": "Loan payments",
       "goals": "For goals",
       "goalsNote": "so that every goal is on time",
+      "goalsPlan": "by the goals plan",
       "within": "You spend {{spent}} on average: within it, {{spare}} to spare",
       "over": "You spend {{spent}} on average: <over>{{amount}} more</over>",
       "none": "Loans and goals take the whole income. See <goals>Goals</goals>.",
-      "overdue": "Update the goals' deadlines first: one has already passed. See <goals>Goals</goals>."
+      "overdue": "Update the goals' deadlines first: one can no longer be met. See <goals>Goals</goals>."
     },
     "compare": {
       "label": "Compare",

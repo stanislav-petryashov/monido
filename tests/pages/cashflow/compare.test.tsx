@@ -42,7 +42,7 @@ it('the categories are compared with the same base', () => {
 
 it('a longer period compares the average months', () => {
   show('?p=quarter&vs=prev')
-  expect(rowNote('Went out')).toMatch(/^\$[\d,]+ a month on average, April–June 2026: \$[\d,]+$/)
+  expect(rowNote('Went out')).toMatch(/^\$[\d,]+ a month on average, April–June 2026: \$[\d,]+ a month$/)
 })
 
 it('says when the base has no categories to compare with', () => {

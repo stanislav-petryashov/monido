@@ -90,7 +90,7 @@
       "usualNote_other": "D’habitude : comme sur les {{count}} mois avant {{month}}.",
       "fromAccountsAll": "pris sur les comptes",
       "against": "{{period}} : {{usual}}",
-      "averageAgainst": "{{avg}} par mois en moyenne, {{period}} : {{usual}}",
+      "averageAgainst": "{{avg}} par mois en moyenne, {{period}} : {{usual}} par mois",
       "savedShareAgainst": "des revenus épargnés, {{period}} : {{rate}}"
     },
     "chart": {
@@ -185,16 +185,17 @@
       "loans": "Mensualités de crédit",
       "goals": "Pour les objectifs",
       "goalsNote": "pour tenir toutes les échéances",
+      "goalsPlan": "selon le plan des objectifs",
       "within": "Vous dépensez {{spent}} en moyenne : c’est dans la limite, il reste {{spare}}",
       "over": "Vous dépensez {{spent}} en moyenne : <over>{{amount}} de plus</over>",
       "none": "Les crédits et les objectifs absorbent tous les revenus. Voir <goals>Objectifs</goals>.",
-      "overdue": "Mettez d’abord à jour les échéances des objectifs : l’une est déjà dépassée. Voir <goals>Objectifs</goals>."
+      "overdue": "Mettez d’abord à jour les échéances des objectifs : l’une ne peut plus être tenue. Voir <goals>Objectifs</goals>."
     },
     "compare": {
       "label": "Comparer",
       "full": {
         "usual": "Comparer avec l’habituel",
-        "prev": "Comparer avec la période précédente",
+        "prev": "Comparer avec la période d’avant",
         "year": "Comparer avec l’an dernier"
       },
       "short": {

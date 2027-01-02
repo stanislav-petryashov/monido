@@ -86,7 +86,7 @@
       "usualNote_other": "平常：以{{month}}之前的 {{count}} 个月为准。",
       "fromAccountsAll": "取自账户",
       "against": "{{period}}：{{usual}}",
-      "averageAgainst": "平均每月 {{avg}}，{{period}}：{{usual}}",
+      "averageAgainst": "平均每月 {{avg}}，{{period}}：每月 {{usual}}",
       "savedShareAgainst": "的收入存了下来，{{period}}：{{rate}}"
     },
     "chart": {
@@ -177,17 +177,18 @@
       "loans": "贷款还款",
       "goals": "用于目标",
       "goalsNote": "让每个目标都按期完成",
+      "goalsPlan": "按目标计划",
       "within": "你平均支出{{spent}}：在范围内，还剩{{spare}}",
       "over": "你平均支出{{spent}}：<over>超出{{amount}}</over>",
       "none": "贷款和目标占用了全部收入。详见<goals>目标</goals>。",
-      "overdue": "先更新目标的截止日期：有一个已过期。详见<goals>目标</goals>。"
+      "overdue": "先更新目标的截止日期：有一个已无法按期完成。详见<goals>目标</goals>。"
     },
     "compare": {
       "label": "对比",
       "full": {
         "usual": "与平常对比",
-        "prev": "与上一期对比",
-        "year": "与去年同期对比"
+        "prev": "与上期对比",
+        "year": "与去年对比"
       },
       "short": {
         "usual": "对比平常",

@@ -90,7 +90,7 @@
       "usualNote_other": "Normalmente: como en los {{count}} meses antes de {{month}}.",
       "fromAccountsAll": "de las cuentas",
       "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} al mes de media, {{period}}: {{usual}}",
+      "averageAgainst": "{{avg}} al mes de media, {{period}}: {{usual}} al mes",
       "savedShareAgainst": "de los ingresos ahorrado, {{period}}: {{rate}}"
     },
     "chart": {
@@ -185,10 +185,11 @@
       "loans": "Cuotas de préstamos",
       "goals": "Para objetivos",
       "goalsNote": "para que cada objetivo llegue a tiempo",
+      "goalsPlan": "según el plan de objetivos",
       "within": "Gastas {{spent}} de media: te alcanza y sobran {{spare}}",
       "over": "Gastas {{spent}} de media: <over>{{amount}} más</over>",
       "none": "Los préstamos y los objetivos se llevan todos los ingresos. Consulta <goals>Objetivos</goals>.",
-      "overdue": "Actualiza primero los plazos de los objetivos: uno ya ha vencido. Consulta <goals>Objetivos</goals>."
+      "overdue": "Actualiza primero los plazos de los objetivos: uno ya no se puede cumplir. Consulta <goals>Objetivos</goals>."
     },
     "compare": {
       "label": "Comparar",

@@ -20,7 +20,7 @@ export function SpendingRoomCard({ room, fmt }: { room: SpendingRoom; fmt: (v: n
         <FactList rows={[
           { key: 'income', label: t(`${R}.income`), value: fmt(room.income) },
           ...(Math.round(room.loans) > 0 ? [{ key: 'loans', label: t(`${R}.loans`), value: fmt(-room.loans) }] : []),
-          ...(Math.round(room.goals) > 0 ? [{ key: 'goals', label: t(`${R}.goals`), note: t(`${R}.goalsNote`), value: fmt(-room.goals) }] : []),
+          ...(Math.round(room.goals) > 0 ? [{ key: 'goals', label: t(`${R}.goals`), note: t(Math.round(room.spare) < 0 ? `${R}.goalsNote` : `${R}.goalsPlan`), value: fmt(-room.goals) }] : []),
         ]} />
         <p>{Math.round(room.spare) < 0
           ? <Trans i18nKey={`${R}.over`} values={{ spent: fmt(room.living), amount: fmt(-room.spare) }} components={{ over: <span className="cf-room__over" /> }} />

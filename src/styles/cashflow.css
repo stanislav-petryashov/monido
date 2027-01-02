@@ -90,7 +90,7 @@
 @media (max-width: 640px) {
   /* its menu stands in the filters' row, the step under it */
   .cf-period { display: contents; }
-  .cf-period__row { grid-column: 1 / -1; }
+  .cf-period__row { grid-column: 1 / -1; column-gap: var(--sp-05); }
   .cf-period__row .radio-menu { position: relative; margin-left: auto; }
   .cf-period__row .radio-menu__list { left: auto; right: 0; }
   .cf-row { grid-template-columns: minmax(0, 1fr) auto 5.5rem; gap: var(--sp-1); padding-block: var(--sp-1); }

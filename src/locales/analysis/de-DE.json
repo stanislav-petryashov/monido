@@ -88,7 +88,7 @@
       "usualNote_other": "Üblich: wie in den {{count}} Monaten vor {{month}}.",
       "fromAccountsAll": "von den Konten",
       "against": "{{period}}: {{usual}}",
-      "averageAgainst": "{{avg}} pro Monat im Schnitt, {{period}}: {{usual}}",
+      "averageAgainst": "{{avg}} pro Monat im Schnitt, {{period}}: {{usual}} pro Monat",
       "savedShareAgainst": "der Einnahmen gespart, {{period}}: {{rate}}"
     },
     "chart": {
@@ -181,10 +181,11 @@
       "loans": "Kreditraten",
       "goals": "Für Ziele",
       "goalsNote": "damit jedes Ziel rechtzeitig erreicht wird",
+      "goalsPlan": "nach dem Plan der Ziele",
       "within": "Sie geben im Schnitt {{spent}} aus: Das liegt im Rahmen, {{spare}} bleiben übrig",
       "over": "Sie geben im Schnitt {{spent}} aus: <over>{{amount}} mehr</over>",
       "none": "Kredite und Ziele beanspruchen die gesamten Einnahmen. Siehe <goals>Ziele</goals>.",
-      "overdue": "Aktualisieren Sie zuerst die Fristen der Ziele: Eine ist bereits abgelaufen. Siehe <goals>Ziele</goals>."
+      "overdue": "Aktualisieren Sie zuerst die Fristen der Ziele: Eine lässt sich nicht mehr halten. Siehe <goals>Ziele</goals>."
     },
     "compare": {
       "label": "Vergleichen",

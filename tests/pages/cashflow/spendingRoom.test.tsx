@@ -24,12 +24,15 @@ it('shows the amount, a week of it, what it is made of and how the spending comp
   expect(card().getByText('average over 12 months')).toBeInTheDocument()
   expect(card().getByText(/^about \$[\d,]+ a week$/)).toBeInTheDocument()
   expect(card().getAllByRole('term').map(x => x.firstChild!.textContent)).toEqual(['Average income', 'Loan payments', 'For goals'])
+  expect(card().getByText('so that every goal is on time')).toBeInTheDocument()
   expect(card().getByText(/^\$[\d,]+ more$/)).toHaveClass('cf-room__over')
 })
 
 it('a family within the amount reads what it has to spare, in no colour', () => {
   show(withGoal(1000, 0, '2027-12-31'))
   expect(card().getByText(/^You spend \$[\d,]+ on average: within it, \$[\d,]+ to spare$/)).toBeInTheDocument()
+  // the plan may put aside more than the deadlines need, so the line does not claim they need it
+  expect(card().getByText('by the goals plan')).toBeInTheDocument()
   expect(document.querySelector('.cf-room__over')).toBeNull()
 })
 
