@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { extraForAll } from '../../src/domain/goals'
-import { spendingRoom } from '../../src/domain/spendingRoom'
+import { shareOut, spendingRoom } from '../../src/domain/spendingRoom'
+import { SHARED_MEMBER } from '../../src/domain/names'
 import type { GoalRow } from '../../src/domain/types'
 import { demoFamilyData } from '../helpers/demoFamily'
 
@@ -75,4 +76,34 @@ describe('spendingRoom', () => {
     expect(spendingRoom({ ...snapshot, cashflow: { ...snapshot.cashflow, rows: [], avg12m: { ...snapshot.cashflow.avg12m, months: 0 } } })).toBeNull()
     expect(spendingRoom(withGoals([100, 0, '2027-12-31', 'XXX']))).toBeNull()
   })
+})
+
+describe('what each person usually spends', () => {
+  /** The demo's rows with some changed */
+  const people = (change: (r: (typeof snapshot.cashflow.rows)[number]) => object) =>
+    figures({ ...snapshot, cashflow: { ...snapshot.cashflow, rows: snapshot.cashflow.rows.map(r => ({ ...r, ...change(r) })) } }).people
+  const [first, second] = snapshot.members as [string, string]
+
+  it('is their average without the loans, in the family\'s order, and adds up to the family\'s', () => {
+    const r = figures(snapshot)
+    expect(r.people.map(p => p.member)).toEqual([first, second])
+    expect(r.people.reduce((n, p) => n + p.living, 0)).toBeCloseTo(r.living, 1)
+  })
+
+  it('joint and nobody\'s spending is one line, the last', () => {
+    const months = [...new Set(snapshot.cashflow.rows.map(r => r.month))].sort()
+    const all = people(r => (r.member === first && !r.loan ? { member: r.month === months.at(-1) ? '' : SHARED_MEMBER } : {}))
+    expect(all.map(p => p.member)).toEqual([second, SHARED_MEMBER])
+  })
+
+  it('someone who spends nothing has no line, and one line alone says nothing new', () => {
+    expect(people(r => (r.member === first && !r.loan ? { expenseBase: 0 } : {}))).toEqual([])
+    expect(people(() => ({ member: first }))).toEqual([])
+  })
+})
+
+it('shares are in proportion, whole, and add up: the largest takes the rounding', () => {
+  expect(shareOut(100, [1, 1, 1])).toEqual([34, 33, 33])
+  expect(shareOut(191_674, [136_173, 108_500])).toEqual([106_676, 84_998])
+  expect(shareOut(1, [1, 5])).toEqual([0, 1])
 })

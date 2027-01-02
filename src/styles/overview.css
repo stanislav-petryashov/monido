@@ -41,3 +41,4 @@
 .room-bar__track > .room-bar__goals { background-color: var(--bar-soft); }
 .room-bar__track > .room-bar__room { border-start-end-radius: var(--r-pill); border-end-end-radius: var(--r-pill); background-color: var(--primary); }
 .room-bar__track > .room-bar__over { inset-block: 4px; background-color: var(--warning); }
+.spending-room > .row-list { margin-top: var(--sp-1); }

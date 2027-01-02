@@ -156,6 +156,7 @@
       "loans": "贷款",
       "goals": "目标",
       "usually": "平均",
+      "personUsually": "平均 {{amount}}",
       "noIncome": "没有固定收入。",
       "describe": "平均收入{{income}}中，贷款占{{loans}}，目标占{{goals}}；可以花{{room}}。",
       "usuallyOver": "你平均花{{spent}}，多出{{amount}}。",

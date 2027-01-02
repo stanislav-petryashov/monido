@@ -160,6 +160,7 @@
       "loans": "crédits",
       "goals": "objectifs",
       "usually": "en moyenne",
+      "personUsually": "en moyenne {{amount}}",
       "noIncome": "Il n’y a pas eu de revenus réguliers.",
       "describe": "Sur les revenus moyens de {{income}}, les crédits prennent {{loans}} et les objectifs {{goals}} ; {{room}} peuvent être dépensés.",
       "usuallyOver": "En moyenne, vous dépensez {{spent}}, soit {{amount}} de plus.",

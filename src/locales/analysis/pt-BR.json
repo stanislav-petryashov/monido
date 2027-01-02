@@ -160,6 +160,7 @@
       "loans": "empréstimos",
       "goals": "metas",
       "usually": "em média",
+      "personUsually": "em média {{amount}}",
       "noIncome": "Não houve receitas regulares.",
       "describe": "Da receita média de {{income}}, os empréstimos levam {{loans}} e as metas {{goals}}; dá para gastar {{room}}.",
       "usuallyOver": "Em média você gasta {{spent}}, {{amount}} a mais.",

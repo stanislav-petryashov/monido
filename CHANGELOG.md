@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it.
+- "Overview": "How much the family can spend a month" is the average income less the loan payments and what the goals take, drawn as one bar with a mark at what the family spends on average, and a week of it. Under it, what each person can spend, by what they usually do.
 - "Income and expenses": a period can be compared with the one before it or with the same months a year ago, not only with the usual month.
 - Splitting a month by category: "As in November" adds last month's categories in one press, in "Close month" and in "Categories". Amounts that repeat are filled in, the others wait for the new figure with last month's in grey.
 

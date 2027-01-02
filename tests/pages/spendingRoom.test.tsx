@@ -93,6 +93,20 @@ it('a last month without an exchange rate has no mark of its own', () => {
   expect(card().queryByText('November')).toBeNull()
 })
 
+it('says what each of them can spend beside what they usually do, and the shares add up to the amount', () => {
+  const r = show(withGoal(1000, 0, '2027-12-31'))
+  const rows = within(card().getByRole('list', { name: 'By family member' })).getAllByRole('listitem')
+  expect(rows).toHaveLength(r.people.length)
+  const shares = rows.map(row => Number(row.querySelector('.row-list__value')!.textContent!.replace(/\D/g, '')))
+  expect(usd(shares.reduce((a, b) => a + b, 0))).toBe(document.querySelector('.spending-room .household-review__total')!.textContent)
+  expect(rows[0]).toHaveTextContent(`${r.people[0]!.member}average ${usd(r.people[0]!.living)}${usd(shares[0]!)}`)
+})
+
+it('with nothing to spend there is nothing to share out', () => {
+  show(withGoal(90_000_000, 0, '2027-12-31'))
+  expect(card().queryByRole('list')).toBeNull()
+})
+
 it('hides the amounts in privacy mode, and the shares with them', () => {
   stubPrivacyOn()
   show(withGoal(1000, 0, '2027-12-31'))

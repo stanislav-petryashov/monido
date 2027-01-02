@@ -160,6 +160,7 @@
       "loans": "préstamos",
       "goals": "objetivos",
       "usually": "de media",
+      "personUsually": "de media {{amount}}",
       "noIncome": "No hubo ingresos regulares.",
       "describe": "De los ingresos medios de {{income}}, los préstamos se llevan {{loans}} y los objetivos {{goals}}; se pueden gastar {{room}}.",
       "usuallyOver": "De media gastas {{spent}}, {{amount}} más.",

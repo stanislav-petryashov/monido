@@ -162,6 +162,7 @@
       "loans": "кредиты",
       "goals": "цели",
       "usually": "в среднем",
+      "personUsually": "в среднем {{amount}}",
       "noIncome": "Регулярного дохода не было.",
       "describe": "Из среднего дохода {{income}} на кредиты уходит {{loans}}, на цели {{goals}}, можно тратить {{room}}.",
       "usuallyOver": "В среднем тратите {{spent}}, это на {{amount}} больше.",

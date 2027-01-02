@@ -220,6 +220,7 @@ Without flows (tracking off, or history imported as balances) the rows are **Cha
 - **Can spend** = average income − loan payments − for goals. A week is the month × 12 / 52, to two significant digits.
 - **A goal whose deadline is this month or has passed** is left out of "for goals" (the Goals page marks it; the card says so to a screen reader only): no saving can make it, and it would take everything.
 - **Spare** = can spend − (average expenses − loan payments); for non-negative savings it is the surplus of the goals plan (0 when that is negative), or minus what it lacks.
+- **Each person's part** = can spend × their average expenses without loan payments / everyone's, over the same months, in whole units; the largest part takes the rounding, so the parts add up to the amount shown. Joint spending and spending of no account are one part, "Joint". An expense belongs to the owner of the account it left, so equal parts would make whoever pays for the whole family look like the one who overspends. No parts when nothing can be spent or only one of them spends.
 
 **Zero:** the loans and goals take the whole income. **No card:** flows are not tracked, no month has them, or a goal's currency has no rate.
 

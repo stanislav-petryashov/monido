@@ -158,6 +158,7 @@
       "loans": "loans",
       "goals": "goals",
       "usually": "average",
+      "personUsually": "average {{amount}}",
       "noIncome": "There was no regular income.",
       "describe": "Of the average income of {{income}}, loans take {{loans}} and goals {{goals}}; {{room}} can be spent.",
       "usuallyOver": "On average you spend {{spent}}, {{amount}} more.",
